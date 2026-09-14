@@ -2,19 +2,24 @@
 
 课堂目标：一个小区、两张图、三条有证据的观察。项目不包含预测训练或测试集成绩。
 
+仓库：https://github.com/Alert886/Aie1903-competition（**private**）
+
 ## 成员
 
-- 刘厚安（Liu Houan），GitHub: Alert886。
-- 小组编号、其他成员及课程工作人员 GitHub 账号尚未提供，待补充。
+- 刘厚安（Liu Houan），GitHub: [Alert886](https://github.com/Alert886)。
+- 其他组员与课程工作人员已在 GitHub Collaborators 中邀请；姓名与 GitHub 用户名请组员确认后补到本表。
 
 ## 查看成果
 
 - [已运行 Notebook](notebooks/01_eda.ipynb)
 - [三条观察](reports/observations.md)
 - [数据校验与运行版本](reports/validation.json)
+- Git demo 图：`reports/first_plot.png`
+- Starter 命名图：`reports/Cell_177_time.png`、`reports/Cell_177_daily_overlay.png`
 
 ![Full training history](reports/Cell_177_history.png)
 ![Complete-day overlay](reports/Cell_177_daily_overlay.png)
+![Git demo first plot](reports/first_plot.png)
 
 ## 重现
 
@@ -52,22 +57,22 @@ python -m jupyter nbconvert --execute --to notebook --inplace notebooks/01_eda.i
 
 ## 协作与数据卫生
 
-按课程建议使用私有仓库。只在核实账号后邀请同组同学和课程工作人员。
+按课程建议使用私有仓库。同组同学和课程工作人员已通过 GitHub Collaborators 邀请。
 data/、.env、虚拟环境和密钥已加入 .gitignore；原始数据不提交。
 成果中的图和汇总只用于本私有课程项目。
 
 ```bash
 git switch main
 git pull
-git switch -c my-work
+git switch -c lecture1-wrap-up
 # 修改 Notebook 或说明
 git add README.md notebooks/ reports/ src/ requirements.txt .gitignore
 git diff --cached --stat
-git commit -m "Update Lecture 1 analysis"
-git push -u origin my-work
+git commit -m "Wrap up Lecture 1 deliverables"
+git push -u origin lecture1-wrap-up
 ```
 
-随后在 GitHub 发起 PR，请真实组员审阅。组员账号尚未提供，本项目不宣称已完成同伴审阅。
+随后在 GitHub 发起 PR，请真实组员审阅后再合并到 `main`。同伴审阅须由被邀请的组员完成，不能由同一人冒充。
 
 ## AI 辅助说明
 
