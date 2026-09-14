@@ -2,8 +2,7 @@
 
 课堂目标：一个小区、两张图、三条有证据的观察。项目不包含预测训练或测试集成绩。
 
-仓库：https://github.com/Alert886/Aie1903-competition  
-（课程建议使用 **private** 仓库；若当前为 public，请在 GitHub Settings → Danger Zone 改为 Private。）
+仓库：https://github.com/Alert886/Aie1903-competition（**private**）
 
 ## 成员
 
