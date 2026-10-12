@@ -1,0 +1,13 @@
+control,variant,question,control_ratio,variant_ratio,change_percent
+control288,control144,"shorter input, identical starting origin",1.0402583749367025,1.0632513375090635,2.210312661386671
+control144,early144,earlier real labels with matched 144-step context,1.0632513375090635,1.0618238758631078,-0.1342543945723973
+control96,early96,earlier real labels with matched 96-step context,1.0881341950211585,1.088945931444221,0.07459892601267004
+early144,early144_sqrt_pinball,square-root versus log1p targets,1.0618238758631078,1.0635550321503646,0.16303610482009123
+early144,early144_asinh_pinball,asinh versus log1p targets,1.0618238758631078,1.0704468144821522,0.8120874671456502
+early144,early144_full_targets,full-only versus partial observed labels,1.0618238758631078,1.0744104223559994,1.185370453519008
+early144,early144_metric25,raw metric auxiliary objective,1.0618238758631078,1.0588505310324263,-0.28002241221639634
+control288,long_sqrt_pinball,square-root target with fixed 288-step context and pinball loss,1.0402583749367025,1.042196302186246,0.18629287648477266
+control288,long_asinh_pinball,asinh target with fixed 288-step context and pinball loss,1.0402583749367025,1.0473707200904323,0.6837094826718015
+long_log_mse,sqrt288_mse,square-root target with fixed 288-step context and MSE,1.0644487952336867,1.1105446525303535,4.330490813937837
+long_log_mse,asinh288_mse,asinh target with fixed 288-step context and MSE,1.0644487952336867,1.1179210735294196,5.023471165091942
+control288,long_metric25,raw metric auxiliary with fixed 288-step context,1.0402583749367025,1.0437564054238655,0.33626554435342015

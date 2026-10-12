@@ -1,0 +1,115 @@
+{
+  "stage": "confirm",
+  "origin": 864,
+  "chosen": "nonlinear_shared_head",
+  "reference": {
+    "MAE": 317630.00953691674,
+    "RMSE": 758999.3629394404,
+    "MAPE": 46.19382310018925,
+    "M3": 35.352205042049285,
+    "M3_n": 39424,
+    "M6": 33.42949297583567,
+    "M6_n": 16993
+  },
+  "rows": [
+    {
+      "name": "nonlinear_shared_head",
+      "score": {
+        "MAE": 318637.93304670043,
+        "RMSE": 762524.2854396417,
+        "MAPE": 46.2693807119414,
+        "M3": 35.33378665838961,
+        "M3_n": 39424,
+        "M6": 33.43588584250753,
+        "M6_n": 16993
+      },
+      "relative_mean": 1.001824667166477,
+      "ratios": {
+        "MAE": 1.0031732628514956,
+        "RMSE": 1.0046441705649791,
+        "MAPE": 1.0016356648287863,
+        "M3": 0.9994790032577101,
+        "M6": 1.0001912343294133
+      },
+      "wins": 1,
+      "passes_gate": false
+    }
+  ],
+  "fit": {
+    "nonlinear_shared_head": {
+      "fit_unique_timestamps": 576,
+      "last_fit_index": 863,
+      "past_days": 2.0,
+      "backbone_weights_updated": false,
+      "trainable_parameters": 161,
+      "training_log": [
+        {
+          "step": 1,
+          "loss": 0.09215477108955383
+        },
+        {
+          "step": 40,
+          "loss": 0.09684634208679199
+        },
+        {
+          "step": 80,
+          "loss": 0.0905504822731018
+        },
+        {
+          "step": 120,
+          "loss": 0.09125342965126038
+        },
+        {
+          "step": 160,
+          "loss": 0.09154076874256134
+        },
+        {
+          "step": 200,
+          "loss": 0.09323874861001968
+        },
+        {
+          "step": 240,
+          "loss": 0.0917564257979393
+        }
+      ],
+      "training_examples": 124992,
+      "independent_days_warning": "rows/cells are correlated, not independent samples",
+      "seconds": 1.9983341000042856
+    }
+  },
+  "hashes": {
+    "Z:\\Allen's document\\大二\\AIE1903\\数据竞赛\\forecast\\research_round4_20261012\\pilot.py": "8fbd638c6bd04d9e887ccd368a6ad89860c802f95c6f66ae19613361a7c9528d",
+    "Z:\\Allen's document\\大二\\AIE1903\\数据竞赛\\forecast\\research_round4_20261012\\plan.json": "03e1b94ce2f8610106e9aa04954a9e667b7ccb15847547299b10186a5ea10001",
+    "Z:\\Allen's document\\大二\\AIE1903\\数据竞赛\\forecast\\common.py": "74266f2dcf66fcc37d4c66e2a4eebd7c7345b5f621a9afe81f5ecf6c605faef2",
+    "Z:\\Allen's document\\大二\\AIE1903\\数据竞赛\\forecast\\data\\cell_217_train.csv": "619d3b3cf92341b534169c07151bf4fad8719490bad6b14f665b31f0e651f727",
+    "Z:\\Allen's document\\大二\\AIE1903\\数据竞赛\\lstm_scratch\\runs\\main\\reference\\manifest.json": "718e793bce15981145da162f4703cf0b2cd25d05648bcb69e46641e69fcda20f",
+    "Z:\\Allen's document\\大二\\AIE1903\\数据竞赛\\lstm_scratch\\runs\\main\\reference\\chronos_288.npy": "2ef744c5c2023e9dbffc71fb130991c2923934afd9903b2d78eaffea47fe1276",
+    "Z:\\Allen's document\\大二\\AIE1903\\数据竞赛\\lstm_scratch\\runs\\main\\reference\\timesfm_288.npy": "a73dca9ef9d2573f157b61f7cd5fa28faee18308b8aa445e558fe331cba71d00",
+    "Z:\\Allen's document\\大二\\AIE1903\\数据竞赛\\lstm_scratch\\runs\\main\\reference\\chronos_576.npy": "43adc13b2259e218f96c8a5f960c593d27c992abfcc117173befa6133d0f2e0a",
+    "Z:\\Allen's document\\大二\\AIE1903\\数据竞赛\\lstm_scratch\\runs\\main\\reference\\timesfm_576.npy": "13496050a3adbea7e05cd0782414c40ac7cc2788a524b982885f67d94154e7f7",
+    "Z:\\Allen's document\\大二\\AIE1903\\数据竞赛\\lstm_scratch\\runs\\main\\reference\\chronos_864.npy": "8a4a0cd64325820fa967e3314fa44f2edb4d5836c888ad44cc4fb1d62a982740",
+    "Z:\\Allen's document\\大二\\AIE1903\\数据竞赛\\lstm_scratch\\runs\\main\\reference\\timesfm_864.npy": "ed830b009f40f2a8523b79a4ab5060a532995bc314e57f2f757f6e7ed8fd5496",
+    "Z:\\Allen's document\\大二\\AIE1903\\数据竞赛\\lstm_scratch\\runs\\main\\reference\\fusion_864.npy": "2ae96a9d47eadedb23805e5d78f3ed21e241af78a09ef07ff00bc8cfa3cc931f"
+  },
+  "history_is_exposed": true,
+  "adopted": false,
+  "submitted": false,
+  "environment": {
+    "python": "3.13.5",
+    "device": "CPU",
+    "packages": {
+      "numpy": "2.4.1",
+      "pandas": "2.3.3",
+      "torch": "2.11.0+cpu"
+    }
+  },
+  "bootstrap": {
+    "method": "circular 12-step blocks, cells kept together",
+    "replicates": 500,
+    "relative_mean_95pct": [
+      1.0008908919487862,
+      1.0031378593800993
+    ],
+    "warning": "within-day descriptive uncertainty; does not measure new-day or weekend generalization"
+  }
+}

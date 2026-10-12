@@ -1,0 +1,109 @@
+<!doctype html><meta charset="utf-8"><title>LSTM 融合实验</title><style>body{font:16px system-ui;line-height:1.7;max-width:1100px;margin:32px auto;padding:0 20px;color:#172033}table{border-collapse:collapse;font-size:14px}td,th{padding:9px;border:1px solid #ddd}h2{margin-top:28px}a{color:#1265b0}</style><h1>原方案 + 从零 LSTM：有小幅互补，尚不稳定</h1><p>两版 LSTM 均只用开发折选出 <strong>95% 原方案 + 5% LSTM 的算术平均</strong>。随后把相同权重直接用于引用任务中已冻结的 LoRA + 平滑时刻修正方案；没有根据重复历史分数重新调权重。</p><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>LSTM 分支</th>
+      <th>开发平均改善(%)</th>
+      <th>重复历史平均改善(%)</th>
+      <th>历史改善指标数</th>
+      <th>全部开发折通过</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>上一版 LSTM</td>
+      <td>0.15575</td>
+      <td>0.18008</td>
+      <td>4</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <td>最新一版 LSTM</td>
+      <td>0.15399</td>
+      <td>0.05423</td>
+      <td>3</td>
+      <td>False</td>
+    </tr>
+  </tbody>
+</table><p>两版都在起点 864 的开发折退步。三个开发评分区间重叠，历史检验也早已曝光。新版独立 LSTM 在开发集选择胜出，但历史表现更差；两版融合的开发均值均略有改善，却缺乏跨折一致性。表格完整保留这些结果，没有按历史分数选取分支。以上改善为五项误差比值的均值，<strong>不是官方综合分或隐藏测试增益</strong>。旧提交 CSV 的校准方式不同，不能将本表当成旧提交和新提交的正式成绩差异。</p><h2>上一版融合的指标变化</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>指标</th>
+      <th>引用任务的新方案</th>
+      <th>再加入 LSTM</th>
+      <th>相对改善(%)，正数更好</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>MAE</td>
+      <td>308654.87382</td>
+      <td>308920.23390</td>
+      <td>-0.08597</td>
+    </tr>
+    <tr>
+      <td>RMSE</td>
+      <td>741311.17056</td>
+      <td>739306.79253</td>
+      <td>0.27038</td>
+    </tr>
+    <tr>
+      <td>MAPE</td>
+      <td>46.54534</td>
+      <td>46.39495</td>
+      <td>0.32312</td>
+    </tr>
+    <tr>
+      <td>M3</td>
+      <td>34.44122</td>
+      <td>34.33182</td>
+      <td>0.31763</td>
+    </tr>
+    <tr>
+      <td>M6</td>
+      <td>33.72294</td>
+      <td>33.69757</td>
+      <td>0.07524</td>
+    </tr>
+  </tbody>
+</table><p><a href="runs/v3/report.html">详细实验记录</a> · <a href="runs/v3/latest_plus_lstm_candidate.csv">实验候选 CSV</a></p><h2>最新一版融合的指标变化</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>指标</th>
+      <th>引用任务的新方案</th>
+      <th>再加入 LSTM</th>
+      <th>相对改善(%)，正数更好</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>MAE</td>
+      <td>308654.87382</td>
+      <td>308945.74600</td>
+      <td>-0.09424</td>
+    </tr>
+    <tr>
+      <td>RMSE</td>
+      <td>741311.17056</td>
+      <td>739718.04561</td>
+      <td>0.21491</td>
+    </tr>
+    <tr>
+      <td>MAPE</td>
+      <td>46.54534</td>
+      <td>46.61998</td>
+      <td>-0.16035</td>
+    </tr>
+    <tr>
+      <td>M3</td>
+      <td>34.44122</td>
+      <td>34.33956</td>
+      <td>0.29517</td>
+    </tr>
+    <tr>
+      <td>M6</td>
+      <td>33.72294</td>
+      <td>33.71765</td>
+      <td>0.01567</td>
+    </tr>
+  </tbody>
+</table><p><a href="runs/v4/report.html">详细实验记录</a> · <a href="runs/v4/latest_plus_lstm_candidate.csv">实验候选 CSV</a></p><h2>为什么更弱的模型仍可能有帮助</h2><p>两者有时向不同方向出错。真实值为 100，原方案预测 120，LSTM 预测 70；80%/20% 混合得到 110，比两者各自更接近真实值。本实验只给 LSTM 5% 权重，因为权重太大可能把其整体偏差带入结果。</p><h2>额外验证和成本</h2><p>另对三种训练目标分支与上一版 LSTM 做 56 种混合，没有组合在全部开发折都通过均衡标准，按登记规则停止，没有继续在历史检验里挑分数。LSTM 完全从随机权重训练，外部模型预测只在最后融合，未用于训练或蒸馏。</p><p>同一 5090 上最新六成员 LSTM 的完整 217×289 预测预热中位数约 0.085 秒；原融合参考约 2.34 秒。混合部署仍需要运行两部分，不能用读取缓存的耗时冒充推理耗时。两部分串行耗时相加约 2.43 秒，仅作估计，不是整套联合测速。</p><p>已保存所有配置、种子、失败结果、哈希、权重和已执行 Notebook。旧候选保留，比赛未提交。当前建议继续把原方案作为稳定参考，混合文件保留为实验候选；不能承诺提高隐藏测试排名。</p>

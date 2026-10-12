@@ -1,0 +1,44 @@
+{
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "pandas": "3.0.1",
+  "shape": [
+    1728,
+    217
+  ],
+  "horizon": 289,
+  "correctness": "input values, covariates, output layouts and seasonal cubes agree exactly",
+  "results": {
+    "legacy_dataframe_inputs_7_groups": {
+      "median_ms": 81.38829981908202,
+      "p95_ms": 90.50868994090706,
+      "repetitions": 15
+    },
+    "direct_dictionary_inputs": {
+      "median_ms": 0.2001000102609396,
+      "p95_ms": 0.284069962799549,
+      "repetitions": 15
+    },
+    "legacy_dataframe_pivot": {
+      "median_ms": 25.33239987678826,
+      "p95_ms": 25.70345001295209,
+      "repetitions": 15
+    },
+    "direct_quantile_layout": {
+      "median_ms": 0.2758000046014786,
+      "p95_ms": 0.29199982527643437,
+      "repetitions": 15
+    },
+    "legacy_history_cube": {
+      "median_ms": 1.9706001039594412,
+      "p95_ms": 2.361790044233203,
+      "repetitions": 15
+    },
+    "vectorized_history_cube": {
+      "median_ms": 1.742199994623661,
+      "p95_ms": 2.110809925943613,
+      "repetitions": 15
+    }
+  },
+  "scope": "CPU conversion microbenchmarks; no foundation model loaded or GPU accuracy/speed measured"
+}

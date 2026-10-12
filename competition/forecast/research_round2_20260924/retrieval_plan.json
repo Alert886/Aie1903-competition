@@ -1,0 +1,23 @@
+{
+  "experiment_id": "phase_neighbour_correction_v1",
+  "created_before_scoring": true,
+  "scope": "CPU feasibility against aligned geometric seasonal baseline; NOT validation against the existing FM submission",
+  "seed": 20260924,
+  "horizon": 289,
+  "lookback": 72,
+  "coarsening": 3,
+  "clock_radius_steps": 6,
+  "neighbours": 16,
+  "one_neighbour_per_donor_series": true,
+  "temperature": 0.25,
+  "max_correction_weight": 0.25,
+  "log_ratio_clip": 0.4054651081081644,
+  "candidate_count": 1,
+  "tune_origin_index": 576,
+  "confirm_origin_index": 864,
+  "audit_origin_index": 1152,
+  "candidate_eligibility": "Each historical lookback and its entire 289-step future must end strictly before the current forecast origin.",
+  "confirmation_policy": "Only run confirmation if accept_candidate passes on tune. Freeze this single method and all parameters. If confirmation fails, stop; do not evaluate another method or the audit date.",
+  "audit_policy": "Only score audit after confirmation passes; do not use audit to choose hyperparameters or change candidates.",
+  "output_policy": "Research artifacts only; never overwrite cell_217_candidate.csv."
+}

@@ -1,0 +1,116 @@
+{
+  "id": "linear_c8c330a95c",
+  "config": {
+    "model": "linear",
+    "lookback": 288,
+    "hidden": 64,
+    "layers": 1,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "batch_size": 256,
+    "stride": 6,
+    "seed": 42,
+    "loss": "log_mse",
+    "time_features": true,
+    "cell_embedding": true,
+    "seasonal_residual": true,
+    "global_features": true
+  },
+  "folds": [
+    {
+      "origin": 720,
+      "directory": "runs/main/linear/linear_c8c330a95c/720",
+      "scores": {
+        "MAE": 394485.9741033573,
+        "RMSE": 1051452.8355486332,
+        "MAPE": 70.89215691156717,
+        "M3": 42.03957841555315,
+        "M3_n": 39109,
+        "M6": 38.699979939602365,
+        "M6_n": 16690
+      },
+      "reference": {
+        "MAE": 336331.2324989591,
+        "RMSE": 843388.3305108049,
+        "MAPE": 57.411585841986,
+        "M3": 36.73676042128723,
+        "M3_n": 39109,
+        "M6": 33.50841866423636,
+        "M6_n": 16690
+      },
+      "decision": {
+        "relative_mean": 1.1907390043001427,
+        "worst_ratio": 1.2467007160412245,
+        "wins": 0,
+        "passes": false
+      },
+      "best_epoch": 18,
+      "parameters": 83521
+    },
+    {
+      "origin": 864,
+      "directory": "runs/main/linear/linear_c8c330a95c/864",
+      "scores": {
+        "MAE": 396002.3423858337,
+        "RMSE": 1053349.5962071326,
+        "MAPE": 75.10480830601698,
+        "M3": 40.63722748433635,
+        "M3_n": 39424,
+        "M6": 38.75577132959345,
+        "M6_n": 16993
+      },
+      "reference": {
+        "MAE": 317630.00953691674,
+        "RMSE": 758999.3629394404,
+        "MAPE": 46.19382310018925,
+        "M3": 35.352205042049285,
+        "M3_n": 39424,
+        "M6": 33.42949297583567,
+        "M6_n": 16993
+      },
+      "decision": {
+        "relative_mean": 1.3138484122841674,
+        "worst_ratio": 1.625862577841263,
+        "wins": 0,
+        "passes": false
+      },
+      "best_epoch": 20,
+      "parameters": 83521
+    },
+    {
+      "origin": 1008,
+      "directory": "runs/main/linear/linear_c8c330a95c/1008",
+      "scores": {
+        "MAE": 400366.2343860152,
+        "RMSE": 1424478.7464596438,
+        "MAPE": 64.27868553006927,
+        "M3": 40.54218926886536,
+        "M3_n": 39316,
+        "M6": 39.621889213964515,
+        "M6_n": 17181
+      },
+      "reference": {
+        "MAE": 326080.37413132214,
+        "RMSE": 808369.5447065053,
+        "MAPE": 53.89533364991156,
+        "M3": 35.94205907921414,
+        "M3_n": 39316,
+        "M6": 33.70458521967644,
+        "M6_n": 17181
+      },
+      "decision": {
+        "relative_mean": 1.2972372496114475,
+        "worst_ratio": 1.7621628075768605,
+        "wins": 0,
+        "passes": false
+      },
+      "best_epoch": 4,
+      "parameters": 83521
+    }
+  ],
+  "rank_key": [
+    1.2672748887319192,
+    1.7621628075768605,
+    83521
+  ]
+}

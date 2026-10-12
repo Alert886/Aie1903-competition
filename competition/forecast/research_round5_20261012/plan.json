@@ -1,0 +1,20 @@
+{
+  "experiment": "complementary_forecasts_round5",
+  "seed": 20261012,
+  "horizon": 289,
+  "origins": {"screen": 576, "confirm": 864, "audit": 1152},
+  "stress_origin": 1439,
+  "history_is_exposed": true,
+  "candidate_names": ["adaptive_blend", "smooth_clock", "load_calibration", "chronos_15min", "total_anchor"],
+  "adaptive_blend": {"prior_days": 2, "max_shift": 0.25, "skill_temperature": 2, "weight_bounds": [0.35, 0.65]},
+  "smooth_clock": {"kernel": [1,2,3,4,5,6,7,6,5,4,3,2,1], "mix": 0.5},
+  "load_calibration": {"prediction_bin_edges": [300000,1000000,3000000], "scale_bounds": [0.8,1.2], "shrink": 0.25, "bisection_steps": 32},
+  "chronos_15min": {"aggregation_steps": 3, "history_shape_mix": 0.5, "branch_mix": 0.25},
+  "total_anchor": {"ratio_bounds": [0.8,1.2], "mix": 0.1},
+  "combinations": "On screen only: equal average of top two eligible new mechanisms; also add the frozen round4 LoRA delta to the best eligible new mechanism. Freeze all compositions and a single champion before confirm. No fallback champion if it fails.",
+  "gate": {"mean_ratio_lt": 1, "minimum_wins": 3, "maximum_metric_ratio": 1.02},
+  "progression": "Evaluate each mechanism in listed order on screen. Only passing candidates continue to confirm, then audit. Champion is selected only on screen. Audit failure keeps original. Optional final stress uses origin1439 (22:55, not23:00), already exposed and partly overlaps previous window; never describe as independent.",
+  "future_labels": "Only scores read current fold labels; fitting sees history prefix and matured earlier forecasts. Forecast bins use predicted, not actual, traffic.",
+  "resource_budget": "Reuse original model/checkpoint/caches. No dependencies or model downloads. Only short GPU inference for aggregated inputs, no new fine-tuning in screening.",
+  "submission": "Save any verified successful final forecast separately; never overwrite or submit original candidate automatically."
+}

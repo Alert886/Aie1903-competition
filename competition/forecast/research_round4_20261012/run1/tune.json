@@ -1,0 +1,167 @@
+{
+  "stage": "tune",
+  "origin": 576,
+  "chosen": "nonlinear_shared_head",
+  "reference": {
+    "MAE": 340721.4181248769,
+    "RMSE": 889347.0804018666,
+    "MAPE": 55.56840258193295,
+    "M3": 38.96074013942828,
+    "M3_n": 38819,
+    "M6": 35.77855094303553,
+    "M6_n": 16622
+  },
+  "rows": [
+    {
+      "name": "nonlinear_shared_head",
+      "score": {
+        "MAE": 340220.31263141264,
+        "RMSE": 886460.9868042229,
+        "MAPE": 55.38694225553179,
+        "M3": 38.77539195166448,
+        "M3_n": 38819,
+        "M6": 35.60586061081957,
+        "M6_n": 16622
+      },
+      "relative_mean": 0.9964869233819609,
+      "ratios": {
+        "MAE": 0.9985292809115962,
+        "RMSE": 0.9967548174821246,
+        "MAPE": 0.9967344692672494,
+        "M3": 0.9952426933600209,
+        "M6": 0.9951733558888142
+      },
+      "wins": 5,
+      "passes_gate": true
+    },
+    {
+      "name": "block15_shape_proxy",
+      "score": {
+        "MAE": 340969.80154110456,
+        "RMSE": 889545.4254998359,
+        "MAPE": 55.53443558489145,
+        "M3": 39.00597550580699,
+        "M3_n": 38819,
+        "M6": 35.803295889628586,
+        "M6_n": 16622
+      },
+      "relative_mean": 1.000438683064329,
+      "ratios": {
+        "MAE": 1.000728992669714,
+        "RMSE": 1.0002230232744225,
+        "MAPE": 0.9993887354060355,
+        "M3": 1.0011610499753552,
+        "M6": 1.0006916139961188
+      },
+      "wins": 1,
+      "passes_gate": false
+    },
+    {
+      "name": "cell_bias_shrink",
+      "score": {
+        "MAE": 343132.2384548854,
+        "RMSE": 896425.4260920177,
+        "MAPE": 55.97770169981033,
+        "M3": 39.00209642676725,
+        "M3_n": 38819,
+        "M6": 36.160684366203036,
+        "M6_n": 16622
+      },
+      "relative_mean": 1.0068284710349196,
+      "ratios": {
+        "MAE": 1.0070756348200127,
+        "RMSE": 1.0079590362931787,
+        "MAPE": 1.0073656808340656,
+        "M3": 1.001061486183039,
+        "M6": 1.0106805170443016
+      },
+      "wins": 0,
+      "passes_gate": false
+    }
+  ],
+  "fit": {
+    "cell_bias_shrink": {
+      "fit_unique_timestamps": 288,
+      "last_fit_index": 575,
+      "past_days": 1.0,
+      "backbone_weights_updated": false,
+      "correction_factor_range": [
+        0.8,
+        1.1833619758073186
+      ],
+      "seconds": 0.009566299966536462
+    },
+    "nonlinear_shared_head": {
+      "fit_unique_timestamps": 288,
+      "last_fit_index": 575,
+      "past_days": 1.0,
+      "backbone_weights_updated": false,
+      "trainable_parameters": 161,
+      "training_log": [
+        {
+          "step": 1,
+          "loss": 0.09468239545822144
+        },
+        {
+          "step": 40,
+          "loss": 0.09992631524801254
+        },
+        {
+          "step": 80,
+          "loss": 0.09302370250225067
+        },
+        {
+          "step": 120,
+          "loss": 0.09286423027515411
+        },
+        {
+          "step": 160,
+          "loss": 0.09835734963417053
+        },
+        {
+          "step": 200,
+          "loss": 0.09917229413986206
+        },
+        {
+          "step": 240,
+          "loss": 0.09389116615056992
+        }
+      ],
+      "training_examples": 62496,
+      "independent_days_warning": "rows/cells are correlated, not independent samples",
+      "seconds": 1.9736022000433877
+    },
+    "block15_shape_proxy": {
+      "fit_unique_timestamps": 288,
+      "last_fit_index": 575,
+      "past_days": 1.0,
+      "backbone_weights_updated": false,
+      "scope": "output shape feasibility only; aggregated backbone inference untested",
+      "seconds": 0.00913120002951473
+    }
+  },
+  "hashes": {
+    "Z:\\Allen's document\\大二\\AIE1903\\数据竞赛\\forecast\\research_round4_20261012\\pilot.py": "8fbd638c6bd04d9e887ccd368a6ad89860c802f95c6f66ae19613361a7c9528d",
+    "Z:\\Allen's document\\大二\\AIE1903\\数据竞赛\\forecast\\research_round4_20261012\\plan.json": "03e1b94ce2f8610106e9aa04954a9e667b7ccb15847547299b10186a5ea10001",
+    "Z:\\Allen's document\\大二\\AIE1903\\数据竞赛\\forecast\\common.py": "74266f2dcf66fcc37d4c66e2a4eebd7c7345b5f621a9afe81f5ecf6c605faef2",
+    "Z:\\Allen's document\\大二\\AIE1903\\数据竞赛\\forecast\\data\\cell_217_train.csv": "619d3b3cf92341b534169c07151bf4fad8719490bad6b14f665b31f0e651f727",
+    "Z:\\Allen's document\\大二\\AIE1903\\数据竞赛\\lstm_scratch\\runs\\main\\reference\\manifest.json": "718e793bce15981145da162f4703cf0b2cd25d05648bcb69e46641e69fcda20f",
+    "Z:\\Allen's document\\大二\\AIE1903\\数据竞赛\\lstm_scratch\\runs\\main\\reference\\chronos_288.npy": "2ef744c5c2023e9dbffc71fb130991c2923934afd9903b2d78eaffea47fe1276",
+    "Z:\\Allen's document\\大二\\AIE1903\\数据竞赛\\lstm_scratch\\runs\\main\\reference\\timesfm_288.npy": "a73dca9ef9d2573f157b61f7cd5fa28faee18308b8aa445e558fe331cba71d00",
+    "Z:\\Allen's document\\大二\\AIE1903\\数据竞赛\\lstm_scratch\\runs\\main\\reference\\chronos_576.npy": "43adc13b2259e218f96c8a5f960c593d27c992abfcc117173befa6133d0f2e0a",
+    "Z:\\Allen's document\\大二\\AIE1903\\数据竞赛\\lstm_scratch\\runs\\main\\reference\\timesfm_576.npy": "13496050a3adbea7e05cd0782414c40ac7cc2788a524b982885f67d94154e7f7",
+    "Z:\\Allen's document\\大二\\AIE1903\\数据竞赛\\lstm_scratch\\runs\\main\\reference\\fusion_576.npy": "b051f35cf8d5dcfb9949d625952245c907d5cb4b95bbec2b4b9d4ef54052421c"
+  },
+  "history_is_exposed": true,
+  "adopted": false,
+  "submitted": false,
+  "environment": {
+    "python": "3.13.5",
+    "device": "CPU",
+    "packages": {
+      "numpy": "2.4.1",
+      "pandas": "2.3.3",
+      "torch": "2.11.0+cpu"
+    }
+  }
+}

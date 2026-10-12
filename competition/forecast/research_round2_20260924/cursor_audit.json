@@ -1,0 +1,120 @@
+{
+  "status": "pass",
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "pandas": "3.0.1",
+  "tested_modules": {
+    "common.py": "095538054dceb3f42649f77ff7c188030ddab932edd0d73e484eebd9b985b85e",
+    "build_cpu_preds.py": "4158a7a64484e6959c612aeff3d3553e121a5c97f2602286bfa28fdb0dadefb5",
+    "dump_round2.py": "4f3fa4db36e900a0cbf4de866187f563c780a71254a876dbcbe1c8d057f5a3f8"
+  },
+  "candidate_sha256": "98ae32a61b4e54064b23f91c0c268063a6f083533a07983b1348ff5e29f2abbc",
+  "cpu_cache_arrays": 68,
+  "namespace_arrays": 40,
+  "history_shape": [
+    6,
+    289,
+    217
+  ],
+  "last_step_lag": 576,
+  "aligned_scores_recomputed": [
+    {
+      "origin": "2024-12-01 23:00:00",
+      "MAE": 412332.8816353866,
+      "RMSE": 850141.6695210655,
+      "MAPE": 105.81244772694349,
+      "M3": 55.21495641156224,
+      "M3_n": 38978,
+      "M6": 41.27616434991983,
+      "M6_n": 16693
+    },
+    {
+      "origin": "2024-12-02 23:00:00",
+      "MAE": 382388.82422715606,
+      "RMSE": 906422.1142084274,
+      "MAPE": 75.40123790631503,
+      "M3": 46.714882748020074,
+      "M3_n": 38819,
+      "M6": 38.18634948555079,
+      "M6_n": 16622
+    },
+    {
+      "origin": "2024-12-03 23:00:00",
+      "MAE": 375239.2821302882,
+      "RMSE": 925887.075919847,
+      "MAPE": 68.26731360961114,
+      "M3": 42.149674914774785,
+      "M3_n": 39424,
+      "M6": 36.68345365507774,
+      "M6_n": 16993
+    },
+    {
+      "origin": "2024-12-04 23:00:00",
+      "MAE": 359824.9985695525,
+      "RMSE": 826626.2385647052,
+      "MAPE": 59.99176592821058,
+      "M3": 39.722124259644296,
+      "M3_n": 39532,
+      "M6": 35.089292326331766,
+      "M6_n": 17099
+    }
+  ],
+  "aligned_scores_from_cursor": [
+    {
+      "origin": "2024-12-01 23:00:00",
+      "label_end": "2024-12-02 23:00:00",
+      "MAE": 412332.8816353866,
+      "RMSE": 850141.6695210655,
+      "MAPE": 105.81244772694349,
+      "M3": 55.21495641156224,
+      "M3_n": 38978,
+      "M6": 41.27616434991983,
+      "M6_n": 16693
+    },
+    {
+      "origin": "2024-12-02 23:00:00",
+      "label_end": "2024-12-03 23:00:00",
+      "MAE": 382388.82422715606,
+      "RMSE": 906422.1142084274,
+      "MAPE": 75.40123790631503,
+      "M3": 46.714882748020074,
+      "M3_n": 38819,
+      "M6": 38.18634948555079,
+      "M6_n": 16622
+    },
+    {
+      "origin": "2024-12-03 23:00:00",
+      "label_end": "2024-12-04 23:00:00",
+      "MAE": 375239.2821302882,
+      "RMSE": 925887.075919847,
+      "MAPE": 68.26731360961114,
+      "M3": 42.149674914774785,
+      "M3_n": 39424,
+      "M6": 36.68345365507774,
+      "M6_n": 16993
+    },
+    {
+      "origin": "2024-12-04 23:00:00",
+      "label_end": "2024-12-05 23:00:00",
+      "MAE": 359824.9985695525,
+      "RMSE": 826626.2385647052,
+      "MAPE": 59.99176592821058,
+      "M3": 39.722124259644296,
+      "M3_n": 39532,
+      "M6": 35.089292326331766,
+      "M6_n": 17099
+    }
+  ],
+  "checks": [
+    "live gate",
+    "live history matches independent day blocks",
+    "future poisoning",
+    "live feature design",
+    "known_lag metadata",
+    "namespace duplicate rejection",
+    "all CPU predictions finite",
+    "live seasonal matches rebuilt cache",
+    "candidate unchanged"
+  ],
+  "scope": "Passing helper tests does not validate legacy selection loops or new foundation-model inference."
+}

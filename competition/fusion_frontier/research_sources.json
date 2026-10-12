@@ -1,0 +1,8 @@
+[
+  {"method":"LightGBM","url":"https://lightgbm.readthedocs.io/en/stable/Parameters.html","use":"L1 regression and regularization; new tree is fitted only on matured historical forecast errors."},
+  {"method":"N-HiTS","url":"https://arxiv.org/abs/2201.12886","code":"https://github.com/cchallu/n-hits","use":"Independent multi-rate pooling and interpolation adaptation; not an exact paper reproduction."},
+  {"method":"TSMixer","url":"https://arxiv.org/abs/2303.06053","code":"https://github.com/google-research/google-research/tree/master/tsmixer","use":"Independent temporal/channel mixing adaptation, trained from random weights."},
+  {"method":"TTM","url":"https://arxiv.org/abs/2401.03955","code":"https://github.com/ibm-granite/granite-tsfm","weights":"https://huggingface.co/ibm-granite/granite-timeseries-ttm-r2","use":"Actually tested 512-336-r2, pinned commit 0009f51f52c87473e60ff3a03cd8633ee85d61e8, both raw and log inputs. Cropped 336 outputs to 289; no rolling/padding."},
+  {"method":"TabPFN-TS","url":"https://arxiv.org/abs/2501.02945","code":"https://github.com/PriorLabs/tabpfn-time-series","use":"Investigated only. Current default requires separate model access/license acceptance; not installed or tested. Replaced by openly downloadable TTM branch."},
+  {"method":"Moirai 2.0","url":"https://arxiv.org/abs/2511.11698","code":"https://github.com/SalesforceAIResearch/uni2ts","use":"Investigated only; not included in this round. No claims about its performance on this dataset."}
+]

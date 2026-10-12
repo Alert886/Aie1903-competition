@@ -1,0 +1,1021 @@
+<!doctype html><meta charset="utf-8"><style>body{font:16px system-ui;max-width:1200px;margin:36px auto;padding:0 16px;color:#172033}table{border-collapse:collapse;font-size:13px}td,th{padding:8px;border:1px solid #ddd}img{max-width:100%}pre{background:#f3f5f8;padding:16px}</style><h1>LSTM 第四轮优化结果</h1><p>本轮是在历史检验已公开后进行的探索性优化。只用开发折选型，以下历史结果为重复回测，不能解释为新的盲测。</p><p>开发折相对误差均值：1.0366 → 1.0343。重复历史回测：1.0520 → 1.0728。内部相对均值不是官方综合分。</p><h2>与原融合方案及上一版 LSTM 比较</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>model</th>
+      <th>MAE</th>
+      <th>RMSE</th>
+      <th>MAPE</th>
+      <th>M3</th>
+      <th>M6</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Fusion reference</td>
+      <td>308,756.6743</td>
+      <td>741,319.3308</td>
+      <td>46.5445</td>
+      <td>34.4479</td>
+      <td>33.7317</td>
+    </tr>
+    <tr>
+      <td>Previous LSTM</td>
+      <td>339,586.1375</td>
+      <td>829,433.2026</td>
+      <td>46.2807</td>
+      <td>34.3432</td>
+      <td>35.4169</td>
+    </tr>
+    <tr>
+      <td>This iteration</td>
+      <td>339,186.2893</td>
+      <td>819,108.1295</td>
+      <td>50.9906</td>
+      <td>34.5351</td>
+      <td>35.8373</td>
+    </tr>
+  </tbody>
+</table><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>metric</th>
+      <th>previous_vs_fusion_percent</th>
+      <th>current_vs_fusion_percent</th>
+      <th>current_vs_previous_percent</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>MAE</td>
+      <td>9.99</td>
+      <td>9.86</td>
+      <td>-0.12</td>
+    </tr>
+    <tr>
+      <td>RMSE</td>
+      <td>11.89</td>
+      <td>10.49</td>
+      <td>-1.24</td>
+    </tr>
+    <tr>
+      <td>MAPE</td>
+      <td>-0.57</td>
+      <td>9.55</td>
+      <td>10.18</td>
+    </tr>
+    <tr>
+      <td>M3</td>
+      <td>-0.30</td>
+      <td>0.25</td>
+      <td>0.56</td>
+    </tr>
+    <tr>
+      <td>M6</td>
+      <td>5.00</td>
+      <td>6.24</td>
+      <td>1.19</td>
+    </tr>
+  </tbody>
+</table><img src="error_changes.png"><h2>固定成员与三种子诊断</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>members</th>
+      <th>role</th>
+      <th>MAE</th>
+      <th>RMSE</th>
+      <th>MAPE</th>
+      <th>M3</th>
+      <th>M6</th>
+      <th>relative_mean</th>
+      <th>worst_ratio</th>
+      <th>wins</th>
+      <th>passes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>fixed member/subset diagnostic; not reselected</td>
+      <td>349593.4268</td>
+      <td>853447.8279</td>
+      <td>45.1315</td>
+      <td>35.0432</td>
+      <td>36.6246</td>
+      <td>1.0712</td>
+      <td>1.1513</td>
+      <td>1</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>fixed member/subset diagnostic; not reselected</td>
+      <td>341905.2053</td>
+      <td>831379.1276</td>
+      <td>46.1047</td>
+      <td>34.4866</td>
+      <td>35.8816</td>
+      <td>1.0569</td>
+      <td>1.1215</td>
+      <td>1</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>frozen primary</td>
+      <td>339186.2893</td>
+      <td>819108.1295</td>
+      <td>50.9906</td>
+      <td>34.5351</td>
+      <td>35.8373</td>
+      <td>1.0728</td>
+      <td>1.1049</td>
+      <td>0</td>
+      <td>False</td>
+    </tr>
+  </tbody>
+</table><p>仅作固定成员/子集报告，不用这些重复历史分数重新选择主候选。主候选的成员及配置在文末固定记录中列出。</p><h2>开发折与选择</h2><img src="development.png"><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>phase</th>
+      <th>name</th>
+      <th>relative_mean</th>
+      <th>parameters</th>
+      <th>epochs</th>
+      <th>optimizer_updates_completed</th>
+      <th>optimizer_updates_through_chosen_epochs</th>
+      <th>training_epoch_seconds</th>
+      <th>MAE</th>
+      <th>RMSE</th>
+      <th>MAPE</th>
+      <th>M3</th>
+      <th>M6</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>main</td>
+      <td>control288</td>
+      <td>1.0403</td>
+      <td>2059364</td>
+      <td>2,1,2</td>
+      <td>6697</td>
+      <td>817</td>
+      <td>90.8663</td>
+      <td>351603.6740</td>
+      <td>873078.1193</td>
+      <td>48.1498</td>
+      <td>36.4185</td>
+      <td>36.9418</td>
+    </tr>
+    <tr>
+      <td>phase2</td>
+      <td>long_sqrt_pinball</td>
+      <td>1.0422</td>
+      <td>2059364</td>
+      <td>3,2,3</td>
+      <td>7187</td>
+      <td>1307</td>
+      <td>96.2352</td>
+      <td>348755.1034</td>
+      <td>869572.1202</td>
+      <td>50.1830</td>
+      <td>36.6472</td>
+      <td>36.2827</td>
+    </tr>
+    <tr>
+      <td>phase2</td>
+      <td>long_metric25</td>
+      <td>1.0438</td>
+      <td>2059364</td>
+      <td>2,2,1</td>
+      <td>6656</td>
+      <td>776</td>
+      <td>94.5434</td>
+      <td>350443.4662</td>
+      <td>876846.6926</td>
+      <td>49.3966</td>
+      <td>36.5939</td>
+      <td>36.5499</td>
+    </tr>
+    <tr>
+      <td>phase2</td>
+      <td>long_asinh_pinball</td>
+      <td>1.0474</td>
+      <td>2059364</td>
+      <td>3,2,2</td>
+      <td>6983</td>
+      <td>1103</td>
+      <td>93.4569</td>
+      <td>348672.9411</td>
+      <td>864297.1524</td>
+      <td>51.6628</td>
+      <td>36.5608</td>
+      <td>36.4066</td>
+    </tr>
+    <tr>
+      <td>main</td>
+      <td>early144_metric25</td>
+      <td>1.0589</td>
+      <td>2056292</td>
+      <td>11,12,7</td>
+      <td>13300</td>
+      <td>5956</td>
+      <td>181.9792</td>
+      <td>358208.0615</td>
+      <td>889614.7577</td>
+      <td>49.2367</td>
+      <td>37.0494</td>
+      <td>37.3571</td>
+    </tr>
+    <tr>
+      <td>main</td>
+      <td>early144_q45</td>
+      <td>1.0606</td>
+      <td>2056292</td>
+      <td>11,16,7</td>
+      <td>14116</td>
+      <td>6772</td>
+      <td>182.5967</td>
+      <td>354824.1088</td>
+      <td>883563.1509</td>
+      <td>51.7302</td>
+      <td>37.0104</td>
+      <td>36.7596</td>
+    </tr>
+    <tr>
+      <td>main</td>
+      <td>early144</td>
+      <td>1.0618</td>
+      <td>2056292</td>
+      <td>19,16,7</td>
+      <td>15420</td>
+      <td>8076</td>
+      <td>206.6297</td>
+      <td>358508.4123</td>
+      <td>894228.1976</td>
+      <td>49.5329</td>
+      <td>37.1270</td>
+      <td>37.4633</td>
+    </tr>
+    <tr>
+      <td>main</td>
+      <td>early144_lr1e4</td>
+      <td>1.0630</td>
+      <td>2056292</td>
+      <td>7,6,5</td>
+      <td>10934</td>
+      <td>3590</td>
+      <td>140.2630</td>
+      <td>358014.4332</td>
+      <td>893885.2983</td>
+      <td>50.0300</td>
+      <td>37.1590</td>
+      <td>37.3588</td>
+    </tr>
+    <tr>
+      <td>main</td>
+      <td>control144</td>
+      <td>1.0633</td>
+      <td>2056292</td>
+      <td>11,14,6</td>
+      <td>9392</td>
+      <td>4859</td>
+      <td>125.8257</td>
+      <td>359846.1991</td>
+      <td>891128.3456</td>
+      <td>49.1545</td>
+      <td>37.2904</td>
+      <td>37.7838</td>
+    </tr>
+    <tr>
+      <td>main</td>
+      <td>early144_sqrt_pinball</td>
+      <td>1.0636</td>
+      <td>2056292</td>
+      <td>19,12,7</td>
+      <td>11995</td>
+      <td>7260</td>
+      <td>158.5340</td>
+      <td>357478.4073</td>
+      <td>881763.6273</td>
+      <td>50.9323</td>
+      <td>37.1250</td>
+      <td>37.4368</td>
+    </tr>
+    <tr>
+      <td>phase2</td>
+      <td>long_log_mse</td>
+      <td>1.0644</td>
+      <td>2059364</td>
+      <td>2,3,2</td>
+      <td>7023</td>
+      <td>1143</td>
+      <td>94.9931</td>
+      <td>346955.0880</td>
+      <td>843148.0793</td>
+      <td>58.3572</td>
+      <td>38.0083</td>
+      <td>34.6004</td>
+    </tr>
+    <tr>
+      <td>main</td>
+      <td>early144_asinh_pinball</td>
+      <td>1.0704</td>
+      <td>2056292</td>
+      <td>20,12,7</td>
+      <td>11995</td>
+      <td>7423</td>
+      <td>153.7377</td>
+      <td>357327.6785</td>
+      <td>879477.9864</td>
+      <td>52.5440</td>
+      <td>37.2998</td>
+      <td>37.4989</td>
+    </tr>
+    <tr>
+      <td>main</td>
+      <td>early144_full_targets</td>
+      <td>1.0744</td>
+      <td>2056292</td>
+      <td>14,9,11</td>
+      <td>7360</td>
+      <td>4048</td>
+      <td>94.8313</td>
+      <td>363457.3179</td>
+      <td>897621.1829</td>
+      <td>49.6345</td>
+      <td>37.4373</td>
+      <td>38.4256</td>
+    </tr>
+    <tr>
+      <td>main</td>
+      <td>early144_mse</td>
+      <td>1.0851</td>
+      <td>2056292</td>
+      <td>17,20,6</td>
+      <td>11750</td>
+      <td>8321</td>
+      <td>150.0165</td>
+      <td>358370.5254</td>
+      <td>878822.0798</td>
+      <td>56.9828</td>
+      <td>37.9971</td>
+      <td>36.4096</td>
+    </tr>
+    <tr>
+      <td>main</td>
+      <td>control96</td>
+      <td>1.0881</td>
+      <td>2055268</td>
+      <td>10,9,10</td>
+      <td>9800</td>
+      <td>4737</td>
+      <td>124.2900</td>
+      <td>363836.9397</td>
+      <td>899966.9749</td>
+      <td>53.7728</td>
+      <td>37.8316</td>
+      <td>37.9409</td>
+    </tr>
+    <tr>
+      <td>main</td>
+      <td>early96</td>
+      <td>1.0889</td>
+      <td>2055268</td>
+      <td>20,6,12</td>
+      <td>12606</td>
+      <td>7938</td>
+      <td>159.5365</td>
+      <td>362302.3891</td>
+      <td>907507.1904</td>
+      <td>54.3914</td>
+      <td>37.6747</td>
+      <td>37.6861</td>
+    </tr>
+    <tr>
+      <td>main</td>
+      <td>sqrt288_mse</td>
+      <td>1.1105</td>
+      <td>2059364</td>
+      <td>2,2,1</td>
+      <td>6656</td>
+      <td>776</td>
+      <td>89.5932</td>
+      <td>352048.7224</td>
+      <td>832813.4634</td>
+      <td>69.8320</td>
+      <td>39.1957</td>
+      <td>33.8267</td>
+    </tr>
+    <tr>
+      <td>main</td>
+      <td>asinh288_mse</td>
+      <td>1.1179</td>
+      <td>2059364</td>
+      <td>2,2,2</td>
+      <td>6860</td>
+      <td>980</td>
+      <td>92.2703</td>
+      <td>350230.0986</td>
+      <td>837663.7084</td>
+      <td>72.3130</td>
+      <td>38.4476</td>
+      <td>34.0781</td>
+    </tr>
+    <tr>
+      <td>main</td>
+      <td>early144_sqrt_mse</td>
+      <td>1.1192</td>
+      <td>2056292</td>
+      <td>16,18,6</td>
+      <td>11750</td>
+      <td>7750</td>
+      <td>153.3338</td>
+      <td>359723.4371</td>
+      <td>863395.2070</td>
+      <td>67.0876</td>
+      <td>38.5648</td>
+      <td>35.6602</td>
+    </tr>
+    <tr>
+      <td>main</td>
+      <td>early144_asinh_mse</td>
+      <td>1.1386</td>
+      <td>2056292</td>
+      <td>17,18,6</td>
+      <td>11750</td>
+      <td>7913</td>
+      <td>149.5269</td>
+      <td>361366.4823</td>
+      <td>872314.9390</td>
+      <td>71.4464</td>
+      <td>38.4282</td>
+      <td>35.7871</td>
+    </tr>
+  </tbody>
+</table><h2>配对机制比较</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>control</th>
+      <th>variant</th>
+      <th>question</th>
+      <th>control_ratio</th>
+      <th>variant_ratio</th>
+      <th>change_percent</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>control288</td>
+      <td>control144</td>
+      <td>shorter input, identical starting origin</td>
+      <td>1.0403</td>
+      <td>1.0633</td>
+      <td>2.2103</td>
+    </tr>
+    <tr>
+      <td>control144</td>
+      <td>early144</td>
+      <td>earlier real labels with matched 144-step context</td>
+      <td>1.0633</td>
+      <td>1.0618</td>
+      <td>-0.1343</td>
+    </tr>
+    <tr>
+      <td>control96</td>
+      <td>early96</td>
+      <td>earlier real labels with matched 96-step context</td>
+      <td>1.0881</td>
+      <td>1.0889</td>
+      <td>0.0746</td>
+    </tr>
+    <tr>
+      <td>early144</td>
+      <td>early144_sqrt_pinball</td>
+      <td>square-root versus log1p targets</td>
+      <td>1.0618</td>
+      <td>1.0636</td>
+      <td>0.1630</td>
+    </tr>
+    <tr>
+      <td>early144</td>
+      <td>early144_asinh_pinball</td>
+      <td>asinh versus log1p targets</td>
+      <td>1.0618</td>
+      <td>1.0704</td>
+      <td>0.8121</td>
+    </tr>
+    <tr>
+      <td>early144</td>
+      <td>early144_full_targets</td>
+      <td>full-only versus partial observed labels</td>
+      <td>1.0618</td>
+      <td>1.0744</td>
+      <td>1.1854</td>
+    </tr>
+    <tr>
+      <td>early144</td>
+      <td>early144_metric25</td>
+      <td>raw metric auxiliary objective</td>
+      <td>1.0618</td>
+      <td>1.0589</td>
+      <td>-0.2800</td>
+    </tr>
+    <tr>
+      <td>control288</td>
+      <td>long_sqrt_pinball</td>
+      <td>square-root target with fixed 288-step context and pinball loss</td>
+      <td>1.0403</td>
+      <td>1.0422</td>
+      <td>0.1863</td>
+    </tr>
+    <tr>
+      <td>control288</td>
+      <td>long_asinh_pinball</td>
+      <td>asinh target with fixed 288-step context and pinball loss</td>
+      <td>1.0403</td>
+      <td>1.0474</td>
+      <td>0.6837</td>
+    </tr>
+    <tr>
+      <td>long_log_mse</td>
+      <td>sqrt288_mse</td>
+      <td>square-root target with fixed 288-step context and MSE</td>
+      <td>1.0644</td>
+      <td>1.1105</td>
+      <td>4.3305</td>
+    </tr>
+    <tr>
+      <td>long_log_mse</td>
+      <td>asinh288_mse</td>
+      <td>asinh target with fixed 288-step context and MSE</td>
+      <td>1.0644</td>
+      <td>1.1179</td>
+      <td>5.0235</td>
+    </tr>
+    <tr>
+      <td>control288</td>
+      <td>long_metric25</td>
+      <td>raw metric auxiliary with fixed 288-step context</td>
+      <td>1.0403</td>
+      <td>1.0438</td>
+      <td>0.3363</td>
+    </tr>
+  </tbody>
+</table><h2>训练样本利用</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>name</th>
+      <th>origin</th>
+      <th>lookback</th>
+      <th>early_windows</th>
+      <th>partial_targets</th>
+      <th>first_target_index</th>
+      <th>distinct_target_timestamps</th>
+      <th>window_origins</th>
+      <th>cell_windows</th>
+      <th>observed_labels_with_repeats</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>control288</td>
+      <td>720</td>
+      <td>288</td>
+      <td>False</td>
+      <td>True</td>
+      <td>288</td>
+      <td>432</td>
+      <td>144</td>
+      <td>31248</td>
+      <td>6041280</td>
+    </tr>
+    <tr>
+      <td>control288</td>
+      <td>864</td>
+      <td>288</td>
+      <td>False</td>
+      <td>True</td>
+      <td>288</td>
+      <td>576</td>
+      <td>192</td>
+      <td>41664</td>
+      <td>9051504</td>
+    </tr>
+    <tr>
+      <td>control288</td>
+      <td>1008</td>
+      <td>288</td>
+      <td>False</td>
+      <td>True</td>
+      <td>288</td>
+      <td>720</td>
+      <td>240</td>
+      <td>52080</td>
+      <td>12061728</td>
+    </tr>
+    <tr>
+      <td>control144</td>
+      <td>720</td>
+      <td>144</td>
+      <td>False</td>
+      <td>True</td>
+      <td>288</td>
+      <td>432</td>
+      <td>144</td>
+      <td>31248</td>
+      <td>6041280</td>
+    </tr>
+    <tr>
+      <td>control144</td>
+      <td>864</td>
+      <td>144</td>
+      <td>False</td>
+      <td>True</td>
+      <td>288</td>
+      <td>576</td>
+      <td>192</td>
+      <td>41664</td>
+      <td>9051504</td>
+    </tr>
+    <tr>
+      <td>control144</td>
+      <td>1008</td>
+      <td>144</td>
+      <td>False</td>
+      <td>True</td>
+      <td>288</td>
+      <td>720</td>
+      <td>240</td>
+      <td>52080</td>
+      <td>12061728</td>
+    </tr>
+    <tr>
+      <td>early144</td>
+      <td>720</td>
+      <td>144</td>
+      <td>True</td>
+      <td>True</td>
+      <td>144</td>
+      <td>576</td>
+      <td>192</td>
+      <td>41664</td>
+      <td>9051504</td>
+    </tr>
+    <tr>
+      <td>early144</td>
+      <td>864</td>
+      <td>144</td>
+      <td>True</td>
+      <td>True</td>
+      <td>144</td>
+      <td>720</td>
+      <td>240</td>
+      <td>52080</td>
+      <td>12061728</td>
+    </tr>
+    <tr>
+      <td>early144</td>
+      <td>1008</td>
+      <td>144</td>
+      <td>True</td>
+      <td>True</td>
+      <td>144</td>
+      <td>864</td>
+      <td>288</td>
+      <td>62496</td>
+      <td>15071952</td>
+    </tr>
+    <tr>
+      <td>control96</td>
+      <td>720</td>
+      <td>96</td>
+      <td>False</td>
+      <td>True</td>
+      <td>288</td>
+      <td>432</td>
+      <td>144</td>
+      <td>31248</td>
+      <td>6041280</td>
+    </tr>
+    <tr>
+      <td>control96</td>
+      <td>864</td>
+      <td>96</td>
+      <td>False</td>
+      <td>True</td>
+      <td>288</td>
+      <td>576</td>
+      <td>192</td>
+      <td>41664</td>
+      <td>9051504</td>
+    </tr>
+    <tr>
+      <td>control96</td>
+      <td>1008</td>
+      <td>96</td>
+      <td>False</td>
+      <td>True</td>
+      <td>288</td>
+      <td>720</td>
+      <td>240</td>
+      <td>52080</td>
+      <td>12061728</td>
+    </tr>
+    <tr>
+      <td>early96</td>
+      <td>720</td>
+      <td>96</td>
+      <td>True</td>
+      <td>True</td>
+      <td>96</td>
+      <td>624</td>
+      <td>208</td>
+      <td>45136</td>
+      <td>10054912</td>
+    </tr>
+    <tr>
+      <td>early96</td>
+      <td>864</td>
+      <td>96</td>
+      <td>True</td>
+      <td>True</td>
+      <td>96</td>
+      <td>768</td>
+      <td>256</td>
+      <td>55552</td>
+      <td>13065136</td>
+    </tr>
+    <tr>
+      <td>early96</td>
+      <td>1008</td>
+      <td>96</td>
+      <td>True</td>
+      <td>True</td>
+      <td>96</td>
+      <td>912</td>
+      <td>304</td>
+      <td>65968</td>
+      <td>16075360</td>
+    </tr>
+    <tr>
+      <td>early144_full_targets</td>
+      <td>720</td>
+      <td>144</td>
+      <td>True</td>
+      <td>False</td>
+      <td>144</td>
+      <td>574</td>
+      <td>96</td>
+      <td>20832</td>
+      <td>6020448</td>
+    </tr>
+    <tr>
+      <td>early144_full_targets</td>
+      <td>864</td>
+      <td>144</td>
+      <td>True</td>
+      <td>False</td>
+      <td>144</td>
+      <td>718</td>
+      <td>144</td>
+      <td>31248</td>
+      <td>9030672</td>
+    </tr>
+    <tr>
+      <td>early144_full_targets</td>
+      <td>1008</td>
+      <td>144</td>
+      <td>True</td>
+      <td>False</td>
+      <td>144</td>
+      <td>862</td>
+      <td>192</td>
+      <td>41664</td>
+      <td>12040896</td>
+    </tr>
+  </tbody>
+</table><p>窗口高度重叠，样本条数不代表同等数量的独立观测。新增窗口也改变每轮更新次数；配对结果反映这些因素的联合影响，不是孤立的数据量因果效应。</p><h2>成本</h2><p>本轮新增占用 0.933 GPU 小时，累计 2.266 小时。最终完整预测中位数 0.0847 秒，融合参考 2.3405 秒。预训练的历史成本未知。</p><h2>固定配置</h2><pre>[
+  {
+    &quot;backend&quot;: &quot;v4&quot;,
+    &quot;config&quot;: {
+      &quot;name&quot;: &quot;control288&quot;,
+      &quot;kind&quot;: &quot;lstm&quot;,
+      &quot;lookback&quot;: 288,
+      &quot;hidden&quot;: 256,
+      &quot;layers&quot;: 2,
+      &quot;patch&quot;: 12,
+      &quot;output_patch&quot;: 12,
+      &quot;attention&quot;: true,
+      &quot;revin&quot;: true,
+      &quot;decomposition&quot;: true,
+      &quot;spatial&quot;: true,
+      &quot;multiscale&quot;: true,
+      &quot;seasonal&quot;: false,
+      &quot;dropout&quot;: 0.1,
+      &quot;input_mask&quot;: 0.0,
+      &quot;loss&quot;: &quot;pinball&quot;,
+      &quot;lr&quot;: 5e-05,
+      &quot;weight_decay&quot;: 0.0001,
+      &quot;batch_size&quot;: 256,
+      &quot;precision&quot;: &quot;fp32&quot;,
+      &quot;seed&quot;: 42,
+      &quot;stride&quot;: 3,
+      &quot;partial_targets&quot;: true,
+      &quot;quantile&quot;: 0.4,
+      &quot;metric_weight&quot;: 0.0,
+      &quot;peak_weight&quot;: 0.0,
+      &quot;recency_weight&quot;: 0.0,
+      &quot;seasonal_context&quot;: false,
+      &quot;scale_weight&quot;: 0.0,
+      &quot;early_windows&quot;: false,
+      &quot;transform&quot;: &quot;log1p&quot;
+    },
+    &quot;epochs&quot;: 2
+  },
+  {
+    &quot;backend&quot;: &quot;v4&quot;,
+    &quot;config&quot;: {
+      &quot;name&quot;: &quot;control288&quot;,
+      &quot;kind&quot;: &quot;lstm&quot;,
+      &quot;lookback&quot;: 288,
+      &quot;hidden&quot;: 256,
+      &quot;layers&quot;: 2,
+      &quot;patch&quot;: 12,
+      &quot;output_patch&quot;: 12,
+      &quot;attention&quot;: true,
+      &quot;revin&quot;: true,
+      &quot;decomposition&quot;: true,
+      &quot;spatial&quot;: true,
+      &quot;multiscale&quot;: true,
+      &quot;seasonal&quot;: false,
+      &quot;dropout&quot;: 0.1,
+      &quot;input_mask&quot;: 0.0,
+      &quot;loss&quot;: &quot;pinball&quot;,
+      &quot;lr&quot;: 5e-05,
+      &quot;weight_decay&quot;: 0.0001,
+      &quot;batch_size&quot;: 256,
+      &quot;precision&quot;: &quot;fp32&quot;,
+      &quot;seed&quot;: 1903,
+      &quot;stride&quot;: 3,
+      &quot;partial_targets&quot;: true,
+      &quot;quantile&quot;: 0.4,
+      &quot;metric_weight&quot;: 0.0,
+      &quot;peak_weight&quot;: 0.0,
+      &quot;recency_weight&quot;: 0.0,
+      &quot;seasonal_context&quot;: false,
+      &quot;scale_weight&quot;: 0.0,
+      &quot;early_windows&quot;: false,
+      &quot;transform&quot;: &quot;log1p&quot;
+    },
+    &quot;epochs&quot;: 2
+  },
+  {
+    &quot;backend&quot;: &quot;v4&quot;,
+    &quot;config&quot;: {
+      &quot;name&quot;: &quot;control288&quot;,
+      &quot;kind&quot;: &quot;lstm&quot;,
+      &quot;lookback&quot;: 288,
+      &quot;hidden&quot;: 256,
+      &quot;layers&quot;: 2,
+      &quot;patch&quot;: 12,
+      &quot;output_patch&quot;: 12,
+      &quot;attention&quot;: true,
+      &quot;revin&quot;: true,
+      &quot;decomposition&quot;: true,
+      &quot;spatial&quot;: true,
+      &quot;multiscale&quot;: true,
+      &quot;seasonal&quot;: false,
+      &quot;dropout&quot;: 0.1,
+      &quot;input_mask&quot;: 0.0,
+      &quot;loss&quot;: &quot;pinball&quot;,
+      &quot;lr&quot;: 5e-05,
+      &quot;weight_decay&quot;: 0.0001,
+      &quot;batch_size&quot;: 256,
+      &quot;precision&quot;: &quot;fp32&quot;,
+      &quot;seed&quot;: 2026,
+      &quot;stride&quot;: 3,
+      &quot;partial_targets&quot;: true,
+      &quot;quantile&quot;: 0.4,
+      &quot;metric_weight&quot;: 0.0,
+      &quot;peak_weight&quot;: 0.0,
+      &quot;recency_weight&quot;: 0.0,
+      &quot;seasonal_context&quot;: false,
+      &quot;scale_weight&quot;: 0.0,
+      &quot;early_windows&quot;: false,
+      &quot;transform&quot;: &quot;log1p&quot;
+    },
+    &quot;epochs&quot;: 2
+  },
+  {
+    &quot;backend&quot;: &quot;v4&quot;,
+    &quot;config&quot;: {
+      &quot;name&quot;: &quot;long_sqrt_pinball&quot;,
+      &quot;kind&quot;: &quot;lstm&quot;,
+      &quot;lookback&quot;: 288,
+      &quot;hidden&quot;: 256,
+      &quot;layers&quot;: 2,
+      &quot;patch&quot;: 12,
+      &quot;output_patch&quot;: 12,
+      &quot;attention&quot;: true,
+      &quot;revin&quot;: true,
+      &quot;decomposition&quot;: true,
+      &quot;spatial&quot;: true,
+      &quot;multiscale&quot;: true,
+      &quot;seasonal&quot;: false,
+      &quot;dropout&quot;: 0.1,
+      &quot;input_mask&quot;: 0.0,
+      &quot;loss&quot;: &quot;pinball&quot;,
+      &quot;lr&quot;: 5e-05,
+      &quot;weight_decay&quot;: 0.0001,
+      &quot;batch_size&quot;: 256,
+      &quot;precision&quot;: &quot;fp32&quot;,
+      &quot;seed&quot;: 42,
+      &quot;stride&quot;: 3,
+      &quot;partial_targets&quot;: true,
+      &quot;quantile&quot;: 0.4,
+      &quot;metric_weight&quot;: 0.0,
+      &quot;peak_weight&quot;: 0.0,
+      &quot;recency_weight&quot;: 0.0,
+      &quot;seasonal_context&quot;: false,
+      &quot;scale_weight&quot;: 0.0,
+      &quot;early_windows&quot;: false,
+      &quot;transform&quot;: &quot;sqrt&quot;
+    },
+    &quot;epochs&quot;: 3
+  },
+  {
+    &quot;backend&quot;: &quot;v4&quot;,
+    &quot;config&quot;: {
+      &quot;name&quot;: &quot;long_sqrt_pinball&quot;,
+      &quot;kind&quot;: &quot;lstm&quot;,
+      &quot;lookback&quot;: 288,
+      &quot;hidden&quot;: 256,
+      &quot;layers&quot;: 2,
+      &quot;patch&quot;: 12,
+      &quot;output_patch&quot;: 12,
+      &quot;attention&quot;: true,
+      &quot;revin&quot;: true,
+      &quot;decomposition&quot;: true,
+      &quot;spatial&quot;: true,
+      &quot;multiscale&quot;: true,
+      &quot;seasonal&quot;: false,
+      &quot;dropout&quot;: 0.1,
+      &quot;input_mask&quot;: 0.0,
+      &quot;loss&quot;: &quot;pinball&quot;,
+      &quot;lr&quot;: 5e-05,
+      &quot;weight_decay&quot;: 0.0001,
+      &quot;batch_size&quot;: 256,
+      &quot;precision&quot;: &quot;fp32&quot;,
+      &quot;seed&quot;: 1903,
+      &quot;stride&quot;: 3,
+      &quot;partial_targets&quot;: true,
+      &quot;quantile&quot;: 0.4,
+      &quot;metric_weight&quot;: 0.0,
+      &quot;peak_weight&quot;: 0.0,
+      &quot;recency_weight&quot;: 0.0,
+      &quot;seasonal_context&quot;: false,
+      &quot;scale_weight&quot;: 0.0,
+      &quot;early_windows&quot;: false,
+      &quot;transform&quot;: &quot;sqrt&quot;
+    },
+    &quot;epochs&quot;: 3
+  },
+  {
+    &quot;backend&quot;: &quot;v4&quot;,
+    &quot;config&quot;: {
+      &quot;name&quot;: &quot;long_sqrt_pinball&quot;,
+      &quot;kind&quot;: &quot;lstm&quot;,
+      &quot;lookback&quot;: 288,
+      &quot;hidden&quot;: 256,
+      &quot;layers&quot;: 2,
+      &quot;patch&quot;: 12,
+      &quot;output_patch&quot;: 12,
+      &quot;attention&quot;: true,
+      &quot;revin&quot;: true,
+      &quot;decomposition&quot;: true,
+      &quot;spatial&quot;: true,
+      &quot;multiscale&quot;: true,
+      &quot;seasonal&quot;: false,
+      &quot;dropout&quot;: 0.1,
+      &quot;input_mask&quot;: 0.0,
+      &quot;loss&quot;: &quot;pinball&quot;,
+      &quot;lr&quot;: 5e-05,
+      &quot;weight_decay&quot;: 0.0001,
+      &quot;batch_size&quot;: 256,
+      &quot;precision&quot;: &quot;fp32&quot;,
+      &quot;seed&quot;: 2026,
+      &quot;stride&quot;: 3,
+      &quot;partial_targets&quot;: true,
+      &quot;quantile&quot;: 0.4,
+      &quot;metric_weight&quot;: 0.0,
+      &quot;peak_weight&quot;: 0.0,
+      &quot;recency_weight&quot;: 0.0,
+      &quot;seasonal_context&quot;: false,
+      &quot;scale_weight&quot;: 0.0,
+      &quot;early_windows&quot;: false,
+      &quot;transform&quot;: &quot;sqrt&quot;
+    },
+    &quot;epochs&quot;: 3
+  }
+]</pre><img src="learning_curves.png"><img src="forecast_examples.png"><p>保留旧候选；未自动提交比赛。真正泛化结论仍需官方隐藏测试集验证。</p>

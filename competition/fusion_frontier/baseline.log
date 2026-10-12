@@ -1,0 +1,33 @@
+Loading weights:   0%|          | 0/170 [00:00<?, ?it/s]Loading weights: 100%|██████████| 170/170 [00:00<00:00, 1931.26it/s]
+/root/aie1903_lstm_20261012/.venv/lib/python3.12/site-packages/chronos/chronos2/pipeline.py:185: UserWarning: `peft` is required for `finetune_mode='lora'`. Please install it with `pip install peft`. Falling back to `finetune_mode='full'`.
+  warnings.warn(
+Traceback (most recent call last):
+  File "/root/aie1903_fusion_frontier_20261012/baseline_extension.py", line 124, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/root/aie1903_fusion_frontier_20261012/baseline_extension.py", line 70, in main
+    tuned=model.fit(inputs=inputs,prediction_length=289,finetune_mode='lora',
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/aie1903_lstm_20261012/.venv/lib/python3.12/site-packages/chronos/chronos2/pipeline.py", line 354, in fit
+    trainer.train()
+  File "/root/aie1903_lstm_20261012/.venv/lib/python3.12/site-packages/transformers/trainer.py", line 1562, in train
+    return inner_training_loop(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/root/aie1903_lstm_20261012/.venv/lib/python3.12/site-packages/transformers/trainer.py", line 1639, in _inner_training_loop
+    self.control = self.callback_handler.on_train_begin(args, self.state, self.control)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/aie1903_lstm_20261012/.venv/lib/python3.12/site-packages/transformers/trainer_callback.py", line 492, in on_train_begin
+    return self.call_event("on_train_begin", args, state, control, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/aie1903_lstm_20261012/.venv/lib/python3.12/site-packages/transformers/trainer_callback.py", line 545, in call_event
+    result = getattr(callback, event)(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/aie1903_fusion_frontier_20261012/baseline_extension.py", line 62, in on_train_begin
+    assert params and all('lora_' in n for n in params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+Traceback (most recent call last):
+  File "/root/aie1903_fusion_frontier_20261012/run_baselines.py", line 11, in <module>
+    if p.returncode:raise RuntimeError((o,mode,p.returncode))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: (720, 'fit', 1)

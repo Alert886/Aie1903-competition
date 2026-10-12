@@ -1,0 +1,20 @@
+{
+  "experiment_id": "distribution_action_v1",
+  "seed": 20260924,
+  "candidate_count": 1,
+  "purpose": "New mechanism after the closed P1 round; not a retry of the four rejected mechanisms",
+  "quantile_levels": [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9],
+  "distribution": "Mean of Chronos/base and TimesFM/base quantile functions, with the existing shared clock correction. This is a quantile barycenter, not an independent mixture.",
+  "quadrature": "Midpoint boundaries between supplied levels, outer boundaries 0 and 1; constant tails at extreme supplied quantiles",
+  "objective": "Sum of normalized expected MAE, MAPE, M3, M6 plus a first-order RMSE surrogate E[(a-Y)^2]/(2*historical_RMSE^2). Historical mask prevalences and scales use only matured earlier forecast labels.",
+  "minimum_sample_value": 1.0,
+  "bisection_steps": 40,
+  "action_clip_relative_to_base": [0.5, 1.5],
+  "final_weight": 0.25,
+  "tune_origin": 576,
+  "confirm_origin": 864,
+  "audit_origin": 1152,
+  "gate": "common.accept_candidate unchanged",
+  "stop_policy": "If tune fails, close this experiment without confirmation; if confirm fails, no audit and no second candidate.",
+  "adoption": "Research outputs only. Never overwrite the current candidate or submit to a leaderboard."
+}

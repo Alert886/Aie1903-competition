@@ -1,0 +1,426 @@
+[
+  {
+    "config": {
+      "name": "long_sqrt_pinball",
+      "kind": "lstm",
+      "lookback": 288,
+      "hidden": 256,
+      "layers": 2,
+      "patch": 12,
+      "output_patch": 12,
+      "attention": true,
+      "revin": true,
+      "decomposition": true,
+      "spatial": true,
+      "multiscale": true,
+      "seasonal": false,
+      "dropout": 0.1,
+      "input_mask": 0.0,
+      "loss": "pinball",
+      "lr": 5e-05,
+      "weight_decay": 0.0001,
+      "batch_size": 256,
+      "precision": "fp32",
+      "seed": 42,
+      "stride": 3,
+      "partial_targets": true,
+      "quantile": 0.4,
+      "metric_weight": 0.0,
+      "peak_weight": 0.0,
+      "recency_weight": 0.0,
+      "seasonal_context": false,
+      "scale_weight": 0.0,
+      "early_windows": false,
+      "transform": "sqrt"
+    },
+    "id": "long_sqrt_pinball_63a1cc5045",
+    "folds": [
+      {
+        "origin": 720,
+        "directory": "/root/aie1903_lstm_round4_20261012/runs/phase2/search/long_sqrt_pinball_63a1cc5045/720",
+        "scores": {
+          "MAE": 351867.1671021709,
+          "RMSE": 913153.0614365989,
+          "MAPE": 51.21069171182596,
+          "M3": 37.25555506780876,
+          "M3_n": 39109,
+          "M6": 36.354023273347615,
+          "M6_n": 16690
+        },
+        "best_epoch": 3,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.0239896522957703,
+          "worst_ratio": 1.0849220799592187,
+          "wins": 1,
+          "passes": false
+        }
+      },
+      {
+        "origin": 864,
+        "directory": "/root/aie1903_lstm_round4_20261012/runs/phase2/search/long_sqrt_pinball_63a1cc5045/864",
+        "scores": {
+          "MAE": 350467.0313147146,
+          "RMSE": 857737.7418708357,
+          "MAPE": 47.23029543121612,
+          "M3": 36.498755353301156,
+          "M3_n": 39424,
+          "M6": 36.6493528648187,
+          "M6_n": 16993
+        },
+        "best_epoch": 2,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.0769318357380921,
+          "worst_ratio": 1.130090200008868,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 1008,
+        "directory": "/root/aie1903_lstm_round4_20261012/runs/phase2/search/long_sqrt_pinball_63a1cc5045/1008",
+        "scores": {
+          "MAE": 343931.11191665777,
+          "RMSE": 837825.5574121021,
+          "MAPE": 52.10786340910462,
+          "M3": 36.18724801603088,
+          "M3_n": 39316,
+          "M6": 35.8447835941418,
+          "M6_n": 17181
+        },
+        "best_epoch": 3,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.025667418524875,
+          "worst_ratio": 1.0634987305292793,
+          "wins": 1,
+          "passes": false
+        }
+      }
+    ],
+    "rank_key": [
+      1.042196302186246,
+      1.130090200008868,
+      2059364
+    ]
+  },
+  {
+    "config": {
+      "name": "long_metric25",
+      "kind": "lstm",
+      "lookback": 288,
+      "hidden": 256,
+      "layers": 2,
+      "patch": 12,
+      "output_patch": 12,
+      "attention": true,
+      "revin": true,
+      "decomposition": true,
+      "spatial": true,
+      "multiscale": true,
+      "seasonal": false,
+      "dropout": 0.1,
+      "input_mask": 0.0,
+      "loss": "pinball",
+      "lr": 5e-05,
+      "weight_decay": 0.0001,
+      "batch_size": 256,
+      "precision": "fp32",
+      "seed": 42,
+      "stride": 3,
+      "partial_targets": true,
+      "quantile": 0.4,
+      "metric_weight": 0.25,
+      "peak_weight": 0.0,
+      "recency_weight": 0.0,
+      "seasonal_context": false,
+      "scale_weight": 0.0,
+      "early_windows": false,
+      "transform": "log1p"
+    },
+    "id": "long_metric25_a4064b9fc4",
+    "folds": [
+      {
+        "origin": 720,
+        "directory": "/root/aie1903_lstm_round4_20261012/runs/phase2/search/long_metric25_a4064b9fc4/720",
+        "scores": {
+          "MAE": 354627.61689803435,
+          "RMSE": 923103.7206278307,
+          "MAPE": 51.630152517357885,
+          "M3": 37.44282902014652,
+          "M3_n": 39109,
+          "M6": 36.71639988124233,
+          "M6_n": 16690
+        },
+        "best_epoch": 2,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.0326345303290576,
+          "worst_ratio": 1.0957365744158456,
+          "wins": 1,
+          "passes": false
+        }
+      },
+      {
+        "origin": 864,
+        "directory": "/root/aie1903_lstm_round4_20261012/runs/phase2/search/long_metric25_a4064b9fc4/864",
+        "scores": {
+          "MAE": 346308.49404782115,
+          "RMSE": 851232.8957613928,
+          "MAPE": 49.718755309773684,
+          "M3": 36.49193838926787,
+          "M3_n": 39424,
+          "M6": 35.71081673530273,
+          "M6_n": 16993
+        },
+        "best_epoch": 2,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.0777197079693406,
+          "worst_ratio": 1.1215199080862885,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 1008,
+        "directory": "/root/aie1903_lstm_round4_20261012/runs/phase2/search/long_metric25_a4064b9fc4/1008",
+        "scores": {
+          "MAE": 350394.28760370106,
+          "RMSE": 856203.4614113515,
+          "MAPE": 46.840778176259086,
+          "M3": 35.84689577093563,
+          "M3_n": 39316,
+          "M6": 37.22262592571828,
+          "M6_n": 17181
+        },
+        "best_epoch": 1,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.0209149779731985,
+          "worst_ratio": 1.1043786975306862,
+          "wins": 2,
+          "passes": false
+        }
+      }
+    ],
+    "rank_key": [
+      1.0437564054238655,
+      1.1215199080862885,
+      2059364
+    ]
+  },
+  {
+    "config": {
+      "name": "long_asinh_pinball",
+      "kind": "lstm",
+      "lookback": 288,
+      "hidden": 256,
+      "layers": 2,
+      "patch": 12,
+      "output_patch": 12,
+      "attention": true,
+      "revin": true,
+      "decomposition": true,
+      "spatial": true,
+      "multiscale": true,
+      "seasonal": false,
+      "dropout": 0.1,
+      "input_mask": 0.0,
+      "loss": "pinball",
+      "lr": 5e-05,
+      "weight_decay": 0.0001,
+      "batch_size": 256,
+      "precision": "fp32",
+      "seed": 42,
+      "stride": 3,
+      "partial_targets": true,
+      "quantile": 0.4,
+      "metric_weight": 0.0,
+      "peak_weight": 0.0,
+      "recency_weight": 0.0,
+      "seasonal_context": false,
+      "scale_weight": 0.0,
+      "early_windows": false,
+      "transform": "asinh"
+    },
+    "id": "long_asinh_pinball_0183b45bfb",
+    "folds": [
+      {
+        "origin": 720,
+        "directory": "/root/aie1903_lstm_round4_20261012/runs/phase2/search/long_asinh_pinball_0183b45bfb/720",
+        "scores": {
+          "MAE": 350892.0456152573,
+          "RMSE": 910130.7966229311,
+          "MAPE": 52.676652669527755,
+          "M3": 37.270774397154604,
+          "M3_n": 39109,
+          "M6": 36.11502418558384,
+          "M6_n": 16690
+        },
+        "best_epoch": 3,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.0264563000711107,
+          "worst_ratio": 1.0791361033792146,
+          "wins": 1,
+          "passes": false
+        }
+      },
+      {
+        "origin": 864,
+        "directory": "/root/aie1903_lstm_round4_20261012/runs/phase2/search/long_asinh_pinball_0183b45bfb/864",
+        "scores": {
+          "MAE": 351101.1314046422,
+          "RMSE": 858330.53298946,
+          "MAPE": 51.461961027504785,
+          "M3": 36.67442721628035,
+          "M3_n": 39424,
+          "M6": 36.469912144388715,
+          "M6_n": 16993
+        },
+        "best_epoch": 2,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.0957289477882548,
+          "worst_ratio": 1.1308712166309751,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 1008,
+        "directory": "/root/aie1903_lstm_round4_20261012/runs/phase2/search/long_asinh_pinball_0183b45bfb/1008",
+        "scores": {
+          "MAE": 344025.64641012833,
+          "RMSE": 824430.1275906102,
+          "MAPE": 50.849806594292566,
+          "M3": 35.7371712902727,
+          "M3_n": 39316,
+          "M6": 36.63493229579645,
+          "M6_n": 17181
+        },
+        "best_epoch": 2,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.0199269124119312,
+          "worst_ratio": 1.0869420898379518,
+          "wins": 2,
+          "passes": false
+        }
+      }
+    ],
+    "rank_key": [
+      1.0473707200904323,
+      1.1308712166309751,
+      2059364
+    ]
+  },
+  {
+    "config": {
+      "name": "long_log_mse",
+      "kind": "lstm",
+      "lookback": 288,
+      "hidden": 256,
+      "layers": 2,
+      "patch": 12,
+      "output_patch": 12,
+      "attention": true,
+      "revin": true,
+      "decomposition": true,
+      "spatial": true,
+      "multiscale": true,
+      "seasonal": false,
+      "dropout": 0.1,
+      "input_mask": 0.0,
+      "loss": "log_mse",
+      "lr": 5e-05,
+      "weight_decay": 0.0001,
+      "batch_size": 256,
+      "precision": "fp32",
+      "seed": 42,
+      "stride": 3,
+      "partial_targets": true,
+      "quantile": 0.4,
+      "metric_weight": 0.0,
+      "peak_weight": 0.0,
+      "recency_weight": 0.0,
+      "seasonal_context": false,
+      "scale_weight": 0.0,
+      "early_windows": false,
+      "transform": "log1p"
+    },
+    "id": "long_log_mse_c51bf146aa",
+    "folds": [
+      {
+        "origin": 720,
+        "directory": "/root/aie1903_lstm_round4_20261012/runs/phase2/search/long_log_mse_c51bf146aa/720",
+        "scores": {
+          "MAE": 351376.2791290232,
+          "RMSE": 908806.1852868574,
+          "MAPE": 58.73537743262948,
+          "M3": 38.31537172964906,
+          "M3_n": 39109,
+          "M6": 34.851593060475174,
+          "M6_n": 16690
+        },
+        "best_epoch": 2,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.045682367824332,
+          "worst_ratio": 1.0775655204245376,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 864,
+        "directory": "/root/aie1903_lstm_round4_20261012/runs/phase2/search/long_log_mse_c51bf146aa/864",
+        "scores": {
+          "MAE": 349550.665601016,
+          "RMSE": 837374.0000197748,
+          "MAPE": 60.1965756351329,
+          "M3": 38.67555813576652,
+          "M3_n": 39424,
+          "M6": 33.80090686635007,
+          "M6_n": 16993
+        },
+        "best_epoch": 3,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.1224009110895306,
+          "worst_ratio": 1.3031304099808592,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 1008,
+        "directory": "/root/aie1903_lstm_round4_20261012/runs/phase2/search/long_log_mse_c51bf146aa/1008",
+        "scores": {
+          "MAE": 339938.31929179496,
+          "RMSE": 783264.0526880922,
+          "MAPE": 56.13957951439028,
+          "M3": 37.034066634611335,
+          "M3_n": 39316,
+          "M6": 35.14884909376117,
+          "M6_n": 17181
+        },
+        "best_epoch": 2,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.0252631067871971,
+          "worst_ratio": 1.042850664521502,
+          "wins": 1,
+          "passes": false
+        }
+      }
+    ],
+    "rank_key": [
+      1.0644487952336867,
+      1.3031304099808592,
+      2059364
+    ]
+  }
+]

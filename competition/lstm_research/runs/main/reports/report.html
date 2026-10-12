@@ -1,0 +1,559 @@
+<!doctype html><meta charset="utf-8"><style>body{font:16px system-ui;max-width:1200px;margin:40px auto;color:#172033}table{border-collapse:collapse;font-size:13px}td,th{padding:8px;border:1px solid #ddd}pre{background:#f3f5f8;padding:16px}img{max-width:100%}</style><h1>从零训练循环模型：实验结果</h1><p>未满足预先登记的整体胜出条件。历史检验相对误差均值 1.0801，五项中 0 项改善。内部相对分数不是官方综合分。</p><h2>冻结方案</h2><pre>{
+  &quot;backend&quot;: &quot;v2&quot;,
+  &quot;mode&quot;: &quot;seed_mean&quot;,
+  &quot;members&quot;: [
+    {
+      &quot;backend&quot;: &quot;v2&quot;,
+      &quot;config&quot;: {
+        &quot;name&quot;: &quot;refine_loss_pinball&quot;,
+        &quot;kind&quot;: &quot;lstm&quot;,
+        &quot;lookback&quot;: 288,
+        &quot;hidden&quot;: 256,
+        &quot;layers&quot;: 2,
+        &quot;patch&quot;: 12,
+        &quot;output_patch&quot;: 12,
+        &quot;attention&quot;: true,
+        &quot;revin&quot;: true,
+        &quot;decomposition&quot;: true,
+        &quot;spatial&quot;: true,
+        &quot;multiscale&quot;: true,
+        &quot;seasonal&quot;: false,
+        &quot;dropout&quot;: 0.1,
+        &quot;input_mask&quot;: 0.0,
+        &quot;loss&quot;: &quot;pinball&quot;,
+        &quot;lr&quot;: 0.0003,
+        &quot;weight_decay&quot;: 0.0001,
+        &quot;batch_size&quot;: 256,
+        &quot;precision&quot;: &quot;fp32&quot;,
+        &quot;seed&quot;: 42
+      },
+      &quot;epochs&quot;: 3
+    },
+    {
+      &quot;backend&quot;: &quot;v2&quot;,
+      &quot;config&quot;: {
+        &quot;name&quot;: &quot;refine_loss_pinball&quot;,
+        &quot;kind&quot;: &quot;lstm&quot;,
+        &quot;lookback&quot;: 288,
+        &quot;hidden&quot;: 256,
+        &quot;layers&quot;: 2,
+        &quot;patch&quot;: 12,
+        &quot;output_patch&quot;: 12,
+        &quot;attention&quot;: true,
+        &quot;revin&quot;: true,
+        &quot;decomposition&quot;: true,
+        &quot;spatial&quot;: true,
+        &quot;multiscale&quot;: true,
+        &quot;seasonal&quot;: false,
+        &quot;dropout&quot;: 0.1,
+        &quot;input_mask&quot;: 0.0,
+        &quot;loss&quot;: &quot;pinball&quot;,
+        &quot;lr&quot;: 0.0003,
+        &quot;weight_decay&quot;: 0.0001,
+        &quot;batch_size&quot;: 256,
+        &quot;precision&quot;: &quot;fp32&quot;,
+        &quot;seed&quot;: 1903
+      },
+      &quot;epochs&quot;: 3
+    },
+    {
+      &quot;backend&quot;: &quot;v2&quot;,
+      &quot;config&quot;: {
+        &quot;name&quot;: &quot;refine_loss_pinball&quot;,
+        &quot;kind&quot;: &quot;lstm&quot;,
+        &quot;lookback&quot;: 288,
+        &quot;hidden&quot;: 256,
+        &quot;layers&quot;: 2,
+        &quot;patch&quot;: 12,
+        &quot;output_patch&quot;: 12,
+        &quot;attention&quot;: true,
+        &quot;revin&quot;: true,
+        &quot;decomposition&quot;: true,
+        &quot;spatial&quot;: true,
+        &quot;multiscale&quot;: true,
+        &quot;seasonal&quot;: false,
+        &quot;dropout&quot;: 0.1,
+        &quot;input_mask&quot;: 0.0,
+        &quot;loss&quot;: &quot;pinball&quot;,
+        &quot;lr&quot;: 0.0003,
+        &quot;weight_decay&quot;: 0.0001,
+        &quot;batch_size&quot;: 256,
+        &quot;precision&quot;: &quot;fp32&quot;,
+        &quot;seed&quot;: 2026
+      },
+      &quot;epochs&quot;: 3
+    }
+  ]
+}</pre><h2>最终历史检验</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>model</th>
+      <th>MAE</th>
+      <th>RMSE</th>
+      <th>MAPE</th>
+      <th>M3</th>
+      <th>M6</th>
+      <th>relative_mean</th>
+      <th>worst_ratio</th>
+      <th>wins</th>
+      <th>passes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Seasonal naive</td>
+      <td>429300.1647</td>
+      <td>978939.7643</td>
+      <td>242.2848</td>
+      <td>51.7946</td>
+      <td>42.9215</td>
+      <td>2.1385</td>
+      <td>5.2054</td>
+      <td>0</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <td>Same-clock geometric mean</td>
+      <td>358295.1167</td>
+      <td>854325.0936</td>
+      <td>56.1670</td>
+      <td>38.1673</td>
+      <td>35.8441</td>
+      <td>1.1380</td>
+      <td>1.2067</td>
+      <td>0</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <td>Chronos-2</td>
+      <td>307488.1217</td>
+      <td>733311.6770</td>
+      <td>49.9796</td>
+      <td>34.3620</td>
+      <td>33.8994</td>
+      <td>1.0123</td>
+      <td>1.0738</td>
+      <td>3</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <td>TimesFM-3</td>
+      <td>314288.6437</td>
+      <td>758063.3084</td>
+      <td>45.8706</td>
+      <td>34.4794</td>
+      <td>34.4009</td>
+      <td>1.0094</td>
+      <td>1.0226</td>
+      <td>1</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <td>Equal fusion before correction</td>
+      <td>309168.7140</td>
+      <td>741111.6510</td>
+      <td>47.3674</td>
+      <td>34.2274</td>
+      <td>33.9940</td>
+      <td>1.0040</td>
+      <td>1.0177</td>
+      <td>2</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <td>Fusion with clock correction</td>
+      <td>308756.6743</td>
+      <td>741319.3308</td>
+      <td>46.5445</td>
+      <td>34.4479</td>
+      <td>33.7317</td>
+      <td>1.0000</td>
+      <td>1.0000</td>
+      <td>0</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <td>Frozen scratch recurrent model</td>
+      <td>345325.3445</td>
+      <td>843570.9478</td>
+      <td>47.8257</td>
+      <td>35.7392</td>
+      <td>36.4071</td>
+      <td>1.0801</td>
+      <td>1.1379</td>
+      <td>0</td>
+      <td>False</td>
+    </tr>
+  </tbody>
+</table><img src="audit_ratios.png"><h2>容量与开发折表现</h2><img src="capacity_vs_error.png"><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>backend</th>
+      <th>id</th>
+      <th>name</th>
+      <th>kind</th>
+      <th>parameters</th>
+      <th>relative_mean</th>
+      <th>MAE</th>
+      <th>RMSE</th>
+      <th>MAPE</th>
+      <th>M3</th>
+      <th>M6</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>v2</td>
+      <td>refine_loss_pinball_929236e000</td>
+      <td>refine_loss_pinball</td>
+      <td>lstm</td>
+      <td>2059364</td>
+      <td>1.0461</td>
+      <td>352944.1731</td>
+      <td>872684.6813</td>
+      <td>48.7161</td>
+      <td>37.1573</td>
+      <td>36.7805</td>
+    </tr>
+    <tr>
+      <td>v2</td>
+      <td>refine_lr_0.0001_ec6b2cd8ec</td>
+      <td>refine_lr_0.0001</td>
+      <td>lstm</td>
+      <td>2059364</td>
+      <td>1.0688</td>
+      <td>350648.4023</td>
+      <td>848364.3778</td>
+      <td>56.9211</td>
+      <td>38.2009</td>
+      <td>35.5981</td>
+    </tr>
+    <tr>
+      <td>v2</td>
+      <td>refine_loss_balanced_a8b961632c</td>
+      <td>refine_loss_balanced</td>
+      <td>lstm</td>
+      <td>2059364</td>
+      <td>1.0703</td>
+      <td>357984.4115</td>
+      <td>888811.4929</td>
+      <td>52.4747</td>
+      <td>38.4705</td>
+      <td>36.0505</td>
+    </tr>
+    <tr>
+      <td>v2</td>
+      <td>refine_loss_huber_93142788e4</td>
+      <td>refine_loss_huber</td>
+      <td>lstm</td>
+      <td>2059364</td>
+      <td>1.0736</td>
+      <td>350742.0090</td>
+      <td>842464.1858</td>
+      <td>57.5270</td>
+      <td>38.8105</td>
+      <td>35.4020</td>
+    </tr>
+    <tr>
+      <td>v2</td>
+      <td>refine_loss_frequency_2952099c98</td>
+      <td>refine_loss_frequency</td>
+      <td>lstm</td>
+      <td>2059364</td>
+      <td>1.0775</td>
+      <td>350945.5945</td>
+      <td>842605.1082</td>
+      <td>58.3750</td>
+      <td>39.0458</td>
+      <td>35.3694</td>
+    </tr>
+    <tr>
+      <td>v2</td>
+      <td>without_seasonal_3fa53c4df9</td>
+      <td>without_seasonal</td>
+      <td>lstm</td>
+      <td>2059364</td>
+      <td>1.0808</td>
+      <td>351841.4760</td>
+      <td>843986.1768</td>
+      <td>58.3810</td>
+      <td>39.3432</td>
+      <td>35.4612</td>
+    </tr>
+    <tr>
+      <td>v2</td>
+      <td>refine_lr_0.001_c8146c0771</td>
+      <td>refine_lr_0.001</td>
+      <td>lstm</td>
+      <td>2059364</td>
+      <td>1.0830</td>
+      <td>356546.2037</td>
+      <td>871850.8932</td>
+      <td>56.8337</td>
+      <td>38.0931</td>
+      <td>36.4638</td>
+    </tr>
+    <tr>
+      <td>v2</td>
+      <td>loss_pinball_7a2245cfc4</td>
+      <td>loss_pinball</td>
+      <td>lstm</td>
+      <td>2059364</td>
+      <td>1.1333</td>
+      <td>375127.6034</td>
+      <td>911629.7161</td>
+      <td>57.7193</td>
+      <td>40.5078</td>
+      <td>38.5833</td>
+    </tr>
+    <tr>
+      <td>v1</td>
+      <td>basic_9e68bbebf0</td>
+      <td>basic</td>
+      <td>basic</td>
+      <td>69217</td>
+      <td>1.1358</td>
+      <td>368226.8567</td>
+      <td>934540.8044</td>
+      <td>63.1853</td>
+      <td>39.0507</td>
+      <td>36.5651</td>
+    </tr>
+    <tr>
+      <td>v2</td>
+      <td>without_attention_ae6220857a</td>
+      <td>without_attention</td>
+      <td>lstm</td>
+      <td>1930361</td>
+      <td>1.1388</td>
+      <td>373353.2119</td>
+      <td>898267.3946</td>
+      <td>61.0410</td>
+      <td>41.4942</td>
+      <td>37.2954</td>
+    </tr>
+    <tr>
+      <td>v2</td>
+      <td>loss_balanced_0cd54c42d5</td>
+      <td>loss_balanced</td>
+      <td>lstm</td>
+      <td>2059364</td>
+      <td>1.1413</td>
+      <td>379244.8876</td>
+      <td>935197.9674</td>
+      <td>55.9282</td>
+      <td>41.6825</td>
+      <td>38.5892</td>
+    </tr>
+    <tr>
+      <td>v1</td>
+      <td>basic_ec09f7028e</td>
+      <td>basic</td>
+      <td>basic</td>
+      <td>236449</td>
+      <td>1.1436</td>
+      <td>368524.8591</td>
+      <td>943050.7816</td>
+      <td>64.5690</td>
+      <td>39.1238</td>
+      <td>36.4361</td>
+    </tr>
+    <tr>
+      <td>v1</td>
+      <td>enhanced_9ce0c4c627</td>
+      <td>enhanced</td>
+      <td>enhanced</td>
+      <td>79881</td>
+      <td>1.1520</td>
+      <td>373554.0935</td>
+      <td>902584.4351</td>
+      <td>63.5437</td>
+      <td>42.0047</td>
+      <td>37.1757</td>
+    </tr>
+    <tr>
+      <td>v2</td>
+      <td>patch_mixer_control_3edb98e573</td>
+      <td>patch_mixer_control</td>
+      <td>mixer</td>
+      <td>1009092</td>
+      <td>1.1520</td>
+      <td>373114.8332</td>
+      <td>908710.5134</td>
+      <td>63.3582</td>
+      <td>41.7644</td>
+      <td>37.1716</td>
+    </tr>
+    <tr>
+      <td>v2</td>
+      <td>large_raw_256_55c64ab068</td>
+      <td>large_raw_256</td>
+      <td>lstm</td>
+      <td>1908401</td>
+      <td>1.1524</td>
+      <td>373059.8059</td>
+      <td>900185.9808</td>
+      <td>63.9747</td>
+      <td>41.9324</td>
+      <td>37.0135</td>
+    </tr>
+    <tr>
+      <td>v1</td>
+      <td>enhanced_100cbc92f2</td>
+      <td>enhanced</td>
+      <td>enhanced</td>
+      <td>79881</td>
+      <td>1.1547</td>
+      <td>371967.6937</td>
+      <td>906749.8847</td>
+      <td>65.0494</td>
+      <td>41.5749</td>
+      <td>36.9473</td>
+    </tr>
+    <tr>
+      <td>v2</td>
+      <td>patch_direct_570170dcd5</td>
+      <td>patch_direct</td>
+      <td>lstm</td>
+      <td>1888689</td>
+      <td>1.1559</td>
+      <td>373519.1411</td>
+      <td>909905.0352</td>
+      <td>63.9914</td>
+      <td>41.9012</td>
+      <td>37.1790</td>
+    </tr>
+    <tr>
+      <td>v1</td>
+      <td>enhanced_f8b056ed5d</td>
+      <td>enhanced</td>
+      <td>enhanced</td>
+      <td>79881</td>
+      <td>1.1562</td>
+      <td>372135.7161</td>
+      <td>910111.2106</td>
+      <td>65.1988</td>
+      <td>41.6694</td>
+      <td>36.8233</td>
+    </tr>
+    <tr>
+      <td>v1</td>
+      <td>enhanced_888db4cccb</td>
+      <td>enhanced</td>
+      <td>enhanced</td>
+      <td>24841</td>
+      <td>1.1564</td>
+      <td>372770.8803</td>
+      <td>903865.4874</td>
+      <td>65.3888</td>
+      <td>41.8326</td>
+      <td>36.8407</td>
+    </tr>
+    <tr>
+      <td>v1</td>
+      <td>enhanced_fdf9197045</td>
+      <td>enhanced</td>
+      <td>enhanced</td>
+      <td>24841</td>
+      <td>1.1576</td>
+      <td>372971.8633</td>
+      <td>904364.4757</td>
+      <td>65.4247</td>
+      <td>42.0539</td>
+      <td>36.7832</td>
+    </tr>
+  </tbody>
+</table><h2>模块消融</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>removed</th>
+      <th>relative_mean</th>
+      <th>change_percent</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>none</td>
+      <td>1.046087</td>
+      <td>0.000000</td>
+    </tr>
+    <tr>
+      <td>attention</td>
+      <td>1.067905</td>
+      <td>2.085640</td>
+    </tr>
+    <tr>
+      <td>revin</td>
+      <td>1.082081</td>
+      <td>3.440766</td>
+    </tr>
+    <tr>
+      <td>decomposition</td>
+      <td>1.048567</td>
+      <td>0.237032</td>
+    </tr>
+    <tr>
+      <td>spatial</td>
+      <td>1.070692</td>
+      <td>2.352091</td>
+    </tr>
+    <tr>
+      <td>multiscale</td>
+      <td>1.041796</td>
+      <td>-0.410214</td>
+    </tr>
+  </tbody>
+</table><h2>计算成本</h2><p>选定模型全量重训 21.11 秒；累计 GPU 阶段占用 0.816 小时。预训练模型历史训练成本未知。</p><h2>实验解释与失败结论</h2><ul><li>原版与扩展版只在开发折进行选型比较；不能据此声称扩展版在最终历史段胜过未做该段检验的原版 LSTM。</li><li>最终整体五项均落后于外部融合，但误差差距不是随预测步数单调增大：前段更差，末段部分指标反而更好。单纯归因于预测跨度过长不符合这次诊断。</li><li>更大模型可以降低训练损失，但没有普遍改善开发误差；选定配置三个种子的开发最佳轮数中位数均为 3。现有证据更支持小样本下的泛化/时段模式刻画不足，而非显存不足。</li><li>只有六天历史，未进行独立数据规模干预或新的盲测，无法严格分离数据量不足与模型设计各自造成的差距。</li><li>窗口归一化、历史跨小区信息及注意力在确认消融中表现为有益；趋势分解收益很小，多尺度移除后单种子略有改善，不能声称每个模块都有效。</li><li>季节残差开关也改变预测头初始化；其比较反映完整训练配置，不能把差异完全归因于残差公式。</li><li>精度优先时，本次证据支持保留原融合方案。低延迟/部署成本优先时，可把从零训练 LSTM 作为有明确精度代价的备选。</li></ul><h2>冻结成员与平均模型</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>method</th>
+      <th>MAE</th>
+      <th>RMSE</th>
+      <th>MAPE</th>
+      <th>M3</th>
+      <th>M6</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Frozen member seed 42</td>
+      <td>357138.4194</td>
+      <td>905203.2232</td>
+      <td>46.6544</td>
+      <td>37.3545</td>
+      <td>37.3393</td>
+    </tr>
+    <tr>
+      <td>Frozen member seed 1903</td>
+      <td>350279.7241</td>
+      <td>848320.1817</td>
+      <td>55.0801</td>
+      <td>36.8359</td>
+      <td>36.7318</td>
+    </tr>
+    <tr>
+      <td>Frozen member seed 2026</td>
+      <td>351205.3511</td>
+      <td>838797.6176</td>
+      <td>46.5872</td>
+      <td>35.7941</td>
+      <td>37.3563</td>
+    </tr>
+    <tr>
+      <td>Frozen seed mean</td>
+      <td>345325.3445</td>
+      <td>843570.9478</td>
+      <td>47.8257</td>
+      <td>35.7392</td>
+      <td>36.4071</td>
+    </tr>
+    <tr>
+      <td>Foundation fusion</td>
+      <td>308756.6743</td>
+      <td>741319.3308</td>
+      <td>46.5445</td>
+      <td>34.4479</td>
+      <td>33.7317</td>
+    </tr>
+  </tbody>
+</table><h2>测量口径</h2><ul><li>内部五指标相对误差均值不是官方综合分。</li><li>所谓冷启动具体指权重加载到第一次完整预测，不含 Python 解释器及 CUDA 上下文初始化。</li><li>3.17 倍数据后端加速来自相同小 LSTM 的数据供给与前反向微基准，不代表整轮实验同幅提速。</li><li>单模型和各成员成绩仅用于报告预先冻结的成员，未用于事后替换主候选。</li></ul><h2>解读边界</h2><ul><li>Development windows overlap; means are not independent statistical evidence.</li><li>Entire historical data were previously viewed in the old project.</li><li>Only six observed days; large parameter count is not evidence of better generalization.</li><li>Architecture mechanisms are adaptations, not exact reproductions or original algorithm claims.</li><li>Official hidden-test accuracy remains unknown.</li></ul><h2>论文与代码来源</h2><ul><li>P-sLSTM, AAAI 2025：<a href="https://arxiv.org/abs/2408.10006">论文/文档</a>；patch embedding; do not claim full P-sLSTM reproduction</li><li>xLSTM, NeurIPS 2024：<a href="https://arxiv.org/abs/2405.04517">论文/文档</a>；independently implemented stabilized mLSTM memory; no official pretrained checkpoint</li><li>xLSTM-Mixer, NeurIPS 2025：<a href="https://arxiv.org/abs/2410.16928">论文/文档</a>；motivation for residual refinement and learned historical cell mixing</li><li>FusionTimePatch, AAAI 2026：<a href="https://ojs.aaai.org/index.php/AAAI/article/view/40072">论文/文档</a>；motivation for testing local/global views; not a claimed full replication</li><li>RevIN, ICLR 2022：<a href="https://openreview.net/forum?id=cGDAkQo1C0p">论文/文档</a>；window mean/std normalization with output inversion; no learned affine transform</li><li>PatchTST, ICLR 2023：<a href="https://arxiv.org/abs/2211.14730">论文/文档</a>；small scratch patch-attention control; not the exact official architecture</li><li>FreDF, ICLR 2025; revised October 2026：<a href="https://arxiv.org/abs/2402.02399">论文/文档</a>；fixed 0.2 frequency auxiliary loss; adapted objective</li><li>xPatch, AAAI 2025：<a href="https://arxiv.org/abs/2412.17323">论文/文档</a>；motivates trend/residual streams; use observed-window moving averages</li><li>TSMixer, 2023：<a href="https://arxiv.org/abs/2303.06053">论文/文档</a>；time/feature mixing control adapted to per-cell patch inputs</li><li>DecompKAN, April 2026 preprint：<a href="https://arxiv.org/abs/2604.23968">论文/文档</a>；considered; no spline/KAN module, since it does not isolate the recurrent question and the paper is a preprint</li><li>PyTorch performance tuning guide：<a href="https://docs.pytorch.org/tutorials/recipes/recipes/tuning_guide.html">论文/文档</a>；measure bottlenecks; vectorized device-resident sampling; separately test larger batches</li></ul>

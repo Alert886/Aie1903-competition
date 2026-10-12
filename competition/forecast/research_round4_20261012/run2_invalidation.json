@@ -1,0 +1,12 @@
+{
+  "run": "lora_gpu_run2",
+  "status": "inprocess_scores_superseded_weights_retained",
+  "trigger": "Adapter reload differs from in-process merged eval prediction by max 5924.75 on audit origin 1152.",
+  "cause": "Exact internal cause not established. Direct BF16 autocast does not reproduce the in-process prediction. Do not claim BF16 was proven responsible.",
+  "canonical_result": "lora_gpu_verified",
+  "repair": "Reload the same saved adapters in a fresh process, merge through the Chronos loader, set float32 and eval, disable autocast, independently load twice, require elementwise identical forecasts before scoring.",
+  "additional_training": false,
+  "hyperparameter_changes": false,
+  "all_three_reload_checks": "passed, max absolute difference 0.0",
+  "selection_note": "Canonical evaluation follows the same sequential gate; all three stages pass. No alternate candidate or weight selection based on scores."
+}

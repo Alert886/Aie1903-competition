@@ -1,0 +1,28 @@
+WAIT_GPU_FREE 2026-10-12T20:31:18+08:00
+GPU_READY 2026-10-12T20:35:24+08:00
+Loading weights:   0%|          | 0/170 [00:00<?, ?it/s]Loading weights: 100%|██████████| 170/170 [00:00<00:00, 1842.29it/s]
+{'loss': '2.365', 'grad_norm': '2.322', 'learning_rate': '8.1e-06', 'epoch': '0.2'}
+{'loss': '2.276', 'grad_norm': '1.374', 'learning_rate': '6.1e-06', 'epoch': '0.4'}
+{'loss': '2.323', 'grad_norm': '9.142', 'learning_rate': '4.1e-06', 'epoch': '0.6'}
+{'loss': '2.261', 'grad_norm': '1.828', 'learning_rate': '2.1e-06', 'epoch': '0.8'}
+{'loss': '2.198', 'grad_norm': '2.191', 'learning_rate': '1e-07', 'epoch': '1'}
+{'train_runtime': '9.944', 'train_samples_per_second': '80.45', 'train_steps_per_second': '10.06', 'train_loss': '2.285', 'epoch': '1'}
+{"stage": "tune", "origin": 576, "candidate": {"name": "chronos_lora_mix25", "score": {"MAE": 340286.39289455826, "RMSE": 888135.1443190644, "MAPE": 55.54670653563776, "M3": 38.930412257557414, "M3_n": 38819, "M6": 35.735359609788944, "M6_n": 16622}, "relative_mean": 0.9989968904441134, "ratios": {"MAE": 0.998723223116666, "RMSE": 0.9986372743448435, "MAPE": 0.9996095614542239, "M3": 0.9992215783950117, "M6": 0.9987928149098225}, "wins": 5, "passes_gate": true}, "seconds": 11.846107069402933}
+Loading weights:   0%|          | 0/170 [00:00<?, ?it/s]Loading weights: 100%|██████████| 170/170 [00:00<00:00, 1913.05it/s]
+{'loss': '2.071', 'grad_norm': '1.501', 'learning_rate': '8.1e-06', 'epoch': '0.2'}
+{'loss': '2.306', 'grad_norm': '1.447', 'learning_rate': '6.1e-06', 'epoch': '0.4'}
+{'loss': '1.956', 'grad_norm': '0.8639', 'learning_rate': '4.1e-06', 'epoch': '0.6'}
+{'loss': '1.921', 'grad_norm': '4.053', 'learning_rate': '2.1e-06', 'epoch': '0.8'}
+{'loss': '2.024', 'grad_norm': '3.887', 'learning_rate': '1e-07', 'epoch': '1'}
+{'train_runtime': '10.04', 'train_samples_per_second': '79.67', 'train_steps_per_second': '9.959', 'train_loss': '2.056', 'epoch': '1'}
+{"stage": "confirm", "origin": 864, "candidate": {"name": "chronos_lora_mix25", "score": {"MAE": 317243.2246490315, "RMSE": 757744.0167488701, "MAPE": 46.100554352911196, "M3": 35.326729438223104, "M3_n": 39424, "M6": 33.40599841255172, "M6_n": 16993}, "relative_mean": 0.9987371646725551, "ratios": {"MAE": 0.9987822785118787, "RMSE": 0.9983460510616128, "MAPE": 0.9979809259979248, "M3": 0.999279377232739, "M6": 0.9992971905586203}, "wins": 5, "passes_gate": true}, "seconds": 11.882505900226533}
+Loading weights:   0%|          | 0/170 [00:00<?, ?it/s]Loading weights: 100%|██████████| 170/170 [00:00<00:00, 1703.51it/s]
+{'loss': '1.924', 'grad_norm': '3.958', 'learning_rate': '8.1e-06', 'epoch': '0.2'}
+{'loss': '1.974', 'grad_norm': '1.776', 'learning_rate': '6.1e-06', 'epoch': '0.4'}
+{'loss': '1.901', 'grad_norm': '0.5747', 'learning_rate': '4.1e-06', 'epoch': '0.6'}
+{'loss': '2.049', 'grad_norm': '1.598', 'learning_rate': '2.1e-06', 'epoch': '0.8'}
+{'loss': '1.922', 'grad_norm': '0.6017', 'learning_rate': '1e-07', 'epoch': '1'}
+{'train_runtime': '9.926', 'train_samples_per_second': '80.59', 'train_steps_per_second': '10.07', 'train_loss': '1.954', 'epoch': '1'}
+{"stage": "audit", "origin": 1152, "candidate": {"name": "chronos_lora_mix25", "score": {"MAE": 320866.10535856616, "RMSE": 785877.3846077828, "MAPE": 50.08799293387287, "M3": 35.22545021270084, "M3_n": 39532, "M6": 33.201703490237115, "M6_n": 17099}, "relative_mean": 1.0002264608782325, "ratios": {"MAE": 0.998123152490198, "RMSE": 1.0001567044820356, "MAPE": 1.005041199022201, "M3": 0.9995286216365153, "M6": 0.9982826267602132}, "wins": 3, "passes_gate": false}, "seconds": 11.7230483610183}
+STOP_GATE_FAILED audit
+LORA_TRIAL_COMPLETE

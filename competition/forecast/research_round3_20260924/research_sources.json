@@ -1,0 +1,43 @@
+{
+  "retrieved_date": "2026-09-24",
+  "sources": [
+    {
+      "title": "Distilling Time Series Foundation Models for Efficient Forecasting",
+      "published": "2026-01-19",
+      "url": "https://arxiv.org/abs/2601.12785",
+      "code": "https://github.com/itsnotacie/DistilTS-ICASSP2026",
+      "use": "Horizon-weighted distillation and temporal alignment are an optional future compression direction, not a reproduced result here."
+    },
+    {
+      "title": "Evaluating Accuracy and Probabilistic Reliability of Zero-Shot Time Series Foundation Models",
+      "published": "2026-09-22",
+      "url": "https://arxiv.org/html/2609.25788v1",
+      "use": "Inspiration for interval coverage diagnostics. Model list uses a 200M TimesFM, not our TimesFM-3. Its section 2 description of Chronos-2 discrete tokenization conflicts with the original Chronos-2 paper, so do not inherit its architecture description."
+    },
+    {
+      "title": "When Does Online Adaptation Pay on the Edge?",
+      "published": "2026-09-01",
+      "url": "https://arxiv.org/html/2609.01126v1",
+      "use": "Separate baseline warmup, validation-only hyperparameter choice and resource measurements. It is under review and not evidence of improvement on this competition."
+    },
+    {
+      "title": "End-to-end probabilistic hierarchical forecasting of large hierarchies via probabilistic top-down",
+      "published": "2026-06-25; revised 2026-07-30",
+      "url": "https://arxiv.org/abs/2606.26774",
+      "use": "Inspiration for internal 217-series aggregate consistency. Retail hierarchy results are not validation for mobile traffic."
+    },
+    {
+      "title": "Chronos-2: From Univariate to Universal Forecasting",
+      "published": "2025-10-17",
+      "url": "https://arxiv.org/html/2510.15821",
+      "code": "https://github.com/amazon-science/chronos-forecasting/blob/main/src/chronos/chronos2/pipeline.py",
+      "preprocessing": "https://github.com/amazon-science/chronos-forecasting/blob/main/src/chronos/chronos2/preprocess.py",
+      "use": "Primary architecture and public input/output API. Live upstream source is supplementary; GPU runtime source hashes are in experiment metadata."
+    },
+    {
+      "title": "PyTorch CUDA synchronization",
+      "url": "https://docs.pytorch.org/docs/main/generated/torch.cuda.synchronize.html",
+      "use": "Synchronize timed CUDA work; distinguish warm inference from cold process and file-writing latency."
+    }
+  ]
+}

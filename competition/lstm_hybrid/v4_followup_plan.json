@@ -1,0 +1,13 @@
+{
+  "reason": "The independently running round4 search selected a new LSTM from development data before its repeated historical evaluation.",
+  "selected_lstm": "two_configuration_six_seed_mean: control288 and long_sqrt_pinball, seeds 42/1903/2026",
+  "development_relative_mean": 1.0342913262032587,
+  "method": "Run the unchanged blend.py against lstm_round4 in a new runs/v4 directory, using the same 14-candidate grid and development-only aggregate balance gate.",
+  "weight_selection_origins": [720, 864, 1008],
+  "strong_claim_gate": "Report every fold separately; do not claim stable improvement unless all development folds satisfy the existing per-fold decision gate.",
+  "latest_foundation": "Transfer the same frozen weight to the already frozen LoRA + smooth recipe, without retuning.",
+  "previous_hybrid": "Keep runs/v3 unchanged; compare versions using development evidence, never choose between them using repeated-history scores.",
+  "extra_diversity_screen": "The completed 56-candidate screen had zero strict qualifiers. No extra replicas or historical scoring are added for its failed candidates.",
+  "no_additional_gpu_search": true,
+  "submitted": false
+}

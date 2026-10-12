@@ -1,0 +1,11 @@
+{
+  "run": "lora_gpu_run1",
+  "status": "invalidated_before_adoption",
+  "trigger": "Reloaded adapter forecasts differ materially from saved in-process forecasts; max absolute difference 2810033.5 on audit origin 1152.",
+  "root_cause_to_verify_in_rerun": "Chronos2Pipeline.fit creates/returns a model in training mode; predict uses no_grad but never calls eval. Base dropout_rate=0.1. Adapter reloading merges the weights and changes module state.",
+  "repair": "Explicitly eval, merge LoRA (matching the adapter loading path), eval again, assert all modules have training=False before inference. Record post-fit training state.",
+  "rerun": "lora_gpu_run2",
+  "unchanged": ["base checkpoint", "data", "seed", "LoRA rank and alpha", "learning rate", "100 steps", "batch size", "context", "split origins", "mix weight", "acceptance gate"],
+  "selection_note": "Correctness repair, not tuning after scores. Old exposed scores remain recorded as invalid.",
+  "old_source_archive": "lora_gpu_run1/source_before_fix"
+}

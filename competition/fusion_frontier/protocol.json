@@ -1,0 +1,17 @@
+{
+  "target": "mean of five relative errors <= 0.99 against frozen smooth-clock + Chronos LoRA + TimesFM",
+  "development_origins": [720, 864, 1008],
+  "confirmation_origins": [576, 1152, 1439],
+  "final_origin": 1728,
+  "success": "development and confirmation mean ratio <= 0.99; every origin mean < 1, at least 3 metric wins, no metric worsens over 2%",
+  "exposure": "All historical labels have been inspected before. Overlapping reused historical evaluation, not an independent holdout. Hidden competition performance remains unknown.",
+  "selection": "Only development origins choose algorithms, hyperparameters and mixtures; freeze before confirmation. Failed frozen candidates remain recorded.",
+  "seed": 42,
+  "neural_confirmation_seeds": [42, 1903, 2026],
+  "blend_weights": [0.1, 0.25, 0.5, 1.0],
+  "blend_modes": ["arithmetic", "bounded_log"],
+  "log_delta_bound": 0.4054651081081644,
+  "families": ["ridge_harmonic_calibration", "lightgbm_oof_residual", "analog_forecast", "multiscale_interpolation", "temporal_mixer"],
+  "budget": "Existing cumulative 48 GPU-stage wall-hour cap; sequential GPU jobs. Initial new-search cap 12 hours.",
+  "submission": "never automatic"
+}

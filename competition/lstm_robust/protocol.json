@@ -1,0 +1,23 @@
+{
+  "stage": "r5_diagnostics_and_robustness",
+  "purpose": "Require improvement across validation windows, not only mean performance.",
+  "selection_origins": [720,864,1008],
+  "expansion_origins_after_freeze": [576,1152],
+  "exposed_historical_origin": 1439,
+  "all_history_already_exposed": true,
+  "primary_reference": "Exact aligned Chronos-2 + TimesFM fusion cached in lstm_scratch; latest LoRA + smooth is separately evaluated where exact forecasts exist.",
+  "primary_gate": "Every origin: mean of five error ratios < 1, at least 3 metrics strictly better, no single metric >2% worse.",
+  "ranking": "Among qualifiers minimize worst-origin mean ratio, then overall mean ratio, then LSTM weight.",
+  "prediction_sources": ["frozen_v3_six_members","frozen_v4_six_members"],
+  "prediction_transforms": ["arithmetic","log_ratio_clipped","shape_log_ratio","smooth13_shape_log_ratio","smooth73_shape_log_ratio","level_log_ratio"],
+  "lstm_weights": [0.025,0.05,0.1,0.2],
+  "log_ratio_clip": 0.4054651081081644,
+  "prediction_only_transforms": "Use forecast arrays only. Shape subtracts each cell's mean log-ratio across horizon; level retains only this mean. Smoothing is edge-padded moving mean.",
+  "training_followup": "At most four targeted scratch-LSTM configurations testing equal optimizer-update budgets and log-space robust losses; details registered before execution after diagnostics.",
+  "no_teacher_predictions_in_lstm_training": true,
+  "freeze_before_expansion_evaluation": true,
+  "no_reselection_from_expansion_or_1439": true,
+  "new_gpu_wall_hours_cap": 4,
+  "shared_cumulative_gpu_hours_cap": 48,
+  "no_auto_submission": true
+}

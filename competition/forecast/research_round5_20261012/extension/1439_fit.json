@@ -1,0 +1,82 @@
+{
+  "origin": 1439,
+  "cfg": {
+    "model": "amazon/chronos-2",
+    "rank": 8,
+    "alpha": 16,
+    "learning_rate": 1e-05,
+    "num_steps": 100,
+    "batch_size": 8,
+    "context_length": 576,
+    "prediction_length": 289,
+    "min_past": 144,
+    "mix_with_reference": 0.25,
+    "status": "preflight_only_until_complete_local_checkpoint_and_runtime_available"
+  },
+  "training": {
+    "steps": 100,
+    "logs": [
+      {
+        "step": 20,
+        "loss": 1.8849702835083009,
+        "grad_norm": 1.352809190750122,
+        "learning_rate": 8.1e-06,
+        "epoch": 0.2
+      },
+      {
+        "step": 40,
+        "loss": 1.9291852951049804,
+        "grad_norm": 1.803518295288086,
+        "learning_rate": 6.1e-06,
+        "epoch": 0.4
+      },
+      {
+        "step": 60,
+        "loss": 1.8178911209106445,
+        "grad_norm": 1.3445137739181519,
+        "learning_rate": 4.1e-06,
+        "epoch": 0.6
+      },
+      {
+        "step": 80,
+        "loss": 1.8212615966796875,
+        "grad_norm": 1.3870654106140137,
+        "learning_rate": 2.1000000000000002e-06,
+        "epoch": 0.8
+      },
+      {
+        "step": 100,
+        "loss": 1.9776798248291017,
+        "grad_norm": 1.9601025581359863,
+        "learning_rate": 1.0000000000000001e-07,
+        "epoch": 1.0
+      },
+      {
+        "step": 100,
+        "train_runtime": 9.9465,
+        "train_samples_per_second": 80.431,
+        "train_steps_per_second": 10.054,
+        "total_flos": 0.0,
+        "train_loss": 1.886197624206543,
+        "epoch": 1.0
+      }
+    ],
+    "trainable_parameters": 1206912
+  },
+  "seconds_including_model_load": 13.648618649691343,
+  "peak_allocated_bytes": 1601374720,
+  "history_sha256": "7e1d4cbe5d43ff365f9c5b9db897ebc68140764d178fd5b219dfa91077789d3e",
+  "adapter_files": {
+    "adapter_1439/finetuned-ckpt/adapter_model.safetensors": "89b9e1c71e01449568ad996ae6972a7e298474de96d02364cb3e42d127452d01",
+    "adapter_1439/finetuned-ckpt/README.md": "ed0d9d7a721b9810bf64deb287559b00aef3afa792675270be124054be8f0b05",
+    "adapter_1439/finetuned-ckpt/adapter_config.json": "21aec56846d930bae4e26031c2bc975a872839f0cc38cd3ff778454a8fbcf23f"
+  },
+  "code_sha256": "2aca8438bd0118e79769021c06d5436050d2308525f36163a0173ba142c82ba1",
+  "score_in_fresh_process_required": true,
+  "versions": {
+    "torch": "2.11.0+cu128",
+    "chronos-forecasting": "2.3.2",
+    "peft": "0.21.2",
+    "transformers": "5.19.0"
+  }
+}
