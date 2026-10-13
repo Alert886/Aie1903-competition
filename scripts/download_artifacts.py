@@ -62,18 +62,25 @@ def restore(archive, catalog):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--archive', type=Path, help='Use an already downloaded Release ZIP')
+    parser.add_argument('--archive', type=Path, action='append', help='Use downloaded ZIPs; repeat for each selected bundle')
+    parser.add_argument('--profile', choices=['latest','history'], default='latest', help='latest: compact prediction package; history: every experiment artifact')
     args = parser.parse_args()
     catalog = json.loads((ROOT / 'competition/artifacts.json').read_text(encoding='utf-8'))
+    bundles=catalog.get('bundles',[catalog])
+    bundles=[b for b in bundles if args.profile=='history' or b.get('profile','latest')=='latest']
     if args.archive:
-        restore(args.archive, catalog)
+        supplied={p.name:p for p in args.archive}
+        missing=[b['asset']['name'] for b in bundles if b['asset']['name'] not in supplied]
+        if missing:parser.error('Missing selected archives: '+', '.join(missing))
+        for bundle in bundles:restore(supplied[bundle['asset']['name']],bundle)
         return
     if not shutil.which('gh'):
         parser.error('Install GitHub CLI and run gh auth login, or use --archive with the downloaded ZIP.')
     with tempfile.TemporaryDirectory(prefix='aie1903-release-') as folder:
-        subprocess.run(['gh', 'release', 'download', catalog['tag'], '--repo', catalog['repository'],
-                        '--pattern', catalog['asset']['name'], '--dir', folder], check=True)
-        restore(Path(folder) / catalog['asset']['name'], catalog)
+        for bundle in bundles:
+            subprocess.run(['gh', 'release', 'download', bundle['tag'], '--repo', bundle['repository'],
+                            '--pattern', bundle['asset']['name'], '--dir', folder], check=True)
+            restore(Path(folder) / bundle['asset']['name'], bundle)
 
 
 if __name__ == '__main__':

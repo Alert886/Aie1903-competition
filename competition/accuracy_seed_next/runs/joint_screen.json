@@ -1,0 +1,5966 @@
+[
+  {
+    "name": "all_g1_mean_pooled",
+    "family": "all",
+    "groups": 1,
+    "objective": "mean",
+    "policy": "pooled",
+    "coefficients": [
+      9.626986561180561e-18,
+      6.618812704288804e-17,
+      0.3314358577046968,
+      0.2557007866404273,
+      3.2660990338805686e-17,
+      0.012863355654875815,
+      -0.009999999999999986,
+      -0.01,
+      -0.01,
+      0.0021655948886089467,
+      -0.00696238835681552
+    ],
+    "feature_names": [
+      "pure_candidate0_g0",
+      "pure_candidate1_g0",
+      "fusion_diverse_volatility_mean_p0.03_g0",
+      "fusion_diverse_volatility_minimum_gain_p0.03_g0",
+      "seed_diverse_g5_weakest_pooled_g0",
+      "seed_diverse_g5_mean_pooled_g0",
+      "calibration0",
+      "calibration1",
+      "calibration2",
+      "calibration3",
+      "calibration4"
+    ],
+    "subfits": [
+      {
+        "coefficients": [
+          9.626986561180561e-18,
+          6.618812704288804e-17,
+          0.3314358577046968,
+          0.2557007866404273,
+          3.2660990338805686e-17,
+          0.012863355654875815,
+          -0.009999999999999986,
+          -0.01,
+          -0.01,
+          0.0021655948886089467,
+          -0.00696238835681552
+        ],
+        "feature_names": [
+          "pure_candidate0_g0",
+          "pure_candidate1_g0",
+          "fusion_diverse_volatility_mean_p0.03_g0",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g0",
+          "seed_diverse_g5_weakest_pooled_g0",
+          "seed_diverse_g5_mean_pooled_g0",
+          "calibration0",
+          "calibration1",
+          "calibration2",
+          "calibration3",
+          "calibration4"
+        ],
+        "feasible": true,
+        "optimizer_success": true,
+        "message": "Optimization terminated successfully",
+        "origins": [
+          720,
+          864,
+          1008
+        ]
+      }
+    ],
+    "feasible": true,
+    "folds": [
+      {
+        "origin": 720,
+        "metrics": {
+          "MAE": 331304.05389534775,
+          "RMSE": 823830.7635913308,
+          "MAPE": 52.85412246926676,
+          "M3": 35.56033489170327,
+          "M3_n": 39109,
+          "M6": 32.64183485800374,
+          "M6_n": 16690
+        },
+        "reference_metrics": {
+          "MAE": 331573.89788042585,
+          "RMSE": 828302.0267301516,
+          "MAPE": 53.93344735650061,
+          "M3": 35.686548733574895,
+          "M3_n": 39109,
+          "M6": 32.667168141292336,
+          "M6_n": 16690
+        },
+        "ratios": [
+          0.9991861724134407,
+          0.9946018927945018,
+          0.9799878379718712,
+          0.9964632656743049,
+          0.9992245032327558
+        ],
+        "mean_gain_percent": 0.6107265582625088
+      },
+      {
+        "origin": 864,
+        "metrics": {
+          "MAE": 314630.10329415236,
+          "RMSE": 756992.8319666899,
+          "MAPE": 43.39710028933343,
+          "M3": 34.89859092528901,
+          "M3_n": 39424,
+          "M6": 32.41080838882724,
+          "M6_n": 16993
+        },
+        "reference_metrics": {
+          "MAE": 314662.40188173694,
+          "RMSE": 756790.2344150675,
+          "MAPE": 43.68638676585328,
+          "M3": 34.843575714776925,
+          "M3_n": 39424,
+          "M6": 32.487625609881675,
+          "M6_n": 16993
+        },
+        "ratios": [
+          0.999897354792338,
+          1.0002677063503325,
+          0.9933781093394072,
+          1.0015789197688099,
+          0.9976354929111512
+        ],
+        "mean_gain_percent": 0.14484833675922903
+      },
+      {
+        "origin": 1008,
+        "metrics": {
+          "MAE": 324577.7175600456,
+          "RMSE": 808478.0452836412,
+          "MAPE": 49.919763539660785,
+          "M3": 35.46403643386103,
+          "M3_n": 39316,
+          "M6": 33.03625440165119,
+          "M6_n": 17181
+        },
+        "reference_metrics": {
+          "MAE": 324299.96346416976,
+          "RMSE": 808862.6864598271,
+          "MAPE": 50.238433546702446,
+          "M3": 35.39685975814384,
+          "M3_n": 39316,
+          "M6": 33.056546659028626,
+          "M6_n": 17181
+        },
+        "ratios": [
+          1.0008564727942268,
+          0.9995244666584023,
+          0.9936568482624877,
+          1.0018978145568898,
+          0.9993861349890312
+        ],
+        "mean_gain_percent": 0.09356525477924871
+      }
+    ],
+    "mean_gain_percent": 0.28304671660033254,
+    "metric_gain_percent": {
+      "MAE": 0.00199999999980216,
+      "RMSE": 0.18686447322545652,
+      "MAPE": 1.0992401475411362,
+      "M3": 0.001999999999846569,
+      "M6": 0.12512896223538794
+    },
+    "mean_metric_wins": 5,
+    "improved_origins": 3,
+    "weakest_mean_gain_percent": 0.00199999999980216,
+    "worst_single_deterioration_percent": 0.18978145568897542,
+    "worst_fold_gain_percent": 0.09356525477924871,
+    "eligible": true,
+    "preferred_five": true,
+    "fallback_four": true,
+    "seconds": 0.4486562000820413
+  },
+  {
+    "name": "all_g1_mean_fold_bagged",
+    "family": "all",
+    "groups": 1,
+    "objective": "mean",
+    "policy": "fold_bagged",
+    "coefficients": [
+      0.008652035110358855,
+      0.022725970588784714,
+      0.25736810103009594,
+      0.20294400238911214,
+      0.04258300205988957,
+      0.06572688882175874,
+      -0.01,
+      -0.009999999999999997,
+      -0.008965560253807169,
+      0.004719627959514384,
+      -0.006665552742106528
+    ],
+    "feature_names": [
+      "pure_candidate0_g0",
+      "pure_candidate1_g0",
+      "fusion_diverse_volatility_mean_p0.03_g0",
+      "fusion_diverse_volatility_minimum_gain_p0.03_g0",
+      "seed_diverse_g5_weakest_pooled_g0",
+      "seed_diverse_g5_mean_pooled_g0",
+      "calibration0",
+      "calibration1",
+      "calibration2",
+      "calibration3",
+      "calibration4"
+    ],
+    "subfits": [
+      {
+        "coefficients": [
+          3.781341720908683e-18,
+          0.0,
+          0.07703857796687603,
+          0.198031749388179,
+          0.12774900617966867,
+          0.19718066646527624,
+          -0.01,
+          -0.01,
+          -0.006896680761421512,
+          -0.0008789739986374821,
+          -0.005294794738042427
+        ],
+        "feature_names": [
+          "pure_candidate0_g0",
+          "pure_candidate1_g0",
+          "fusion_diverse_volatility_mean_p0.03_g0",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g0",
+          "seed_diverse_g5_weakest_pooled_g0",
+          "seed_diverse_g5_mean_pooled_g0",
+          "calibration0",
+          "calibration1",
+          "calibration2",
+          "calibration3",
+          "calibration4"
+        ],
+        "feasible": true,
+        "optimizer_success": true,
+        "message": "Optimization terminated successfully",
+        "origins": [
+          864,
+          1008
+        ]
+      },
+      {
+        "coefficients": [
+          0.025956105331076562,
+          0.06817791176635414,
+          0.34506572512341194,
+          0.1608002577791574,
+          7.416567884209626e-18,
+          5.9110262511963356e-18,
+          -0.01,
+          -0.009999999999999993,
+          -0.009999999999999998,
+          0.01,
+          -0.008215174234915605
+        ],
+        "feature_names": [
+          "pure_candidate0_g0",
+          "pure_candidate1_g0",
+          "fusion_diverse_volatility_mean_p0.03_g0",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g0",
+          "seed_diverse_g5_weakest_pooled_g0",
+          "seed_diverse_g5_mean_pooled_g0",
+          "calibration0",
+          "calibration1",
+          "calibration2",
+          "calibration3",
+          "calibration4"
+        ],
+        "feasible": true,
+        "optimizer_success": true,
+        "message": "Optimization terminated successfully",
+        "origins": [
+          720,
+          1008
+        ]
+      },
+      {
+        "coefficients": [
+          0.0,
+          6.811656359638536e-18,
+          0.35,
+          0.24999999999999997,
+          1.8593050407333533e-17,
+          0.0,
+          -0.01,
+          -0.01,
+          -0.009999999999999997,
+          0.005037857877180635,
+          -0.0064866892533615534
+        ],
+        "feature_names": [
+          "pure_candidate0_g0",
+          "pure_candidate1_g0",
+          "fusion_diverse_volatility_mean_p0.03_g0",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g0",
+          "seed_diverse_g5_weakest_pooled_g0",
+          "seed_diverse_g5_mean_pooled_g0",
+          "calibration0",
+          "calibration1",
+          "calibration2",
+          "calibration3",
+          "calibration4"
+        ],
+        "feasible": true,
+        "optimizer_success": true,
+        "message": "Optimization terminated successfully",
+        "origins": [
+          720,
+          864
+        ]
+      }
+    ],
+    "feasible": true,
+    "folds": [
+      {
+        "origin": 720,
+        "metrics": {
+          "MAE": 331348.4952645184,
+          "RMSE": 824857.3481562193,
+          "MAPE": 53.01578439217883,
+          "M3": 35.60526694482479,
+          "M3_n": 39109,
+          "M6": 32.600059334991485,
+          "M6_n": 16690
+        },
+        "reference_metrics": {
+          "MAE": 331573.89788042585,
+          "RMSE": 828302.0267301516,
+          "MAPE": 53.93344735650061,
+          "M3": 35.686548733574895,
+          "M3_n": 39109,
+          "M6": 32.667168141292336,
+          "M6_n": 16690
+        },
+        "ratios": [
+          0.999320203980626,
+          0.9958412771395349,
+          0.9829852714910653,
+          0.9977223410042554,
+          0.9979456803231125
+        ],
+        "mean_gain_percent": 0.5237045212281188
+      },
+      {
+        "origin": 864,
+        "metrics": {
+          "MAE": 314954.7924882252,
+          "RMSE": 758231.4531404887,
+          "MAPE": 43.470089678915556,
+          "M3": 34.906509981688984,
+          "M3_n": 39424,
+          "M6": 32.40460244261774,
+          "M6_n": 16993
+        },
+        "reference_metrics": {
+          "MAE": 314662.40188173694,
+          "RMSE": 756790.2344150675,
+          "MAPE": 43.68638676585328,
+          "M3": 34.843575714776925,
+          "M3_n": 39424,
+          "M6": 32.487625609881675,
+          "M6_n": 16993
+        },
+        "ratios": [
+          1.0009292200299105,
+          1.001904383354702,
+          0.9950488675546226,
+          1.0018061942731489,
+          0.9974444679872608
+        ],
+        "mean_gain_percent": 0.05733733600710167
+      },
+      {
+        "origin": 1008,
+        "metrics": {
+          "MAE": 324371.03615506587,
+          "RMSE": 807290.1172110115,
+          "MAPE": 49.918250750665536,
+          "M3": 35.438217514181886,
+          "M3_n": 39316,
+          "M6": 32.990717702198644,
+          "M6_n": 17181
+        },
+        "reference_metrics": {
+          "MAE": 324299.96346416976,
+          "RMSE": 808862.6864598271,
+          "MAPE": 50.238433546702446,
+          "M3": 35.39685975814384,
+          "M3_n": 39316,
+          "M6": 33.056546659028626,
+          "M6_n": 17181
+        },
+        "ratios": [
+          1.0002191572584125,
+          0.9980558266871001,
+          0.9936267360776831,
+          1.001168401839051,
+          0.998008595467972
+        ],
+        "mean_gain_percent": 0.17842565339561967
+      }
+    ],
+    "mean_gain_percent": 0.2531558368769504,
+    "metric_gain_percent": {
+      "MAE": -0.015619375631636956,
+      "RMSE": 0.13995042728875973,
+      "MAPE": 0.9446374958876347,
+      "M3": -0.023231237215171063,
+      "M6": 0.22004187405514353
+    },
+    "mean_metric_wins": 3,
+    "improved_origins": 3,
+    "weakest_mean_gain_percent": -0.023231237215171063,
+    "worst_single_deterioration_percent": 0.19043833547021105,
+    "worst_fold_gain_percent": 0.05733733600710167,
+    "eligible": true,
+    "preferred_five": false,
+    "fallback_four": false,
+    "seconds": 0.7381016999715939
+  },
+  {
+    "name": "all_g1_weakest_pooled",
+    "family": "all",
+    "groups": 1,
+    "objective": "weakest",
+    "policy": "pooled",
+    "coefficients": [
+      0.0,
+      0.0,
+      0.20286794078903808,
+      0.3108030079544134,
+      0.01789232085418821,
+      0.06843673040236012,
+      -0.01,
+      0.009999999999999978,
+      0.009555251484572766,
+      -0.0007663671073942068,
+      0.00575031122997456
+    ],
+    "feature_names": [
+      "pure_candidate0_g0",
+      "pure_candidate1_g0",
+      "fusion_diverse_volatility_mean_p0.03_g0",
+      "fusion_diverse_volatility_minimum_gain_p0.03_g0",
+      "seed_diverse_g5_weakest_pooled_g0",
+      "seed_diverse_g5_mean_pooled_g0",
+      "calibration0",
+      "calibration1",
+      "calibration2",
+      "calibration3",
+      "calibration4"
+    ],
+    "subfits": [
+      {
+        "coefficients": [
+          0.0,
+          0.0,
+          0.20286794078903808,
+          0.3108030079544134,
+          0.01789232085418821,
+          0.06843673040236012,
+          -0.01,
+          0.009999999999999978,
+          0.009555251484572766,
+          -0.0007663671073942068,
+          0.00575031122997456
+        ],
+        "feature_names": [
+          "pure_candidate0_g0",
+          "pure_candidate1_g0",
+          "fusion_diverse_volatility_mean_p0.03_g0",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g0",
+          "seed_diverse_g5_weakest_pooled_g0",
+          "seed_diverse_g5_mean_pooled_g0",
+          "calibration0",
+          "calibration1",
+          "calibration2",
+          "calibration3",
+          "calibration4"
+        ],
+        "feasible": true,
+        "optimizer_success": true,
+        "message": "Optimization terminated successfully",
+        "origins": [
+          720,
+          864,
+          1008
+        ]
+      }
+    ],
+    "feasible": true,
+    "folds": [
+      {
+        "origin": 720,
+        "metrics": {
+          "MAE": 330828.44248432136,
+          "RMSE": 823376.1745159358,
+          "MAPE": 53.45718680234066,
+          "M3": 35.50767114692086,
+          "M3_n": 39109,
+          "M6": 32.61553404746824,
+          "M6_n": 16690
+        },
+        "reference_metrics": {
+          "MAE": 331573.89788042585,
+          "RMSE": 828302.0267301516,
+          "MAPE": 53.93344735650061,
+          "M3": 35.686548733574895,
+          "M3_n": 39109,
+          "M6": 32.667168141292336,
+          "M6_n": 16690
+        },
+        "ratios": [
+          0.9977517669488769,
+          0.994053072363397,
+          0.9911694768737503,
+          0.9949875347154056,
+          0.9984193887391534
+        ],
+        "mean_gain_percent": 0.4723752071883469
+      },
+      {
+        "origin": 864,
+        "metrics": {
+          "MAE": 314017.19926132256,
+          "RMSE": 754885.2809784812,
+          "MAPE": 43.763708583357825,
+          "M3": 34.84041688362405,
+          "M3_n": 39424,
+          "M6": 32.41658011965697,
+          "M6_n": 16993
+        },
+        "reference_metrics": {
+          "MAE": 314662.40188173694,
+          "RMSE": 756790.2344150675,
+          "MAPE": 43.68638676585328,
+          "M3": 34.843575714776925,
+          "M3_n": 39424,
+          "M6": 32.487625609881675,
+          "M6_n": 16993
+        },
+        "ratios": [
+          0.997949540153015,
+          0.9974828514561123,
+          1.0017699293356297,
+          0.9999093425089683,
+          0.9978131522728736
+        ],
+        "mean_gain_percent": 0.10150368546802957
+      },
+      {
+        "origin": 1008,
+        "metrics": {
+          "MAE": 324205.2696478218,
+          "RMSE": 808411.096649431,
+          "MAPE": 50.362517772530666,
+          "M3": 35.41499836052169,
+          "M3_n": 39316,
+          "M6": 33.02933357193745,
+          "M6_n": 17181
+        },
+        "reference_metrics": {
+          "MAE": 324299.96346416976,
+          "RMSE": 808862.6864598271,
+          "MAPE": 50.238433546702446,
+          "M3": 35.39685975814384,
+          "M3_n": 39316,
+          "M6": 33.056546659028626,
+          "M6_n": 17181
+        },
+        "ratios": [
+          0.9997080054671099,
+          0.9994416978085953,
+          1.0024699063459626,
+          1.0005124353544859,
+          0.999176771627966
+        ],
+        "mean_gain_percent": -0.026176332082394893
+      }
+    ],
+    "mean_gain_percent": 0.1825675201913124,
+    "metric_gain_percent": {
+      "MAE": 0.1530229143666073,
+      "RMSE": 0.30074594572985225,
+      "MAPE": 0.15302291482189867,
+      "M3": 0.1530229140380146,
+      "M6": 0.15302291200023355
+    },
+    "mean_metric_wins": 5,
+    "improved_origins": 2,
+    "weakest_mean_gain_percent": 0.15302291200023355,
+    "worst_single_deterioration_percent": 0.2469906345962558,
+    "worst_fold_gain_percent": -0.026176332082394893,
+    "eligible": true,
+    "preferred_five": true,
+    "fallback_four": true,
+    "seconds": 0.39989410003181547
+  },
+  {
+    "name": "all_g1_weakest_fold_bagged",
+    "family": "all",
+    "groups": 1,
+    "objective": "weakest",
+    "policy": "fold_bagged",
+    "coefficients": [
+      0.01234680584263499,
+      0.01630306140486675,
+      0.17541091736824665,
+      0.2830430072622416,
+      0.04966653435219422,
+      0.0632296737698169,
+      -0.0025212104240656956,
+      0.009999999999999969,
+      0.00638340956181434,
+      0.0006737602553071481,
+      0.005674074036272885
+    ],
+    "feature_names": [
+      "pure_candidate0_g0",
+      "pure_candidate1_g0",
+      "fusion_diverse_volatility_mean_p0.03_g0",
+      "fusion_diverse_volatility_minimum_gain_p0.03_g0",
+      "seed_diverse_g5_weakest_pooled_g0",
+      "seed_diverse_g5_mean_pooled_g0",
+      "calibration0",
+      "calibration1",
+      "calibration2",
+      "calibration3",
+      "calibration4"
+    ],
+    "subfits": [
+      {
+        "coefficients": [
+          0.0,
+          4.7975058233223675e-17,
+          0.09484916943704522,
+          0.21184045449318784,
+          0.12592357364050885,
+          0.16738680242925832,
+          -0.009999999999999967,
+          0.01,
+          0.0017344557955551172,
+          -0.0019454285258040996,
+          0.001360359393434686
+        ],
+        "feature_names": [
+          "pure_candidate0_g0",
+          "pure_candidate1_g0",
+          "fusion_diverse_volatility_mean_p0.03_g0",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g0",
+          "seed_diverse_g5_weakest_pooled_g0",
+          "seed_diverse_g5_mean_pooled_g0",
+          "calibration0",
+          "calibration1",
+          "calibration2",
+          "calibration3",
+          "calibration4"
+        ],
+        "feasible": true,
+        "optimizer_success": true,
+        "message": "Optimization terminated successfully",
+        "origins": [
+          864,
+          1008
+        ]
+      },
+      {
+        "coefficients": [
+          0.037040417527904844,
+          0.04890918421460019,
+          0.18138358266769294,
+          0.28728856729353686,
+          0.023076029416073816,
+          0.022302218880191748,
+          -0.0027511609134126744,
+          0.009999999999999934,
+          0.007415772889887907,
+          0.003428525621538601,
+          0.009999999999999998
+        ],
+        "feature_names": [
+          "pure_candidate0_g0",
+          "pure_candidate1_g0",
+          "fusion_diverse_volatility_mean_p0.03_g0",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g0",
+          "seed_diverse_g5_weakest_pooled_g0",
+          "seed_diverse_g5_mean_pooled_g0",
+          "calibration0",
+          "calibration1",
+          "calibration2",
+          "calibration3",
+          "calibration4"
+        ],
+        "feasible": true,
+        "optimizer_success": true,
+        "message": "Optimization terminated successfully",
+        "origins": [
+          720,
+          1008
+        ]
+      },
+      {
+        "coefficients": [
+          1.2493598629596949e-16,
+          0.0,
+          0.2500000000000018,
+          0.35,
+          0.0,
+          6.751805652922847e-16,
+          0.005187529641215554,
+          0.009999999999999974,
+          0.009999999999999998,
+          0.0005381836701869429,
+          0.005661862715383972
+        ],
+        "feature_names": [
+          "pure_candidate0_g0",
+          "pure_candidate1_g0",
+          "fusion_diverse_volatility_mean_p0.03_g0",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g0",
+          "seed_diverse_g5_weakest_pooled_g0",
+          "seed_diverse_g5_mean_pooled_g0",
+          "calibration0",
+          "calibration1",
+          "calibration2",
+          "calibration3",
+          "calibration4"
+        ],
+        "feasible": true,
+        "optimizer_success": true,
+        "message": "Optimization terminated successfully",
+        "origins": [
+          720,
+          864
+        ]
+      }
+    ],
+    "feasible": true,
+    "folds": [
+      {
+        "origin": 720,
+        "metrics": {
+          "MAE": 330863.77219272277,
+          "RMSE": 824056.5198224898,
+          "MAPE": 53.51318801514678,
+          "M3": 35.53592956033634,
+          "M3_n": 39109,
+          "M6": 32.61026505042282,
+          "M6_n": 16690
+        },
+        "reference_metrics": {
+          "MAE": 331573.89788042585,
+          "RMSE": 828302.0267301516,
+          "MAPE": 53.93344735650061,
+          "M3": 35.686548733574895,
+          "M3_n": 39109,
+          "M6": 32.667168141292336,
+          "M6_n": 16690
+        },
+        "ratios": [
+          0.9978583184857357,
+          0.9948744458293534,
+          0.9922078160779171,
+          0.9957793852702588,
+          0.9982580953872892
+        ],
+        "mean_gain_percent": 0.42043877898890747
+      },
+      {
+        "origin": 864,
+        "metrics": {
+          "MAE": 314304.97599691246,
+          "RMSE": 756119.0553716323,
+          "MAPE": 43.801279893038256,
+          "M3": 34.845808985630754,
+          "M3_n": 39424,
+          "M6": 32.435882742315144,
+          "M6_n": 16993
+        },
+        "reference_metrics": {
+          "MAE": 314662.40188173694,
+          "RMSE": 756790.2344150675,
+          "MAPE": 43.68638676585328,
+          "M3": 34.843575714776925,
+          "M3_n": 39424,
+          "M6": 32.487625609881675,
+          "M6_n": 16993
+        },
+        "ratios": [
+          0.9988640972588813,
+          0.9991131240693745,
+          1.0026299526166074,
+          1.0000640941926313,
+          0.998407305347954
+        ],
+        "mean_gain_percent": 0.018428530291014766
+      },
+      {
+        "origin": 1008,
+        "metrics": {
+          "MAE": 324049.2726456383,
+          "RMSE": 807416.9404042711,
+          "MAPE": 50.36118945812112,
+          "M3": 35.39172983454433,
+          "M3_n": 39316,
+          "M6": 33.02079278920545,
+          "M6_n": 17181
+        },
+        "reference_metrics": {
+          "MAE": 324299.96346416976,
+          "RMSE": 808862.6864598271,
+          "MAPE": 50.238433546702446,
+          "M3": 35.39685975814384,
+          "M3_n": 39316,
+          "M6": 33.056546659028626,
+          "M6_n": 17181
+        },
+        "ratios": [
+          0.9992269785791723,
+          0.998212618680825,
+          1.0024434661424018,
+          0.9998550740479646,
+          0.9989184027541664
+        ],
+        "mean_gain_percent": 0.02686919590939585
+      }
+    ],
+    "mean_gain_percent": 0.155245501729806,
+    "metric_gain_percent": {
+      "MAE": 0.13502018920702463,
+      "RMSE": 0.25999371401490556,
+      "MAPE": 0.09062550543580405,
+      "M3": 0.1433815496381663,
+      "M6": 0.14720655035301844
+    },
+    "mean_metric_wins": 5,
+    "improved_origins": 3,
+    "weakest_mean_gain_percent": 0.09062550543580405,
+    "worst_single_deterioration_percent": 0.2629952616607367,
+    "worst_fold_gain_percent": 0.018428530291014766,
+    "eligible": true,
+    "preferred_five": true,
+    "fallback_four": true,
+    "seconds": 0.7848298000171781
+  },
+  {
+    "name": "all_g5_mean_pooled",
+    "family": "all",
+    "groups": 5,
+    "objective": "mean",
+    "policy": "pooled",
+    "coefficients": [
+      1.0585857081390258e-17,
+      0.05309907750678284,
+      0.13118050875261922,
+      5.361994481166058e-18,
+      0.0,
+      8.387796408090687e-18,
+      5.1431482138601356e-17,
+      0.008574863133700577,
+      5.212147570988619e-19,
+      0.0,
+      1.1404802937486591e-17,
+      0.11284289102605444,
+      0.13704471772666205,
+      0.13957268041170995,
+      0.2499999999999999,
+      2.0296413046990134e-18,
+      0.011514536933388579,
+      0.08103897226313057,
+      0.0,
+      0.34999999999999976,
+      0.26677918512851123,
+      4.135802969945059e-18,
+      0.012389641217746288,
+      0.00506966405194878,
+      0.0,
+      0.33322081487148875,
+      0.002450646197532121,
+      0.06182714792606507,
+      0.0913078250202294,
+      0.0,
+      -0.01,
+      -0.01,
+      -0.009999999999999995,
+      0.007331033942711948,
+      -0.009999999999999998
+    ],
+    "feature_names": [
+      "pure_candidate0_g0",
+      "pure_candidate0_g1",
+      "pure_candidate0_g2",
+      "pure_candidate0_g3",
+      "pure_candidate0_g4",
+      "pure_candidate1_g0",
+      "pure_candidate1_g1",
+      "pure_candidate1_g2",
+      "pure_candidate1_g3",
+      "pure_candidate1_g4",
+      "fusion_diverse_volatility_mean_p0.03_g0",
+      "fusion_diverse_volatility_mean_p0.03_g1",
+      "fusion_diverse_volatility_mean_p0.03_g2",
+      "fusion_diverse_volatility_mean_p0.03_g3",
+      "fusion_diverse_volatility_mean_p0.03_g4",
+      "fusion_diverse_volatility_minimum_gain_p0.03_g0",
+      "fusion_diverse_volatility_minimum_gain_p0.03_g1",
+      "fusion_diverse_volatility_minimum_gain_p0.03_g2",
+      "fusion_diverse_volatility_minimum_gain_p0.03_g3",
+      "fusion_diverse_volatility_minimum_gain_p0.03_g4",
+      "seed_diverse_g5_weakest_pooled_g0",
+      "seed_diverse_g5_weakest_pooled_g1",
+      "seed_diverse_g5_weakest_pooled_g2",
+      "seed_diverse_g5_weakest_pooled_g3",
+      "seed_diverse_g5_weakest_pooled_g4",
+      "seed_diverse_g5_mean_pooled_g0",
+      "seed_diverse_g5_mean_pooled_g1",
+      "seed_diverse_g5_mean_pooled_g2",
+      "seed_diverse_g5_mean_pooled_g3",
+      "seed_diverse_g5_mean_pooled_g4",
+      "calibration0",
+      "calibration1",
+      "calibration2",
+      "calibration3",
+      "calibration4"
+    ],
+    "subfits": [
+      {
+        "coefficients": [
+          1.0585857081390258e-17,
+          0.05309907750678284,
+          0.13118050875261922,
+          5.361994481166058e-18,
+          0.0,
+          8.387796408090687e-18,
+          5.1431482138601356e-17,
+          0.008574863133700577,
+          5.212147570988619e-19,
+          0.0,
+          1.1404802937486591e-17,
+          0.11284289102605444,
+          0.13704471772666205,
+          0.13957268041170995,
+          0.2499999999999999,
+          2.0296413046990134e-18,
+          0.011514536933388579,
+          0.08103897226313057,
+          0.0,
+          0.34999999999999976,
+          0.26677918512851123,
+          4.135802969945059e-18,
+          0.012389641217746288,
+          0.00506966405194878,
+          0.0,
+          0.33322081487148875,
+          0.002450646197532121,
+          0.06182714792606507,
+          0.0913078250202294,
+          0.0,
+          -0.01,
+          -0.01,
+          -0.009999999999999995,
+          0.007331033942711948,
+          -0.009999999999999998
+        ],
+        "feature_names": [
+          "pure_candidate0_g0",
+          "pure_candidate0_g1",
+          "pure_candidate0_g2",
+          "pure_candidate0_g3",
+          "pure_candidate0_g4",
+          "pure_candidate1_g0",
+          "pure_candidate1_g1",
+          "pure_candidate1_g2",
+          "pure_candidate1_g3",
+          "pure_candidate1_g4",
+          "fusion_diverse_volatility_mean_p0.03_g0",
+          "fusion_diverse_volatility_mean_p0.03_g1",
+          "fusion_diverse_volatility_mean_p0.03_g2",
+          "fusion_diverse_volatility_mean_p0.03_g3",
+          "fusion_diverse_volatility_mean_p0.03_g4",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g0",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g1",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g2",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g3",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g4",
+          "seed_diverse_g5_weakest_pooled_g0",
+          "seed_diverse_g5_weakest_pooled_g1",
+          "seed_diverse_g5_weakest_pooled_g2",
+          "seed_diverse_g5_weakest_pooled_g3",
+          "seed_diverse_g5_weakest_pooled_g4",
+          "seed_diverse_g5_mean_pooled_g0",
+          "seed_diverse_g5_mean_pooled_g1",
+          "seed_diverse_g5_mean_pooled_g2",
+          "seed_diverse_g5_mean_pooled_g3",
+          "seed_diverse_g5_mean_pooled_g4",
+          "calibration0",
+          "calibration1",
+          "calibration2",
+          "calibration3",
+          "calibration4"
+        ],
+        "feasible": true,
+        "optimizer_success": true,
+        "message": "Optimization terminated successfully",
+        "origins": [
+          720,
+          864,
+          1008
+        ]
+      }
+    ],
+    "feasible": true,
+    "folds": [
+      {
+        "origin": 720,
+        "metrics": {
+          "MAE": 331340.0248618028,
+          "RMSE": 823644.4949731203,
+          "MAPE": 52.76344607593229,
+          "M3": 35.58006675495749,
+          "M3_n": 39109,
+          "M6": 32.531423990300986,
+          "M6_n": 16690
+        },
+        "reference_metrics": {
+          "MAE": 331573.89788042585,
+          "RMSE": 828302.0267301516,
+          "MAPE": 53.93344735650061,
+          "M3": 35.686548733574895,
+          "M3_n": 39109,
+          "M6": 32.667168141292336,
+          "M6_n": 16690
+        },
+        "ratios": [
+          0.9992946579326115,
+          0.9943770127239485,
+          0.9783065734175197,
+          0.9970161872639361,
+          0.9958446305965601
+        ],
+        "mean_gain_percent": 0.7032187613084773
+      },
+      {
+        "origin": 864,
+        "metrics": {
+          "MAE": 314704.58057652856,
+          "RMSE": 756987.0325510107,
+          "MAPE": 43.37849185737991,
+          "M3": 34.900906856444294,
+          "M3_n": 39424,
+          "M6": 32.33615919514261,
+          "M6_n": 16993
+        },
+        "reference_metrics": {
+          "MAE": 314662.40188173694,
+          "RMSE": 756790.2344150675,
+          "MAPE": 43.68638676585328,
+          "M3": 34.843575714776925,
+          "M3_n": 39424,
+          "M6": 32.487625609881675,
+          "M6_n": 16993
+        },
+        "ratios": [
+          1.0001340442790094,
+          1.0002600431757624,
+          0.9929521544062777,
+          1.0016453862868917,
+          0.9953377197657378
+        ],
+        "mean_gain_percent": 0.19341304172642015
+      },
+      {
+        "origin": 1008,
+        "metrics": {
+          "MAE": 324428.9051776346,
+          "RMSE": 807823.3449768941,
+          "MAPE": 49.808221822483766,
+          "M3": 35.4421120398765,
+          "M3_n": 39316,
+          "M6": 32.952759949728765,
+          "M6_n": 17181
+        },
+        "reference_metrics": {
+          "MAE": 324299.96346416976,
+          "RMSE": 808862.6864598271,
+          "MAPE": 50.238433546702446,
+          "M3": 35.39685975814384,
+          "M3_n": 39316,
+          "M6": 33.056546659028626,
+          "M6_n": 17181
+        },
+        "ratios": [
+          1.0003976001479848,
+          0.9987150581917903,
+          0.9914366015449357,
+          1.001278426449178,
+          0.9968603281410366
+        ],
+        "mean_gain_percent": 0.22623971050148572
+      }
+    ],
+    "mean_gain_percent": 0.3742905045121536,
+    "metric_gain_percent": {
+      "MAE": 0.00578992134648848,
+      "RMSE": 0.22159619694995802,
+      "MAPE": 1.2434890210422211,
+      "M3": 0.00199999999980216,
+      "M6": 0.3985773832221873
+    },
+    "mean_metric_wins": 5,
+    "improved_origins": 3,
+    "weakest_mean_gain_percent": 0.00199999999980216,
+    "worst_single_deterioration_percent": 0.16453862868917035,
+    "worst_fold_gain_percent": 0.19341304172642015,
+    "eligible": true,
+    "preferred_five": true,
+    "fallback_four": true,
+    "seconds": 1.0084592000348493
+  },
+  {
+    "name": "all_g5_mean_fold_bagged",
+    "family": "all",
+    "groups": 5,
+    "objective": "mean",
+    "policy": "fold_bagged",
+    "coefficients": [
+      8.020706852228336e-19,
+      0.06762661900057913,
+      0.12560490507696861,
+      2.297968672264623e-17,
+      1.186025865708498e-18,
+      5.0395838399665955e-21,
+      0.004512500186147596,
+      0.006860635863731598,
+      1.3106581309530582e-18,
+      0.06356113947396465,
+      2.775990435154811e-18,
+      0.11444043689979139,
+      0.1427067472078832,
+      0.13487431433348498,
+      0.20680169648060956,
+      1.755470405281982e-19,
+      0.022035405953449713,
+      0.09072679039905011,
+      0.0439758528036548,
+      0.3010011912401857,
+      0.2669851871369951,
+      8.377161552444661e-18,
+      0.010603648496275972,
+      0.0331294103204749,
+      1.0991902997011406e-17,
+      0.333014812863005,
+      0.005954006492414392,
+      0.06370738040681613,
+      0.1013328559018929,
+      0.028635972805239884,
+      -0.01,
+      -0.009999999999999995,
+      -0.009999999999999997,
+      0.006241036408825659,
+      -0.006407473583526863
+    ],
+    "feature_names": [
+      "pure_candidate0_g0",
+      "pure_candidate0_g1",
+      "pure_candidate0_g2",
+      "pure_candidate0_g3",
+      "pure_candidate0_g4",
+      "pure_candidate1_g0",
+      "pure_candidate1_g1",
+      "pure_candidate1_g2",
+      "pure_candidate1_g3",
+      "pure_candidate1_g4",
+      "fusion_diverse_volatility_mean_p0.03_g0",
+      "fusion_diverse_volatility_mean_p0.03_g1",
+      "fusion_diverse_volatility_mean_p0.03_g2",
+      "fusion_diverse_volatility_mean_p0.03_g3",
+      "fusion_diverse_volatility_mean_p0.03_g4",
+      "fusion_diverse_volatility_minimum_gain_p0.03_g0",
+      "fusion_diverse_volatility_minimum_gain_p0.03_g1",
+      "fusion_diverse_volatility_minimum_gain_p0.03_g2",
+      "fusion_diverse_volatility_minimum_gain_p0.03_g3",
+      "fusion_diverse_volatility_minimum_gain_p0.03_g4",
+      "seed_diverse_g5_weakest_pooled_g0",
+      "seed_diverse_g5_weakest_pooled_g1",
+      "seed_diverse_g5_weakest_pooled_g2",
+      "seed_diverse_g5_weakest_pooled_g3",
+      "seed_diverse_g5_weakest_pooled_g4",
+      "seed_diverse_g5_mean_pooled_g0",
+      "seed_diverse_g5_mean_pooled_g1",
+      "seed_diverse_g5_mean_pooled_g2",
+      "seed_diverse_g5_mean_pooled_g3",
+      "seed_diverse_g5_mean_pooled_g4",
+      "calibration0",
+      "calibration1",
+      "calibration2",
+      "calibration3",
+      "calibration4"
+    ],
+    "subfits": [
+      {
+        "coefficients": [
+          2.1067246047186764e-18,
+          0.05438862516109009,
+          0.07328272042135134,
+          6.122358402731049e-17,
+          2.8561023096447718e-18,
+          3.4493304361896845e-21,
+          5.315808017000766e-18,
+          0.016650190852421552,
+          8.938769587713193e-19,
+          0.009611661794152597,
+          2.627857895058531e-19,
+          0.09811316602891468,
+          0.0603621208492667,
+          0.03797583376370867,
+          0.1544804197901278,
+          2.0364374702814501e-19,
+          0.0066159909449704435,
+          2.195721451953207e-18,
+          0.0,
+          0.35,
+          0.2557735588652764,
+          8.055542739991717e-18,
+          9.924723062565562e-19,
+          7.034003031034409e-18,
+          2.5368968367148867e-17,
+          0.3442264411347236,
+          0.008780062676497273,
+          0.051053308325246724,
+          0.07704834725331774,
+          0.08590791841571965,
+          -0.01,
+          -0.009999999999999988,
+          -0.01,
+          0.0023168275543153133,
+          -0.006280187124071066
+        ],
+        "feature_names": [
+          "pure_candidate0_g0",
+          "pure_candidate0_g1",
+          "pure_candidate0_g2",
+          "pure_candidate0_g3",
+          "pure_candidate0_g4",
+          "pure_candidate1_g0",
+          "pure_candidate1_g1",
+          "pure_candidate1_g2",
+          "pure_candidate1_g3",
+          "pure_candidate1_g4",
+          "fusion_diverse_volatility_mean_p0.03_g0",
+          "fusion_diverse_volatility_mean_p0.03_g1",
+          "fusion_diverse_volatility_mean_p0.03_g2",
+          "fusion_diverse_volatility_mean_p0.03_g3",
+          "fusion_diverse_volatility_mean_p0.03_g4",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g0",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g1",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g2",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g3",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g4",
+          "seed_diverse_g5_weakest_pooled_g0",
+          "seed_diverse_g5_weakest_pooled_g1",
+          "seed_diverse_g5_weakest_pooled_g2",
+          "seed_diverse_g5_weakest_pooled_g3",
+          "seed_diverse_g5_weakest_pooled_g4",
+          "seed_diverse_g5_mean_pooled_g0",
+          "seed_diverse_g5_mean_pooled_g1",
+          "seed_diverse_g5_mean_pooled_g2",
+          "seed_diverse_g5_mean_pooled_g3",
+          "seed_diverse_g5_mean_pooled_g4",
+          "calibration0",
+          "calibration1",
+          "calibration2",
+          "calibration3",
+          "calibration4"
+        ],
+        "feasible": true,
+        "optimizer_success": true,
+        "message": "Optimization terminated successfully",
+        "origins": [
+          864,
+          1008
+        ]
+      },
+      {
+        "coefficients": [
+          2.994874509498242e-19,
+          0.07215959264919315,
+          0.17877156617185944,
+          0.0,
+          7.019752874807222e-19,
+          1.1669421083710102e-20,
+          1.195738023287235e-17,
+          0.003931716738773161,
+          2.018335030441175e-18,
+          0.18107175662774133,
+          8.06518551595858e-18,
+          0.13898461972375467,
+          0.17801814519509201,
+          0.15648283850378852,
+          0.11592466965170109,
+          1.7345302955657556e-19,
+          0.0594902269153787,
+          0.14002742853320016,
+          1.5092527656448197e-19,
+          0.3030035737205575,
+          0.2680508389851556,
+          1.1846474148504358e-20,
+          0.02071431048878829,
+          0.09938823096142468,
+          7.606740623885347e-18,
+          0.3319491610148444,
+          0.009081956800745904,
+          0.07853683287228701,
+          0.14657768454160264,
+          8.922676933112228e-20,
+          -0.009999999999999998,
+          -0.009999999999999998,
+          -0.009999999999999995,
+          0.01,
+          -0.0067809962870328516
+        ],
+        "feature_names": [
+          "pure_candidate0_g0",
+          "pure_candidate0_g1",
+          "pure_candidate0_g2",
+          "pure_candidate0_g3",
+          "pure_candidate0_g4",
+          "pure_candidate1_g0",
+          "pure_candidate1_g1",
+          "pure_candidate1_g2",
+          "pure_candidate1_g3",
+          "pure_candidate1_g4",
+          "fusion_diverse_volatility_mean_p0.03_g0",
+          "fusion_diverse_volatility_mean_p0.03_g1",
+          "fusion_diverse_volatility_mean_p0.03_g2",
+          "fusion_diverse_volatility_mean_p0.03_g3",
+          "fusion_diverse_volatility_mean_p0.03_g4",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g0",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g1",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g2",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g3",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g4",
+          "seed_diverse_g5_weakest_pooled_g0",
+          "seed_diverse_g5_weakest_pooled_g1",
+          "seed_diverse_g5_weakest_pooled_g2",
+          "seed_diverse_g5_weakest_pooled_g3",
+          "seed_diverse_g5_weakest_pooled_g4",
+          "seed_diverse_g5_mean_pooled_g0",
+          "seed_diverse_g5_mean_pooled_g1",
+          "seed_diverse_g5_mean_pooled_g2",
+          "seed_diverse_g5_mean_pooled_g3",
+          "seed_diverse_g5_mean_pooled_g4",
+          "calibration0",
+          "calibration1",
+          "calibration2",
+          "calibration3",
+          "calibration4"
+        ],
+        "feasible": true,
+        "optimizer_success": true,
+        "message": "Optimization terminated successfully",
+        "origins": [
+          720,
+          1008
+        ]
+      },
+      {
+        "coefficients": [
+          0.0,
+          0.07633163919145415,
+          0.12476042863769508,
+          7.715476140628203e-18,
+          0.0,
+          0.0,
+          0.013537500558442769,
+          8.032725923133383e-17,
+          1.0197624036466805e-18,
+          2.9323743685105462e-18,
+          0.0,
+          0.10622352494670481,
+          0.1897399755792909,
+          0.21016427073295782,
+          0.34999999999999976,
+          1.49544344999874e-19,
+          0.0,
+          0.13215294266395017,
+          0.1319275584109644,
+          0.2499999999999997,
+          0.27713116356055323,
+          1.7064095443193762e-17,
+          0.011096635000039625,
+          9.72016325143032e-18,
+          0.0,
+          0.32286883643944697,
+          0.0,
+          0.06153200002291464,
+          0.0803725359107583,
+          0.0,
+          -0.01,
+          -0.01,
+          -0.009999999999999992,
+          0.006406281672161664,
+          -0.006161237339476669
+        ],
+        "feature_names": [
+          "pure_candidate0_g0",
+          "pure_candidate0_g1",
+          "pure_candidate0_g2",
+          "pure_candidate0_g3",
+          "pure_candidate0_g4",
+          "pure_candidate1_g0",
+          "pure_candidate1_g1",
+          "pure_candidate1_g2",
+          "pure_candidate1_g3",
+          "pure_candidate1_g4",
+          "fusion_diverse_volatility_mean_p0.03_g0",
+          "fusion_diverse_volatility_mean_p0.03_g1",
+          "fusion_diverse_volatility_mean_p0.03_g2",
+          "fusion_diverse_volatility_mean_p0.03_g3",
+          "fusion_diverse_volatility_mean_p0.03_g4",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g0",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g1",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g2",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g3",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g4",
+          "seed_diverse_g5_weakest_pooled_g0",
+          "seed_diverse_g5_weakest_pooled_g1",
+          "seed_diverse_g5_weakest_pooled_g2",
+          "seed_diverse_g5_weakest_pooled_g3",
+          "seed_diverse_g5_weakest_pooled_g4",
+          "seed_diverse_g5_mean_pooled_g0",
+          "seed_diverse_g5_mean_pooled_g1",
+          "seed_diverse_g5_mean_pooled_g2",
+          "seed_diverse_g5_mean_pooled_g3",
+          "seed_diverse_g5_mean_pooled_g4",
+          "calibration0",
+          "calibration1",
+          "calibration2",
+          "calibration3",
+          "calibration4"
+        ],
+        "feasible": true,
+        "optimizer_success": true,
+        "message": "Optimization terminated successfully",
+        "origins": [
+          720,
+          864
+        ]
+      }
+    ],
+    "feasible": true,
+    "folds": [
+      {
+        "origin": 720,
+        "metrics": {
+          "MAE": 331306.8404033592,
+          "RMSE": 824605.102269883,
+          "MAPE": 52.81503627958442,
+          "M3": 35.59255708465497,
+          "M3_n": 39109,
+          "M6": 32.56245381251539,
+          "M6_n": 16690
+        },
+        "reference_metrics": {
+          "MAE": 331573.89788042585,
+          "RMSE": 828302.0267301516,
+          "MAPE": 53.93344735650061,
+          "M3": 35.686548733574895,
+          "M3_n": 39109,
+          "M6": 32.667168141292336,
+          "M6_n": 16690
+        },
+        "ratios": [
+          0.9991945762957404,
+          0.9955367434329929,
+          0.9792631264691188,
+          0.9973661883186957,
+          0.9967945085315008
+        ],
+        "mean_gain_percent": 0.6368971390390277
+      },
+      {
+        "origin": 864,
+        "metrics": {
+          "MAE": 315176.583026333,
+          "RMSE": 759214.8401223092,
+          "MAPE": 43.38127293686208,
+          "M3": 34.899706029382166,
+          "M3_n": 39424,
+          "M6": 32.38716929876181,
+          "M6_n": 16993
+        },
+        "reference_metrics": {
+          "MAE": 314662.40188173694,
+          "RMSE": 756790.2344150675,
+          "MAPE": 43.68638676585328,
+          "M3": 34.843575714776925,
+          "M3_n": 39424,
+          "M6": 32.487625609881675,
+          "M6_n": 16993
+        },
+        "ratios": [
+          1.001634072394799,
+          1.0032038015251554,
+          0.9930158145001435,
+          1.0016109229163135,
+          0.9969078592468972
+        ],
+        "mean_gain_percent": 0.07255058833383066
+      },
+      {
+        "origin": 1008,
+        "metrics": {
+          "MAE": 324263.2728552201,
+          "RMSE": 806418.8154884386,
+          "MAPE": 49.707535615283895,
+          "M3": 35.4101354689317,
+          "M3_n": 39316,
+          "M6": 32.94923239643341,
+          "M6_n": 17181
+        },
+        "reference_metrics": {
+          "MAE": 324299.96346416976,
+          "RMSE": 808862.6864598271,
+          "MAPE": 50.238433546702446,
+          "M3": 35.39685975814384,
+          "M3_n": 39316,
+          "M6": 33.056546659028626,
+          "M6_n": 17181
+        },
+        "ratios": [
+          0.9998868621243192,
+          0.9969786330704848,
+          0.9894324346135311,
+          1.0003750533487594,
+          0.9967536154425887
+        ],
+        "mean_gain_percent": 0.331468028006332
+      }
+    ],
+    "mean_gain_percent": 0.3469719184597153,
+    "metric_gain_percent": {
+      "MAE": -0.02385036049528111,
+      "RMSE": 0.14269406571223442,
+      "MAPE": 1.2762874805735458,
+      "M3": 0.021594513874367838,
+      "M6": 0.31813389263378733
+    },
+    "mean_metric_wins": 4,
+    "improved_origins": 3,
+    "weakest_mean_gain_percent": -0.02385036049528111,
+    "worst_single_deterioration_percent": 0.3203801525155425,
+    "worst_fold_gain_percent": 0.07255058833383066,
+    "eligible": true,
+    "preferred_five": false,
+    "fallback_four": true,
+    "seconds": 2.2132201000349596
+  },
+  {
+    "name": "all_g5_weakest_pooled",
+    "family": "all",
+    "groups": 5,
+    "objective": "weakest",
+    "policy": "pooled",
+    "coefficients": [
+      0.01193582473945348,
+      0.16302551853888103,
+      0.06598396994010429,
+      0.0,
+      0.0,
+      0.002343108002936156,
+      0.10581844157180013,
+      0.01953352484805673,
+      3.0389938541526075e-17,
+      0.0,
+      0.007644515601629049,
+      2.4055577955317723e-16,
+      0.0,
+      0.06834156453530658,
+      0.25000000000000067,
+      7.386127652733533e-17,
+      0.07150522197869337,
+      0.03158237089830691,
+      9.366868618191109e-16,
+      0.35,
+      0.13693871077093595,
+      0.020168858342685406,
+      0.04545107419374913,
+      0.033334780586885604,
+      0.0,
+      0.15724380111849656,
+      0.013387208266462588,
+      0.05209663612969098,
+      0.06877701120759613,
+      0.0,
+      -0.01,
+      0.00999999999999973,
+      0.00273698353485044,
+      0.0017272414420741336,
+      0.00857519217349975
+    ],
+    "feature_names": [
+      "pure_candidate0_g0",
+      "pure_candidate0_g1",
+      "pure_candidate0_g2",
+      "pure_candidate0_g3",
+      "pure_candidate0_g4",
+      "pure_candidate1_g0",
+      "pure_candidate1_g1",
+      "pure_candidate1_g2",
+      "pure_candidate1_g3",
+      "pure_candidate1_g4",
+      "fusion_diverse_volatility_mean_p0.03_g0",
+      "fusion_diverse_volatility_mean_p0.03_g1",
+      "fusion_diverse_volatility_mean_p0.03_g2",
+      "fusion_diverse_volatility_mean_p0.03_g3",
+      "fusion_diverse_volatility_mean_p0.03_g4",
+      "fusion_diverse_volatility_minimum_gain_p0.03_g0",
+      "fusion_diverse_volatility_minimum_gain_p0.03_g1",
+      "fusion_diverse_volatility_minimum_gain_p0.03_g2",
+      "fusion_diverse_volatility_minimum_gain_p0.03_g3",
+      "fusion_diverse_volatility_minimum_gain_p0.03_g4",
+      "seed_diverse_g5_weakest_pooled_g0",
+      "seed_diverse_g5_weakest_pooled_g1",
+      "seed_diverse_g5_weakest_pooled_g2",
+      "seed_diverse_g5_weakest_pooled_g3",
+      "seed_diverse_g5_weakest_pooled_g4",
+      "seed_diverse_g5_mean_pooled_g0",
+      "seed_diverse_g5_mean_pooled_g1",
+      "seed_diverse_g5_mean_pooled_g2",
+      "seed_diverse_g5_mean_pooled_g3",
+      "seed_diverse_g5_mean_pooled_g4",
+      "calibration0",
+      "calibration1",
+      "calibration2",
+      "calibration3",
+      "calibration4"
+    ],
+    "subfits": [
+      {
+        "coefficients": [
+          0.01193582473945348,
+          0.16302551853888103,
+          0.06598396994010429,
+          0.0,
+          0.0,
+          0.002343108002936156,
+          0.10581844157180013,
+          0.01953352484805673,
+          3.0389938541526075e-17,
+          0.0,
+          0.007644515601629049,
+          2.4055577955317723e-16,
+          0.0,
+          0.06834156453530658,
+          0.25000000000000067,
+          7.386127652733533e-17,
+          0.07150522197869337,
+          0.03158237089830691,
+          9.366868618191109e-16,
+          0.35,
+          0.13693871077093595,
+          0.020168858342685406,
+          0.04545107419374913,
+          0.033334780586885604,
+          0.0,
+          0.15724380111849656,
+          0.013387208266462588,
+          0.05209663612969098,
+          0.06877701120759613,
+          0.0,
+          -0.01,
+          0.00999999999999973,
+          0.00273698353485044,
+          0.0017272414420741336,
+          0.00857519217349975
+        ],
+        "feature_names": [
+          "pure_candidate0_g0",
+          "pure_candidate0_g1",
+          "pure_candidate0_g2",
+          "pure_candidate0_g3",
+          "pure_candidate0_g4",
+          "pure_candidate1_g0",
+          "pure_candidate1_g1",
+          "pure_candidate1_g2",
+          "pure_candidate1_g3",
+          "pure_candidate1_g4",
+          "fusion_diverse_volatility_mean_p0.03_g0",
+          "fusion_diverse_volatility_mean_p0.03_g1",
+          "fusion_diverse_volatility_mean_p0.03_g2",
+          "fusion_diverse_volatility_mean_p0.03_g3",
+          "fusion_diverse_volatility_mean_p0.03_g4",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g0",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g1",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g2",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g3",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g4",
+          "seed_diverse_g5_weakest_pooled_g0",
+          "seed_diverse_g5_weakest_pooled_g1",
+          "seed_diverse_g5_weakest_pooled_g2",
+          "seed_diverse_g5_weakest_pooled_g3",
+          "seed_diverse_g5_weakest_pooled_g4",
+          "seed_diverse_g5_mean_pooled_g0",
+          "seed_diverse_g5_mean_pooled_g1",
+          "seed_diverse_g5_mean_pooled_g2",
+          "seed_diverse_g5_mean_pooled_g3",
+          "seed_diverse_g5_mean_pooled_g4",
+          "calibration0",
+          "calibration1",
+          "calibration2",
+          "calibration3",
+          "calibration4"
+        ],
+        "feasible": true,
+        "optimizer_success": true,
+        "message": "Optimization terminated successfully",
+        "origins": [
+          720,
+          864,
+          1008
+        ]
+      }
+    ],
+    "feasible": true,
+    "folds": [
+      {
+        "origin": 720,
+        "metrics": {
+          "MAE": 330645.9353614282,
+          "RMSE": 822427.1221923793,
+          "MAPE": 53.41369721165016,
+          "M3": 35.49282143979238,
+          "M3_n": 39109,
+          "M6": 32.56991197050069,
+          "M6_n": 16690
+        },
+        "reference_metrics": {
+          "MAE": 331573.89788042585,
+          "RMSE": 828302.0267301516,
+          "MAPE": 53.93344735650061,
+          "M3": 35.686548733574895,
+          "M3_n": 39109,
+          "M6": 32.667168141292336,
+          "M6_n": 16690
+        },
+        "ratios": [
+          0.9972013402595028,
+          0.9929072918474383,
+          0.990363120283877,
+          0.9945714197461675,
+          0.9970228159854263
+        ],
+        "mean_gain_percent": 0.5586802375517563
+      },
+      {
+        "origin": 864,
+        "metrics": {
+          "MAE": 313890.53441634495,
+          "RMSE": 754468.9389545759,
+          "MAPE": 43.75260911977224,
+          "M3": 34.82500975833291,
+          "M3_n": 39424,
+          "M6": 32.41437244607444,
+          "M6_n": 16993
+        },
+        "reference_metrics": {
+          "MAE": 314662.40188173694,
+          "RMSE": 756790.2344150675,
+          "MAPE": 43.68638676585328,
+          "M3": 34.843575714776925,
+          "M3_n": 39424,
+          "M6": 32.487625609881675,
+          "M6_n": 16993
+        },
+        "ratios": [
+          0.9975469981136097,
+          0.9969327095475992,
+          1.001515857886666,
+          0.9994671627103948,
+          0.9977451979813213
+        ],
+        "mean_gain_percent": 0.13584147520818712
+      },
+      {
+        "origin": 1008,
+        "metrics": {
+          "MAE": 324022.20740795933,
+          "RMSE": 808068.2448920988,
+          "MAPE": 50.339557553781546,
+          "M3": 35.39166622734086,
+          "M3_n": 39316,
+          "M6": 33.02758401905829,
+          "M6_n": 17181
+        },
+        "reference_metrics": {
+          "MAE": 324299.96346416976,
+          "RMSE": 808862.6864598271,
+          "MAPE": 50.238433546702446,
+          "M3": 35.39685975814384,
+          "M3_n": 39316,
+          "M6": 33.056546659028626,
+          "M6_n": 17181
+        },
+        "ratios": [
+          0.9991435211609541,
+          0.9990178288836572,
+          1.0020128813726863,
+          0.9998532770749026,
+          0.9991238455647203
+        ],
+        "mean_gain_percent": 0.016972918861601904
+      }
+    ],
+    "mean_gain_percent": 0.23716487720716328,
+    "metric_gain_percent": {
+      "MAE": 0.20360468219777772,
+      "RMSE": 0.3714056573768443,
+      "MAPE": 0.20360468189236647,
+      "M3": 0.20360468228450834,
+      "M6": 0.20360468228440842
+    },
+    "mean_metric_wins": 5,
+    "improved_origins": 3,
+    "weakest_mean_gain_percent": 0.20360468189236647,
+    "worst_single_deterioration_percent": 0.20128813726862926,
+    "worst_fold_gain_percent": 0.016972918861601904,
+    "eligible": true,
+    "preferred_five": true,
+    "fallback_four": true,
+    "seconds": 1.5994862000225112
+  },
+  {
+    "name": "all_g5_weakest_fold_bagged",
+    "family": "all",
+    "groups": 5,
+    "objective": "weakest",
+    "policy": "fold_bagged",
+    "coefficients": [
+      0.024681786777891433,
+      0.1518871359438835,
+      0.06630458087180792,
+      0.013373024296689635,
+      7.419909461595957e-17,
+      0.02902307965867035,
+      0.0958658644176601,
+      0.014515997770021693,
+      1.1789767564822956e-17,
+      0.02686104638279693,
+      0.012796583893259305,
+      0.0032988644727820764,
+      0.0071219862859207865,
+      0.06936651528748823,
+      0.18002783420995402,
+      0.0033567317251031723,
+      0.06634487849061675,
+      0.03969442513259691,
+      0.03794266227975262,
+      0.3499999999999997,
+      0.14221941885764292,
+      0.017633587053472618,
+      0.04397215254717824,
+      0.029217479463652548,
+      0.00545225648649066,
+      0.16473427095689167,
+      0.01256742048564879,
+      0.050721794516675335,
+      0.06095136718744835,
+      0.03765886292075835,
+      -0.003333333333333391,
+      0.01,
+      0.0006667463771890479,
+      0.002474895895424548,
+      0.00749247965542725
+    ],
+    "feature_names": [
+      "pure_candidate0_g0",
+      "pure_candidate0_g1",
+      "pure_candidate0_g2",
+      "pure_candidate0_g3",
+      "pure_candidate0_g4",
+      "pure_candidate1_g0",
+      "pure_candidate1_g1",
+      "pure_candidate1_g2",
+      "pure_candidate1_g3",
+      "pure_candidate1_g4",
+      "fusion_diverse_volatility_mean_p0.03_g0",
+      "fusion_diverse_volatility_mean_p0.03_g1",
+      "fusion_diverse_volatility_mean_p0.03_g2",
+      "fusion_diverse_volatility_mean_p0.03_g3",
+      "fusion_diverse_volatility_mean_p0.03_g4",
+      "fusion_diverse_volatility_minimum_gain_p0.03_g0",
+      "fusion_diverse_volatility_minimum_gain_p0.03_g1",
+      "fusion_diverse_volatility_minimum_gain_p0.03_g2",
+      "fusion_diverse_volatility_minimum_gain_p0.03_g3",
+      "fusion_diverse_volatility_minimum_gain_p0.03_g4",
+      "seed_diverse_g5_weakest_pooled_g0",
+      "seed_diverse_g5_weakest_pooled_g1",
+      "seed_diverse_g5_weakest_pooled_g2",
+      "seed_diverse_g5_weakest_pooled_g3",
+      "seed_diverse_g5_weakest_pooled_g4",
+      "seed_diverse_g5_mean_pooled_g0",
+      "seed_diverse_g5_mean_pooled_g1",
+      "seed_diverse_g5_mean_pooled_g2",
+      "seed_diverse_g5_mean_pooled_g3",
+      "seed_diverse_g5_mean_pooled_g4",
+      "calibration0",
+      "calibration1",
+      "calibration2",
+      "calibration3",
+      "calibration4"
+    ],
+    "subfits": [
+      {
+        "coefficients": [
+          0.0,
+          0.13637973955764646,
+          0.04578163473953904,
+          3.027633976782548e-17,
+          0.0,
+          5.191461954202469e-18,
+          0.07880687188847633,
+          0.03148179009646246,
+          0.0,
+          5.0503785838719827e-17,
+          0.01758164344290556,
+          0.0001558525203664373,
+          0.0,
+          0.013976629586006258,
+          0.12066664177825379,
+          0.0,
+          0.039974970682971574,
+          1.2490220490631177e-17,
+          0.0,
+          0.34999999999999987,
+          0.17847132826213188,
+          0.015738435603768173,
+          0.036977462516875205,
+          1.3146979883659319e-17,
+          0.01635676945947168,
+          0.2158129945718933,
+          0.014522644712525673,
+          0.046085841936303676,
+          0.06857460007594066,
+          0.11297658876227477,
+          -0.01,
+          0.01,
+          -0.001215355240667456,
+          0.0004679467364718864,
+          0.00253281003875914
+        ],
+        "feature_names": [
+          "pure_candidate0_g0",
+          "pure_candidate0_g1",
+          "pure_candidate0_g2",
+          "pure_candidate0_g3",
+          "pure_candidate0_g4",
+          "pure_candidate1_g0",
+          "pure_candidate1_g1",
+          "pure_candidate1_g2",
+          "pure_candidate1_g3",
+          "pure_candidate1_g4",
+          "fusion_diverse_volatility_mean_p0.03_g0",
+          "fusion_diverse_volatility_mean_p0.03_g1",
+          "fusion_diverse_volatility_mean_p0.03_g2",
+          "fusion_diverse_volatility_mean_p0.03_g3",
+          "fusion_diverse_volatility_mean_p0.03_g4",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g0",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g1",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g2",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g3",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g4",
+          "seed_diverse_g5_weakest_pooled_g0",
+          "seed_diverse_g5_weakest_pooled_g1",
+          "seed_diverse_g5_weakest_pooled_g2",
+          "seed_diverse_g5_weakest_pooled_g3",
+          "seed_diverse_g5_weakest_pooled_g4",
+          "seed_diverse_g5_mean_pooled_g0",
+          "seed_diverse_g5_mean_pooled_g1",
+          "seed_diverse_g5_mean_pooled_g2",
+          "seed_diverse_g5_mean_pooled_g3",
+          "seed_diverse_g5_mean_pooled_g4",
+          "calibration0",
+          "calibration1",
+          "calibration2",
+          "calibration3",
+          "calibration4"
+        ],
+        "feasible": true,
+        "optimizer_success": true,
+        "message": "Optimization terminated successfully",
+        "origins": [
+          864,
+          1008
+        ]
+      },
+      {
+        "coefficients": [
+          0.046922590994784484,
+          0.16844380245238755,
+          0.09296346878062722,
+          0.04011907289006888,
+          2.225972838478787e-16,
+          0.02857889828016482,
+          0.07522763224386964,
+          0.009261973177610227,
+          0.0,
+          0.08058313914839073,
+          0.020808108236872357,
+          0.009740740897979543,
+          2.555215751181028e-16,
+          0.0630870473108173,
+          0.16941686085160806,
+          0.010070195175309443,
+          0.0997042431787464,
+          0.05587280293984281,
+          5.325826927514442e-17,
+          0.35,
+          0.08455423446582379,
+          0.022542877720809516,
+          0.05079486604696804,
+          0.08765243839095763,
+          3.030026799791756e-16,
+          0.09857886262132895,
+          0.02030413971509708,
+          0.05446554022870819,
+          0.04072093746738645,
+          2.0950339361146447e-16,
+          0.009999999999999828,
+          0.01,
+          -0.002404456081461375,
+          0.004887267555744475,
+          0.01
+        ],
+        "feature_names": [
+          "pure_candidate0_g0",
+          "pure_candidate0_g1",
+          "pure_candidate0_g2",
+          "pure_candidate0_g3",
+          "pure_candidate0_g4",
+          "pure_candidate1_g0",
+          "pure_candidate1_g1",
+          "pure_candidate1_g2",
+          "pure_candidate1_g3",
+          "pure_candidate1_g4",
+          "fusion_diverse_volatility_mean_p0.03_g0",
+          "fusion_diverse_volatility_mean_p0.03_g1",
+          "fusion_diverse_volatility_mean_p0.03_g2",
+          "fusion_diverse_volatility_mean_p0.03_g3",
+          "fusion_diverse_volatility_mean_p0.03_g4",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g0",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g1",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g2",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g3",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g4",
+          "seed_diverse_g5_weakest_pooled_g0",
+          "seed_diverse_g5_weakest_pooled_g1",
+          "seed_diverse_g5_weakest_pooled_g2",
+          "seed_diverse_g5_weakest_pooled_g3",
+          "seed_diverse_g5_weakest_pooled_g4",
+          "seed_diverse_g5_mean_pooled_g0",
+          "seed_diverse_g5_mean_pooled_g1",
+          "seed_diverse_g5_mean_pooled_g2",
+          "seed_diverse_g5_mean_pooled_g3",
+          "seed_diverse_g5_mean_pooled_g4",
+          "calibration0",
+          "calibration1",
+          "calibration2",
+          "calibration3",
+          "calibration4"
+        ],
+        "feasible": true,
+        "optimizer_success": true,
+        "message": "Optimization terminated successfully",
+        "origins": [
+          720,
+          1008
+        ]
+      },
+      {
+        "coefficients": [
+          0.027122769338889813,
+          0.15083786582161646,
+          0.06016863909525748,
+          2.1582817125744484e-18,
+          0.0,
+          0.05849034069584624,
+          0.13356308912063428,
+          0.0028042300359923935,
+          3.536930269446887e-17,
+          0.0,
+          0.0,
+          2.494679512442385e-16,
+          0.021365958857762102,
+          0.13103586896564115,
+          0.2500000000000002,
+          7.541469261353022e-17,
+          0.05935542161013226,
+          0.0632104724579479,
+          0.1138279868392578,
+          0.34999999999999926,
+          0.16363269384497311,
+          0.014619447835840167,
+          0.04414412907769148,
+          0.0,
+          0.0,
+          0.1798109556774527,
+          0.002875477029323617,
+          0.05161400138501415,
+          0.07355856401901795,
+          7.259185423429631e-17,
+          -0.01,
+          0.01,
+          0.005620050453695975,
+          0.0020694733940572817,
+          0.009944628927522608
+        ],
+        "feature_names": [
+          "pure_candidate0_g0",
+          "pure_candidate0_g1",
+          "pure_candidate0_g2",
+          "pure_candidate0_g3",
+          "pure_candidate0_g4",
+          "pure_candidate1_g0",
+          "pure_candidate1_g1",
+          "pure_candidate1_g2",
+          "pure_candidate1_g3",
+          "pure_candidate1_g4",
+          "fusion_diverse_volatility_mean_p0.03_g0",
+          "fusion_diverse_volatility_mean_p0.03_g1",
+          "fusion_diverse_volatility_mean_p0.03_g2",
+          "fusion_diverse_volatility_mean_p0.03_g3",
+          "fusion_diverse_volatility_mean_p0.03_g4",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g0",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g1",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g2",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g3",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g4",
+          "seed_diverse_g5_weakest_pooled_g0",
+          "seed_diverse_g5_weakest_pooled_g1",
+          "seed_diverse_g5_weakest_pooled_g2",
+          "seed_diverse_g5_weakest_pooled_g3",
+          "seed_diverse_g5_weakest_pooled_g4",
+          "seed_diverse_g5_mean_pooled_g0",
+          "seed_diverse_g5_mean_pooled_g1",
+          "seed_diverse_g5_mean_pooled_g2",
+          "seed_diverse_g5_mean_pooled_g3",
+          "seed_diverse_g5_mean_pooled_g4",
+          "calibration0",
+          "calibration1",
+          "calibration2",
+          "calibration3",
+          "calibration4"
+        ],
+        "feasible": true,
+        "optimizer_success": true,
+        "message": "Optimization terminated successfully",
+        "origins": [
+          720,
+          864
+        ]
+      }
+    ],
+    "feasible": true,
+    "folds": [
+      {
+        "origin": 720,
+        "metrics": {
+          "MAE": 330726.068882498,
+          "RMSE": 823297.4315543053,
+          "MAPE": 53.46551900563401,
+          "M3": 35.518249703909596,
+          "M3_n": 39109,
+          "M6": 32.5799091250432,
+          "M6_n": 16690
+        },
+        "reference_metrics": {
+          "MAE": 331573.89788042585,
+          "RMSE": 828302.0267301516,
+          "MAPE": 53.93344735650061,
+          "M3": 35.686548733574895,
+          "M3_n": 39109,
+          "M6": 32.667168141292336,
+          "M6_n": 16690
+        },
+        "ratios": [
+          0.997443016463758,
+          0.9939580068449153,
+          0.9913239673374931,
+          0.9952839645289947,
+          0.9973288466306072
+        ],
+        "mean_gain_percent": 0.49324396388463754
+      },
+      {
+        "origin": 864,
+        "metrics": {
+          "MAE": 314149.9432407462,
+          "RMSE": 755686.8523413696,
+          "MAPE": 43.77497168841061,
+          "M3": 34.83199645719029,
+          "M3_n": 39424,
+          "M6": 32.42714620769264,
+          "M6_n": 16993
+        },
+        "reference_metrics": {
+          "MAE": 314662.40188173694,
+          "RMSE": 756790.2344150675,
+          "MAPE": 43.68638676585328,
+          "M3": 34.843575714776925,
+          "M3_n": 39424,
+          "M6": 32.487625609881675,
+          "M6_n": 16993
+        },
+        "ratios": [
+          0.9983714017374617,
+          0.9985420239010474,
+          1.0020277466074756,
+          0.9996676788375161,
+          0.9981383865070569
+        ],
+        "mean_gain_percent": 0.0650552481888389
+      },
+      {
+        "origin": 1008,
+        "metrics": {
+          "MAE": 323912.8926936636,
+          "RMSE": 807241.100966483,
+          "MAPE": 50.342472273768735,
+          "M3": 35.37626688127679,
+          "M3_n": 39316,
+          "M6": 33.01428482959837,
+          "M6_n": 17181
+        },
+        "reference_metrics": {
+          "MAE": 324299.96346416976,
+          "RMSE": 808862.6864598271,
+          "MAPE": 50.238433546702446,
+          "M3": 35.39685975814384,
+          "M3_n": 39316,
+          "M6": 33.056546659028626,
+          "M6_n": 17181
+        },
+        "ratios": [
+          0.998806442139643,
+          0.9979952277185126,
+          1.0020708991049567,
+          0.9994182287070731,
+          0.9987215292067202
+        ],
+        "mean_gain_percent": 0.05975346246188673
+      }
+    ],
+    "mean_gain_percent": 0.2060175581784507,
+    "metric_gain_percent": {
+      "MAE": 0.17930465530456852,
+      "RMSE": 0.31682471785082766,
+      "MAPE": 0.15257956500249747,
+      "M3": 0.18767093088053466,
+      "M6": 0.19370792185385843
+    },
+    "mean_metric_wins": 5,
+    "improved_origins": 3,
+    "weakest_mean_gain_percent": 0.15257956500249747,
+    "worst_single_deterioration_percent": 0.2070899104956725,
+    "worst_fold_gain_percent": 0.05975346246188673,
+    "eligible": true,
+    "preferred_five": true,
+    "fallback_four": true,
+    "seconds": 2.8171766001032665
+  },
+  {
+    "name": "without_pure_g1_mean_pooled",
+    "family": "without_pure",
+    "groups": 1,
+    "objective": "mean",
+    "policy": "pooled",
+    "coefficients": [
+      0.3119573035226321,
+      0.24832508487555122,
+      1.3314675258098308e-17,
+      0.039717611601816874,
+      -0.01,
+      -0.01,
+      -0.01,
+      0.0020965987690249456,
+      -0.006862659605418549
+    ],
+    "feature_names": [
+      "fusion_diverse_volatility_mean_p0.03_g0",
+      "fusion_diverse_volatility_minimum_gain_p0.03_g0",
+      "seed_diverse_g5_weakest_pooled_g0",
+      "seed_diverse_g5_mean_pooled_g0",
+      "calibration0",
+      "calibration1",
+      "calibration2",
+      "calibration3",
+      "calibration4"
+    ],
+    "subfits": [
+      {
+        "coefficients": [
+          0.3119573035226321,
+          0.24832508487555122,
+          1.3314675258098308e-17,
+          0.039717611601816874,
+          -0.01,
+          -0.01,
+          -0.01,
+          0.0020965987690249456,
+          -0.006862659605418549
+        ],
+        "feature_names": [
+          "fusion_diverse_volatility_mean_p0.03_g0",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g0",
+          "seed_diverse_g5_weakest_pooled_g0",
+          "seed_diverse_g5_mean_pooled_g0",
+          "calibration0",
+          "calibration1",
+          "calibration2",
+          "calibration3",
+          "calibration4"
+        ],
+        "feasible": true,
+        "optimizer_success": true,
+        "message": "Optimization terminated successfully",
+        "origins": [
+          720,
+          864,
+          1008
+        ]
+      }
+    ],
+    "feasible": true,
+    "folds": [
+      {
+        "origin": 720,
+        "metrics": {
+          "MAE": 331321.158294992,
+          "RMSE": 824032.8590964589,
+          "MAPE": 52.88405280334736,
+          "M3": 35.56576978801416,
+          "M3_n": 39109,
+          "M6": 32.64122242433748,
+          "M6_n": 16690
+        },
+        "reference_metrics": {
+          "MAE": 331573.89788042585,
+          "RMSE": 828302.0267301516,
+          "MAPE": 53.93344735650061,
+          "M3": 35.686548733574895,
+          "M3_n": 39109,
+          "M6": 32.667168141292336,
+          "M6_n": 16690
+        },
+        "ratios": [
+          0.9992377578963559,
+          0.9948458804929575,
+          0.9805427873687224,
+          0.9966155610489982,
+          0.999205755551181
+        ],
+        "mean_gain_percent": 0.5910451528357008
+      },
+      {
+        "origin": 864,
+        "metrics": {
+          "MAE": 314632.4203752716,
+          "RMSE": 757007.5490834628,
+          "MAPE": 43.3973802790877,
+          "M3": 34.896498193723566,
+          "M3_n": 39424,
+          "M6": 32.41162087610036,
+          "M6_n": 16993
+        },
+        "reference_metrics": {
+          "MAE": 314662.40188173694,
+          "RMSE": 756790.2344150675,
+          "MAPE": 43.68638676585328,
+          "M3": 34.843575714776925,
+          "M3_n": 39424,
+          "M6": 32.487625609881675,
+          "M6_n": 16993
+        },
+        "ratios": [
+          0.9999047184973926,
+          1.000287153108633,
+          0.9933845184241358,
+          1.0015188590109079,
+          0.9976605020417928
+        ],
+        "mean_gain_percent": 0.14488497834275194
+      },
+      {
+        "origin": 1008,
+        "metrics": {
+          "MAE": 324558.6003405398,
+          "RMSE": 808480.0011360087,
+          "MAPE": 49.91552497905971,
+          "M3": 35.460771618065465,
+          "M3_n": 39316,
+          "M6": 33.03360734375797,
+          "M6_n": 17181
+        },
+        "reference_metrics": {
+          "MAE": 324299.96346416976,
+          "RMSE": 808862.6864598271,
+          "MAPE": 50.238433546702446,
+          "M3": 35.39685975814384,
+          "M3_n": 39316,
+          "M6": 33.056546659028626,
+          "M6_n": 17181
+        },
+        "ratios": [
+          1.0007975236062543,
+          0.9995268846860851,
+          0.9935724793779138,
+          1.001805579940094,
+          0.9993060583276508
+        ],
+        "mean_gain_percent": 0.09982948124003244
+      }
+    ],
+    "mean_gain_percent": 0.2785865374728247,
+    "metric_gain_percent": {
+      "MAE": 0.0019999999999131823,
+      "RMSE": 0.17800272374414172,
+      "MAPE": 1.0833404943075942,
+      "M3": 0.002000000000002,
+      "M6": 0.1275894693125057
+    },
+    "mean_metric_wins": 5,
+    "improved_origins": 3,
+    "weakest_mean_gain_percent": 0.0019999999999131823,
+    "worst_single_deterioration_percent": 0.18055799400940042,
+    "worst_fold_gain_percent": 0.09982948124003244,
+    "eligible": true,
+    "preferred_five": true,
+    "fallback_four": true,
+    "seconds": 0.36434460000600666
+  },
+  {
+    "name": "without_pure_g1_mean_fold_bagged",
+    "family": "without_pure",
+    "groups": 1,
+    "objective": "mean",
+    "policy": "fold_bagged",
+    "coefficients": [
+      0.2628047402523117,
+      0.230153144057994,
+      0.0438415128732216,
+      0.06320060281647284,
+      -0.009999999999999997,
+      -0.009263616210823451,
+      -0.007374852196537686,
+      0.003665125764526392,
+      -0.006779687870737107
+    ],
+    "feature_names": [
+      "fusion_diverse_volatility_mean_p0.03_g0",
+      "fusion_diverse_volatility_minimum_gain_p0.03_g0",
+      "seed_diverse_g5_weakest_pooled_g0",
+      "seed_diverse_g5_mean_pooled_g0",
+      "calibration0",
+      "calibration1",
+      "calibration2",
+      "calibration3",
+      "calibration4"
+    ],
+    "subfits": [
+      {
+        "coefficients": [
+          0.08841422075693556,
+          0.19045943217398115,
+          0.1315245386196648,
+          0.18960180844941854,
+          -0.009999999999999992,
+          -0.01,
+          -0.006773314765061642,
+          -0.0010237469444611689,
+          -0.005065918240203591
+        ],
+        "feature_names": [
+          "fusion_diverse_volatility_mean_p0.03_g0",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g0",
+          "seed_diverse_g5_weakest_pooled_g0",
+          "seed_diverse_g5_mean_pooled_g0",
+          "calibration0",
+          "calibration1",
+          "calibration2",
+          "calibration3",
+          "calibration4"
+        ],
+        "feasible": true,
+        "optimizer_success": true,
+        "message": "Optimization terminated successfully",
+        "origins": [
+          864,
+          1008
+        ]
+      },
+      {
+        "coefficients": [
+          0.3499999999999998,
+          0.2500000000000004,
+          0.0,
+          0.0,
+          -0.01,
+          -0.007790848632470353,
+          -0.005351241824551416,
+          0.006981236411834697,
+          -0.008786374211901711
+        ],
+        "feature_names": [
+          "fusion_diverse_volatility_mean_p0.03_g0",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g0",
+          "seed_diverse_g5_weakest_pooled_g0",
+          "seed_diverse_g5_mean_pooled_g0",
+          "calibration0",
+          "calibration1",
+          "calibration2",
+          "calibration3",
+          "calibration4"
+        ],
+        "feasible": true,
+        "optimizer_success": true,
+        "message": "Optimization terminated successfully",
+        "origins": [
+          720,
+          1008
+        ]
+      },
+      {
+        "coefficients": [
+          0.3499999999999998,
+          0.25000000000000044,
+          0.0,
+          0.0,
+          -0.01,
+          -0.01,
+          -0.01,
+          0.005037887826205649,
+          -0.006486771160106016
+        ],
+        "feature_names": [
+          "fusion_diverse_volatility_mean_p0.03_g0",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g0",
+          "seed_diverse_g5_weakest_pooled_g0",
+          "seed_diverse_g5_mean_pooled_g0",
+          "calibration0",
+          "calibration1",
+          "calibration2",
+          "calibration3",
+          "calibration4"
+        ],
+        "feasible": true,
+        "optimizer_success": true,
+        "message": "Optimization terminated successfully",
+        "origins": [
+          720,
+          864
+        ]
+      }
+    ],
+    "feasible": true,
+    "folds": [
+      {
+        "origin": 720,
+        "metrics": {
+          "MAE": 331311.91382015013,
+          "RMSE": 824335.6059205593,
+          "MAPE": 53.021903434372305,
+          "M3": 35.58631597730299,
+          "M3_n": 39109,
+          "M6": 32.607102635054545,
+          "M6_n": 16690
+        },
+        "reference_metrics": {
+          "MAE": 331573.89788042585,
+          "RMSE": 828302.0267301516,
+          "MAPE": 53.93344735650061,
+          "M3": 35.686548733574895,
+          "M3_n": 39109,
+          "M6": 32.667168141292336,
+          "M6_n": 16690
+        },
+        "ratios": [
+          0.9992098773095517,
+          0.9952113834306908,
+          0.9830987269161011,
+          0.9971913014895272,
+          0.9981612882396786
+        ],
+        "mean_gain_percent": 0.5425484522890267
+      },
+      {
+        "origin": 864,
+        "metrics": {
+          "MAE": 314616.98181294184,
+          "RMSE": 756845.0086993413,
+          "MAPE": 43.45724899588752,
+          "M3": 34.90374288659057,
+          "M3_n": 39424,
+          "M6": 32.385479620203434,
+          "M6_n": 16993
+        },
+        "reference_metrics": {
+          "MAE": 314662.40188173694,
+          "RMSE": 756790.2344150675,
+          "MAPE": 43.68638676585328,
+          "M3": 34.843575714776925,
+          "M3_n": 39424,
+          "M6": 32.487625609881675,
+          "M6_n": 16993
+        },
+        "ratios": [
+          0.9998556546046701,
+          1.0000723771023765,
+          0.9947549388510001,
+          1.0017267794874487,
+          0.9968558493346102
+        ],
+        "mean_gain_percent": 0.13468801239788775
+      },
+      {
+        "origin": 1008,
+        "metrics": {
+          "MAE": 324479.76357661263,
+          "RMSE": 808292.798220331,
+          "MAPE": 49.96584992877931,
+          "M3": 35.46380591008341,
+          "M3_n": 39316,
+          "M6": 32.996936280750006,
+          "M6_n": 17181
+        },
+        "reference_metrics": {
+          "MAE": 324299.96346416976,
+          "RMSE": 808862.6864598271,
+          "MAPE": 50.238433546702446,
+          "M3": 35.39685975814384,
+          "M3_n": 39316,
+          "M6": 33.056546659028626,
+          "M6_n": 17181
+        },
+        "ratios": [
+          1.0005544253243888,
+          0.9992954450130586,
+          0.9945742014891898,
+          1.0018913020080593,
+          0.9981967148930139
+        ],
+        "mean_gain_percent": 0.1097582254457885
+      }
+    ],
+    "mean_gain_percent": 0.26233156337754915,
+    "metric_gain_percent": {
+      "MAE": 0.012668092046308477,
+      "RMSE": 0.18069314846247408,
+      "MAPE": 0.9190710914569689,
+      "M3": -0.02697943283449522,
+      "M6": 0.22620491775656726
+    },
+    "mean_metric_wins": 4,
+    "improved_origins": 3,
+    "weakest_mean_gain_percent": -0.02697943283449522,
+    "worst_single_deterioration_percent": 0.18913020080593146,
+    "worst_fold_gain_percent": 0.1097582254457885,
+    "eligible": true,
+    "preferred_five": false,
+    "fallback_four": true,
+    "seconds": 0.8019151999615133
+  },
+  {
+    "name": "without_pure_g1_weakest_pooled",
+    "family": "without_pure",
+    "groups": 1,
+    "objective": "weakest",
+    "policy": "pooled",
+    "coefficients": [
+      0.19636306088679084,
+      0.28675613255965915,
+      0.038040521279395965,
+      0.0788402852741524,
+      -0.009999999999999946,
+      0.01,
+      0.00941858158135104,
+      -0.0007995030965583591,
+      0.005769079547082437
+    ],
+    "feature_names": [
+      "fusion_diverse_volatility_mean_p0.03_g0",
+      "fusion_diverse_volatility_minimum_gain_p0.03_g0",
+      "seed_diverse_g5_weakest_pooled_g0",
+      "seed_diverse_g5_mean_pooled_g0",
+      "calibration0",
+      "calibration1",
+      "calibration2",
+      "calibration3",
+      "calibration4"
+    ],
+    "subfits": [
+      {
+        "coefficients": [
+          0.19636306088679084,
+          0.28675613255965915,
+          0.038040521279395965,
+          0.0788402852741524,
+          -0.009999999999999946,
+          0.01,
+          0.00941858158135104,
+          -0.0007995030965583591,
+          0.005769079547082437
+        ],
+        "feature_names": [
+          "fusion_diverse_volatility_mean_p0.03_g0",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g0",
+          "seed_diverse_g5_weakest_pooled_g0",
+          "seed_diverse_g5_mean_pooled_g0",
+          "calibration0",
+          "calibration1",
+          "calibration2",
+          "calibration3",
+          "calibration4"
+        ],
+        "feasible": true,
+        "optimizer_success": true,
+        "message": "Optimization terminated successfully",
+        "origins": [
+          720,
+          864,
+          1008
+        ]
+      }
+    ],
+    "feasible": true,
+    "folds": [
+      {
+        "origin": 720,
+        "metrics": {
+          "MAE": 330857.9913347717,
+          "RMSE": 823619.9352287579,
+          "MAPE": 53.480936557372516,
+          "M3": 35.51523762482922,
+          "M3_n": 39109,
+          "M6": 32.617064635961555,
+          "M6_n": 16690
+        },
+        "reference_metrics": {
+          "MAE": 331573.89788042585,
+          "RMSE": 828302.0267301516,
+          "MAPE": 53.93344735650061,
+          "M3": 35.686548733574895,
+          "M3_n": 39109,
+          "M6": 32.667168141292336,
+          "M6_n": 16690
+        },
+        "ratios": [
+          0.9978408838867275,
+          0.9943473620125295,
+          0.9916098298679669,
+          0.9951995607637871,
+          0.9984662427696801
+        ],
+        "mean_gain_percent": 0.45072241398618207
+      },
+      {
+        "origin": 864,
+        "metrics": {
+          "MAE": 314037.9766690383,
+          "RMSE": 754934.3575867534,
+          "MAPE": 43.75892706593618,
+          "M3": 34.83952343232474,
+          "M3_n": 39424,
+          "M6": 32.419616101617606,
+          "M6_n": 16993
+        },
+        "reference_metrics": {
+          "MAE": 314662.40188173694,
+          "RMSE": 756790.2344150675,
+          "MAPE": 43.68638676585328,
+          "M3": 34.843575714776925,
+          "M3_n": 39424,
+          "M6": 32.487625609881675,
+          "M6_n": 16993
+        },
+        "ratios": [
+          0.9980155709453545,
+          0.9975476998196885,
+          1.0016604783653016,
+          0.9998837007290711,
+          0.997906602683719
+        ],
+        "mean_gain_percent": 0.09971894913730628
+      },
+      {
+        "origin": 1008,
+        "metrics": {
+          "MAE": 324196.8876670607,
+          "RMSE": 808419.4461140574,
+          "MAPE": 50.352389671064614,
+          "M3": 35.41297780404628,
+          "M3_n": 39316,
+          "M6": 33.028969845325314,
+          "M6_n": 17181
+        },
+        "reference_metrics": {
+          "MAE": 324299.96346416976,
+          "RMSE": 808862.6864598271,
+          "MAPE": 50.238433546702446,
+          "M3": 35.39685975814384,
+          "M3_n": 39316,
+          "M6": 33.056546659028626,
+          "M6_n": 17181
+        },
+        "ratios": [
+          0.9996821590850397,
+          0.9994520202833072,
+          1.0022683056838593,
+          1.0004553524242705,
+          0.9991657684637248
+        ],
+        "mean_gain_percent": -0.02047211880404909
+      }
+    ],
+    "mean_gain_percent": 0.17665641477314642,
+    "metric_gain_percent": {
+      "MAE": 0.1487128694292683,
+      "RMSE": 0.28843059614915845,
+      "MAPE": 0.14871286942907957,
+      "M3": 0.14871286942904627,
+      "M6": 0.1487128694292017
+    },
+    "mean_metric_wins": 5,
+    "improved_origins": 2,
+    "weakest_mean_gain_percent": 0.14871286942904627,
+    "worst_single_deterioration_percent": 0.2268305683859273,
+    "worst_fold_gain_percent": -0.02047211880404909,
+    "eligible": true,
+    "preferred_five": true,
+    "fallback_four": true,
+    "seconds": 0.33599880000110716
+  },
+  {
+    "name": "without_pure_g1_weakest_fold_bagged",
+    "family": "without_pure",
+    "groups": 1,
+    "objective": "weakest",
+    "policy": "fold_bagged",
+    "coefficients": [
+      0.18160847602683997,
+      0.2757000248708419,
+      0.055157767434021676,
+      0.07199899672642884,
+      -0.002736399005185844,
+      0.00999999999999991,
+      0.007189507950024894,
+      -0.000273311245449153,
+      0.005147560110990722
+    ],
+    "feature_names": [
+      "fusion_diverse_volatility_mean_p0.03_g0",
+      "fusion_diverse_volatility_minimum_gain_p0.03_g0",
+      "seed_diverse_g5_weakest_pooled_g0",
+      "seed_diverse_g5_mean_pooled_g0",
+      "calibration0",
+      "calibration1",
+      "calibration2",
+      "calibration3",
+      "calibration4"
+    ],
+    "subfits": [
+      {
+        "coefficients": [
+          0.08876076290110106,
+          0.19516790252450747,
+          0.11605573991361874,
+          0.15341138983516867,
+          -0.00999999999999992,
+          0.009999999999999811,
+          0.00156852385007472,
+          -0.0017549242032902247,
+          0.0013296686388509992
+        ],
+        "feature_names": [
+          "fusion_diverse_volatility_mean_p0.03_g0",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g0",
+          "seed_diverse_g5_weakest_pooled_g0",
+          "seed_diverse_g5_mean_pooled_g0",
+          "calibration0",
+          "calibration1",
+          "calibration2",
+          "calibration3",
+          "calibration4"
+        ],
+        "feasible": true,
+        "optimizer_success": true,
+        "message": "Optimization terminated successfully",
+        "origins": [
+          864,
+          1008
+        ]
+      },
+      {
+        "coefficients": [
+          0.20866556901494004,
+          0.2819321720880182,
+          0.04941756238844627,
+          0.059984696508595184,
+          -0.0030666535050158403,
+          0.01,
+          0.009999999999999966,
+          0.0004122190874458271,
+          0.008432558147100509
+        ],
+        "feature_names": [
+          "fusion_diverse_volatility_mean_p0.03_g0",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g0",
+          "seed_diverse_g5_weakest_pooled_g0",
+          "seed_diverse_g5_mean_pooled_g0",
+          "calibration0",
+          "calibration1",
+          "calibration2",
+          "calibration3",
+          "calibration4"
+        ],
+        "feasible": true,
+        "optimizer_success": true,
+        "message": "Optimization terminated successfully",
+        "origins": [
+          720,
+          1008
+        ]
+      },
+      {
+        "coefficients": [
+          0.24739909616447878,
+          0.35,
+          0.0,
+          0.0026009038355227056,
+          0.004857456489458228,
+          0.009999999999999922,
+          0.01,
+          0.0005227713794969384,
+          0.005680453547020657
+        ],
+        "feature_names": [
+          "fusion_diverse_volatility_mean_p0.03_g0",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g0",
+          "seed_diverse_g5_weakest_pooled_g0",
+          "seed_diverse_g5_mean_pooled_g0",
+          "calibration0",
+          "calibration1",
+          "calibration2",
+          "calibration3",
+          "calibration4"
+        ],
+        "feasible": true,
+        "optimizer_success": true,
+        "message": "Optimization terminated successfully",
+        "origins": [
+          720,
+          864
+        ]
+      }
+    ],
+    "feasible": true,
+    "folds": [
+      {
+        "origin": 720,
+        "metrics": {
+          "MAE": 330874.6671812448,
+          "RMSE": 823848.189232772,
+          "MAPE": 53.52460082225352,
+          "M3": 35.52882187902039,
+          "M3_n": 39109,
+          "M6": 32.61725818253543,
+          "M6_n": 16690
+        },
+        "reference_metrics": {
+          "MAE": 331573.89788042585,
+          "RMSE": 828302.0267301516,
+          "MAPE": 53.93344735650061,
+          "M3": 35.686548733574895,
+          "M3_n": 39109,
+          "M6": 32.667168141292336,
+          "M6_n": 16690
+        },
+        "ratios": [
+          0.9978911768880155,
+          0.9946229305812979,
+          0.9924194251566266,
+          0.9955802155111146,
+          0.9984721675738455
+        ],
+        "mean_gain_percent": 0.4202816857819869
+      },
+      {
+        "origin": 864,
+        "metrics": {
+          "MAE": 314046.03382268787,
+          "RMSE": 755030.3221088154,
+          "MAPE": 43.769028898561984,
+          "M3": 34.8438592028618,
+          "M3_n": 39424,
+          "M6": 32.421055328277305,
+          "M6_n": 16993
+        },
+        "reference_metrics": {
+          "MAE": 314662.40188173694,
+          "RMSE": 756790.2344150675,
+          "MAPE": 43.68638676585328,
+          "M3": 34.843575714776925,
+          "M3_n": 39424,
+          "M6": 32.487625609881675,
+          "M6_n": 16993
+        },
+        "ratios": [
+          0.998041176653572,
+          0.9976745044713582,
+          1.0018917136166845,
+          1.0000081360216069,
+          0.9979509034484773
+        ],
+        "mean_gain_percent": 0.08867131576602016
+      },
+      {
+        "origin": 1008,
+        "metrics": {
+          "MAE": 324171.3425073421,
+          "RMSE": 808406.5534839777,
+          "MAPE": 50.37773802547145,
+          "M3": 35.415405012693164,
+          "M3_n": 39316,
+          "M6": 33.02692159491713,
+          "M6_n": 17181
+        },
+        "reference_metrics": {
+          "MAE": 324299.96346416976,
+          "RMSE": 808862.6864598271,
+          "MAPE": 50.238433546702446,
+          "M3": 35.39685975814384,
+          "M3_n": 39316,
+          "M6": 33.056546659028626,
+          "M6_n": 17181
+        },
+        "ratios": [
+          0.9996033889259385,
+          0.9994360810759539,
+          1.0027728666866076,
+          1.0005239237230659,
+          0.9991038064436351
+        ],
+        "mean_gain_percent": -0.028801337104011893
+      }
+    ],
+    "mean_gain_percent": 0.16005055481466135,
+    "metric_gain_percent": {
+      "MAE": 0.1488085844158049,
+      "RMSE": 0.27554946237966504,
+      "MAPE": 0.09719981800270228,
+      "M3": 0.12959082480709094,
+      "M6": 0.14910408446807688
+    },
+    "mean_metric_wins": 5,
+    "improved_origins": 2,
+    "weakest_mean_gain_percent": 0.09719981800270228,
+    "worst_single_deterioration_percent": 0.2772866686607589,
+    "worst_fold_gain_percent": -0.028801337104011893,
+    "eligible": true,
+    "preferred_five": true,
+    "fallback_four": true,
+    "seconds": 0.6225742000387982
+  },
+  {
+    "name": "without_pure_g5_mean_pooled",
+    "family": "without_pure",
+    "groups": 5,
+    "objective": "mean",
+    "policy": "pooled",
+    "coefficients": [
+      0.0,
+      0.07621966477650499,
+      0.0911107711718716,
+      0.10726425811921106,
+      0.25000000000000006,
+      0.0,
+      0.021639028700364455,
+      0.06357785398323826,
+      5.154978077874482e-17,
+      0.3499999999999999,
+      0.2763979718119387,
+      2.7423131246335806e-18,
+      0.019928051715213464,
+      0.014183266094614795,
+      0.0,
+      0.3236020281880613,
+      0.00496459798426568,
+      0.05554070962927512,
+      0.0717901017269973,
+      0.0,
+      -0.01,
+      -0.009999999999999969,
+      -0.00999999999999999,
+      0.006924463036858157,
+      -0.009676260566742001
+    ],
+    "feature_names": [
+      "fusion_diverse_volatility_mean_p0.03_g0",
+      "fusion_diverse_volatility_mean_p0.03_g1",
+      "fusion_diverse_volatility_mean_p0.03_g2",
+      "fusion_diverse_volatility_mean_p0.03_g3",
+      "fusion_diverse_volatility_mean_p0.03_g4",
+      "fusion_diverse_volatility_minimum_gain_p0.03_g0",
+      "fusion_diverse_volatility_minimum_gain_p0.03_g1",
+      "fusion_diverse_volatility_minimum_gain_p0.03_g2",
+      "fusion_diverse_volatility_minimum_gain_p0.03_g3",
+      "fusion_diverse_volatility_minimum_gain_p0.03_g4",
+      "seed_diverse_g5_weakest_pooled_g0",
+      "seed_diverse_g5_weakest_pooled_g1",
+      "seed_diverse_g5_weakest_pooled_g2",
+      "seed_diverse_g5_weakest_pooled_g3",
+      "seed_diverse_g5_weakest_pooled_g4",
+      "seed_diverse_g5_mean_pooled_g0",
+      "seed_diverse_g5_mean_pooled_g1",
+      "seed_diverse_g5_mean_pooled_g2",
+      "seed_diverse_g5_mean_pooled_g3",
+      "seed_diverse_g5_mean_pooled_g4",
+      "calibration0",
+      "calibration1",
+      "calibration2",
+      "calibration3",
+      "calibration4"
+    ],
+    "subfits": [
+      {
+        "coefficients": [
+          0.0,
+          0.07621966477650499,
+          0.0911107711718716,
+          0.10726425811921106,
+          0.25000000000000006,
+          0.0,
+          0.021639028700364455,
+          0.06357785398323826,
+          5.154978077874482e-17,
+          0.3499999999999999,
+          0.2763979718119387,
+          2.7423131246335806e-18,
+          0.019928051715213464,
+          0.014183266094614795,
+          0.0,
+          0.3236020281880613,
+          0.00496459798426568,
+          0.05554070962927512,
+          0.0717901017269973,
+          0.0,
+          -0.01,
+          -0.009999999999999969,
+          -0.00999999999999999,
+          0.006924463036858157,
+          -0.009676260566742001
+        ],
+        "feature_names": [
+          "fusion_diverse_volatility_mean_p0.03_g0",
+          "fusion_diverse_volatility_mean_p0.03_g1",
+          "fusion_diverse_volatility_mean_p0.03_g2",
+          "fusion_diverse_volatility_mean_p0.03_g3",
+          "fusion_diverse_volatility_mean_p0.03_g4",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g0",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g1",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g2",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g3",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g4",
+          "seed_diverse_g5_weakest_pooled_g0",
+          "seed_diverse_g5_weakest_pooled_g1",
+          "seed_diverse_g5_weakest_pooled_g2",
+          "seed_diverse_g5_weakest_pooled_g3",
+          "seed_diverse_g5_weakest_pooled_g4",
+          "seed_diverse_g5_mean_pooled_g0",
+          "seed_diverse_g5_mean_pooled_g1",
+          "seed_diverse_g5_mean_pooled_g2",
+          "seed_diverse_g5_mean_pooled_g3",
+          "seed_diverse_g5_mean_pooled_g4",
+          "calibration0",
+          "calibration1",
+          "calibration2",
+          "calibration3",
+          "calibration4"
+        ],
+        "feasible": true,
+        "optimizer_success": true,
+        "message": "Optimization terminated successfully",
+        "origins": [
+          720,
+          864,
+          1008
+        ]
+      }
+    ],
+    "feasible": true,
+    "folds": [
+      {
+        "origin": 720,
+        "metrics": {
+          "MAE": 331365.6411132367,
+          "RMSE": 823709.6735367712,
+          "MAPE": 52.83558478896473,
+          "M3": 35.58024568702766,
+          "M3_n": 39109,
+          "M6": 32.540707911112484,
+          "M6_n": 16690
+        },
+        "reference_metrics": {
+          "MAE": 331573.89788042585,
+          "RMSE": 828302.0267301516,
+          "MAPE": 53.93344735650061,
+          "M3": 35.686548733574895,
+          "M3_n": 39109,
+          "M6": 32.667168141292336,
+          "M6_n": 16690
+        },
+        "ratios": [
+          0.9993719144705889,
+          0.9944557020927386,
+          0.9796441239834162,
+          0.997021201255945,
+          0.9961288278912673
+        ],
+        "mean_gain_percent": 0.667564606120874
+      },
+      {
+        "origin": 864,
+        "metrics": {
+          "MAE": 314690.03532869066,
+          "RMSE": 756997.5702362806,
+          "MAPE": 43.37406453760651,
+          "M3": 34.897889180570644,
+          "M3_n": 39424,
+          "M6": 32.33830162356988,
+          "M6_n": 16993
+        },
+        "reference_metrics": {
+          "MAE": 314662.40188173694,
+          "RMSE": 756790.2344150675,
+          "MAPE": 43.68638676585328,
+          "M3": 34.843575714776925,
+          "M3_n": 39424,
+          "M6": 32.487625609881675,
+          "M6_n": 16993
+        },
+        "ratios": [
+          1.0000878193479377,
+          1.000273967358172,
+          0.9928508111709781,
+          1.0015587799093388,
+          0.995403665749387
+        ],
+        "mean_gain_percent": 0.1964991292837226
+      },
+      {
+        "origin": 1008,
+        "metrics": {
+          "MAE": 324455.71376927703,
+          "RMSE": 807823.7965575355,
+          "MAPE": 49.83343951840007,
+          "M3": 35.44500015410462,
+          "M3_n": 39316,
+          "M6": 32.95219606394211,
+          "M6_n": 17181
+        },
+        "reference_metrics": {
+          "MAE": 324299.96346416976,
+          "RMSE": 808862.6864598271,
+          "MAPE": 50.238433546702446,
+          "M3": 35.39685975814384,
+          "M3_n": 39316,
+          "M6": 33.056546659028626,
+          "M6_n": 17181
+        },
+        "ratios": [
+          1.0004802661814807,
+          0.9987156164826461,
+          0.9919385617800784,
+          1.0013600188347132,
+          0.9968432699228122
+        ],
+        "mean_gain_percent": 0.2132453359653952
+      }
+    ],
+    "mean_gain_percent": 0.35910302379000836,
+    "metric_gain_percent": {
+      "MAE": 0.001999999999746649,
+      "RMSE": 0.2184904688814382,
+      "MAPE": 1.1855501021842407,
+      "M3": 0.0020000000001019203,
+      "M6": 0.3874745478844477
+    },
+    "mean_metric_wins": 5,
+    "improved_origins": 3,
+    "weakest_mean_gain_percent": 0.001999999999746649,
+    "worst_single_deterioration_percent": 0.15587799093388366,
+    "worst_fold_gain_percent": 0.1964991292837226,
+    "eligible": true,
+    "preferred_five": true,
+    "fallback_four": true,
+    "seconds": 0.6019951000344008
+  },
+  {
+    "name": "without_pure_g5_mean_fold_bagged",
+    "family": "without_pure",
+    "groups": 5,
+    "objective": "mean",
+    "policy": "fold_bagged",
+    "coefficients": [
+      0.0011228865215045663,
+      0.07705887097384413,
+      0.09059957316296004,
+      0.10711884712542831,
+      0.2696494836110736,
+      3.2501699358628447e-20,
+      0.01729812211883462,
+      0.06663934231451862,
+      0.03583222282253611,
+      0.2978866589547425,
+      0.2757742334794326,
+      2.6894165243298082e-18,
+      0.01848056714642828,
+      0.021729358402963417,
+      0.004454867014063042,
+      0.3231028799990629,
+      0.005234552124806564,
+      0.05444756353845127,
+      0.0738001476602852,
+      0.028008990420121088,
+      -0.009999999999999997,
+      -0.009999999999999986,
+      -0.009999999999999998,
+      0.005854540468863276,
+      -0.007625423998453944
+    ],
+    "feature_names": [
+      "fusion_diverse_volatility_mean_p0.03_g0",
+      "fusion_diverse_volatility_mean_p0.03_g1",
+      "fusion_diverse_volatility_mean_p0.03_g2",
+      "fusion_diverse_volatility_mean_p0.03_g3",
+      "fusion_diverse_volatility_mean_p0.03_g4",
+      "fusion_diverse_volatility_minimum_gain_p0.03_g0",
+      "fusion_diverse_volatility_minimum_gain_p0.03_g1",
+      "fusion_diverse_volatility_minimum_gain_p0.03_g2",
+      "fusion_diverse_volatility_minimum_gain_p0.03_g3",
+      "fusion_diverse_volatility_minimum_gain_p0.03_g4",
+      "seed_diverse_g5_weakest_pooled_g0",
+      "seed_diverse_g5_weakest_pooled_g1",
+      "seed_diverse_g5_weakest_pooled_g2",
+      "seed_diverse_g5_weakest_pooled_g3",
+      "seed_diverse_g5_weakest_pooled_g4",
+      "seed_diverse_g5_mean_pooled_g0",
+      "seed_diverse_g5_mean_pooled_g1",
+      "seed_diverse_g5_mean_pooled_g2",
+      "seed_diverse_g5_mean_pooled_g3",
+      "seed_diverse_g5_mean_pooled_g4",
+      "calibration0",
+      "calibration1",
+      "calibration2",
+      "calibration3",
+      "calibration4"
+    ],
+    "subfits": [
+      {
+        "coefficients": [
+          0.00336865956451368,
+          0.06777232545477685,
+          0.041082240360849565,
+          0.029412680960019,
+          0.15260842769744773,
+          9.750509807588535e-20,
+          0.00975588205056189,
+          1.148849959909475e-19,
+          0.0,
+          0.35,
+          0.2666938442312677,
+          0.0,
+          0.0001773924667973467,
+          8.474608629305786e-19,
+          0.013364601042189103,
+          0.3299374962042186,
+          0.00793753818224781,
+          0.04161564677316365,
+          0.05853696609215651,
+          0.08402697126036321,
+          -0.009999999999999988,
+          -0.009999999999999992,
+          -0.01,
+          0.0015565546642479651,
+          -0.006573074777515899
+        ],
+        "feature_names": [
+          "fusion_diverse_volatility_mean_p0.03_g0",
+          "fusion_diverse_volatility_mean_p0.03_g1",
+          "fusion_diverse_volatility_mean_p0.03_g2",
+          "fusion_diverse_volatility_mean_p0.03_g3",
+          "fusion_diverse_volatility_mean_p0.03_g4",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g0",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g1",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g2",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g3",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g4",
+          "seed_diverse_g5_weakest_pooled_g0",
+          "seed_diverse_g5_weakest_pooled_g1",
+          "seed_diverse_g5_weakest_pooled_g2",
+          "seed_diverse_g5_weakest_pooled_g3",
+          "seed_diverse_g5_weakest_pooled_g4",
+          "seed_diverse_g5_mean_pooled_g0",
+          "seed_diverse_g5_mean_pooled_g1",
+          "seed_diverse_g5_mean_pooled_g2",
+          "seed_diverse_g5_mean_pooled_g3",
+          "seed_diverse_g5_mean_pooled_g4",
+          "calibration0",
+          "calibration1",
+          "calibration2",
+          "calibration3",
+          "calibration4"
+        ],
+        "feasible": true,
+        "optimizer_success": true,
+        "message": "Optimization terminated successfully",
+        "origins": [
+          864,
+          1008
+        ]
+      },
+      {
+        "coefficients": [
+          1.9955909942703694e-18,
+          0.08576839707614951,
+          0.09257082870452614,
+          0.12889695407523336,
+          0.3197245296257867,
+          0.0,
+          0.03669871967697926,
+          0.09872783228545215,
+          1.320643568625101e-18,
+          0.2802754703742133,
+          0.2771217826393706,
+          9.517871135719864e-19,
+          0.04107597369750076,
+          0.06518807520889024,
+          1.5037230743272563e-18,
+          0.3228782173606294,
+          0.007765775783351374,
+          0.06894341280384564,
+          0.09680937113093509,
+          3.0793093283829404e-17,
+          -0.01,
+          -0.009999999999999969,
+          -0.009999999999999998,
+          0.009680409814159921,
+          -0.009999999999999998
+        ],
+        "feature_names": [
+          "fusion_diverse_volatility_mean_p0.03_g0",
+          "fusion_diverse_volatility_mean_p0.03_g1",
+          "fusion_diverse_volatility_mean_p0.03_g2",
+          "fusion_diverse_volatility_mean_p0.03_g3",
+          "fusion_diverse_volatility_mean_p0.03_g4",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g0",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g1",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g2",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g3",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g4",
+          "seed_diverse_g5_weakest_pooled_g0",
+          "seed_diverse_g5_weakest_pooled_g1",
+          "seed_diverse_g5_weakest_pooled_g2",
+          "seed_diverse_g5_weakest_pooled_g3",
+          "seed_diverse_g5_weakest_pooled_g4",
+          "seed_diverse_g5_mean_pooled_g0",
+          "seed_diverse_g5_mean_pooled_g1",
+          "seed_diverse_g5_mean_pooled_g2",
+          "seed_diverse_g5_mean_pooled_g3",
+          "seed_diverse_g5_mean_pooled_g4",
+          "calibration0",
+          "calibration1",
+          "calibration2",
+          "calibration3",
+          "calibration4"
+        ],
+        "feasible": true,
+        "optimizer_success": true,
+        "message": "Optimization terminated successfully",
+        "origins": [
+          720,
+          1008
+        ]
+      },
+      {
+        "coefficients": [
+          1.6546774300815376e-17,
+          0.077635890390606,
+          0.13814565042350438,
+          0.16304690634103258,
+          0.3366154935099864,
+          0.0,
+          0.0054397646289626985,
+          0.10119019465810371,
+          0.10749666846760834,
+          0.2633845064900142,
+          0.28350707356765953,
+          7.116462459417437e-18,
+          0.014188335274986735,
+          7.551343136472479e-18,
+          2.1419270112420463e-17,
+          0.31649292643234056,
+          3.4240882051013757e-07,
+          0.05278363103834451,
+          0.066054105757764,
+          3.279929625354438e-17,
+          -0.01,
+          -0.009999999999999997,
+          -0.009999999999999998,
+          0.006326656928181944,
+          -0.006303197217845932
+        ],
+        "feature_names": [
+          "fusion_diverse_volatility_mean_p0.03_g0",
+          "fusion_diverse_volatility_mean_p0.03_g1",
+          "fusion_diverse_volatility_mean_p0.03_g2",
+          "fusion_diverse_volatility_mean_p0.03_g3",
+          "fusion_diverse_volatility_mean_p0.03_g4",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g0",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g1",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g2",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g3",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g4",
+          "seed_diverse_g5_weakest_pooled_g0",
+          "seed_diverse_g5_weakest_pooled_g1",
+          "seed_diverse_g5_weakest_pooled_g2",
+          "seed_diverse_g5_weakest_pooled_g3",
+          "seed_diverse_g5_weakest_pooled_g4",
+          "seed_diverse_g5_mean_pooled_g0",
+          "seed_diverse_g5_mean_pooled_g1",
+          "seed_diverse_g5_mean_pooled_g2",
+          "seed_diverse_g5_mean_pooled_g3",
+          "seed_diverse_g5_mean_pooled_g4",
+          "calibration0",
+          "calibration1",
+          "calibration2",
+          "calibration3",
+          "calibration4"
+        ],
+        "feasible": true,
+        "optimizer_success": true,
+        "message": "Optimization terminated successfully",
+        "origins": [
+          720,
+          864
+        ]
+      }
+    ],
+    "feasible": true,
+    "folds": [
+      {
+        "origin": 720,
+        "metrics": {
+          "MAE": 331322.49419112277,
+          "RMSE": 823820.4141506257,
+          "MAPE": 52.86488130084576,
+          "M3": 35.58366766273859,
+          "M3_n": 39109,
+          "M6": 32.5594404477946,
+          "M6_n": 16690
+        },
+        "reference_metrics": {
+          "MAE": 331573.89788042585,
+          "RMSE": 828302.0267301516,
+          "MAPE": 53.93344735650061,
+          "M3": 35.686548733574895,
+          "M3_n": 39109,
+          "M6": 32.667168141292336,
+          "M6_n": 16690
+        },
+        "ratios": [
+          0.9992417868508041,
+          0.9945893980276521,
+          0.980187321448384,
+          0.9971170910472631,
+          0.9967022640887697
+        ],
+        "mean_gain_percent": 0.643242770742547
+      },
+      {
+        "origin": 864,
+        "metrics": {
+          "MAE": 314636.50596028916,
+          "RMSE": 756849.3363372821,
+          "MAPE": 43.37048066881598,
+          "M3": 34.89527975713824,
+          "M3_n": 39424,
+          "M6": 32.35841391747232,
+          "M6_n": 16993
+        },
+        "reference_metrics": {
+          "MAE": 314662.40188173694,
+          "RMSE": 756790.2344150675,
+          "MAPE": 43.68638676585328,
+          "M3": 34.843575714776925,
+          "M3_n": 39424,
+          "M6": 32.487625609881675,
+          "M6_n": 16993
+        },
+        "ratios": [
+          0.999917702524061,
+          1.0000780955138253,
+          0.9927687748879195,
+          1.0014838902523826,
+          0.996022741275064
+        ],
+        "mean_gain_percent": 0.19457591093494653
+      },
+      {
+        "origin": 1008,
+        "metrics": {
+          "MAE": 324428.01003580046,
+          "RMSE": 807948.151874441,
+          "MAPE": 49.842235432705515,
+          "M3": 35.44612326826539,
+          "M3_n": 39316,
+          "M6": 32.9703433746883,
+          "M6_n": 17181
+        },
+        "reference_metrics": {
+          "MAE": 324299.96346416976,
+          "RMSE": 808862.6864598271,
+          "MAPE": 50.238433546702446,
+          "M3": 35.39685975814384,
+          "M3_n": 39316,
+          "M6": 33.056546659028626,
+          "M6_n": 17181
+        },
+        "ratios": [
+          1.0003948399200016,
+          0.9988693574314957,
+          0.9921136451512044,
+          1.0013917480380505,
+          0.9973922477375058
+        ],
+        "mean_gain_percent": 0.196763234434838
+      }
+    ],
+    "mean_gain_percent": 0.344860638704092,
+    "metric_gain_percent": {
+      "MAE": 0.014855690171111657,
+      "RMSE": 0.21543830090089422,
+      "MAPE": 1.1643419504164032,
+      "M3": 0.00024235541012940232,
+      "M6": 0.32942489662201035
+    },
+    "mean_metric_wins": 5,
+    "improved_origins": 3,
+    "weakest_mean_gain_percent": 0.00024235541012940232,
+    "worst_single_deterioration_percent": 0.14838902523826025,
+    "worst_fold_gain_percent": 0.19457591093494653,
+    "eligible": true,
+    "preferred_five": true,
+    "fallback_four": true,
+    "seconds": 1.1211240999400616
+  },
+  {
+    "name": "without_pure_g5_weakest_pooled",
+    "family": "without_pure",
+    "groups": 5,
+    "objective": "weakest",
+    "policy": "pooled",
+    "coefficients": [
+      0.007827406843676507,
+      1.408254242913427e-17,
+      0.0,
+      0.0522661624638513,
+      0.24999999999999978,
+      0.0008202216290696478,
+      0.060792979489542175,
+      0.020251731587799134,
+      0.0,
+      0.34999999999999926,
+      0.09101957574818859,
+      0.02059530603017018,
+      0.03821316052037954,
+      0.030075005817401152,
+      0.0,
+      0.10354994095008858,
+      0.013065934483801096,
+      0.04466547630508638,
+      0.05452018546997566,
+      1.0232230753996496e-16,
+      -0.009999999999999992,
+      0.01,
+      0.006907754446200152,
+      0.0005701972935378128,
+      0.009175375795626325
+    ],
+    "feature_names": [
+      "fusion_diverse_volatility_mean_p0.03_g0",
+      "fusion_diverse_volatility_mean_p0.03_g1",
+      "fusion_diverse_volatility_mean_p0.03_g2",
+      "fusion_diverse_volatility_mean_p0.03_g3",
+      "fusion_diverse_volatility_mean_p0.03_g4",
+      "fusion_diverse_volatility_minimum_gain_p0.03_g0",
+      "fusion_diverse_volatility_minimum_gain_p0.03_g1",
+      "fusion_diverse_volatility_minimum_gain_p0.03_g2",
+      "fusion_diverse_volatility_minimum_gain_p0.03_g3",
+      "fusion_diverse_volatility_minimum_gain_p0.03_g4",
+      "seed_diverse_g5_weakest_pooled_g0",
+      "seed_diverse_g5_weakest_pooled_g1",
+      "seed_diverse_g5_weakest_pooled_g2",
+      "seed_diverse_g5_weakest_pooled_g3",
+      "seed_diverse_g5_weakest_pooled_g4",
+      "seed_diverse_g5_mean_pooled_g0",
+      "seed_diverse_g5_mean_pooled_g1",
+      "seed_diverse_g5_mean_pooled_g2",
+      "seed_diverse_g5_mean_pooled_g3",
+      "seed_diverse_g5_mean_pooled_g4",
+      "calibration0",
+      "calibration1",
+      "calibration2",
+      "calibration3",
+      "calibration4"
+    ],
+    "subfits": [
+      {
+        "coefficients": [
+          0.007827406843676507,
+          1.408254242913427e-17,
+          0.0,
+          0.0522661624638513,
+          0.24999999999999978,
+          0.0008202216290696478,
+          0.060792979489542175,
+          0.020251731587799134,
+          0.0,
+          0.34999999999999926,
+          0.09101957574818859,
+          0.02059530603017018,
+          0.03821316052037954,
+          0.030075005817401152,
+          0.0,
+          0.10354994095008858,
+          0.013065934483801096,
+          0.04466547630508638,
+          0.05452018546997566,
+          1.0232230753996496e-16,
+          -0.009999999999999992,
+          0.01,
+          0.006907754446200152,
+          0.0005701972935378128,
+          0.009175375795626325
+        ],
+        "feature_names": [
+          "fusion_diverse_volatility_mean_p0.03_g0",
+          "fusion_diverse_volatility_mean_p0.03_g1",
+          "fusion_diverse_volatility_mean_p0.03_g2",
+          "fusion_diverse_volatility_mean_p0.03_g3",
+          "fusion_diverse_volatility_mean_p0.03_g4",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g0",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g1",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g2",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g3",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g4",
+          "seed_diverse_g5_weakest_pooled_g0",
+          "seed_diverse_g5_weakest_pooled_g1",
+          "seed_diverse_g5_weakest_pooled_g2",
+          "seed_diverse_g5_weakest_pooled_g3",
+          "seed_diverse_g5_weakest_pooled_g4",
+          "seed_diverse_g5_mean_pooled_g0",
+          "seed_diverse_g5_mean_pooled_g1",
+          "seed_diverse_g5_mean_pooled_g2",
+          "seed_diverse_g5_mean_pooled_g3",
+          "seed_diverse_g5_mean_pooled_g4",
+          "calibration0",
+          "calibration1",
+          "calibration2",
+          "calibration3",
+          "calibration4"
+        ],
+        "feasible": true,
+        "optimizer_success": true,
+        "message": "Optimization terminated successfully",
+        "origins": [
+          720,
+          864,
+          1008
+        ]
+      }
+    ],
+    "feasible": true,
+    "folds": [
+      {
+        "origin": 720,
+        "metrics": {
+          "MAE": 330720.7292112556,
+          "RMSE": 822504.7475245876,
+          "MAPE": 53.45027029657356,
+          "M3": 35.50638670126284,
+          "M3_n": 39109,
+          "M6": 32.58240692284539,
+          "M6_n": 16690
+        },
+        "reference_metrics": {
+          "MAE": 331573.89788042585,
+          "RMSE": 828302.0267301516,
+          "MAPE": 53.93344735650061,
+          "M3": 35.686548733574895,
+          "M3_n": 39109,
+          "M6": 32.667168141292336,
+          "M6_n": 16690
+        },
+        "ratios": [
+          0.9974269124481026,
+          0.993001008064112,
+          0.991041235381576,
+          0.9949515422839824,
+          0.9974053086548446
+        ],
+        "mean_gain_percent": 0.5234798633476423
+      },
+      {
+        "origin": 864,
+        "metrics": {
+          "MAE": 313949.94234128506,
+          "RMSE": 754471.6518644257,
+          "MAPE": 43.75449636999103,
+          "M3": 34.830031564073046,
+          "M3_n": 39424,
+          "M6": 32.4187703727271,
+          "M6_n": 16993
+        },
+        "reference_metrics": {
+          "MAE": 314662.40188173694,
+          "RMSE": 756790.2344150675,
+          "MAPE": 43.68638676585328,
+          "M3": 34.843575714776925,
+          "M3_n": 39424,
+          "M6": 32.487625609881675,
+          "M6_n": 16993
+        },
+        "ratios": [
+          0.9977357970440979,
+          0.9969362943056027,
+          1.0015590578479927,
+          0.9996112870041023,
+          0.9978805703444936
+        ],
+        "mean_gain_percent": 0.12553986907422043
+      },
+      {
+        "origin": 1008,
+        "metrics": {
+          "MAE": 324101.7528088627,
+          "RMSE": 808143.6058475162,
+          "MAPE": 50.336459824885246,
+          "M3": 35.39645923471413,
+          "M3_n": 39316,
+          "M6": 33.032271090251015,
+          "M6_n": 17181
+        },
+        "reference_metrics": {
+          "MAE": 324299.96346416976,
+          "RMSE": 808862.6864598271,
+          "MAPE": 50.238433546702446,
+          "M3": 35.39685975814384,
+          "M3_n": 39316,
+          "M6": 33.056546659028626,
+          "M6_n": 17181
+        },
+        "ratios": [
+          0.9993888045709602,
+          0.999110997918005,
+          1.001951220833581,
+          0.9999886847750775,
+          0.9992656350638194
+        ],
+        "mean_gain_percent": 0.005893136771129015
+      }
+    ],
+    "mean_gain_percent": 0.21830428973099725,
+    "metric_gain_percent": {
+      "MAE": 0.18161619789465178,
+      "RMSE": 0.36505665707601276,
+      "MAPE": 0.18161619789500705,
+      "M3": 0.18161619789459627,
+      "M6": 0.1816161978947406
+    },
+    "mean_metric_wins": 5,
+    "improved_origins": 3,
+    "weakest_mean_gain_percent": 0.18161619789459627,
+    "worst_single_deterioration_percent": 0.19512208335810133,
+    "worst_fold_gain_percent": 0.005893136771129015,
+    "eligible": true,
+    "preferred_five": true,
+    "fallback_four": true,
+    "seconds": 0.6891372000100091
+  },
+  {
+    "name": "without_pure_g5_weakest_fold_bagged",
+    "family": "without_pure",
+    "groups": 5,
+    "objective": "weakest",
+    "policy": "fold_bagged",
+    "coefficients": [
+      0.008819457332957291,
+      0.0008771456771396847,
+      0.003969707278045832,
+      0.05325256082767691,
+      0.20313166869735752,
+      0.0014663906573233543,
+      0.05769127708358507,
+      0.027576324298164173,
+      0.03202176550015086,
+      0.34999999999999987,
+      0.09741519998677771,
+      0.018636473783341292,
+      0.03792605725224787,
+      0.028613435742799037,
+      0.010872898129319233,
+      0.11187185580769483,
+      0.012436462505890719,
+      0.04441305794988801,
+      0.05172303774978415,
+      0.035995433173323266,
+      -0.0007146014405039376,
+      0.00999999999999999,
+      0.004101416756749271,
+      0.0008859840625506493,
+      0.007500763172530088
+    ],
+    "feature_names": [
+      "fusion_diverse_volatility_mean_p0.03_g0",
+      "fusion_diverse_volatility_mean_p0.03_g1",
+      "fusion_diverse_volatility_mean_p0.03_g2",
+      "fusion_diverse_volatility_mean_p0.03_g3",
+      "fusion_diverse_volatility_mean_p0.03_g4",
+      "fusion_diverse_volatility_minimum_gain_p0.03_g0",
+      "fusion_diverse_volatility_minimum_gain_p0.03_g1",
+      "fusion_diverse_volatility_minimum_gain_p0.03_g2",
+      "fusion_diverse_volatility_minimum_gain_p0.03_g3",
+      "fusion_diverse_volatility_minimum_gain_p0.03_g4",
+      "seed_diverse_g5_weakest_pooled_g0",
+      "seed_diverse_g5_weakest_pooled_g1",
+      "seed_diverse_g5_weakest_pooled_g2",
+      "seed_diverse_g5_weakest_pooled_g3",
+      "seed_diverse_g5_weakest_pooled_g4",
+      "seed_diverse_g5_mean_pooled_g0",
+      "seed_diverse_g5_mean_pooled_g1",
+      "seed_diverse_g5_mean_pooled_g2",
+      "seed_diverse_g5_mean_pooled_g3",
+      "seed_diverse_g5_mean_pooled_g4",
+      "calibration0",
+      "calibration1",
+      "calibration2",
+      "calibration3",
+      "calibration4"
+    ],
+    "subfits": [
+      {
+        "coefficients": [
+          0.01333212983533101,
+          0.0,
+          2.7902087124656838e-18,
+          0.011189517956473247,
+          0.1093950060920733,
+          0.0,
+          0.03907745216038403,
+          0.0,
+          0.0,
+          0.35,
+          0.12129150513403716,
+          0.016625406790447734,
+          0.03177032908815893,
+          0.0019433495081321733,
+          0.032618694387957385,
+          0.14573353018723492,
+          0.013260621241302487,
+          0.03904417952605923,
+          0.05289078339475449,
+          0.10798629951996926,
+          -0.01,
+          0.01,
+          0.0011721776334351777,
+          -0.00037627343991620643,
+          0.0026944532136807153
+        ],
+        "feature_names": [
+          "fusion_diverse_volatility_mean_p0.03_g0",
+          "fusion_diverse_volatility_mean_p0.03_g1",
+          "fusion_diverse_volatility_mean_p0.03_g2",
+          "fusion_diverse_volatility_mean_p0.03_g3",
+          "fusion_diverse_volatility_mean_p0.03_g4",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g0",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g1",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g2",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g3",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g4",
+          "seed_diverse_g5_weakest_pooled_g0",
+          "seed_diverse_g5_weakest_pooled_g1",
+          "seed_diverse_g5_weakest_pooled_g2",
+          "seed_diverse_g5_weakest_pooled_g3",
+          "seed_diverse_g5_weakest_pooled_g4",
+          "seed_diverse_g5_mean_pooled_g0",
+          "seed_diverse_g5_mean_pooled_g1",
+          "seed_diverse_g5_mean_pooled_g2",
+          "seed_diverse_g5_mean_pooled_g3",
+          "seed_diverse_g5_mean_pooled_g4",
+          "calibration0",
+          "calibration1",
+          "calibration2",
+          "calibration3",
+          "calibration4"
+        ],
+        "feasible": true,
+        "optimizer_success": true,
+        "message": "Optimization terminated successfully",
+        "origins": [
+          864,
+          1008
+        ]
+      },
+      {
+        "coefficients": [
+          0.013126242163540865,
+          0.002631437031419054,
+          0.0,
+          0.0516980293705579,
+          0.24999999999999956,
+          0.004399171971970063,
+          0.07718668245961086,
+          0.037949528585856894,
+          2.0474177208684437e-17,
+          0.34999999999999964,
+          0.07153197139696371,
+          0.020745256268287042,
+          0.04641188990841459,
+          0.07818137208850649,
+          1.8217897123841111e-16,
+          0.08215925657783864,
+          0.017648069033402974,
+          0.05233061273956331,
+          0.05379908517137792,
+          3.1941352972799554e-16,
+          0.00853037275901192,
+          0.01,
+          0.0026499925832096398,
+          0.00203742009770619,
+          0.00980783630390955
+        ],
+        "feature_names": [
+          "fusion_diverse_volatility_mean_p0.03_g0",
+          "fusion_diverse_volatility_mean_p0.03_g1",
+          "fusion_diverse_volatility_mean_p0.03_g2",
+          "fusion_diverse_volatility_mean_p0.03_g3",
+          "fusion_diverse_volatility_mean_p0.03_g4",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g0",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g1",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g2",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g3",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g4",
+          "seed_diverse_g5_weakest_pooled_g0",
+          "seed_diverse_g5_weakest_pooled_g1",
+          "seed_diverse_g5_weakest_pooled_g2",
+          "seed_diverse_g5_weakest_pooled_g3",
+          "seed_diverse_g5_weakest_pooled_g4",
+          "seed_diverse_g5_mean_pooled_g0",
+          "seed_diverse_g5_mean_pooled_g1",
+          "seed_diverse_g5_mean_pooled_g2",
+          "seed_diverse_g5_mean_pooled_g3",
+          "seed_diverse_g5_mean_pooled_g4",
+          "calibration0",
+          "calibration1",
+          "calibration2",
+          "calibration3",
+          "calibration4"
+        ],
+        "feasible": true,
+        "optimizer_success": true,
+        "message": "Optimization terminated successfully",
+        "origins": [
+          720,
+          1008
+        ]
+      },
+      {
+        "coefficients": [
+          0.0,
+          0.0,
+          0.011909121834137493,
+          0.0968701351559996,
+          0.2499999999999997,
+          0.0,
+          0.05680969663076031,
+          0.044779444308635626,
+          0.09606529650045256,
+          0.35,
+          0.09942212342933224,
+          0.01853875829128909,
+          0.035595952760170094,
+          0.0057155856317584455,
+          1.351357404159721e-16,
+          0.10772278065801094,
+          0.006400697242966689,
+          0.04186438158404148,
+          0.048479244683220055,
+          2.2085567795055585e-16,
+          -0.0006741770805237332,
+          0.009999999999999967,
+          0.008482080053602995,
+          0.000996805529861964,
+          0.009999999999999998
+        ],
+        "feature_names": [
+          "fusion_diverse_volatility_mean_p0.03_g0",
+          "fusion_diverse_volatility_mean_p0.03_g1",
+          "fusion_diverse_volatility_mean_p0.03_g2",
+          "fusion_diverse_volatility_mean_p0.03_g3",
+          "fusion_diverse_volatility_mean_p0.03_g4",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g0",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g1",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g2",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g3",
+          "fusion_diverse_volatility_minimum_gain_p0.03_g4",
+          "seed_diverse_g5_weakest_pooled_g0",
+          "seed_diverse_g5_weakest_pooled_g1",
+          "seed_diverse_g5_weakest_pooled_g2",
+          "seed_diverse_g5_weakest_pooled_g3",
+          "seed_diverse_g5_weakest_pooled_g4",
+          "seed_diverse_g5_mean_pooled_g0",
+          "seed_diverse_g5_mean_pooled_g1",
+          "seed_diverse_g5_mean_pooled_g2",
+          "seed_diverse_g5_mean_pooled_g3",
+          "seed_diverse_g5_mean_pooled_g4",
+          "calibration0",
+          "calibration1",
+          "calibration2",
+          "calibration3",
+          "calibration4"
+        ],
+        "feasible": true,
+        "optimizer_success": true,
+        "message": "Optimization terminated successfully",
+        "origins": [
+          720,
+          864
+        ]
+      }
+    ],
+    "feasible": true,
+    "folds": [
+      {
+        "origin": 720,
+        "metrics": {
+          "MAE": 330779.8470677133,
+          "RMSE": 823007.3720349038,
+          "MAPE": 53.490261615444126,
+          "M3": 35.52180139180443,
+          "M3_n": 39109,
+          "M6": 32.58976992784213,
+          "M6_n": 16690
+        },
+        "reference_metrics": {
+          "MAE": 331573.89788042585,
+          "RMSE": 828302.0267301516,
+          "MAPE": 53.93344735650061,
+          "M3": 35.686548733574895,
+          "M3_n": 39109,
+          "M6": 32.667168141292336,
+          "M6_n": 16690
+        },
+        "ratios": [
+          0.9976052071113302,
+          0.9936078211517251,
+          0.9917827292194579,
+          0.9953834890843488,
+          0.9976307033068968
+        ],
+        "mean_gain_percent": 0.4798010025248267
+      },
+      {
+        "origin": 864,
+        "metrics": {
+          "MAE": 313962.90852432285,
+          "RMSE": 754695.6607001602,
+          "MAPE": 43.75176920569183,
+          "M3": 34.83214018781306,
+          "M3_n": 39424,
+          "M6": 32.41973392579545,
+          "M6_n": 16993
+        },
+        "reference_metrics": {
+          "MAE": 314662.40188173694,
+          "RMSE": 756790.2344150675,
+          "MAPE": 43.68638676585328,
+          "M3": 34.843575714776925,
+          "M3_n": 39424,
+          "M6": 32.487625609881675,
+          "M6_n": 16993
+        },
+        "ratios": [
+          0.9977770036927481,
+          0.9972322928869105,
+          1.0014966318956289,
+          0.9996718038625693,
+          0.9979102294239202
+        ],
+        "mean_gain_percent": 0.11824076476445455
+      },
+      {
+        "origin": 1008,
+        "metrics": {
+          "MAE": 324076.35192746494,
+          "RMSE": 808161.3851915924,
+          "MAPE": 50.347425384773615,
+          "M3": 35.39696471301909,
+          "M3_n": 39316,
+          "M6": 33.02938111853582,
+          "M6_n": 17181
+        },
+        "reference_metrics": {
+          "MAE": 324299.96346416976,
+          "RMSE": 808862.6864598271,
+          "MAPE": 50.238433546702446,
+          "M3": 35.39685975814384,
+          "M3_n": 39316,
+          "M6": 33.056546659028626,
+          "M6_n": 17181
+        },
+        "ratios": [
+          0.9993104793034319,
+          0.9991329785883633,
+          1.00216949117193,
+          1.0000029650900097,
+          0.9991782099693287
+        ],
+        "mean_gain_percent": 0.004117517538726467
+      }
+    ],
+    "mean_gain_percent": 0.2007197616093248,
+    "metric_gain_percent": {
+      "MAE": 0.1769103297496577,
+      "RMSE": 0.3342302457666979,
+      "MAPE": 0.1517049237661161,
+      "M3": 0.1647247321023948,
+      "M6": 0.17602857666180194
+    },
+    "mean_metric_wins": 5,
+    "improved_origins": 3,
+    "weakest_mean_gain_percent": 0.1517049237661161,
+    "worst_single_deterioration_percent": 0.21694911719301047,
+    "worst_fold_gain_percent": 0.004117517538726467,
+    "eligible": true,
+    "preferred_five": true,
+    "fallback_four": true,
+    "seconds": 1.113905500038527
+  },
+  {
+    "name": "pure_g1_mean_pooled",
+    "family": "pure",
+    "groups": 1,
+    "objective": "mean",
+    "policy": "pooled",
+    "coefficients": [
+      8.605097343450328e-17,
+      0.0034882463090963045,
+      -0.009999999999999986,
+      0.009999999999999993,
+      -0.0031554048408260174,
+      0.000877265565666749,
+      3.614708503346414e-05
+    ],
+    "feature_names": [
+      "pure_candidate0_g0",
+      "pure_candidate1_g0",
+      "calibration0",
+      "calibration1",
+      "calibration2",
+      "calibration3",
+      "calibration4"
+    ],
+    "subfits": [
+      {
+        "coefficients": [
+          8.605097343450328e-17,
+          0.0034882463090963045,
+          -0.009999999999999986,
+          0.009999999999999993,
+          -0.0031554048408260174,
+          0.000877265565666749,
+          3.614708503346414e-05
+        ],
+        "feature_names": [
+          "pure_candidate0_g0",
+          "pure_candidate1_g0",
+          "calibration0",
+          "calibration1",
+          "calibration2",
+          "calibration3",
+          "calibration4"
+        ],
+        "feasible": true,
+        "optimizer_success": true,
+        "message": "Optimization terminated successfully",
+        "origins": [
+          720,
+          864,
+          1008
+        ]
+      }
+    ],
+    "feasible": true,
+    "folds": [
+      {
+        "origin": 720,
+        "metrics": {
+          "MAE": 331558.4183805469,
+          "RMSE": 828284.9256689019,
+          "MAPE": 53.89714345620005,
+          "M3": 35.68908546550314,
+          "M3_n": 39109,
+          "M6": 32.663793659784496,
+          "M6_n": 16690
+        },
+        "reference_metrics": {
+          "MAE": 331573.89788042585,
+          "RMSE": 828302.0267301516,
+          "MAPE": 53.93344735650061,
+          "M3": 35.686548733574895,
+          "M3_n": 39109,
+          "M6": 32.667168141292336,
+          "M6_n": 16690
+        },
+        "ratios": [
+          0.9999533150830693,
+          0.9999793540753278,
+          0.9993268759539773,
+          1.000071083700113,
+          0.9998967011314466
+        ],
+        "mean_gain_percent": 0.015453401121323651
+      },
+      {
+        "origin": 864,
+        "metrics": {
+          "MAE": 314685.6405492293,
+          "RMSE": 756903.3572118474,
+          "MAPE": 43.66852402028994,
+          "M3": 34.84329342235865,
+          "M3_n": 39424,
+          "M6": 32.48838471460239,
+          "M6_n": 16993
+        },
+        "reference_metrics": {
+          "MAE": 314662.40188173694,
+          "RMSE": 756790.2344150675,
+          "MAPE": 43.68638676585328,
+          "M3": 34.843575714776925,
+          "M3_n": 39424,
+          "M6": 32.487625609881675,
+          "M6_n": 16993
+        },
+        "ratios": [
+          1.00007385269849,
+          1.0001494770831278,
+          0.9995911141459448,
+          0.99999189829366,
+          1.0000233659649316
+        ],
+        "mean_gain_percent": 0.003405836276915153
+      },
+      {
+        "origin": 1008,
+        "metrics": {
+          "MAE": 324271.69495579466,
+          "RMSE": 808709.947981714,
+          "MAPE": 50.189175992459944,
+          "M3": 35.39250658175779,
+          "M3_n": 39316,
+          "M6": 33.053183043446936,
+          "M6_n": 17181
+        },
+        "reference_metrics": {
+          "MAE": 324299.96346416976,
+          "RMSE": 808862.6864598271,
+          "MAPE": 50.238433546702446,
+          "M3": 35.39685975814384,
+          "M3_n": 39316,
+          "M6": 33.056546659028626,
+          "M6_n": 17181
+        },
+        "ratios": [
+          0.9999128322184402,
+          0.9998111688415476,
+          0.9990195244802624,
+          0.9998770180062359,
+          0.9998982466131026
+        ],
+        "mean_gain_percent": 0.02962419680823114
+      }
+    ],
+    "mean_gain_percent": 0.01616114473548258,
+    "metric_gain_percent": {
+      "MAE": 0.0020000000000131024,
+      "RMSE": 0.001999999999890978,
+      "MAPE": 0.06874951399384877,
+      "M3": 0.00199999999970224,
+      "M6": 0.006056209683968916
+    },
+    "mean_metric_wins": 5,
+    "improved_origins": 3,
+    "weakest_mean_gain_percent": 0.00199999999970224,
+    "worst_single_deterioration_percent": 0.014947708312784691,
+    "worst_fold_gain_percent": 0.003405836276915153,
+    "eligible": true,
+    "preferred_five": true,
+    "fallback_four": true,
+    "seconds": 0.27764280000701547
+  },
+  {
+    "name": "pure_g1_mean_fold_bagged",
+    "family": "pure",
+    "groups": 1,
+    "objective": "mean",
+    "policy": "fold_bagged",
+    "coefficients": [
+      0.017020345994681954,
+      0.02418019219124817,
+      -0.01,
+      0.00955841273447323,
+      -0.005390881665795581,
+      0.0033211643925705314,
+      -0.001617178611036405
+    ],
+    "feature_names": [
+      "pure_candidate0_g0",
+      "pure_candidate1_g0",
+      "calibration0",
+      "calibration1",
+      "calibration2",
+      "calibration3",
+      "calibration4"
+    ],
+    "subfits": [
+      {
+        "coefficients": [
+          4.734523882827686e-17,
+          0.0,
+          -0.01,
+          0.009999999999999943,
+          -0.003240312060466934,
+          0.0007628101525178728,
+          -4.891361213104947e-05
+        ],
+        "feature_names": [
+          "pure_candidate0_g0",
+          "pure_candidate1_g0",
+          "calibration0",
+          "calibration1",
+          "calibration2",
+          "calibration3",
+          "calibration4"
+        ],
+        "feasible": true,
+        "optimizer_success": true,
+        "message": "Optimization terminated successfully",
+        "origins": [
+          864,
+          1008
+        ]
+      },
+      {
+        "coefficients": [
+          0.05106103798404581,
+          0.07254057657374445,
+          -0.01,
+          0.008675238203420024,
+          -0.009999999999999997,
+          0.008514327649045535,
+          -0.004744555055187234
+        ],
+        "feature_names": [
+          "pure_candidate0_g0",
+          "pure_candidate1_g0",
+          "calibration0",
+          "calibration1",
+          "calibration2",
+          "calibration3",
+          "calibration4"
+        ],
+        "feasible": true,
+        "optimizer_success": true,
+        "message": "Optimization terminated successfully",
+        "origins": [
+          720,
+          1008
+        ]
+      },
+      {
+        "coefficients": [
+          3.533072575929114e-18,
+          5.1535488237224296e-17,
+          -0.01,
+          0.009999999999999724,
+          -0.002932332936919813,
+          0.000686355376148187,
+          -5.806716579093152e-05
+        ],
+        "feature_names": [
+          "pure_candidate0_g0",
+          "pure_candidate1_g0",
+          "calibration0",
+          "calibration1",
+          "calibration2",
+          "calibration3",
+          "calibration4"
+        ],
+        "feasible": true,
+        "optimizer_success": true,
+        "message": "Optimization terminated successfully",
+        "origins": [
+          720,
+          864
+        ]
+      }
+    ],
+    "feasible": true,
+    "folds": [
+      {
+        "origin": 720,
+        "metrics": {
+          "MAE": 331604.1699510343,
+          "RMSE": 828603.6551768392,
+          "MAPE": 53.8390410131391,
+          "M3": 35.70533529251566,
+          "M3_n": 39109,
+          "M6": 32.6394505491517,
+          "M6_n": 16690
+        },
+        "reference_metrics": {
+          "MAE": 331573.89788042585,
+          "RMSE": 828302.0267301516,
+          "MAPE": 53.93344735650061,
+          "M3": 35.686548733574895,
+          "M3_n": 39109,
+          "M6": 32.667168141292336,
+          "M6_n": 16690
+        },
+        "ratios": [
+          1.0000912981112264,
+          1.0003641527328846,
+          0.9982495770623102,
+          1.0005264324964855,
+          0.9991515153067215
+        ],
+        "mean_gain_percent": 0.03234048580743609
+      },
+      {
+        "origin": 864,
+        "metrics": {
+          "MAE": 315119.23484595015,
+          "RMSE": 758636.0615155625,
+          "MAPE": 43.691277080773574,
+          "M3": 34.8537455358456,
+          "M3_n": 39424,
+          "M6": 32.48818506790253,
+          "M6_n": 16993
+        },
+        "reference_metrics": {
+          "MAE": 314662.40188173694,
+          "RMSE": 756790.2344150675,
+          "MAPE": 43.68638676585328,
+          "M3": 34.843575714776925,
+          "M3_n": 39424,
+          "M6": 32.487625609881675,
+          "M6_n": 16993
+        },
+        "ratios": [
+          1.0014518193514106,
+          1.0024390207702953,
+          1.0001119413914112,
+          1.0002918707641237,
+          1.0000172206497198
+        ],
+        "mean_gain_percent": -0.08623745853921783
+      },
+      {
+        "origin": 1008,
+        "metrics": {
+          "MAE": 324127.29746632656,
+          "RMSE": 807288.8084949526,
+          "MAPE": 50.13206856280929,
+          "M3": 35.365916005205676,
+          "M3_n": 39316,
+          "M6": 33.0226140213759,
+          "M6_n": 17181
+        },
+        "reference_metrics": {
+          "MAE": 324299.96346416976,
+          "RMSE": 808862.6864598271,
+          "MAPE": 50.238433546702446,
+          "M3": 35.39685975814384,
+          "M3_n": 39316,
+          "M6": 33.056546659028626,
+          "M6_n": 17181
+        },
+        "ratios": [
+          0.9994675731813264,
+          0.9980542087164844,
+          0.9978827965686016,
+          0.9991258051378118,
+          0.9989734972015458
+        ],
+        "mean_gain_percent": 0.12992238388459532
+      }
+    ],
+    "mean_gain_percent": 0.025341803717604527,
+    "metric_gain_percent": {
+      "MAE": -0.03368968813211026,
+      "RMSE": -0.02857940732214903,
+      "MAPE": 0.1251894992559066,
+      "M3": 0.001863053385964264,
+      "M6": 0.06192556140044436
+    },
+    "mean_metric_wins": 3,
+    "improved_origins": 2,
+    "weakest_mean_gain_percent": -0.03368968813211026,
+    "worst_single_deterioration_percent": 0.24390207702953415,
+    "worst_fold_gain_percent": -0.08623745853921783,
+    "eligible": true,
+    "preferred_five": false,
+    "fallback_four": false,
+    "seconds": 0.42177080002147704
+  },
+  {
+    "name": "pure_g1_weakest_pooled",
+    "family": "pure",
+    "groups": 1,
+    "objective": "weakest",
+    "policy": "pooled",
+    "coefficients": [
+      0.0,
+      0.009354496517141556,
+      -0.01,
+      0.01,
+      -0.0013175891820576993,
+      0.0008021991815721247,
+      0.0012674571191899177
+    ],
+    "feature_names": [
+      "pure_candidate0_g0",
+      "pure_candidate1_g0",
+      "calibration0",
+      "calibration1",
+      "calibration2",
+      "calibration3",
+      "calibration4"
+    ],
+    "subfits": [
+      {
+        "coefficients": [
+          0.0,
+          0.009354496517141556,
+          -0.01,
+          0.01,
+          -0.0013175891820576993,
+          0.0008021991815721247,
+          0.0012674571191899177
+        ],
+        "feature_names": [
+          "pure_candidate0_g0",
+          "pure_candidate1_g0",
+          "calibration0",
+          "calibration1",
+          "calibration2",
+          "calibration3",
+          "calibration4"
+        ],
+        "feasible": true,
+        "optimizer_success": true,
+        "message": "Optimization terminated successfully",
+        "origins": [
+          720,
+          864,
+          1008
+        ]
+      }
+    ],
+    "feasible": true,
+    "folds": [
+      {
+        "origin": 720,
+        "metrics": {
+          "MAE": 331522.3703801499,
+          "RMSE": 828253.5732250758,
+          "MAPE": 53.92976244403016,
+          "M3": 35.68795058504837,
+          "M3_n": 39109,
+          "M6": 32.65952323538796,
+          "M6_n": 16690
+        },
+        "reference_metrics": {
+          "MAE": 331573.89788042585,
+          "RMSE": 828302.0267301516,
+          "MAPE": 53.93344735650061,
+          "M3": 35.686548733574895,
+          "M3_n": 39109,
+          "M6": 32.667168141292336,
+          "M6_n": 16690
+        },
+        "ratios": [
+          0.9998445972357737,
+          0.9999415026119554,
+          0.99993167667466,
+          1.0000392823493227,
+          0.9997659758607996
+        ],
+        "mean_gain_percent": 0.009539305349781646
+      },
+      {
+        "origin": 864,
+        "metrics": {
+          "MAE": 314698.1308776084,
+          "RMSE": 756956.6130323973,
+          "MAPE": 43.69782159565273,
+          "M3": 34.842092704634794,
+          "M3_n": 39424,
+          "M6": 32.4914492461315,
+          "M6_n": 16993
+        },
+        "reference_metrics": {
+          "MAE": 314662.40188173694,
+          "RMSE": 756790.2344150675,
+          "MAPE": 43.68638676585328,
+          "M3": 34.843575714776925,
+          "M3_n": 39424,
+          "M6": 32.487625609881675,
+          "M6_n": 16993
+        },
+        "ratios": [
+          1.0001135470766693,
+          1.000219847732917,
+          1.0002617481244382,
+          0.999957438061057,
+          1.000117695158635
+        ],
+        "mean_gain_percent": -0.01340552307431686
+      },
+      {
+        "origin": 1008,
+        "metrics": {
+          "MAE": 324224.91674102115,
+          "RMSE": 808511.1405997147,
+          "MAPE": 50.21498767510813,
+          "M3": 35.38730304695081,
+          "M3_n": 39316,
+          "M6": 33.0513588256851,
+          "M6_n": 17181
+        },
+        "reference_metrics": {
+          "MAE": 324299.96346416976,
+          "RMSE": 808862.6864598271,
+          "MAPE": 50.238433546702446,
+          "M3": 35.39685975814384,
+          "M3_n": 39316,
+          "M6": 33.056546659028626,
+          "M6_n": 17181
+        },
+        "ratios": [
+          0.999768588555031,
+          0.9995653825228964,
+          0.9995333080683632,
+          0.9997300124570845,
+          0.9998430618480194
+        ],
+        "mean_gain_percent": 0.031192930972101518
+      }
+    ],
+    "mean_gain_percent": 0.009108904415855434,
+    "metric_gain_percent": {
+      "MAE": 0.009108904417531871,
+      "RMSE": 0.009108904407695295,
+      "MAPE": 0.009108904417942654,
+      "M3": 0.009108904417853836,
+      "M6": 0.009108904418198005
+    },
+    "mean_metric_wins": 5,
+    "improved_origins": 2,
+    "weakest_mean_gain_percent": 0.009108904407695295,
+    "worst_single_deterioration_percent": 0.026174812443824358,
+    "worst_fold_gain_percent": -0.01340552307431686,
+    "eligible": true,
+    "preferred_five": true,
+    "fallback_four": true,
+    "seconds": 0.2076893999474123
+  },
+  {
+    "name": "pure_g1_weakest_fold_bagged",
+    "family": "pure",
+    "groups": 1,
+    "objective": "weakest",
+    "policy": "fold_bagged",
+    "coefficients": [
+      0.011770982184239992,
+      0.023374521818312607,
+      -0.009999999999999986,
+      0.009999999999999676,
+      -0.0011459654499961218,
+      0.0015142715966572258,
+      0.0018971227052239983
+    ],
+    "feature_names": [
+      "pure_candidate0_g0",
+      "pure_candidate1_g0",
+      "calibration0",
+      "calibration1",
+      "calibration2",
+      "calibration3",
+      "calibration4"
+    ],
+    "subfits": [
+      {
+        "coefficients": [
+          1.3028205628060314e-16,
+          0.0,
+          -0.009999999999999957,
+          0.009999999999999915,
+          -0.0008692386859645006,
+          0.0005414493983609327,
+          0.0008448964308733827
+        ],
+        "feature_names": [
+          "pure_candidate0_g0",
+          "pure_candidate1_g0",
+          "calibration0",
+          "calibration1",
+          "calibration2",
+          "calibration3",
+          "calibration4"
+        ],
+        "feasible": true,
+        "optimizer_success": true,
+        "message": "Optimization terminated successfully",
+        "origins": [
+          864,
+          1008
+        ]
+      },
+      {
+        "coefficients": [
+          0.03531294655271985,
+          0.07012356545493734,
+          -0.01,
+          0.009999999999999992,
+          -0.0012259242669246497,
+          0.0034599565064785836,
+          0.004262021176444725
+        ],
+        "feature_names": [
+          "pure_candidate0_g0",
+          "pure_candidate1_g0",
+          "calibration0",
+          "calibration1",
+          "calibration2",
+          "calibration3",
+          "calibration4"
+        ],
+        "feasible": true,
+        "optimizer_success": true,
+        "message": "Optimization terminated successfully",
+        "origins": [
+          720,
+          1008
+        ]
+      },
+      {
+        "coefficients": [
+          0.0,
+          4.910336499023776e-16,
+          -0.01,
+          0.009999999999999119,
+          -0.0013427333970992155,
+          0.000541408885132161,
+          0.0005844505083538883
+        ],
+        "feature_names": [
+          "pure_candidate0_g0",
+          "pure_candidate1_g0",
+          "calibration0",
+          "calibration1",
+          "calibration2",
+          "calibration3",
+          "calibration4"
+        ],
+        "feasible": true,
+        "optimizer_success": true,
+        "message": "Optimization terminated successfully",
+        "origins": [
+          720,
+          864
+        ]
+      }
+    ],
+    "feasible": true,
+    "folds": [
+      {
+        "origin": 720,
+        "metrics": {
+          "MAE": 331514.14405104716,
+          "RMSE": 828437.9292617694,
+          "MAPE": 53.92233556077869,
+          "M3": 35.69182698401024,
+          "M3_n": 39109,
+          "M6": 32.65302230026325,
+          "M6_n": 16690
+        },
+        "reference_metrics": {
+          "MAE": 331573.89788042585,
+          "RMSE": 828302.0267301516,
+          "MAPE": 53.93344735650061,
+          "M3": 35.686548733574895,
+          "M3_n": 39109,
+          "M6": 32.667168141292336,
+          "M6_n": 16690
+        },
+        "ratios": [
+          0.9998197872939919,
+          1.0001640736437099,
+          0.999793972084735,
+          1.0001479058811418,
+          0.9995669706976773
+        ],
+        "mean_gain_percent": 0.010145807974881738
+      },
+      {
+        "origin": 864,
+        "metrics": {
+          "MAE": 314934.9009641351,
+          "RMSE": 757934.2336006653,
+          "MAPE": 43.73007897587404,
+          "M3": 34.84225976950422,
+          "M3_n": 39424,
+          "M6": 32.50384915372925,
+          "M6_n": 16993
+        },
+        "reference_metrics": {
+          "MAE": 314662.40188173694,
+          "RMSE": 756790.2344150675,
+          "MAPE": 43.68638676585328,
+          "M3": 34.843575714776925,
+          "M3_n": 39424,
+          "M6": 32.487625609881675,
+          "M6_n": 16993
+        },
+        "ratios": [
+          1.0008660045838604,
+          1.001511646336824,
+          1.001000133296785,
+          0.9999622327718751,
+          1.0004993761022238
+        ],
+        "mean_gain_percent": -0.07678786183136221
+      },
+      {
+        "origin": 1008,
+        "metrics": {
+          "MAE": 324103.71325205185,
+          "RMSE": 807600.5681432609,
+          "MAPE": 50.20256218016977,
+          "M3": 35.36406266168826,
+          "M3_n": 39316,
+          "M6": 33.043345191213966,
+          "M6_n": 17181
+        },
+        "reference_metrics": {
+          "MAE": 324299.96346416976,
+          "RMSE": 808862.6864598271,
+          "MAPE": 50.238433546702446,
+          "M3": 35.39685975814384,
+          "M3_n": 39316,
+          "M6": 33.056546659028626,
+          "M6_n": 17181
+        },
+        "ratios": [
+          0.999394849724861,
+          0.9984396383493839,
+          0.9992859776071774,
+          0.9990734461565327,
+          0.9996006398384311
+        ],
+        "mean_gain_percent": 0.08410896647228494
+      }
+    ],
+    "mean_gain_percent": 0.005822304205260753,
+    "metric_gain_percent": {
+      "MAE": -0.0026880534237827547,
+      "RMSE": -0.0038452776639275044,
+      "MAPE": -0.0026694329565701835,
+      "M3": 0.02721383968168345,
+      "M6": 0.011100445388922964
+    },
+    "mean_metric_wins": 2,
+    "improved_origins": 2,
+    "weakest_mean_gain_percent": -0.0038452776639275044,
+    "worst_single_deterioration_percent": 0.15116463368241018,
+    "worst_fold_gain_percent": -0.07678786183136221,
+    "eligible": true,
+    "preferred_five": false,
+    "fallback_four": false,
+    "seconds": 0.4115758000407368
+  },
+  {
+    "name": "pure_g5_mean_pooled",
+    "family": "pure",
+    "groups": 5,
+    "objective": "mean",
+    "policy": "pooled",
+    "coefficients": [
+      6.171816272770487e-18,
+      0.09747342110948433,
+      0.09014689125360727,
+      2.763249180054168e-19,
+      1.1517761262042422e-17,
+      1.3373431706783866e-19,
+      0.0540273240172295,
+      0.032967284306970185,
+      1.439581974948824e-19,
+      0.00864999445254598,
+      -0.009999999999999993,
+      0.009999999999999955,
+      -0.00629187054033112,
+      0.0026698538672340405,
+      -0.0016942747551344016
+    ],
+    "feature_names": [
+      "pure_candidate0_g0",
+      "pure_candidate0_g1",
+      "pure_candidate0_g2",
+      "pure_candidate0_g3",
+      "pure_candidate0_g4",
+      "pure_candidate1_g0",
+      "pure_candidate1_g1",
+      "pure_candidate1_g2",
+      "pure_candidate1_g3",
+      "pure_candidate1_g4",
+      "calibration0",
+      "calibration1",
+      "calibration2",
+      "calibration3",
+      "calibration4"
+    ],
+    "subfits": [
+      {
+        "coefficients": [
+          6.171816272770487e-18,
+          0.09747342110948433,
+          0.09014689125360727,
+          2.763249180054168e-19,
+          1.1517761262042422e-17,
+          1.3373431706783866e-19,
+          0.0540273240172295,
+          0.032967284306970185,
+          1.439581974948824e-19,
+          0.00864999445254598,
+          -0.009999999999999993,
+          0.009999999999999955,
+          -0.00629187054033112,
+          0.0026698538672340405,
+          -0.0016942747551344016
+        ],
+        "feature_names": [
+          "pure_candidate0_g0",
+          "pure_candidate0_g1",
+          "pure_candidate0_g2",
+          "pure_candidate0_g3",
+          "pure_candidate0_g4",
+          "pure_candidate1_g0",
+          "pure_candidate1_g1",
+          "pure_candidate1_g2",
+          "pure_candidate1_g3",
+          "pure_candidate1_g4",
+          "calibration0",
+          "calibration1",
+          "calibration2",
+          "calibration3",
+          "calibration4"
+        ],
+        "feasible": true,
+        "optimizer_success": true,
+        "message": "Optimization terminated successfully",
+        "origins": [
+          720,
+          864,
+          1008
+        ]
+      }
+    ],
+    "feasible": true,
+    "folds": [
+      {
+        "origin": 720,
+        "metrics": {
+          "MAE": 331536.93108187604,
+          "RMSE": 828208.6324793797,
+          "MAPE": 53.84603703998161,
+          "M3": 35.68738649204851,
+          "M3_n": 39109,
+          "M6": 32.63890007876088,
+          "M6_n": 16690
+        },
+        "reference_metrics": {
+          "MAE": 331573.89788042585,
+          "RMSE": 828302.0267301516,
+          "MAPE": 53.93344735650061,
+          "M3": 35.686548733574895,
+          "M3_n": 39109,
+          "M6": 32.667168141292336,
+          "M6_n": 16690
+        },
+        "ratios": [
+          0.9998885111319494,
+          0.9998872461399851,
+          0.9983792929841622,
+          1.000023475469143,
+          0.999134664430991
+        ],
+        "mean_gain_percent": 0.05373619687538689
+      },
+      {
+        "origin": 864,
+        "metrics": {
+          "MAE": 314756.96859640285,
+          "RMSE": 757211.0257442123,
+          "MAPE": 43.671626419109074,
+          "M3": 34.84804900770826,
+          "M3_n": 39424,
+          "M6": 32.47220624424328,
+          "M6_n": 16993
+        },
+        "reference_metrics": {
+          "MAE": 314662.40188173694,
+          "RMSE": 756790.2344150675,
+          "MAPE": 43.68638676585328,
+          "M3": 34.843575714776925,
+          "M3_n": 39424,
+          "M6": 32.487625609881675,
+          "M6_n": 16993
+        },
+        "ratios": [
+          1.0003005338867954,
+          1.0005560210874946,
+          0.9996621293762903,
+          1.000128382143324,
+          0.999525377267531
+        ],
+        "mean_gain_percent": -0.0034488752287176183
+      },
+      {
+        "origin": 1008,
+        "metrics": {
+          "MAE": 324219.1981736905,
+          "RMSE": 808455.6124923142,
+          "MAPE": 50.155723514837,
+          "M3": 35.38936066394655,
+          "M3_n": 39316,
+          "M6": 33.03312696429795,
+          "M6_n": 17181
+        },
+        "reference_metrics": {
+          "MAE": 324299.96346416976,
+          "RMSE": 808862.6864598271,
+          "MAPE": 50.238433546702446,
+          "M3": 35.39685975814384,
+          "M3_n": 39316,
+          "M6": 33.056546659028626,
+          "M6_n": 17181
+        },
+        "ratios": [
+          0.9997509549812572,
+          0.9994967329135992,
+          0.99835365026283,
+          0.9997881423875301,
+          0.9992915262754986
+        ],
+        "mean_gain_percent": 0.06637986358570824
+      }
+    ],
+    "mean_gain_percent": 0.03888906174412954,
+    "metric_gain_percent": {
+      "MAE": 0.0019999999999242846,
+      "RMSE": 0.0019999952973637214,
+      "MAPE": 0.12016424589057495,
+      "M3": 0.0020000000001019203,
+      "M6": 0.0682810675326384
+    },
+    "mean_metric_wins": 5,
+    "improved_origins": 2,
+    "weakest_mean_gain_percent": 0.0019999952973637214,
+    "worst_single_deterioration_percent": 0.05560210874946403,
+    "worst_fold_gain_percent": -0.0034488752287176183,
+    "eligible": true,
+    "preferred_five": true,
+    "fallback_four": true,
+    "seconds": 0.48905659990850836
+  },
+  {
+    "name": "pure_g5_mean_fold_bagged",
+    "family": "pure",
+    "groups": 5,
+    "objective": "mean",
+    "policy": "fold_bagged",
+    "coefficients": [
+      1.4777969395189707e-17,
+      0.09709907239599715,
+      0.08516957842535818,
+      0.004659027970390599,
+      5.2713446972329633e-17,
+      9.646479111655285e-19,
+      0.04761708771706583,
+      0.02683132208958069,
+      0.00918005013746327,
+      0.07377339431164215,
+      -0.009999999999999993,
+      0.004439382920733485,
+      -0.006838752642934361,
+      0.004346072308208652,
+      -0.0009980757628996813
+    ],
+    "feature_names": [
+      "pure_candidate0_g0",
+      "pure_candidate0_g1",
+      "pure_candidate0_g2",
+      "pure_candidate0_g3",
+      "pure_candidate0_g4",
+      "pure_candidate1_g0",
+      "pure_candidate1_g1",
+      "pure_candidate1_g2",
+      "pure_candidate1_g3",
+      "pure_candidate1_g4",
+      "calibration0",
+      "calibration1",
+      "calibration2",
+      "calibration3",
+      "calibration4"
+    ],
+    "subfits": [
+      {
+        "coefficients": [
+          3.5533129320810764e-17,
+          0.08747081713989104,
+          0.05228918373798901,
+          0.0070026987333021455,
+          2.5784460297724464e-17,
+          3.6074008497531705e-19,
+          0.05098520648313539,
+          0.026975105592175995,
+          0.027540150412389646,
+          0.0,
+          -0.01,
+          0.01,
+          -0.008594554091870172,
+          0.0027274696465697393,
+          -0.0019920485703603277
+        ],
+        "feature_names": [
+          "pure_candidate0_g0",
+          "pure_candidate0_g1",
+          "pure_candidate0_g2",
+          "pure_candidate0_g3",
+          "pure_candidate0_g4",
+          "pure_candidate1_g0",
+          "pure_candidate1_g1",
+          "pure_candidate1_g2",
+          "pure_candidate1_g3",
+          "pure_candidate1_g4",
+          "calibration0",
+          "calibration1",
+          "calibration2",
+          "calibration3",
+          "calibration4"
+        ],
+        "feasible": true,
+        "optimizer_success": true,
+        "message": "Optimization terminated successfully",
+        "origins": [
+          864,
+          1008
+        ]
+      },
+      {
+        "coefficients": [
+          1.2745077778132059e-18,
+          0.10559884189103258,
+          0.11996578802403125,
+          0.006974385177869652,
+          1.3072308696328295e-16,
+          2.921459911724558e-19,
+          0.016354424543125714,
+          0.02830841394785958,
+          1.6182925752281964e-16,
+          0.22132018293492645,
+          -0.009999999999999986,
+          0.009534106137574725,
+          -0.01,
+          0.01,
+          -0.0008228383652744435
+        ],
+        "feature_names": [
+          "pure_candidate0_g0",
+          "pure_candidate0_g1",
+          "pure_candidate0_g2",
+          "pure_candidate0_g3",
+          "pure_candidate0_g4",
+          "pure_candidate1_g0",
+          "pure_candidate1_g1",
+          "pure_candidate1_g2",
+          "pure_candidate1_g3",
+          "pure_candidate1_g4",
+          "calibration0",
+          "calibration1",
+          "calibration2",
+          "calibration3",
+          "calibration4"
+        ],
+        "feasible": true,
+        "optimizer_success": true,
+        "message": "Optimization terminated successfully",
+        "origins": [
+          720,
+          1008
+        ]
+      },
+      {
+        "coefficients": [
+          7.526271086945143e-18,
+          0.09822755815706784,
+          0.0832537635140543,
+          0.0,
+          1.6327936559814864e-18,
+          2.2410576573488126e-18,
+          0.0755116321249364,
+          0.025210446728706495,
+          2.0215068381026604e-18,
+          0.0,
+          -0.009999999999999993,
+          -0.00621595737537427,
+          -0.0019217038369329106,
+          0.0003107472780562154,
+          -0.00017934035306427308
+        ],
+        "feature_names": [
+          "pure_candidate0_g0",
+          "pure_candidate0_g1",
+          "pure_candidate0_g2",
+          "pure_candidate0_g3",
+          "pure_candidate0_g4",
+          "pure_candidate1_g0",
+          "pure_candidate1_g1",
+          "pure_candidate1_g2",
+          "pure_candidate1_g3",
+          "pure_candidate1_g4",
+          "calibration0",
+          "calibration1",
+          "calibration2",
+          "calibration3",
+          "calibration4"
+        ],
+        "feasible": true,
+        "optimizer_success": true,
+        "message": "Optimization terminated successfully",
+        "origins": [
+          720,
+          864
+        ]
+      }
+    ],
+    "feasible": true,
+    "folds": [
+      {
+        "origin": 720,
+        "metrics": {
+          "MAE": 331554.21057605837,
+          "RMSE": 828590.4113764301,
+          "MAPE": 53.76641609507248,
+          "M3": 35.706767923208915,
+          "M3_n": 39109,
+          "M6": 32.62741454452815,
+          "M6_n": 16690
+        },
+        "reference_metrics": {
+          "MAE": 331573.89788042585,
+          "RMSE": 828302.0267301516,
+          "MAPE": 53.93344735650061,
+          "M3": 35.686548733574895,
+          "M3_n": 39109,
+          "M6": 32.667168141292336,
+          "M6_n": 16690
+        },
+        "ratios": [
+          0.999940624685799,
+          1.000348163637142,
+          0.9969030115890043,
+          1.0005665773338008,
+          0.9987830718416655
+        ],
+        "mean_gain_percent": 0.06917101825176797
+      },
+      {
+        "origin": 864,
+        "metrics": {
+          "MAE": 315364.70960128214,
+          "RMSE": 759706.0971728936,
+          "MAPE": 43.657407223068944,
+          "M3": 34.87034416530374,
+          "M3_n": 39424,
+          "M6": 32.48354220515596,
+          "M6_n": 16993
+        },
+        "reference_metrics": {
+          "MAE": 314662.40188173694,
+          "RMSE": 756790.2344150675,
+          "MAPE": 43.68638676585328,
+          "M3": 34.843575714776925,
+          "M3_n": 39424,
+          "M6": 32.487625609881675,
+          "M6_n": 16993
+        },
+        "ratios": [
+          1.0022319403759243,
+          1.003852933911178,
+          0.999336645922684,
+          1.0007682463690277,
+          0.9998743089207335
+        ],
+        "mean_gain_percent": -0.12128150999095588
+      },
+      {
+        "origin": 1008,
+        "metrics": {
+          "MAE": 324052.028512155,
+          "RMSE": 806567.3856081163,
+          "MAPE": 50.007627580626924,
+          "M3": 35.36959703460631,
+          "M3_n": 39316,
+          "M6": 32.991794240294674,
+          "M6_n": 17181
+        },
+        "reference_metrics": {
+          "MAE": 324299.96346416976,
+          "RMSE": 808862.6864598271,
+          "MAPE": 50.238433546702446,
+          "M3": 35.39685975814384,
+          "M3_n": 39316,
+          "M6": 33.056546659028626,
+          "M6_n": 17181
+        },
+        "ratios": [
+          0.9992354764725647,
+          0.9971623108716304,
+          0.995405788959145,
+          0.9992297982441434,
+          0.9980411620305696
+        ],
+        "mean_gain_percent": 0.2185092684389267
+      }
+    ],
+    "mean_gain_percent": 0.05546625889994994,
+    "metric_gain_percent": {
+      "MAE": -0.04693471780961023,
+      "RMSE": -0.045446947331684306,
+      "MAPE": 0.2784851176388936,
+      "M3": -0.01882073156573849,
+      "M6": 0.11004857356771147
+    },
+    "mean_metric_wins": 2,
+    "improved_origins": 2,
+    "weakest_mean_gain_percent": -0.04693471780961023,
+    "worst_single_deterioration_percent": 0.3852933911177914,
+    "worst_fold_gain_percent": -0.12128150999095588,
+    "eligible": true,
+    "preferred_five": false,
+    "fallback_four": false,
+    "seconds": 1.1181631999788806
+  },
+  {
+    "name": "pure_g5_weakest_pooled",
+    "family": "pure",
+    "groups": 5,
+    "objective": "weakest",
+    "policy": "pooled",
+    "coefficients": [
+      2.46027832173352e-16,
+      0.057938810091295735,
+      0.07591349390192073,
+      0.0050354849319653484,
+      0.0,
+      0.0,
+      0.03665191552955718,
+      0.04376889244402802,
+      0.0,
+      0.0,
+      -0.01,
+      0.009999999999999978,
+      -0.0022882062999000654,
+      0.001183362076912326,
+      0.0007632706730707697
+    ],
+    "feature_names": [
+      "pure_candidate0_g0",
+      "pure_candidate0_g1",
+      "pure_candidate0_g2",
+      "pure_candidate0_g3",
+      "pure_candidate0_g4",
+      "pure_candidate1_g0",
+      "pure_candidate1_g1",
+      "pure_candidate1_g2",
+      "pure_candidate1_g3",
+      "pure_candidate1_g4",
+      "calibration0",
+      "calibration1",
+      "calibration2",
+      "calibration3",
+      "calibration4"
+    ],
+    "subfits": [
+      {
+        "coefficients": [
+          2.46027832173352e-16,
+          0.057938810091295735,
+          0.07591349390192073,
+          0.0050354849319653484,
+          0.0,
+          0.0,
+          0.03665191552955718,
+          0.04376889244402802,
+          0.0,
+          0.0,
+          -0.01,
+          0.009999999999999978,
+          -0.0022882062999000654,
+          0.001183362076912326,
+          0.0007632706730707697
+        ],
+        "feature_names": [
+          "pure_candidate0_g0",
+          "pure_candidate0_g1",
+          "pure_candidate0_g2",
+          "pure_candidate0_g3",
+          "pure_candidate0_g4",
+          "pure_candidate1_g0",
+          "pure_candidate1_g1",
+          "pure_candidate1_g2",
+          "pure_candidate1_g3",
+          "pure_candidate1_g4",
+          "calibration0",
+          "calibration1",
+          "calibration2",
+          "calibration3",
+          "calibration4"
+        ],
+        "feasible": true,
+        "optimizer_success": true,
+        "message": "Optimization terminated successfully",
+        "origins": [
+          720,
+          864,
+          1008
+        ]
+      }
+    ],
+    "feasible": true,
+    "folds": [
+      {
+        "origin": 720,
+        "metrics": {
+          "MAE": 331499.6877360821,
+          "RMSE": 828133.6018516734,
+          "MAPE": 53.90812791085844,
+          "M3": 35.680406250169945,
+          "M3_n": 39109,
+          "M6": 32.65074100444705,
+          "M6_n": 16690
+        },
+        "reference_metrics": {
+          "MAE": 331573.89788042585,
+          "RMSE": 828302.0267301516,
+          "MAPE": 53.93344735650061,
+          "M3": 35.686548733574895,
+          "M3_n": 39109,
+          "M6": 32.667168141292336,
+          "M6_n": 16690
+        },
+        "ratios": [
+          0.9997761882198264,
+          0.9997966624817483,
+          0.999530542791474,
+          0.9998278767876713,
+          0.999497136183515
+        ],
+        "mean_gain_percent": 0.03143187071529274
+      },
+      {
+        "origin": 864,
+        "metrics": {
+          "MAE": 314621.7133720331,
+          "RMSE": 756605.42133927,
+          "MAPE": 43.7037020002428,
+          "M3": 34.839751212798745,
+          "M3_n": 39424,
+          "M6": 32.48587520735793,
+          "M6_n": 16993
+        },
+        "reference_metrics": {
+          "MAE": 314662.40188173694,
+          "RMSE": 756790.2344150675,
+          "MAPE": 43.68638676585328,
+          "M3": 34.843575714776925,
+          "M3_n": 39424,
+          "M6": 32.487625609881675,
+          "M6_n": 16993
+        },
+        "ratios": [
+          0.999870691542871,
+          0.9997557935245552,
+          1.0003963530900901,
+          0.9998902379592299,
+          0.9999461209463331
+        ],
+        "mean_gain_percent": 0.002816058738408511
+      },
+      {
+        "origin": 1008,
+        "metrics": {
+          "MAE": 324223.2514483553,
+          "RMSE": 808747.7286850461,
+          "MAPE": 50.21248225152484,
+          "M3": 35.385965260518425,
+          "M3_n": 39316,
+          "M6": 33.05545831005811,
+          "M6_n": 17181
+        },
+        "reference_metrics": {
+          "MAE": 324299.96346416976,
+          "RMSE": 808862.6864598271,
+          "MAPE": 50.238433546702446,
+          "M3": 35.39685975814384,
+          "M3_n": 39316,
+          "M6": 33.056546659028626,
+          "M6_n": 17181
+        },
+        "ratios": [
+          0.9997634535169384,
+          0.999857877268039,
+          0.99948343741344,
+          0.9996922185272972,
+          0.9999670761443491
+        ],
+        "mean_gain_percent": 0.024718742598717203
+      }
+    ],
+    "mean_gain_percent": 0.019655557350806152,
+    "metric_gain_percent": {
+      "MAE": 0.01965555734546598,
+      "RMSE": 0.019655557521913725,
+      "MAPE": 0.019655556833197974,
+      "M3": 0.019655557526709888,
+      "M6": 0.0196555575267765
+    },
+    "mean_metric_wins": 5,
+    "improved_origins": 3,
+    "weakest_mean_gain_percent": 0.019655556833197974,
+    "worst_single_deterioration_percent": 0.0396353090090118,
+    "worst_fold_gain_percent": 0.002816058738408511,
+    "eligible": true,
+    "preferred_five": true,
+    "fallback_four": true,
+    "seconds": 0.4935435000807047
+  },
+  {
+    "name": "pure_g5_weakest_fold_bagged",
+    "family": "pure",
+    "groups": 5,
+    "objective": "weakest",
+    "policy": "fold_bagged",
+    "coefficients": [
+      0.008269029513221678,
+      0.09045605091081721,
+      0.06164316274011559,
+      0.007182515437599467,
+      1.6559931614878785e-17,
+      0.004793673856919011,
+      0.06281323889121157,
+      0.029104985926114935,
+      0.005006198431145093,
+      0.04510768511619436,
+      -0.009999999999999886,
+      0.008988328608884788,
+      -0.0015369979136340911,
+      0.0017581764950653032,
+      0.0031319681808041327
+    ],
+    "feature_names": [
+      "pure_candidate0_g0",
+      "pure_candidate0_g1",
+      "pure_candidate0_g2",
+      "pure_candidate0_g3",
+      "pure_candidate0_g4",
+      "pure_candidate1_g0",
+      "pure_candidate1_g1",
+      "pure_candidate1_g2",
+      "pure_candidate1_g3",
+      "pure_candidate1_g4",
+      "calibration0",
+      "calibration1",
+      "calibration2",
+      "calibration3",
+      "calibration4"
+    ],
+    "subfits": [
+      {
+        "coefficients": [
+          9.632570478803484e-17,
+          0.07839779649171554,
+          0.040547491456624694,
+          1.1515792571833931e-17,
+          4.953666745390521e-17,
+          1.0755654158958291e-16,
+          0.05442768934744956,
+          0.03059110017515773,
+          0.015018595293435274,
+          4.501780863498945e-17,
+          -0.009999999999999792,
+          0.009999999999999612,
+          -0.0033699421185572277,
+          0.00167641017343363,
+          9.795711585747445e-05
+        ],
+        "feature_names": [
+          "pure_candidate0_g0",
+          "pure_candidate0_g1",
+          "pure_candidate0_g2",
+          "pure_candidate0_g3",
+          "pure_candidate0_g4",
+          "pure_candidate1_g0",
+          "pure_candidate1_g1",
+          "pure_candidate1_g2",
+          "pure_candidate1_g3",
+          "pure_candidate1_g4",
+          "calibration0",
+          "calibration1",
+          "calibration2",
+          "calibration3",
+          "calibration4"
+        ],
+        "feasible": true,
+        "optimizer_success": true,
+        "message": "Optimization terminated successfully",
+        "origins": [
+          864,
+          1008
+        ]
+      },
+      {
+        "coefficients": [
+          0.024807088539664575,
+          0.11213552330987947,
+          0.07655756401039503,
+          0.02154754631279832,
+          0.0,
+          0.014381021570756923,
+          0.06847349151378751,
+          0.02976351313926517,
+          5.58562451291627e-18,
+          0.13532305534858302,
+          -0.009999999999999952,
+          0.01,
+          0.0010831942058453334,
+          0.002674797252619569,
+          0.008558415994308198
+        ],
+        "feature_names": [
+          "pure_candidate0_g0",
+          "pure_candidate0_g1",
+          "pure_candidate0_g2",
+          "pure_candidate0_g3",
+          "pure_candidate0_g4",
+          "pure_candidate1_g0",
+          "pure_candidate1_g1",
+          "pure_candidate1_g2",
+          "pure_candidate1_g3",
+          "pure_candidate1_g4",
+          "calibration0",
+          "calibration1",
+          "calibration2",
+          "calibration3",
+          "calibration4"
+        ],
+        "feasible": true,
+        "optimizer_success": true,
+        "message": "Optimization terminated successfully",
+        "origins": [
+          720,
+          1008
+        ]
+      },
+      {
+        "coefficients": [
+          3.612190774648417e-16,
+          0.08083483293085666,
+          0.06782443275332704,
+          6.937957140552719e-17,
+          1.4312739073114442e-19,
+          0.0,
+          0.06553853581239764,
+          0.0269603444639219,
+          0.0,
+          2.106981349331473e-19,
+          -0.009999999999999915,
+          0.006964985826654753,
+          -0.002324245828190379,
+          0.0009233220591427104,
+          0.0007395314322467263
+        ],
+        "feature_names": [
+          "pure_candidate0_g0",
+          "pure_candidate0_g1",
+          "pure_candidate0_g2",
+          "pure_candidate0_g3",
+          "pure_candidate0_g4",
+          "pure_candidate1_g0",
+          "pure_candidate1_g1",
+          "pure_candidate1_g2",
+          "pure_candidate1_g3",
+          "pure_candidate1_g4",
+          "calibration0",
+          "calibration1",
+          "calibration2",
+          "calibration3",
+          "calibration4"
+        ],
+        "feasible": true,
+        "optimizer_success": true,
+        "message": "Optimization terminated successfully",
+        "origins": [
+          720,
+          864
+        ]
+      }
+    ],
+    "feasible": true,
+    "folds": [
+      {
+        "origin": 720,
+        "metrics": {
+          "MAE": 331431.0133057813,
+          "RMSE": 828292.8362520416,
+          "MAPE": 53.9201803073375,
+          "M3": 35.680852704682984,
+          "M3_n": 39109,
+          "M6": 32.648482386386775,
+          "M6_n": 16690
+        },
+        "reference_metrics": {
+          "MAE": 331573.89788042585,
+          "RMSE": 828302.0267301516,
+          "MAPE": 53.93344735650061,
+          "M3": 35.686548733574895,
+          "M3_n": 39109,
+          "M6": 32.667168141292336,
+          "M6_n": 16690
+        },
+        "ratios": [
+          0.999569071704504,
+          0.999988904436047,
+          0.9997540107333505,
+          0.9998403872300895,
+          0.9994279958757141
+        ],
+        "mean_gain_percent": 0.02839260040590208
+      },
+      {
+        "origin": 864,
+        "metrics": {
+          "MAE": 314937.8578968554,
+          "RMSE": 758044.1443136764,
+          "MAPE": 43.73232304092334,
+          "M3": 34.84566323990227,
+          "M3_n": 39424,
+          "M6": 32.50110006598272,
+          "M6_n": 16993
+        },
+        "reference_metrics": {
+          "MAE": 314662.40188173694,
+          "RMSE": 756790.2344150675,
+          "MAPE": 43.68638676585328,
+          "M3": 34.843575714776925,
+          "M3_n": 39424,
+          "M6": 32.487625609881675,
+          "M6_n": 16993
+        },
+        "ratios": [
+          1.0008754017431736,
+          1.001656879068449,
+          1.001051500901557,
+          1.0000599113346584,
+          1.000414756568019
+        ],
+        "mean_gain_percent": -0.0811689923171377
+      },
+      {
+        "origin": 1008,
+        "metrics": {
+          "MAE": 324047.0709342631,
+          "RMSE": 807437.617386257,
+          "MAPE": 50.18184537965637,
+          "M3": 35.367343996625586,
+          "M3_n": 39316,
+          "M6": 33.03211658401387,
+          "M6_n": 17181
+        },
+        "reference_metrics": {
+          "MAE": 324299.96346416976,
+          "RMSE": 808862.6864598271,
+          "MAPE": 50.238433546702446,
+          "M3": 35.39685975814384,
+          "M3_n": 39316,
+          "M6": 33.056546659028626,
+          "M6_n": 17181
+        },
+        "ratios": [
+          0.9992201894591499,
+          0.9982381817118957,
+          0.9988736080516232,
+          0.9991661474571494,
+          0.9992609610656931
+        ],
+        "mean_gain_percent": 0.10481824508976612
+      }
+    ],
+    "mean_gain_percent": 0.0173472843928546,
+    "metric_gain_percent": {
+      "MAE": 0.011177903105752396,
+      "RMSE": 0.0038678261202740316,
+      "MAPE": 0.01069601044898505,
+      "M3": 0.031118465936763595,
+      "M6": 0.029876216352453522
+    },
+    "mean_metric_wins": 5,
+    "improved_origins": 2,
+    "weakest_mean_gain_percent": 0.0038678261202740316,
+    "worst_single_deterioration_percent": 0.16568790684490242,
+    "worst_fold_gain_percent": -0.0811689923171377,
+    "eligible": true,
+    "preferred_five": true,
+    "fallback_four": true,
+    "seconds": 1.0803337999386713
+  }
+]

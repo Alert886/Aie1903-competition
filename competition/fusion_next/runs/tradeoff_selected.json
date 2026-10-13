@@ -1,0 +1,46 @@
+{
+  "name": "cycle_lstm_l144_q0.4_m0.25_k73@600_margin_MAPE_half",
+  "recipe": {
+    "family": "neural",
+    "member": "cycle_lstm_l144_q0.4_m0.25_k73@600",
+    "coefficients": [
+      0.05770658518570085,
+      0.03089343314102735,
+      0.0037633382984379616,
+      -0.021742586873852686,
+      0.03999999999999998,
+      0.02180561893506083,
+      0.00837333784927159,
+      0.0035134140899216243
+    ],
+    "calibration": "smooth_load",
+    "spared_metric": "MAPE"
+  },
+  "seed": 42,
+  "steps": 600,
+  "seeds_to_audit": [
+    42,
+    1903,
+    2026
+  ],
+  "origins": [
+    576,
+    720,
+    864,
+    1008,
+    1152,
+    1439
+  ],
+  "selection": "Top development-ranked eligible fixed half-strength recipe. Seed 42 remains the candidate; other seeds are sensitivity analysis only.",
+  "user_four_metric_rule_pass": true,
+  "registered_strict_pass": false,
+  "limitation": "Origin 576 mean of five relative errors worsens slightly despite four improved metrics. Historical windows reused; not independent validation.",
+  "source_sha256": {
+    "neural.py": "1db46fc23ffed20312083c2ce002849ae7d7922b85d79cc793e471b54b2809fd",
+    "support.py": "f30513cb9cf332275abd6b8a8aa3053722387872d6c539a8684b30fb493b89e3",
+    "stability_next.py": "2b005433013f5c0f75dbbe5b9dc074f881bd09a10a87dc4f0f0f13a245db67ef",
+    "guard.py": "ae66e140de60baca2946e1189b790701628bc0719777dd5b0bbe5d722fd5de56"
+  },
+  "guard_sha256": "e156b3ecd0a46f99056945a79363e08af0561968e6e2b125da77406bba5db6a3",
+  "time_unix": 1791869038.6904461
+}

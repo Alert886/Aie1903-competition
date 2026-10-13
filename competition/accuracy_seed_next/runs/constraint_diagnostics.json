@@ -1,0 +1,1116 @@
+{
+  "source_sha256": "62aaf5333c821e0383e36d619e5569a0791c7740b9fdc19082aab4b16c54102e",
+  "root_source_sha256": {
+    "seed_run.py": "9a42654e980f238ebe28bbdf1eb9958e4add2f0f14978b4816aff1609e129cb5",
+    "core.py": "0cdb4b502a3bc26d1f7a1aa2f6ad6640f3c85203c88e4b21c5dd1861d727c340"
+  },
+  "development_origins": [
+    720,
+    864,
+    1008
+  ],
+  "CONF_arrays_or_scores_read": false,
+  "score_inequality_tolerance": 1e-07,
+  "constraint_interpretation": "Pair subfits enforce>=.002% per-metric mean gain and<=1% fold-metric deterioration. Their averaged coefficients need not preserve these full-DEV constraints. Registered final common retention instead requires positive overall gain, majority folds, five/four means and<=2%. This diagnostic does not reselect anything.",
+  "frozen_sha256": "8c35163ce28573de6e6d18adc3f12427a61617cead6f797102c860d1f438da75",
+  "selection_unchanged": true,
+  "results": [
+    {
+      "name": "seed_only_g1_mean_pooled",
+      "policy": "pooled",
+      "selected": false,
+      "subfits_feasible": true,
+      "stored_feasible_is_subfits_only": true,
+      "averaged_coefficients_exact": true,
+      "final_constraints_met": true,
+      "final_main_scenario_constraints_met": true,
+      "scenarios": [
+        {
+          "scenario": "mean",
+          "minimum_mean_gain_percent": 0.001999999759672022,
+          "maximum_fold_metric_deterioration_percent": 0.003245796284367941,
+          "metric_gain_percent": {
+            "MAE": 0.0019999999715802907,
+            "RMSE": 0.001999999759672022,
+            "MAPE": 0.040905849072603306,
+            "M3": 0.0019999999235964516,
+            "M6": 0.056430212073477204
+          },
+          "constraints_met": true
+        }
+      ],
+      "final_common_retention_guard": true,
+      "final_preferred_five": true,
+      "final_fallback_four": true
+    },
+    {
+      "name": "seed_only_g1_mean_seed_robust",
+      "policy": "seed_robust",
+      "selected": false,
+      "subfits_feasible": true,
+      "stored_feasible_is_subfits_only": true,
+      "averaged_coefficients_exact": true,
+      "final_constraints_met": true,
+      "final_main_scenario_constraints_met": true,
+      "scenarios": [
+        {
+          "scenario": "mean",
+          "minimum_mean_gain_percent": 0.0026446297264004492,
+          "maximum_fold_metric_deterioration_percent": 0.0,
+          "metric_gain_percent": {
+            "MAE": 0.0026446297264004492,
+            "RMSE": 0.002901353035777987,
+            "MAPE": 0.060903363321906934,
+            "M3": 0.004026808592827447,
+            "M6": 0.011191184286485356
+          },
+          "constraints_met": true
+        },
+        {
+          "scenario": "42",
+          "minimum_mean_gain_percent": 0.0019999999999131823,
+          "maximum_fold_metric_deterioration_percent": 0.002417971727508572,
+          "metric_gain_percent": {
+            "MAE": 0.0020000000000131024,
+            "RMSE": 0.0035415708135033697,
+            "MAPE": 0.06266542693861288,
+            "M3": 0.0019999999999131823,
+            "M6": 0.01136796644122251
+          },
+          "constraints_met": true
+        },
+        {
+          "scenario": "1903",
+          "minimum_mean_gain_percent": 0.0019999983123519804,
+          "maximum_fold_metric_deterioration_percent": 0.0,
+          "metric_gain_percent": {
+            "MAE": 0.0028907503515918087,
+            "RMSE": 0.0019999983123519804,
+            "MAPE": 0.0629206584063291,
+            "M3": 0.005750984060404196,
+            "M6": 0.008490410810679805
+          },
+          "constraints_met": true
+        },
+        {
+          "scenario": "2026",
+          "minimum_mean_gain_percent": 0.0030180067273399835,
+          "maximum_fold_metric_deterioration_percent": 0.0,
+          "metric_gain_percent": {
+            "MAE": 0.0030180067273399835,
+            "RMSE": 0.0031175975493291652,
+            "MAPE": 0.05662174467661041,
+            "M3": 0.004052681121879953,
+            "M6": 0.0139713223945237
+          },
+          "constraints_met": true
+        }
+      ],
+      "final_common_retention_guard": true,
+      "final_preferred_five": true,
+      "final_fallback_four": true
+    },
+    {
+      "name": "seed_only_g1_mean_fold_bagged",
+      "policy": "fold_bagged",
+      "selected": false,
+      "subfits_feasible": true,
+      "stored_feasible_is_subfits_only": true,
+      "averaged_coefficients_exact": true,
+      "final_constraints_met": false,
+      "final_main_scenario_constraints_met": false,
+      "scenarios": [
+        {
+          "scenario": "mean",
+          "minimum_mean_gain_percent": -0.03978026049595851,
+          "maximum_fold_metric_deterioration_percent": 0.12350613051939074,
+          "metric_gain_percent": {
+            "MAE": -0.01778943654218157,
+            "RMSE": -0.03978026049595851,
+            "MAPE": 0.15594946472271554,
+            "M3": 0.007538214166513679,
+            "M6": 0.02104657786786701
+          },
+          "constraints_met": false
+        }
+      ],
+      "final_common_retention_guard": true,
+      "final_preferred_five": false,
+      "final_fallback_four": false
+    },
+    {
+      "name": "seed_only_g1_weakest_pooled",
+      "policy": "pooled",
+      "selected": false,
+      "subfits_feasible": true,
+      "stored_feasible_is_subfits_only": true,
+      "averaged_coefficients_exact": true,
+      "final_constraints_met": true,
+      "final_main_scenario_constraints_met": true,
+      "scenarios": [
+        {
+          "scenario": "mean",
+          "minimum_mean_gain_percent": 0.010093488269902195,
+          "maximum_fold_metric_deterioration_percent": 0.007002724609028732,
+          "metric_gain_percent": {
+            "MAE": 0.010093489706453074,
+            "RMSE": 0.010093488269902195,
+            "MAPE": 0.010093489706120007,
+            "M3": 0.010093489706175518,
+            "M6": 0.01009348970623103
+          },
+          "constraints_met": true
+        }
+      ],
+      "final_common_retention_guard": true,
+      "final_preferred_five": true,
+      "final_fallback_four": true
+    },
+    {
+      "name": "seed_only_g1_weakest_seed_robust",
+      "policy": "seed_robust",
+      "selected": false,
+      "subfits_feasible": true,
+      "stored_feasible_is_subfits_only": true,
+      "averaged_coefficients_exact": true,
+      "final_constraints_met": true,
+      "final_main_scenario_constraints_met": true,
+      "scenarios": [
+        {
+          "scenario": "mean",
+          "minimum_mean_gain_percent": 0.008529043693650262,
+          "maximum_fold_metric_deterioration_percent": 0.009187280947964283,
+          "metric_gain_percent": {
+            "MAE": 0.008529043693650262,
+            "RMSE": 0.011217133976693106,
+            "MAPE": 0.008529043693916716,
+            "M3": 0.008529043694094351,
+            "M6": 0.008529043694005534
+          },
+          "constraints_met": true
+        },
+        {
+          "scenario": "42",
+          "minimum_mean_gain_percent": 0.008529043693650262,
+          "maximum_fold_metric_deterioration_percent": 0.009187280947964283,
+          "metric_gain_percent": {
+            "MAE": 0.008529043693650262,
+            "RMSE": 0.011217133976693106,
+            "MAPE": 0.008529043693916716,
+            "M3": 0.008529043694094351,
+            "M6": 0.008529043694005534
+          },
+          "constraints_met": true
+        },
+        {
+          "scenario": "1903",
+          "minimum_mean_gain_percent": 0.008529043693650262,
+          "maximum_fold_metric_deterioration_percent": 0.009187280947964283,
+          "metric_gain_percent": {
+            "MAE": 0.008529043693650262,
+            "RMSE": 0.011217133976693106,
+            "MAPE": 0.008529043693916716,
+            "M3": 0.008529043694094351,
+            "M6": 0.008529043694005534
+          },
+          "constraints_met": true
+        },
+        {
+          "scenario": "2026",
+          "minimum_mean_gain_percent": 0.008529043693650262,
+          "maximum_fold_metric_deterioration_percent": 0.009187280947964283,
+          "metric_gain_percent": {
+            "MAE": 0.008529043693650262,
+            "RMSE": 0.011217133976693106,
+            "MAPE": 0.008529043693916716,
+            "M3": 0.008529043694094351,
+            "M6": 0.008529043694005534
+          },
+          "constraints_met": true
+        }
+      ],
+      "final_common_retention_guard": true,
+      "final_preferred_five": true,
+      "final_fallback_four": true
+    },
+    {
+      "name": "seed_only_g1_weakest_fold_bagged",
+      "policy": "fold_bagged",
+      "selected": false,
+      "subfits_feasible": true,
+      "stored_feasible_is_subfits_only": true,
+      "averaged_coefficients_exact": true,
+      "final_constraints_met": false,
+      "final_main_scenario_constraints_met": false,
+      "scenarios": [
+        {
+          "scenario": "mean",
+          "minimum_mean_gain_percent": -0.01204141500770195,
+          "maximum_fold_metric_deterioration_percent": 0.059935400228017244,
+          "metric_gain_percent": {
+            "MAE": 0.0014894811535381969,
+            "RMSE": -0.01204141500770195,
+            "MAPE": 0.009584957323449661,
+            "M3": 0.021384728443107903,
+            "M6": 0.017970712140769063
+          },
+          "constraints_met": false
+        }
+      ],
+      "final_common_retention_guard": true,
+      "final_preferred_five": false,
+      "final_fallback_four": true
+    },
+    {
+      "name": "seed_only_g5_mean_pooled",
+      "policy": "pooled",
+      "selected": false,
+      "subfits_feasible": true,
+      "stored_feasible_is_subfits_only": true,
+      "averaged_coefficients_exact": true,
+      "final_constraints_met": true,
+      "final_main_scenario_constraints_met": true,
+      "scenarios": [
+        {
+          "scenario": "mean",
+          "minimum_mean_gain_percent": 0.00199999995823541,
+          "maximum_fold_metric_deterioration_percent": 0.029372278538120078,
+          "metric_gain_percent": {
+            "MAE": 0.0019999999998354667,
+            "RMSE": 0.00199999995823541,
+            "MAPE": 0.44626748649815307,
+            "M3": 0.0019999999999797957,
+            "M6": 0.0828353523835701
+          },
+          "constraints_met": true
+        }
+      ],
+      "final_common_retention_guard": true,
+      "final_preferred_five": true,
+      "final_fallback_four": true
+    },
+    {
+      "name": "seed_only_g5_mean_seed_robust",
+      "policy": "seed_robust",
+      "selected": false,
+      "subfits_feasible": true,
+      "stored_feasible_is_subfits_only": true,
+      "averaged_coefficients_exact": true,
+      "final_constraints_met": true,
+      "final_main_scenario_constraints_met": true,
+      "scenarios": [
+        {
+          "scenario": "mean",
+          "minimum_mean_gain_percent": 0.005390862571952315,
+          "maximum_fold_metric_deterioration_percent": 0.0026669368389908854,
+          "metric_gain_percent": {
+            "MAE": 0.005390862571952315,
+            "RMSE": 0.011413717912278631,
+            "MAPE": 0.3426629148523097,
+            "M3": 0.012899142173861122,
+            "M6": 0.08173884110250773
+          },
+          "constraints_met": true
+        },
+        {
+          "scenario": "42",
+          "minimum_mean_gain_percent": 0.0020000000001130225,
+          "maximum_fold_metric_deterioration_percent": 0.019085794729112315,
+          "metric_gain_percent": {
+            "MAE": 0.0020000000001130225,
+            "RMSE": 0.014554752203321808,
+            "MAPE": 0.34750939897433275,
+            "M3": 0.002000000000135227,
+            "M6": 0.07748434733692022
+          },
+          "constraints_met": true
+        },
+        {
+          "scenario": "1903",
+          "minimum_mean_gain_percent": 0.001999997555579558,
+          "maximum_fold_metric_deterioration_percent": 0.008295803192948092,
+          "metric_gain_percent": {
+            "MAE": 0.001999997555579558,
+            "RMSE": 0.0019999994674946286,
+            "MAPE": 0.35965209140078613,
+            "M3": 0.02326811903984316,
+            "M6": 0.060897893943023806
+          },
+          "constraints_met": true
+        },
+        {
+          "scenario": "2026",
+          "minimum_mean_gain_percent": 0.005937856877002989,
+          "maximum_fold_metric_deterioration_percent": 0.008457618514179366,
+          "metric_gain_percent": {
+            "MAE": 0.005937856877002989,
+            "RMSE": 0.015970825156907953,
+            "MAPE": 0.22905000390657237,
+            "M3": 0.006536203494622583,
+            "M6": 0.10854642887450083
+          },
+          "constraints_met": true
+        }
+      ],
+      "final_common_retention_guard": true,
+      "final_preferred_five": true,
+      "final_fallback_four": true
+    },
+    {
+      "name": "seed_only_g5_mean_fold_bagged",
+      "policy": "fold_bagged",
+      "selected": false,
+      "subfits_feasible": true,
+      "stored_feasible_is_subfits_only": true,
+      "averaged_coefficients_exact": true,
+      "final_constraints_met": false,
+      "final_main_scenario_constraints_met": false,
+      "scenarios": [
+        {
+          "scenario": "mean",
+          "minimum_mean_gain_percent": -0.03346099554395465,
+          "maximum_fold_metric_deterioration_percent": 0.15432140090065882,
+          "metric_gain_percent": {
+            "MAE": -0.025823098575283865,
+            "RMSE": -0.03346099554395465,
+            "MAPE": 0.5581858310372723,
+            "M3": 0.0016681575257249115,
+            "M6": 0.02970271243110112
+          },
+          "constraints_met": false
+        }
+      ],
+      "final_common_retention_guard": true,
+      "final_preferred_five": false,
+      "final_fallback_four": false
+    },
+    {
+      "name": "seed_only_g5_weakest_pooled",
+      "policy": "pooled",
+      "selected": false,
+      "subfits_feasible": true,
+      "stored_feasible_is_subfits_only": true,
+      "averaged_coefficients_exact": true,
+      "final_constraints_met": true,
+      "final_main_scenario_constraints_met": true,
+      "scenarios": [
+        {
+          "scenario": "mean",
+          "minimum_mean_gain_percent": 0.04033499876031632,
+          "maximum_fold_metric_deterioration_percent": 0.05315042568987405,
+          "metric_gain_percent": {
+            "MAE": 0.040335001146452054,
+            "RMSE": 0.040335001282498784,
+            "MAPE": 0.04033499876031632,
+            "M3": 0.04033500095297349,
+            "M6": 0.04033499955200526
+          },
+          "constraints_met": true
+        }
+      ],
+      "final_common_retention_guard": true,
+      "final_preferred_five": true,
+      "final_fallback_four": true
+    },
+    {
+      "name": "seed_only_g5_weakest_seed_robust",
+      "policy": "seed_robust",
+      "selected": false,
+      "subfits_feasible": true,
+      "stored_feasible_is_subfits_only": true,
+      "averaged_coefficients_exact": true,
+      "final_constraints_met": true,
+      "final_main_scenario_constraints_met": true,
+      "scenarios": [
+        {
+          "scenario": "mean",
+          "minimum_mean_gain_percent": 0.02482566942959563,
+          "maximum_fold_metric_deterioration_percent": 0.001526063652823595,
+          "metric_gain_percent": {
+            "MAE": 0.02482566942959563,
+            "RMSE": 0.02613511371478694,
+            "MAPE": 0.0636200797954789,
+            "M3": 0.028176713655969632,
+            "M6": 0.029682249796758597
+          },
+          "constraints_met": true
+        },
+        {
+          "scenario": "42",
+          "minimum_mean_gain_percent": 0.023697022124069544,
+          "maximum_fold_metric_deterioration_percent": 0.0,
+          "metric_gain_percent": {
+            "MAE": 0.023697022124069544,
+            "RMSE": 0.028059569363148018,
+            "MAPE": 0.06727659516236884,
+            "M3": 0.023697022124513634,
+            "M6": 0.029336190191997513
+          },
+          "constraints_met": true
+        },
+        {
+          "scenario": "1903",
+          "minimum_mean_gain_percent": 0.023697022124125056,
+          "maximum_fold_metric_deterioration_percent": 0.006077639973200988,
+          "metric_gain_percent": {
+            "MAE": 0.023697022124180567,
+            "RMSE": 0.024038372251544704,
+            "MAPE": 0.0696028640118751,
+            "M3": 0.03423329539731235,
+            "M6": 0.023697022124125056
+          },
+          "constraints_met": true
+        },
+        {
+          "scenario": "2026",
+          "minimum_mean_gain_percent": 0.023697022118207567,
+          "maximum_fold_metric_deterioration_percent": 0.04129214558783456,
+          "metric_gain_percent": {
+            "MAE": 0.025942220039698594,
+            "RMSE": 0.026118668701824443,
+            "MAPE": 0.023697022118207567,
+            "M3": 0.02593274708627691,
+            "M6": 0.03650725806189081
+          },
+          "constraints_met": true
+        }
+      ],
+      "final_common_retention_guard": true,
+      "final_preferred_five": true,
+      "final_fallback_four": true
+    },
+    {
+      "name": "seed_only_g5_weakest_fold_bagged",
+      "policy": "fold_bagged",
+      "selected": false,
+      "subfits_feasible": true,
+      "stored_feasible_is_subfits_only": true,
+      "averaged_coefficients_exact": true,
+      "final_constraints_met": true,
+      "final_main_scenario_constraints_met": true,
+      "scenarios": [
+        {
+          "scenario": "mean",
+          "minimum_mean_gain_percent": 0.011174881211706289,
+          "maximum_fold_metric_deterioration_percent": 0.06106120568198925,
+          "metric_gain_percent": {
+            "MAE": 0.02789388083459521,
+            "RMSE": 0.025393082460534178,
+            "MAPE": 0.011174881211706289,
+            "M3": 0.04882715694889406,
+            "M6": 0.03698062818439096
+          },
+          "constraints_met": true
+        }
+      ],
+      "final_common_retention_guard": true,
+      "final_preferred_five": true,
+      "final_fallback_four": true
+    },
+    {
+      "name": "diverse_g1_mean_pooled",
+      "policy": "pooled",
+      "selected": false,
+      "subfits_feasible": true,
+      "stored_feasible_is_subfits_only": true,
+      "averaged_coefficients_exact": true,
+      "final_constraints_met": true,
+      "final_main_scenario_constraints_met": true,
+      "scenarios": [
+        {
+          "scenario": "mean",
+          "minimum_mean_gain_percent": 0.0019999981125784494,
+          "maximum_fold_metric_deterioration_percent": 0.04242075487488339,
+          "metric_gain_percent": {
+            "MAE": 0.0020000000002462492,
+            "RMSE": 0.0019999981125784494,
+            "MAPE": 0.0019999999998798756,
+            "M3": 0.0020000000000131024,
+            "M6": 0.1237827918584622
+          },
+          "constraints_met": true
+        }
+      ],
+      "final_common_retention_guard": true,
+      "final_preferred_five": true,
+      "final_fallback_four": true
+    },
+    {
+      "name": "diverse_g1_mean_seed_robust",
+      "policy": "seed_robust",
+      "selected": false,
+      "subfits_feasible": true,
+      "stored_feasible_is_subfits_only": true,
+      "averaged_coefficients_exact": true,
+      "final_constraints_met": true,
+      "final_main_scenario_constraints_met": true,
+      "scenarios": [
+        {
+          "scenario": "mean",
+          "minimum_mean_gain_percent": 0.0024152404499488966,
+          "maximum_fold_metric_deterioration_percent": 0.047792408969260514,
+          "metric_gain_percent": {
+            "MAE": 0.0026301662957251004,
+            "RMSE": 0.002945829783718157,
+            "MAPE": 0.004088003798996542,
+            "M3": 0.0024152404499488966,
+            "M6": 0.1133745097241845
+          },
+          "constraints_met": true
+        },
+        {
+          "scenario": "42",
+          "minimum_mean_gain_percent": 0.0019999999998798756,
+          "maximum_fold_metric_deterioration_percent": 0.04537087456457645,
+          "metric_gain_percent": {
+            "MAE": 0.002583612451090289,
+            "RMSE": 0.00351673863810964,
+            "MAPE": 0.0051337567315568045,
+            "M3": 0.0019999999998798756,
+            "M6": 0.1141051360591061
+          },
+          "constraints_met": true
+        },
+        {
+          "scenario": "1903",
+          "minimum_mean_gain_percent": 0.0019999999997355467,
+          "maximum_fold_metric_deterioration_percent": 0.04997845223184694,
+          "metric_gain_percent": {
+            "MAE": 0.0019999999997355467,
+            "RMSE": 0.0019999999998687734,
+            "MAPE": 0.004956285859369913,
+            "M3": 0.0020000000000686136,
+            "M6": 0.1117710502081537
+          },
+          "constraints_met": true
+        },
+        {
+          "scenario": "2026",
+          "minimum_mean_gain_percent": 0.0020000000000131024,
+          "maximum_fold_metric_deterioration_percent": 0.047512983026654076,
+          "metric_gain_percent": {
+            "MAE": 0.003276189897383208,
+            "RMSE": 0.0033468136426129114,
+            "MAPE": 0.0020000000000131024,
+            "M3": 0.0030996743015543338,
+            "M6": 0.11432448399610884
+          },
+          "constraints_met": true
+        }
+      ],
+      "final_common_retention_guard": true,
+      "final_preferred_five": true,
+      "final_fallback_four": true
+    },
+    {
+      "name": "diverse_g1_mean_fold_bagged",
+      "policy": "fold_bagged",
+      "selected": false,
+      "subfits_feasible": true,
+      "stored_feasible_is_subfits_only": true,
+      "averaged_coefficients_exact": true,
+      "final_constraints_met": false,
+      "final_main_scenario_constraints_met": false,
+      "scenarios": [
+        {
+          "scenario": "mean",
+          "minimum_mean_gain_percent": -0.04863762361171364,
+          "maximum_fold_metric_deterioration_percent": 0.11093261699597345,
+          "metric_gain_percent": {
+            "MAE": -0.006126692769625741,
+            "RMSE": -0.04863762361171364,
+            "MAPE": 0.1093122502970778,
+            "M3": 0.013960057327599973,
+            "M6": 0.09642287743901745
+          },
+          "constraints_met": false
+        }
+      ],
+      "final_common_retention_guard": true,
+      "final_preferred_five": false,
+      "final_fallback_four": false
+    },
+    {
+      "name": "diverse_g1_weakest_pooled",
+      "policy": "pooled",
+      "selected": false,
+      "subfits_feasible": true,
+      "stored_feasible_is_subfits_only": true,
+      "averaged_coefficients_exact": true,
+      "final_constraints_met": true,
+      "final_main_scenario_constraints_met": true,
+      "scenarios": [
+        {
+          "scenario": "mean",
+          "minimum_mean_gain_percent": 0.010526124587484365,
+          "maximum_fold_metric_deterioration_percent": 0.008608769883844403,
+          "metric_gain_percent": {
+            "MAE": 0.010526124604348652,
+            "RMSE": 0.010526124587484365,
+            "MAPE": 0.010526124604093301,
+            "M3": 0.010526124604115505,
+            "M6": 0.01052612460393787
+          },
+          "constraints_met": true
+        }
+      ],
+      "final_common_retention_guard": true,
+      "final_preferred_five": true,
+      "final_fallback_four": true
+    },
+    {
+      "name": "diverse_g1_weakest_seed_robust",
+      "policy": "seed_robust",
+      "selected": false,
+      "subfits_feasible": true,
+      "stored_feasible_is_subfits_only": true,
+      "averaged_coefficients_exact": true,
+      "final_constraints_met": true,
+      "final_main_scenario_constraints_met": true,
+      "scenarios": [
+        {
+          "scenario": "mean",
+          "minimum_mean_gain_percent": 0.01052613037173522,
+          "maximum_fold_metric_deterioration_percent": 0.008609103198975454,
+          "metric_gain_percent": {
+            "MAE": 0.010526130575627679,
+            "RMSE": 0.01052613037173522,
+            "MAPE": 0.010526130575227999,
+            "M3": 0.010526130575139181,
+            "M6": 0.010526130575405634
+          },
+          "constraints_met": true
+        },
+        {
+          "scenario": "42",
+          "minimum_mean_gain_percent": 0.01052613037173522,
+          "maximum_fold_metric_deterioration_percent": 0.008609103198975454,
+          "metric_gain_percent": {
+            "MAE": 0.010526130575627679,
+            "RMSE": 0.01052613037173522,
+            "MAPE": 0.010526130575227999,
+            "M3": 0.010526130575139181,
+            "M6": 0.010526130575405634
+          },
+          "constraints_met": true
+        },
+        {
+          "scenario": "1903",
+          "minimum_mean_gain_percent": 0.01052613037173522,
+          "maximum_fold_metric_deterioration_percent": 0.008609103198975454,
+          "metric_gain_percent": {
+            "MAE": 0.010526130575627679,
+            "RMSE": 0.01052613037173522,
+            "MAPE": 0.010526130575227999,
+            "M3": 0.010526130575139181,
+            "M6": 0.010526130575405634
+          },
+          "constraints_met": true
+        },
+        {
+          "scenario": "2026",
+          "minimum_mean_gain_percent": 0.01052613037173522,
+          "maximum_fold_metric_deterioration_percent": 0.008609103198975454,
+          "metric_gain_percent": {
+            "MAE": 0.010526130575627679,
+            "RMSE": 0.01052613037173522,
+            "MAPE": 0.010526130575227999,
+            "M3": 0.010526130575139181,
+            "M6": 0.010526130575405634
+          },
+          "constraints_met": true
+        }
+      ],
+      "final_common_retention_guard": true,
+      "final_preferred_five": true,
+      "final_fallback_four": true
+    },
+    {
+      "name": "diverse_g1_weakest_fold_bagged",
+      "policy": "fold_bagged",
+      "selected": false,
+      "subfits_feasible": true,
+      "stored_feasible_is_subfits_only": true,
+      "averaged_coefficients_exact": true,
+      "final_constraints_met": false,
+      "final_main_scenario_constraints_met": false,
+      "scenarios": [
+        {
+          "scenario": "mean",
+          "minimum_mean_gain_percent": -0.016182690712818193,
+          "maximum_fold_metric_deterioration_percent": 0.05026721279273172,
+          "metric_gain_percent": {
+            "MAE": 0.0033507039088220836,
+            "RMSE": -0.016182690712818193,
+            "MAPE": 0.019757443533718888,
+            "M3": 0.023197703615018828,
+            "M6": 0.026268424573450133
+          },
+          "constraints_met": false
+        }
+      ],
+      "final_common_retention_guard": true,
+      "final_preferred_five": false,
+      "final_fallback_four": true
+    },
+    {
+      "name": "diverse_g5_mean_pooled",
+      "policy": "pooled",
+      "selected": true,
+      "subfits_feasible": true,
+      "stored_feasible_is_subfits_only": true,
+      "averaged_coefficients_exact": true,
+      "final_constraints_met": true,
+      "final_main_scenario_constraints_met": true,
+      "scenarios": [
+        {
+          "scenario": "mean",
+          "minimum_mean_gain_percent": 0.00199999506662607,
+          "maximum_fold_metric_deterioration_percent": 0.04512966284397901,
+          "metric_gain_percent": {
+            "MAE": 0.001999998709123485,
+            "RMSE": 0.0019999996542008347,
+            "MAPE": 0.4768157246572091,
+            "M3": 0.00199999506662607,
+            "M6": 0.29703043267782503
+          },
+          "constraints_met": true
+        }
+      ],
+      "final_common_retention_guard": true,
+      "final_preferred_five": true,
+      "final_fallback_four": true
+    },
+    {
+      "name": "diverse_g5_mean_seed_robust",
+      "policy": "seed_robust",
+      "selected": false,
+      "subfits_feasible": true,
+      "stored_feasible_is_subfits_only": true,
+      "averaged_coefficients_exact": true,
+      "final_constraints_met": true,
+      "final_main_scenario_constraints_met": true,
+      "scenarios": [
+        {
+          "scenario": "mean",
+          "minimum_mean_gain_percent": 0.005731125534202963,
+          "maximum_fold_metric_deterioration_percent": 0.0400652407696267,
+          "metric_gain_percent": {
+            "MAE": 0.005731125534202963,
+            "RMSE": 0.012708539353667447,
+            "MAPE": 0.39199742857234376,
+            "M3": 0.00914432576241131,
+            "M6": 0.2602106223101419
+          },
+          "constraints_met": true
+        },
+        {
+          "scenario": "42",
+          "minimum_mean_gain_percent": 0.0020000000000131024,
+          "maximum_fold_metric_deterioration_percent": 0.04412911082567472,
+          "metric_gain_percent": {
+            "MAE": 0.0020000000000575113,
+            "RMSE": 0.014258983639203748,
+            "MAPE": 0.4013951946798211,
+            "M3": 0.0020000000000131024,
+            "M6": 0.24878955914576784
+          },
+          "constraints_met": true
+        },
+        {
+          "scenario": "1903",
+          "minimum_mean_gain_percent": 0.001999999963686605,
+          "maximum_fold_metric_deterioration_percent": 0.047629392144088456,
+          "metric_gain_percent": {
+            "MAE": 0.002000000000190738,
+            "RMSE": 0.001999999963686605,
+            "MAPE": 0.4195896579021974,
+            "M3": 0.009905482770877772,
+            "M6": 0.24337205261062422
+          },
+          "constraints_met": true
+        },
+        {
+          "scenario": "2026",
+          "minimum_mean_gain_percent": 0.002000000000046409,
+          "maximum_fold_metric_deterioration_percent": 0.0491998413726602,
+          "metric_gain_percent": {
+            "MAE": 0.0038072522250076624,
+            "RMSE": 0.01992997605371194,
+            "MAPE": 0.2533371540264895,
+            "M3": 0.002000000000046409,
+            "M6": 0.2896424491258709
+          },
+          "constraints_met": true
+        }
+      ],
+      "final_common_retention_guard": true,
+      "final_preferred_five": true,
+      "final_fallback_four": true
+    },
+    {
+      "name": "diverse_g5_mean_fold_bagged",
+      "policy": "fold_bagged",
+      "selected": false,
+      "subfits_feasible": true,
+      "stored_feasible_is_subfits_only": true,
+      "averaged_coefficients_exact": true,
+      "final_constraints_met": false,
+      "final_main_scenario_constraints_met": false,
+      "scenarios": [
+        {
+          "scenario": "mean",
+          "minimum_mean_gain_percent": -0.07397913877718043,
+          "maximum_fold_metric_deterioration_percent": 0.1617545002464471,
+          "metric_gain_percent": {
+            "MAE": -0.008622620511578027,
+            "RMSE": -0.07397913877718043,
+            "MAPE": 0.7161605705988783,
+            "M3": -0.00314031336838827,
+            "M6": 0.16165570851612854
+          },
+          "constraints_met": false
+        }
+      ],
+      "final_common_retention_guard": true,
+      "final_preferred_five": false,
+      "final_fallback_four": false
+    },
+    {
+      "name": "diverse_g5_weakest_pooled",
+      "policy": "pooled",
+      "selected": true,
+      "subfits_feasible": true,
+      "stored_feasible_is_subfits_only": true,
+      "averaged_coefficients_exact": true,
+      "final_constraints_met": true,
+      "final_main_scenario_constraints_met": true,
+      "scenarios": [
+        {
+          "scenario": "mean",
+          "minimum_mean_gain_percent": 0.06755131216492627,
+          "maximum_fold_metric_deterioration_percent": 0.03833898835923222,
+          "metric_gain_percent": {
+            "MAE": 0.06755131955958893,
+            "RMSE": 0.06755131986876384,
+            "MAPE": 0.06755131216492627,
+            "M3": 0.06755131973309458,
+            "M6": 0.0675513195210975
+          },
+          "constraints_met": true
+        }
+      ],
+      "final_common_retention_guard": true,
+      "final_preferred_five": true,
+      "final_fallback_four": true
+    },
+    {
+      "name": "diverse_g5_weakest_seed_robust",
+      "policy": "seed_robust",
+      "selected": false,
+      "subfits_feasible": true,
+      "stored_feasible_is_subfits_only": true,
+      "averaged_coefficients_exact": true,
+      "final_constraints_met": true,
+      "final_main_scenario_constraints_met": true,
+      "scenarios": [
+        {
+          "scenario": "mean",
+          "minimum_mean_gain_percent": 0.042217919201481546,
+          "maximum_fold_metric_deterioration_percent": 0.015078669699364333,
+          "metric_gain_percent": {
+            "MAE": 0.047363236755204596,
+            "RMSE": 0.0428059420122473,
+            "MAPE": 0.1084427920149178,
+            "M3": 0.042217919201481546,
+            "M6": 0.04247907517006544
+          },
+          "constraints_met": true
+        },
+        {
+          "scenario": "42",
+          "minimum_mean_gain_percent": 0.042217919201281706,
+          "maximum_fold_metric_deterioration_percent": 0.014423332933444222,
+          "metric_gain_percent": {
+            "MAE": 0.047464347011827446,
+            "RMSE": 0.04349748598011516,
+            "MAPE": 0.1083196876854764,
+            "M3": 0.04221791920143714,
+            "M6": 0.042217919201281706
+          },
+          "constraints_met": true
+        },
+        {
+          "scenario": "1903",
+          "minimum_mean_gain_percent": 0.04221791920103746,
+          "maximum_fold_metric_deterioration_percent": 0.016533464457313407,
+          "metric_gain_percent": {
+            "MAE": 0.04520736891514554,
+            "RMSE": 0.04221791920103746,
+            "MAPE": 0.11325002719725363,
+            "M3": 0.04221791920145934,
+            "M6": 0.04313323154444548
+          },
+          "constraints_met": true
+        },
+        {
+          "scenario": "2026",
+          "minimum_mean_gain_percent": 0.042217919123377357,
+          "maximum_fold_metric_deterioration_percent": 0.03698233006972362,
+          "metric_gain_percent": {
+            "MAE": 0.046963075038652935,
+            "RMSE": 0.042690502750108994,
+            "MAPE": 0.042217919123377357,
+            "M3": 0.04260359914577405,
+            "M6": 0.042217919201181786
+          },
+          "constraints_met": true
+        }
+      ],
+      "final_common_retention_guard": true,
+      "final_preferred_five": true,
+      "final_fallback_four": true
+    },
+    {
+      "name": "diverse_g5_weakest_fold_bagged",
+      "policy": "fold_bagged",
+      "selected": false,
+      "subfits_feasible": true,
+      "stored_feasible_is_subfits_only": true,
+      "averaged_coefficients_exact": true,
+      "final_constraints_met": true,
+      "final_main_scenario_constraints_met": true,
+      "scenarios": [
+        {
+          "scenario": "mean",
+          "minimum_mean_gain_percent": 0.009939993695962102,
+          "maximum_fold_metric_deterioration_percent": 0.06488482791175976,
+          "metric_gain_percent": {
+            "MAE": 0.05923830912522021,
+            "RMSE": 0.025570519424411575,
+            "MAPE": 0.009939993695962102,
+            "M3": 0.09351044841104938,
+            "M6": 0.1036063407444332
+          },
+          "constraints_met": true
+        }
+      ],
+      "final_common_retention_guard": true,
+      "final_preferred_five": true,
+      "final_fallback_four": true
+    },
+    {
+      "name": "control_g1_mean_pooled",
+      "policy": "pooled",
+      "selected": false,
+      "subfits_feasible": true,
+      "stored_feasible_is_subfits_only": true,
+      "averaged_coefficients_exact": true,
+      "final_constraints_met": true,
+      "final_main_scenario_constraints_met": true,
+      "scenarios": [
+        {
+          "scenario": "mean",
+          "minimum_mean_gain_percent": 0.001999999999657831,
+          "maximum_fold_metric_deterioration_percent": 0.0028005568523115087,
+          "metric_gain_percent": {
+            "MAE": 0.001999999999657831,
+            "RMSE": 0.0024230219707988,
+            "MAPE": 0.0712574551524292,
+            "M3": 0.0019999999998243645,
+            "M6": 0.0019999999999686935
+          },
+          "constraints_met": true
+        }
+      ],
+      "final_common_retention_guard": true,
+      "final_preferred_five": true,
+      "final_fallback_four": true
+    },
+    {
+      "name": "control_g1_mean_fold_bagged",
+      "policy": "fold_bagged",
+      "selected": false,
+      "subfits_feasible": true,
+      "stored_feasible_is_subfits_only": true,
+      "averaged_coefficients_exact": true,
+      "final_constraints_met": false,
+      "final_main_scenario_constraints_met": false,
+      "scenarios": [
+        {
+          "scenario": "mean",
+          "minimum_mean_gain_percent": 0.001509972990687558,
+          "maximum_fold_metric_deterioration_percent": 0.0020352548063096165,
+          "metric_gain_percent": {
+            "MAE": 0.0016147790061649125,
+            "RMSE": 0.004722864254391723,
+            "MAPE": 0.05289614796466502,
+            "M3": 0.001509972990687558,
+            "M6": 0.01693437128005293
+          },
+          "constraints_met": false
+        }
+      ],
+      "final_common_retention_guard": true,
+      "final_preferred_five": true,
+      "final_fallback_four": true
+    },
+    {
+      "name": "control_g1_weakest_pooled",
+      "policy": "pooled",
+      "selected": false,
+      "subfits_feasible": true,
+      "stored_feasible_is_subfits_only": true,
+      "averaged_coefficients_exact": true,
+      "final_constraints_met": true,
+      "final_main_scenario_constraints_met": true,
+      "scenarios": [
+        {
+          "scenario": "mean",
+          "minimum_mean_gain_percent": 0.008529043693628058,
+          "maximum_fold_metric_deterioration_percent": 0.009187280947964283,
+          "metric_gain_percent": {
+            "MAE": 0.008529043693628058,
+            "RMSE": 0.011217133976682003,
+            "MAPE": 0.00852904369393892,
+            "M3": 0.008529043694149863,
+            "M6": 0.008529043694005534
+          },
+          "constraints_met": true
+        }
+      ],
+      "final_common_retention_guard": true,
+      "final_preferred_five": true,
+      "final_fallback_four": true
+    },
+    {
+      "name": "control_g1_weakest_fold_bagged",
+      "policy": "fold_bagged",
+      "selected": false,
+      "subfits_feasible": true,
+      "stored_feasible_is_subfits_only": true,
+      "averaged_coefficients_exact": true,
+      "final_constraints_met": true,
+      "final_main_scenario_constraints_met": true,
+      "scenarios": [
+        {
+          "scenario": "mean",
+          "minimum_mean_gain_percent": 0.008073364958127716,
+          "maximum_fold_metric_deterioration_percent": 0.010080371001808253,
+          "metric_gain_percent": {
+            "MAE": 0.008275832822401963,
+            "RMSE": 0.011254493512791175,
+            "MAPE": 0.008073364958127716,
+            "M3": 0.008220015428606064,
+            "M6": 0.010356488147988951
+          },
+          "constraints_met": true
+        }
+      ],
+      "final_common_retention_guard": true,
+      "final_preferred_five": true,
+      "final_fallback_four": true
+    }
+  ],
+  "created_epoch": 1791881857.2107358
+}

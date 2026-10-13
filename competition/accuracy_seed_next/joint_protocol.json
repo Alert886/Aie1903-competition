@@ -1,0 +1,34 @@
+{
+  "created_unix": 1791881514.7652638,
+  "source_sha256": "4037080d55980f17e96b10bdcc486265543f73587f18de529fd449f25627c1f8",
+  "parent_sha256": "223114ea276bc0ec1e5c2f618b79c7f259b8a4e01628da72ca37982cc712d94f",
+  "reference": "accuracy_shape_next/runs/joint_final/all_g5_weakest",
+  "upstream": "First at most2 independently DEV-frozen candidates per pure/fusion/seed. Pure uses fixed recipe equal average of seeds42/1903/2026; no reselecting pure recipes from the three-seed results. Fusion and seed use fixed mean scenario.",
+  "families": [
+    "all",
+    "without_pure",
+    "pure"
+  ],
+  "groups": [
+    1,
+    5
+  ],
+  "objectives": [
+    "mean",
+    "weakest"
+  ],
+  "policies": [
+    "pooled",
+    "fold_bagged"
+  ],
+  "maximum_configurations": 24,
+  "bounds": "Each expert weight [0,.35]; sum<=.60 per gate; five load calibration coefficients [-.01,.01]; expert logdelta clipped to log1.5.",
+  "loss": "Mean five current-relative errors or maximize least mean metric gain; .03 mean squared coefficient penalty.",
+  "constraints": "DEV mean gain each metric >=.002%; each fold metric <=1% deterioration. Bagged fits each pair and equally averages coefficients; all subfits must converge and be feasible.",
+  "selection": "Freeze at most highest weakest mean metric and highest overall mean among feasible five-mean majority-improving recipes; four fallback only if none. Tie weakest rounded1e-5 percentage points, then overall mean.",
+  "confirmation": "New branch confirmation scores unread until joint freeze. All six historical intervals already exposed in previous rounds. This is historical optimization, not a new blind test.",
+  "retention": "Across frozen seed/fusion/joint candidates, prefer all5 mean metrics improve, at least4/6 interval means improve, maximum fold-metric deterioration<=2%. Select largest mean gain. Four means only if no five. Pure is separately compared to old best pure; no forced replacement.",
+  "diagnostics": "Report unique-time overlap-weighted error and per-cell wins; diagnostics never used to refit coefficients or hand-pick cells.",
+  "gpu_hours": 0,
+  "automatic_submission": false
+}

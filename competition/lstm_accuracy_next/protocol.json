@@ -1,0 +1,55 @@
+{
+  "purpose": "Accuracy-first independent LSTM, raw competition CSVs only; no external pretrained weights, forecasts, teachers, or distillation in training/input",
+  "development_origins": [
+    720,
+    864,
+    1008
+  ],
+  "confirmation_origins": [
+    576,
+    1152,
+    1439
+  ],
+  "final_origin": 1728,
+  "structures": "3 heads (single pinball, ordered multi-quantile, log-normal) x 2 history contexts (none, top8 shape peers) x 4 variants (multiscale direct, half seasonal residual, masked/noisy history augmentation, short-term level anchor) =24",
+  "checkpoints": [
+    100,
+    250,
+    500,
+    1000
+  ],
+  "heads": {
+    "mq_quantiles": [
+      0.2,
+      0.4,
+      0.5,
+      0.6,
+      0.8
+    ],
+    "mq_point": "predicted-level convex interpolation q40/q60",
+    "normal_point": "location + predicted-level beta * sigma^2; beta in[-.5,.25]"
+  },
+  "training": "width128, patch12, one shared LSTM, scales1/3/6, future attention, 73 output knots, lr1e-4, AdamW weight_decay.01, 4 windows x217 cells, partial labels masked and horizon balanced",
+  "pure_reference": "old lstm_robust/log_metric25 three-seed mean; single seed and previous pure models separately reported",
+  "selection": "DEV only. Rank configurations/checkpoints by all five mean metrics improved, majority mean-improved origins, then mean relative error. Select best checkpoint per head family (3 frozen members). From those3, choose fixed arithmetic ensemble weights on simplex step.1 (including singletons) by same DEV rank. Freeze three member recipes and selected ensemble weights before any CONF. No confirmation-based reselection.",
+  "seeds": [
+    42,
+    1903,
+    2026
+  ],
+  "retention": "Majority of six origins with lower mean ratio and six-fold mean ratio<1. Five metric means all better prioritized. Report inherited2% worst individual metric guard; no claim of success based on mean alone.",
+  "gpu_stage_cap_seconds": 7200,
+  "all_history_exposed": true,
+  "independent_blind_validation": false,
+  "automatic_submission": false,
+  "new_benchmarking": false,
+  "sources": [
+    "https://arxiv.org/abs/1711.11053",
+    "https://arxiv.org/abs/1704.04110",
+    "https://arxiv.org/abs/2201.12886",
+    "https://arxiv.org/abs/2103.07719"
+  ],
+  "source_note": "Mechanism inspiration, not paper reproduction. Peer adjacency is historical correlation, not an asserted geographic graph. Distribution families are hypotheses, not claims that traffic is truly log-normal.",
+  "short_anchor": "Only past last12-point log mean minus corresponding same-clock seasonal mean, clipped +-0.7, fixed exp(-h/72) decay. No true future input.",
+  "presearch_amendment": "Before any GPU screening, replace single-scale control with short-term level anchor following DEV-only diagnostics of front96-step weakness; initial protocol retained."
+}

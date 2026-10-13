@@ -1,0 +1,44 @@
+{
+  "target": "Retain any verified positive improvement; an additional 1% is aspirational, not required",
+  "development_origins": [
+    720,
+    864,
+    1008
+  ],
+  "confirmation_origins": [
+    576,
+    1152,
+    1439
+  ],
+  "final_origin": 1728,
+  "baseline_sha256": {
+    "576": "af8d488e39d2b18b19a5397a84ec3257a21c249e57b98583847994e6c6b96121",
+    "720": "4c6df8ebf300ab690dda8d8f7f938befbb8d60d57b66271ba8e5ceb3e2dd4435",
+    "864": "28d3c473b3e3ed878af6a91765bf8c68475983004af5306f96a83eee2055167e",
+    "1008": "519cfbacd19149140c65767d8b037da8e99176cfdc40d23ac7bdd51f7b96b36f",
+    "1152": "2098db21e71c488e23392ab19686a89dbf1b230bb41b94d7b10d38f5f8c7a874",
+    "1439": "ba3a71e6c4aba46f4ac09f77e67a302307b63e4fe6c552aacaa934807eaa0032",
+    "1728": "84475c318ce7c4f5a08c47aafe2dfb28f8bffe1e6cbd1c3a96f02ee2207f4a3b"
+  },
+  "selection": "Development only. Freeze at most two accuracy recipes and one speed recipe before confirmation. Preserve all screened candidates and failed results; retain qualified frozen candidates even with small gains. No retuning using confirmation.",
+  "success": "At every development and confirmation origin: mean five-metric ratio<1, at least 4 metrics strictly improved, the remaining metric ratio<=1.02",
+  "exposure": "All historical data previously inspected; overlapping reused historical validation, not independent blind testing",
+  "new_round_gpu_cap_hours": 12,
+  "cumulative_gpu_cap_hours": 48,
+  "previous_charged_hours": 2.4579023288692246,
+  "seed": 42,
+  "repeat_seeds": [
+    1903,
+    2026
+  ],
+  "families": [
+    "bounded_low_dimensional_calibration",
+    "matured_error_adaptation",
+    "cycle_residual_lstm",
+    "series_core_sharing",
+    "smooth_forecast_heads"
+  ],
+  "speed": "same device full 217x289 adaptive inference; report cold and 20 synchronized warm repeats; foundation forecasts excluded only when explicitly reported as cached, full pipeline unavailable without restoring external weights",
+  "submission": "never automatic",
+  "user_revision": "2026-10-13: user explicitly relaxed 1% minimum and required >=4 metric improvements; 2% cap inherited from prior protocol"
+}

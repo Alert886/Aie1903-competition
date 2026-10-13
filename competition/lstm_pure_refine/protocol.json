@@ -1,0 +1,23 @@
+{
+  "purpose": "Low-capacity independent LSTM trained from scratch; raw competition CSVs only, no external forecasts/weights/teachers in training or inputs",
+  "development_origins": [720,864,1008],
+  "confirmation_origins": [576,1152,1439],
+  "final_origin": 1728,
+  "hypotheses": ["Smaller 32/64 hidden capacity reduces overfitting", "Quantiles .45/.50 recover absolute-error quality from the earlier .40 model", "Smooth 73-knot decoder reduces output noise", "Higher MAE/RMSE loss weight recovers large-flow errors", "Shrunken seasonal residuals and bounded log correction stabilize scarce historical days", "Two historical trend summaries capture level changes without increasing recurrent depth"],
+  "configuration_count": 10,
+  "checkpoints": [75,150,300,600],
+  "checkpoint_rationale": "Previous large models overfit after300; low capacity might need600. All four steps registered before running.",
+  "pure_reference": "lstm_robust/runs/steps/log_metric25/seed42/{origin}/prediction0300.npy",
+  "additional_references": ["same old model three-seed mean", "previous pure_next fixed model", "strong fusion_frontier evaluation only"],
+  "selection": "DEV only: prioritize all five mean metrics improved; then majority of folds with lower mean ratio; then mean ratio; then worst ratio. Freeze top2 distinct configurations once. Primary structure selected on DEV, no confirmation-based reselection. Repeat seed42/1903/2026 if DEV mean ratio below1 or some DEV gains suggest a useful candidate; all outcomes preserved.",
+  "target": "Six-fold mean ratio below1 and >=4/6 folds improved; five average metrics all improved preferred. Report worst metric and existing2% deterioration guard separately.",
+  "seed": 42,
+  "repeat_seeds": [42,1903,2026],
+  "gpu_stage_cap_seconds": 3600,
+  "all_history_previously_exposed": true,
+  "no_independent_blind_claim": true,
+  "no_automatic_submission": true,
+  "precision": "FP32; cudnn.deterministic=True; cudnn.benchmark=False; cudnn and matmul TF32 disabled in train/load",
+  "sources": ["https://arxiv.org/abs/2308.11200", "https://arxiv.org/abs/2201.12886", "https://arxiv.org/abs/2409.18479"],
+  "source_note": "Independent mechanism adaptations, not exact paper reproductions; only standard PyTorch and statistics from preceding competition data."
+}

@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/ai/aiaiai/aie1903-next-20261013/lstm_midband_next/finish_midband.py", line 130, in <module>
+    p=argparse.ArgumentParser();p.add_argument('mode',choices=['confirmation_training','seed42_delivery','stability','matched_controls','verify_reload']);a=p.parse_args();globals()[a.mode]()
+                                                                                                                                                                           ^^^^^^^^^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/lstm_midband_next/finish_midband.py", line 21, in confirmation_training
+    for row in frozen()['selected']:train_fixed(row,CONF,[42])
+               ^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/lstm_midband_next/evaluate_midband.py", line 87, in frozen
+    r=read_json(ROOT/'runs/frozen.json');assert r['source']==source_hash() and r['evaluation_source']==sha(__file__);return r
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

@@ -1,0 +1,264 @@
+{
+  "folds": [
+    {
+      "origin": 720,
+      "metrics": {
+        "MAE": 331548.8666434346,
+        "RMSE": 828699.897839314,
+        "MAPE": 53.925179909137256,
+        "M3": 35.6758560527067,
+        "M3_n": 39109,
+        "M6": 32.64709790434785,
+        "M6_n": 16690
+      },
+      "reference_metrics": {
+        "MAE": 331573.89788042585,
+        "RMSE": 828302.0267301516,
+        "MAPE": 53.93344735650061,
+        "M3": 35.686548733574895,
+        "M3_n": 39109,
+        "M6": 32.667168141292336,
+        "M6_n": 16690
+      },
+      "ratios": [
+        0.9999245078181629,
+        1.0004803454492717,
+        0.9998467101999117,
+        0.9997003722341428,
+        0.9993856144230906
+      ],
+      "mean_gain_percent": 0.013248997508408245
+    },
+    {
+      "origin": 864,
+      "metrics": {
+        "MAE": 314780.0644269098,
+        "RMSE": 757629.7616272741,
+        "MAPE": 43.64577742163734,
+        "M3": 34.8417462935798,
+        "M3_n": 39424,
+        "M6": 32.454310900644955,
+        "M6_n": 16993
+      },
+      "reference_metrics": {
+        "MAE": 314662.40188173694,
+        "RMSE": 756790.2344150675,
+        "MAPE": 43.68638676585328,
+        "M3": 34.843575714776925,
+        "M3_n": 39424,
+        "M6": 32.487625609881675,
+        "M6_n": 16993
+      },
+      "ratios": [
+        1.0003739326480354,
+        1.0011093261699597,
+        0.9990704348145432,
+        0.9999474961693915,
+        0.998974541579715
+      ],
+      "mean_gain_percent": 0.010485372367108337
+    },
+    {
+      "origin": 1008,
+      "metrics": {
+        "MAE": 324262.78581912577,
+        "RMSE": 808757.0951702346,
+        "MAPE": 50.12808419826277,
+        "M3": 35.39449984513711,
+        "M3_n": 39316,
+        "M6": 33.01513201822359,
+        "M6_n": 17181
+      },
+      "reference_metrics": {
+        "MAE": 324299.96346416976,
+        "RMSE": 808862.6864598271,
+        "MAPE": 50.238433546702446,
+        "M3": 35.39685975814384,
+        "M3_n": 39316,
+        "M6": 33.056546659028626,
+        "M6_n": 17181
+      },
+      "ratios": [
+        0.9998853603168903,
+        0.9998694570891201,
+        0.9978034874766329,
+        0.9999333298766373,
+        0.9987471576740239
+      ],
+      "mean_gain_percent": 0.07522415133390803
+    }
+  ],
+  "mean_gain_percent": 0.03298617373647117,
+  "metric_gain_percent": {
+    "MAE": -0.006126692769625741,
+    "RMSE": -0.04863762361171364,
+    "MAPE": 0.1093122502970778,
+    "M3": 0.013960057327599973,
+    "M6": 0.09642287743901745
+  },
+  "mean_metric_wins": 3,
+  "improved_origins": 3,
+  "weakest_mean_gain_percent": -0.04863762361171364,
+  "worst_single_deterioration_percent": 0.11093261699597345,
+  "worst_fold_gain_percent": 0.010485372367108337,
+  "eligible": true,
+  "preferred_five": false,
+  "fallback_four": false,
+  "name": "diverse_g1_mean_fold_bagged",
+  "family": "diverse",
+  "groups": 1,
+  "objective": "mean",
+  "policy": "fold_bagged",
+  "coefficients": [
+    0.05733402568325955,
+    0.018144766219661435,
+    0.02774892509001384,
+    0.0,
+    1.1033002457211449e-18,
+    0.020341753781766597,
+    0.08955034508861388,
+    -0.01,
+    0.004782854414337022,
+    0.005258966257588406,
+    0.0029006172948678314,
+    0.0018251555188113424
+  ],
+  "feature_names": [
+    "previous_mean_g0",
+    "previous_weak_g0",
+    "mid_pure_g0",
+    "old_pure_g0",
+    "dynamic_g0",
+    "lowrank_g0",
+    "old_margin_g0",
+    "calibration0",
+    "calibration1",
+    "calibration2",
+    "calibration3",
+    "calibration4"
+  ],
+  "subfits": [
+    {
+      "coefficients": [
+        1.4847793973359923e-17,
+        1.1960884214630654e-17,
+        9.717574458212314e-19,
+        0.0,
+        0.0,
+        0.032364150959063955,
+        0.06669902124121772,
+        -0.01,
+        0.01,
+        0.0043082594567114005,
+        0.001975857449741256,
+        0.0008599460904008801
+      ],
+      "feature_names": [
+        "previous_mean_g0",
+        "previous_weak_g0",
+        "mid_pure_g0",
+        "old_pure_g0",
+        "dynamic_g0",
+        "lowrank_g0",
+        "old_margin_g0",
+        "calibration0",
+        "calibration1",
+        "calibration2",
+        "calibration3",
+        "calibration4"
+      ],
+      "feasible": true,
+      "optimizer_success": true,
+      "message": "Optimization terminated successfully",
+      "origins": [
+        864,
+        1008
+      ],
+      "seeds": [
+        "mean"
+      ]
+    },
+    {
+      "coefficients": [
+        0.05467784987488574,
+        0.021320532395411006,
+        0.08324677527004153,
+        0.0,
+        3.3099007371634347e-18,
+        0.010023214548419309,
+        0.11271246771642879,
+        -0.01,
+        0.009999999999999995,
+        0.006052774887864217,
+        0.006864605158725031,
+        0.0021037701689875597
+      ],
+      "feature_names": [
+        "previous_mean_g0",
+        "previous_weak_g0",
+        "mid_pure_g0",
+        "old_pure_g0",
+        "dynamic_g0",
+        "lowrank_g0",
+        "old_margin_g0",
+        "calibration0",
+        "calibration1",
+        "calibration2",
+        "calibration3",
+        "calibration4"
+      ],
+      "feasible": true,
+      "optimizer_success": true,
+      "message": "Optimization terminated successfully",
+      "origins": [
+        720,
+        1008
+      ],
+      "seeds": [
+        "mean"
+      ]
+    },
+    {
+      "coefficients": [
+        0.11732422717489291,
+        0.033113766263573284,
+        0.0,
+        0.0,
+        0.0,
+        0.018637895837816533,
+        0.08923954630819514,
+        -0.01,
+        -0.005651436756988931,
+        0.0054158644281896,
+        -0.00013861072386279124,
+        0.002511750297045587
+      ],
+      "feature_names": [
+        "previous_mean_g0",
+        "previous_weak_g0",
+        "mid_pure_g0",
+        "old_pure_g0",
+        "dynamic_g0",
+        "lowrank_g0",
+        "old_margin_g0",
+        "calibration0",
+        "calibration1",
+        "calibration2",
+        "calibration3",
+        "calibration4"
+      ],
+      "feasible": true,
+      "optimizer_success": true,
+      "message": "Optimization terminated successfully",
+      "origins": [
+        720,
+        864
+      ],
+      "seeds": [
+        "mean"
+      ]
+    }
+  ],
+  "feasible": true,
+  "seconds": 1.0475026000058278
+}

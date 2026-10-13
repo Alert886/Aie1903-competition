@@ -1,0 +1,37 @@
+{
+  "created_unix": 1791877409.769963,
+  "source_sha256": "e53d0154f11c23a7157454d61b7ce016007d0ae9684725f71b7b62dd63bf70e1",
+  "parent_protocol_sha256": "023c1dfc111f1fb3ec9e20f4f6d850dd66dafc3c55f821bf8b04408b9682aff1",
+  "baseline": "asinh_c288_q35_mean",
+  "families": [
+    "pure",
+    "fusion",
+    "all"
+  ],
+  "groups": [
+    1,
+    3,
+    5
+  ],
+  "objectives": [
+    "mean",
+    "weakest"
+  ],
+  "maximum_configs": 18,
+  "upstream": "At most first two independently DEV-frozen candidates per pure, fusion, shape. Pure/fusion required; shape optional if none pass. Pure seed42 only. No upstream new CONF scores read before joint freeze.",
+  "bounds": "Member weights [0,.4], sum<=.7 per group; five calibration coefficients [-.01,.01]; member log delta clipped +/-log(1.5).",
+  "gates": "Global, three known horizon blocks (96/96/97), or five smooth predicted-load hats. Never true future load.",
+  "loss": "mean five current-relative metrics or maximize smallest mean-metric gain, plus .01 coefficient mean-square penalty.",
+  "constraints": "Every DEV metric mean gain>=.005%; each DEV fold metric at most1% worse than new current and old q15.",
+  "selection": "Freeze maximum weakest metric (round1e-5 percentage point; tie mean), maximum mean among feasible majority improving. If no feasible retain none. No confirmation-driven retune.",
+  "historical_not_blind": true,
+  "gpu_training_hours": 0,
+  "prebinding_maintenance": {
+    "unix": 1791878106.597707,
+    "reason": "Move pandas import to module level for importable confirm; no model, search or selection change. Original source/protocol archived."
+  },
+  "prebinding_chain_check": {
+    "unix": 1791878205.9178421,
+    "reason": "Assert parent protocol, shape source and data fingerprint at all joint entry points. No model or selection change. Prior source archived."
+  }
+}

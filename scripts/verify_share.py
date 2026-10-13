@@ -13,11 +13,14 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--code-only', action='store_true', help='Skip Release artifacts and public data checks')
+    parser.add_argument('--profile', choices=['latest','history'], default='latest')
     args = parser.parse_args()
     sharing = json.loads((ROOT / 'competition/sharing_manifest.json').read_text(encoding='utf-8'))
     files = dict(sharing['git_files'])
     if not args.code_only:
-        files.update(json.loads((ROOT / 'competition/artifacts.json').read_text(encoding='utf-8'))['files'])
+        catalog=json.loads((ROOT / 'competition/artifacts.json').read_text(encoding='utf-8'))
+        for bundle in catalog.get('bundles',[catalog]):
+            if args.profile=='history' or bundle.get('profile','latest')=='latest':files.update(bundle['files'])
         data = json.loads((ROOT / 'competition/data_sources.json').read_text(encoding='utf-8'))['files']
         for project in ['forecast', 'lstm_scratch']:
             files.update({f'competition/{project}/data/{name}': meta for name, meta in data.items()})
@@ -27,7 +30,7 @@ def main():
             actual = hashlib.file_digest(stream, 'sha256').hexdigest()
         if actual != meta['sha256'] or path.stat().st_size != meta['bytes']:
             raise ValueError(f'Changed file: {name}')
-    candidate = ROOT / 'competition/fusion_frontier/runs/cell_217_frontier_candidate.csv'
+    candidate = ROOT / 'competition/accuracy_seed_next/runs/objective_blend/equal_average/candidate.csv'
     with candidate.open(encoding='utf-8-sig', newline='') as stream:
         rows = list(csv.reader(stream))
     assert rows[0] == ['timestamp'] + [f'Cell_{i:03}' for i in range(1, 218)]
