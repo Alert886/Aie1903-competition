@@ -1,0 +1,48 @@
+{
+  "created_unix": 1792266625.5914514,
+  "official_repository": "https://github.com/SalesforceAIResearch/uni2ts",
+  "code_revision": "cfd46d4510ed8896f263116f32928eede05b0a75",
+  "official_model": "Salesforce/moirai-2.0-R-small",
+  "model_revision": "30f43ff08c8494f4943ae1521e9d4e94a0fbb389",
+  "model_parameter_count": 11387208,
+  "weight_size_bytes": 45557824,
+  "weight_dtype": "F32",
+  "checkpoint_allowlist": [
+    "config.json",
+    "model.safetensors"
+  ],
+  "source_archive_sha256": "e1de1cbff2b6e131e1988f4f9dddce51e0801bb41c87d7e7d8609a783dd89f18",
+  "checkpoint_sha256": {
+    "config.json": "6b74b03c8ec199fabc352c0203465958142ca468183da68549652734836f853d",
+    "model.safetensors": "fb5652a3db8ea572606221b7cb1e77bb8962b168e4d4cc752cf31ceb04074669"
+  },
+  "config": {
+    "attn_dropout_p": 0,
+    "d_ff": 1024,
+    "d_model": 384,
+    "dropout_p": 0,
+    "max_seq_len": 512,
+    "num_layers": 6,
+    "num_predict_token": 4,
+    "patch_size": 16,
+    "quantile_levels": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "scaling": true
+  },
+  "source_package_relative": "vendor/uni2ts-cfd46d4510ed8896f263116f32928eede05b0a75",
+  "python_requirement": ">=3.10",
+  "official_torch_constraint": ">=2.1,<2.5",
+  "compatibility_plan": "Isolated environment using existing supported5090torch2.11cu128 through.pth; fixed source install--no-deps; explicit inference dependencies; CPU/GPU smoke determines compatibility. Do not downgrade sharedtorch.",
+  "quantile_support": "All requested0.3/0.4/0.5 are native; directforecast64steps then official recursive quantile procedure to289. Univariate predict API with217series in batches.",
+  "pretraining_cost": "unknown",
+  "model_code_modified": false
+}

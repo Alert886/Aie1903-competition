@@ -1,0 +1,68 @@
+{
+  "date": "2026-10-18",
+  "status": "CPU diagnosis and proposed designs only; parent fixes the actual experiment protocol before any new fit",
+  "current_reference": "accuracy_seed_next/runs/objective_blend/equal_average",
+  "target": "At least 1 percent lower mean of matched-fold five-metric error ratios; prefer all five means improved, majority origins improved, maximum individual metric deterioration at most 2 percent",
+  "historical_not_blind": true,
+  "CONF_predictions_read_this_stage": false,
+  "GPU_used": false,
+  "previous_attempts_reviewed": [
+    {"path": "fusion_frontier/cpu_models.py", "coverage": "Harmonic robust ridge, residual boosting, historical nearest-analogue log point average"},
+    {"path": "fusion_next/trees.py", "coverage": "35 features, linear/log L1, fixed q40 and direct five-metric objectives"},
+    {"path": "fusion_accuracy_next/accuracy_run.py", "coverage": "Dynamic matured residuals and prefix rank2/8 projections as boosted-tree features"},
+    {"path": "fusion_online_next/README.md", "coverage": "24 bounded recent EMA/cell/network/seasonal corrections; only tiny nonzero coefficient and failed majority criterion"},
+    {"path": "accuracy_shape_next/protocol.json", "coverage": "Smoothing the existing future prediction via Gaussian/median/DCT; this does not create an independently trained coarse-resolution forecast"},
+    {"path": "fusion_regime_next/README.md", "coverage": "48 static observable-regime soft-gate mixtures with matching calibration controls"},
+    {"path": "foundation_scale_next/scale.py", "coverage": "Raw/log/asinh transforms and fixed q35/q45/q55 point predictions"},
+    {"path": "accuracy_seed_next/README.md", "coverage": "Shape/level LSTM, seed constraints, two-fold fitting then coefficient averaging, joint combinations and explicit posterior 50/50 objective mean"}
+  ],
+  "diagnostic_takeaways": [
+    "Current arithmetic total is 14.8-16.9 percent below truth on DEV, but this is partly a decision-functional consequence of percentage losses. Even perfect future network totals harm mean five-metric error when naively redistributed proportionally.",
+    "Perfect hourly totals per cell with fixed 25 percent directional correction improve DEV five-metric mean by 10.8498 percent and each metric; these are impossible oracle inputs, not forecast results, guaranteed attainable improvement, or an oracle upper bound under all possible allocation rules.",
+    "Prefix-normalized residual first8 singular directions contain49.2-65.2 percent of residual energy; first24 temporal DCT modes contain50.2-62.6 percent. Correlated slow errors remain, though old lowrank features were already tested.",
+    "A global 0.1 percent upward rescale improves MAE/RMSE/M6 but worsens MAPE/M3 in all3DEV origins. A universal amplitude correction cannot resolve the tradeoff.",
+    "Among predictions below300000, observed future values cross300000 about17.3-17.9 percent of the time. Threshold membership must be integrated over a forecast distribution rather than routed using unknown future truth."
+  ],
+  "proposals": [
+    {
+      "priority": 1,
+      "name": "independent_temporal_resolution_expert",
+      "intuition": "Predict each cell's next half-hour/hour/two-hour level independently, then retain the strong current forecast's within-block5minute shape. This adds a different prediction target instead of smoothing or reweighting old outputs.",
+      "CPU_first_implementation": "Prefix-only shared regularized direct multi-step regression on coarse history and known clock features. Compare arithmetic and geometric block targets. Cross-cell pooling supplies samples without an invented geography graph. A later parent-scheduled foundation model on aggregated histories is an optional separate experiment, not part of this CPU pilot.",
+      "proposed_matrix_not_yet_registered": "12 experts: block length6/12/24 times target arithmetic/geometric times ridge regularization10/100. One common bounded DEV blend coefficient per expert; current unchanged and identical coefficient-only calibration as controls.",
+      "history_and_labels": "Rebuild training rows from past origins using only their input history. A complete coarse future label is included only when its last5minute timestamp is strictly less than the fold cutoff. Partial labels use explicit per-block masks. Never train on the DEV target for that fold.",
+      "future_mapping": "Block boundaries anchored to forecast origin, including non-clock-aligned origin1439. Full first288steps partition exactly for6/12/24. Step289 is retained from current in the first pilot, not treated as an exact singleton total and never read from labels.",
+      "soft_reconciliation": "Multiply the original within-block profile by a clipped independently predicted coarse level ratio, with one bounded shared strength chosen on DEV. Avoid hard network-total coherence and maintain nonnegative predictions.",
+      "difference_from_old": "Old DCT/median smoothing transforms only existing forecasts; this learns new coarse-scale targets. Old lowrank features reconstruct across cells but never predict new temporal aggregate targets.",
+      "risk": "Even a better arithmetic aggregate forecast may harm MAPE because the preferred point functional differs across metrics. Geometric-target and matched controls are required. Only12/24/36 fully mature289step windows from origin288 at stride12 exist at DEV720/864/1008, so regularization and partial-label accounting matter.",
+      "estimated_resources": "CPU code and correctness roughly20-40minutes; pilot expected minutes after implementation; zero GPU. Estimates are not measurements."
+    },
+    {
+      "priority": 2,
+      "name": "conditional_distribution_decision_expert",
+      "intuition": "Estimate the conditional residual distribution once, then choose a point forecast by predicted five-metric risk, rather than choosing the same quantile for every cell and lead or optimizing a single point loss.",
+      "CPU_first_implementation": "Quantile regression forest on prefix-matured raw Chronos/TimesFM residual ratios, reusing the causal feature bank and inverse repeated-timestamp weights. Query weighted residual samples or a fixed dense quantile grid. No pretrained model retraining or GPU. quantile-forest is a possible additional lightweight dependency; do not install until parent adopts this design.",
+      "proposed_matrix_not_yet_registered": "8 outputs:2leaf floors512/2048 times2depth limits8/16 times2decision rules median/five-risk. Same forest, same samples for the median matched control; random seed42 and a fixed200tree budget. At most2DEV frozen outputs across both proposals before any CONF.",
+      "risk_function": "Use training-only metric normalizers. For a future value distribution Y, the absolute-loss weight is1/A+100/(Y*B)+100*I(Y>=300000)/(Y*pi3*C)+100*I(Y>=1000000)/(Y*pi6*D). Add the globally coupled square-root expected squared-error term for RMSE, or explicitly label a training-RMSE tangent approximation as a surrogate. Solve the fixed predictive-risk decision without future actual threshold membership.",
+      "bank_boundaries": "Only labels with target timestamp<fold cutoff. Each training feature row is recomputed using its own forecast-origin prefix. Query anchor stays the same raw frozenC/T combination as the training bank; it is an independent new expert mixed into the current baseline, not mismatched current-anchor calibration. Weighted tails must not be silently discarded.",
+      "difference_from_old": "Old q35/q40 tree models and five-loss point models compress conditional uncertainty to one scalar during fitting. A distribution forest preserves samples, allowing different asymmetric weighting and probabilistic threshold membership in one frozen decision layer. Old nearest-analogue forecasts only averaged log trajectories.",
+      "risk": "Only a few days are available; tail and threshold probabilities may be poorly calibrated. Require proper temporal calibration diagnostics, minimum leaf support, and the median control; do not use conformal coverage claims on nonexchangeable overlapping windows.",
+      "estimated_resources": "CPU approximately30-90minutes for implementation and bounded DEV pilot, depending on leaf-sample memory. Budget estimate only; no new GPU need."
+    }
+  ],
+  "rejected_or_deprioritized": [
+    "Hard all-cell sum reconciliation or proportional top-down uplift: diagnosed metric-functional mismatch even with perfect totals.",
+    "More static load/regime gate coefficients or small quantile-grid changes: already extensively covered.",
+    "Partially observed future test-target TTA: unavailable for one-shot289step competition prediction.",
+    "Another recent-error EMA variant:24past variants largely collapsed to zero.",
+    "Claiming the oracle10.85percent is attainable or reporting it as actual model improvement."
+  ],
+  "sources": [
+    {"url": "https://github.com/Nixtla/hierarchicalforecast", "type": "official_repository", "use": "Cross-sectional and temporal reconciliation, MinTrace and probabilistic methods. Methodological support, not a claim these default squared-error methods optimize this competition's5metrics."},
+    {"url": "https://www.nature.com/articles/s41598-026-61641-0", "type": "publisher_primary_article_2026-07-19", "use": "SP-MinT motivates protecting temporal shape when reconciling; publisher search abstract accessible but direct fullpage fetch failed. No reproduction or use of its reported performance as our expected gain."},
+    {"url": "https://www.jmlr.org/beta/papers/v7/meinshausen06a.html", "type": "primary_paper", "use": "QRF estimates a conditional distribution rather than only a conditional mean."},
+    {"url": "https://github.com/zillow/quantile-forest", "type": "official_implementation", "use": "Current sklearn-compatible conditional quantile forest implementation; arbitrary prediction quantiles without refitting."},
+    {"url": "https://arxiv.org/abs/2610.12232", "type": "primary_preprint_2026-10-08", "use": "New delay-awareTTA audit highlights label availability; not a peer-reviewed guarantee and not direct evidence on this dataset."},
+    {"url": "https://github.com/Xodios/TRAINING-ON-THE-FUTURE-A-DELAY-AWARE-AUDIT-OF-TEST-TIME-ADAPTATION-FOR-TIME-SERIES-FORECASTING", "type": "author_repository_linked_from_arxiv", "use": "Verified official code destination of the preceding preprint; no code executed."}
+  ]
+}

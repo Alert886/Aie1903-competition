@@ -30,7 +30,10 @@ def main():
             actual = hashlib.file_digest(stream, 'sha256').hexdigest()
         if actual != meta['sha256'] or path.stat().st_size != meta['bytes']:
             raise ValueError(f'Changed file: {name}')
-    candidate = ROOT / 'competition/accuracy_seed_next/runs/objective_blend/equal_average/candidate.csv'
+    catalog = json.loads((ROOT / 'competition/artifacts.json').read_text(encoding='utf-8'))
+    candidate = ROOT / catalog.get('recommended_candidate', 'competition/accuracy_seed_next/runs/objective_blend/equal_average/candidate.csv')
+    if not candidate.resolve().is_relative_to(ROOT.resolve()):
+        raise ValueError('Candidate path escapes repository')
     with candidate.open(encoding='utf-8-sig', newline='') as stream:
         rows = list(csv.reader(stream))
     assert rows[0] == ['timestamp'] + [f'Cell_{i:03}' for i in range(1, 218)]

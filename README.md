@@ -1,35 +1,30 @@
-# AIE1903 数据竞赛 · 最新小组共享版本
+# AIE1903 数据竞赛 · 最新共享版本（2026-10-18）
 
-217 小区、5 分钟粒度，用 1,728 行训练历史预测未来 289 步。保留原始融合、自建 LSTM、中间实验和失败记录。
+217 小区、5 分钟粒度，用1,728行历史预测未来289步。**最新推荐：Toto-2预测流量门控融合**（`load1000000_all_exclude_M6`）。在原方案上新增一个有实际贡献的模型，保留原融合和自建LSTM。
 
-**最新候选：objective_equal_average。** 六个历史区间的五指标平均相对误差比上一版再下降 **0.240366%**；相对最早按相同起点复现的 Chronos-2＋TimesFM＋时刻修正方案，累计下降 **2.756073%**。这是直接重算，不能把历轮百分比相加。
+相对上一版 `objective_equal_average`，六个历史区间五项平均相对误差再下降 **0.870623%**，五项均值全改善、**5/6区间**整体改善，最差单区间单指标退步 **1.625760%**，达到保留标准。直接相对最初同起点复现的Chronos-2＋TimesFM＋时刻修正累计下降 **3.592024%**，不能把历轮百分比相加。
 
 | 指标 | 相对上一版误差下降 |
 |---|---:|
-| MAE | 0.116767% |
-| RMSE | 0.352217% |
-| MAPE | 0.356937% |
-| M3 | 0.050996% |
-| M6 | 0.324911% |
+| MAE | 0.653298% |
+| RMSE | 0.311815% |
+| MAPE | 1.428798% |
+| M3 | 1.255431% |
+| M6 | 0.703774% |
 
-五项均值全部改善，6/6 区间的平均误差改善；单区间单指标最大退步为 0.584561%。这些区间重叠且已多轮用于调参。最终等权平均还是在看到复核结果后提出的**一次探索实验**，不属于独立验证；隐藏测试与班级名次未知。平均误差降幅也不是官方综合分。
+DEV三折改善1.110182%，冻结后另外三折改善0.631065%。这些区间已经反复用于研究且重叠；门控是在看到前一固定融合失败后另行登记的探索，**不属于独立盲测**。隐藏测试成绩和班级名次未知，平均误差降幅不是官方综合分。本轮接近但尚未达到再降1%的进取目标。
 
-## 队友先看这些
+## 队友先看
 
-- [本轮实验说明与运行边界](competition/accuracy_seed_next/README.md)
-- [已执行的教学 Notebook](competition/accuracy_seed_next/output/jupyter-notebook/seed-regime-review.ipynb)
-- [最终对比表](competition/accuracy_seed_next/delivery_comparison.csv)
-- [最终候选 CSV](competition/accuracy_seed_next/runs/objective_blend/equal_average/candidate.csv)
-- [完整结果与输入哈希](competition/accuracy_seed_next/delivery_selection.json)
-- [复核后探索协议](competition/accuracy_seed_next/objective_blend_protocol.json)
-- [自建 LSTM 的实验和失败分析](competition/lstm_shapelevel_next/README.md)
-- [最新资源 Release](https://github.com/Alert886/Aie1903-competition/releases/tag/competition-objective-20261013)
+1. [最新模型说明与精确配方](competition/foundation_gate_20261018/README.md)
+2. [最新候选CSV（含timestamp，尚未提交）](competition/foundation_gate_20261018/runs/final/load1000000_all_exclude_M6/candidate_official.csv)
+3. [本轮完整分析Notebook（已执行）](competition/innovation_20261018/output/jupyter-notebook/open-models-review.ipynb)
+4. [冻结后的逐折结果](competition/foundation_gate_20261018/runs/confirmation.json)与[完整本轮说明](competition/innovation_20261018/README.md)
+5. [资源Release](https://github.com/Alert886/Aie1903-competition/releases/tag/competition-open-models-20261018)
 
-本轮比较了18种纯 LSTM 设置（各4个步数检查点）、48种状态门控、28种多种子权重策略、24种联合设置，最后追加一个固定50/50平均。纯 LSTM 从随机权重训练，未用外部预测训练；它的两个新候选相对原最佳纯模型退步约1.08%和1.68%，因此纯模型没有升级。最终收益来自互补融合，不是纯 LSTM 单独胜过预训练模型。
+## 下载后先复现最新CSV（CPU，无需大模型权重）
 
-## 下载后运行最新预测（CPU 即可）
-
-需要有本私有仓库权限的 GitHub 账号。Python 3.13 已验证。根目录 `requirements.txt` 仍用于旧 Lecture 1。
+需要获得本私有仓库访问权限。Python3.12/3.13；重放入口仅依赖NumPy与标准库，不需要GPU、PyTorch或训练数据。
 
 ```bash
 gh auth login
@@ -41,51 +36,42 @@ python -m venv .venv
 Windows PowerShell：`.venv\Scripts\Activate.ps1`；Linux/macOS：`source .venv/bin/activate`。
 
 ```bash
-python -m pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cpu
-python -m pip install -r competition/requirements-cpu.txt
-python scripts/download_competition_data.py
+python -m pip install numpy==2.4.1
 python scripts/download_artifacts.py
-python scripts/verify_share.py
-python competition/accuracy_seed_next/predict_frozen.py --origin 1728 --output reproduced_latest_candidate.csv
+python competition/foundation_gate_20261018/predict_frozen.py --origin 1728 --output reproduced_latest_toto_gate.csv
 ```
 
-默认只下载约 **39 MB** 的最新资源包，包含重建所需预测缓存及两个新纯 LSTM 的全量训练三种子权重。预测入口按冻结配方重建最终混合，不重新训练，也不下载大型基础模型。数据从官方固定版本下载并核对 SHA-256。
+默认latest约58MB，自动恢复上版精简包和本轮新增精简包；大权重及完整失败实验不在默认下载中。入口逐文件验证SHA256、按冻结公式重算，然后核对已保存float64预测；不是直接复制CSV。输出必须尚不存在，支持登记的七个起点，不能用作任意新数据通用服务。
 
-输出文件必须尚不存在。该入口支持登记的七个起点，不能直接当作任意新数据的通用预测服务。跨平台浮点结果按登记容差验证，CSV 字节可能不同。
+没有GitHub CLI时，在网页手动下载本轮latest包及旧Release的 `competition-latest-objective-20261013.zip`，使用重复 `--archive` 参数同时传入这两个ZIP，文件名和哈希必须匹配 `competition/artifacts.json`。
 
-没有 `gh` 时，在登录 GitHub 后手动下载最新 Release 的 `competition-latest-objective-20261013.zip`，然后执行：
+## 模型做了什么
+
+设上一版预测为b，新增Toto联合中位数预测为q，最终约为：
+
+`p = 1.0032131*b + 0.5434514 * b/(b+1,000,000) * (q-b)`
+
+实际代码保存完整系数。流量门控只看已有预测b：b=10万时，新模型修正权重约4.94%；b=100万时约27.17%。因此保留Toto对较大流量的帮助，同时限制它扰动低流量百分比误差。没有利用未来真实流量门控。
+
+本轮完整试验TiRex-2、Toto-2、Moirai-2、Granite PatchTST-FM-r2四家，共102个分位专家。简单联合仅改善0.089%，且不够稳定；后续30个固定门控配置找到当前方案。其他新家族没有有效贡献，不强行加入。纯自建分支新增的闭式回归与轨迹检索未胜过既有LSTM，**纯LSTM未升级**，也没有用预训练预测训练它。
+
+新增Toto部分在同一5090上完整217×289预测，预热后20次中位数约0.328秒；这是新增组件耗时，不包括旧融合方案生成成本。详细记录在 [测速JSON](competition/innovation_20261018/toto_marginal_benchmark.json)，原始预训练成本未知。
+
+## 深入复算与全部历史（可选，数GB）
 
 ```bash
-python scripts/download_artifacts.py --archive /path/to/competition-latest-objective-20261013.zip
-```
-
-查看或执行 Notebook 可额外安装：`python -m pip install -r competition/requirements-notebook.txt`。Notebook 本身已经保存执行结果。
-
-## 完整历史复现（可选，数 GB）
-
-```bash
+python -m pip install -r competition/requirements-cpu.txt
+python -m pip install -r competition/requirements-notebook.txt
+python scripts/download_competition_data.py
 python scripts/download_artifacts.py --profile history
 python scripts/verify_share.py --profile history
+python competition/innovation_20261018/build_report.py
 ```
 
-该模式还会下载旧 Release 和本次历史增量分卷，恢复所有已共享实验的权重与缓存；每个包、每个文件都会核对哈希，不覆盖内容不同的本地文件。各实验目录的 `package.py verify`、重新训练和深入消融分析需要完整历史资源；默认的39 MB包只保证最新混合重建与结果 Notebook。
+官方数据按固定版本下载与核验。history包含旧包和本轮历史增量，权重/缓存逐文件校验；遇到已有不同文件会拒绝覆盖。模型重新推理请看各家README：依赖采用隔离环境、固定开源权重revision；原始预训练权重按需另行下载，不上传至本仓库。
 
-冻结源码保留原字节，`.gitattributes` 禁止换行转换。新实验请使用新目录；不要覆盖历史冻结文件。GPU 重新训练可能有数值漂移，固定权重重载另行核验。原始预训练权重、虚拟环境、连接凭据和重复压缩包不上传。
+本轮主要目录：`foundation_gate_20261018`是最终推荐；`innovation_20261018`是统一协议、联合实验和教学报告；其余四个foundation目录是各模型原始预测；`lstm_innovation_20261018`和`fusion_innovation_20261018`保留失败实验。上版仍在 `accuracy_seed_next`，最初代码在 `forecast`，从零LSTM在 `lstm_scratch`及后续lstm目录。
 
-## 主要目录
+冻结源码保留原字节，`.gitattributes`禁止换行转换。新研究使用新目录，不能覆盖历史冻结文件。比赛提交不自动执行。
 
-| 目录 | 用途 |
-|---|---|
-| `competition/accuracy_seed_next/` | 最新多种子、联合融合、最终候选及后验探索记录 |
-| `competition/fusion_regime_next/` | 历史状态门控融合与匹配控制 |
-| `competition/lstm_shapelevel_next/` | 日内形状/流量水平分解的纯 LSTM |
-| `competition/accuracy_shape_next/` | 本轮直接对比的上一版固定方案 |
-| 其他 `competition/*next/`、`*balanced/` 等 | 中间各轮代码、配置、实验记录与失败结论 |
-| `competition/lstm_scratch/` | 基础 LSTM、数据检查与统一指标 |
-| `competition/forecast/` | 最初开源模型融合方案与引用 |
-| `scripts/` | 数据/资源下载和完整性核对 |
-| `src/`、`notebooks/`、`reports/` | 原 Lecture 1，保持原用途 |
-
-[之前共享版本的说明](FRONTIER_README_20261013.md)和[原 Lecture 1](LECTURE1.md)保留。全部输入、资源包与文件清单见 `competition/artifacts.json`、`competition/sharing_manifest.json`。
-
-官方数据：[competition-data](https://github.com/AIE1903-DataCompetition-26AY/competition-data)。论文和开源来源随各实验目录保存。小组需理解实现、核查结果、补充个人贡献，并遵守课程要求。比赛没有自动提交。
+原课程内容见 [LECTURE1.md](LECTURE1.md)，根目录requirements.txt仍属于课程旧任务。
