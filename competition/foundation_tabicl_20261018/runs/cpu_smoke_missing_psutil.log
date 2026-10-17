@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "/ai/aiaiai/aie1903-next-20261013/foundation_tabicl_20261018/run_tabicl.py", line 90, in <module>
+    ap=argparse.ArgumentParser();ap.add_argument('mode',choices=['cpu_smoke','dev','confirmation']);a=ap.parse_args();cpu_smoke() if a.mode=='cpu_smoke' else run(a.mode)
+                                                                                                                      ^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/foundation_tabicl_20261018/run_tabicl.py", line 59, in cpu_smoke
+    a=table(v,stamps,720,0,cfg);changed=v.copy();changed[720:]=1e12;b=table(changed,stamps,720,0,cfg);assert all(np.array_equal(x,y) for x,y in zip(a[:3],b[:3]));assert a[3]==b[3]
+      ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/foundation_tabicl_20261018/run_tabicl.py", line 24, in table
+    from tabicl.forecast import TimeSeriesDataFrame
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tabicl/lib/python3.12/site-packages/tabicl/__init__.py", line 1, in <module>
+    from ._model import InferenceConfig
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tabicl/lib/python3.12/site-packages/tabicl/_model/__init__.py", line 8, in <module>
+    from .tabicl import TabICL
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tabicl/lib/python3.12/site-packages/tabicl/_model/tabicl.py", line 7, in <module>
+    from .embedding import ColEmbedding
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tabicl/lib/python3.12/site-packages/tabicl/_model/embedding.py", line 14, in <module>
+    from .inference import InferenceManager
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tabicl/lib/python3.12/site-packages/tabicl/_model/inference.py", line 7, in <module>
+    import psutil
+ModuleNotFoundError: No module named 'psutil'

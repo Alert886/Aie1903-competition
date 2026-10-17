@@ -1,0 +1,10 @@
+{
+  "previous_hashes": {
+    "seeds.py": "fc6dc1f05e3906c334a55b91206442996bb9e81ab4402003bd478e3425be345a",
+    "evaluate.py": "656faa61439c2057a447f6f7b79137763d763e089f4ff9b72a833bfcb49f8140",
+    "checks.py": "1f0ed603509c6714d0999ad1c990e02d1a8657a6fc4f86d554d2f7e96d7bae34",
+    "protocol.json": "70a3c54d8de5fc42ba29d591c8ffaca44f6742c251d30a1e040728150833b6f7",
+    "runs/registration.json": "7cd652f191cbdb27ed518953cf6e679790a87ce57937bdd8d951614a9af79300"
+  },
+  "reason": "CPU check accidentally imports old evaluate.py because read-only dependency prepends its path. Load the new evaluator explicitly by file path for synthetic eligibility tests. Prior model/RNG/reload/SWA assertions passed; no new DEV scores or GPU runs."
+}

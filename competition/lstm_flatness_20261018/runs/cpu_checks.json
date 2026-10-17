@@ -1,0 +1,65 @@
+{
+  "sources": {
+    "lstm_flatness_20261018/flatness.py": "5c7e3da0f095c22c4555d8cdb7107f154bf28e1b059dda3ea72b86618d5bb625",
+    "lstm_flatness_20261018/evaluate.py": "557814bd8a1411cd222f84b1e5923e7752c0de32144af890fbd6a904bf521ae8",
+    "lstm_flatness_20261018/checks.py": "10afdbde457b4bd164e4679c13439f19f47103d357359825966ef886b83ae138",
+    "lstm_flatness_20261018/protocol.json": "cb2cd3d440b00fae04a6a6bcf5f58c048d1c6d1e7eb2f4199fbf94be33dc3468",
+    "lstm_accuracy_next/accuracy.py": "12d966d7fd49848eede5db7b9fd81f2fe37b9748554fc87095784d46c93c3c54",
+    "lstm_pure_next/pure_lstm.py": "ca9a8c8d2a0aef1c3d13c726b16de6def897961bf36d84804596abd49d9a61e8",
+    "lstm_scratch/lstm_lab/core.py": "ae9cb7afa88ddec1b4a6e96a897c4a314aa84e54237650e63e99656eac212969"
+  },
+  "device": "cpu",
+  "no_development_target_scoring": true,
+  "head_checks": [
+    {
+      "head": "normal",
+      "zero_rho_equals_adamw_bitwise_three_steps": true,
+      "same_dropout_and_next_rng": true,
+      "perturbation_norm_checked": true,
+      "parameter_restore_exact": true,
+      "masked_future_labels_ignored": true,
+      "prefix_features_prediction_invariant": true,
+      "step289_past_only": true,
+      "reload_exact": true,
+      "no_batchnorm": true
+    },
+    {
+      "head": "mq",
+      "zero_rho_equals_adamw_bitwise_three_steps": true,
+      "same_dropout_and_next_rng": true,
+      "perturbation_norm_checked": true,
+      "parameter_restore_exact": true,
+      "masked_future_labels_ignored": true,
+      "prefix_features_prediction_invariant": true,
+      "step289_past_only": true,
+      "reload_exact": true,
+      "no_batchnorm": true
+    }
+  ],
+  "averaging": {
+    "ema_count_at100": 51,
+    "swa_count_at100": 6,
+    "manual_formula": true,
+    "nonfloat_latest_sample": true
+  },
+  "optimizer_math": {
+    "quadratic_first_loss": 2.5,
+    "quadratic_last_loss": 0.4928897023200989,
+    "second_pass_exception_restores_exactly": true
+  },
+  "matched_initial_state_sha256": {
+    "normal_adamw": "9d25ad8e6707ad12ab2b1efe5081621942b909007cd129b75e8e2b2e977384c5",
+    "normal_sam002": "9d25ad8e6707ad12ab2b1efe5081621942b909007cd129b75e8e2b2e977384c5",
+    "normal_sam005": "9d25ad8e6707ad12ab2b1efe5081621942b909007cd129b75e8e2b2e977384c5",
+    "normal_adamw2x": "9d25ad8e6707ad12ab2b1efe5081621942b909007cd129b75e8e2b2e977384c5",
+    "mq_adamw": "4beb4804bddd020844c866118ab8bc37a4f4152616666df4ce3fb17f367984b6",
+    "mq_sam002": "4beb4804bddd020844c866118ab8bc37a4f4152616666df4ce3fb17f367984b6",
+    "mq_sam005": "4beb4804bddd020844c866118ab8bc37a4f4152616666df4ce3fb17f367984b6",
+    "mq_adamw2x": "4beb4804bddd020844c866118ab8bc37a4f4152616666df4ce3fb17f367984b6"
+  },
+  "no_gpu_started": true,
+  "environment": {
+    "torch": "2.11.0+cpu",
+    "numpy": "2.4.1"
+  }
+}

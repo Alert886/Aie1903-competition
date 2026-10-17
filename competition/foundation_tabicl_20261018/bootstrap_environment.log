@@ -1,0 +1,25 @@
+Using CPython 3.12.15 interpreter at: .venv-tirex2/bin/python
+Creating virtual environment at: .venv-tabicl
+Activate with: source .venv-tabicl/bin/activate
+Using Python 3.12.15 environment at: .venv-tabicl
+Resolved 7 packages in 98ms
+Downloading scikit-learn (8.5MiB)
+Downloading statsmodels (9.9MiB)
+ Downloaded scikit-learn
+ Downloaded statsmodels
+Prepared 6 packages in 682ms
+warning: Failed to hardlink files; falling back to full copy. This may lead to degraded performance.
+         If the cache and target directories are on different filesystems, hardlinking may not be supported.
+         If this is intentional, set `export UV_LINK_MODE=copy` or use `--link-mode=copy` to suppress this warning.
+error: Failed to install: joblib-1.5.3-py3-none-any.whl (joblib==1.5.3)
+  cause: Failed to copy to `/ai/aiaiai/aie1903-next-20261013/.venv-tabicl/lib/python3.12/site-packages/joblib/test/data/joblib_0.10.0_pickle_py34_np19.pkl.xz`
+  cause: failed to rename file from /ai/aiaiai/aie1903-next-20261013/.venv-tabicl/lib/python3.12/site-packages/joblib/test/data/.tmpEU6XBL to /ai/aiaiai/aie1903-next-20261013/.venv-tabicl/lib/python3.12/site-packages/joblib/test/data/joblib_0.10.0_pickle_py34_np19.pkl.xz: Permission denied (os error 13)
+Traceback (most recent call last):
+  File "/ai/aiaiai/aie1903-next-20261013/foundation_tabicl_20261018/bootstrap_environment.py", line 15, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/foundation_tabicl_20261018/bootstrap_environment.py", line 13, in main
+    subprocess.run([str(uv),'pip','install','--python',str(ENV/'bin/python'),'--no-deps',str(wheel),*versions],check=True)
+  File "/root/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/ai/aiaiai/aie1903-next-20261013/innovation_20261018/bootstrap/bin/uv', 'pip', 'install', '--python', '/ai/aiaiai/aie1903-next-20261013/.venv-tabicl/bin/python', '--no-deps', '/ai/aiaiai/aie1903-next-20261013/foundation_tabicl_20261018/research/tabicl-2.2.0-py3-none-any.whl', 'scikit-learn==1.8.0', 'statsmodels==0.14.6', 'einops==0.8.2', 'joblib==1.5.3', 'threadpoolctl==3.6.0', 'patsy==1.0.2']' returned non-zero exit status 2.

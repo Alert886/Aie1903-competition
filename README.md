@@ -14,7 +14,20 @@
 
 DEV三折改善1.110182%，冻结后另外三折改善0.631065%。这些区间已经反复用于研究且重叠；门控是在看到前一固定融合失败后另行登记的探索，**不属于独立盲测**。隐藏测试成绩和班级名次未知，平均误差降幅不是官方综合分。本轮接近但尚未达到再降1%的进取目标。
 
-## 最新研究：新专家、分布解码与纯 LSTM 增强
+## 最新研究：季节差分、TabICL 与 LSTM 训练
+
+按“至少四项平均指标改善、整体误差下降、多数区间改善”继续筛选。完成季节差分专家、TabICL及同特征树模型、SAM/EMA/轨迹权重平均，以及固定三种子LSTM复核。**本轮没有通过完整门槛的新方案，默认推荐不变。**
+
+树模型融合开发阶段最多改善0.104666%，六区间反而退步0.023532%，仅一项平均指标改善；另一个开发五项都改善的固定提案，六区间仅改善0.002353%，只有两项改善。差分融合六区间改善0.018848%，但只有三项改善。三种子新LSTM仍比最佳纯组合差0.341564%，不升级。优化器额外保护线之外的实际四/五项改善提案也单独冻结检验，保留原始失败记录，没有重新拟合。
+
+- [本轮简明结果](competition/structure_round_20261018/RESULTS.md)与[复现说明](competition/structure_round_20261018/README.md)
+- [已执行教学Notebook](competition/structure_round_20261018/output/jupyter-notebook/structure-review.ipynb)
+- [完整指标与审计来源](competition/structure_round_20261018/round_summary.json)
+- [本轮研究资源Release](https://github.com/Alert886/Aie1903-competition/releases/tag/competition-structures-20261018)
+
+新增资源属于可选history；默认latest和CSV回放入口保持不变。这些区间已反复曝光，本轮是探索性历史回测。
+
+## 上一批研究：新专家、分布解码与纯 LSTM 增强
 
 本轮测试 Time-MoE 两个规模共8个专家、Sundial两类风险解码、有界负系数校正，以及36个纯LSTM增强候选。四条融合分支各含48项拟合与6项匹配校准控制。**均未达到升级门槛，默认推荐不变。**
 
