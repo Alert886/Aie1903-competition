@@ -1,0 +1,10 @@
+{
+  "epoch": 1792275533.8558733,
+  "stage": "CPU verification before any GPU or DEV scoring",
+  "error": "AssertionError: initial embedding gradient expected nonzero",
+  "cause": "Original forecast final layer is zero-initialized; first backward correctly has zero upstream gradients",
+  "change": "Verification only: one output-head optimizer update before demanding finite nonzero embedding gradients",
+  "training_algorithm_changed": false,
+  "old_source_sha256": "f5f44463eb6c1ee85fee4616752e618628198ab4362bb87e4d3bb37d46bb8706",
+  "old_registration_sha256": "cb2b31f005e716b0defced5064ff7a8e7f52c1abdee6366ed9d5d313eb2e3c04"
+}

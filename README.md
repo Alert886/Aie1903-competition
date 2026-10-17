@@ -14,7 +14,20 @@
 
 DEV三折改善1.110182%，冻结后另外三折改善0.631065%。这些区间已经反复用于研究且重叠；门控是在看到前一固定融合失败后另行登记的探索，**不属于独立盲测**。隐藏测试成绩和班级名次未知，平均误差降幅不是官方综合分。本轮接近但尚未达到再降1%的进取目标。
 
-## 最新研究：t0、Sundial 与 LSTM 泛化对照
+## 最新研究：新专家、分布解码与纯 LSTM 增强
+
+本轮测试 Time-MoE 两个规模共8个专家、Sundial两类风险解码、有界负系数校正，以及36个纯LSTM增强候选。四条融合分支各含48项拟合与6项匹配校准控制。**均未达到升级门槛，默认推荐不变。**
+
+接受四项平均指标改善，并允许第五项有限退步。Sundial首个校正候选开发阶段改善0.331377%，六折仅改善0.026448%，只有2项指标和3/6区间变好；没有依据开发收益升级。纯LSTM最佳增强仍比既有最佳纯组合差0.786893%；部分增强优于匹配控制，但未超过最佳模型。
+
+- [本轮结果、原因与复现](competition/distribution_20261018/README.md)
+- [已执行教学Notebook](competition/distribution_20261018/output/jupyter-notebook/distribution-review.ipynb)
+- [精确汇总与独立审计](competition/distribution_20261018/round_summary.json)
+- [本轮研究资源Release](https://github.com/Alert886/Aie1903-competition/releases/tag/competition-distribution-20261018)
+
+新资源仅在可选history中；失败候选CSV不会替换默认CSV。相对固定目标再降1%尚未实现。默认latest约58MB及CPU回放命令不变。
+
+## 上一批研究：t0、Sundial 与 LSTM 泛化对照
 
 接受至少四项平均指标改善、整体平均误差下降、多数区间改善，第五项允许有限退步。新一轮完成 t0-gamma 的30项拟合与控制、Sundial的54项拟合与控制，以及18个LSTM受限参数续训候选，**均未通过开发筛选，默认预测不变**。没有运行这些失败候选的后续区间，也没有生成新提交。
 

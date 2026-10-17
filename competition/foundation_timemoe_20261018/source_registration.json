@@ -1,0 +1,32 @@
+{
+  "created_unix": 1792275354.7483404,
+  "protocol_sha256": "88915bc45ca5e6bb8e54864946a07b486bae405025e843e4c174cd1bebfa538a",
+  "download_receipt_sha256": "6a4c70fb3ce7dd95b1b66f9c4671034dac1430963545d700b9b72fef9b34b694",
+  "pre_inference_audit_sha256": "81b310cb0f4349fb0d30b474f56a9208152261b9df9aa46b0c68f806393a4d71",
+  "layout_amendment_sha256": "3a2300c36ab9e5bfcfe0bd124dca3353b2ec9818513693467b39bdd3a45a58df",
+  "source_sha256": {
+    "foundation_timemoe_20261018/register.py": "adb06ad0a318bce45c09a532683c1077afcfe4d0bbdbbc94896ed8b609735067",
+    "foundation_timemoe_20261018/research_sources.py": "a8c796fb4e0ee9dc779b50c2cfeeda26d1c75ad489be5ecf28e538765e9110a6",
+    "foundation_timemoe_20261018/download_public.py": "5eff6c15cd33936f3216ec7df82825a240af95c021b22c7136f7889ebd639f7f",
+    "foundation_timemoe_20261018/run_timemoe.py": "ff6b18a64d016814e00d3db6f496653a922b63f18ec8d6e05ebccaf81c8c5ac8",
+    "foundation_timemoe_20261018/fit_timemoe.py": "3372d2fc9e7cda868827e620670bb5d64e94a77ff64bc12e9f24250d507e978b",
+    "foundation_timemoe_20261018/cpu_checks.py": "dc1e240d0998c50c171b6cb2b28bed2ed68eadb1b4751d62061ceeab4dc1e288",
+    "foundation_timemoe_20261018/register_sources.py": "03178d2918a9c5261b3ee936682cb6a2d90cb028025fe5cfffd1aef6fdb03274",
+    "innovation_20261018/common.py": "ff1624e72a86e5518dff5c1a906b3ff10b313285e86b45e8fbe850310038d9b2",
+    "lstm_scratch/lstm_lab/core.py": "ae9cb7afa88ddec1b4a6e96a897c4a314aa84e54237650e63e99656eac212969",
+    "branch_transfer_20261018/branch.py": "b430505bf9f1c1aadd82722c59d96c4aeab9abbb51ab949909c6e882a8e6d6c9",
+    "foundation_gate_20261018/runs/frozen.json": "7db68650769025922077d959f45017b8415e3e5ab9b81f5402b6e54d2ba9989b"
+  },
+  "development_input_sha256": {
+    "accuracy_seed_next/runs/objective_blend/equal_average/720.npy": "1c71005b2d921f77c5f5f246b12cf55ee1f3d043f3ff0caba44418df47807dde",
+    "accuracy_seed_next/runs/objective_blend/equal_average/864.npy": "9d52b696e1e98857824dbd706e41e87cfe537d87e51136b1937a6faca3b8becb",
+    "accuracy_seed_next/runs/objective_blend/equal_average/1008.npy": "642c393dcd0d2e3b5eaa40956289511c7f3c62e45c13bd2471f30e5dbd06cdbe",
+    "foundation_gate_20261018/runs/final/load1000000_all_exclude_M6/720.npy": "5a13d527284cecbdea5b14ee111a36252bd587f7d19e26adc5da3c8de0468e27",
+    "foundation_gate_20261018/runs/final/load1000000_all_exclude_M6/864.npy": "e9b940eb12d2b490cb6fba676b47d78cb2047c220613a2947e20ec7c3366938e",
+    "foundation_gate_20261018/runs/final/load1000000_all_exclude_M6/1008.npy": "219feee368160f8991eef6a83722f06d18df20a96c9bc6212db0ca29ec94458c"
+  },
+  "custom_code_review": "Pinned three Python modules per model identical across sizes; only torch/transformers/math/warnings/typing and local relative imports. Optional flash-attn path is disabled; eager attention selected. MoE top2/8 expert index_add_; strict deterministic remains enabled. Generation returns context+289 with heads64/32/8/1, never future truth. No file/network/exec calls in inference custom code.",
+  "environment_reused_read_only": true,
+  "all_new_source_compiled": true,
+  "CONF_not_read": true
+}
