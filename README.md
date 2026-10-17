@@ -14,7 +14,20 @@
 
 DEV三折改善1.110182%，冻结后另外三折改善0.631065%。这些区间已经反复用于研究且重叠；门控是在看到前一固定融合失败后另行登记的探索，**不属于独立盲测**。隐藏测试成绩和班级名次未知，平均误差降幅不是官方综合分。本轮接近但尚未达到再降1%的进取目标。
 
-## 队友先看
+## 本次新增研究：稳定融合保留，纯模型组合有小幅进步
+
+后续有限试验已完成：区间宽度门控、纯LSTM重建预训练、纯分支增量迁移、分位数决策以及Toto2.5B规模对照。**默认推荐仍是上面的0.870623%方案。** 另有相对原目标下降0.985365%的研究候选，但相对当前发布版仅两项指标改善，未达到四项改善要求；没有把它四舍五入称为达到1%。
+
+纯LSTM内部75/25组合相对旧pure9改善 **0.275877%**，四项均值改善、4/6区间改善；MAPE均值退步0.192489%。它仍比当前强融合差6.12637%，所以只保留为纯模型支路候选。新遮挡重建训练未胜过旧pure9；Toto2.5B也未通过DEV筛选。所有失败结果均保留，没有修改旧冻结目录或自动提交比赛。
+
+- [本次报告与复现说明](competition/refinement_20261018/README.md)
+- [本次已执行分析Notebook](competition/refinement_20261018/output/jupyter-notebook/refinement-review.ipynb)
+- [纯LSTM候选及训练说明](competition/lstm_refine_20261018/README.md)
+- [本次增量研究资源Release](https://github.com/Alert886/Aie1903-competition/releases/tag/competition-refinement-20261018)
+
+恢复history资源后，可运行 `python competition/refinement_20261018/build_report.py` 查看本次完整结果。最新默认CSV的下载与回放命令不变。
+
+## 队友先看当前推荐
 
 1. [最新模型说明与精确配方](competition/foundation_gate_20261018/README.md)
 2. [最新候选CSV（含timestamp，尚未提交）](competition/foundation_gate_20261018/runs/final/load1000000_all_exclude_M6/candidate_official.csv)

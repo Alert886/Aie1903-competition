@@ -1,0 +1,104 @@
+{
+  "registered": {
+    "source": "70433540b45c1a85f294bd5d1073c3dcbf42a0e8988335b3736c25efda354789",
+    "protocol": "d6ef74d70a1435bdcf02e6d4e9c3d247d6bc367a25b97510b2b3d781a7bed1a8",
+    "core": "ae9cb7afa88ddec1b4a6e96a897c4a314aa84e54237650e63e99656eac212969"
+  },
+  "development_only": true,
+  "candidates": [
+    {
+      "id": "head09_alpha0p25",
+      "recipe": {
+        "lstm_accuracy_next/runs/final/ensemble/equal_average": 0.75,
+        "lstm_shapelevel_next/runs/final/candidate0/equal_average": 0.25
+      },
+      "mean_ratio": 0.9959087871741131,
+      "mean_gain_percent": 0.40912128258868696,
+      "mean_metric_gain_percent": {
+        "MAE": 0.25940871716096936,
+        "RMSE": 0.5064557071695064,
+        "MAPE": 0.1647931366393185,
+        "M3": 1.0063222522403326,
+        "M6": 0.1086265997332192
+      },
+      "improved_metrics": 5,
+      "winning_windows": 2,
+      "worst_metric_regression_percent": 0.6635994126647615,
+      "ratios": [
+        [
+          0.9982888629853988,
+          0.9849664663849397,
+          0.9973614499601904,
+          0.9901193860236427,
+          0.999361071947807
+        ],
+        [
+          1.0006457989170334,
+          1.0066359941266476,
+          1.00279517870147,
+          0.9924763767596055,
+          0.9996355911038619
+        ],
+        [
+          0.9932830765827387,
+          0.9932038682733273,
+          0.9948995772391603,
+          0.9872145696495419,
+          0.9977445389563346
+        ]
+      ]
+    },
+    {
+      "id": "head09_alpha0p1",
+      "recipe": {
+        "lstm_accuracy_next/runs/final/ensemble/equal_average": 0.9,
+        "lstm_shapelevel_next/runs/final/candidate0/equal_average": 0.1
+      },
+      "mean_ratio": 0.9978751210173029,
+      "mean_gain_percent": 0.2124878982697087,
+      "mean_metric_gain_percent": {
+        "MAE": 0.14936568800215655,
+        "RMSE": 0.23949251285072526,
+        "MAPE": 0.1399752393984932,
+        "M3": 0.45102765548588053,
+        "M6": 0.0825783956113324
+      },
+      "improved_metrics": 5,
+      "winning_windows": 3,
+      "worst_metric_regression_percent": 0.23521552394012435,
+      "ratios": [
+        [
+          0.9986815860002564,
+          0.9934808956205169,
+          0.9980781526042923,
+          0.9954274311345752,
+          0.9992810687946082
+        ],
+        [
+          0.9999151434903846,
+          1.0023521552394012,
+          1.0003052363816585,
+          0.996578649743266,
+          0.9995491963151787
+        ],
+        [
+          0.9969222998692943,
+          0.9969821737545603,
+          0.9974173538320944,
+          0.9944630894575822,
+          0.9986923830218731
+        ]
+      ]
+    }
+  ],
+  "ranking": [
+    "head09_alpha0p25",
+    "head09_alpha0p1",
+    "three_mean_heads_l2_0.03",
+    "head03_alpha0p1",
+    "head10_alpha0p25",
+    "three_mean_heads_l2_0.0",
+    "head10_alpha0p1",
+    "head00_alpha0p1"
+  ]
+}

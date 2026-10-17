@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/ai/aiaiai/aie1903-next-20261013/lstm_refine_20261018/reconstruction.py", line 234, in <module>
+    with Ledger():verify(a.device)
+                  ^^^^^^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/lstm_refine_20261018/reconstruction.py", line 209, in verify
+    opt.zero_grad();v,_,_=model.reconstruct(b,mask);v.backward();nn.utils.clip_grad_norm_(model.parameters(),1.);opt.step()
+                                                    ^^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/.venv/lib/python3.12/site-packages/torch/_tensor.py", line 631, in backward
+    torch.autograd.backward(
+  File "/ai/aiaiai/aie1903-next-20261013/.venv/lib/python3.12/site-packages/torch/autograd/__init__.py", line 381, in backward
+    _engine_run_backward(
+  File "/ai/aiaiai/aie1903-next-20261013/.venv/lib/python3.12/site-packages/torch/autograd/graph.py", line 869, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: cudnn RNN backward can only be called in training mode

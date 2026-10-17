@@ -1,0 +1,102 @@
+{
+  "status": "research_retained_default_unchanged",
+  "one_percent_target_met": false,
+  "published_default_changed": false,
+  "reason": "Both frozen candidates improve all five metric means relative to original target, but only two relative to published gate; retain tradeoffs without default promotion.",
+  "candidates": [
+    {
+      "name": "uniform_exclude_RMSE",
+      "target_all": {
+        "mean_gain_percent": 0.9853648644372437,
+        "metric_gain_percent": {
+          "MAE": 0.5384762910851548,
+          "RMSE": 0.0723901900897439,
+          "MAPE": 2.2891810216917996,
+          "M3": 1.6777231931534797,
+          "M6": 0.3490536261660515
+        },
+        "metric_wins": 5,
+        "fold_wins": 5,
+        "worst_single_deterioration_percent": 2.0000000000000018,
+        "ratio_tolerance": 1e-08,
+        "eligible": true,
+        "preferred": true
+      },
+      "published_all": {
+        "mean_gain_percent": 0.11929268057428999,
+        "metric_gain_percent": {
+          "MAE": -0.11535415318213449,
+          "RMSE": -0.23847148211872948,
+          "MAPE": 0.8795838205704509,
+          "M3": 0.4279503145014907,
+          "M6": -0.3572450968996721
+        },
+        "metric_wins": 2,
+        "fold_wins": 5,
+        "worst_single_deterioration_percent": 0.46964616509839185,
+        "ratio_tolerance": 1e-08,
+        "eligible": false,
+        "preferred": false
+      },
+      "official_csv": {
+        "path": "fusion_refine_20261018/runs/final/uniform_exclude_RMSE/candidate_official.csv",
+        "sha256": "5688cc19d1b4666f65333a1b1cce5980acb55f90a4fe8373347b1739d85653b5",
+        "shape": [
+          289,
+          218
+        ],
+        "float_format": "%.10f"
+      }
+    },
+    {
+      "name": "precision_exclude_RMSE",
+      "target_all": {
+        "mean_gain_percent": 0.9457001760243111,
+        "metric_gain_percent": {
+          "MAE": 0.48853704315724444,
+          "RMSE": 0.04853846970928055,
+          "MAPE": 2.2702944554196414,
+          "M3": 1.6089299151687109,
+          "M6": 0.31220099666668943
+        },
+        "metric_wins": 5,
+        "fold_wins": 6,
+        "worst_single_deterioration_percent": 1.875802663215076,
+        "ratio_tolerance": 1e-08,
+        "eligible": true,
+        "preferred": true
+      },
+      "published_all": {
+        "mean_gain_percent": 0.07864650850522015,
+        "metric_gain_percent": {
+          "MAE": -0.1658453705968066,
+          "RMSE": -0.26366614133335187,
+          "MAPE": 0.8590253530811665,
+          "M3": 0.358149679289832,
+          "M6": -0.39443097791478365
+        },
+        "metric_wins": 2,
+        "fold_wins": 5,
+        "worst_single_deterioration_percent": 0.4925861992059799,
+        "ratio_tolerance": 1e-08,
+        "eligible": false,
+        "preferred": false
+      },
+      "official_csv": {
+        "path": "fusion_refine_20261018/runs/final/precision_exclude_RMSE/candidate_official.csv",
+        "sha256": "370ca33575797e92ed4972450467ae8ebd1eb2a051d468e386f9b6ae0eee7474",
+        "shape": [
+          289,
+          218
+        ],
+        "float_format": "%.10f"
+      }
+    }
+  ],
+  "protocol_sha256": "5aa1838afbb5e53d94a65392b379c76098bbead3d485c5d05964690fdfda8e59",
+  "frozen_sha256": "e54bc4851951bccea00325daa72464dff4d75bde8cecc6e8479ebe66a60effaa",
+  "audit_sha256": "64e4a2d31959468c5abd0e0011a5cc3fcaaa4834e17bdfb3b0d3905d8a38e83c",
+  "post_confirmation_exploration": true,
+  "independent_blind_validation": false,
+  "no_further_CONF_tuning": true
+}
