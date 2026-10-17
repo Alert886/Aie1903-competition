@@ -1,0 +1,779 @@
+{
+  "info": {
+    "author": "The Forecasting Company",
+    "author_email": null,
+    "bugtrack_url": null,
+    "classifiers": [
+      "Development Status :: 4 - Beta",
+      "Intended Audience :: Science/Research",
+      "License :: OSI Approved :: Apache Software License",
+      "Operating System :: MacOS",
+      "Operating System :: POSIX :: Linux",
+      "Programming Language :: Python :: 3",
+      "Programming Language :: Python :: 3.10",
+      "Programming Language :: Python :: 3.11",
+      "Programming Language :: Python :: 3.12",
+      "Programming Language :: Python :: 3.13",
+      "Programming Language :: Python :: 3.14",
+      "Topic :: Scientific/Engineering :: Artificial Intelligence",
+      "Typing :: Typed"
+    ],
+    "description": "<p align=\"center\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://www.theforecastingcompany.com/logo/logo_horizontal_dark.png\" />\n    <img src=\"https://www.theforecastingcompany.com/logo/logo_horizontal_light.png\" alt=\"The Forecasting Company\" width=\"280\" />\n  </picture>\n</p>\n\n---\n\n<p align=\"center\">\n  <a href=\"https://arxiv.org/abs/2609.24559\"><img src=\"https://img.shields.io/static/v1?label=t0-Report&amp;message=2609.24559&amp;color=B31B1B&amp;logo=arXiv\" alt=\"t0 report on arXiv: 2609.24559\" /></a>\n  <a href=\"https://huggingface.co/collections/theforecastingcompany/t0-model-family\"><img src=\"https://img.shields.io/badge/%F0%9F%A4%97%20HF-Collection-FFD21E\" alt=\"Hugging Face t0 model collection\" /></a>\n  <a href=\"https://colab.research.google.com/github/theforecastingcompany/tfc-t0/blob/main/notebooks/01_inference_quickstart.ipynb\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open inference quickstart in Colab\" /></a>\n  <a href=\"https://pypi.org/project/tfc-t0/\"><img src=\"https://img.shields.io/pypi/v/tfc-t0\" alt=\"PyPI\" /></a>\n  <a href=\"https://pypi.org/project/tfc-t0/\"><img src=\"https://img.shields.io/badge/python-3.10%2B-blue\" alt=\"Python 3.10+\" /></a>\n  <a href=\"https://github.com/theforecastingcompany/tfc-t0/blob/main/LICENSE\"><img src=\"https://img.shields.io/pypi/l/tfc-t0\" alt=\"License\" /></a>\n</p>\n\nThis repository contains the code to run `t0`, an open-weights time-series forecasting foundation model from [The Forecasting Company](https://theforecastingcompany.com/) that produces probabilistic forecasts using historical and known-future covariates.\n\n## Contents\n\n- [Forecasting](#-forecasting)\n- [Quickstart](#-quickstart)\n  - [Forecasting with covariates](#forecasting-with-covariates)\n  - [Batched inference](#batched-inference)\n  - [Converting your data to TimeSeries](#converting-your-data-to-timeseries)\n- [Choose how to run t0 models](#choose-how-to-run-t0-models)\n- [MLX runtime (Apple silicon)](#mlx-runtime-apple-silicon)\n- [Architecture](#️-architecture)\n  - [Lineage](#-lineage)\n- [Citation](#-citation)\n- [License](#️-license)\n\n## 📈 Forecasting\n\n![t0 forecasting French national electricity demand in Retrocast](https://raw.githubusercontent.com/theforecastingcompany/tfc-t0/main/assets/enedis_with_holidays.webp)\n\n_`t0` forecasting French national electricity demand in Retrocast. Data:\n[Enedis open data](https://data.enedis.fr/)._\n\n`t0` can use past and known-future covariates to improve its forecasts:\n\n| Without covariates                                                                                                                   | With covariates                                                                                                                |\n| ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |\n| ![t0 forecast without covariates](https://raw.githubusercontent.com/theforecastingcompany/tfc-t0/main/assets/medicam_without_cov.webp) | ![t0 forecast with covariates](https://raw.githubusercontent.com/theforecastingcompany/tfc-t0/main/assets/medicam_with_cov.webp) |\n\n_Data: [Medic'AM](https://www.assurance-maladie.ameli.fr/etudes-et-donnees/medicaments-classe-atc-medicam),\nmonthly drug reimbursements from the French national health insurance._\n\nFor a complete worked example, the\n[European day-ahead electricity prices notebook](https://github.com/theforecastingcompany/tfc-t0/blob/main/notebooks/03_electricity_day_ahead_prices.ipynb)\nforecasts hourly prices in four bidding zones with load, renewable, holiday\nand weather covariates, and backtests the result.\n[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/theforecastingcompany/tfc-t0/blob/main/notebooks/03_electricity_day_ahead_prices.ipynb)\n\n## 🚀 Quickstart\n\n```bash\npip install \"tfc-t0[torch]>=0.6.0\"\n```\n\n`t0-gamma` declares the conventions it was trained under in `config.json`:\nits rotary position-scale layout (`xpos_scale_layout`) and how cells without an\nobservation are scaled (`scaler_zero_no_value`). Releases before 0.6.0 do not\nread those fields: they load these weights without error and run them under\nother conventions, which silently degrades the forecast. Pin the floor.\n\nThe simplest path is a univariate forecast through `predict`:\n\n```python\nimport torch\nfrom t0 import T0Forecaster\n\nmodel = T0Forecaster.from_pretrained(\"theforecastingcompany/t0-gamma\").eval()\n\ncontext = torch.randn(4, 512)  # 4 series, 512 past timesteps\nout = model.predict(context, horizon=64, quantile_levels=[0.1, 0.5, 0.9])\nout.quantiles  # (4, 64, 3)\nout.median     # (4, 64)\n```\n\n`predict` accepts `numpy` arrays. 1-D contexts are auto-promoted to a\nsingle-row batch. NaN in the context is read as a missing observation. To\nsay that some cells are padding instead, pass a `mask`. See\n[batched inference](#batched-inference).\n\n`t0-alpha`, `t0-beta` and `t0-gamma` are public and download without authentication.\n\n### Recommended inference settings\n\nFour optional `predict` settings produce `t0-gamma`'s published scores. Each\nuses only the series' own history:\n\n- `trim_leading_missing`: ignore missing values before the first observation;\n- `symmetric_averaging`: average the forecast with the mirrored forecast of the negated\n  series (two forward passes; skipped when the history's minimum is exactly zero);\n- `clip_nonnegative`: clip at zero when the history is non-negative;\n- `snap_integers`: round when the history is integer-valued.\n\n```python\nout = model.predict(\n    context,\n    horizon=64,\n    quantile_levels=[0.1, 0.5, 0.9],\n    trim_leading_missing=True,\n    symmetric_averaging=True,\n    clip_nonnegative=True,\n    snap_integers=True,\n)\n```\n\n### Forecasting with covariates\n\nAnything you know over the **past** goes in `context` — alongside the\ntarget, extra variates attend to it and are forecast together. Anything\nyou know over the **future** (calendar features, planned promotions,\nweather forecasts) goes in `future_covariates`, shaped\n`[B, F, context + horizon]`. The model conditions on it but does not\nforecast it.\n\n```python\nimport torch\nfrom t0 import T0Forecaster\n\nmodel = T0Forecaster.from_pretrained(\"theforecastingcompany/t0-gamma\").eval()\n\ncontext = torch.randn(2, 512)                    # 2 series, 512 past timesteps\nfuture_covariates = torch.randn(2, 3, 512 + 64)  # 3 covariates known over context + horizon\n\nout = model.predict(\n    context,\n    horizon=64,\n    quantile_levels=[0.1, 0.5, 0.9],\n    future_covariates=future_covariates,\n)\nout.quantiles  # (2, 64, 3)\nout.median     # (2, 64)\n```\n\n### Batched inference\n\n```python\nimport numpy as np\nfrom t0 import T0Forecaster, batch_series\n\nmodel = T0Forecaster.from_pretrained(\"theforecastingcompany/t0-gamma\").eval()\n\ndaily = np.random.randn(180)    # one series, 180 past timesteps\nstore = np.random.randn(2, 96)  # one series of 2 variates, 96 past timesteps\nhourly = np.random.randn(1024)  # one series, 1024 past timesteps\n\ncontext, mask, group_ids = batch_series([daily, store, hourly])\ncontext.shape  # (4, 1024) — variates stacked, right-aligned to the longest\ngroup_ids      # [0, 1, 1, 2] — `store`'s two variates are forecast jointly\n\nout = model.predict(\n    context,\n    horizon=24,\n    quantile_levels=[0.1, 0.5, 0.9],\n    mask=mask,\n    group_ids=group_ids,\n)\nout.quantiles  # (4, 24, 3)\nout.median[0]  # the 24-step median forecast for `daily`\n```\n\nIntegrations that prepare complete T0 inputs, including known-future\ncovariates, can batch the native representation directly:\n\n```python\nfrom t0 import TimeSeries\n\nfirst = TimeSeries.from_array(context_1, future_covariates_1)\nsecond = TimeSeries.from_array(context_2, future_covariates_2)\nbatch = TimeSeries.batch([first, second])\n\nout = model.predict(\n    batch,\n    horizon=64,\n    context_length=max(context_1.shape[-1], context_2.shape[-1]),\n)\n```\n\nHere each context includes its batch axis, for example `[1, V, T]`, and each\nknown-future input is `[1, F, T + horizon]`. The output is ordered by the\nflattened target rows in `batch`.\n\n### Converting your data to `TimeSeries`\n\n`TimeSeries` is the model's native input. It holds target rows, known-future\ncovariate rows, a mask and group ids, all on one width. `predict` builds one for\nyou from a raw array. You only need to construct one yourself to batch inputs of\ndifferent widths, or to call `forward` directly.\n\n```python\nfrom t0 import TimeSeries\n\n# context only, with `horizon` marking the region to predict\nmodel_input = TimeSeries.from_array(context, horizon=24)          # context: [B, V, T]\n\n# with known-future covariates, whose width sets the horizon\nmodel_input = TimeSeries.from_array(context, future_covariates)   # covariates: [B, F, T + 24]\n\nout = model.predict(model_input, horizon=24, quantile_levels=[0.1, 0.5, 0.9])\n```\n\n`predict` infers `context_length` from where the forecast region starts. Pass it\nexplicitly when batching series of different widths. `forward` takes the same\n`TimeSeries` and runs a single differentiable pass over it, with no rollout. That\nis the entry point for fine-tuning.\n\n**For efficient inference at scale, look at\n[Retrocast](https://app.retrocast.com/).**\n\n## Choose how to run `t0` models\n\n**Model family:** [`t0-gamma` (PyTorch/MLX)](https://huggingface.co/theforecastingcompany/t0-gamma) · [`t0-beta`](https://huggingface.co/theforecastingcompany/t0-beta) · [`t0-alpha`](https://huggingface.co/theforecastingcompany/t0-alpha) · [Collection](https://huggingface.co/collections/theforecastingcompany/t0-model-family)\n\nThe `tfc-t0` package provides PyTorch and MLX runtimes as separate extras.\nONNX artifacts and our managed API cover other deployment targets:\n\n| Use case | Install or open |\n| --- | --- |\n| Local inference with PyTorch | `pip install \"tfc-t0[torch]>=0.6.0\"` |\n| Local inference on Apple silicon with MLX | `pip install \"tfc-t0[mlx]>=0.6.0\"` |\n| Accelerator-oriented local and edge inference with ONNX FP16 | [`t0-alpha-onnx-fp16`](https://huggingface.co/theforecastingcompany/t0-alpha-onnx-fp16) |\n| CPU and in-browser inference with ONNX INT8 | [`t0-alpha-onnx-int8`](https://huggingface.co/theforecastingcompany/t0-alpha-onnx-int8) |\n| Managed inference without local weights | [The Forecasting Company API](https://docs.retrocast.com/documentation#available-models) |\n\nThe ONNX artifacts are built from `t0-alpha`; there is no `t0-beta` or\n`t0-gamma` ONNX export yet.\n\nYou can also use `t0` on [Retrocast](https://app.retrocast.com/) to forecast on your own data and compare open-weight models.\n\n## MLX runtime (Apple silicon)\n\n`t0.mlx` is a first-party, inference-only runtime built on\n[MLX](https://github.com/ml-explore/mlx). It needs Apple silicon, macOS 14 or\nnewer, and a native arm64 Python 3.10 or newer, and it does not install\nPyTorch:\n\n```bash\npip install \"tfc-t0[mlx]>=0.6.0\"\n```\n\nIt loads the same checkpoints as the PyTorch runtime. MLX uses the Apple GPU\nautomatically; there is no device selection or `.to(\"mps\")` step. `predict`\ntakes NumPy or MLX arrays:\n\n```python\nimport numpy as np\nfrom t0.mlx import T0Forecaster\n\nmodel = T0Forecaster.from_pretrained(\"theforecastingcompany/t0-alpha\").eval()\n\ncontext = np.random.randn(4, 512).astype(np.float32)  # 4 series, 512 past timesteps\nout = model.predict(context, horizon=64, quantile_levels=[0.1, 0.5, 0.9])\nout.quantiles.shape  # (4, 64, 3)\nout.median.shape     # (4, 64)\n```\n\n## 🏗️ Architecture\n\n`t0` is a decoder-style patch transformer that alternates time and\ncovariate attention layers. It decodes multiple horizons in parallel — up\nto 1024 timesteps in one forward pass — and falls back on autoregressive\nrollout for longer horizons. Quantile levels between the trained ones are\ninterpolated, and levels beyond them extrapolated on exponential tails.\n\n|                 | `t0-gamma`                   | `t0-beta`                    | `t0-alpha`                |\n| --------------- | ---------------------------- | ---------------------------- | ------------------------- |\n| Parameters      | ~256M                        | ~256M                        | ~102M                     |\n| Layers          | 24                           | 24                           | 24                        |\n| Embedding dim   | 1024                         | 1024                         | 512                       |\n| Feedforward dim | 2048                         | 2048                         | 2048                      |\n| Attention heads | 8                            | 8                            | 8                         |\n| Patch size      | 32                           | 32                           | 32                        |\n| Quantile levels | 21, from 0.01 to 0.99        | 21, from 0.01 to 0.99        | 0.1, 0.25, 0.5, 0.75, 0.9 |\n| `T0Config`      | from its `config.json`       | `T0Config.large()`           | `T0Config.medium()`       |\n\n### 🧬 Lineage\n\n`t0` builds on ideas — and in places, code — from open-source forecasting\nmodels. We gratefully acknowledge:\n\n- **Toto** by Datadog ([repo](https://github.com/DataDog/toto)) &\n  **Chronos-2** by Amazon\n  ([repo](https://github.com/amazon-science/chronos-forecasting)) —\n  factorizing attention in the time and variates dimension.\n- **TiRex** by NXAI\n  ([repo](https://github.com/NX-AI/tirex)) — contiguous patch masking.\n- **rotary-embedding-torch** by Phil Wang\n  ([repo](https://github.com/lucidrains/rotary-embedding-torch)) — rotary\n  position embeddings, used by the PyTorch runtime and followed by the MLX\n  one.\n\nCode-level attributions are listed in [`NOTICE`](NOTICE), under their\nrespective open-source licenses.\n\n## 📚 Citation\n\nIf our model is useful, please cite our [paper](https://arxiv.org/abs/2609.24559) and star our repo!\n\n```bibtex\n@article{meyer2026t0,\n  title   = {$t_0$: A Time-Series Foundation Model for Forecasting with Context},\n  author  = {Meyer, Lucas and Sole, Claudio and Xiang, Huikan and Li, Nicolas and Franceschino, Lucas and Quera-Bofarull, Arnau and Scholl, Maarten P. and Fainberg, Joachim and N{\\'e}giar, Geoffrey},\n  journal = {arXiv preprint arXiv:2609.24559},\n  year    = {2026},\n  url     = {https://arxiv.org/abs/2609.24559},\n}\n```\n\n## ⚖️ License\n\nApache-2.0 — see [LICENSE](LICENSE) and [NOTICE](NOTICE).\n",
+    "description_content_type": "text/markdown",
+    "docs_url": null,
+    "download_url": null,
+    "downloads": {
+      "last_day": -1,
+      "last_month": -1,
+      "last_week": -1
+    },
+    "dynamic": null,
+    "home_page": null,
+    "keywords": "forecasting, foundation-model, huggingface, probabilistic-forecasting, time-series, transformer",
+    "license": "Apache-2.0",
+    "license_expression": null,
+    "license_files": [
+      "LICENSE",
+      "NOTICE"
+    ],
+    "maintainer": null,
+    "maintainer_email": null,
+    "name": "tfc-t0",
+    "package_url": "https://pypi.org/project/tfc-t0/",
+    "platform": null,
+    "project_url": "https://pypi.org/project/tfc-t0/",
+    "project_urls": {
+      "Changelog": "https://github.com/theforecastingcompany/tfc-t0/blob/main/CHANGELOG.md",
+      "Documentation": "https://huggingface.co/theforecastingcompany/t0-beta",
+      "Homepage": "https://huggingface.co/theforecastingcompany/t0-beta",
+      "Issues": "https://github.com/theforecastingcompany/tfc-t0/issues",
+      "Source": "https://github.com/theforecastingcompany/tfc-t0"
+    },
+    "provides_extra": [
+      "evaluation",
+      "mlx",
+      "notebooks",
+      "plot",
+      "torch"
+    ],
+    "release_url": "https://pypi.org/project/tfc-t0/0.6.0/",
+    "requires_dist": [
+      "huggingface-hub>=1",
+      "jaxtyping>=0.2.24",
+      "numpy>=1.26",
+      "typing-extensions>=4; python_version < \"3.11\"",
+      "einops>=0.7; extra == \"evaluation\"",
+      "gluonts>=0.15; extra == \"evaluation\"",
+      "rotary-embedding-torch>=0.8; extra == \"evaluation\"",
+      "safetensors>=0.4; extra == \"evaluation\"",
+      "torch>=2.4; extra == \"evaluation\"",
+      "tqdm>=4.66; extra == \"evaluation\"",
+      "mlx>=0.32.2; (sys_platform == \"darwin\" and platform_machine == \"arm64\") and extra == \"mlx\"",
+      "accelerate>=0.30; extra == \"notebooks\"",
+      "einops>=0.7; extra == \"notebooks\"",
+      "holidays>=0.40; extra == \"notebooks\"",
+      "ipykernel>=6.29; extra == \"notebooks\"",
+      "jupyterlab>=4; extra == \"notebooks\"",
+      "matplotlib>=3.8; extra == \"notebooks\"",
+      "pandas>=2; extra == \"notebooks\"",
+      "peft>=0.11; extra == \"notebooks\"",
+      "pyarrow>=14; extra == \"notebooks\"",
+      "requests>=2.31; extra == \"notebooks\"",
+      "rotary-embedding-torch>=0.8; extra == \"notebooks\"",
+      "safetensors>=0.4; extra == \"notebooks\"",
+      "scipy>=1.11; extra == \"notebooks\"",
+      "torch>=2.4; extra == \"notebooks\"",
+      "tqdm>=4.66; extra == \"notebooks\"",
+      "matplotlib>=3.8; extra == \"plot\"",
+      "einops>=0.7; extra == \"torch\"",
+      "rotary-embedding-torch>=0.8; extra == \"torch\"",
+      "safetensors>=0.4; extra == \"torch\"",
+      "torch>=2.4; extra == \"torch\""
+    ],
+    "requires_python": ">=3.10",
+    "summary": "Open-weights time-series forecasting foundation model from The Forecasting Company",
+    "version": "0.6.0",
+    "yanked": false,
+    "yanked_reason": null
+  },
+  "last_serial": 42172211,
+  "ownership": {
+    "organization": "tfc",
+    "roles": []
+  },
+  "releases": {
+    "0.1.0": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "3d30c9854111952e86e8da46766e3c4ca494bd8df3134536b0c29c5115334d1e"
+        },
+        "digests": {
+          "blake2b_256": "94cda7b83d206b6a63efae8267ba6ab427b919574d8d9f883e5469432a177637",
+          "md5": "f3bb6cdeb6bdb700dab25b00adcc18d6",
+          "sha256": "c1c8befeea5de5dc5454fcde230a9f1081c64475bccba80cc43c37b0d0d0901e"
+        },
+        "downloads": -1,
+        "filename": "tfc_t0-0.1.0-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "f3bb6cdeb6bdb700dab25b00adcc18d6",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.14,>=3.11",
+        "size": 43761,
+        "upload_time": "2026-06-10T00:02:40",
+        "upload_time_iso_8601": "2026-06-10T00:02:40.743938Z",
+        "url": "https://files.pythonhosted.org/packages/94/cd/a7b83d206b6a63efae8267ba6ab427b919574d8d9f883e5469432a177637/tfc_t0-0.1.0-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "551edd085b8661afe53f2efceb6cc5152f4d9bae6814839e9c793df0f937a3f3",
+          "md5": "bd0b47d0d5089040694c2b1c5ee3562e",
+          "sha256": "e54f79e6db996714811d3b3157dcd04bbc46122b5d3f345a8a2bdae16df4bc39"
+        },
+        "downloads": -1,
+        "filename": "tfc_t0-0.1.0.tar.gz",
+        "has_sig": false,
+        "md5_digest": "bd0b47d0d5089040694c2b1c5ee3562e",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.14,>=3.11",
+        "size": 33512,
+        "upload_time": "2026-06-10T00:02:42",
+        "upload_time_iso_8601": "2026-06-10T00:02:42.274406Z",
+        "url": "https://files.pythonhosted.org/packages/55/1e/dd085b8661afe53f2efceb6cc5152f4d9bae6814839e9c793df0f937a3f3/tfc_t0-0.1.0.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.1": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "1a2bcac006234420cc5af116262dbba2f759b779464427971b4e1d950443ae54"
+        },
+        "digests": {
+          "blake2b_256": "eff38515bed3e6d3184b49fe813d64d5aee754c73ab23603fa0e95a6d557c357",
+          "md5": "e51d50097a1922219761649b8d7d795e",
+          "sha256": "efe358ef2612d01bb7ea5ca0f4065c11ffb8a6e09dcc379d730a7aab5898ffbf"
+        },
+        "downloads": -1,
+        "filename": "tfc_t0-0.1.1-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "e51d50097a1922219761649b8d7d795e",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.14,>=3.11",
+        "size": 43879,
+        "upload_time": "2026-06-12T06:40:23",
+        "upload_time_iso_8601": "2026-06-12T06:40:23.858911Z",
+        "url": "https://files.pythonhosted.org/packages/ef/f3/8515bed3e6d3184b49fe813d64d5aee754c73ab23603fa0e95a6d557c357/tfc_t0-0.1.1-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "a503c9f924b7a2f1f02d249fb9bf9787704fa47badf5491a8a626b6fde07cdd0",
+          "md5": "c951942b91da600d5844a5c876c41293",
+          "sha256": "95e96b31cf63024eaa3298c34c1ab411f0ea4a1ed96d04ae8483ddd9e704373e"
+        },
+        "downloads": -1,
+        "filename": "tfc_t0-0.1.1.tar.gz",
+        "has_sig": false,
+        "md5_digest": "c951942b91da600d5844a5c876c41293",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.14,>=3.11",
+        "size": 33599,
+        "upload_time": "2026-06-12T06:40:25",
+        "upload_time_iso_8601": "2026-06-12T06:40:25.246484Z",
+        "url": "https://files.pythonhosted.org/packages/a5/03/c9f924b7a2f1f02d249fb9bf9787704fa47badf5491a8a626b6fde07cdd0/tfc_t0-0.1.1.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.2": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "e0fb930e2edf34670c54649b66692f08e578ce591a03827e3ee060017f696d46"
+        },
+        "digests": {
+          "blake2b_256": "2a98ff61566d636298000488ac47d993b0b7092007768748ac3426f7439e863c",
+          "md5": "4da2659d53fd48b780880ddd32cee6c4",
+          "sha256": "a0ebd97c27f88a3f47d917e46f549ff6e3e1e4d3cb58be701bd0e507da045db9"
+        },
+        "downloads": -1,
+        "filename": "tfc_t0-0.1.2-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "4da2659d53fd48b780880ddd32cee6c4",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.14,>=3.11",
+        "size": 43888,
+        "upload_time": "2026-06-14T21:39:54",
+        "upload_time_iso_8601": "2026-06-14T21:39:54.242398Z",
+        "url": "https://files.pythonhosted.org/packages/2a/98/ff61566d636298000488ac47d993b0b7092007768748ac3426f7439e863c/tfc_t0-0.1.2-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "25b15a558bab4a04cc19c9b20e93c36459a25acece20d13b2159d7e55a816c88",
+          "md5": "7493f6cc63be1455a824d14851a510ca",
+          "sha256": "7c60d6dd1e32ab5010d335ff9fe827c4ff7bb349f6cd2fc0ebc08260304994ef"
+        },
+        "downloads": -1,
+        "filename": "tfc_t0-0.1.2.tar.gz",
+        "has_sig": false,
+        "md5_digest": "7493f6cc63be1455a824d14851a510ca",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.14,>=3.11",
+        "size": 33810,
+        "upload_time": "2026-06-14T21:39:55",
+        "upload_time_iso_8601": "2026-06-14T21:39:55.594109Z",
+        "url": "https://files.pythonhosted.org/packages/25/b1/5a558bab4a04cc19c9b20e93c36459a25acece20d13b2159d7e55a816c88/tfc_t0-0.1.2.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.2.0": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "65f5dccf64b082d7568ccdf02df1dddeb9d94bcf16513c3a2a54742010efbc82"
+        },
+        "digests": {
+          "blake2b_256": "0e31a5bcd4c2066735e7549942d51eb76b182d3d36b1074897a76a72c3f2261b",
+          "md5": "8bdf78ee2fbcb93697f3972cf3b9a231",
+          "sha256": "6dc037f90917d6806e9de029f9bd91a96826d318b38c3ee8b83c7fbb3c51c9f8"
+        },
+        "downloads": -1,
+        "filename": "tfc_t0-0.2.0-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "8bdf78ee2fbcb93697f3972cf3b9a231",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.11",
+        "size": 44323,
+        "upload_time": "2026-06-24T14:30:43",
+        "upload_time_iso_8601": "2026-06-24T14:30:43.554815Z",
+        "url": "https://files.pythonhosted.org/packages/0e/31/a5bcd4c2066735e7549942d51eb76b182d3d36b1074897a76a72c3f2261b/tfc_t0-0.2.0-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "c9138f57de1b6ede91854f747694f57d78fda100f99d9eb0cfa5e033fe4f7c28",
+          "md5": "d9901802961112274ff74b3b638ecfa1",
+          "sha256": "e9ada1d84627dcd0ae459f93de08a306b143ec6f1c48556c8051eb98ad187562"
+        },
+        "downloads": -1,
+        "filename": "tfc_t0-0.2.0.tar.gz",
+        "has_sig": false,
+        "md5_digest": "d9901802961112274ff74b3b638ecfa1",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.11",
+        "size": 324587,
+        "upload_time": "2026-06-24T14:30:45",
+        "upload_time_iso_8601": "2026-06-24T14:30:45.001239Z",
+        "url": "https://files.pythonhosted.org/packages/c9/13/8f57de1b6ede91854f747694f57d78fda100f99d9eb0cfa5e033fe4f7c28/tfc_t0-0.2.0.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.2.1": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "b459ed1e2c00757c52678da4117619b7d779739fd6856b3ebf39ad6cb1fa274e"
+        },
+        "digests": {
+          "blake2b_256": "8573541bd6e884ee0dc81b250c4a736e812ff1f6ab9a97fa0151c942dc57b78b",
+          "md5": "4c5a624c0d1c7d6b03a13163a462bde7",
+          "sha256": "1f4010228005f5fad788390ab782bfbb46d9a85de999c1e8dbadfc2a800486c8"
+        },
+        "downloads": -1,
+        "filename": "tfc_t0-0.2.1-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "4c5a624c0d1c7d6b03a13163a462bde7",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.10",
+        "size": 44467,
+        "upload_time": "2026-07-01T20:05:27",
+        "upload_time_iso_8601": "2026-07-01T20:05:27.405228Z",
+        "url": "https://files.pythonhosted.org/packages/85/73/541bd6e884ee0dc81b250c4a736e812ff1f6ab9a97fa0151c942dc57b78b/tfc_t0-0.2.1-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "63c85b9f0d3a2beddf2fcdddccfbaf761f683def5bbaf16ce4a2d64cff3fbc17",
+          "md5": "baf61edddf0a054fa8fa7941e7396094",
+          "sha256": "7e02b1d3b8da778139fd2471f698ab9b2d2fb094c6345c75df6f8ce3900286d2"
+        },
+        "downloads": -1,
+        "filename": "tfc_t0-0.2.1.tar.gz",
+        "has_sig": false,
+        "md5_digest": "baf61edddf0a054fa8fa7941e7396094",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.10",
+        "size": 326106,
+        "upload_time": "2026-07-01T20:05:28",
+        "upload_time_iso_8601": "2026-07-01T20:05:28.915320Z",
+        "url": "https://files.pythonhosted.org/packages/63/c8/5b9f0d3a2beddf2fcdddccfbaf761f683def5bbaf16ce4a2d64cff3fbc17/tfc_t0-0.2.1.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.2.2": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "0bfe4e4de246788fbbafa5484d8cdca42e232578f10e6e75c59c57d9e9eab95a"
+        },
+        "digests": {
+          "blake2b_256": "ef03e160eddf2bc7d52f79546d10a240785938a71a0cd442231b8f9c70128578",
+          "md5": "797957895322628be610f0c6fd156293",
+          "sha256": "669c6ca69dc1b324f80f83319e2c7a527acf729039ab42af779d3379af41501a"
+        },
+        "downloads": -1,
+        "filename": "tfc_t0-0.2.2-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "797957895322628be610f0c6fd156293",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": ">=3.10",
+        "size": 44526,
+        "upload_time": "2026-07-20T13:03:23",
+        "upload_time_iso_8601": "2026-07-20T13:03:23.739309Z",
+        "url": "https://files.pythonhosted.org/packages/ef/03/e160eddf2bc7d52f79546d10a240785938a71a0cd442231b8f9c70128578/tfc_t0-0.2.2-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "5749c6411af7078e61cb414c1c0bd22787d4f7a8861f5524f0b4839579b6b1a3",
+          "md5": "9ccc220e3c19a7c99667eed7d42756a3",
+          "sha256": "d4c8d89f8dac4ca9c519edc69300edf78e21b418861ee10c5014963d46599d50"
+        },
+        "downloads": -1,
+        "filename": "tfc_t0-0.2.2.tar.gz",
+        "has_sig": false,
+        "md5_digest": "9ccc220e3c19a7c99667eed7d42756a3",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": ">=3.10",
+        "size": 326508,
+        "upload_time": "2026-07-20T13:03:25",
+        "upload_time_iso_8601": "2026-07-20T13:03:25.100806Z",
+        "url": "https://files.pythonhosted.org/packages/57/49/c6411af7078e61cb414c1c0bd22787d4f7a8861f5524f0b4839579b6b1a3/tfc_t0-0.2.2.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.2.3": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "a4ecb235e5f3ea6b385f6d3f1f491a9a8b579ff2479744b429c5e4e1ae26e311"
+        },
+        "digests": {
+          "blake2b_256": "d8478e96a5147597e5db6fddd7c54fadcc6be77cab124c008891805918517cf2",
+          "md5": "75eaaa860883e327f9f4270e8c9fcf19",
+          "sha256": "cb67a7e1aa9832124c69494455f9e02119cc4480e8dc5a7608b9da9bb5f31cea"
+        },
+        "downloads": -1,
+        "filename": "tfc_t0-0.2.3-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "75eaaa860883e327f9f4270e8c9fcf19",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": ">=3.10",
+        "size": 44898,
+        "upload_time": "2026-07-30T15:51:34",
+        "upload_time_iso_8601": "2026-07-30T15:51:34.692354Z",
+        "url": "https://files.pythonhosted.org/packages/d8/47/8e96a5147597e5db6fddd7c54fadcc6be77cab124c008891805918517cf2/tfc_t0-0.2.3-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "8559de499b9a1ec1a6ca95745525cf01f336a4999a7c4436d8b71dcfd0a975ae",
+          "md5": "cd6f04be516701cb0b6d0501cf36ec19",
+          "sha256": "0792f5088ecf898b13e51290da0508d1b96c8abf74843aea4b397d6e807331d4"
+        },
+        "downloads": -1,
+        "filename": "tfc_t0-0.2.3.tar.gz",
+        "has_sig": false,
+        "md5_digest": "cd6f04be516701cb0b6d0501cf36ec19",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": ">=3.10",
+        "size": 327018,
+        "upload_time": "2026-07-30T15:51:35",
+        "upload_time_iso_8601": "2026-07-30T15:51:35.942297Z",
+        "url": "https://files.pythonhosted.org/packages/85/59/de499b9a1ec1a6ca95745525cf01f336a4999a7c4436d8b71dcfd0a975ae/tfc_t0-0.2.3.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.3.0": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "0edafce3fe33b648d95859275101cf2d3c9bcce4d09666a7accaf1d11497db72"
+        },
+        "digests": {
+          "blake2b_256": "5e18215b5fc843f5d830788c448447ad61cec7bd4c254c9ad6c31892155a5507",
+          "md5": "0adebbe4809041a86b0e01f585c97469",
+          "sha256": "0f2c8350562ef11cd8caf1587a8cfdfa6f56f4f65d09900ccc610dae389c7e06"
+        },
+        "downloads": -1,
+        "filename": "tfc_t0-0.3.0-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "0adebbe4809041a86b0e01f585c97469",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": ">=3.10",
+        "size": 47572,
+        "upload_time": "2026-08-19T10:48:17",
+        "upload_time_iso_8601": "2026-08-19T10:48:17.103761Z",
+        "url": "https://files.pythonhosted.org/packages/5e/18/215b5fc843f5d830788c448447ad61cec7bd4c254c9ad6c31892155a5507/tfc_t0-0.3.0-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "53cba18bed2bf371991ff49bb0b5701b2870d9775841a4800172050cba868e4b",
+          "md5": "52e4187eeab11f6405379de596a43904",
+          "sha256": "f911e7a9aac0192838fc5fecc23c263bca0d37b1ec6253f8b8d4ee84b5bddfba"
+        },
+        "downloads": -1,
+        "filename": "tfc_t0-0.3.0.tar.gz",
+        "has_sig": false,
+        "md5_digest": "52e4187eeab11f6405379de596a43904",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": ">=3.10",
+        "size": 330593,
+        "upload_time": "2026-08-19T10:48:18",
+        "upload_time_iso_8601": "2026-08-19T10:48:18.743641Z",
+        "url": "https://files.pythonhosted.org/packages/53/cb/a18bed2bf371991ff49bb0b5701b2870d9775841a4800172050cba868e4b/tfc_t0-0.3.0.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.3.1": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "d236951f4c30a2f217a97c406814a43c06b6d250db94589efe487be4da6e6180"
+        },
+        "digests": {
+          "blake2b_256": "88909a9b6970f3578ab2f790c5f6ae628b0696b37e51bea55d801af6f4cd4ac2",
+          "md5": "8d3dd0c7c84ca864355326ffe00b940e",
+          "sha256": "ab7d2074cd330e1f2a931651c8f46dd6884e74591c5a6514de7d7233a84f2ed0"
+        },
+        "downloads": -1,
+        "filename": "tfc_t0-0.3.1-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "8d3dd0c7c84ca864355326ffe00b940e",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": ">=3.10",
+        "size": 47578,
+        "upload_time": "2026-09-01T12:33:07",
+        "upload_time_iso_8601": "2026-09-01T12:33:07.679242Z",
+        "url": "https://files.pythonhosted.org/packages/88/90/9a9b6970f3578ab2f790c5f6ae628b0696b37e51bea55d801af6f4cd4ac2/tfc_t0-0.3.1-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "8776327aef9b98f9eede95c14bfb85c23bb5a28541de3b14391289d803418a41",
+          "md5": "5b328d3fe6fcab0ad6c2e3936c7b943d",
+          "sha256": "5d394680ee956431a79488deb22f61f805b1b675dfd81a554c843da3eabb2aa0"
+        },
+        "downloads": -1,
+        "filename": "tfc_t0-0.3.1.tar.gz",
+        "has_sig": false,
+        "md5_digest": "5b328d3fe6fcab0ad6c2e3936c7b943d",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": ">=3.10",
+        "size": 512532,
+        "upload_time": "2026-09-01T12:33:09",
+        "upload_time_iso_8601": "2026-09-01T12:33:09.165794Z",
+        "url": "https://files.pythonhosted.org/packages/87/76/327aef9b98f9eede95c14bfb85c23bb5a28541de3b14391289d803418a41/tfc_t0-0.3.1.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.3.2": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "3f86926ecac0cbd736db19de6732f885880b35f0c08d87b32b027086431a8e54"
+        },
+        "digests": {
+          "blake2b_256": "d1b323c6ab60a157e4c667b82c67df5eb9242ec5460ce1c1d5cd55724ccc3bbc",
+          "md5": "c22a755f426f1c97fb2986fed8859407",
+          "sha256": "7d30f9bf30f3a5420843080ce5ef496ee0a8b45f04f7794d3faaebee351d44f6"
+        },
+        "downloads": -1,
+        "filename": "tfc_t0-0.3.2-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "c22a755f426f1c97fb2986fed8859407",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": ">=3.10",
+        "size": 49884,
+        "upload_time": "2026-09-09T15:14:52",
+        "upload_time_iso_8601": "2026-09-09T15:14:52.396308Z",
+        "url": "https://files.pythonhosted.org/packages/d1/b3/23c6ab60a157e4c667b82c67df5eb9242ec5460ce1c1d5cd55724ccc3bbc/tfc_t0-0.3.2-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "06d14aa242a84a38377e455eafc2f4251d41b99956a4bed46e77ad44b916ab2b",
+          "md5": "e56703ed919a685894d541376e4b041e",
+          "sha256": "5ec1a7b6a97bd77621a78cfc6151b9880b49ad5bcc00e51fb5e605e858f4d255"
+        },
+        "downloads": -1,
+        "filename": "tfc_t0-0.3.2.tar.gz",
+        "has_sig": false,
+        "md5_digest": "e56703ed919a685894d541376e4b041e",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": ">=3.10",
+        "size": 516271,
+        "upload_time": "2026-09-09T15:14:53",
+        "upload_time_iso_8601": "2026-09-09T15:14:53.888475Z",
+        "url": "https://files.pythonhosted.org/packages/06/d1/4aa242a84a38377e455eafc2f4251d41b99956a4bed46e77ad44b916ab2b/tfc_t0-0.3.2.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.4.0": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "f81b54be67ba5a97e9a20f57fb88a45463eab9ea665ef5e22c2f4f1e4246c939"
+        },
+        "digests": {
+          "blake2b_256": "e012b82aad2dcd366700b47b7abbb2213190156ce364aab2dd61888488621ae3",
+          "md5": "47afcbcced24b9feec961a9ef5dcddc7",
+          "sha256": "55204a372e471d3fc09bb329ee0fe4feb375178404ed5837b939a743f460e4c4"
+        },
+        "downloads": -1,
+        "filename": "tfc_t0-0.4.0-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "47afcbcced24b9feec961a9ef5dcddc7",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": ">=3.10",
+        "size": 51680,
+        "upload_time": "2026-09-15T13:05:24",
+        "upload_time_iso_8601": "2026-09-15T13:05:24.781433Z",
+        "url": "https://files.pythonhosted.org/packages/e0/12/b82aad2dcd366700b47b7abbb2213190156ce364aab2dd61888488621ae3/tfc_t0-0.4.0-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "b8c1dd92f4cded347ee47331bfe17bb2d160b34561a7ea85e378b9c03d6f1ee4",
+          "md5": "f3d250c0e1fd30b4e8d5cb55c6afddec",
+          "sha256": "aee43d5855f13b77d6113c17924ff0cdc7cdb436c5955c3e191b1aa39f4d11ab"
+        },
+        "downloads": -1,
+        "filename": "tfc_t0-0.4.0.tar.gz",
+        "has_sig": false,
+        "md5_digest": "f3d250c0e1fd30b4e8d5cb55c6afddec",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": ">=3.10",
+        "size": 518670,
+        "upload_time": "2026-09-15T13:05:26",
+        "upload_time_iso_8601": "2026-09-15T13:05:26.844422Z",
+        "url": "https://files.pythonhosted.org/packages/b8/c1/dd92f4cded347ee47331bfe17bb2d160b34561a7ea85e378b9c03d6f1ee4/tfc_t0-0.4.0.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.5.0": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "4e3e5902ef1caac56013413d7b72c8f3ba51b6771cb8f4232fbdfeb90f7ee8df"
+        },
+        "digests": {
+          "blake2b_256": "776ba33a4382e70f7612ae82f0c5f4178f5c1132f317508ef6def180054f73cd",
+          "md5": "c47f021b019d8bd42375ce10a60bdd35",
+          "sha256": "551936dfe72b0464d3963d0b3bf4415d49b6ac37c5695ff97b8ff844f12c6a8c"
+        },
+        "downloads": -1,
+        "filename": "tfc_t0-0.5.0-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "c47f021b019d8bd42375ce10a60bdd35",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": ">=3.10",
+        "size": 55148,
+        "upload_time": "2026-09-17T14:21:33",
+        "upload_time_iso_8601": "2026-09-17T14:21:33.802300Z",
+        "url": "https://files.pythonhosted.org/packages/77/6b/a33a4382e70f7612ae82f0c5f4178f5c1132f317508ef6def180054f73cd/tfc_t0-0.5.0-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "cd5072f469a14395b80efa72c5a94a6a595673cf5fa73e2f92c5dbba082c6c63",
+          "md5": "677465b88be888550988227cb47d64af",
+          "sha256": "603e43a16da6210ca11fc26f957b1b43a7f2a60caa59e34643a015ec85335da7"
+        },
+        "downloads": -1,
+        "filename": "tfc_t0-0.5.0.tar.gz",
+        "has_sig": false,
+        "md5_digest": "677465b88be888550988227cb47d64af",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": ">=3.10",
+        "size": 523589,
+        "upload_time": "2026-09-17T14:21:35",
+        "upload_time_iso_8601": "2026-09-17T14:21:35.373460Z",
+        "url": "https://files.pythonhosted.org/packages/cd/50/72f469a14395b80efa72c5a94a6a595673cf5fa73e2f92c5dbba082c6c63/tfc_t0-0.5.0.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.6.0": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "1693c2c559131164f9e22444419869c681fd8a23ec7ca6e20a193e3b362413ca"
+        },
+        "digests": {
+          "blake2b_256": "55824e47c03dd3a22af03fded4d85feb1c7770d71623ea2173809b731c2d2a21",
+          "md5": "760bf2e42aa8c4c90bc17d4b95e0e059",
+          "sha256": "0db2315e051d1fcb3c40f9525534817d40ee2f700d3b7498145a86cf0bcfd864"
+        },
+        "downloads": -1,
+        "filename": "tfc_t0-0.6.0-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "760bf2e42aa8c4c90bc17d4b95e0e059",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": ">=3.10",
+        "size": 75131,
+        "upload_time": "2026-10-13T09:47:44",
+        "upload_time_iso_8601": "2026-10-13T09:47:44.624258Z",
+        "url": "https://files.pythonhosted.org/packages/55/82/4e47c03dd3a22af03fded4d85feb1c7770d71623ea2173809b731c2d2a21/tfc_t0-0.6.0-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "ba0d1a25ce944f4ecc4598937ecb34330b93484dd4f4111770d3181d73d21da4",
+          "md5": "9874e086c6266b4a9f672ba0228ebfcc",
+          "sha256": "40284afc78a544485f4f62aaf541f66f988028f6e51691a308cf604134da94d4"
+        },
+        "downloads": -1,
+        "filename": "tfc_t0-0.6.0.tar.gz",
+        "has_sig": false,
+        "md5_digest": "9874e086c6266b4a9f672ba0228ebfcc",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": ">=3.10",
+        "size": 1125198,
+        "upload_time": "2026-10-13T09:47:46",
+        "upload_time_iso_8601": "2026-10-13T09:47:46.291754Z",
+        "url": "https://files.pythonhosted.org/packages/ba/0d/1a25ce944f4ecc4598937ecb34330b93484dd4f4111770d3181d73d21da4/tfc_t0-0.6.0.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ]
+  },
+  "urls": [
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "1693c2c559131164f9e22444419869c681fd8a23ec7ca6e20a193e3b362413ca"
+      },
+      "digests": {
+        "blake2b_256": "55824e47c03dd3a22af03fded4d85feb1c7770d71623ea2173809b731c2d2a21",
+        "md5": "760bf2e42aa8c4c90bc17d4b95e0e059",
+        "sha256": "0db2315e051d1fcb3c40f9525534817d40ee2f700d3b7498145a86cf0bcfd864"
+      },
+      "downloads": -1,
+      "filename": "tfc_t0-0.6.0-py3-none-any.whl",
+      "has_sig": false,
+      "md5_digest": "760bf2e42aa8c4c90bc17d4b95e0e059",
+      "packagetype": "bdist_wheel",
+      "python_version": "py3",
+      "requires_python": ">=3.10",
+      "size": 75131,
+      "upload_time": "2026-10-13T09:47:44",
+      "upload_time_iso_8601": "2026-10-13T09:47:44.624258Z",
+      "url": "https://files.pythonhosted.org/packages/55/82/4e47c03dd3a22af03fded4d85feb1c7770d71623ea2173809b731c2d2a21/tfc_t0-0.6.0-py3-none-any.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": false,
+      "digests": {
+        "blake2b_256": "ba0d1a25ce944f4ecc4598937ecb34330b93484dd4f4111770d3181d73d21da4",
+        "md5": "9874e086c6266b4a9f672ba0228ebfcc",
+        "sha256": "40284afc78a544485f4f62aaf541f66f988028f6e51691a308cf604134da94d4"
+      },
+      "downloads": -1,
+      "filename": "tfc_t0-0.6.0.tar.gz",
+      "has_sig": false,
+      "md5_digest": "9874e086c6266b4a9f672ba0228ebfcc",
+      "packagetype": "sdist",
+      "python_version": "source",
+      "requires_python": ">=3.10",
+      "size": 1125198,
+      "upload_time": "2026-10-13T09:47:46",
+      "upload_time_iso_8601": "2026-10-13T09:47:46.291754Z",
+      "url": "https://files.pythonhosted.org/packages/ba/0d/1a25ce944f4ecc4598937ecb34330b93484dd4f4111770d3181d73d21da4/tfc_t0-0.6.0.tar.gz",
+      "yanked": false,
+      "yanked_reason": null
+    }
+  ],
+  "vulnerabilities": []
+}

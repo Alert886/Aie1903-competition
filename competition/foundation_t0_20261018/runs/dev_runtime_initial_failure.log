@@ -1,0 +1,12 @@
+Loading weights from local directory
+FORECAST raw_uni_c576_calendar0 720 {'inference_seconds': 0.8373099979944527, 'peak_bytes': 1112519680, 'native_shape': [217, 21, 289]}
+FORECAST raw_uni_c576_calendar0 864 {'inference_seconds': 0.2900605679024011, 'peak_bytes': 1112519680, 'native_shape': [217, 21, 289]}
+FORECAST raw_uni_c576_calendar0 1008 {'inference_seconds': 0.2911788288038224, 'peak_bytes': 1112519680, 'native_shape': [217, 21, 289]}
+Traceback (most recent call last):
+  File "/ai/aiaiai/aie1903-next-20261013/foundation_t0_20261018/run_t0.py", line 88, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/foundation_t0_20261018/run_t0.py", line 75, in main
+    again,_=forward(model,changed,changedcal,cfg,p);assert np.array_equal(again,result)
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

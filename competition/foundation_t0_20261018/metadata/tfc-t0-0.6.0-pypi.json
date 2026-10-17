@@ -1,0 +1,153 @@
+{
+  "info": {
+    "author": "The Forecasting Company",
+    "author_email": null,
+    "bugtrack_url": null,
+    "classifiers": [
+      "Development Status :: 4 - Beta",
+      "Intended Audience :: Science/Research",
+      "License :: OSI Approved :: Apache Software License",
+      "Operating System :: MacOS",
+      "Operating System :: POSIX :: Linux",
+      "Programming Language :: Python :: 3",
+      "Programming Language :: Python :: 3.10",
+      "Programming Language :: Python :: 3.11",
+      "Programming Language :: Python :: 3.12",
+      "Programming Language :: Python :: 3.13",
+      "Programming Language :: Python :: 3.14",
+      "Topic :: Scientific/Engineering :: Artificial Intelligence",
+      "Typing :: Typed"
+    ],
+    "description": "<p align=\"center\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://www.theforecastingcompany.com/logo/logo_horizontal_dark.png\" />\n    <img src=\"https://www.theforecastingcompany.com/logo/logo_horizontal_light.png\" alt=\"The Forecasting Company\" width=\"280\" />\n  </picture>\n</p>\n\n---\n\n<p align=\"center\">\n  <a href=\"https://arxiv.org/abs/2609.24559\"><img src=\"https://img.shields.io/static/v1?label=t0-Report&amp;message=2609.24559&amp;color=B31B1B&amp;logo=arXiv\" alt=\"t0 report on arXiv: 2609.24559\" /></a>\n  <a href=\"https://huggingface.co/collections/theforecastingcompany/t0-model-family\"><img src=\"https://img.shields.io/badge/%F0%9F%A4%97%20HF-Collection-FFD21E\" alt=\"Hugging Face t0 model collection\" /></a>\n  <a href=\"https://colab.research.google.com/github/theforecastingcompany/tfc-t0/blob/main/notebooks/01_inference_quickstart.ipynb\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open inference quickstart in Colab\" /></a>\n  <a href=\"https://pypi.org/project/tfc-t0/\"><img src=\"https://img.shields.io/pypi/v/tfc-t0\" alt=\"PyPI\" /></a>\n  <a href=\"https://pypi.org/project/tfc-t0/\"><img src=\"https://img.shields.io/badge/python-3.10%2B-blue\" alt=\"Python 3.10+\" /></a>\n  <a href=\"https://github.com/theforecastingcompany/tfc-t0/blob/main/LICENSE\"><img src=\"https://img.shields.io/pypi/l/tfc-t0\" alt=\"License\" /></a>\n</p>\n\nThis repository contains the code to run `t0`, an open-weights time-series forecasting foundation model from [The Forecasting Company](https://theforecastingcompany.com/) that produces probabilistic forecasts using historical and known-future covariates.\n\n## Contents\n\n- [Forecasting](#-forecasting)\n- [Quickstart](#-quickstart)\n  - [Forecasting with covariates](#forecasting-with-covariates)\n  - [Batched inference](#batched-inference)\n  - [Converting your data to TimeSeries](#converting-your-data-to-timeseries)\n- [Choose how to run t0 models](#choose-how-to-run-t0-models)\n- [MLX runtime (Apple silicon)](#mlx-runtime-apple-silicon)\n- [Architecture](#\ufe0f-architecture)\n  - [Lineage](#-lineage)\n- [Citation](#-citation)\n- [License](#\ufe0f-license)\n\n## \ud83d\udcc8 Forecasting\n\n![t0 forecasting French national electricity demand in Retrocast](https://raw.githubusercontent.com/theforecastingcompany/tfc-t0/main/assets/enedis_with_holidays.webp)\n\n_`t0` forecasting French national electricity demand in Retrocast. Data:\n[Enedis open data](https://data.enedis.fr/)._\n\n`t0` can use past and known-future covariates to improve its forecasts:\n\n| Without covariates                                                                                                                   | With covariates                                                                                                                |\n| ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |\n| ![t0 forecast without covariates](https://raw.githubusercontent.com/theforecastingcompany/tfc-t0/main/assets/medicam_without_cov.webp) | ![t0 forecast with covariates](https://raw.githubusercontent.com/theforecastingcompany/tfc-t0/main/assets/medicam_with_cov.webp) |\n\n_Data: [Medic'AM](https://www.assurance-maladie.ameli.fr/etudes-et-donnees/medicaments-classe-atc-medicam),\nmonthly drug reimbursements from the French national health insurance._\n\nFor a complete worked example, the\n[European day-ahead electricity prices notebook](https://github.com/theforecastingcompany/tfc-t0/blob/main/notebooks/03_electricity_day_ahead_prices.ipynb)\nforecasts hourly prices in four bidding zones with load, renewable, holiday\nand weather covariates, and backtests the result.\n[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/theforecastingcompany/tfc-t0/blob/main/notebooks/03_electricity_day_ahead_prices.ipynb)\n\n## \ud83d\ude80 Quickstart\n\n```bash\npip install \"tfc-t0[torch]>=0.6.0\"\n```\n\n`t0-gamma` declares the conventions it was trained under in `config.json`:\nits rotary position-scale layout (`xpos_scale_layout`) and how cells without an\nobservation are scaled (`scaler_zero_no_value`). Releases before 0.6.0 do not\nread those fields: they load these weights without error and run them under\nother conventions, which silently degrades the forecast. Pin the floor.\n\nThe simplest path is a univariate forecast through `predict`:\n\n```python\nimport torch\nfrom t0 import T0Forecaster\n\nmodel = T0Forecaster.from_pretrained(\"theforecastingcompany/t0-gamma\").eval()\n\ncontext = torch.randn(4, 512)  # 4 series, 512 past timesteps\nout = model.predict(context, horizon=64, quantile_levels=[0.1, 0.5, 0.9])\nout.quantiles  # (4, 64, 3)\nout.median     # (4, 64)\n```\n\n`predict` accepts `numpy` arrays. 1-D contexts are auto-promoted to a\nsingle-row batch. NaN in the context is read as a missing observation. To\nsay that some cells are padding instead, pass a `mask`. See\n[batched inference](#batched-inference).\n\n`t0-alpha`, `t0-beta` and `t0-gamma` are public and download without authentication.\n\n### Recommended inference settings\n\nFour optional `predict` settings produce `t0-gamma`'s published scores. Each\nuses only the series' own history:\n\n- `trim_leading_missing`: ignore missing values before the first observation;\n- `symmetric_averaging`: average the forecast with the mirrored forecast of the negated\n  series (two forward passes; skipped when the history's minimum is exactly zero);\n- `clip_nonnegative`: clip at zero when the history is non-negative;\n- `snap_integers`: round when the history is integer-valued.\n\n```python\nout = model.predict(\n    context,\n    horizon=64,\n    quantile_levels=[0.1, 0.5, 0.9],\n    trim_leading_missing=True,\n    symmetric_averaging=True,\n    clip_nonnegative=True,\n    snap_integers=True,\n)\n```\n\n### Forecasting with covariates\n\nAnything you know over the **past** goes in `context` \u2014 alongside the\ntarget, extra variates attend to it and are forecast together. Anything\nyou know over the **future** (calendar features, planned promotions,\nweather forecasts) goes in `future_covariates`, shaped\n`[B, F, context + horizon]`. The model conditions on it but does not\nforecast it.\n\n```python\nimport torch\nfrom t0 import T0Forecaster\n\nmodel = T0Forecaster.from_pretrained(\"theforecastingcompany/t0-gamma\").eval()\n\ncontext = torch.randn(2, 512)                    # 2 series, 512 past timesteps\nfuture_covariates = torch.randn(2, 3, 512 + 64)  # 3 covariates known over context + horizon\n\nout = model.predict(\n    context,\n    horizon=64,\n    quantile_levels=[0.1, 0.5, 0.9],\n    future_covariates=future_covariates,\n)\nout.quantiles  # (2, 64, 3)\nout.median     # (2, 64)\n```\n\n### Batched inference\n\n```python\nimport numpy as np\nfrom t0 import T0Forecaster, batch_series\n\nmodel = T0Forecaster.from_pretrained(\"theforecastingcompany/t0-gamma\").eval()\n\ndaily = np.random.randn(180)    # one series, 180 past timesteps\nstore = np.random.randn(2, 96)  # one series of 2 variates, 96 past timesteps\nhourly = np.random.randn(1024)  # one series, 1024 past timesteps\n\ncontext, mask, group_ids = batch_series([daily, store, hourly])\ncontext.shape  # (4, 1024) \u2014 variates stacked, right-aligned to the longest\ngroup_ids      # [0, 1, 1, 2] \u2014 `store`'s two variates are forecast jointly\n\nout = model.predict(\n    context,\n    horizon=24,\n    quantile_levels=[0.1, 0.5, 0.9],\n    mask=mask,\n    group_ids=group_ids,\n)\nout.quantiles  # (4, 24, 3)\nout.median[0]  # the 24-step median forecast for `daily`\n```\n\nIntegrations that prepare complete T0 inputs, including known-future\ncovariates, can batch the native representation directly:\n\n```python\nfrom t0 import TimeSeries\n\nfirst = TimeSeries.from_array(context_1, future_covariates_1)\nsecond = TimeSeries.from_array(context_2, future_covariates_2)\nbatch = TimeSeries.batch([first, second])\n\nout = model.predict(\n    batch,\n    horizon=64,\n    context_length=max(context_1.shape[-1], context_2.shape[-1]),\n)\n```\n\nHere each context includes its batch axis, for example `[1, V, T]`, and each\nknown-future input is `[1, F, T + horizon]`. The output is ordered by the\nflattened target rows in `batch`.\n\n### Converting your data to `TimeSeries`\n\n`TimeSeries` is the model's native input. It holds target rows, known-future\ncovariate rows, a mask and group ids, all on one width. `predict` builds one for\nyou from a raw array. You only need to construct one yourself to batch inputs of\ndifferent widths, or to call `forward` directly.\n\n```python\nfrom t0 import TimeSeries\n\n# context only, with `horizon` marking the region to predict\nmodel_input = TimeSeries.from_array(context, horizon=24)          # context: [B, V, T]\n\n# with known-future covariates, whose width sets the horizon\nmodel_input = TimeSeries.from_array(context, future_covariates)   # covariates: [B, F, T + 24]\n\nout = model.predict(model_input, horizon=24, quantile_levels=[0.1, 0.5, 0.9])\n```\n\n`predict` infers `context_length` from where the forecast region starts. Pass it\nexplicitly when batching series of different widths. `forward` takes the same\n`TimeSeries` and runs a single differentiable pass over it, with no rollout. That\nis the entry point for fine-tuning.\n\n**For efficient inference at scale, look at\n[Retrocast](https://app.retrocast.com/).**\n\n## Choose how to run `t0` models\n\n**Model family:** [`t0-gamma` (PyTorch/MLX)](https://huggingface.co/theforecastingcompany/t0-gamma) \u00b7 [`t0-beta`](https://huggingface.co/theforecastingcompany/t0-beta) \u00b7 [`t0-alpha`](https://huggingface.co/theforecastingcompany/t0-alpha) \u00b7 [Collection](https://huggingface.co/collections/theforecastingcompany/t0-model-family)\n\nThe `tfc-t0` package provides PyTorch and MLX runtimes as separate extras.\nONNX artifacts and our managed API cover other deployment targets:\n\n| Use case | Install or open |\n| --- | --- |\n| Local inference with PyTorch | `pip install \"tfc-t0[torch]>=0.6.0\"` |\n| Local inference on Apple silicon with MLX | `pip install \"tfc-t0[mlx]>=0.6.0\"` |\n| Accelerator-oriented local and edge inference with ONNX FP16 | [`t0-alpha-onnx-fp16`](https://huggingface.co/theforecastingcompany/t0-alpha-onnx-fp16) |\n| CPU and in-browser inference with ONNX INT8 | [`t0-alpha-onnx-int8`](https://huggingface.co/theforecastingcompany/t0-alpha-onnx-int8) |\n| Managed inference without local weights | [The Forecasting Company API](https://docs.retrocast.com/documentation#available-models) |\n\nThe ONNX artifacts are built from `t0-alpha`; there is no `t0-beta` or\n`t0-gamma` ONNX export yet.\n\nYou can also use `t0` on [Retrocast](https://app.retrocast.com/) to forecast on your own data and compare open-weight models.\n\n## MLX runtime (Apple silicon)\n\n`t0.mlx` is a first-party, inference-only runtime built on\n[MLX](https://github.com/ml-explore/mlx). It needs Apple silicon, macOS 14 or\nnewer, and a native arm64 Python 3.10 or newer, and it does not install\nPyTorch:\n\n```bash\npip install \"tfc-t0[mlx]>=0.6.0\"\n```\n\nIt loads the same checkpoints as the PyTorch runtime. MLX uses the Apple GPU\nautomatically; there is no device selection or `.to(\"mps\")` step. `predict`\ntakes NumPy or MLX arrays:\n\n```python\nimport numpy as np\nfrom t0.mlx import T0Forecaster\n\nmodel = T0Forecaster.from_pretrained(\"theforecastingcompany/t0-alpha\").eval()\n\ncontext = np.random.randn(4, 512).astype(np.float32)  # 4 series, 512 past timesteps\nout = model.predict(context, horizon=64, quantile_levels=[0.1, 0.5, 0.9])\nout.quantiles.shape  # (4, 64, 3)\nout.median.shape     # (4, 64)\n```\n\n## \ud83c\udfd7\ufe0f Architecture\n\n`t0` is a decoder-style patch transformer that alternates time and\ncovariate attention layers. It decodes multiple horizons in parallel \u2014 up\nto 1024 timesteps in one forward pass \u2014 and falls back on autoregressive\nrollout for longer horizons. Quantile levels between the trained ones are\ninterpolated, and levels beyond them extrapolated on exponential tails.\n\n|                 | `t0-gamma`                   | `t0-beta`                    | `t0-alpha`                |\n| --------------- | ---------------------------- | ---------------------------- | ------------------------- |\n| Parameters      | ~256M                        | ~256M                        | ~102M                     |\n| Layers          | 24                           | 24                           | 24                        |\n| Embedding dim   | 1024                         | 1024                         | 512                       |\n| Feedforward dim | 2048                         | 2048                         | 2048                      |\n| Attention heads | 8                            | 8                            | 8                         |\n| Patch size      | 32                           | 32                           | 32                        |\n| Quantile levels | 21, from 0.01 to 0.99        | 21, from 0.01 to 0.99        | 0.1, 0.25, 0.5, 0.75, 0.9 |\n| `T0Config`      | from its `config.json`       | `T0Config.large()`           | `T0Config.medium()`       |\n\n### \ud83e\uddec Lineage\n\n`t0` builds on ideas \u2014 and in places, code \u2014 from open-source forecasting\nmodels. We gratefully acknowledge:\n\n- **Toto** by Datadog ([repo](https://github.com/DataDog/toto)) &\n  **Chronos-2** by Amazon\n  ([repo](https://github.com/amazon-science/chronos-forecasting)) \u2014\n  factorizing attention in the time and variates dimension.\n- **TiRex** by NXAI\n  ([repo](https://github.com/NX-AI/tirex)) \u2014 contiguous patch masking.\n- **rotary-embedding-torch** by Phil Wang\n  ([repo](https://github.com/lucidrains/rotary-embedding-torch)) \u2014 rotary\n  position embeddings, used by the PyTorch runtime and followed by the MLX\n  one.\n\nCode-level attributions are listed in [`NOTICE`](NOTICE), under their\nrespective open-source licenses.\n\n## \ud83d\udcda Citation\n\nIf our model is useful, please cite our [paper](https://arxiv.org/abs/2609.24559) and star our repo!\n\n```bibtex\n@article{meyer2026t0,\n  title   = {$t_0$: A Time-Series Foundation Model for Forecasting with Context},\n  author  = {Meyer, Lucas and Sole, Claudio and Xiang, Huikan and Li, Nicolas and Franceschino, Lucas and Quera-Bofarull, Arnau and Scholl, Maarten P. and Fainberg, Joachim and N{\\'e}giar, Geoffrey},\n  journal = {arXiv preprint arXiv:2609.24559},\n  year    = {2026},\n  url     = {https://arxiv.org/abs/2609.24559},\n}\n```\n\n## \u2696\ufe0f License\n\nApache-2.0 \u2014 see [LICENSE](LICENSE) and [NOTICE](NOTICE).\n",
+    "description_content_type": "text/markdown",
+    "docs_url": null,
+    "download_url": null,
+    "downloads": {
+      "last_day": -1,
+      "last_month": -1,
+      "last_week": -1
+    },
+    "dynamic": null,
+    "home_page": null,
+    "keywords": "forecasting, foundation-model, huggingface, probabilistic-forecasting, time-series, transformer",
+    "license": "Apache-2.0",
+    "license_expression": null,
+    "license_files": [
+      "LICENSE",
+      "NOTICE"
+    ],
+    "maintainer": null,
+    "maintainer_email": null,
+    "name": "tfc-t0",
+    "package_url": "https://pypi.org/project/tfc-t0/",
+    "platform": null,
+    "project_url": "https://pypi.org/project/tfc-t0/",
+    "project_urls": {
+      "Changelog": "https://github.com/theforecastingcompany/tfc-t0/blob/main/CHANGELOG.md",
+      "Documentation": "https://huggingface.co/theforecastingcompany/t0-beta",
+      "Homepage": "https://huggingface.co/theforecastingcompany/t0-beta",
+      "Issues": "https://github.com/theforecastingcompany/tfc-t0/issues",
+      "Source": "https://github.com/theforecastingcompany/tfc-t0"
+    },
+    "provides_extra": [
+      "evaluation",
+      "mlx",
+      "notebooks",
+      "plot",
+      "torch"
+    ],
+    "release_url": "https://pypi.org/project/tfc-t0/0.6.0/",
+    "requires_dist": [
+      "huggingface-hub>=1",
+      "jaxtyping>=0.2.24",
+      "numpy>=1.26",
+      "typing-extensions>=4; python_version < \"3.11\"",
+      "einops>=0.7; extra == \"evaluation\"",
+      "gluonts>=0.15; extra == \"evaluation\"",
+      "rotary-embedding-torch>=0.8; extra == \"evaluation\"",
+      "safetensors>=0.4; extra == \"evaluation\"",
+      "torch>=2.4; extra == \"evaluation\"",
+      "tqdm>=4.66; extra == \"evaluation\"",
+      "mlx>=0.32.2; (sys_platform == \"darwin\" and platform_machine == \"arm64\") and extra == \"mlx\"",
+      "accelerate>=0.30; extra == \"notebooks\"",
+      "einops>=0.7; extra == \"notebooks\"",
+      "holidays>=0.40; extra == \"notebooks\"",
+      "ipykernel>=6.29; extra == \"notebooks\"",
+      "jupyterlab>=4; extra == \"notebooks\"",
+      "matplotlib>=3.8; extra == \"notebooks\"",
+      "pandas>=2; extra == \"notebooks\"",
+      "peft>=0.11; extra == \"notebooks\"",
+      "pyarrow>=14; extra == \"notebooks\"",
+      "requests>=2.31; extra == \"notebooks\"",
+      "rotary-embedding-torch>=0.8; extra == \"notebooks\"",
+      "safetensors>=0.4; extra == \"notebooks\"",
+      "scipy>=1.11; extra == \"notebooks\"",
+      "torch>=2.4; extra == \"notebooks\"",
+      "tqdm>=4.66; extra == \"notebooks\"",
+      "matplotlib>=3.8; extra == \"plot\"",
+      "einops>=0.7; extra == \"torch\"",
+      "rotary-embedding-torch>=0.8; extra == \"torch\"",
+      "safetensors>=0.4; extra == \"torch\"",
+      "torch>=2.4; extra == \"torch\""
+    ],
+    "requires_python": ">=3.10",
+    "summary": "Open-weights time-series forecasting foundation model from The Forecasting Company",
+    "version": "0.6.0",
+    "yanked": false,
+    "yanked_reason": null
+  },
+  "last_serial": 42172211,
+  "ownership": {
+    "organization": "tfc",
+    "roles": []
+  },
+  "urls": [
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "1693c2c559131164f9e22444419869c681fd8a23ec7ca6e20a193e3b362413ca"
+      },
+      "digests": {
+        "blake2b_256": "55824e47c03dd3a22af03fded4d85feb1c7770d71623ea2173809b731c2d2a21",
+        "md5": "760bf2e42aa8c4c90bc17d4b95e0e059",
+        "sha256": "0db2315e051d1fcb3c40f9525534817d40ee2f700d3b7498145a86cf0bcfd864"
+      },
+      "downloads": -1,
+      "filename": "tfc_t0-0.6.0-py3-none-any.whl",
+      "has_sig": false,
+      "md5_digest": "760bf2e42aa8c4c90bc17d4b95e0e059",
+      "packagetype": "bdist_wheel",
+      "python_version": "py3",
+      "requires_python": ">=3.10",
+      "size": 75131,
+      "upload_time": "2026-10-13T09:47:44",
+      "upload_time_iso_8601": "2026-10-13T09:47:44.624258Z",
+      "url": "https://files.pythonhosted.org/packages/55/82/4e47c03dd3a22af03fded4d85feb1c7770d71623ea2173809b731c2d2a21/tfc_t0-0.6.0-py3-none-any.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": false,
+      "digests": {
+        "blake2b_256": "ba0d1a25ce944f4ecc4598937ecb34330b93484dd4f4111770d3181d73d21da4",
+        "md5": "9874e086c6266b4a9f672ba0228ebfcc",
+        "sha256": "40284afc78a544485f4f62aaf541f66f988028f6e51691a308cf604134da94d4"
+      },
+      "downloads": -1,
+      "filename": "tfc_t0-0.6.0.tar.gz",
+      "has_sig": false,
+      "md5_digest": "9874e086c6266b4a9f672ba0228ebfcc",
+      "packagetype": "sdist",
+      "python_version": "source",
+      "requires_python": ">=3.10",
+      "size": 1125198,
+      "upload_time": "2026-10-13T09:47:46",
+      "upload_time_iso_8601": "2026-10-13T09:47:46.291754Z",
+      "url": "https://files.pythonhosted.org/packages/ba/0d/1a25ce944f4ecc4598937ecb34330b93484dd4f4111770d3181d73d21da4/tfc_t0-0.6.0.tar.gz",
+      "yanked": false,
+      "yanked_reason": null
+    }
+  ],
+  "vulnerabilities": []
+}

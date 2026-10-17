@@ -1,0 +1,18 @@
+{
+  "created_unix": 1792273372.1482759,
+  "reason": "Official generation calls CUDA median returning indices, unsupported by strict deterministic PyTorch. Local TorchFunctionMode moves only that bookkeeping median to CPU and returns values/indices to CUDA. Official lower-middle median preserved; final pooled median remains NumPy midpoint.",
+  "previous_protocol_sha256": "5918edb9299b43797b65dc35ba6a7da6b7a69e261732b0ee2223e990c40847ec",
+  "previous_source_registration_sha256": "985b200ed385a26ec4ecf45720564197aa0eb7774f4b2cfd2d651a3ded63bbe2",
+  "adapter_sha256": "430668964716ba2a75f6bd12bc8e8c561181bc2caf8ad2e3a68c1cb7f2e87d84",
+  "no_GPU_forecasts_or_scores_before": true,
+  "official_model_code_unchanged": true,
+  "experiment_matrix_unchanged": true,
+  "numerical_tolerance_not_relaxed": true,
+  "official_generation_source_sha256": "789577dafbd9605d4c1b2d8930ff2861277090b004b6e7ddef6011b79444942e",
+  "official_call_and_return_lines": {
+    "192": "generate_results = next_tokens",
+    "195": "input_ids = torch.cat([input_ids, next_tokens.median(dim=1)[0]], dim=-1)",
+    "238": "return generate_results[:, :, :(max_length - cur_len)]"
+  },
+  "single_patch_argument": "config.output_token_lens=[720]; horizon289 is returned in the first generation call. Samples are assigned to generate_results before the median-feedback concatenation and returned sliced; no later patch can depend on feedback."
+}
