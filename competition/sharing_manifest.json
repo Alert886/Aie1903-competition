@@ -60,7 +60,11 @@
     "lstm_flatness_20261018",
     "difference_actual_four_20261018",
     "lstm_flatness_seeds_20261018",
-    "tabicl_actual_four_20261018"
+    "tabicl_actual_four_20261018",
+    "temporal_round_20261018",
+    "foundation_temporal_20261018",
+    "distribution_shape_20261018",
+    "lstm_lowrank_20261018"
   ],
   "git_files": {
     "competition/forecast/CURSOR_REVIEW_AND_EVOLUTION_20260924.md": {
@@ -26614,6 +26618,1374 @@
     "competition/tabicl_actual_four_20261018/runs/final/lightgbm_raw_c576_exclude_MAE/candidate_official.csv": {
       "sha256": "cb9219988601200f279ac96b22941b011e9d92de7c6e7309a00f633c62787664",
       "bytes": 1140359
+    },
+    "competition/temporal_round_20261018/README.md": {
+      "sha256": "d52f33c18dd7292b84a0358a66a9f9b1712eda70c9ac07dc20a9a0abcd2449cb",
+      "bytes": 5232
+    },
+    "competition/temporal_round_20261018/audit_final.py": {
+      "sha256": "f146c290780e0514a2489178d17a10233f3cdae2cf357966044705d739caaf24",
+      "bytes": 4330
+    },
+    "competition/temporal_round_20261018/build_notebook.py": {
+      "sha256": "64ebfeacd55634a0be2029ec0e2d40182730c90ef8b56832f0b837a05ea0dcda",
+      "bytes": 8269
+    },
+    "competition/temporal_round_20261018/build_replay.py": {
+      "sha256": "cbecded2d55403daf5f8829f26c07eeaa740aa9986bb5de2902ed594d0229a06",
+      "bytes": 3478
+    },
+    "competition/temporal_round_20261018/confirm_joint.py": {
+      "sha256": "b4189654357f3d6df722b8e19beac41016564b30a1a08dea8d544c60df58ee53",
+      "bytes": 7786
+    },
+    "competition/temporal_round_20261018/delivery_manifest.json": {
+      "sha256": "8966e396e487fbc887814b7ad703ae4d91ebcfdf3b5fd5f21bd9db42c00befee",
+      "bytes": 55823
+    },
+    "competition/temporal_round_20261018/diagnostic_protocol.json": {
+      "sha256": "c96ac11b7a877ee549801b9fbdd5848d54991818dbad64e114de3e67e1aab5d5",
+      "bytes": 1996
+    },
+    "competition/temporal_round_20261018/diagnostics.py": {
+      "sha256": "0d9461608fdbabe59e826746e3741c9e85166a4e7cc1665b3f0d13f179e54e4c",
+      "bytes": 5162
+    },
+    "competition/temporal_round_20261018/diagnostics_development.json": {
+      "sha256": "90655c9257f641bc6bb3739fc3a2ef87e3e915ed4dc3deb11ededd9fd5ba58ec",
+      "bytes": 9526
+    },
+    "competition/temporal_round_20261018/finish_round.py": {
+      "sha256": "5bc717b0b16c9a6910a4414f9864772dc61b2a48fadda9cce3778bf858f3f11e",
+      "bytes": 8174
+    },
+    "competition/temporal_round_20261018/freeze_round.py": {
+      "sha256": "75ed08ce852ad2fff72cd49026fe4cd333b2bdc5874ea0e9c3fe98fc0958a979",
+      "bytes": 2802
+    },
+    "competition/temporal_round_20261018/global_frozen.json": {
+      "sha256": "c10b681a1ba3282bf73113c70659f5a70c130c9d4d041a1d2f737571c9c7b548",
+      "bytes": 3751
+    },
+    "competition/temporal_round_20261018/joint.py": {
+      "sha256": "591130236156244ca3a51d6ae6043f9296d96b949a31e72c5cf0f90c6dbe022d",
+      "bytes": 10278
+    },
+    "competition/temporal_round_20261018/joint_checks.json": {
+      "sha256": "5d56df991086b8ee149c446c96f46eaf8ab5759ed6ab8ff390aebb77bfa668ae",
+      "bytes": 8275
+    },
+    "competition/temporal_round_20261018/joint_confirmation.json": {
+      "sha256": "d929425ca32109d2d2a2689a101b5ef0d76f535409a6efe5eabfad752072ff41",
+      "bytes": 38449
+    },
+    "competition/temporal_round_20261018/joint_confirmation_binding.json": {
+      "sha256": "15d2128eaac277c25d4b89194ee03bef79d06558cb37bd86ede0f2f20848af2f",
+      "bytes": 13758
+    },
+    "competition/temporal_round_20261018/joint_development.json": {
+      "sha256": "95c50da615b7aae510f5b26341e34d3eb9da3a3c4b1bdd2b7f828c42730c9d3e",
+      "bytes": 433536
+    },
+    "competition/temporal_round_20261018/joint_development_audit.json": {
+      "sha256": "c971cb7d98c4bd21a591b9d30e47c0a78233b35b2f577863abaab407679af170",
+      "bytes": 379
+    },
+    "competition/temporal_round_20261018/joint_final_audit.json": {
+      "sha256": "fe2cbf3fb3be226eb0898f021753f0f0b31f64b50d97945ff26890754b105de3",
+      "bytes": 812
+    },
+    "competition/temporal_round_20261018/joint_frozen.json": {
+      "sha256": "4bb5ce4181ba70779fdfbbbd7da77c47a5c1840f0b13410b3751250315f47f29",
+      "bytes": 17177
+    },
+    "competition/temporal_round_20261018/joint_input_binding.json": {
+      "sha256": "e6acba97cc7b2f3d5d5e90e10b24e836a046a5c6813b4d288d37e5851f113b00",
+      "bytes": 7247
+    },
+    "competition/temporal_round_20261018/joint_protocol.json": {
+      "sha256": "4413f34e74b63dadbdcd2846e06850c2c6ef02e3b197ddb0f17fab6d071e4941",
+      "bytes": 4107
+    },
+    "competition/temporal_round_20261018/notebook_verification.json": {
+      "sha256": "9039eca2b128aeafc720561435cdd33b5ee798e832486e267d71e8b48408993f",
+      "bytes": 84
+    },
+    "competition/temporal_round_20261018/predict_frozen.py": {
+      "sha256": "d81a36631d3b6df2e2c66fd0609c72183103d4264d0cd8d785eefc9ceb60420c",
+      "bytes": 3424
+    },
+    "competition/temporal_round_20261018/replay_manifest.json": {
+      "sha256": "088eb03d94e9dfe00605f350fe8e238b4d7fb5944ef155c237cb7b4829f5be9e",
+      "bytes": 74114
+    },
+    "competition/temporal_round_20261018/replay_verification.json": {
+      "sha256": "9cfd4d219622e496d1bbf6ee59930064b2b2d8f12f4ad50482e12e4101f06195",
+      "bytes": 1024
+    },
+    "competition/temporal_round_20261018/round_summary.json": {
+      "sha256": "b9b1cfb5b9f07432962d5b0606498900fbc65e7cb81f2fae4ab76f393ee93ef7",
+      "bytes": 60189
+    },
+    "competition/temporal_round_20261018/output/jupyter-notebook/temporal-round-analysis.ipynb": {
+      "sha256": "027003bbe2fa706664fb3b1c5751ac1104a32d226652a50db56535b39339aa3d",
+      "bytes": 47712
+    },
+    "competition/temporal_round_20261018/runs/replayed_primary.csv": {
+      "sha256": "b818460a6657a980ff718934998639e5df9f7d1b388c51813be9da7bf2365a1c",
+      "bytes": 1140339
+    },
+    "competition/temporal_round_20261018/runs/joint_development/calonly_mean_exclude_M3/result.json": {
+      "sha256": "60bd86dc8b35be41123c132f1d46c4e7d3b2c50399f332be5b946a1cdd518c34",
+      "bytes": 6554
+    },
+    "competition/temporal_round_20261018/runs/joint_development/calonly_mean_exclude_M6/result.json": {
+      "sha256": "3fecb9c414a9d7c00a74633778e6829c598993dfb94d44f2998c315b0172206b",
+      "bytes": 6574
+    },
+    "competition/temporal_round_20261018/runs/joint_development/calonly_mean_exclude_MAE/result.json": {
+      "sha256": "d43ecaf1865b60359e9183d5d133afcc63406f9b089bfc2fee9df844786d74c8",
+      "bytes": 6578
+    },
+    "competition/temporal_round_20261018/runs/joint_development/calonly_mean_exclude_MAPE/result.json": {
+      "sha256": "165ab8718fc2e608538b1f27791712eec00afddb97f2540d23b8b55310a2f3ab",
+      "bytes": 6582
+    },
+    "competition/temporal_round_20261018/runs/joint_development/calonly_mean_exclude_RMSE/result.json": {
+      "sha256": "379ab8996a7c5dba52bb509efec700a1994ca6d04f5053e0330679d394bbdd97",
+      "bytes": 6582
+    },
+    "competition/temporal_round_20261018/runs/joint_development/calonly_mean_exclude_none/result.json": {
+      "sha256": "7f9a10d1debd63b51902ea7663d7b1ed3921c758f36342d656b7ea346a390e67",
+      "bytes": 6585
+    },
+    "competition/temporal_round_20261018/runs/joint_development/distribution_balanced_exclude_M3/result.json": {
+      "sha256": "ceb01110b516bfafc18cf286d25a945cc7df080732fae0221b1b6845862affed",
+      "bytes": 7300
+    },
+    "competition/temporal_round_20261018/runs/joint_development/distribution_balanced_exclude_M6/result.json": {
+      "sha256": "2dcae110376c8ae753a2fc36d3384f5ecb06452bc98bfb96a16628dc399ef545",
+      "bytes": 7279
+    },
+    "competition/temporal_round_20261018/runs/joint_development/distribution_balanced_exclude_MAE/result.json": {
+      "sha256": "60440349ff6e3fb71e478efb2f29cb493ce903a1ee22d0b4c8b0c2032b4caba2",
+      "bytes": 7327
+    },
+    "competition/temporal_round_20261018/runs/joint_development/distribution_balanced_exclude_MAPE/result.json": {
+      "sha256": "0eb8ed2cf751b33ce4eb8947f9fb616c0481c962afc671369e135843653d1158",
+      "bytes": 7362
+    },
+    "competition/temporal_round_20261018/runs/joint_development/distribution_balanced_exclude_RMSE/result.json": {
+      "sha256": "27b82d3aac677ed83980479f663db6f11aa2c385042d021e4ba39304f75b9a5f",
+      "bytes": 7286
+    },
+    "competition/temporal_round_20261018/runs/joint_development/distribution_balanced_exclude_none/result.json": {
+      "sha256": "8d56e26a771dbae288d468fa5636ac629066abc02b032647ceab385263cfc06b",
+      "bytes": 7327
+    },
+    "competition/temporal_round_20261018/runs/joint_development/distribution_mean_exclude_M3/result.json": {
+      "sha256": "12b362a3c22bfb886689dab135f4e55a3f997090d06cd893c96bd8baf8bab288",
+      "bytes": 7290
+    },
+    "competition/temporal_round_20261018/runs/joint_development/distribution_mean_exclude_M6/result.json": {
+      "sha256": "394bec65ab7677985e2c404b2e6fe59ecf0e4d72021e22ab340aa8b9c2526e69",
+      "bytes": 7256
+    },
+    "competition/temporal_round_20261018/runs/joint_development/distribution_mean_exclude_MAE/result.json": {
+      "sha256": "0d1a45946e603a51f1e0b8669f563cea35ab82184767f208fb0f897ec1d6a267",
+      "bytes": 7320
+    },
+    "competition/temporal_round_20261018/runs/joint_development/distribution_mean_exclude_MAPE/result.json": {
+      "sha256": "7ad01fac0d7a4bc14265bc5712cab8df689ba1b9495767681d70c4594157a8d3",
+      "bytes": 7305
+    },
+    "competition/temporal_round_20261018/runs/joint_development/distribution_mean_exclude_RMSE/result.json": {
+      "sha256": "c2079c67f1586dedcfac5bc26d2725497a39e9b4ef091d7847935fcfdb5052f9",
+      "bytes": 7317
+    },
+    "competition/temporal_round_20261018/runs/joint_development/distribution_mean_exclude_none/result.json": {
+      "sha256": "c44038c97ab2314880bb0be90a8aa057fe2d528dba583ffcc887b7bc3ea58309",
+      "bytes": 7260
+    },
+    "competition/temporal_round_20261018/runs/joint_development/joint_balanced_exclude_M3/result.json": {
+      "sha256": "5164797ceebdebb9df2b66de979a8a18f328cd3154fecd87ea4bb11d2e16ca14",
+      "bytes": 7509
+    },
+    "competition/temporal_round_20261018/runs/joint_development/joint_balanced_exclude_M6/result.json": {
+      "sha256": "67865dc980a0e1633d21b44f35c07b4123fd1cde3fd91872d518b9c7547a1d5a",
+      "bytes": 7509
+    },
+    "competition/temporal_round_20261018/runs/joint_development/joint_balanced_exclude_MAE/result.json": {
+      "sha256": "1505016d52a53aefdef1832a7f8881a92909c218d4a330e095c3212d4694f838",
+      "bytes": 7557
+    },
+    "competition/temporal_round_20261018/runs/joint_development/joint_balanced_exclude_MAPE/result.json": {
+      "sha256": "6cde0e4c0ab7d12d9a8c174e0ff991f5b95a22983be9d47c36462b83bdf82245",
+      "bytes": 7507
+    },
+    "competition/temporal_round_20261018/runs/joint_development/joint_balanced_exclude_RMSE/result.json": {
+      "sha256": "0a8358fb78bde8a5b084e2b84475f363afd72f341a26428c7a3bb33e0b1e6806",
+      "bytes": 7448
+    },
+    "competition/temporal_round_20261018/runs/joint_development/joint_balanced_exclude_none/result.json": {
+      "sha256": "90045dbe1816b9eac202c079fa6d42a9046d5579edf09e117b2f445bb49a252c",
+      "bytes": 7552
+    },
+    "competition/temporal_round_20261018/runs/joint_development/joint_mean_exclude_M3/result.json": {
+      "sha256": "cec916e7ffc2507095fee3e75da1c5789e0789ad1023e7362fb3ff11da8d7da2",
+      "bytes": 7460
+    },
+    "competition/temporal_round_20261018/runs/joint_development/joint_mean_exclude_M6/result.json": {
+      "sha256": "1a7d8917445bc17360f1aa87cc4e9545e13b3bd275f21a43fc0ffceba0f9510a",
+      "bytes": 7458
+    },
+    "competition/temporal_round_20261018/runs/joint_development/joint_mean_exclude_MAE/result.json": {
+      "sha256": "d843182716ec195f45eb6f23bc275d04eaf692e82bc4da9f4ee524e5b0683d05",
+      "bytes": 7546
+    },
+    "competition/temporal_round_20261018/runs/joint_development/joint_mean_exclude_MAPE/result.json": {
+      "sha256": "1e0921be95f3693111feabc6ce853389e9f0e2cce71da0b6a257b0776500b020",
+      "bytes": 7536
+    },
+    "competition/temporal_round_20261018/runs/joint_development/joint_mean_exclude_RMSE/result.json": {
+      "sha256": "8e9895ef662a251c67004afc1257830c75742e2956682e0e6aeac04030ee7dde",
+      "bytes": 7518
+    },
+    "competition/temporal_round_20261018/runs/joint_development/joint_mean_exclude_none/result.json": {
+      "sha256": "689aad5adedad148bcc434a949b248dc4ff1253514045a7565bad0ad5c3a4da3",
+      "bytes": 7474
+    },
+    "competition/temporal_round_20261018/runs/joint_development/raw_context_controls_balanced_exclude_M3/result.json": {
+      "sha256": "3e15404d621839588bdbaf139703e521259711da3bff182555ac4ee8a467627a",
+      "bytes": 6708
+    },
+    "competition/temporal_round_20261018/runs/joint_development/raw_context_controls_balanced_exclude_M6/result.json": {
+      "sha256": "9105ef74c23b4187ac498f83aebd892b99a1d8a8066f6b5e3a7cc73335694543",
+      "bytes": 6728
+    },
+    "competition/temporal_round_20261018/runs/joint_development/raw_context_controls_balanced_exclude_MAE/result.json": {
+      "sha256": "57775517fd99f9cbcbef9aaaf7a21226754b325c0f2b6c6a1091ad75eee8b4f4",
+      "bytes": 6732
+    },
+    "competition/temporal_round_20261018/runs/joint_development/raw_context_controls_balanced_exclude_MAPE/result.json": {
+      "sha256": "199af9e1e5c099d81a383572a90e588ea35a7c2eb33419039f55c2240917d284",
+      "bytes": 6736
+    },
+    "competition/temporal_round_20261018/runs/joint_development/raw_context_controls_balanced_exclude_RMSE/result.json": {
+      "sha256": "7c28d0fb9e2bd12c18bf1bbafd2da8d7890bc79f20b9d7b0a087a0c8d7e3fbe4",
+      "bytes": 6736
+    },
+    "competition/temporal_round_20261018/runs/joint_development/raw_context_controls_balanced_exclude_none/result.json": {
+      "sha256": "fa4d1008f9459315cb0ea4dadd4d8bc60ec652f3920898d0b54e706266b474d9",
+      "bytes": 6739
+    },
+    "competition/temporal_round_20261018/runs/joint_development/raw_context_controls_mean_exclude_M3/result.json": {
+      "sha256": "40432bc659a250592b49c9e4276cbceb7b02a028088ef35ff708180d4cd791c4",
+      "bytes": 6694
+    },
+    "competition/temporal_round_20261018/runs/joint_development/raw_context_controls_mean_exclude_M6/result.json": {
+      "sha256": "8ed15abf0f0c2fecb632c2536384ff55a8a6c418798cb99d75b2389dd8c79d28",
+      "bytes": 6714
+    },
+    "competition/temporal_round_20261018/runs/joint_development/raw_context_controls_mean_exclude_MAE/result.json": {
+      "sha256": "aec3c451612b94c196deffb49dabf0010e68ef1a88f8c3b4eff0e761c0f96aab",
+      "bytes": 6718
+    },
+    "competition/temporal_round_20261018/runs/joint_development/raw_context_controls_mean_exclude_MAPE/result.json": {
+      "sha256": "beab6319966971253ed7e9f7f7bf96c61d2ec0d08ad82481185e5034ba054e52",
+      "bytes": 6722
+    },
+    "competition/temporal_round_20261018/runs/joint_development/raw_context_controls_mean_exclude_RMSE/result.json": {
+      "sha256": "1c28478339676f04b66a004eed84344d82003f93efe314379a3cca8cb0bfaef8",
+      "bytes": 6722
+    },
+    "competition/temporal_round_20261018/runs/joint_development/raw_context_controls_mean_exclude_none/result.json": {
+      "sha256": "f429c66dac755726bc43b240e1d658446b7dd0d80333b8d1a7435500c1e4b1e4",
+      "bytes": 6725
+    },
+    "competition/temporal_round_20261018/runs/joint_development/temporal_balanced_exclude_M3/result.json": {
+      "sha256": "a82d0c01baacf63b4069b36966c32b7c9df193b7d006d326f878d090cd8cd8e9",
+      "bytes": 6734
+    },
+    "competition/temporal_round_20261018/runs/joint_development/temporal_balanced_exclude_M6/result.json": {
+      "sha256": "1664bd576a5a397ac9e6036fb582c82d236fbc01415cdc6683ecbe64f440a177",
+      "bytes": 6754
+    },
+    "competition/temporal_round_20261018/runs/joint_development/temporal_balanced_exclude_MAE/result.json": {
+      "sha256": "fd304f223116c90c350760a6e34c196dcf0beb3f3a47643c4e73577645251c0e",
+      "bytes": 6758
+    },
+    "competition/temporal_round_20261018/runs/joint_development/temporal_balanced_exclude_MAPE/result.json": {
+      "sha256": "85a5a21fc4fccc07acd426b7bef1147c0b533b9a54a9b3bf8d3b76518ccb3329",
+      "bytes": 6762
+    },
+    "competition/temporal_round_20261018/runs/joint_development/temporal_balanced_exclude_RMSE/result.json": {
+      "sha256": "1a2c4eba6987d8101c7ccf4409bcf699d091908b7e8b52556414f3dfd78a88de",
+      "bytes": 6762
+    },
+    "competition/temporal_round_20261018/runs/joint_development/temporal_balanced_exclude_none/result.json": {
+      "sha256": "1a5938c4aada8861dd7be3c9cc9eed42b28df4d890de3bbc28b66b73000fe3a5",
+      "bytes": 6765
+    },
+    "competition/temporal_round_20261018/runs/joint_development/temporal_mean_exclude_M3/result.json": {
+      "sha256": "6f08f4d49df443505da1c342663fa4430d8cf71a98158bae1733d3a48c8cdd73",
+      "bytes": 6720
+    },
+    "competition/temporal_round_20261018/runs/joint_development/temporal_mean_exclude_M6/result.json": {
+      "sha256": "33ceecbe565abbe5ee5121b2a6e6073f88f2b3b61d7041a3605ef1f3897629b9",
+      "bytes": 6740
+    },
+    "competition/temporal_round_20261018/runs/joint_development/temporal_mean_exclude_MAE/result.json": {
+      "sha256": "a5f4504082fec85222720f5abe49120593aed51a48b51a3978710969a00572f4",
+      "bytes": 6744
+    },
+    "competition/temporal_round_20261018/runs/joint_development/temporal_mean_exclude_MAPE/result.json": {
+      "sha256": "5891811ea69c6c137ed7c6b1a50605cf051fd5feb2356bc4f20979f6d70929d3",
+      "bytes": 6748
+    },
+    "competition/temporal_round_20261018/runs/joint_development/temporal_mean_exclude_RMSE/result.json": {
+      "sha256": "7807958187d3c15fe0e763631a39feb7ff58f90561c00bb21ddd0ae960dc9c66",
+      "bytes": 6748
+    },
+    "competition/temporal_round_20261018/runs/joint_development/temporal_mean_exclude_none/result.json": {
+      "sha256": "a63700918957db1497689dfbe03fb7825287030844f9e6c7e1f0d0e010035dd7",
+      "bytes": 6751
+    },
+    "competition/temporal_round_20261018/runs/joint_final/distribution_balanced_exclude_none/candidate_official.csv": {
+      "sha256": "b818460a6657a980ff718934998639e5df9f7d1b388c51813be9da7bf2365a1c",
+      "bytes": 1140339
+    },
+    "competition/temporal_round_20261018/runs/joint_final/joint_balanced_exclude_RMSE/candidate_official.csv": {
+      "sha256": "3a48d22a4c6a5b85788d01d504911583b336e5e9cb2d6345d9c8b97432d0c435",
+      "bytes": 1140462
+    },
+    "competition/foundation_temporal_20261018/README.md": {
+      "sha256": "4dafe97e074874099ba03ce717828d65867c23d7e0200c7fa84f2fc35c016145",
+      "bytes": 7301
+    },
+    "competition/foundation_temporal_20261018/audit.py": {
+      "sha256": "f85874aa6071db6e72928927a854ec49cc51e1009a6f78ccc600500dd6fb8256",
+      "bytes": 7235
+    },
+    "competition/foundation_temporal_20261018/audit_joint_caches.py": {
+      "sha256": "bd142754a5c2d9728a355e2ea2ab6b61b6f495a74da271d21b68dbe8bffc7daa",
+      "bytes": 4196
+    },
+    "competition/foundation_temporal_20261018/cpu_checks.py": {
+      "sha256": "1e12e3dc68961367cc58f1f9be7e0fe01ad7cc91ea2785ea19656eddb9aea371",
+      "bytes": 4020
+    },
+    "competition/foundation_temporal_20261018/delivery_manifest.json": {
+      "sha256": "a6814afeb13ada8976c45b723cbb6aba3f579e5017d5a65b0ec399ab76bef61a",
+      "bytes": 68108
+    },
+    "competition/foundation_temporal_20261018/delivery_summary.json": {
+      "sha256": "c118e692aa738b4992ffa3f0a1e4c83e2585d7c6998947bd5774cd04895e51e9",
+      "bytes": 1591
+    },
+    "competition/foundation_temporal_20261018/dev_runtime.log": {
+      "sha256": "dba6c2e1246a5971cb998f0f24077e777ea47357bd13436bf0d744b1e2bf0055",
+      "bytes": 2493
+    },
+    "competition/foundation_temporal_20261018/development_summary.json": {
+      "sha256": "dda963c46a9b66e81a7d3226a38651c9e920cdcc1072dfd9f81fb35c305b1b85",
+      "bytes": 6356
+    },
+    "competition/foundation_temporal_20261018/diagnostics_development.json": {
+      "sha256": "3931ffb479248e645114be5480a126a3ab6a488f3931c2df2dd6f2d299bd1e86",
+      "bytes": 5950
+    },
+    "competition/foundation_temporal_20261018/environment_dev.json": {
+      "sha256": "dc88abfeaa9b2845fc28e5aabaae2ba1b765d0c1040a0c9212832f9c0c9214f8",
+      "bytes": 655
+    },
+    "competition/foundation_temporal_20261018/environment_joint_confirmation.json": {
+      "sha256": "1be0bbc938292b8d4fe0306590edd6b8f07e8ab2f34812284d8ba190c811f664",
+      "bytes": 557
+    },
+    "competition/foundation_temporal_20261018/finish.py": {
+      "sha256": "d9c09efa154b7cdcb893fc5df0073e676886d29eef26e114708d90b8310577b5",
+      "bytes": 3137
+    },
+    "competition/foundation_temporal_20261018/fit.py": {
+      "sha256": "1a51034364902503b18f090b5a0d3baef939216d5261f8a543b8c2d068234a37",
+      "bytes": 10887
+    },
+    "competition/foundation_temporal_20261018/joint_runtime.log": {
+      "sha256": "d213a81371b86afa5c42028ac96ec470934685defe80d485209c0a3478f38110",
+      "bytes": 2816
+    },
+    "competition/foundation_temporal_20261018/joint_runtime_registration.json": {
+      "sha256": "3a6b76ebdeb7449086d97517b6cf74646c651cce794ab2c20184ab4a9e7f5148",
+      "bytes": 1960
+    },
+    "competition/foundation_temporal_20261018/protocol.json": {
+      "sha256": "139b2030aec359d65266754a388b92657f2f677a031c8109aa5efe7a44738c24",
+      "bytes": 12013
+    },
+    "competition/foundation_temporal_20261018/register.py": {
+      "sha256": "21e58194378c918b7eccded676332c84ede36491b5b080aef948b288fa91b13d",
+      "bytes": 7477
+    },
+    "competition/foundation_temporal_20261018/runtime.py": {
+      "sha256": "a02e7b3de4fda588da074042fc229f0ea800dc6b4cc28fbf2ea4355a4fbd7c1c",
+      "bytes": 6383
+    },
+    "competition/foundation_temporal_20261018/runtime_joint.py": {
+      "sha256": "012229c6e488e551048ab756033460e11839b69a112355eccd96bba803ac94b9",
+      "bytes": 8000
+    },
+    "competition/foundation_temporal_20261018/search.log": {
+      "sha256": "7e470d323473ceefeab8db43080724de4cc78d92fa5dcb825b9b6f30d920f9e8",
+      "bytes": 2348
+    },
+    "competition/foundation_temporal_20261018/source_registration.json": {
+      "sha256": "88f418660667ed06588e77ff24ebd658530a13cf100d112967a8c6920133b240",
+      "bytes": 3124
+    },
+    "competition/foundation_temporal_20261018/summarize_development.py": {
+      "sha256": "52d97496e9c0b09394420e0209b943f3dc7cd680b520e41e25d29030d764292f",
+      "bytes": 2757
+    },
+    "competition/foundation_temporal_20261018/temporal.py": {
+      "sha256": "e7b8dd1454d6e4df03420b36b08f9e0e7c404b00e973fed612fc6bd6b2a5d52c",
+      "bytes": 6012
+    },
+    "competition/foundation_temporal_20261018/archives/missing_replay_source.log": {
+      "sha256": "698b694ee750ac52e6e211aea8da651d1eb08d3434a34d58f5d7a95da63647a4",
+      "bytes": 1283
+    },
+    "competition/foundation_temporal_20261018/runs/cpu_verification.json": {
+      "sha256": "2c0863c923da029ad92a910bb945108ecf9a1376d7a400deaa6eb887c4d4ae81",
+      "bytes": 29634
+    },
+    "competition/foundation_temporal_20261018/runs/development.json": {
+      "sha256": "38edf706b01fd43d4863cc78d673abfc7e57b5172d7f8410b23dadd13d977260",
+      "bytes": 412414
+    },
+    "competition/foundation_temporal_20261018/runs/frozen.json": {
+      "sha256": "ff29a3518d1974187c2eceb11a965aa0d4431d089b9f8b61dc04383657263c53",
+      "bytes": 549
+    },
+    "competition/foundation_temporal_20261018/runs/independent_development_audit.json": {
+      "sha256": "7825ad3bfe67d4cdcb76162ed644032574661d10acc9101cca66c6e0ac67c0ce",
+      "bytes": 11861
+    },
+    "competition/foundation_temporal_20261018/runs/independent_joint_cache_audit.json": {
+      "sha256": "1c1ed8ceacff0f501ec696d06cd8a94b74b3527a91ae7716f14a32c74a31d643",
+      "bytes": 5475
+    },
+    "competition/foundation_temporal_20261018/runs/memory_preflight.json": {
+      "sha256": "daaf6711c8da7af679377c8cdc48df48a66bba9a1a21729db0e69c37c29fe57b",
+      "bytes": 789
+    },
+    "competition/foundation_temporal_20261018/runs/model_verification_dev.json": {
+      "sha256": "ef2b3d44d6b746d7f27f25a3ad9966bfb6cf87bc452fc947930e3ec97121277f",
+      "bytes": 1966
+    },
+    "competition/foundation_temporal_20261018/runs/model_verification_joint_confirmation.json": {
+      "sha256": "8ff62a3ad6cabeb5f0666e779ef9679eed16cd2a8a059ba4dbe928cbccbd00d4",
+      "bytes": 1194
+    },
+    "competition/foundation_temporal_20261018/runs/verification.json": {
+      "sha256": "365ae298825b8140f95239e5cdd53a6e7debfeeab489b3a620980864ad76ae8b",
+      "bytes": 4798
+    },
+    "competition/foundation_temporal_20261018/runs/development/asinh_k12_exclude_M3/result.json": {
+      "sha256": "dfaa33f8f6bae060a02f5dedba6cd8cd3c9888869832bedfc7ac1bcd03b92768",
+      "bytes": 6638
+    },
+    "competition/foundation_temporal_20261018/runs/development/asinh_k12_exclude_M6/result.json": {
+      "sha256": "4262e52d72b81dc824e06e6210345976e4dc11c66d5fcdf25e0862ac83da12a7",
+      "bytes": 6658
+    },
+    "competition/foundation_temporal_20261018/runs/development/asinh_k12_exclude_MAE/result.json": {
+      "sha256": "dc36e16f89bfe57bb481580007c4b0854f81b0ca10765b016013539774dce959",
+      "bytes": 6662
+    },
+    "competition/foundation_temporal_20261018/runs/development/asinh_k12_exclude_MAPE/result.json": {
+      "sha256": "f024dee44f464b1503dccf3feb85a311cff05274b862c9d74b425b3a04422cf6",
+      "bytes": 6666
+    },
+    "competition/foundation_temporal_20261018/runs/development/asinh_k12_exclude_RMSE/result.json": {
+      "sha256": "e29cfd3e3ffbf45ba6721ecc895896d88e5f04724e2a466c8dd12b8fba5b77a1",
+      "bytes": 6666
+    },
+    "competition/foundation_temporal_20261018/runs/development/asinh_k12_exclude_none/result.json": {
+      "sha256": "f8e5730244aaba14902fe21b337e551400b10280a6ba689502dd374afc4c987e",
+      "bytes": 6669
+    },
+    "competition/foundation_temporal_20261018/runs/development/asinh_k3_exclude_M3/result.json": {
+      "sha256": "d984ec5446d3a8f92592d3343016b470e379498273aadb0c53547193902b6bf8",
+      "bytes": 6633
+    },
+    "competition/foundation_temporal_20261018/runs/development/asinh_k3_exclude_M6/result.json": {
+      "sha256": "7be91855980a344b9fdbfef2ad350f5a10f20c3f869dc32963517b81ac956f38",
+      "bytes": 6653
+    },
+    "competition/foundation_temporal_20261018/runs/development/asinh_k3_exclude_MAE/result.json": {
+      "sha256": "7b9075e45e79771a96e28620e64cb825f83b8186d617effffcf1dd645138bc43",
+      "bytes": 6657
+    },
+    "competition/foundation_temporal_20261018/runs/development/asinh_k3_exclude_MAPE/result.json": {
+      "sha256": "cb35b4c69970583baceafce925752451b0b79e5c02b74066a344e000976c5112",
+      "bytes": 6661
+    },
+    "competition/foundation_temporal_20261018/runs/development/asinh_k3_exclude_RMSE/result.json": {
+      "sha256": "5bf98875d18feb98bb9fdceb412742eaa742f39861af7ac5267dbdd88e4a171c",
+      "bytes": 6661
+    },
+    "competition/foundation_temporal_20261018/runs/development/asinh_k3_exclude_none/result.json": {
+      "sha256": "f341ea309f177897d4b26df2873d40a655ad8dc22bd1b05854bb197a091d800e",
+      "bytes": 6664
+    },
+    "competition/foundation_temporal_20261018/runs/development/asinh_k6_exclude_M3/result.json": {
+      "sha256": "5f0cff90ea2f473c57c881a5a0732df1d3674d2da5b93b24d6e4304af7fca43d",
+      "bytes": 6633
+    },
+    "competition/foundation_temporal_20261018/runs/development/asinh_k6_exclude_M6/result.json": {
+      "sha256": "8a9a3d03e32c9e295b79e393edb09f6a159aace5878d92e8ce94f4952c098ce9",
+      "bytes": 6653
+    },
+    "competition/foundation_temporal_20261018/runs/development/asinh_k6_exclude_MAE/result.json": {
+      "sha256": "c6b7fdf480d40fd98e59d52f86e7087ea2e62d8b28ab2766a873ecab038abc0b",
+      "bytes": 6657
+    },
+    "competition/foundation_temporal_20261018/runs/development/asinh_k6_exclude_MAPE/result.json": {
+      "sha256": "b25b5fcac4eb07d80018c933ed3d9f428265ad0ee311d6aaba16bdd20e1ec2db",
+      "bytes": 6661
+    },
+    "competition/foundation_temporal_20261018/runs/development/asinh_k6_exclude_RMSE/result.json": {
+      "sha256": "a01a9fe23efb17f70336483e2181338423c4a4bb89d07e45064641aee6087ec9",
+      "bytes": 6661
+    },
+    "competition/foundation_temporal_20261018/runs/development/asinh_k6_exclude_none/result.json": {
+      "sha256": "eacbfa1707aaafda788a7fe22b4cb28da99ef5bcee99015a784b79d2757f6b28",
+      "bytes": 6664
+    },
+    "competition/foundation_temporal_20261018/runs/development/calibration_control_exclude_M3/result.json": {
+      "sha256": "de4dc1d49028793433321858da5579ecae9bc88af825aec28af4752db66b29dd",
+      "bytes": 6664
+    },
+    "competition/foundation_temporal_20261018/runs/development/calibration_control_exclude_M6/result.json": {
+      "sha256": "b988f06fa75d0ba74f00d232aefffb89e3db088f40ae832094ff67952eba1c85",
+      "bytes": 6684
+    },
+    "competition/foundation_temporal_20261018/runs/development/calibration_control_exclude_MAE/result.json": {
+      "sha256": "539a26b8e0896f2db22eabc19582bea2c693bd1188eca6f03a7825f6a7bc5a05",
+      "bytes": 6688
+    },
+    "competition/foundation_temporal_20261018/runs/development/calibration_control_exclude_MAPE/result.json": {
+      "sha256": "000c1cfa880c338d7d0db4a280899eb3ff62475c4da7fa0ecb0eb65cafed4348",
+      "bytes": 6692
+    },
+    "competition/foundation_temporal_20261018/runs/development/calibration_control_exclude_RMSE/result.json": {
+      "sha256": "5054c2db880ba6e9340803c2a02dca2a14e6dc77bfe05c51b8f1638bab0ec804",
+      "bytes": 6692
+    },
+    "competition/foundation_temporal_20261018/runs/development/calibration_control_exclude_none/result.json": {
+      "sha256": "367895695c42bd720d38389a63145f532f6ada54bf48a53046217c8b88c577be",
+      "bytes": 6695
+    },
+    "competition/foundation_temporal_20261018/runs/development/raw5_control_exclude_M3/result.json": {
+      "sha256": "72b6e5bd3a381ca5e53181c7588c08cabf27eee20f78b2bce4b1274db4238352",
+      "bytes": 6652
+    },
+    "competition/foundation_temporal_20261018/runs/development/raw5_control_exclude_M6/result.json": {
+      "sha256": "56c2849e2d2b8917945758c6070caaa1d1d18310d17d7ed5e9023126f5525ae9",
+      "bytes": 6672
+    },
+    "competition/foundation_temporal_20261018/runs/development/raw5_control_exclude_MAE/result.json": {
+      "sha256": "b5e31472b433b497896acc7196c934870bdaa6997898325b6ed360f303ee5303",
+      "bytes": 6676
+    },
+    "competition/foundation_temporal_20261018/runs/development/raw5_control_exclude_MAPE/result.json": {
+      "sha256": "1ae02b8bb80e960be8630f8887b9df357a2895c334cc4cd518ab39d47751b149",
+      "bytes": 6680
+    },
+    "competition/foundation_temporal_20261018/runs/development/raw5_control_exclude_RMSE/result.json": {
+      "sha256": "48572a4d932c6f9d56a90d76db05a6d3daf5103ee7ccee7a845f1eb9d77947ab",
+      "bytes": 6680
+    },
+    "competition/foundation_temporal_20261018/runs/development/raw5_control_exclude_none/result.json": {
+      "sha256": "c9e840d0e54f8e1001d4ca41a615696078625b9fecc5b78c0295eb98b792deff",
+      "bytes": 6683
+    },
+    "competition/foundation_temporal_20261018/runs/development/raw_fullprefix_control_exclude_M3/result.json": {
+      "sha256": "3163e5e815e0fd54c05e4282fbb2107759beabaf9300b188bf6c4d81f0b28cbd",
+      "bytes": 6702
+    },
+    "competition/foundation_temporal_20261018/runs/development/raw_fullprefix_control_exclude_M6/result.json": {
+      "sha256": "df8ae7b409d47dd7bd7f69dea341b1784b89ff6bb659d8f9d3543e377f2f036e",
+      "bytes": 6722
+    },
+    "competition/foundation_temporal_20261018/runs/development/raw_fullprefix_control_exclude_MAE/result.json": {
+      "sha256": "cda259e0420b8bf7b5a0c000b35c08db58b286456c2b7ed77179ea5666bc50e8",
+      "bytes": 6726
+    },
+    "competition/foundation_temporal_20261018/runs/development/raw_fullprefix_control_exclude_MAPE/result.json": {
+      "sha256": "befea2d9ef07033514d90aa567c0d80450f468995c407ca9e79dce907cd46cf0",
+      "bytes": 6730
+    },
+    "competition/foundation_temporal_20261018/runs/development/raw_fullprefix_control_exclude_RMSE/result.json": {
+      "sha256": "7d72b61a44f8fc359fcff67ad7339b8633f96c54f084eab21f8e4e5ca6c780e5",
+      "bytes": 6730
+    },
+    "competition/foundation_temporal_20261018/runs/development/raw_fullprefix_control_exclude_none/result.json": {
+      "sha256": "1d6b874fa165306df27d69d941a0a320781d2e39d74a5dc98fecf09e1ff5e3d1",
+      "bytes": 6733
+    },
+    "competition/foundation_temporal_20261018/runs/development/raw_k12_exclude_M3/result.json": {
+      "sha256": "1f42f8f6c9724db12cad9ee23a1625fabcbcb2114b74e3a01c53c1fffdcb0fd3",
+      "bytes": 6628
+    },
+    "competition/foundation_temporal_20261018/runs/development/raw_k12_exclude_M6/result.json": {
+      "sha256": "0e272b72686a4a9adf064552a6e0b9a3d7d4efdd89bd91b8b1a54d0b036601df",
+      "bytes": 6648
+    },
+    "competition/foundation_temporal_20261018/runs/development/raw_k12_exclude_MAE/result.json": {
+      "sha256": "3cd45292221a75ca898cdb3f168d843141db4fc22d95c59b620a5402929057e1",
+      "bytes": 6652
+    },
+    "competition/foundation_temporal_20261018/runs/development/raw_k12_exclude_MAPE/result.json": {
+      "sha256": "2ad452474723136430327f94830a8f8e43bcc13d97e54e4492d25134537e7f24",
+      "bytes": 6656
+    },
+    "competition/foundation_temporal_20261018/runs/development/raw_k12_exclude_RMSE/result.json": {
+      "sha256": "eb732bbb34436eaaf251cf7ebc9ad31b2fbec8723ef7de90cf8ac3102b8d536e",
+      "bytes": 6656
+    },
+    "competition/foundation_temporal_20261018/runs/development/raw_k12_exclude_none/result.json": {
+      "sha256": "47f912d0a1d812c656837a4ec47cf431d828bae55bcd5d0671b57178746dec87",
+      "bytes": 6659
+    },
+    "competition/foundation_temporal_20261018/runs/development/raw_k3_exclude_M3/result.json": {
+      "sha256": "e20e143cf956125e94e3026e5e82ce6a098f188396dc2b1ffb38f97258721787",
+      "bytes": 6623
+    },
+    "competition/foundation_temporal_20261018/runs/development/raw_k3_exclude_M6/result.json": {
+      "sha256": "2d6014b7168c3492e26db50548808f4a4ae7c32a24ea4a19ef155a04ac67679e",
+      "bytes": 6643
+    },
+    "competition/foundation_temporal_20261018/runs/development/raw_k3_exclude_MAE/result.json": {
+      "sha256": "dbfec3f531e8ad8fb89b7a3f9dc76350c9272019819fcbf33b0be4d6c29c17d9",
+      "bytes": 6647
+    },
+    "competition/foundation_temporal_20261018/runs/development/raw_k3_exclude_MAPE/result.json": {
+      "sha256": "b93985392b09537975d924f57072855439c170c6265a05887c27e20391e1dcf1",
+      "bytes": 6651
+    },
+    "competition/foundation_temporal_20261018/runs/development/raw_k3_exclude_RMSE/result.json": {
+      "sha256": "e2d20a4ed1937fdc683080450176f1d9cf68e8ad1a676b9bf7efb7fd101db8e4",
+      "bytes": 6651
+    },
+    "competition/foundation_temporal_20261018/runs/development/raw_k3_exclude_none/result.json": {
+      "sha256": "0c675d6f2139e7412b11be17b0a3b4a5d402c19b4db556005a2d4caa64fa63ff",
+      "bytes": 6654
+    },
+    "competition/foundation_temporal_20261018/runs/development/raw_k6_exclude_M3/result.json": {
+      "sha256": "88dcb8edbf6b295bbfcbb942d0589d24916b8f1c6b765a1d71a9c2dc5b38b4cf",
+      "bytes": 6623
+    },
+    "competition/foundation_temporal_20261018/runs/development/raw_k6_exclude_M6/result.json": {
+      "sha256": "fc0fd15f27fe95ea1e3a2e2f20ba93b1b7fc8429432afa408bdf992f18f4d415",
+      "bytes": 6643
+    },
+    "competition/foundation_temporal_20261018/runs/development/raw_k6_exclude_MAE/result.json": {
+      "sha256": "dfd701e963ec0bf63e8a6d612b6c7ba38fbce3ed01cb93fc50cfa78233125fa1",
+      "bytes": 6647
+    },
+    "competition/foundation_temporal_20261018/runs/development/raw_k6_exclude_MAPE/result.json": {
+      "sha256": "9b277a250f2dbc9842d4cb6f4e586028069e6f468801536aceee501100b6f692",
+      "bytes": 6651
+    },
+    "competition/foundation_temporal_20261018/runs/development/raw_k6_exclude_RMSE/result.json": {
+      "sha256": "66fa598aec703eda2b127ec8ba5bf50309c3da84d2934be0fee936dd3c761bdd",
+      "bytes": 6651
+    },
+    "competition/foundation_temporal_20261018/runs/development/raw_k6_exclude_none/result.json": {
+      "sha256": "df8dfae5668c727e6f7354ecd635ef149cb232611eb00107288e4b53a4864707",
+      "bytes": 6654
+    },
+    "competition/foundation_temporal_20261018/runs/forecasts/asinh_k12/1008.json": {
+      "sha256": "9548f536a0ff72ab53b0d7eff3d94af97afaa35b409f2545aa8be79e1de4c19e",
+      "bytes": 1219
+    },
+    "competition/foundation_temporal_20261018/runs/forecasts/asinh_k12/1152.json": {
+      "sha256": "3660d0d51b9cc0b0b5e947d28649d363121b0a647bd478325beb4eeebddb85ef",
+      "bytes": 1219
+    },
+    "competition/foundation_temporal_20261018/runs/forecasts/asinh_k12/1439.json": {
+      "sha256": "f2961f1926000b4ad5c3d1a990e9d4068008c3a41b621305784b057ffe697ba7",
+      "bytes": 1220
+    },
+    "competition/foundation_temporal_20261018/runs/forecasts/asinh_k12/1728.json": {
+      "sha256": "85c85d08d8712862eb2dc075762e61ed241d10547a1f078fd8ae13a52e9d4cd2",
+      "bytes": 1223
+    },
+    "competition/foundation_temporal_20261018/runs/forecasts/asinh_k12/576.json": {
+      "sha256": "65d2a9a6896ece74267e0ab92f2776a3b4a282ba140dbc312e2a2f1148fdcf5c",
+      "bytes": 1216
+    },
+    "competition/foundation_temporal_20261018/runs/forecasts/asinh_k12/720.json": {
+      "sha256": "c8fba780935236f283177dfc9a1f52e66dbc7b595aff169b945f42921298c0e8",
+      "bytes": 1216
+    },
+    "competition/foundation_temporal_20261018/runs/forecasts/asinh_k12/864.json": {
+      "sha256": "382111a13b24d8b1b58128e0c8210b41dd29640bbca37f6177829a55ef5e8cad",
+      "bytes": 1215
+    },
+    "competition/foundation_temporal_20261018/runs/forecasts/asinh_k3/1008.json": {
+      "sha256": "da72f90c4c84588269949d92a85a2906f4beaa9aa1c806d1531e4cd43189ca15",
+      "bytes": 1217
+    },
+    "competition/foundation_temporal_20261018/runs/forecasts/asinh_k3/1152.json": {
+      "sha256": "ced1e67d598053b24030666c866370326599987bfebfd9c85067bf8a2ec8d019",
+      "bytes": 1218
+    },
+    "competition/foundation_temporal_20261018/runs/forecasts/asinh_k3/1439.json": {
+      "sha256": "2b8d0f2f6406df545fdb2b77c5a6da589bbe7b58347ecdc8f7eac66f77b5671a",
+      "bytes": 1219
+    },
+    "competition/foundation_temporal_20261018/runs/forecasts/asinh_k3/1728.json": {
+      "sha256": "cce4310e665424c4cab6912cc5ed5168f205b1c1141779d3f758ade68ac6036d",
+      "bytes": 1218
+    },
+    "competition/foundation_temporal_20261018/runs/forecasts/asinh_k3/576.json": {
+      "sha256": "1deee808b12dac275e7d403f3c7cbd3506bba39c83e1b56fe1a1aca95c45a0c0",
+      "bytes": 1213
+    },
+    "competition/foundation_temporal_20261018/runs/forecasts/asinh_k3/720.json": {
+      "sha256": "fcaebfb120b3be7fd36e57c517fabdce9d99facd403b62df9f5666d3971c9c82",
+      "bytes": 1214
+    },
+    "competition/foundation_temporal_20261018/runs/forecasts/asinh_k3/864.json": {
+      "sha256": "aef80a7a79c4f11f0521cc0261d3cde07b364fd1737557ac4dd87601897d1302",
+      "bytes": 1213
+    },
+    "competition/foundation_temporal_20261018/runs/forecasts/asinh_k6/1008.json": {
+      "sha256": "5712c8ee4c628e0a6f6bff7ac793b76cdbdd9a06357dbfa6829182cedeb6aed4",
+      "bytes": 1218
+    },
+    "competition/foundation_temporal_20261018/runs/forecasts/asinh_k6/1152.json": {
+      "sha256": "0b23a686118c83d785041653715fb5a3bcd81c81e2eca2cee2f953a93042f062",
+      "bytes": 1218
+    },
+    "competition/foundation_temporal_20261018/runs/forecasts/asinh_k6/1439.json": {
+      "sha256": "53553dc2e54cc368f79941db98075e7cfefb938f1bc8ec2eda5119b0d38f7571",
+      "bytes": 1219
+    },
+    "competition/foundation_temporal_20261018/runs/forecasts/asinh_k6/1728.json": {
+      "sha256": "32a9c7ffe6977d46b15d2901998009afe7bc6968d4730392ee198f3350c855a1",
+      "bytes": 1216
+    },
+    "competition/foundation_temporal_20261018/runs/forecasts/asinh_k6/576.json": {
+      "sha256": "e89df972b8ce254bd399646a8d25a31cb7a88af7eba7dd2ce861d6833700479e",
+      "bytes": 1211
+    },
+    "competition/foundation_temporal_20261018/runs/forecasts/asinh_k6/720.json": {
+      "sha256": "2a4c50479320124508fb22f8394976daad0e0075d152d4e873e8c137ed43cada",
+      "bytes": 1213
+    },
+    "competition/foundation_temporal_20261018/runs/forecasts/asinh_k6/864.json": {
+      "sha256": "014352905eede9b7badd607123c10885864339528503c4c4856bad2d8ad976d9",
+      "bytes": 1214
+    },
+    "competition/foundation_temporal_20261018/runs/forecasts/raw_fullprefix_control/1008.json": {
+      "sha256": "6eefa9e369b545389a9d5e4236923e77313c2f817f702e8d13083f109bfa0c90",
+      "bytes": 1247
+    },
+    "competition/foundation_temporal_20261018/runs/forecasts/raw_fullprefix_control/720.json": {
+      "sha256": "de17b4ea1ee288bdb317b5be466c63cda39b70d4a61b0e9b75ae60c3a5c13c47",
+      "bytes": 1242
+    },
+    "competition/foundation_temporal_20261018/runs/forecasts/raw_fullprefix_control/864.json": {
+      "sha256": "4841c1a98ca59b0173e55f9b3a3c71a4534184272351f0bab602d27e278dcbfc",
+      "bytes": 1242
+    },
+    "competition/foundation_temporal_20261018/runs/forecasts/raw_k12/1008.json": {
+      "sha256": "bc622883481428dbdac6dec0655652ee5298a69e60b35fa705fa6d85158181f4",
+      "bytes": 1214
+    },
+    "competition/foundation_temporal_20261018/runs/forecasts/raw_k12/1152.json": {
+      "sha256": "a68ec3a6f3bfa4047b34294ed8589de905aa3306d4778a6470d5b6fcfc717787",
+      "bytes": 1212
+    },
+    "competition/foundation_temporal_20261018/runs/forecasts/raw_k12/1439.json": {
+      "sha256": "ff9e43d23355c6eacbb2355cc50fc578612ce314e49fc069e6fc59cd3c2431e8",
+      "bytes": 1215
+    },
+    "competition/foundation_temporal_20261018/runs/forecasts/raw_k12/1728.json": {
+      "sha256": "d081e4e2420095fcf3d7bce7a3d8ec9677d19a9f2c06630c357cb26544190965",
+      "bytes": 1217
+    },
+    "competition/foundation_temporal_20261018/runs/forecasts/raw_k12/576.json": {
+      "sha256": "d5b95bd03bb125120654a864eb36bb9ee2a88bfa34a3d0ebba93fe6f2c684596",
+      "bytes": 1210
+    },
+    "competition/foundation_temporal_20261018/runs/forecasts/raw_k12/720.json": {
+      "sha256": "cdfabf27d724484593d9305e9b1dc1af9a6f674f5cad59acfbed3b4c1198c897",
+      "bytes": 1210
+    },
+    "competition/foundation_temporal_20261018/runs/forecasts/raw_k12/864.json": {
+      "sha256": "669981f70e8840bb593c579adc4dc04ed7a26bd4e0b006bb972f9a41c8cf383c",
+      "bytes": 1209
+    },
+    "competition/foundation_temporal_20261018/runs/forecasts/raw_k3/1008.json": {
+      "sha256": "e06ad2762247c090d89863da4e8ef1020177608bd77e0302546e63d2234a72a2",
+      "bytes": 1211
+    },
+    "competition/foundation_temporal_20261018/runs/forecasts/raw_k3/1152.json": {
+      "sha256": "9e661f16eb3476f95d616cf2bedc69258f7fe202b9813365b9e9fda3e9e4fda0",
+      "bytes": 1211
+    },
+    "competition/foundation_temporal_20261018/runs/forecasts/raw_k3/1439.json": {
+      "sha256": "e6e337d962cdd82784e10aebeb1243766f28337667bba93d358bbe487b1ec29f",
+      "bytes": 1213
+    },
+    "competition/foundation_temporal_20261018/runs/forecasts/raw_k3/1728.json": {
+      "sha256": "dd7d23666e2107aaca5ccd30fcf04eb56f0f38f4ea72227134eeccfbb95ae265",
+      "bytes": 1212
+    },
+    "competition/foundation_temporal_20261018/runs/forecasts/raw_k3/576.json": {
+      "sha256": "ce1153a888b8a944fdd24aa3e412c5ecea4d75d1d4f1ae86324112461b4df247",
+      "bytes": 1206
+    },
+    "competition/foundation_temporal_20261018/runs/forecasts/raw_k3/720.json": {
+      "sha256": "96c049d16c8f77e06185f3c40e0218edb36eab6f9cda03b8ce550b4297f96da4",
+      "bytes": 1208
+    },
+    "competition/foundation_temporal_20261018/runs/forecasts/raw_k3/864.json": {
+      "sha256": "1fb67d563dfbdb6064b32e9257cd2a5d847fa0a6b27def10b91a67100fffed7f",
+      "bytes": 1207
+    },
+    "competition/foundation_temporal_20261018/runs/forecasts/raw_k6/1008.json": {
+      "sha256": "442895cf195c6164950c177b161c8e914a170bd868c264fa0259e40620c9e3d9",
+      "bytes": 1212
+    },
+    "competition/foundation_temporal_20261018/runs/forecasts/raw_k6/1152.json": {
+      "sha256": "da6e9ce001c72b7b00d6b0ce423adcc407ed46acf7d7b6725e3f42e160d8004b",
+      "bytes": 1212
+    },
+    "competition/foundation_temporal_20261018/runs/forecasts/raw_k6/1439.json": {
+      "sha256": "0b09933fab5d30cfdc99207afc5b803636c2d069323c03ca7377b82d16492fb3",
+      "bytes": 1212
+    },
+    "competition/foundation_temporal_20261018/runs/forecasts/raw_k6/1728.json": {
+      "sha256": "529a4462bc8b3a18fc5ae6baa5c2bf1ec207b43e2d5115dd21a2f10e317c63fd",
+      "bytes": 1212
+    },
+    "competition/foundation_temporal_20261018/runs/forecasts/raw_k6/576.json": {
+      "sha256": "5f6d58d90bca00599b67f52265b06cb435a7c06895fc673757358e479200e64f",
+      "bytes": 1205
+    },
+    "competition/foundation_temporal_20261018/runs/forecasts/raw_k6/720.json": {
+      "sha256": "ea23cae1418e4a94d2d72a99f89f1b30f9ff3dee079d85e05a96e52aca71d25b",
+      "bytes": 1206
+    },
+    "competition/foundation_temporal_20261018/runs/forecasts/raw_k6/864.json": {
+      "sha256": "215a92b6c65bf950bd84914917702a211ffb25d876297d063a576f7244d13869",
+      "bytes": 1207
+    },
+    "competition/foundation_temporal_20261018/runs/joint_provenance/asinh_k12/1152.json": {
+      "sha256": "9daeab53fa6700f50c8dbdbd6ccd202210423241b568a14a2db33d3d37208076",
+      "bytes": 621
+    },
+    "competition/foundation_temporal_20261018/runs/joint_provenance/asinh_k12/1439.json": {
+      "sha256": "c72b7514e41af5062bcd3d9281a037b618ad09b722d297e64bf649b1b791c040",
+      "bytes": 621
+    },
+    "competition/foundation_temporal_20261018/runs/joint_provenance/asinh_k12/1728.json": {
+      "sha256": "25131dab1e40ddc8ff312f8cb4fa0f620d17e9de60d2a0465bdab821f47168e5",
+      "bytes": 621
+    },
+    "competition/foundation_temporal_20261018/runs/joint_provenance/asinh_k12/576.json": {
+      "sha256": "9dd4dfb69b4eb73a556ac230307cb72e87a01fa1113ac7e2c166f77257f64e99",
+      "bytes": 620
+    },
+    "competition/foundation_temporal_20261018/runs/joint_provenance/asinh_k3/1152.json": {
+      "sha256": "ecaf8081871998de822587f411b4e03989895ba5ebb3d21b4cce97355db6d132",
+      "bytes": 620
+    },
+    "competition/foundation_temporal_20261018/runs/joint_provenance/asinh_k3/1439.json": {
+      "sha256": "a97afa898b8659d1322024e20b79a72e7c762e319ffda43801a6340c9c92fa78",
+      "bytes": 620
+    },
+    "competition/foundation_temporal_20261018/runs/joint_provenance/asinh_k3/1728.json": {
+      "sha256": "7803e08b0cb8f3dc0908af6db5bfea13f6660c8f03dc1b43f6cd9bf2cfc85c21",
+      "bytes": 620
+    },
+    "competition/foundation_temporal_20261018/runs/joint_provenance/asinh_k3/576.json": {
+      "sha256": "bd0cdeee7f37fc6170e2afbc90b40ac2b901fd6e2e6a9c88a49997472a4ce513",
+      "bytes": 619
+    },
+    "competition/foundation_temporal_20261018/runs/joint_provenance/asinh_k6/1152.json": {
+      "sha256": "4aedde12944b689a2ae3559d49d0f3fc5acdea1049b15826a59a821a39e4f433",
+      "bytes": 620
+    },
+    "competition/foundation_temporal_20261018/runs/joint_provenance/asinh_k6/1439.json": {
+      "sha256": "79ac3eaa85d2c25d7fede0474e33f8453bac2acc557fc2166555107da06767f5",
+      "bytes": 620
+    },
+    "competition/foundation_temporal_20261018/runs/joint_provenance/asinh_k6/1728.json": {
+      "sha256": "faa648827fb1fba1a9ef7cd1723c1f49319483b74b8dd7f7dd58e3119b93f760",
+      "bytes": 620
+    },
+    "competition/foundation_temporal_20261018/runs/joint_provenance/asinh_k6/576.json": {
+      "sha256": "1d9aba90c5d383e238e81a6b6c95bd5b4f23820e743534c1d0fea44a48a5ee34",
+      "bytes": 619
+    },
+    "competition/foundation_temporal_20261018/runs/joint_provenance/raw_k12/1152.json": {
+      "sha256": "9936c2029f7c97b0141697e2403b5289c2a9d6a56d7ca1bc73e01eaf04b33621",
+      "bytes": 619
+    },
+    "competition/foundation_temporal_20261018/runs/joint_provenance/raw_k12/1439.json": {
+      "sha256": "5354e979e69968519aa85f571217fa9571ada5cc00a32bd28f9ca255ae6b3fa5",
+      "bytes": 619
+    },
+    "competition/foundation_temporal_20261018/runs/joint_provenance/raw_k12/1728.json": {
+      "sha256": "6ea2e10da795425dc7d94d0e4d152c1bedc676c77d6cb602391238d399a3e922",
+      "bytes": 619
+    },
+    "competition/foundation_temporal_20261018/runs/joint_provenance/raw_k12/576.json": {
+      "sha256": "6f8c9ccbcc2a48495795df939157d0e05061a7b2c4433efe025131d8d404196a",
+      "bytes": 618
+    },
+    "competition/foundation_temporal_20261018/runs/joint_provenance/raw_k3/1152.json": {
+      "sha256": "5e4701ca2a2d6d2107fe2273d9903f446788c0808e9713443d6e01d2b2ad7c19",
+      "bytes": 618
+    },
+    "competition/foundation_temporal_20261018/runs/joint_provenance/raw_k3/1439.json": {
+      "sha256": "2c00c0e77960b1479d720a6fdd405146ffd41cbd70dea43081087b22f89173d8",
+      "bytes": 618
+    },
+    "competition/foundation_temporal_20261018/runs/joint_provenance/raw_k3/1728.json": {
+      "sha256": "47a285b5e9e705fe332942753157adb5caadda7ffd8f6cd38483d514bc2afde1",
+      "bytes": 618
+    },
+    "competition/foundation_temporal_20261018/runs/joint_provenance/raw_k3/576.json": {
+      "sha256": "d26edd3a3a43a6cc7868859088496892718e78cce3da0f9685cfe5b049b3186e",
+      "bytes": 617
+    },
+    "competition/foundation_temporal_20261018/runs/joint_provenance/raw_k6/1152.json": {
+      "sha256": "1c4c5d1d674c8ae4bfa59140482e24185935a9b7c8cecc59ef1ebfc52d7a459e",
+      "bytes": 618
+    },
+    "competition/foundation_temporal_20261018/runs/joint_provenance/raw_k6/1439.json": {
+      "sha256": "05d6fcf2b6594e2ad3ff68eb2a4f5215ee2abb4ed06db5434134085300e0870d",
+      "bytes": 618
+    },
+    "competition/foundation_temporal_20261018/runs/joint_provenance/raw_k6/1728.json": {
+      "sha256": "631311a933b4e74280c0c50d1573502fd1db53d0673e8f3033046836ba786d33",
+      "bytes": 618
+    },
+    "competition/foundation_temporal_20261018/runs/joint_provenance/raw_k6/576.json": {
+      "sha256": "2cb6420e94bf0e45ed22fdd51fbcd5aa7e0d5c752bffb45661fd719f69042881",
+      "bytes": 617
+    },
+    "competition/distribution_shape_20261018/README.md": {
+      "sha256": "35ed48e91eb92017c23ad2a20d2d541ecb9702ac158a8d934e1424005bf1ded0",
+      "bytes": 2907
+    },
+    "competition/distribution_shape_20261018/audit.py": {
+      "sha256": "6f088f79e6215bea26d4d0430c02e9843967af4302e77f3ec5c69c6e628fdc9b",
+      "bytes": 3318
+    },
+    "competition/distribution_shape_20261018/audit_result.json": {
+      "sha256": "f16267f47d955dfa64c498111a2411a816ca2a34ad688e63c6ac9c1a385c0402",
+      "bytes": 638
+    },
+    "competition/distribution_shape_20261018/check_protocol_v2.json": {
+      "sha256": "a9f2844105b9a90429f9c8dc5d274da50e79e7b8be5d1aead3990b3afcb088ad",
+      "bytes": 729
+    },
+    "competition/distribution_shape_20261018/check_v2.py": {
+      "sha256": "4c74a8fa6dc6aa085e8ffbf58d3dbf69904ff4affae3b569c6a512eef962753d",
+      "bytes": 2903
+    },
+    "competition/distribution_shape_20261018/cpu_checks.json": {
+      "sha256": "1a4900fa58cbc1d32c4ae6f38eefed225cc5911c9c18a1e2cd65244b99fe3ffa",
+      "bytes": 3936
+    },
+    "competition/distribution_shape_20261018/development.json": {
+      "sha256": "5727e723310fdce087334e9b76b7ba198914f28fd5238d15f8ca2c53d7a64b0d",
+      "bytes": 104296
+    },
+    "competition/distribution_shape_20261018/experiment.py": {
+      "sha256": "91f34bb3ed6944db64eb73bde1f95de4c5bd31e8d8d88bac6490b403d0a5be29",
+      "bytes": 12705
+    },
+    "competition/distribution_shape_20261018/frozen.json": {
+      "sha256": "a23c78f49dc27042f80592b5b080cf3a1ede9a00cfa276d034be6ed03c4ebef7",
+      "bytes": 267
+    },
+    "competition/distribution_shape_20261018/protocol.json": {
+      "sha256": "6a905cac7b0aeecc5d5ace132a5fb9416da7caf8b3ab32b255c2e705cf325589",
+      "bytes": 4219
+    },
+    "competition/lstm_lowrank_20261018/README.md": {
+      "sha256": "68f33bcb94e2dd18a2f76e54261dcfea37ac1c17dcad5e2b00762872ddf721e7",
+      "bytes": 7290
+    },
+    "competition/lstm_lowrank_20261018/audit_results.py": {
+      "sha256": "411e95ee27e6fcc0bbfb0f095985260d3be46d50c7768de56f095fa092e57b1c",
+      "bytes": 6023
+    },
+    "competition/lstm_lowrank_20261018/checks.py": {
+      "sha256": "e363e53ffdb9cc047b631635c0200e39a129a7d14d525ee21ec39c4e8aa16822",
+      "bytes": 4913
+    },
+    "competition/lstm_lowrank_20261018/cpu_geometry_checks.py": {
+      "sha256": "26f834995d95f0f4d3f4098200c3d98cb0823311c81402afe24965e6b56b1d84",
+      "bytes": 3270
+    },
+    "competition/lstm_lowrank_20261018/delivery_checks.py": {
+      "sha256": "225f6d51e6db7e4229523adbfe0a5176034aeaecb8840a06b9dc51104cffad1f",
+      "bytes": 1900
+    },
+    "competition/lstm_lowrank_20261018/delivery_manifest.json": {
+      "sha256": "f6fd5e22c44bc819e58474ba2c9a561340e19037265023213932cb158195ab12",
+      "bytes": 50004
+    },
+    "competition/lstm_lowrank_20261018/diagnose_residual.py": {
+      "sha256": "a71f53b68fa546e9ec49fe908878bcbfaf12b59cf24107c98808a5a2c8f2f202",
+      "bytes": 1772
+    },
+    "competition/lstm_lowrank_20261018/download_manifest.json": {
+      "sha256": "0ad2e81c0fec238c08ce332151b6feaa7b7bb6f139a60336c4c4b37e7c143716",
+      "bytes": 48475
+    },
+    "competition/lstm_lowrank_20261018/draft_protocol.py": {
+      "sha256": "c2dc75338c49ec4c3c25a8ccd2587b41a74d77108f91b9e2351fc1417530d9c7",
+      "bytes": 4484
+    },
+    "competition/lstm_lowrank_20261018/evaluate.py": {
+      "sha256": "80d0944304a87f273e088d62e25eb38b6b3d17ef95a615108fb43bb8e254b3f7",
+      "bytes": 6227
+    },
+    "competition/lstm_lowrank_20261018/make_notebook.py": {
+      "sha256": "0e0d08fd37a732f5df1d3aeb6c9643be001005cdb078ad6a203e1bb19f02a3d3",
+      "bytes": 5158
+    },
+    "competition/lstm_lowrank_20261018/package.py": {
+      "sha256": "cb81d6a613fc41709a3c4465b332d0a65ff25bbfb3e293cd1017616f4be52c15",
+      "bytes": 2123
+    },
+    "competition/lstm_lowrank_20261018/prepare_reproduction.py": {
+      "sha256": "808c39b01ce771e16499c40eac8538936d0ba93962b85d7c0be351cab42ebbf6",
+      "bytes": 1488
+    },
+    "competition/lstm_lowrank_20261018/proposal.md": {
+      "sha256": "08df44f7f30f1f56a50b23ba5109969755dca97d02a0fbaefc91a9fe31abd664",
+      "bytes": 7326
+    },
+    "competition/lstm_lowrank_20261018/protocol.json": {
+      "sha256": "9b79e80783a51f0a5a327352a93d28ece18e4db72613d2f22e9677e5928b7301",
+      "bytes": 12797
+    },
+    "competition/lstm_lowrank_20261018/protocol_draft.json": {
+      "sha256": "ae118a829eaaf4c04090a67bfc4fbf2d8bea0e4992fbe02946e106a641c5ad8e",
+      "bytes": 4629
+    },
+    "competition/lstm_lowrank_20261018/regularizer.py": {
+      "sha256": "752dfd90d362de52419387ccb3b5ab79515f839644108e9209b19365bac03b12",
+      "bytes": 1324
+    },
+    "competition/lstm_lowrank_20261018/replay_mean.py": {
+      "sha256": "764eea98ab01d8629a3c5a6c044c2f6c176025fc667d6f0e5da38f6b806d318f",
+      "bytes": 1604
+    },
+    "competition/lstm_lowrank_20261018/research_prefix.py": {
+      "sha256": "d8e5948492fbe586bde25d9c2eac60d74a6187335b0b1d6b1ed509851079cbf3",
+      "bytes": 6401
+    },
+    "competition/lstm_lowrank_20261018/run_dev.sh": {
+      "sha256": "74a5abb55b7a2a5da5fc9d6a31f2f5afd9015b7e9503c22b8311b9e0d843729a",
+      "bytes": 222
+    },
+    "competition/lstm_lowrank_20261018/runner.py": {
+      "sha256": "cb4cf0589fe9d391df4b6d0c59dcb6d463cf9b206d726c807299ec39848cb64c",
+      "bytes": 11838
+    },
+    "competition/lstm_lowrank_20261018/summarize.py": {
+      "sha256": "1f05eee66eae57e5646869ca0a286467263ac2306b3f20814523baf24310d6cb",
+      "bytes": 3649
+    },
+    "competition/lstm_lowrank_20261018/upload_manifest.json": {
+      "sha256": "dfd69eb94fc3c8320fd82b8e288a5c446cad785ab7a5f170b901370dd2b95329",
+      "bytes": 4507
+    },
+    "competition/lstm_lowrank_20261018/write_report.py": {
+      "sha256": "c722b9814c45db23a496c9e2555fee1abc22d7ce49504d8b5d6bd82810abad11",
+      "bytes": 8406
+    },
+    "competition/lstm_lowrank_20261018/output/jupyter-notebook/spatial-regularization.ipynb": {
+      "sha256": "048991e5a1250511010868db014dc42be935ce35b98f6d9dc1632de6141b1807",
+      "bytes": 88202
+    },
+    "competition/lstm_lowrank_20261018/research/cpu_geometry_checks.json": {
+      "sha256": "c6b7ffd55a1cf6906ff30ac5e9e961afbe99aacf5c90895399aa6779a805ee42",
+      "bytes": 951
+    },
+    "competition/lstm_lowrank_20261018/research/evidence.json": {
+      "sha256": "9f333010e0292d0fcdbf11055672882f6582f1ff7e18debadc43e3ed7897b0c9",
+      "bytes": 74195
+    },
+    "competition/lstm_lowrank_20261018/research/precheck_notes.md": {
+      "sha256": "7bc3f6c92a2a219c68b652ff52e8a8935d0576ef86567aba628034ecffd06859",
+      "bytes": 895
+    },
+    "competition/lstm_lowrank_20261018/research/run_output.txt": {
+      "sha256": "e9ea2c0f96d9c73332e4fb4c19b15ce42aa3aa8cff8f460934f266b74b14332e",
+      "bytes": 5020
+    },
+    "competition/lstm_lowrank_20261018/runs/all_dev_results.json": {
+      "sha256": "a6b25d8fc22fe124c374057ac46d5e798c41872e63c7e82396e76127fceb6e15",
+      "bytes": 159829
+    },
+    "competition/lstm_lowrank_20261018/runs/audit_cuda.json": {
+      "sha256": "564dbd2e296bb3639ec00a1595c6e06612807645748cba2f5402cfdb8ceb87d6",
+      "bytes": 54475
+    },
+    "competition/lstm_lowrank_20261018/runs/budget.json": {
+      "sha256": "4533552ca7c46348f4dab7e919afab92c4a66bcf78aa75489f8e33017d5283fd",
+      "bytes": 4989
+    },
+    "competition/lstm_lowrank_20261018/runs/cpu_checks.json": {
+      "sha256": "26861e10b5bcbb2ac7e7f64c0a3ddc1b9b62b9001e5fd7e050ed7d20db982618",
+      "bytes": 5089
+    },
+    "competition/lstm_lowrank_20261018/runs/delivery_checks.json": {
+      "sha256": "e488f14dcd2a5c31a8f0abb4389b61f25ddf45c7eab8cbb6a91eeca8906956df",
+      "bytes": 569
+    },
+    "competition/lstm_lowrank_20261018/runs/delivery_summary.json": {
+      "sha256": "6d4910913f3a0df8c516f099ea15a80cb6a058530210ab4adeb1ad599cc1c48a",
+      "bytes": 59444
+    },
+    "competition/lstm_lowrank_20261018/runs/dev.log": {
+      "sha256": "73384ca38be7a4e7f6f4bc6eb3e1028cf8a18b68a5ca11e7cce4a2adc89d304e",
+      "bytes": 43004
+    },
+    "competition/lstm_lowrank_20261018/runs/frozen.json": {
+      "sha256": "90cbd50256d884504709ea41c1999898243ee9b7bc5f0acbf7a13abfe19549a0",
+      "bytes": 5943
+    },
+    "competition/lstm_lowrank_20261018/runs/gpu_authorization.json": {
+      "sha256": "9c6bf528366c805761043ceb8bfacd8f8bc93916b405ae506a3dac3c00b31fb9",
+      "bytes": 300
+    },
+    "competition/lstm_lowrank_20261018/runs/independent_metrics_audit.json": {
+      "sha256": "3f3702c823a393669cc9b84640105cd1dad005292b861058e4c45fe673b447fc",
+      "bytes": 505
+    },
+    "competition/lstm_lowrank_20261018/runs/local_environment.json": {
+      "sha256": "2c3743b624f5c68b9efa34a06edbdd8e2e4b8a2547c9e8fc784fc6bb8b6c52cc",
+      "bytes": 15144
+    },
+    "competition/lstm_lowrank_20261018/runs/none_residual_geometry.json": {
+      "sha256": "a8f154eb284c0cffbef56b187de0f3fada8ad03c05ca0ea4b71732826492b0a9",
+      "bytes": 10584
+    },
+    "competition/lstm_lowrank_20261018/runs/registration.json": {
+      "sha256": "3c2ee8198fb6f323c66d5756c102411ac2260022c7f03a1936c9917d64b040ec",
+      "bytes": 1498
+    },
+    "competition/lstm_lowrank_20261018/runs/remote_environment.json": {
+      "sha256": "5ab006b1dc61c3de3a83ec5e160e1052627306c6475b4ff4b34ab3751d865803",
+      "bytes": 2715
+    },
+    "competition/lstm_lowrank_20261018/runs/features/1008/5f072bdd6c6201da6a580f14eaf56b814eb4703ead560f7eba62be346eabd551.json": {
+      "sha256": "14f6cb955a58b78b6cd9d1d63feace6314ffed2a43b35212d2c5e0536bb433ef",
+      "bytes": 14868
+    },
+    "competition/lstm_lowrank_20261018/runs/features/720/0f9ed081be07ac473c70ab3dcd005b013a4cc616c1b11ee2708ef2b2734fcd44.json": {
+      "sha256": "ba3bf77341eee97be9df2562f5af5d63c5087bc46d9b3c282eb8d35f5ef77d2f",
+      "bytes": 10786
+    },
+    "competition/lstm_lowrank_20261018/runs/features/864/045c160c8949647f200670b874d267a98a9bd70f2c0ce467c84079ec7adf9ca1.json": {
+      "sha256": "69fa0b64bfcd1ecb3b36adb38a77b90c9dc327f2e3f32544562126138d3e8e21",
+      "bytes": 12826
+    },
+    "competition/lstm_lowrank_20261018/runs/models/isotropic_0p03/1903/1008/complete.json": {
+      "sha256": "fabbb503a11ebd7e15a2cac789455109263d0321d908197b44ee5787ea1d11c9",
+      "bytes": 8388
+    },
+    "competition/lstm_lowrank_20261018/runs/models/isotropic_0p03/1903/720/complete.json": {
+      "sha256": "7fb0364c49896be6a338ca2e63c2eeebd3d06fe5315043e746f71e3e76f9ebce",
+      "bytes": 8392
+    },
+    "competition/lstm_lowrank_20261018/runs/models/isotropic_0p03/1903/864/complete.json": {
+      "sha256": "a51995d028371acf79a0f506dfa7be0363614b4ae1f9011ce877f14595dc10cf",
+      "bytes": 8391
+    },
+    "competition/lstm_lowrank_20261018/runs/models/isotropic_0p03/2026/1008/complete.json": {
+      "sha256": "24bcd3ae06e1f492917cd66c683c966259a6a37c07d0e8621ffec6b2a2b52201",
+      "bytes": 8391
+    },
+    "competition/lstm_lowrank_20261018/runs/models/isotropic_0p03/2026/720/complete.json": {
+      "sha256": "9da1e27dc573d2709be6916425d53d59c0a4237e1dcbcd3a5b19f15c261b6f69",
+      "bytes": 8388
+    },
+    "competition/lstm_lowrank_20261018/runs/models/isotropic_0p03/2026/864/complete.json": {
+      "sha256": "eb873dd5f9b1f287ecf1a59806598171ecfd8487c794f716fb89fa7269bfc73b",
+      "bytes": 8392
+    },
+    "competition/lstm_lowrank_20261018/runs/models/isotropic_0p03/42/1008/complete.json": {
+      "sha256": "f487a02d89a86bfd859056221abe5773ebdd72369879abc8d5a337038aac25ed",
+      "bytes": 8387
+    },
+    "competition/lstm_lowrank_20261018/runs/models/isotropic_0p03/42/720/complete.json": {
+      "sha256": "771e8a23f9205f7c5e56907cf5650e65a055ea509edc1dc054b441f2fb884640",
+      "bytes": 8390
+    },
+    "competition/lstm_lowrank_20261018/runs/models/isotropic_0p03/42/864/complete.json": {
+      "sha256": "d9a2bac9a0e3e65ae4e72f8a3ff596dbf5896dee159d9e2515c2785a7d40605e",
+      "bytes": 8391
+    },
+    "competition/lstm_lowrank_20261018/runs/models/isotropic_0p3/1903/1008/complete.json": {
+      "sha256": "690140e3110bbd277d02d49fbf2e24c92cf131926de63f6dc3739c302db3e710",
+      "bytes": 8393
+    },
+    "competition/lstm_lowrank_20261018/runs/models/isotropic_0p3/1903/720/complete.json": {
+      "sha256": "e74dda9e69200a14caf7bf81480a2e752c6731e94823c65165f66f5781fd85ff",
+      "bytes": 8391
+    },
+    "competition/lstm_lowrank_20261018/runs/models/isotropic_0p3/1903/864/complete.json": {
+      "sha256": "4119500412797c4f84dd7e25770d1d04256e02ef190ed15b9cb9aebbc973a414",
+      "bytes": 8391
+    },
+    "competition/lstm_lowrank_20261018/runs/models/isotropic_0p3/2026/1008/complete.json": {
+      "sha256": "9f3a031edddd744ca0daf61fdeaf34656f09bdfd7ab9d159a487f02094b8fccd",
+      "bytes": 8386
+    },
+    "competition/lstm_lowrank_20261018/runs/models/isotropic_0p3/2026/720/complete.json": {
+      "sha256": "7dabcb0b30db381d3ff561f20725bd59b2d7393a10b73cfd4923db8fba9ef1b5",
+      "bytes": 8387
+    },
+    "competition/lstm_lowrank_20261018/runs/models/isotropic_0p3/2026/864/complete.json": {
+      "sha256": "56064353a593472b11938dd4fc1e9cc7f258633c0eecd6ed13fe04b2a9095297",
+      "bytes": 8391
+    },
+    "competition/lstm_lowrank_20261018/runs/models/isotropic_0p3/42/1008/complete.json": {
+      "sha256": "44773299315c46589cc4261ae8589c70eabe22452d416d744c60252e21b0a4b8",
+      "bytes": 8387
+    },
+    "competition/lstm_lowrank_20261018/runs/models/isotropic_0p3/42/720/complete.json": {
+      "sha256": "39ff3eaa71603537330335a707929511cf890da16498031836acd24b9815c5a5",
+      "bytes": 8384
+    },
+    "competition/lstm_lowrank_20261018/runs/models/isotropic_0p3/42/864/complete.json": {
+      "sha256": "1e76a6cd1849789ba1945ff89bf3019df1036959f91b63fbd35fb043c9d71bb4",
+      "bytes": 8386
+    },
+    "competition/lstm_lowrank_20261018/runs/models/none/1903/1008/complete.json": {
+      "sha256": "0596450a4130f13216d18164df63e49eaa9e55a1378715546d454bc5dc847a1b",
+      "bytes": 8309
+    },
+    "competition/lstm_lowrank_20261018/runs/models/none/1903/720/complete.json": {
+      "sha256": "34f4363ee06265ff43b1af2f70a20b5bbef5fdb9264fcf3d1bf48a0326f1de3a",
+      "bytes": 8310
+    },
+    "competition/lstm_lowrank_20261018/runs/models/none/1903/864/complete.json": {
+      "sha256": "8d8c23ebae3b2fd265a819ac32523aa395b5dc3df2181dc849be52c425873de1",
+      "bytes": 8309
+    },
+    "competition/lstm_lowrank_20261018/runs/models/none/2026/1008/complete.json": {
+      "sha256": "1bee7339f15e6275b35422030f98a8e53779d82f3925f68ed0055ee4cb698295",
+      "bytes": 8311
+    },
+    "competition/lstm_lowrank_20261018/runs/models/none/2026/720/complete.json": {
+      "sha256": "69f27a5cb185f75c1bbb3d487d524e690230d9110781409f0fa50f370823be43",
+      "bytes": 8313
+    },
+    "competition/lstm_lowrank_20261018/runs/models/none/2026/864/complete.json": {
+      "sha256": "b90a27aa0cdb22366edfcf6d4c1ee0a2af39f6dc03f1a8971033c0e100d76749",
+      "bytes": 8307
+    },
+    "competition/lstm_lowrank_20261018/runs/models/none/42/1008/complete.json": {
+      "sha256": "480a0e69645fc215755a4ade8d61e40423feb790bb5d10768493d1ce3e716149",
+      "bytes": 8313
+    },
+    "competition/lstm_lowrank_20261018/runs/models/none/42/720/complete.json": {
+      "sha256": "2bb845baaa3601fb3f788eb0cc9f75df97ff0ededd5a375b2a995de576867e2b",
+      "bytes": 8305
+    },
+    "competition/lstm_lowrank_20261018/runs/models/none/42/864/complete.json": {
+      "sha256": "a980a0f3f76bd6c0d0518758624b9e04ccffe8e9e7c66820f83bc2676a76cfc5",
+      "bytes": 8302
+    },
+    "competition/lstm_lowrank_20261018/runs/models/orthogonal_0p03/1903/1008/complete.json": {
+      "sha256": "6b35e306b3450070e17cc639d5bea1576fc661a7068d33c2046e3f07648740b2",
+      "bytes": 8397
+    },
+    "competition/lstm_lowrank_20261018/runs/models/orthogonal_0p03/1903/720/complete.json": {
+      "sha256": "67df081586405a7de04ad51e3eca2ce846915b84b6db0615d22c6760beb6ef0d",
+      "bytes": 8395
+    },
+    "competition/lstm_lowrank_20261018/runs/models/orthogonal_0p03/1903/864/complete.json": {
+      "sha256": "b97dee4b6a980b7c0462a4e3781cc48cac1b1115f081136c921f5138bc77685a",
+      "bytes": 8395
+    },
+    "competition/lstm_lowrank_20261018/runs/models/orthogonal_0p03/2026/1008/complete.json": {
+      "sha256": "d472ef1b15fc281d68f9124e983122618c927748629f88fc0020d169ce2a5198",
+      "bytes": 8400
+    },
+    "competition/lstm_lowrank_20261018/runs/models/orthogonal_0p03/2026/720/complete.json": {
+      "sha256": "750714655dca66337d9248d2c369eed29f8978b5d2979b90d2f32453794d158e",
+      "bytes": 8397
+    },
+    "competition/lstm_lowrank_20261018/runs/models/orthogonal_0p03/2026/864/complete.json": {
+      "sha256": "debb16d1e1e6c13a9e41815c9551e6aa9a4ae3da799a2bfafe10242d0fd6631d",
+      "bytes": 8398
+    },
+    "competition/lstm_lowrank_20261018/runs/models/orthogonal_0p03/42/1008/complete.json": {
+      "sha256": "5eb3f1735d68051e6aa9ce8f1c968f7a34960b6f221f378875c974f5ee32187d",
+      "bytes": 8402
+    },
+    "competition/lstm_lowrank_20261018/runs/models/orthogonal_0p03/42/720/complete.json": {
+      "sha256": "49f7f2ca8407827e6322528454ec4eaf6382973e2ae37d2e8037655d593f0ee2",
+      "bytes": 8393
+    },
+    "competition/lstm_lowrank_20261018/runs/models/orthogonal_0p03/42/864/complete.json": {
+      "sha256": "502646375fafd456625a12b91993c9bb7bd03e5e351b9aff7777dff44ddfd380",
+      "bytes": 8392
+    },
+    "competition/lstm_lowrank_20261018/runs/models/orthogonal_0p3/1903/1008/complete.json": {
+      "sha256": "7d682163a0892fbac2729219b1979207bdba0fb1925805d727def0ec30cc772a",
+      "bytes": 8393
+    },
+    "competition/lstm_lowrank_20261018/runs/models/orthogonal_0p3/1903/720/complete.json": {
+      "sha256": "af1e8725ffd218314aec3483eb8c8387b5aea5fe548ed1256a431efa3781321e",
+      "bytes": 8396
+    },
+    "competition/lstm_lowrank_20261018/runs/models/orthogonal_0p3/1903/864/complete.json": {
+      "sha256": "f1628e7e973a2a9e25e8c4ff2045d6dd82558de249a10fc07605f45b6f85ac71",
+      "bytes": 8395
+    },
+    "competition/lstm_lowrank_20261018/runs/models/orthogonal_0p3/2026/1008/complete.json": {
+      "sha256": "d07b6a3fcaa78072fada8b6a85b9d1f839a38641f29e0e16d57a28646063ee27",
+      "bytes": 8391
+    },
+    "competition/lstm_lowrank_20261018/runs/models/orthogonal_0p3/2026/720/complete.json": {
+      "sha256": "2fda483cb5d066d6f0546a10bbd170d17c272ac1258a476d712bd12f34d493d4",
+      "bytes": 8391
+    },
+    "competition/lstm_lowrank_20261018/runs/models/orthogonal_0p3/2026/864/complete.json": {
+      "sha256": "6ff3ece47240e0e07c7c4142cdaad914366f67d2ca761be54ef467727c83d126",
+      "bytes": 8394
+    },
+    "competition/lstm_lowrank_20261018/runs/models/orthogonal_0p3/42/1008/complete.json": {
+      "sha256": "b7e601ec70e5e1893c740ce407f857f1039ae0010e8c096b90cc5dac8c1af884",
+      "bytes": 8396
+    },
+    "competition/lstm_lowrank_20261018/runs/models/orthogonal_0p3/42/720/complete.json": {
+      "sha256": "316692a225ed7d792b26ecf17b9aff39c61cfcbb6aa2f704204efed2d46e5ed7",
+      "bytes": 8389
+    },
+    "competition/lstm_lowrank_20261018/runs/models/orthogonal_0p3/42/864/complete.json": {
+      "sha256": "7ab2f22c1303468aff87e9cdc52fee30afd4f824f72a7a28dff78560a8714913",
+      "bytes": 8393
     }
   },
   "modified_for_sharing": [
@@ -26860,44 +28232,34 @@
     "sha256": "9aac8f3f471c6d0fde6e9d524f2a0226a6f3a71c827588271b28e884ee86b8e1"
   },
   "latest_update": {
-    "tag": "competition-open-models-20261018",
+    "tag": "competition-temporal-20261018",
     "new_projects": [
-      "innovation_20261018",
-      "lstm_innovation_20261018",
-      "fusion_innovation_20261018",
-      "foundation_multivariate_20261018",
-      "foundation_toto_20261018",
-      "foundation_moirai_20261018",
-      "foundation_granite_20261018",
-      "foundation_gate_20261018"
+      "temporal_round_20261018",
+      "foundation_temporal_20261018",
+      "distribution_shape_20261018",
+      "lstm_lowrank_20261018"
     ],
-    "new_git_files": 556,
-    "new_artifact_files": 847,
+    "new_git_files": 342,
+    "new_artifact_files": 645,
     "secret_scan_findings": [],
     "frozen_source_bytes_preserved": true,
     "default_latest_unchanged": false,
     "excluded": {
-      "directory:__pycache__": 7,
-      "duplicate_archive": 6,
-      "directory:checkpoint": 1,
-      "directory:vendor": 1,
-      "connection_helper": 1,
-      "unknown_or_cache_name": 1
+      "directory:__pycache__": 3,
+      "unknown_or_cache_name": 4
     },
     "unknown_extensions": [],
     "promotion_evidence_sha256": {
-      "competition/foundation_gate_20261018/delivery_summary.json": "ed7d4f887987e59418ef952671c278a20de8a9b52bdb9fa0a06451a353975a21",
-      "competition/foundation_gate_20261018/protocol.json": "88604a2c7d9ffe34eb49a72392db8da611c4e4de0f6986c2f8db31baf1896536",
-      "competition/foundation_gate_20261018/runs/frozen.json": "7db68650769025922077d959f45017b8415e3e5ab9b81f5402b6e54d2ba9989b",
-      "competition/foundation_gate_20261018/runs/confirmation.json": "30c99c0645c6c183335de620945ff19df4ac4d3395bc8d3681a3678bbd1e2b76",
-      "competition/foundation_gate_20261018/runs/independent_audit.json": "0afac87eaf70316a3b2e525192647f93b483da1ac85e050a527b50f687fe1af8",
-      "competition/foundation_gate_20261018/runs/replay_audit.json": "d59f9c51eb1efd055c751819c028637049b3a9e78005dbad8eb0e1f62201cbd0",
-      "competition/foundation_gate_20261018/runs/official_exports.json": "ca2c2df0e6da22584a325be62b48b0e14d36d05df8c1523e3d9ead96e9be5946",
-      "competition/foundation_gate_20261018/replay_manifest.json": "e65edde0704499b853675bac4afb682f4853d3e659dad8a581d17b83944698cc",
-      "competition/foundation_gate_20261018/predict_frozen.py": "6331432dca7e72c7a4966f30aaf0311050945b9689257f382c12ee6f92f035eb",
-      "competition/foundation_gate_20261018/runs/final/load1000000_all_exclude_M6/candidate_official.csv": "183e5d1762fd34e535730a6d5ee6e5b2321cb9ed01497fec30e6a8b3a4dfd547"
+      "competition/temporal_round_20261018/round_summary.json": "b9b1cfb5b9f07432962d5b0606498900fbc65e7cb81f2fae4ab76f393ee93ef7",
+      "competition/temporal_round_20261018/joint_confirmation.json": "d929425ca32109d2d2a2689a101b5ef0d76f535409a6efe5eabfad752072ff41",
+      "competition/temporal_round_20261018/joint_frozen.json": "4bb5ce4181ba70779fdfbbbd7da77c47a5c1840f0b13410b3751250315f47f29",
+      "competition/temporal_round_20261018/global_frozen.json": "c10b681a1ba3282bf73113c70659f5a70c130c9d4d041a1d2f737571c9c7b548",
+      "competition/temporal_round_20261018/joint_final_audit.json": "fe2cbf3fb3be226eb0898f021753f0f0b31f64b50d97945ff26890754b105de3",
+      "competition/temporal_round_20261018/replay_manifest.json": "088eb03d94e9dfe00605f350fe8e238b4d7fb5944ef155c237cb7b4829f5be9e",
+      "competition/temporal_round_20261018/replay_verification.json": "9cfd4d219622e496d1bbf6ee59930064b2b2d8f12f4ad50482e12e4101f06195",
+      "competition/temporal_round_20261018/predict_frozen.py": "d81a36631d3b6df2e2c66fd0609c72183103d4264d0cd8d785eefc9ceb60420c"
     },
-    "recommended_candidate": "competition/foundation_gate_20261018/runs/final/load1000000_all_exclude_M6/candidate_official.csv"
+    "recommended_candidate": "competition/temporal_round_20261018/runs/joint_final/distribution_balanced_exclude_none/candidate_official.csv"
   },
   "research_updates": {
     "competition-open-models-20261018": {
@@ -27016,9 +28378,28 @@
         "directory:checkpoint": 1
       },
       "unknown_extensions": []
+    },
+    "competition-temporal-20261018": {
+      "tag": "competition-temporal-20261018",
+      "new_projects": [
+        "temporal_round_20261018",
+        "foundation_temporal_20261018",
+        "distribution_shape_20261018",
+        "lstm_lowrank_20261018"
+      ],
+      "new_git_files": 342,
+      "new_artifact_files": 645,
+      "secret_scan_findings": [],
+      "frozen_source_bytes_preserved": true,
+      "default_latest_unchanged": false,
+      "excluded": {
+        "directory:__pycache__": 3,
+        "unknown_or_cache_name": 4
+      },
+      "unknown_extensions": []
     }
   },
-  "latest_research_tag": "competition-structures-20261018",
+  "latest_research_tag": "competition-temporal-20261018",
   "prior_latest_updates": [
     {
       "tag": "competition-objective-20261013",
@@ -27048,6 +28429,46 @@
       "new_artifact_files": 6009,
       "secret_scan_findings": [],
       "frozen_source_bytes_preserved": true
+    },
+    {
+      "tag": "competition-open-models-20261018",
+      "new_projects": [
+        "innovation_20261018",
+        "lstm_innovation_20261018",
+        "fusion_innovation_20261018",
+        "foundation_multivariate_20261018",
+        "foundation_toto_20261018",
+        "foundation_moirai_20261018",
+        "foundation_granite_20261018",
+        "foundation_gate_20261018"
+      ],
+      "new_git_files": 556,
+      "new_artifact_files": 847,
+      "secret_scan_findings": [],
+      "frozen_source_bytes_preserved": true,
+      "default_latest_unchanged": false,
+      "excluded": {
+        "directory:__pycache__": 7,
+        "duplicate_archive": 6,
+        "directory:checkpoint": 1,
+        "directory:vendor": 1,
+        "connection_helper": 1,
+        "unknown_or_cache_name": 1
+      },
+      "unknown_extensions": [],
+      "promotion_evidence_sha256": {
+        "competition/foundation_gate_20261018/delivery_summary.json": "ed7d4f887987e59418ef952671c278a20de8a9b52bdb9fa0a06451a353975a21",
+        "competition/foundation_gate_20261018/protocol.json": "88604a2c7d9ffe34eb49a72392db8da611c4e4de0f6986c2f8db31baf1896536",
+        "competition/foundation_gate_20261018/runs/frozen.json": "7db68650769025922077d959f45017b8415e3e5ab9b81f5402b6e54d2ba9989b",
+        "competition/foundation_gate_20261018/runs/confirmation.json": "30c99c0645c6c183335de620945ff19df4ac4d3395bc8d3681a3678bbd1e2b76",
+        "competition/foundation_gate_20261018/runs/independent_audit.json": "0afac87eaf70316a3b2e525192647f93b483da1ac85e050a527b50f687fe1af8",
+        "competition/foundation_gate_20261018/runs/replay_audit.json": "d59f9c51eb1efd055c751819c028637049b3a9e78005dbad8eb0e1f62201cbd0",
+        "competition/foundation_gate_20261018/runs/official_exports.json": "ca2c2df0e6da22584a325be62b48b0e14d36d05df8c1523e3d9ead96e9be5946",
+        "competition/foundation_gate_20261018/replay_manifest.json": "e65edde0704499b853675bac4afb682f4853d3e659dad8a581d17b83944698cc",
+        "competition/foundation_gate_20261018/predict_frozen.py": "6331432dca7e72c7a4966f30aaf0311050945b9689257f382c12ee6f92f035eb",
+        "competition/foundation_gate_20261018/runs/final/load1000000_all_exclude_M6/candidate_official.csv": "183e5d1762fd34e535730a6d5ee6e5b2321cb9ed01497fec30e6a8b3a4dfd547"
+      },
+      "recommended_candidate": "competition/foundation_gate_20261018/runs/final/load1000000_all_exclude_M6/candidate_official.csv"
     }
   ]
 }

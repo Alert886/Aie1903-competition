@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/ai/aiaiai/aie1903-next-20261013/foundation_temporal_20261018/runtime.py", line 104, in <module>
+    p=argparse.ArgumentParser();p.add_argument('stage',choices=['dev','confirmation']);args=p.parse_args();run(args.stage)
+                                                                                                           ^^^^^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/foundation_temporal_20261018/runtime.py", line 43, in run
+    protocol,reg=t.guard(checkpoint=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/foundation_temporal_20261018/temporal.py", line 93, in guard
+    assert c.sha(P/name) == digest, name
+           ^^^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/lstm_scratch/lstm_lab/core.py", line 23, in sha
+    with Path(path).open('rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/ai/aiaiai/aie1903-next-20261013/foundation_gate_20261018/predict_frozen.py'
