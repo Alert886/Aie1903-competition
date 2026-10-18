@@ -65,10 +65,10 @@ python -m pip install -r competition/requirements-cpu.txt
 python -m pip install -r competition/requirements-notebook.txt
 python scripts/download_artifacts.py --profile history
 python scripts/verify_share.py --profile history
-python competition/temporal_round_20261018/audit_final.py --check
+python scripts/verify_temporal_round.py
 ```
 
-history包含累计研究资源，体积较大；只取本轮及审计所需旧依赖时，可按catalog选择对应包。本轮研究增量约328MB。Notebook只读记录，可反复执行。完整训练和首次结果写入脚本拒绝覆盖旧冻结证据，应在独立副本/新实验目录运行。
+history包含累计研究资源，体积较大；只取本轮及审计所需旧依赖时，可按catalog选择对应包。本轮研究增量约328MB。Notebook只读记录，可反复执行。审核入口自动解析Windows目录联接或符号链接的真实路径，冻结实验源码保持不变。完整训练和首次结果写入脚本拒绝覆盖旧冻结证据，应在独立副本/新实验目录运行。
 
 - [Toto聚合输入、推理与审计](competition/foundation_temporal_20261018/README.md)
 - [历史分布修正及其失败单方向实验](competition/distribution_shape_20261018/README.md)
