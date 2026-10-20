@@ -1,0 +1,44 @@
+{
+  "created_unix": 1792406091.593532,
+  "origins": [
+    864,
+    1008
+  ],
+  "previous": {
+    "864": 576,
+    "1008": 720,
+    "1152": 864,
+    "1439": 1152,
+    "1728": 1439
+  },
+  "systems": {
+    "fusion_default": "calibration_loadshape_20261018/runs/final/load_shape_balanced_exclude_MAE/{o}.npy",
+    "pure_bestpure": "lstm_refine_20261018/runs/cache_final/head09_alpha0p25/{o}.npy"
+  },
+  "signal": "b_c = mean over rows [prev, min(prev+289, origin)) of log(y) - log(max(p_prev,1)); all rows strictly before origin.",
+  "target": "t_c = mean over the 289 future rows of log(y) - log(max(p,1)); uses DEV labels, diagnostic only.",
+  "probes": [
+    0.25,
+    0.5
+  ],
+  "probe_rule": "p * exp(clip(lambda * b_c, +-log1.5)); scored vs the same system on DEV corrected windows.",
+  "gate": {
+    "min_pearson": 0.3,
+    "probe": 0.5,
+    "probe_min_gain_percent": 0.1,
+    "probe_min_metric_wins": 3
+  },
+  "gate_rule": "Continue to a registered fit only if, for a system, pooled Pearson(b, t) >= 0.3 and the lambda=0.5 probe gives mean five-metric gain >= 0.1% with >= 3/5 metric wins.",
+  "sources": {
+    "diagnose.py": "b9b58d4ddcdd92a19da35e6a077a338cc832066e23c448dbf4f2e98e38a0465c",
+    "train_csv": "619d3b3cf92341b534169c07151bf4fad8719490bad6b14f665b31f0e651f727",
+    "calibration_loadshape_20261018/runs/final/load_shape_balanced_exclude_MAE/576.npy": "270909b54794c652bbec99669f5357834ff30b2c87e53b42b605e0b1360a9867",
+    "calibration_loadshape_20261018/runs/final/load_shape_balanced_exclude_MAE/720.npy": "b7afa31bfa82c489f899cfabb14640684495f9078edc0b87beb3e58be74a546a",
+    "calibration_loadshape_20261018/runs/final/load_shape_balanced_exclude_MAE/864.npy": "5dcc5056584367b564f71eddc37321a329b06246e65fdd6b3a9772a6789f09c0",
+    "calibration_loadshape_20261018/runs/final/load_shape_balanced_exclude_MAE/1008.npy": "a484f400deedd6aa4060d0d14338bb96f8afac7a5ce506ad3e0a734b3e40adcd",
+    "lstm_refine_20261018/runs/cache_final/head09_alpha0p25/576.npy": "996893e4e50d093b742994b8dec5b9ce87fd065e406d8d1ccef86d14a5af36d8",
+    "lstm_refine_20261018/runs/cache_final/head09_alpha0p25/720.npy": "6052724bda99c66e689139152b2cd3504dfb49aeddb4f8dec17c4db18599b779",
+    "lstm_refine_20261018/runs/cache_final/head09_alpha0p25/864.npy": "18c31a1257e5bdb74822fd842f86f3f7c0c65452b5b1f33c0782010e1b2dc2e5",
+    "lstm_refine_20261018/runs/cache_final/head09_alpha0p25/1008.npy": "a4ac3bb5a69020245e94b717cee8223f292ea6379d359faa0fcd52212cd108ed"
+  }
+}

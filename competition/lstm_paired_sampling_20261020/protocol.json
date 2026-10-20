@@ -1,0 +1,74 @@
+{
+  "name": "Ordinary supervised LSTM sampling follow-up",
+  "status": "registered_after_parent_experiment_DEV_diagnostic_results",
+  "distinction": "The original consistency experiment stays empty. No claim that the consistency penalty works.",
+  "development": [
+    720,
+    864,
+    1008
+  ],
+  "confirmation": [
+    576,
+    1152,
+    1439
+  ],
+  "final": 1728,
+  "seeds": [
+    42,
+    1903,
+    2026
+  ],
+  "steps": 100,
+  "candidates": [
+    {
+      "id": "paired_zero_step100",
+      "recipe": "paired_zero",
+      "priority": 1
+    },
+    {
+      "id": "iid_zero_step100",
+      "recipe": "iid_zero",
+      "priority": 2
+    }
+  ],
+  "no_new_DEV_search": true,
+  "no_new_recipe": true,
+  "no_new_loss": true,
+  "no_new_seed": true,
+  "training": {
+    "initialization": "random for each origin/seed",
+    "lr": 0.0001,
+    "weight_decay": 0.01,
+    "gradient_clip": 1.0,
+    "windows": 4,
+    "update_count": 100,
+    "beta": 0,
+    "objective": "unchanged original main loss; zero-weight auxiliary gradient retained for budget/RNG matching",
+    "sampler": "paired_zero: two same-cell panel pairs delta12 rows; iid_zero: four independent windows",
+    "partial_labels": "Only masked target rows strictly below the origin; all features/scales prefix-only",
+    "dropout": "Same within-pair forward RNG, unchanged original per-step seed"
+  },
+  "composition": "normal = mean(3 seeded normal predictions); raw = old75/25 + .525*(normal-old_normal_mean); then unchanged pure champion gate",
+  "nonlinear_average_note": "Equal-average folder means normal members averaged before the fixed nonlinear gate; it is not the mean of post-gate diagnostic seeded outputs.",
+  "comparisons": [
+    "latest pure champion",
+    "pure9",
+    "old75/25"
+  ],
+  "confirmation_rule": {
+    "minimum_improved_metric_means": 4,
+    "overall_mean_below_one": true,
+    "strictly_majority_windows": true,
+    "worst_fold_metric_max": 1.02,
+    "tolerance": 1e-08,
+    "priority_fixed_before_CONFIRM": "paired_zero primary, iid_zero secondary; no coefficient/recipe reselection"
+  },
+  "GPU_new_training_runs": 24,
+  "GPU_reload_future_checks": 24,
+  "authorization": "No confirmation cache/scoring or GPU training until parent global freeze plus explicit GPU handoff.",
+  "expected_GPU_seconds": "Approximately 90-180 seconds, observed previous 100-step checkpoint ~2.7 seconds/run; this is an estimate.",
+  "external_teacher_or_pretrained_signal": false,
+  "official_submission": false,
+  "parent_protocol_sha256": "57e9d4d28321eb17f962f8cc4c65299e3d5e6c7aaaef9bcdbf9fdefc676edaa3",
+  "parent_empty_freeze_sha256": "401b9a0438ed87952bd13bc26a86df51bf8799ae74e96200325c7cc7f8d43a42"
+}

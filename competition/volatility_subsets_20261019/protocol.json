@@ -1,0 +1,41 @@
+{
+  "created_unix": 1792406694.5946074,
+  "status": "registered_before_this_selection_rule_was_evaluated",
+  "motivation": "Both volatility designs were evaluated on DEV with all-five protection only; the repository standard uses six protected subsets. CONF has not been read by any volatility design.",
+  "designs": [
+    {
+      "design": "centred",
+      "threshold": null
+    },
+    {
+      "design": "gated",
+      "threshold": 300000.0
+    },
+    {
+      "design": "gated",
+      "threshold": 1000000.0
+    }
+  ],
+  "structures": [
+    "cell",
+    "cell_block"
+  ],
+  "excludes": [
+    null,
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "selection_per_row": "Grid point minimising DEV mean-reference ratio subject to every DEV fold-metric <= 1.02 vs every reference and DEV metric means vs current <= 1 on the protected subset.",
+  "controls": "Same subset and objective on: kappa = 0 slice (calibration only); permuted v; and for gated designs constant v.",
+  "dev_gate": "kappa > 0; vs current: >=4 strict metric wins, positive gain, >=2/3 folds, worst single <=2%; fusion also eligible vs fixed target; DEV mean-reference gain above every matched control of the same design, threshold, structure and subset.",
+  "freeze": "At most one per system: 5 current metric wins first, then DEV mean-reference gain, then name.",
+  "acceptance": "Six windows vs every reference: >=4 metric wins, positive gain, >=4/6 folds, every fold-metric <= 1.02. No change after CONF.",
+  "sources": {
+    "subsets.py": "5e40c174c7ecc21a70c6ce49c301fda4641ac6af507cbb6879d100c7b109fa74",
+    "decision.py": "44afeb3d86051a1bdf0106c1fd955519a10eb2543d6f34a1183b3b6acef1957a",
+    "gated.py": "cbf0df4b3fe1fed31d14562bc0ab33f9075ff3e8577df46b458ebceff8eb6da8"
+  }
+}

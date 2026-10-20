@@ -1,32 +1,36 @@
-# AIE1903 数据竞赛 · 最新共享版本（2026-10-18）
+# AIE1903 数据竞赛 · 最新共享版本（2026-10-20）
 
-217小区、5分钟粒度，用1,728行历史预测未来289步。**当前推荐：原强融合＋Toto门控＋轻量历史分布修正**，候选名`distribution_balanced_exclude_none`。原有融合、自建LSTM与全部失败记录继续保留。
+217 个小区、5 分钟粒度，用 1,728 行历史预测未来 289 步。当前推荐为 **原强融合＋固定三种子随机小区分组修正**，候选名 `matched_mean_exclude_M6`。
 
-本轮相对上一稳定版平均误差再下降 **0.052923%**，**五项平均指标全部改善，5/6区间改善**，单折单项最大退步 **0.116374%**。相对固定目标`objective_equal_average`累计下降 **0.922898%**，尚未达到1%；直接对齐最早Chronos-2＋TimesFM＋时刻修正方案，下降 **3.642409%**。不能把历轮百分比相加。
+**相对旧固定基准 `objective_equal_average`，六区间五指标平均相对误差累计下降 1.011785%，达到累计 1% 目标。** 五项平均指标全部改善，6/6 区间综合误差下降。相对本轮开始的 load-shape 版本再改善 0.079021%，四项指标改善、4/6 区间改善，M6 均值退步 0.184454%。
 
-| 指标 | 本轮相对上一稳定版下降 | 累计相对固定目标下降 |
+| 指标 | 相对旧固定基准改善 | 相对本轮起点改善 |
 |---|---:|---:|
-| MAE | 0.047980% | 0.700963% |
-| RMSE | 0.024235% | 0.335039% |
-| MAPE | 0.119427% | 1.546844% |
-| M3 | 0.052187% | 1.307215% |
-| M6 | 0.020785% | 0.724427% |
+| MAE | 0.753928% | 0.015725% |
+| RMSE | 0.436519% | 0.088538% |
+| MAPE | 1.831365% | 0.308747% |
+| M3 | 1.491092% | 0.166547% |
+| M6 | 0.546020% | -0.184454% |
 
-六个历史区间已反复曝光并部分重叠，以上属于探索回测，**不是独立盲测、官方综合分或班级名次**。当前标准接受至少四项平均指标改善、总体误差下降、多数区间改善，并限制每折每项退步不超过2%；五项全改善优先。
+正数表示误差下降。累计结果直接平均 30 个“新误差/旧基准误差”比值，不能把历轮百分比相加。相对旧基准最差单折单项退步 1.610088%，相对本轮起点为 0.266234%，均满足 2% 护栏。
+
+这些历史区间重叠且已反复用于研究，**不是独立盲测、官方综合分或班级排名**。尚未自动提交比赛。
 
 ## 队友先看
 
-1. [本轮结果、机制和复现说明](competition/temporal_round_20261018/README.md)
-2. [当前推荐CSV（尚未提交）](competition/temporal_round_20261018/runs/joint_final/distribution_balanced_exclude_none/candidate_official.csv)
-3. [已执行教学Notebook](competition/temporal_round_20261018/output/jupyter-notebook/temporal-round-analysis.ipynb)
-4. [两组冻结候选的完整结果](competition/temporal_round_20261018/joint_confirmation.json)与[精确汇总](competition/temporal_round_20261018/round_summary.json)
-5. [本轮Release](https://github.com/Alert886/Aie1903-competition/releases/tag/competition-temporal-20261018)
+1. [模型、结果、失败实验和运行说明](competition/innovation_round_20261020/README.md)
+2. [当前推荐 CSV](competition/foundation_subspace_20261020/runs/final/matched_mean_exclude_M6/candidate_official.csv)
+3. [已执行教学 Notebook](competition/innovation_round_20261020/innovation_results.ipynb)
+4. [独立最终审计](competition/innovation_round_20261020/final_audit.json)与[冻结顺序](competition/innovation_round_20261020/global_frozen.json)
+5. [纯 LSTM 独立分支](competition/lstm_paired_sampling_20261020/README.md)
+6. [本轮 Release](https://github.com/Alert886/Aie1903-competition/releases/tag/competition-innovation-20261020)
 
-CSV SHA256：`b818460a6657a980ff718934998639e5df9f7d1b388c51813be9da7bf2365a1c`。
+正式 CSV 为 289 行、217 个预测列和时间戳列；SHA256：
+`43711dc459e0a6ce88a0d4bc5040ad003f4ea8565349f1822056c323538a8d6b`。
 
-## 下载并复现最新CSV
+## 下载并复现最新结果
 
-需要本私有仓库访问权限，Python3.12或3.13。轻量重放需要NumPy、pandas、SciPy与固定官方数据，无需GPU、PyTorch或预训练权重。
+需要本私有仓库访问权限，推荐 Python 3.13。CPU 重放只需 NumPy 和 pandas，无需 GPU、训练数据或预训练权重。
 
 ```bash
 gh auth login
@@ -38,53 +42,40 @@ python -m venv .venv
 Windows PowerShell：`.venv\Scripts\Activate.ps1`；Linux/macOS：`source .venv/bin/activate`。
 
 ```bash
-python -m pip install numpy==2.4.1 pandas==2.3.3 scipy==1.18.1
-python scripts/download_competition_data.py
-python scripts/download_artifacts.py
-python competition/temporal_round_20261018/predict_frozen.py --origin 1728 --output reproduced_latest.csv
+python -m pip install numpy==2.4.1 pandas==2.3.3
+python scripts/download_artifacts.py --profile latest
+python competition/innovation_round_20261020/predict_frozen.py --verify-only
+python competition/innovation_round_20261020/predict_frozen.py --output reproduced_latest.csv
 ```
 
-默认latest共约61MB，自动恢复所需的旧底座和新7份预测缓存。官方数据约3.2MB，按固定revision和SHA核验。回放入口按完整冻结系数重算，再与已审计float64预测逐位核对；正式CSV字节一致。输出路径必须不存在，只支持七个登记起点，不能作为任意新数据的通用预测服务。
+下载器按 SHA256 恢复所有 `latest` 包。重放入口使用已保存的原生模型输出、原融合基准和冻结系数，逐位核对七个登记起点的 float64 预测。输出路径必须不存在；这不是任意新数据的通用推理接口。
 
-没有GitHub CLI时，可在网页下载`competition/artifacts.json`中所有`profile=latest`的ZIP，用重复`--archive`参数交给`download_artifacts.py`。只下载本轮3.36MB增量包不足以恢复旧底座。
+没有 GitHub CLI 时，可手动下载 `competition/artifacts.json` 中所有 `profile=latest` 的 ZIP，再用重复 `--archive` 参数交给下载器。只下载本轮增量包不等于恢复所有历史依赖。
 
-## 本轮试了什么
+## 模型做了什么
 
-- Toto在15/30/60分钟聚合数据上预测，包含严格原始频率fullprefix与raw576对照。单方向54次拟合没有合格升级。
-- 六种历史分布/IQR幅度修正做42次拟合；单方向不足四项改善。再登记54次联合拟合，冻结两组后检查其余三个区间。
-- 纯LSTM从随机权重完成45次训练、90个检查点，测试空间正交残差惩罚与同预算各向同性/零正则控制。最佳候选仍比当前最好纯组合差0.653971%（开发区间），不替换纯分支。没有外部模型预测进入其训练或筛选。
+新机制固定使用三个随机种子。每次保留历史 Ward 四组的大小、打乱小区成员，让冻结 Toto 在不同分组内进行变量注意力；三次预测等权平均，再与联合推理之差作有界融合。分组只读取预测起点之前的数据。最终 alpha=0.6、calibration=-0.005，来自开发阶段，确认后没有调整。
 
-首选用过去流量分布轻微调整原预测幅度，保留原预测的时间次序；完整系数见[重放清单](competition/temporal_round_20261018/replay_manifest.json)。**这次新增收益不需要再增加GPU推理模型。** 新增CPU重放20次中位数约0.0564秒，包含读取本轮CSV/缓存，不含旧稳定方案生成成本与首次哈希验证。
+这属于已有随机子空间思想与模型分组接口的任务适配，不宣称发明新的基础模型。原强融合、自建 LSTM 和历史候选全部保留。
 
-四项改善的备选`joint_balanced_exclude_RMSE`加入聚合Toto修正，平均提升0.031607%，4/6区间改善，RMSE均值退步0.000983%，单折单项最大退步0.128109%；保留但不设为默认。参见[备选CSV](competition/temporal_round_20261018/runs/joint_final/joint_balanced_exclude_RMSE/candidate_official.csv)。
+本轮还检验了历史残差检索、PIT 分布校准、Ward 分组、LSTM 跨起点一致性、采样差分迁移。未通过门槛的方案没有混入最终候选。普通 IID 采样的纯 LSTM 组合六折改善 0.056391%，四指标、4/6 区间改善；它是独立纯模型升级，不能加到融合的改善百分比上。
 
-## 复算全轮与重新训练
+原生推理新增了固定模型调用；本轮没有完整重新测量原融合全链路的端到端速度。CPU 结果重放耗时不代表模型从头推理耗时。
+
+## 复算、分析与重新训练
 
 ```bash
-python -m pip install -r competition/requirements-cpu.txt
-python -m pip install -r competition/requirements-notebook.txt
+python scripts/download_competition_data.py
 python scripts/download_artifacts.py --profile history
+python -m pip install numpy==2.4.1 pandas==2.3.3 scipy==1.18.1 nbformat nbclient ipykernel
 python scripts/verify_share.py --profile history
-python scripts/verify_temporal_round.py
 ```
 
-history包含累计研究资源，体积较大；只取本轮及审计所需旧依赖时，可按catalog选择对应包。本轮研究增量约328MB。Notebook只读记录，可反复执行。审核入口自动解析Windows目录联接或符号链接的真实路径，冻结实验源码保持不变。完整训练和首次结果写入脚本拒绝覆盖旧冻结证据，应在独立副本/新实验目录运行。
+完整审计的既有 JSON 不应覆盖。需要重新执行训练、确认或审计时，在独立工程副本运行各分支 README 的命令；保留原冻结结果用于比较。
 
-- [Toto聚合输入、推理与审计](competition/foundation_temporal_20261018/README.md)
-- [历史分布修正及其失败单方向实验](competition/distribution_shape_20261018/README.md)
-- [纯LSTM空间正则训练入口](competition/lstm_lowrank_20261018/README.md)
-- [上一稳定版Toto门控](competition/foundation_gate_20261018/README.md)
+- [服务器环境恢复与固定权重说明](competition/fusion_recovery_20261020/README.md)
+- [随机分组主方案](competition/foundation_subspace_20261020/README.md)
+- [LSTM 一致性失败及对照](competition/lstm_origin_consistency_20261020/README.md)
+- [PIT 抽样平均失败记录](competition/fusion_pit_bagging_20261020/README.md)
 
-模型训练仍使用隔离环境、固定随机种子与权重revision；预训练权重不随Release上传，按各模型README按需恢复。所有候选均未自动提交比赛。
-
-## 历史研究
-
-| 研究阶段 | 记录 |
-|---|---|
-| 季节差分、TabICL、SAM/SWA与固定三种子 | [结果与失败原因](competition/structure_round_20261018/README.md) |
-| Time-MoE、Sundial分布解码与LSTM增强 | [实验记录](competition/distribution_20261018/README.md) |
-| t0、Sundial与受限参数续训 | [实验记录](competition/generalization_20261018/README.md) |
-| Toto2.5B、纯LSTM内部组合及分位数决策 | [实验记录](competition/refinement_20261018/README.md) |
-| TiRex-2、Toto-2、Moirai-2、Granite及门控 | [实验记录](competition/innovation_20261018/README.md) |
-
-历史文件中的“最新/默认”是当时状态；以本README和`competition/artifacts.json`为当前版本依据。最初工程在`competition/forecast`，从零LSTM在`competition/lstm_scratch`及后续纯模型目录。
+Release 保留本地已有的历史实验资源；较早失败实验并非全部训练权重都已恢复，不能承诺每项旧试验均可逐位从头复现。本轮原生缓存、纯 LSTM 新训练权重、协议、哈希和审计记录完整保存。外部预训练权重不重新分发，按固定来源和版本恢复。

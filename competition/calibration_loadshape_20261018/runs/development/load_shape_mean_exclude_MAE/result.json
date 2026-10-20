@@ -1,0 +1,123 @@
+{
+  "name": "load_shape_mean_exclude_MAE",
+  "group": "load_shape",
+  "excluded": 0,
+  "balanced": false,
+  "coefficients": [
+    0.0,
+    0.028338978880756805,
+    0.0,
+    0.038137822094472584,
+    0.004600369796260491,
+    0.01935764218866854,
+    -0.004999999999999987,
+    -0.005,
+    -0.001397216007100459
+  ],
+  "directions": [
+    "ecdf_absolute_band0",
+    "ecdf_absolute_band1",
+    "ecdf_absolute_band2",
+    "ecdf_anchored_band0",
+    "ecdf_anchored_band1",
+    "ecdf_anchored_band2",
+    "cal_band0",
+    "cal_band1",
+    "cal_band2"
+  ],
+  "nshape": 6,
+  "solver_success": true,
+  "solver_message": "Optimization terminated successfully",
+  "iterations": 19,
+  "min_constraint": -1.410649375088724e-12,
+  "feasible": true,
+  "eligible": false,
+  "current": {
+    "mean_gain_percent": 0.02061145305056744,
+    "metric_gain_percent": {
+      "MAE": 0.027186860130978818,
+      "RMSE": -1.410649375088724e-10,
+      "MAPE": 0.07587040526270128,
+      "M3": 7.771561172376096e-14,
+      "M6": 1.2212453270876722e-13
+    },
+    "metric_wins": 2,
+    "fold_wins": 3,
+    "worst_single_deterioration_percent": 0.013441735379382536,
+    "ratios": [
+      [
+        0.9998190275527816,
+        1.000052921743705,
+        0.9990771738445531,
+        1.0001344173537938,
+        0.9999674008777354
+      ],
+      [
+        0.9996370987756525,
+        1.0000176275601893,
+        0.9994258971777433,
+        0.9997909464873157,
+        1.0000607991171675
+      ],
+      [
+        0.9997282678676361,
+        0.9999294507003375,
+        0.9992208168198228,
+        1.0000746361588884,
+        0.9999718000050936
+      ]
+    ],
+    "eligible": false
+  },
+  "target": {
+    "mean_gain_percent": 1.1705759955447315,
+    "metric_gain_percent": {
+      "MAE": 0.7453928635930751,
+      "RMSE": 0.012062247243971314,
+      "MAPE": 2.9204983028939147,
+      "M3": 1.5691999414224944,
+      "M6": 0.605726622570224
+    },
+    "metric_wins": 5,
+    "fold_wins": 3,
+    "worst_single_deterioration_percent": 1.6253767138427966,
+    "ratios": [
+      [
+        0.9844843172477847,
+        0.9908884118086697,
+        0.9312865894557951,
+        0.9717566941305255,
+        0.9886646467134611
+      ],
+      [
+        0.9902269666872436,
+        0.9924959536355833,
+        0.9910392272499446,
+        0.9881091061682916,
+        0.9957704196665663
+      ],
+      [
+        1.002926930157179,
+        1.016253767138428,
+        0.9900592342074426,
+        0.9930582014585082,
+        0.9973931349428659
+      ]
+    ],
+    "eligible": true
+  },
+  "predictions": {
+    "720": {
+      "path": "calibration_loadshape_20261018/runs/development/load_shape_mean_exclude_MAE/720.npy",
+      "sha256": "bad632974d5ce11f1a6f76793a02ee46e1e06516a28953368c7edc3b0f37c048"
+    },
+    "864": {
+      "path": "calibration_loadshape_20261018/runs/development/load_shape_mean_exclude_MAE/864.npy",
+      "sha256": "597117f8256a71e057f4a49162714539c30bd72c4086f23b10d1ce70e70bd270"
+    },
+    "1008": {
+      "path": "calibration_loadshape_20261018/runs/development/load_shape_mean_exclude_MAE/1008.npy",
+      "sha256": "8b3b4a61784281fc4fa53d6fbea31da31003d6dcf1772dd3be6d07a3c90d6aa5"
+    }
+  }
+}

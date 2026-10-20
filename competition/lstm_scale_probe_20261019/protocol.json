@@ -1,0 +1,56 @@
+{
+  "created_unix": 1792415638.465815,
+  "status": "registered_before_diagnostic",
+  "origins": [
+    720,
+    864,
+    1008
+  ],
+  "previous": {
+    "864": 576,
+    "1008": 720
+  },
+  "champion": "volatility_subsets_20261019/runs/final/pure/gated_t300000_cell_block_exclude_M3/{o}.npy",
+  "scales": [
+    0.8,
+    0.8150154120972048,
+    0.8303126524449708,
+    0.8458970107524513,
+    0.8617738760127535,
+    0.8779487383664247,
+    0.894427190999916,
+    0.9112149320796773,
+    0.9283177667225558,
+    0.9457416090031758,
+    0.9634924839989961,
+    0.9815765298737517,
+    1.0,
+    1.0187692651215061,
+    1.0378908155562134,
+    1.057371263440564,
+    1.077217345015942,
+    1.097435922958031,
+    1.118033988749895,
+    1.1390186650995966,
+    1.1603972084031948,
+    1.1821770112539698,
+    1.2043656049987452,
+    1.2269706623421897,
+    1.25
+  ],
+  "factor": 0.5,
+  "clip": 0.4054651081081644,
+  "scale_rule": "On a completed previous window only, pick one of 25 multipliers per cell by the summed normalised five-metric contributions. Apply exp(0.5*clip(log s, +-log 1.5)) to the current champion. Origin 720 has no complete previous champion forecast and stays unchanged.",
+  "same_signal": "Pooled Spearman of log s against the previous window mean log(actual/forecast). At least 0.85 means this is the already rejected level-memory signal; stop and do not interpret the score.",
+  "gate": "Otherwise pass only if DEV mean gain is at least 0.15%, at least four metrics improve including MAPE and at least two of RMSE/M3/M6, both 864 and 1008 improve, and no single fold-metric deteriorates by more than 2%.",
+  "sources": {
+    "scale.py": "2fbd47345fc065dad7bbfec8dc8f22cb3414d81683da235251f252a277072632",
+    "train_csv": "619d3b3cf92341b534169c07151bf4fad8719490bad6b14f665b31f0e651f727"
+  },
+  "input_sha256": {
+    "volatility_subsets_20261019/runs/final/pure/gated_t300000_cell_block_exclude_M3/576.npy": "91525488634634753435ef54918f5d11d0bda897f2bdbd437f9471b03eced07e",
+    "volatility_subsets_20261019/runs/final/pure/gated_t300000_cell_block_exclude_M3/720.npy": "f3f614db704ca41ac84594636af1ac9b5f9f515d1cbf370c5a0bf424882ac850",
+    "volatility_subsets_20261019/runs/final/pure/gated_t300000_cell_block_exclude_M3/864.npy": "639d0c7af12efeb21495e01227dd048d4f4ad04f8f76c732f10f36238f374f05",
+    "volatility_subsets_20261019/runs/final/pure/gated_t300000_cell_block_exclude_M3/1008.npy": "a0c1897e1baf640165d1f4f094b50da0109de20ac8841e8a0166f18e0abab4ec"
+  }
+}

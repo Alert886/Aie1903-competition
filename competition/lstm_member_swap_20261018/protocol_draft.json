@@ -1,0 +1,43 @@
+{
+  "status": "Draft pending parent review; no GPU, new DEV scoring or CONF access",
+  "development": [
+    720,
+    864,
+    1008
+  ],
+  "confirmation": [
+    576,
+    1152,
+    1439
+  ],
+  "seeds": [
+    42,
+    1903,
+    2026
+  ],
+  "baseline": "lstm_refine_20261018/runs/cache_final/head09_alpha0p25",
+  "normal_slot_weight": 0.525,
+  "candidate_source": "lstm_lowrank_20261018 orthogonal_0p3 step100 three-seed mean",
+  "matched_control": "same-round none step100 three-seed mean",
+  "isotropic_control": "same-round isotropic_0p3 step100 three-seed mean",
+  "alphas": [
+    0.25,
+    0.5,
+    1.0
+  ],
+  "candidate_count": 6,
+  "diagnostic_count": 10,
+  "candidate_routes": [
+    "B+0.525*alpha*(R-N)",
+    "max(0,B+0.525*alpha*(R-C))"
+  ],
+  "extra_replacement_gate": "Against same-alpha no-regularizer replacement: overall decline,2/3 windows improve,worst foldmetric<=2%; epsilon1e-8",
+  "primary_gate": "Against B: >=4 mean metrics,overall decline,2/3 windows improve,worst foldmetric<=2%; epsilon1e-8;5metrics preferred",
+  "maximum_frozen": 1,
+  "GPU_authorized": false,
+  "score_authorized": false,
+  "evidence_sha256": "bae14f8fbd560b36e3eb2d5e4c585c91bee7443d5febbb39c0a280d452a090ff",
+  "proposal_sha256": "0c7b68bc4d8b2ddfc9eebea920347ecb4bd5b421ba2761d6b8c13dd336ba92f1",
+  "inspection_source_sha256": "c77373f5ae69a1cea8362e1c5a5275000400e20f840adee2ca4627979e47d833",
+  "new_information": "Post-existing-member-DEV combination study, not blind holdout. N and C have different RNG trajectories."
+}

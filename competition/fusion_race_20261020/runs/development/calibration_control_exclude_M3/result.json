@@ -1,0 +1,157 @@
+{
+  "name": "calibration_control_exclude_M3",
+  "method": "joint_clock_consensus",
+  "control": true,
+  "excluded": 3,
+  "coefficients": [
+    0.0
+  ],
+  "optimizer_success": true,
+  "optimizer_message": "Optimization terminated successfully",
+  "iterations": 1,
+  "feasible": true,
+  "minimum_slack": 0.0,
+  "current": {
+    "ratios": [
+      [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    ],
+    "mean_gain_percent": 0.0,
+    "metric_gain_percent": {
+      "MAE": 0.0,
+      "RMSE": 0.0,
+      "MAPE": 0.0,
+      "M3": 0.0,
+      "M6": 0.0
+    },
+    "metric_wins": 0,
+    "fold_wins": 0,
+    "worst_single_deterioration_percent": 0.0,
+    "eligible": false,
+    "one_percent_met": false,
+    "folds": [
+      {
+        "origin": 720,
+        "metrics": {
+          "MAE": 325787.6904067144,
+          "RMSE": 815406.5868892415,
+          "MAPE": 49.471235950145385,
+          "M3": 34.52627289735782,
+          "M3_n": 39109,
+          "M6": 32.17472005686079,
+          "M6_n": 16690
+        },
+        "reference": {
+          "MAE": 325787.6904067144,
+          "RMSE": 815406.5868892415,
+          "MAPE": 49.471235950145385,
+          "M3": 34.52627289735782,
+          "M3_n": 39109,
+          "M6": 32.17472005686079,
+          "M6_n": 16690
+        },
+        "ratios": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "origin": 864,
+        "metrics": {
+          "MAE": 311140.4745999865,
+          "RMSE": 749859.8996414256,
+          "MAPE": 43.19248341974936,
+          "M3": 34.441523865352075,
+          "M3_n": 39424,
+          "M6": 32.23059472344467,
+          "M6_n": 16993
+        },
+        "reference": {
+          "MAE": 311140.4745999865,
+          "RMSE": 749859.8996414256,
+          "MAPE": 43.19248341974936,
+          "M3": 34.441523865352075,
+          "M3_n": 39424,
+          "M6": 32.23059472344467,
+          "M6_n": 16993
+        },
+        "ratios": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "origin": 1008,
+        "metrics": {
+          "MAE": 325103.46459999087,
+          "RMSE": 820971.048613334,
+          "MAPE": 49.60403687900003,
+          "M3": 35.16576536876316,
+          "M3_n": 39316,
+          "M6": 32.896892766850485,
+          "M6_n": 17181
+        },
+        "reference": {
+          "MAE": 325103.46459999087,
+          "RMSE": 820971.048613334,
+          "MAPE": 49.60403687900003,
+          "M3": 35.16576536876316,
+          "M3_n": 39316,
+          "M6": 32.896892766850485,
+          "M6_n": 17181
+        },
+        "ratios": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    ],
+    "reference": "calibration_loadshape_20261018/runs/final/load_shape_balanced_exclude_MAE",
+    "baseline_registration_sha256": "778f4f3fb4a261bd27c5c8ede9de872b8f06992c90a69da8aa0e74e43d2e8984"
+  },
+  "actual_user_eligible": false,
+  "eligible_for_freeze": false,
+  "optimizer_success_required": false,
+  "predictions": {
+    "720": {
+      "path": "fusion_race_20261020/runs/development/calibration_control_exclude_M3/720.npy",
+      "sha256": "b7afa31bfa82c489f899cfabb14640684495f9078edc0b87beb3e58be74a546a"
+    },
+    "864": {
+      "path": "fusion_race_20261020/runs/development/calibration_control_exclude_M3/864.npy",
+      "sha256": "5dcc5056584367b564f71eddc37321a329b06246e65fdd6b3a9772a6789f09c0"
+    },
+    "1008": {
+      "path": "fusion_race_20261020/runs/development/calibration_control_exclude_M3/1008.npy",
+      "sha256": "a484f400deedd6aa4060d0d14338bb96f8afac7a5ce506ad3e0a734b3e40adcd"
+    }
+  }
+}

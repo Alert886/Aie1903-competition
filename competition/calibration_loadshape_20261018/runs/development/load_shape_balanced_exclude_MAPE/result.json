@@ -1,0 +1,123 @@
+{
+  "name": "load_shape_balanced_exclude_MAPE",
+  "group": "load_shape",
+  "excluded": 2,
+  "balanced": true,
+  "coefficients": [
+    0.0,
+    0.029636167081214877,
+    0.00012488503947565005,
+    0.06352525757150848,
+    0.0037764980490250163,
+    0.017934719773439176,
+    -0.0015025819601995104,
+    -0.004999999999999945,
+    0.0003548150278805582
+  ],
+  "directions": [
+    "ecdf_absolute_band0",
+    "ecdf_absolute_band1",
+    "ecdf_absolute_band2",
+    "ecdf_anchored_band0",
+    "ecdf_anchored_band1",
+    "ecdf_anchored_band2",
+    "cal_band0",
+    "cal_band1",
+    "cal_band2"
+  ],
+  "nshape": 6,
+  "solver_success": true,
+  "solver_message": "Optimization terminated successfully",
+  "iterations": 30,
+  "min_constraint": -9.969802761133906e-14,
+  "feasible": true,
+  "eligible": false,
+  "current": {
+    "mean_gain_percent": -4.352074256530614e-12,
+    "metric_gain_percent": {
+      "MAE": 0.062046458738251875,
+      "RMSE": 0.03710587752960848,
+      "MAPE": -0.17336409136075037,
+      "M3": 0.037105877537213505,
+      "M6": 0.03710587753396055
+    },
+    "metric_wins": 4,
+    "fold_wins": 2,
+    "worst_single_deterioration_percent": 0.19723941271074796,
+    "ratios": [
+      [
+        0.9994011133354541,
+        0.9995856564082027,
+        1.001376909691484,
+        0.9996895554845389,
+        0.9994612278657997
+      ],
+      [
+        0.999222831865793,
+        0.9995219739538418,
+        1.0018516189222313,
+        0.9994225331780762,
+        0.9997443230017864
+      ],
+      [
+        0.9995146610366054,
+        0.9997791933120674,
+        1.0019723941271075,
+        0.9997747350112682,
+        0.9996812728063953
+      ]
+    ],
+    "eligible": false
+  },
+  "target": {
+    "mean_gain_percent": 1.1510284474707921,
+    "metric_gain_percent": {
+      "MAE": 0.779931594427985,
+      "RMSE": 0.04898288864548794,
+      "MAPE": 2.67798475003741,
+      "M3": 1.605671445778023,
+      "M6": 0.6425715584651659
+    },
+    "metric_wins": 5,
+    "fold_wins": 2,
+    "worst_single_deterioration_percent": 1.6101056727945595,
+    "ratios": [
+      [
+        0.984072812783901,
+        0.9904254285043643,
+        0.9334302808638332,
+        0.9713244547315897,
+        0.9881641950371544
+      ],
+      [
+        0.9898165994989394,
+        0.9920040281083253,
+        0.9934445935807243,
+        0.9877449975044031,
+        0.9954553012712589
+      ],
+      [
+        1.00271263988432,
+        1.0161010567279456,
+        0.9927855830543203,
+        0.9927604043906665,
+        0.9971033569376317
+      ]
+    ],
+    "eligible": true
+  },
+  "predictions": {
+    "720": {
+      "path": "calibration_loadshape_20261018/runs/development/load_shape_balanced_exclude_MAPE/720.npy",
+      "sha256": "bca97fd5a3fb166a2f9d1d448a280810745464cc9c439d65ac6b46c2ecbf8052"
+    },
+    "864": {
+      "path": "calibration_loadshape_20261018/runs/development/load_shape_balanced_exclude_MAPE/864.npy",
+      "sha256": "b734c54b15cfc3c1beca96d6966136e670740498b1210a57340a9e21557caa96"
+    },
+    "1008": {
+      "path": "calibration_loadshape_20261018/runs/development/load_shape_balanced_exclude_MAPE/1008.npy",
+      "sha256": "dd4bbb7bbe80d2f84e00206d4a2010c995a7e661ebde14fbb72b8de161fcf72c"
+    }
+  }
+}

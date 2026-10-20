@@ -1,0 +1,35 @@
+{
+  "created_unix": 1792422272.2570093,
+  "status": "registered_before_training",
+  "motivation": "The existing normal member already has residuals around the LSTM, feed-forward block and attention. This round adds the two intermediate skips that are absent: a zero-gated residual from each finer scale into the next coarser scale, and a zero-initialised residual from the fine-scale summary into the decoder query.",
+  "recipes": {
+    "R0": "original normal_peer_season retrained in this script",
+    "S": "cross-scale residual, two coefficients initialised at zero",
+    "D": "decoder residual, linear map initialised at zero; its initialisation does not consume the training random stream"
+  },
+  "seeds": [
+    42,
+    1903,
+    2026
+  ],
+  "step": 100,
+  "budget_seconds": 1200,
+  "candidate": "Frozen volatility layer applied to bestpure + 0.525*(three-seed mean - old normal member). The layer is not refit.",
+  "champion": "The same frozen layer applied to bestpure.",
+  "dev_gate": "Against the champion: at least four strict metric wins, positive mean gain, at least two of three DEV windows, no single deterioration above 2%. Against matched R0: mean gain at least 0.25% and at least two windows. At most one frozen, five wins first, then DEV gain. No confirmation read unless one passes.",
+  "leakage": "Bank masks labels at the cutoff. Prefix invariance is checked by multiplying rows at and after 576 by 99.",
+  "limitations": "DEV windows overlap and have been used before. This is an exploratory backtest.",
+  "sources": {
+    "skip.py": "2a31d129c407fabb1da5b33c22ce2742decdd205a97133fd16931097f7abade1",
+    "accuracy.py": "12d966d7fd49848eede5db7b9fd81f2fe37b9748554fc87095784d46c93c3c54",
+    "train_csv": "619d3b3cf92341b534169c07151bf4fad8719490bad6b14f665b31f0e651f727"
+  },
+  "input_sha256": {
+    "lstm_refine_20261018/runs/cache_final/head09_alpha0p25/720.npy": "6052724bda99c66e689139152b2cd3504dfb49aeddb4f8dec17c4db18599b779",
+    "lstm_refine_20261018/runs/cache_final/head09_alpha0p25/864.npy": "18c31a1257e5bdb74822fd842f86f3f7c0c65452b5b1f33c0782010e1b2dc2e5",
+    "lstm_refine_20261018/runs/cache_final/head09_alpha0p25/1008.npy": "a4ac3bb5a69020245e94b717cee8223f292ea6379d359faa0fcd52212cd108ed",
+    "lstm_accuracy_next/runs/final/member2/equal_average/720.npy": "dcba641cd00c4eb42c297706edb4c85c4b59575ef94093be34df0449f05601d7",
+    "lstm_accuracy_next/runs/final/member2/equal_average/864.npy": "9fcd971e9c5f8a66b45d0464e8c0dcbe2206a7f34390d93dabbafeaef63ac221",
+    "lstm_accuracy_next/runs/final/member2/equal_average/1008.npy": "95e4bb8a18648de54e0d392c6fd4adecca8268c0f2dd0acc9dd3fff0d94d393e"
+  }
+}

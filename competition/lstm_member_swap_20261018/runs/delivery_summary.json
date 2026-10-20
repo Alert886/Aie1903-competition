@@ -1,0 +1,169 @@
+{
+  "selected": [],
+  "decision": "Empty DEV freeze; no GPU, CONF or full-data export. Existing pure ensemble retained.",
+  "best_diagnostic_id": "D_R_a1p0",
+  "best_diagnostic_comparisons": {
+    "bestpure": {
+      "mean_ratio": 0.9999829037299351,
+      "mean_gain_percent": 0.0017096270064853591,
+      "mean_metric_gain_percent": {
+        "MAE": 0.04496824551920575,
+        "RMSE": 0.09155948032623096,
+        "MAPE": -0.14409450890815467,
+        "M3": -0.014554103800024087,
+        "M6": 0.03066902189523546
+      },
+      "improved_metrics": 3,
+      "winning_windows": 1,
+      "worst_metric_regression_percent": 0.22836194539153087,
+      "ratios": [
+        [
+          0.9992874808049439,
+          0.998667342599773,
+          1.0003331340249821,
+          0.9998595755720742,
+          0.9994777437843668
+        ],
+        [
+          0.9997649774012783,
+          0.9992732805676928,
+          1.0022836194539153,
+          1.0004399859257014,
+          0.9999143105606262
+        ],
+        [
+          0.9995984944282016,
+          0.9993125924227472,
+          1.0017060817883467,
+          1.000137061616225,
+          0.9996878749981497
+        ]
+      ]
+    },
+    "pure9": {
+      "mean_ratio": 0.9958928805153733,
+      "mean_gain_percent": 0.410711948462672,
+      "mean_metric_gain_percent": {
+        "MAE": 0.30425148525332624,
+        "RMSE": 0.5973523956162796,
+        "MAPE": 0.020805214555164042,
+        "M3": 0.9918906551242723,
+        "M6": 0.1392599917643622
+      },
+      "improved_metrics": 5,
+      "winning_windows": 2,
+      "worst_metric_regression_percent": 0.5904452188455922,
+      "ratios": [
+        [
+          0.9975775630083109,
+          0.9836538435345363,
+          0.9976937049943777,
+          0.9899803490752821,
+          0.9988391494163203
+        ],
+        [
+          1.0004106245409718,
+          1.005904452188456,
+          1.0050851812798451,
+          0.9929130523969708,
+          0.9995499328904821
+        ],
+        [
+          0.9928842678931177,
+          0.9925211324085195,
+          0.996596957289122,
+          0.987349878874019,
+          0.9974331179402669
+        ]
+      ]
+    },
+    "matched_no_regularizer": {
+      "mean_ratio": 0.9999829037299351,
+      "mean_gain_percent": 0.0017096270064853591,
+      "mean_metric_gain_percent": {
+        "MAE": 0.04496824551920575,
+        "RMSE": 0.09155948032623096,
+        "MAPE": -0.14409450890815467,
+        "M3": -0.014554103800024087,
+        "M6": 0.03066902189523546
+      },
+      "improved_metrics": 3,
+      "winning_windows": 1,
+      "worst_metric_regression_percent": 0.22836194539153087,
+      "ratios": [
+        [
+          0.9992874808049439,
+          0.998667342599773,
+          1.0003331340249821,
+          0.9998595755720742,
+          0.9994777437843668
+        ],
+        [
+          0.9997649774012783,
+          0.9992732805676928,
+          1.0022836194539153,
+          1.0004399859257014,
+          0.9999143105606262
+        ],
+        [
+          0.9995984944282016,
+          0.9993125924227472,
+          1.0017060817883467,
+          1.000137061616225,
+          0.9996878749981497
+        ]
+      ]
+    },
+    "matched_isotropic": {
+      "mean_ratio": 0.9984616951086117,
+      "mean_gain_percent": 0.15383048913882869,
+      "mean_metric_gain_percent": {
+        "MAE": -0.003918505912481329,
+        "RMSE": -0.09679352122600182,
+        "MAPE": 0.9615987121855185,
+        "M3": -0.08726280819124632,
+        "M6": -0.004471431161667816
+      },
+      "improved_metrics": 1,
+      "winning_windows": 3,
+      "worst_metric_regression_percent": 0.13117186550022364,
+      "ratios": [
+        [
+          1.0004389032234606,
+          1.0013032836655409,
+          0.9910956582703548,
+          1.0010191377144875,
+          1.0007170147508024
+        ],
+        [
+          0.9999206323348757,
+          1.0002888033162372,
+          0.9905693468007583,
+          1.000871045515782,
+          1.000081707913994
+        ],
+        [
+          0.9997580196190381,
+          1.0013117186550022,
+          0.9894870335633212,
+          1.0007277010154678,
+          0.9993354202700533
+        ]
+      ]
+    }
+  },
+  "candidate_count": 6,
+  "diagnostic_rows": 10,
+  "CPU_selection_seconds": 0.23590790000162087,
+  "GPU_seconds": 0,
+  "comparisons_verified": 72,
+  "exact_array_replays": 48,
+  "clipped_points_total": 0,
+  "old_normal_new_control_rng_matched": false,
+  "new_regularizer_controls_matched": true,
+  "CONF_read": false,
+  "official_csv_created": false,
+  "interpretation": "Holding the other nine networks fixed does not rescue this normal-head regularizer: full slot replacement worsens overall, paired-difference transfer improves only three mean metrics and one DEV window.",
+  "future_check_scope": "New CPU checks cover cache composition ignoring future labels and forbid nonDEV origin loads; inherited 27 matched constituent checkpoints have prior exact CUDA reload/prefix checks. No claim of a newly trained model prefix test.",
+  "limits": "Historically exposed, overlapping DEV windows; post-existing-result combination hypothesis; tiny improvements are descriptive, not significant generalization evidence."
+}

@@ -1,0 +1,65 @@
+{
+  "created_unix": 1792404677.0749505,
+  "confirmation_authorized": true,
+  "files": {
+    "calibration_round_20261018/protocol.json": "e72328644aed0c491c545912142eeebaad3b56943803d38e12f927222374f8c2",
+    "calibration_round_20261018/global_freeze.py": "4b91a7cc8d972670c49302d17e74f1d4f60b85571c159f8b846092edf81ae12e",
+    "calibration_continuation_20261018/protocol.json": "863bf7975cbe5aa68d94aa02b1aa76860b5a114829da7f4ec517abbe437dc572",
+    "calibration_continuation_20261018/development.json": "5487cf46cf4050f43efe8df82811290862fe208f856a4d456dfccdba25248a8d",
+    "calibration_continuation_20261018/frozen.json": "5ba4b59070e89fb965449cacaac3fb9c664c1c721f0068bc9336d2ab6a6618e3",
+    "calibration_continuation_20261018/audit_result.json": "14346088d9ab719b44ab517447ad82dc4ee7ef651fcfa648c0e97a8947985ee9",
+    "calibration_loadshape_20261018/protocol.json": "7363cfdbfe816e0c4abd8e5c2093c0c61389ca676a08c1408401b00112730e52",
+    "calibration_loadshape_20261018/loadshape.py": "b7b9e02e741d39034d6a0a6402ace871df1eda2e615c2e0c4a9e9151e4ad34c8",
+    "calibration_loadshape_20261018/development.json": "eff9a314cbf503e961a76ad838c4e250e144fff449924b2d1499d3b137565004",
+    "calibration_loadshape_20261018/frozen.json": "927a829e94db43947e8fe78c7fe7d66e966437dea44965b0f93f07cd225681e9",
+    "calibration_loadshape_20261018/development_audit.json": "b8b43dbb6682933704bdf38e295a7e7f4eba6d5444e1a4e80eaae65970d3a071",
+    "calibration_loadshape_20261018/verify.py": "837d64ec69e3f90b9e9223bf3882db15a241fa08d3c11a64c67fe8ae877a3e73",
+    "foundation_smoothclock_20261018/protocol.json": "9aa8506b1e77d5f3dab8090e78d3d797f3618c5e555032e3fd6ac408b5742f52",
+    "foundation_smoothclock_20261018/source_registration.json": "6b5ef0dd3e94bf025b7b3461f64de6c01ad1afb98c50c8962999a25d4420eafa",
+    "foundation_smoothclock_20261018/smoothclock.py": "7d3f9e61b0754346359301917d34f68a01fb60e16964acf4400ecb47a94afbb6",
+    "foundation_smoothclock_20261018/run_smooth.py": "5c3872b0ba3c8a2926b386a0d7823ff4fd374bfc6a7be758f41d35c5fc49c499",
+    "foundation_smoothclock_20261018/fit.py": "d41550cb2277a5f7838a34b4c6916be052a5fc171e891f7bbfb987b1247d522f",
+    "foundation_smoothclock_20261018/runs/development.json": "8ff51e9de614d7d53674379a1b4b6bf1e83cbfa609c37cf559515bd460d4228c",
+    "foundation_smoothclock_20261018/runs/verification.json": "3fe6e2f330525424afaf5f49152e226db6bfce5b0923590fdcc39d4615084884",
+    "foundation_smoothclock_20261018/runs/frozen.json": "00416202cfb447bbaf486e31812e6bf5c24a169f814b7e0c99183797204c5b8b",
+    "foundation_smoothclock_20261018/runs/independent_audit.json": "28d90eaf5f3f569be1c6a4f382bb7d956f537f947d361d2075a3d40a3657d268",
+    "lstm_member_swap_20261018/protocol.json": "4e5e70fba6c7e681035ceb7e19f9ea2ccb2c191cd521226423529d4a893651a8",
+    "lstm_member_swap_20261018/runs/frozen.json": "399eb8a1b483cbea70d2d9a2a3b55f78f6b028474ece848a97eb79cff8aed499",
+    "lstm_member_swap_20261018/runs/independent_audit.json": "e66322a85e34e5ca2b07db1c15dc968d0f1f9d1663b18aa51c4ad9328b6dab13"
+  },
+  "ranked_fused_candidates": [
+    {
+      "branch": "calibration_loadshape_20261018",
+      "name": "load_shape_balanced_exclude_MAE",
+      "current_metric_wins": 5,
+      "target_dev_mean_gain_percent": 1.1641541714434323,
+      "current_dev_mean_gain_percent": 0.013832323543228053,
+      "rank": 1
+    },
+    {
+      "branch": "calibration_loadshape_20261018",
+      "name": "global_shape_balanced_exclude_MAPE",
+      "current_metric_wins": 5,
+      "target_dev_mean_gain_percent": 1.1536177256972757,
+      "current_dev_mean_gain_percent": 0.003205077953183366,
+      "rank": 2
+    },
+    {
+      "branch": "foundation_smoothclock_20261018",
+      "name": "raw_ma3_balanced_exclude_M6",
+      "current_metric_wins": 4,
+      "target_dev_mean_gain_percent": 1.1549568491580953,
+      "current_dev_mean_gain_percent": 0.004403810485054116,
+      "rank": 3
+    }
+  ],
+  "empty_branches": [
+    "calibration_continuation_20261018",
+    "lstm_member_swap_20261018"
+  ],
+  "selection": "Select the first ranked candidate whose six-window result passes acceptance against BOTH current default and fixed target. Pure LSTM is a separate comparison.",
+  "acceptance": ">=4 strictly improved mean metric ratios, overall mean ratio below 1, majority (>=4) of six windows lower, every fold-metric ratio <= 1.02 + 1e-8.",
+  "CONF_read_before_freeze": false,
+  "no_post_confirmation_changes": true,
+  "limitations": "Six overlapping, repeatedly exposed windows; exploratory backtest, not blind validation."
+}

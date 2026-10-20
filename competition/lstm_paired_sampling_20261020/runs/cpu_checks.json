@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "mode": "CPU synthetic sampler and literal shared-update/source checks",
+  "synthetic_sampler_draws": 1800,
+  "no_optimizer_updates": true,
+  "no_new_DEV_training": true,
+  "no_new_DEV_scores": true,
+  "CONF_read": false,
+  "objective_function": "unchanged orig.objective",
+  "cfg": {
+    "name": "normal_peer_season",
+    "lookback": 288,
+    "width": 128,
+    "patch": 12,
+    "transform": "log",
+    "seasonal": "smooth",
+    "quantile": 0.45,
+    "head": "normal",
+    "peers": true,
+    "prior": 0.5,
+    "augment": 0.0,
+    "multiscale": true,
+    "short_anchor": 0.0,
+    "metric_weight": 3.0,
+    "lr": 0.0001,
+    "windows": 4,
+    "seed": 42,
+    "dropout": 0.1
+  }
+}

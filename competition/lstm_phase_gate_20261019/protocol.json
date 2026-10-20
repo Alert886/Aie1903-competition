@@ -1,0 +1,95 @@
+{
+  "created_unix": 1792401748.7602892,
+  "status": "registered_before_diagnostic",
+  "purpose": "Decide whether a causal phase-warp normal head may be trained. No model is trained here.",
+  "origins": [
+    720,
+    864,
+    1008
+  ],
+  "reference": "lstm_refine_20261018/runs/cache_final/head09_alpha0p25 (bestpure)",
+  "shifts": [
+    -12,
+    -11,
+    -10,
+    -9,
+    -8,
+    -7,
+    -6,
+    -5,
+    -4,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "scales": [
+    0.8,
+    0.8150154120972048,
+    0.8303126524449708,
+    0.8458970107524513,
+    0.8617738760127535,
+    0.8779487383664247,
+    0.894427190999916,
+    0.9112149320796773,
+    0.9283177667225558,
+    0.9457416090031758,
+    0.9634924839989961,
+    0.9815765298737517,
+    1.0,
+    1.0187692651215061,
+    1.0378908155562134,
+    1.057371263440564,
+    1.077217345015942,
+    1.097435922958031,
+    1.118033988749895,
+    1.1390186650995966,
+    1.1603972084031948,
+    1.1821770112539698,
+    1.2043656049987452,
+    1.2269706623421897,
+    1.25
+  ],
+  "past_factor": 0.5,
+  "oracle_note": "Oracle shift and oracle scale pick one value per cell per window using future truth. Upper bounds only; never used as features, selection or weights.",
+  "past_definition": "Per cell, integer lag minimising squared log error between the last visible day and the mean of earlier visible days, over phases 12..275. Forecast is shifted by round(0.5*lag), clamped at edges.",
+  "slices": {
+    "all": [
+      0,
+      289
+    ],
+    "first96": [
+      0,
+      96
+    ]
+  },
+  "gate": {
+    "oracle_shift_min_gain_percent": 1.5,
+    "oracle_shift_min_fraction_of_oracle_scale": 0.5,
+    "past_shift_min_gain_percent": 0.3,
+    "past_shift_min_metric_wins": 3,
+    "past_shift_min_fold_wins": 2,
+    "past_rank_correlation_min": 0.3
+  },
+  "gate_rule": "Pass only if oracle shift mean gain >= 1.5%, oracle shift gain >= 0.5 x oracle scale gain, and (past shift gain >= 0.3% with >=3/5 metric wins and >=2/3 fold wins, or pooled Spearman(past lag, oracle shift) >= 0.3). Evaluated on all 289 steps.",
+  "on_fail": "Stop the pure LSTM phase-warp route; no GPU training, no added shifts, factors or slices.",
+  "sources": {
+    "gate.py": "c8f4678054f6a976d48fdb7f441ddf5ce91ee848d2928340dfd76a445df755da",
+    "train_csv": "619d3b3cf92341b534169c07151bf4fad8719490bad6b14f665b31f0e651f727",
+    "bestpure/720.npy": "6052724bda99c66e689139152b2cd3504dfb49aeddb4f8dec17c4db18599b779",
+    "bestpure/864.npy": "18c31a1257e5bdb74822fd842f86f3f7c0c65452b5b1f33c0782010e1b2dc2e5",
+    "bestpure/1008.npy": "a4ac3bb5a69020245e94b717cee8223f292ea6379d359faa0fcd52212cd108ed"
+  }
+}

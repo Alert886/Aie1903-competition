@@ -1,0 +1,39 @@
+{
+  "created_unix": 1792402123.052693,
+  "status": "registered_before_diagnostic",
+  "origins": [
+    720,
+    864,
+    1008
+  ],
+  "reference": "temporal_round_20261018/runs/joint_final/distribution_balanced_exclude_none/{o}.npy",
+  "shifts": [
+    -6,
+    -5,
+    -4,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "oracle": "Per cell, per DEV window, integer shift minimising the summed normalised five-metric contributions using future truth. Upper bound only.",
+  "past": "Per cell, lag of forecast log profile vs mean log profile of the last two visible days (rows strictly before origin), phases 6..281. Predicts the oracle shift direction as the opposite sign: if the forecast lags recent days by s, the correction is -s.",
+  "stop": {
+    "oracle_shift_min_gain_percent": 0.5,
+    "past_direction_min_agreement": 0.6
+  },
+  "stop_rule": "Stop if oracle shift DEV mean gain vs current default < 0.5%, or if among cells with nonzero oracle shift and nonzero past correction the sign agreement < 60%.",
+  "sources": {
+    "phase.py": "b95c8e4bc226a1a1e45431162a4d5b18e720b53838ec197e33f50505c8552118",
+    "train_csv": "619d3b3cf92341b534169c07151bf4fad8719490bad6b14f665b31f0e651f727",
+    "temporal_round_20261018/runs/joint_final/distribution_balanced_exclude_none/720.npy": "f5ffa1cc127a0ef3bf5e1d64515cde9800c65e2b1a20f1949ce5e5b86869ad50",
+    "temporal_round_20261018/runs/joint_final/distribution_balanced_exclude_none/864.npy": "e7de9928caf02b8558d75f4d61141f34d440f53504aef726a54b1a2e3376a35e",
+    "temporal_round_20261018/runs/joint_final/distribution_balanced_exclude_none/1008.npy": "ad5ce3055121f492d37f582abf6fce423588bbce4ce511fbabec893a6ae37f51"
+  }
+}

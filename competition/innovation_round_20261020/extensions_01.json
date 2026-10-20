@@ -1,0 +1,43 @@
+{
+  "date": "2026-10-20",
+  "status": "Adaptive follow-up after RACE development failure; before new confirmation scores",
+  "fixed_reference": "calibration_loadshape_20261018/runs/final/load_shape_balanced_exclude_MAE",
+  "baseline_registration_sha256": "778f4f3fb4a261bd27c5c8ede9de872b8f06992c90a69da8aa0e74e43d2e8984",
+  "branches": [
+    {
+      "project": "fusion_race_20261020",
+      "status": "empty development freeze",
+      "fits": 48,
+      "parent_audit": "innovation_round_20261020/race_development_audit.json",
+      "decision": "No confirmation scoring or promotion; preserve all failures."
+    },
+    {
+      "project": "lstm_origin_consistency_20261020",
+      "status": "63 training runs and 126 CUDA reload/future-invariance checks completed; CPU evaluation pending",
+      "protocol_sha256": "57e9d4d28321eb17f962f8cc4c65299e3d5e6c7aaaef9bcdbf9fdefc676edaa3",
+      "boundary": "Pure competition-data LSTM only. Any gain is initially versus the pure reference, not a fusion improvement.",
+      "maintenance": "Separate v2 evaluator restores original gate multiplication parentheses before first new DEV score; original registered sources retained. Cross-OS exp rounding is reported, not called byte-identical."
+    },
+    {
+      "project": "fusion_pit_20261020",
+      "protocol_sha256": "a2cec72f14cce066e2289f5403cfb76775d6210970efe27c6600b62c1ac0b0cd",
+      "fits": 42,
+      "mechanism": "Native-forecast PIT from mature matched neighbors calibrates the query's truncated quantile distribution. Add calibrated-minus-prior point decision, not the full short-context model.",
+      "controls": "Global pool and shuffled neighbors with identical point decisions and prior shrinkage.",
+      "limitation": "Finite quantiles and clipped PIT tails; no calibrated-coverage guarantee."
+    },
+    {
+      "project": "foundation_groups_20261020",
+      "protocol_sha256": "a50541356e0ab1f280a408f15ed217a9efaebb09dd44667024ae581cee7b2c8e",
+      "fits": 36,
+      "mechanism": "History-only Ward groups restrict cross-cell attention in the same fixed c576 Toto model.",
+      "controls": "Same-size random groups, singleton groups, all-joint baseline.",
+      "boundary": "No geographical adjacency is claimed; labels use the last576 visible points only."
+    }
+  ],
+  "continuation": "Each branch freezes eligible DEV candidates before any new CONF evaluation. A parent global freeze binds candidate order and source hashes before confirmation. A pure candidate requires separately registered hybrid testing to count toward the fusion goal.",
+  "acceptance": "Four or five mean metrics improve; majority of windows improve; mean relative error decreases; worst individual fold/metric regression <=2% with ratio tolerance1e-8.",
+  "target": "At least1% additional mean-relative-error reduction versus the fixed current reference, unless the user clarifies the older cumulative reference.",
+  "exposure": "All six historical windows have been repeatedly exposed and overlap. These are exploratory backtests, not new blind tests.",
+  "publication": "Update the authorized GitHub repository after verification; never submit to the competition automatically."
+}
