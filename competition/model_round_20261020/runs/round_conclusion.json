@@ -1,0 +1,56 @@
+{
+  "date": "2026-10-21",
+  "based_on": "review_20261019/REASSESSMENT.md",
+  "default_csv_unchanged": true,
+  "default_candidate": "temporal_round_20261018/runs/joint_final/distribution_balanced_exclude_none/candidate_official.csv",
+  "artifacts_restored": {
+    "chronos_timesfm_caches": true,
+    "g_npy_on_dev": true,
+    "zips": [
+      "competition-artifacts-20261013.zip",
+      "competition-latest-objective-20261013.zip",
+      "competition-open-models-20261018-latest-gate.zip",
+      "competition-temporal-20261018-latest-shape.zip",
+      "competition-temporal-20261018-history-part01.zip"
+    ]
+  },
+  "tracks": {
+    "catboost_vs_lightgbm": {
+      "status": "completed_chronos_timesfm",
+      "anchor_mode": "chronos_timesfm",
+      "expert_vs_ct_anchor_mean_gain_percent": {
+        "lightgbm_control_n400": -2.8029,
+        "lightgbm_dynamic_n400": -3.0117,
+        "catboost_control_n400": -2.6607,
+        "catboost_dynamic_n400": -2.0353
+      },
+      "best_blend_vs_G": {
+        "name": "lightgbm_control_alpha0.05",
+        "mean_gain_percent": -0.1085
+      },
+      "official_freeze": false,
+      "reason": "Residual trees do not improve current G under fixed alpha grid; CatBoost does not beat matched LightGBM on G."
+    },
+    "flowstate_r1.1": {
+      "status": "completed_zeroshot_fuse",
+      "interface_ok": true,
+      "best_blend_vs_G": {
+        "name": "flowstate_log1p_c576_alpha0.05",
+        "mean_gain_percent": -0.4694
+      },
+      "official_freeze": false,
+      "reason": "All FlowState alpha blends regress vs G on DEV."
+    },
+    "modern_tcn_encoder": {
+      "status": "completed_dev_matrix",
+      "vs_seasonal_geometric_u300": {
+        "lstm_control_mean_gain_percent": 8.9951,
+        "modern_tcn_mean_gain_percent": 8.1258,
+        "metric_wins_both": 5
+      },
+      "official_freeze": false,
+      "reason": "ModernTCN encoder does not beat matched LSTM control on pure-model DEV screen; not fused onto G in this round."
+    }
+  },
+  "verdict": "Keep distribution_balanced_exclude_none. New models trained/evaluated; none passed upgrade gates vs current G."
+}
