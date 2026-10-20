@@ -84,3 +84,7 @@ python scripts/verify_share.py --profile history
 - [PIT 抽样平均失败记录](competition/fusion_pit_bagging_20261020/README.md)
 
 Release 保留本地已有的历史实验资源；较早失败实验并非全部训练权重都已恢复，不能承诺每项旧试验均可逐位从头复现。本轮原生缓存、纯 LSTM 新训练权重、协议、哈希和审计记录完整保存。外部预训练权重不重新分发，按固定来源和版本恢复。
+
+## 模型引入轮（独立分支 model-rounds-20261021）
+
+详见独立分支 `model-rounds-20261021` 与 [Release](https://github.com/Alert886/Aie1903-competition/releases/tag/competition-model-rounds-20261021)。备注：`competition/MODEL_ROUNDS_20261021_NOTES.md`。默认 CSV 未升级。
