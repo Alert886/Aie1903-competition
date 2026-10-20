@@ -9,11 +9,13 @@
 ## 本分支内容
 - `competition/model_round_20261020/`：CatBoost / FlowState / ModernTCN
 - `competition/model_round_20261021/`：DLinear / N-HiTS / iTransformer / Kairos / TabPFN对照 / Timer-S1
+- `competition/model_round_20261022/`：CUDA 门控/块均值/指标残差 / 小区分群 / Timer-S1(fp16修好) / TabPFN(无token)
 
 ## 结论摘要
 - 上述模型相对当前 G **均未过闸**，`default_csv_unchanged=true`
-- Timer-S1：权重可下载，但 `config.json` 非法导致加载跳过
-- TabPFN-TS：缺 PriorLabs token，仅完成 matched LGB 对照
+- 20261022 峰值：gated peak-seasonal α0.1 ≈ +0.08% mean_gain，未满闸门
+- Timer-S1：CUDA fp16 全量 217×3 已跑通；相对 G 融合为负增益
+- TabPFN-TS：仍缺 PriorLabs token，仅 matched LGB 对照
 
 ## 相关 Release
 https://github.com/Alert886/Aie1903-competition/releases/tag/competition-model-rounds-20261021
