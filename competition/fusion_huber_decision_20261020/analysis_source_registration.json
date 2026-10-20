@@ -1,0 +1,12 @@
+{
+  "created_unix": 1792491850.0374646,
+  "original_source_sha256": "f4bbf769cd140b0e9166992cfede53e0f684ab63722c5ac356373b4d404b0baf",
+  "fixed_source_sha256": "1e0e31ee44247c828eafb55eea782acaaa20348f88971e83a1813a2e0973d30f",
+  "protocol_sha256": "d9848eb0acc8007ec1607f3f0b3eba4bddd47009136653b818cf0e77b312574d",
+  "source_registration_sha256": "b4385538b017b851d69bcfa6d66f3a81d0d2786fb5099f4ef22e414b0cb023ca",
+  "reason": "Technical bookkeeping fix only: calibration control rows do not carry eligible_for_freeze. Diagnostic-control selection must default this field to False; optimization, metric calculation, grid, main eligibility and selection unchanged.",
+  "prior_source_retained": true,
+  "no_development_scores_read": true,
+  "formal_search_entrypoint": "fit_fixed.py",
+  "changes": "not x['eligible_for_freeze'] -> not x.get('eligible_for_freeze',False)"
+}

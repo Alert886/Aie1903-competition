@@ -1,10 +1,15 @@
 # AIE1903 数据竞赛 · 最新共享版本（2026-10-20）
 
+**追加研究已完成，推荐模型保持不变。** 新一轮完成 102 次融合拟合、12 份新原生预测及 18 次随机初始化 LSTM 训练，均未通过“四项平均指标改善、多数区间改善”的保留门槛。DILATE 辅助的纯 LSTM 在三个开发区间平均退步约 0.0154%（100 步）；联合融合修正约改善 0.02294%，但只有三项改善，未进入新的确认阶段。
+
+新增研究请先看[机制与失败分析](competition/mechanism_round_20261020/README.md)、[已执行实验 Notebook](competition/mechanism_round_20261020/mechanism_results.ipynb)、[汇总审计](competition/mechanism_round_20261020/final_audit.json)和[研究附件 Release](https://github.com/Alert886/Aie1903-competition/releases/tag/competition-mechanisms-20261020)。本轮新增保留收益为 **0%**；下面的 **1.011785%** 是此前已达到的累计收益，不能重复计入。
+
+
 217 个小区、5 分钟粒度，用 1,728 行历史预测未来 289 步。当前推荐为 **原强融合＋固定三种子随机小区分组修正**，候选名 `matched_mean_exclude_M6`。
 
-**相对旧固定基准 `objective_equal_average`，六区间五指标平均相对误差累计下降 1.011785%，达到累计 1% 目标。** 五项平均指标全部改善，6/6 区间综合误差下降。相对本轮开始的 load-shape 版本再改善 0.079021%，四项指标改善、4/6 区间改善，M6 均值退步 0.184454%。
+**相对旧固定基准 `objective_equal_average`，六区间五指标平均相对误差累计下降 1.011785%，达到累计 1% 目标。** 五项平均指标全部改善，6/6 区间综合误差下降。相对上一轮开始的 load-shape 版本再改善 0.079021%，四项指标改善、4/6 区间改善，M6 均值退步 0.184454%。
 
-| 指标 | 相对旧固定基准改善 | 相对本轮起点改善 |
+| 指标 | 相对旧固定基准改善 | 相对 load-shape 参照改善 |
 |---|---:|---:|
 | MAE | 0.753928% | 0.015725% |
 | RMSE | 0.436519% | 0.088538% |
@@ -12,7 +17,7 @@
 | M3 | 1.491092% | 0.166547% |
 | M6 | 0.546020% | -0.184454% |
 
-正数表示误差下降。累计结果直接平均 30 个“新误差/旧基准误差”比值，不能把历轮百分比相加。相对旧基准最差单折单项退步 1.610088%，相对本轮起点为 0.266234%，均满足 2% 护栏。
+正数表示误差下降。累计结果直接平均 30 个“新误差/旧基准误差”比值，不能把历轮百分比相加。相对旧基准最差单折单项退步 1.610088%，相对 load-shape 参照为 0.266234%，均满足 2% 护栏。
 
 这些历史区间重叠且已反复用于研究，**不是独立盲测、官方综合分或班级排名**。尚未自动提交比赛。
 
@@ -23,7 +28,7 @@
 3. [已执行教学 Notebook](competition/innovation_round_20261020/innovation_results.ipynb)
 4. [独立最终审计](competition/innovation_round_20261020/final_audit.json)与[冻结顺序](competition/innovation_round_20261020/global_frozen.json)
 5. [纯 LSTM 独立分支](competition/lstm_paired_sampling_20261020/README.md)
-6. [本轮 Release](https://github.com/Alert886/Aie1903-competition/releases/tag/competition-innovation-20261020)
+6. [推荐模型 Release](https://github.com/Alert886/Aie1903-competition/releases/tag/competition-innovation-20261020)
 
 正式 CSV 为 289 行、217 个预测列和时间戳列；SHA256：
 `43711dc459e0a6ce88a0d4bc5040ad003f4ea8565349f1822056c323538a8d6b`。
@@ -58,7 +63,7 @@ python competition/innovation_round_20261020/predict_frozen.py --output reproduc
 
 这属于已有随机子空间思想与模型分组接口的任务适配，不宣称发明新的基础模型。原强融合、自建 LSTM 和历史候选全部保留。
 
-本轮还检验了历史残差检索、PIT 分布校准、Ward 分组、LSTM 跨起点一致性、采样差分迁移。未通过门槛的方案没有混入最终候选。普通 IID 采样的纯 LSTM 组合六折改善 0.056391%，四指标、4/6 区间改善；它是独立纯模型升级，不能加到融合的改善百分比上。
+上一轮还检验了历史残差检索、PIT 分布校准、Ward 分组、LSTM 跨起点一致性、采样差分迁移。未通过门槛的方案没有混入最终候选。普通 IID 采样的纯 LSTM 组合六折改善 0.056391%，四指标、4/6 区间改善；它是独立纯模型升级，不能加到融合的改善百分比上。
 
 原生推理新增了固定模型调用；本轮没有完整重新测量原融合全链路的端到端速度。CPU 结果重放耗时不代表模型从头推理耗时。
 
