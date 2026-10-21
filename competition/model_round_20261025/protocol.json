@@ -1,0 +1,37 @@
+{
+  "created_for": "model_round_20261025",
+  "scratch_models": [
+    "tide",
+    "timemixer",
+    "frets",
+    "patchtst"
+  ],
+  "foundation_models": [
+    "amazon/chronos-bolt-small"
+  ],
+  "foundation_modes": [
+    "bolt_zeroshot",
+    "bolt_head",
+    "bolt_full"
+  ],
+  "updates": 4000,
+  "lookback": 192,
+  "horizon": 289,
+  "bolt_steps": {
+    "head": 500,
+    "full": 500
+  },
+  "dev": [
+    720,
+    864,
+    1008
+  ],
+  "confirm": [
+    576,
+    1152,
+    1439
+  ],
+  "rule": "Choose fusion hyperparameters on DEV only. Replace the recommended CSV only if that recipe also passes CONFIRM and ALL_SIX.",
+  "created_unix": 1792569668.5070274,
+  "matched_sha256": "43711dc459e0a6ce88a0d4bc5040ad003f4ea8565349f1822056c323538a8d6b"
+}
