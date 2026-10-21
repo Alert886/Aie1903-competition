@@ -1,4 +1,4 @@
-﻿# model-rounds（实验归档备注）
+# model-rounds（实验归档备注）
 
 ## 目的
 记录本机引入/评估的新模型轮次，**不替换**当前默认提交 CSV，也**不改动** `main` 上既有训练产物与推荐模型。
@@ -23,3 +23,6 @@ https://github.com/Alert886/Aie1903-competition/releases/tag/competition-model-r
 
 ## 说明
 本目录为实验归档与对照。除非另行过闸并明确升级流程，否则不得覆盖 `main` 的默认提交物。
+
+## 20261023 对比 GitHub 推荐
+- 推荐模型仍为 `matched_mean_exclude_M6`；新候选 ALL_SIX 相对其约 −0.046%，不升级。

@@ -2,7 +2,7 @@
 
 **追加研究已完成，推荐模型保持不变。** 新一轮完成 102 次融合拟合、12 份新原生预测及 18 次随机初始化 LSTM 训练，均未通过“四项平均指标改善、多数区间改善”的保留门槛。DILATE 辅助的纯 LSTM 在三个开发区间平均退步约 0.0154%（100 步）；联合融合修正约改善 0.02294%，但只有三项改善，未进入新的确认阶段。
 
-**进展更新（2026-10-21，上传账号 modao-creator）**：已将 `model_round_20261020/21/22` 实验归档并入 `main`（仅追加目录与[备注](competition/MODEL_ROUNDS_20261021_NOTES.md)）。CUDA 门控/Timer-S1 等均未过闸，**默认 CSV 与既有训练产物未改动**。
+**进展更新（2026-10-21，上传账号 modao-creator；含 20261023 对比 matched_mean，未超过推荐模型）**：已将 `model_round_20261020/21/22` 实验归档并入 `main`（仅追加目录与[备注](competition/MODEL_ROUNDS_20261021_NOTES.md)）。CUDA 门控/Timer-S1 等均未过闸，**默认 CSV 与既有训练产物未改动**。
 
 新增研究请先看[机制与失败分析](competition/mechanism_round_20261020/README.md)、[已执行实验 Notebook](competition/mechanism_round_20261020/mechanism_results.ipynb)、[汇总审计](competition/mechanism_round_20261020/final_audit.json)和[研究附件 Release](https://github.com/Alert886/Aie1903-competition/releases/tag/competition-mechanisms-20261020)。本轮新增保留收益为 **0%**；下面的 **1.011785%** 是此前已达到的累计收益，不能重复计入。
 
