@@ -1,0 +1,84 @@
+{
+  "status": "draft_before_new_training_or_DEV_scores",
+  "mechanism": "conditional historical-memory variational bottleneck",
+  "development_origins": [720, 864, 1008],
+  "confirmation_origins": [576, 1152, 1439],
+  "formal_origin": 1728,
+  "seeds": [42, 1903, 2026],
+  "checkpoints": [100, 250],
+  "DEV_training_runs": 18,
+  "actual_DEV_candidates": 2,
+  "maximum_frozen_candidates": 1,
+  "recipes": [
+    {"id": "stochastic_zero", "beta": 0.0, "eligible": false},
+    {"id": "vib_1e3", "beta": 0.001, "eligible": true}
+  ],
+  "model": {
+    "backbone": "lstm_accuracy_next/accuracy.py:normal_peer_season",
+    "memory_tokens": 36,
+    "original_memory_width": 128,
+    "latent_width": 32,
+    "memory_skip_connection": false,
+    "memory_normalization": "LayerNorm with elementwise_affine=False before Gaussian projections",
+    "mu": "128->32 linear, orthogonal weight initialization, zero bias",
+    "log_sigma": "128->32 linear, zero weights and log(0.1) bias, clamped [-6,1]",
+    "up": "32->128 linear, initialized to mu weight transpose, zero bias",
+    "training_latent": "mu + exp(log_sigma) * epsilon with independent per-step local Gaussian RNG",
+    "inference_latent": "mu; deterministic approximation, not exact posterior predictive expectation",
+    "unchanged_bypass_features": "seasonal base, historical mean/spread, peerbase, cell identity and future known clock",
+    "scope_limit": "Only history-memory channel is compressed; KL is an upper-bound regularizer, not a measured full-model mutual information"
+  },
+  "training": {
+    "initialization": "random each recipe/seed/fold, identical paired initialization; no trained-weight reuse",
+    "main_loss": "unchanged normal-head likelihood plus original normalized five-metric supervision",
+    "KL": "0.5*sum_latent(mu^2+sigma^2-1-2log_sigma), mean over windows/cells/memory tokens; nats",
+    "beta_schedule": "beta * min(step/25,1)",
+    "optimizer": "AdamW",
+    "learning_rate": 0.0001,
+    "weight_decay": 0.01,
+    "gradient_clip": 1.0,
+    "sampling": "unchanged IID two-plus-two windows, stride6 bank, four windows per update",
+    "randomness": "same sample/dropout/standard-normal epsilon streams between recipes; learned sigma and realized perturbations may diverge; local latent generator does not advance dropout RNG",
+    "budget_matching": "both recipes compute main and KL gradients, with unused KL parameter gradients represented as zero",
+    "gradient_combination": "g_main + beta_t*g_KL, no norm balancing or cosine projection",
+    "training_labels": "mask excludes every index >= fold origin; all scalers and feature construction prefix-only",
+    "step289": "unchanged original main supervision and strictly past seasonal reference"
+  },
+  "composition": {
+    "normal_seed_average": "equal mean over42/1903/2026 before fixed nonlinear gate",
+    "formula": "old75/25+.525*(new_normal_mean-original_normal_mean), followed by unchanged volatility gate",
+    "primary_reference": "lstm_paired_sampling_20261020/runs/final/iid_zero/equal_average/{origin}.npy",
+    "historical_reference": "lstm_accuracy_next/runs/final/ensemble/equal_average/{origin}.npy",
+    "external_pretrained_model_signal": false
+  },
+  "selection": {
+    "tolerance": 1e-8,
+    "primary_gate": "at least4 metric means improve; all-fold/metric mean<1-eps; at least2/3 DEV means<1-eps; worst fold metric<=1.02+eps",
+    "matched_control_gate": "overall and at least2/3 DEV means improve versus stochastic_zero at same checkpoint",
+    "ranking": "five improved means first, then smaller overall ratio, worst ratio, update count",
+    "empty_action": "stop; no new CONF/full-data training or grid expansion",
+    "confirmation": "fixed recipe and three seeds only after parent global freeze and GPU authorization"
+  },
+  "resources": {
+    "GPU_authorized": false,
+    "estimated_GPU_minutes": "3-8, to be revised by observed first-run timing without changing matrix",
+    "GPU_stage_cap_seconds": 1800,
+    "new_weights_or_external_data_downloads": 0
+  },
+  "checks": [
+    "analytic KL matches torch distributions",
+    "beta0 supervised update equivalence and unused gradient handling",
+    "paired initialization/sample/dropout/latent RNG hash equality",
+    "latent noise cannot consume original dropout RNG",
+    "prefix replacement leaves features/scalers/loss and mean inference unchanged",
+    "masked placeholders cannot change supervised loss or gradients",
+    "small batch learning and deterministic mean inference reload",
+    "36 checkpoint CUDA reload/future replacement checks after DEV training"
+  ],
+  "limits": [
+    "Published mechanism adapted to this project, not a new algorithm invention",
+    "A positive result against noise-only control alone is insufficient to upgrade current pure champion",
+    "All historical windows were previously exposed and overlap",
+    "No CONF scores used for this proposal or future DEV selection"
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "created_unix": 1792666090.9724565,
+  "hypothesis": "Forecast in complete decorrelated coordinates, then invert; frozen Toto is not rotation equivariant.",
+  "main": [
+    "pca"
+  ],
+  "controls": [
+    "identity",
+    "haar",
+    "calibration"
+  ],
+  "native_methods": [
+    "pca",
+    "identity",
+    "haar"
+  ],
+  "development": [
+    720,
+    864,
+    1008
+  ],
+  "confirmation": [
+    576,
+    1152,
+    1439
+  ],
+  "context": 576,
+  "horizon": 289,
+  "rank": 217,
+  "normalization": "Prefix per-cell raw mean/std; std floor 1; no whitening or truncation.",
+  "random_seed": 42,
+  "median_semantics": "Inverse of marginal medians is a point heuristic, not an original-space quantile.",
+  "correction": "clip(new native point minus raw joint point, -0.5*current, 0.5*current)",
+  "fits": 24,
+  "protected_subsets": [
+    null,
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "bounds": [
+    [
+      0,
+      1
+    ],
+    [
+      -0.005,
+      0.005
+    ]
+  ],
+  "acceptance": ">=4 mean improvements, >half windows improve, mean ratio<1, max individual ratio<=1.02; strict tolerance 1e-8.",
+  "selection": "PCA must exceed eligible identity, Haar and calibration control gains; at most two preordered DEV candidates; no CONF retuning.",
+  "checkpoint": {
+    "repository": "Datadog/Toto-2.0-1B",
+    "revision": "1604e1a5242884fb9848f88c4ced14f4dc62d9d3",
+    "files": {
+      "config.json": "c8aa025e7155b78e01e257f79ec1cf610205b720007bc7369f7fc6acf2328eed",
+      "model.safetensors": "eabb9dfae622fdb2f19744a46f1e9c4e5ed6ee0d3c6cba7c227865d39974658f"
+    }
+  },
+  "model_source_sha256": "62614814939484b05aac1423d6ebf09977543fda75a53e3dadb5a54f8ec6fdbf",
+  "joint_cache_sha256": {
+    "720": "109a546a5ee1f95fac5239be32d01ac43ade5d5bc119e7f1eefc722813811efc",
+    "864": "dc7747ea5474e3f2159c570b1918a0afeb9824f28c49f74553c7b06496e89b3e",
+    "1008": "a3d5e223ec970949dd6f29f0dae9e0b5ebf1fee8bc482d2eec459baa666c4cb5"
+  },
+  "historical_exploration": true,
+  "blind_test": false,
+  "references": [
+    "https://arxiv.org/abs/2401.00230",
+    "https://proceedings.mlr.press/v306/li26bu.html",
+    "https://github.com/DataDog/toto/tree/main/toto2"
+  ]
+}

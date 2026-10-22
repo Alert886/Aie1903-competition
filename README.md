@@ -1,9 +1,10 @@
-# AIE1903 数据竞赛 · 最新共享版本（2026-10-20）
+# AIE1903 数据竞赛 · 最新共享版本（2026-10-22）
 
-**追加研究已完成，推荐模型保持不变。** 新一轮完成 102 次融合拟合、12 份新原生预测及 18 次随机初始化 LSTM 训练，均未通过“四项平均指标改善、多数区间改善”的保留门槛。DILATE 辅助的纯 LSTM 在三个开发区间平均退步约 0.0154%（100 步）；联合融合修正约改善 0.02294%，但只有三项改善，未进入新的确认阶段。
+**本轮创新机制研究已完成，推荐模型保持不变。** 新增完整可逆 PCA 坐标、保总量份额预测、联合修正及纯 LSTM 信息瓶颈实验，共 60 次融合拟合、15 份新原生预测、18 次随机初始化 LSTM 训练和 36 份权重检查，均未通过保留门槛。
 
-新增研究请先看[机制与失败分析](competition/mechanism_round_20261020/README.md)、[已执行实验 Notebook](competition/mechanism_round_20261020/mechanism_results.ipynb)、[汇总审计](competition/mechanism_round_20261020/final_audit.json)和[研究附件 Release](https://github.com/Alert886/Aie1903-competition/releases/tag/competition-mechanisms-20261020)。本轮新增保留收益为 **0%**；下面的 **1.011785%** 是此前已达到的累计收益，不能重复计入。
+融合最好非零对照平均改善 0.005603%，仅三项指标、1/3 开发区间改善。纯 LSTM 信息瓶颈 250 步比匹配噪声对照改善 0.505546%，但仍比当前纯冠军差 0.384845%，不能算升级。新增保留收益 **0%**；下面 **1.011785%** 是此前已达到的累计收益，不重复计入。
 
+先看[本轮机制与失败分析](competition/representation_round_20261022/README.md)、[已执行 Notebook](competition/representation_round_20261022/representation_results.ipynb)、[汇总审计](competition/representation_round_20261022/final_audit.json)和[研究附件 Release](https://github.com/Alert886/Aie1903-competition/releases/tag/competition-representation-20261022)。此前[2026-10-20 研究记录](competition/mechanism_round_20261020/README.md)继续保留。推荐模型和默认 latest 下载资源不变。
 
 217 个小区、5 分钟粒度，用 1,728 行历史预测未来 289 步。当前推荐为 **原强融合＋固定三种子随机小区分组修正**，候选名 `matched_mean_exclude_M6`。
 

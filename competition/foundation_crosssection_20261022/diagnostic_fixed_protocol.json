@@ -1,0 +1,22 @@
+{
+  "status": "registered_before_DEV_diagnostic",
+  "origins": [
+    720,
+    864,
+    1008
+  ],
+  "reference": "foundation_subspace_20261020\\runs\\final\\matched_mean_exclude_M6",
+  "source_sha256": "806906422a620074a820b7a86b75b14f0604f68e04ca21bab33e5a7c797c6fad",
+  "label_use": "Oracle true future total only for diagnostic; never input to an executable candidate.",
+  "directions": [
+    "forecast_proportional_oracle",
+    "seasonal_innovation_variance_oracle"
+  ],
+  "alpha": [
+    0.01,
+    1.0
+  ],
+  "per_cell_direction_cap": ".5 * current forecast",
+  "objective": "Assess error direction only; no predicted gain or usable forecasting result.",
+  "previous_evidence": "20261018 perfect-total proportional oracle damaged MAPE; do not repeat hard coherence assumption."
+}
