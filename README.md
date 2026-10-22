@@ -4,6 +4,8 @@
 
 融合最好非零对照平均改善 0.005603%，仅三项指标、1/3 开发区间改善。纯 LSTM 信息瓶颈 250 步比匹配噪声对照改善 0.505546%，但仍比当前纯冠军差 0.384845%，不能算升级。新增保留收益 **0%**；下面 **1.011785%** 是此前已达到的累计收益，不重复计入。
 
+**进展更新（2026-10-21，上传账号 modao-creator；含 20261023 对比 matched_mean，未超过推荐模型）**：已将 `model_round_20261020/21/22` 实验归档并入 `main`（仅追加目录与[备注](competition/MODEL_ROUNDS_20261021_NOTES.md)）。CUDA 门控/Timer-S1 等均未过闸，**默认 CSV 与既有训练产物未改动**。
+
 先看[本轮机制与失败分析](competition/representation_round_20261022/README.md)、[已执行 Notebook](competition/representation_round_20261022/representation_results.ipynb)、[汇总审计](competition/representation_round_20261022/final_audit.json)和[研究附件 Release](https://github.com/Alert886/Aie1903-competition/releases/tag/competition-representation-20261022)。此前[2026-10-20 研究记录](competition/mechanism_round_20261020/README.md)继续保留。推荐模型和默认 latest 下载资源不变。
 
 217 个小区、5 分钟粒度，用 1,728 行历史预测未来 289 步。当前推荐为 **原强融合＋固定三种子随机小区分组修正**，候选名 `matched_mean_exclude_M6`。
@@ -85,3 +87,7 @@ python scripts/verify_share.py --profile history
 - [PIT 抽样平均失败记录](competition/fusion_pit_bagging_20261020/README.md)
 
 Release 保留本地已有的历史实验资源；较早失败实验并非全部训练权重都已恢复，不能承诺每项旧试验均可逐位从头复现。本轮原生缓存、纯 LSTM 新训练权重、协议、哈希和审计记录完整保存。外部预训练权重不重新分发，按固定来源和版本恢复。
+
+## 模型引入轮（独立分支 model-rounds-20261021）
+
+详见独立分支 `model-rounds-20261021` 与 [Release](https://github.com/Alert886/Aie1903-competition/releases/tag/competition-model-rounds-20261021)。备注：`competition/MODEL_ROUNDS_20261021_NOTES.md`。默认 CSV 未升级。
