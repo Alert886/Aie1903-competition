@@ -107,7 +107,8 @@
     "foundation_crosssection_20261022",
     "foundation_composition_20261022",
     "representation_joint_20261022",
-    "lstm_bottleneck_20261022"
+    "lstm_bottleneck_20261022",
+    "legacy_round24_audit_20261023"
   ],
   "git_files": {
     "competition/forecast/CURSOR_REVIEW_AND_EVOLUTION_20260924.md": {
@@ -33289,6 +33290,50 @@
     "competition/lstm_bottleneck_20261022/runs/models/vib_1e3/42/864/complete.json": {
       "sha256": "99f801cb93bbd499eb28c491ab5273b728b01732dd8b6c58f8e35d045cbf8e25",
       "bytes": 26159
+    },
+    "competition/legacy_round24_audit_20261023/audit_result.json": {
+      "sha256": "3b01e170023d59270d6e90ab1b7c9471b6c8342134eea1b6af4e86894238dc41",
+      "bytes": 23804
+    },
+    "competition/legacy_round24_audit_20261023/build_replay.py": {
+      "sha256": "b31f277305aa1dd53da4a3e413cbbe7c074abae2af403262135a092f85644e18",
+      "bytes": 2075
+    },
+    "competition/legacy_round24_audit_20261023/parent_verification.json": {
+      "sha256": "8c422a4967ec14f6e0c3d1705a869ebe458813183ede7dabc842d974c18536d0",
+      "bytes": 1887
+    },
+    "competition/legacy_round24_audit_20261023/predict_frozen.py": {
+      "sha256": "bf6229139b7bcc88ab495bda4f66e261e960e757da894280065a448ab1649ef8",
+      "bytes": 2765
+    },
+    "competition/legacy_round24_audit_20261023/README.md": {
+      "sha256": "88b8a0a17a043e5e78c478a6b9fa5de3a772d6fb185acbbd863ed2b3cc4f11f2",
+      "bytes": 3830
+    },
+    "competition/legacy_round24_audit_20261023/registration.json": {
+      "sha256": "88bceae746852f14a2c7bd60a5e11df322d165e8a9b8f39304a6df984afb87fb",
+      "bytes": 7352
+    },
+    "competition/legacy_round24_audit_20261023/replay.py": {
+      "sha256": "03e5b43cf56e2d6a56f60896e4256716630924642e7d6099e6f31b80e3f3acea",
+      "bytes": 7513
+    },
+    "competition/legacy_round24_audit_20261023/replay_manifest.json": {
+      "sha256": "f97e868a9bc4a7dc53131ceae81dc07bea4b8c11a4379a5badde6e3c6d39ae8e",
+      "bytes": 4828
+    },
+    "competition/legacy_round24_audit_20261023/results.ipynb": {
+      "sha256": "383136b94630aca934cdb2a2ac93a3db0d87c669c68dbb1f9138b9d64998c9be",
+      "bytes": 7756
+    },
+    "competition/legacy_round24_audit_20261023/runs/candidate_official.csv": {
+      "sha256": "8ea1dac4a6f0e404ca338064db4c043eef0cb66567c4d645a5d9960b8c986e1d",
+      "bytes": 1159195
+    },
+    "competition/legacy_round24_audit_20261023/verify.py": {
+      "sha256": "182d93d3e1c9c0dc429eb1832cd3606b8213cf3b528e882529afcd36edfb8d4c",
+      "bytes": 6818
     }
   },
   "modified_for_sharing": [
@@ -33535,58 +33580,25 @@
     "sha256": "9aac8f3f471c6d0fde6e9d524f2a0226a6f3a71c827588271b28e884ee86b8e1"
   },
   "latest_update": {
-    "tag": "competition-innovation-20261020",
+    "tag": "competition-seasonal-audit-20261023",
     "new_projects": [
-      "calibration_continuation_20261018",
-      "calibration_loadshape_20261018",
-      "calibration_round_20261018",
-      "damping_20261019",
-      "foundation_smoothclock_20261018",
-      "fusion_blockgate_20261019",
-      "fusion_blockphase_20261019",
-      "fusion_context_20261019",
-      "fusion_lagged_20261019",
-      "fusion_phase_20261019",
-      "fusion_unroll_20261019",
-      "level_memory_20261019",
-      "lstm_amplitude_20261019",
-      "lstm_member_swap_20261018",
-      "lstm_noembed_20261019",
-      "lstm_phase_gate_20261019",
-      "lstm_scale_probe_20261019",
-      "lstm_skip_20261019",
-      "volatility_decision_20261019",
-      "volatility_gate_20261019",
-      "volatility_subsets_20261019",
-      "fusion_recovery_20261020",
-      "innovation_round_20261020",
-      "fusion_race_20261020",
-      "fusion_pit_20261020",
-      "fusion_pit_bagging_20261020",
-      "lstm_origin_consistency_20261020",
-      "lstm_paired_sampling_20261020",
-      "foundation_groups_20261020",
-      "foundation_subspace_20261020",
-      "sampling_bridge_20261020"
+      "legacy_round24_audit_20261023"
     ],
-    "new_git_files": 845,
-    "new_artifact_files": 1467,
+    "new_git_files": 11,
+    "new_artifact_files": 14,
     "secret_scan_findings": [],
     "frozen_source_bytes_preserved": true,
     "default_latest_unchanged": false,
-    "excluded": {
-      "directory:__pycache__": 4
-    },
-    "unknown_extensions": [],
+    "historical_recipe_recovery": true,
     "promotion_evidence_sha256": {
-      "competition/innovation_round_20261020/final_audit.json": "29dc4a0e213868ec722e2a13a1560623dfb24780193cf586f9d8a7be59fcfc49",
-      "competition/innovation_round_20261020/global_frozen.json": "92bab1a7e6c6e59b4f190f8846bb4cab19e05d8a1d10522893acf28b3c854655",
-      "competition/innovation_round_20261020/goal_clarification.json": "484c527102044b63f2472c40b0d07df8853cd0d6998ed31a132f196dae546ca5",
-      "competition/innovation_round_20261020/replay_manifest.json": "f7cedf8d97fa082da30575abbd433b3d450d97658bd423fbd4903328d4f77d3a",
-      "competition/innovation_round_20261020/replay_verification.json": "b65b3b4aa96d8ae1c54ed613fdc99da8764eade00f8d49fe173da82afdb94074",
-      "competition/innovation_round_20261020/predict_frozen.py": "4727483e861a7a842ff12adb3fad4334147d7c35c08b3079849f4c96400e3311"
+      "competition/legacy_round24_audit_20261023/registration.json": "88bceae746852f14a2c7bd60a5e11df322d165e8a9b8f39304a6df984afb87fb",
+      "competition/legacy_round24_audit_20261023/audit_result.json": "3b01e170023d59270d6e90ab1b7c9471b6c8342134eea1b6af4e86894238dc41",
+      "competition/legacy_round24_audit_20261023/parent_verification.json": "8c422a4967ec14f6e0c3d1705a869ebe458813183ede7dabc842d974c18536d0",
+      "competition/legacy_round24_audit_20261023/replay_manifest.json": "f97e868a9bc4a7dc53131ceae81dc07bea4b8c11a4379a5badde6e3c6d39ae8e",
+      "competition/legacy_round24_audit_20261023/predict_frozen.py": "bf6229139b7bcc88ab495bda4f66e261e960e757da894280065a448ab1649ef8",
+      "competition/legacy_round24_audit_20261023/verify.py": "182d93d3e1c9c0dc429eb1832cd3606b8213cf3b528e882529afcd36edfb8d4c"
     },
-    "recommended_candidate": "competition/foundation_subspace_20261020/runs/final/matched_mean_exclude_M6/candidate_official.csv"
+    "recommended_candidate": "competition/legacy_round24_audit_20261023/runs/candidate_official.csv"
   },
   "research_updates": {
     "competition-open-models-20261018": {
@@ -33810,9 +33822,21 @@
         "directory:__pycache__": 4
       },
       "unknown_extensions": []
+    },
+    "competition-seasonal-audit-20261023": {
+      "tag": "competition-seasonal-audit-20261023",
+      "new_projects": [
+        "legacy_round24_audit_20261023"
+      ],
+      "new_git_files": 11,
+      "new_artifact_files": 14,
+      "secret_scan_findings": [],
+      "frozen_source_bytes_preserved": true,
+      "default_latest_unchanged": false,
+      "historical_recipe_recovery": true
     }
   },
-  "latest_research_tag": "competition-representation-20261022",
+  "latest_research_tag": "competition-seasonal-audit-20261023",
   "prior_latest_updates": [
     {
       "tag": "competition-objective-20261013",
@@ -33912,6 +33936,60 @@
         "competition/temporal_round_20261018/predict_frozen.py": "d81a36631d3b6df2e2c66fd0609c72183103d4264d0cd8d785eefc9ceb60420c"
       },
       "recommended_candidate": "competition/temporal_round_20261018/runs/joint_final/distribution_balanced_exclude_none/candidate_official.csv"
+    },
+    {
+      "tag": "competition-innovation-20261020",
+      "new_projects": [
+        "calibration_continuation_20261018",
+        "calibration_loadshape_20261018",
+        "calibration_round_20261018",
+        "damping_20261019",
+        "foundation_smoothclock_20261018",
+        "fusion_blockgate_20261019",
+        "fusion_blockphase_20261019",
+        "fusion_context_20261019",
+        "fusion_lagged_20261019",
+        "fusion_phase_20261019",
+        "fusion_unroll_20261019",
+        "level_memory_20261019",
+        "lstm_amplitude_20261019",
+        "lstm_member_swap_20261018",
+        "lstm_noembed_20261019",
+        "lstm_phase_gate_20261019",
+        "lstm_scale_probe_20261019",
+        "lstm_skip_20261019",
+        "volatility_decision_20261019",
+        "volatility_gate_20261019",
+        "volatility_subsets_20261019",
+        "fusion_recovery_20261020",
+        "innovation_round_20261020",
+        "fusion_race_20261020",
+        "fusion_pit_20261020",
+        "fusion_pit_bagging_20261020",
+        "lstm_origin_consistency_20261020",
+        "lstm_paired_sampling_20261020",
+        "foundation_groups_20261020",
+        "foundation_subspace_20261020",
+        "sampling_bridge_20261020"
+      ],
+      "new_git_files": 845,
+      "new_artifact_files": 1467,
+      "secret_scan_findings": [],
+      "frozen_source_bytes_preserved": true,
+      "default_latest_unchanged": false,
+      "excluded": {
+        "directory:__pycache__": 4
+      },
+      "unknown_extensions": [],
+      "promotion_evidence_sha256": {
+        "competition/innovation_round_20261020/final_audit.json": "29dc4a0e213868ec722e2a13a1560623dfb24780193cf586f9d8a7be59fcfc49",
+        "competition/innovation_round_20261020/global_frozen.json": "92bab1a7e6c6e59b4f190f8846bb4cab19e05d8a1d10522893acf28b3c854655",
+        "competition/innovation_round_20261020/goal_clarification.json": "484c527102044b63f2472c40b0d07df8853cd0d6998ed31a132f196dae546ca5",
+        "competition/innovation_round_20261020/replay_manifest.json": "f7cedf8d97fa082da30575abbd433b3d450d97658bd423fbd4903328d4f77d3a",
+        "competition/innovation_round_20261020/replay_verification.json": "b65b3b4aa96d8ae1c54ed613fdc99da8764eade00f8d49fe173da82afdb94074",
+        "competition/innovation_round_20261020/predict_frozen.py": "4727483e861a7a842ff12adb3fad4334147d7c35c08b3079849f4c96400e3311"
+      },
+      "recommended_candidate": "competition/foundation_subspace_20261020/runs/final/matched_mean_exclude_M6/candidate_official.csv"
     }
   ]
 }
