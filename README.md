@@ -1,4 +1,4 @@
-> **2026-11-01 新一轮已完成**：[结果与过拟合诊断](competition/portal_routes_20261031/ROUND05_RESULTS_20261101.md) · [候选 CSV](competition/portal_routes_20261031/submissions_20261101_round05) · [复现入口](competition/portal_routes_20261031/ROUND05_REPRODUCE_20261101.md)。相对上一轮冻结候选，Grid 历史平均相对误差再降 **0.691%**，Cell 再降 **0.119%**；均五项指标均值改善、6/6 区间变好。Grid 达到本轮 0.5% 目标，Cell 未达到；尚未官网验证。[前轮记录](competition/portal_routes_20261031/SCORE_FEEDBACK_RESULTS_20261101.md)。下文为旧217列赛道，不能直接混用。
+> **2026-11-01 Cell30 重点优化轮已完成**：[结果与过拟合诊断](competition/portal_routes_20261031/ROUND06_RESULTS_20261101.md) · [新候选 CSV](competition/portal_routes_20261031/submissions_20261101_round06) · [复现入口](competition/portal_routes_20261031/ROUND06_REPRODUCE_20261101.md)。相对上一轮 primary，Cell 历史平均相对误差再降 **0.243%**（四项均值改善、6/6区间变好，未达0.5%）；Grid 再降 **1.159%**（六折30项全改善）。Cell另保留五指标备选。未官网提交或验证。[上轮记录](competition/portal_routes_20261031/ROUND05_RESULTS_20261101.md)。下文为旧217列赛道，不能混用。
 
 # AIE1903 数据竞赛 · 最新共享版本（2026-10-23）
 

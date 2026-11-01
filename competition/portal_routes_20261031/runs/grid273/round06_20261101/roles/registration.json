@@ -1,0 +1,18 @@
+{
+  "source": "a4d07e9b7fdf972e9a5af04ab7eafe222de8f6996c8fd3ad05d60fed1768b544",
+  "members": [
+    "pure/ensemble/harmonic1_500",
+    "calibration/timesfm_log1p_none_confidenceFalse",
+    "transforms/timesfm_sqrt_confidenceFalse"
+  ],
+  "smooth_gate_power": 2,
+  "budget": 0.45,
+  "roles": "pure below high threshold; foundation above low threshold; prediction-conditioned only",
+  "arms": [
+    "attenuate",
+    "redistribute",
+    "reversed_control"
+  ],
+  "scalar_fit": "past-only, penalty=.001, max total coefficient budget=1",
+  "selection_note": "Follow-up motivated by exposed historical metric tradeoffs; not a preregistered blind experiment."
+}
