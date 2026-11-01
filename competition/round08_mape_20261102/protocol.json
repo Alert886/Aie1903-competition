@@ -1,0 +1,59 @@
+{
+  "objective": "Grid273 MAPE only; no four-metric guard",
+  "official_current_purelstm_mape": 180.2798,
+  "zero_baseline_mape": 100,
+  "origins": [
+    576,
+    720,
+    864,
+    1008,
+    1152,
+    1439
+  ],
+  "arms": [
+    "mape_direct",
+    "weighted_log"
+  ],
+  "steps": [
+    250,
+    750,
+    1500
+  ],
+  "initial_seed": 42,
+  "confirmation_seeds": [
+    1903,
+    2026
+  ],
+  "data": "public training data only",
+  "exposed_history": true,
+  "official_submission": false,
+  "rule_url": "http://10.20.30.29:8000/rules",
+  "rule": "Per-metric best valid historical submission unless a final submission is selected",
+  "followups": [
+    {
+      "name": "data_scaled_training",
+      "rule": "250 steps for cutoff<1008; 1500 steps otherwise",
+      "reason": "Early cutoffs overfit with longer training; introduced after seed42 screening and before new seed confirmation",
+      "exposed_history": true
+    },
+    {
+      "name": "aggregation",
+      "methods": [
+        "arithmetic",
+        "geometric",
+        "median"
+      ],
+      "reason": "Arithmetic averaging did not outperform seed42; compare robust pooling for percentage-error objective"
+    },
+    {
+      "name": "causal_scale",
+      "strengths": [
+        0,
+        0.5,
+        1
+      ],
+      "training_labels": "Only timestamps before each forecast origin; overlap reweighted",
+      "result": "No improvement, rejected"
+    }
+  ]
+}
