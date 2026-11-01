@@ -1,4 +1,4 @@
-> **2026-11-01 三次官网反馈后的最新研究**：[完整结果与取舍](competition/portal_routes_20261031/SCORE_FEEDBACK_RESULTS_20261101.md) · [新候选 CSV](competition/portal_routes_20261031/submissions_20261101_feedback) · [三次官网成绩与方法](competition/portal_routes_20261031/OFFICIAL_FEEDBACK_20261101.md)。Grid历史研究版0.831%、LSTM备选1.260%（均相对重建参考，非官网提升）；Cell四项版0.423%、五项版0.057%。[前阶段与复现环境](competition/portal_routes_20261031/REPRODUCE_20261101.md)。下文是旧217列赛道，不能直接混用。
+> **2026-11-01 新一轮已完成**：[结果与过拟合诊断](competition/portal_routes_20261031/ROUND05_RESULTS_20261101.md) · [候选 CSV](competition/portal_routes_20261031/submissions_20261101_round05) · [复现入口](competition/portal_routes_20261031/ROUND05_REPRODUCE_20261101.md)。相对上一轮冻结候选，Grid 历史平均相对误差再降 **0.691%**，Cell 再降 **0.119%**；均五项指标均值改善、6/6 区间变好。Grid 达到本轮 0.5% 目标，Cell 未达到；尚未官网验证。[前轮记录](competition/portal_routes_20261031/SCORE_FEEDBACK_RESULTS_20261101.md)。下文为旧217列赛道，不能直接混用。
 
 # AIE1903 数据竞赛 · 最新共享版本（2026-10-23）
 

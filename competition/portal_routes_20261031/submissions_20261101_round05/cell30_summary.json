@@ -1,0 +1,151 @@
+[
+  {
+    "label": "primary",
+    "filename": "cell30_round05_primary.csv",
+    "source": {
+      "type": "hybrid",
+      "name": "timesfm_raw",
+      "directory": "runs/cell30/round05_20261101/hybrid/timesfm_raw",
+      "comparison": {
+        "gain_percent": 0.11895617084427546,
+        "metric_wins": 5,
+        "fold_wins": 6,
+        "metric_gains": {
+          "MAE": 0.055085376200114666,
+          "RMSE": 0.033281988824229725,
+          "MAPE": 0.041605363350905034,
+          "MAPE_ge_300000": 0.020571092563148596,
+          "MAPE_ge_1000000": 0.44423703328293485
+        },
+        "fold_gains": [
+          0.02490327946388371,
+          0.10789575150249586,
+          0.1398384799754404,
+          0.22060773875682838,
+          0.11165979856914143,
+          0.10883197679779633
+        ],
+        "worst_regression": 0.21994390260700047
+      },
+      "qualifies": true,
+      "goal_05": false,
+      "reference": "runs/cell30/paired_decision_20261101",
+      "exposed_history": true
+    },
+    "sha256": "8cea6612d9301800cc3181fbdb18ddd079276db3190328c393d7a1abeaca4d6d",
+    "comparison": {
+      "gain_percent": 0.11895617084427546,
+      "metric_wins": 5,
+      "fold_wins": 6,
+      "metric_gains": {
+        "MAE": 0.055085376200114666,
+        "RMSE": 0.033281988824229725,
+        "MAPE": 0.041605363350905034,
+        "MAPE_ge_300000": 0.020571092563148596,
+        "MAPE_ge_1000000": 0.44423703328293485
+      },
+      "fold_gains": [
+        0.02490327946388371,
+        0.10789575150249586,
+        0.1398384799754404,
+        0.22060773875682838,
+        0.11165979856914143,
+        0.10883197679779633
+      ],
+      "worst_regression": 0.21994390260700047
+    },
+    "qualifies": true,
+    "goal_05": false,
+    "reference": "runs/cell30/paired_decision_20261101",
+    "exposed_history": true,
+    "official_score": null
+  },
+  {
+    "label": "gain_alternative",
+    "filename": "cell30_round05_gain_alternative.csv",
+    "source": {
+      "type": "ablation",
+      "name": "timesfm_log1p_risk_confidenceFalse",
+      "record": {
+        "expert": "timesfm_log1p",
+        "decision": "risk",
+        "confidence": false,
+        "comparison": {
+          "gain_percent": 0.17009491773696261,
+          "metric_wins": 4,
+          "fold_wins": 6,
+          "metric_gains": {
+            "MAE": 0.09808560754157591,
+            "RMSE": 0.06070309820556119,
+            "MAPE": -0.09781477481207723,
+            "MAPE_ge_300000": 0.13320995449935813,
+            "MAPE_ge_1000000": 0.6562907032504395
+          },
+          "fold_gains": [
+            0.09570158738053669,
+            0.30028537110456943,
+            0.30395186606870794,
+            0.17420574668260969,
+            0.002631382832185558,
+            0.1437935523532219
+          ],
+          "worst_regression": 0.44445307245637444
+        },
+        "qualifies": true,
+        "goal_05": false,
+        "reference": "runs/cell30/paired_decision_20261101",
+        "exposed_history": true
+      },
+      "comparison": {
+        "gain_percent": 0.17009491773696261,
+        "metric_wins": 4,
+        "fold_wins": 6,
+        "metric_gains": {
+          "MAE": 0.09808560754157591,
+          "RMSE": 0.06070309820556119,
+          "MAPE": -0.09781477481207723,
+          "MAPE_ge_300000": 0.13320995449935813,
+          "MAPE_ge_1000000": 0.6562907032504395
+        },
+        "fold_gains": [
+          0.09570158738053669,
+          0.30028537110456943,
+          0.30395186606870794,
+          0.17420574668260969,
+          0.002631382832185558,
+          0.1437935523532219
+        ],
+        "worst_regression": 0.44445307245637444
+      },
+      "qualifies": true,
+      "goal_05": false
+    },
+    "sha256": "4abe839c1b57f3a551472e9ffcc8959b281660978ff1766dc0f0192f5ce00c16",
+    "comparison": {
+      "gain_percent": 0.17009491773696261,
+      "metric_wins": 4,
+      "fold_wins": 6,
+      "metric_gains": {
+        "MAE": 0.09808560754157591,
+        "RMSE": 0.06070309820556119,
+        "MAPE": -0.09781477481207723,
+        "MAPE_ge_300000": 0.13320995449935813,
+        "MAPE_ge_1000000": 0.6562907032504395
+      },
+      "fold_gains": [
+        0.09570158738053669,
+        0.30028537110456943,
+        0.30395186606870794,
+        0.17420574668260969,
+        0.002631382832185558,
+        0.1437935523532219
+      ],
+      "worst_regression": 0.44445307245637444
+    },
+    "qualifies": true,
+    "goal_05": false,
+    "reference": "runs/cell30/paired_decision_20261101",
+    "exposed_history": true,
+    "official_score": null
+  }
+]

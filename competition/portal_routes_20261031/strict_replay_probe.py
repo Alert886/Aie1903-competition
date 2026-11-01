@@ -18,8 +18,11 @@ def install_deterministic_interpolation():
         length=int(size[0] if isinstance(size,(list,tuple)) else size)
         key=(x.shape[-1],length,x.device,x.dtype)
         if key not in cache:
-            eye=torch.eye(x.shape[-1],device=x.device,dtype=x.dtype)[None]
-            cache[key]=original(eye,size=length,mode='linear',align_corners=True)[0]
+            # This constant can be first requested by inference, then reused in
+            # training. Inference tensors cannot be saved for autograd backward.
+            with torch.inference_mode(False),torch.no_grad():
+                eye=torch.eye(x.shape[-1],device=x.device,dtype=x.dtype)[None]
+                cache[key]=original(eye,size=length,mode='linear',align_corners=True)[0]
         return x@cache[key]
     # Check forward and gradients against the original CPU operation, which is deterministic.
     x=torch.linspace(-2,3,2*3*73).reshape(2,3,73).requires_grad_()
