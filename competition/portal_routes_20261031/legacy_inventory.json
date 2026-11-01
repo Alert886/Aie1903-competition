@@ -1,0 +1,2262 @@
+[
+  {
+    "legacy": "accuracy_joint_next",
+    "summary": "# 精度优先的联合实验（已完成本轮）\n\n先看 [完整结果](RESULTS.md)。新增基础模型输入变换融合候选相对本轮固定基准平均误差下降 **0.454887%**，相对上一轮四指标备选再下降 **0.316976%**，两个参照下均为五项指标均值全部改善、5/6区间平均改善。候选位于 `../foundation_scale_next/runs/final/asinh_c288_q35_mean/candidate.csv`。这是小幅历史回测收益，不保证隐藏测试大幅提升。\n\n本目录的纯LSTM联合备选改善0.223034%，6/6区间平均改善，四项均值改善，M3退0.001105%；全部分支联合改善0.388644%，但仅三项均值改善，未升级。根节点独立审计和已执行Notebook均完成。\n\n用户已明确不以时间成本限制选型。本轮以准确率为主，优先五项指标均值同时改善、并且多数历史区间平均改善；四项作为备选，继续记录最差区间/指标退步。不能在实验前保证大幅提升。\n\n## 先从误差出发\n\n`diagnose_dev.py` 只查看720/864/1008三个开发区间，比较上一轮纯LSTM三种子与当前融合。纯模型的前96步RMSE平均高约28.37%，后97步仅高约1.53%；后段MAPE反低约4.22%。高流量部分是主要短板，低流量的绝对误差更好。两者残差相关约0.89—0.94，说明仅重复训练同一种输出并不一定获得很强互补。\n\n这些是旧模型的开发诊断，不是新模型的确认结论。`diagnostics/development.json` 中还有用真实标签选择模型的回看上界，只用于判断是否存在互补空间，绝不能拿来预测或作为可部署结果。\n\n## 独立训练与联合组合\n\n- `../lstm_accuracy_next/`：从原始比赛数据随机初始化，24结构、固定检查点。多尺度LSTM、只读历史的相关小区上下文、多分位数/分布头与近期水平锚定。无需外部预测或预训练权重。\n- `../fusion_accuracy_next/`：新的多尺度、低秩历史误差特征与残差专家，训练标签必须在各起点以前。\n- 本目录：各取上游DEV冻结顺序中的前两个候选，拟合小型有界组合。`pure/fusion/both × global/horizon3/load5 × 3 penalties = 27`。\n\n不让运行速度参与排序。组合系数非负且总量受限，另外允许小幅负载校准；只依赖预测值或已知预测步位置分组，不依赖未来真实流量。五指标均值与最差开发区间都有约束。最多冻结两套，再检查其余历史区间。\n\n协议最初登记18组。收到上一轮DEV的时段诊断后、任何新输入绑定或新确认结果读取前，追加前中后3段已知步长分组，共27组。原协议/源码快照在 `prebinding_snapshots/`，修",
+    "scripts": [
+      "bind_confirmation.py",
+      "build_notebook.py",
+      "confirm.py",
+      "diagnose_dev.py",
+      "finish.py",
+      "joint.py",
+      "package.py",
+      "predict.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "accuracy_seed_next",
+    "summary": "# 本轮优化：形状分解、状态门控、多种子\n\n这是一次历史回测优化。旧默认和旧候选没有覆盖，比赛没有自动提交。\n\n## 先看什么\n\n- `delivery_comparison.csv`：最终候选对上一轮固定方案的五指标对比。\n- `delivery_selection.json`：最终选择、输入哈希、逐区间与重叠诊断。\n- `audit_packet.json`：原冻结阶段的独立重算结果，原样保留。\n- `output/jupyter-notebook/seed-regime-review.ipynb`：已执行的教学分析。\n- `../lstm_shapelevel_next/`：只用本题数据的从零 LSTM、权重与训练记录。\n- `../fusion_regime_next/`：历史状态门控融合与匹配校准对照。\n\n## 本轮结果\n\n保留候选：`objective_equal_average`。相对上轮 `accuracy_shape_next/runs/joint_final/all_g5_weakest`，五指标相对误差平均下降 **0.240366%**，5/5 项均值改善，6/6 个区间平均改善。\n单区间单指标最大退步 0.584561%。对最早按同起点复现的 Chronos-2＋TimesFM＋时刻修正方案，累计下降 **2.756073%**；直接重算，未叠加各轮百分比。\n\n|指标|对上一轮误差下降|\n|---|---:|\n|MAE|0.116767%|\n|RMSE|0.352217%|\n|MAPE|0.356937%|\n|M3|0.050996%|\n|M6|0.324911%|\n\nCSV：`../accuracy_seed_next/runs/objective_blend/equal_average/candidate.csv`\nCSV SHA256：`a9c13281fdf56c5378c41d4f5c62a5d5a6bc903fc941e1c49fb94749947f3d5c`\n\n将重复时刻总权重设为1的诊断改善为 0.226355%；逐小区 MAE 改善 125/217。\n\n## 尝试内容与失败对照\n\n18 个纯 LSTM 配置 × 4 个训练步数检查点；48 个状态门控配置；28 个种子/权重策略；24 个联合配置。开发区间为720/864/1008，复核为576/1152/1439，每条路线最多冻结两个结构。最后额外补测1个固定等权平均。\n**最后追加的等权平均是在看到复核结果后提出的探索实验。** 原冻结阶段没有五项均值都改善的方案。两种冻结目标的 MAPE/M3 表现互补，因此仅测试一次50/50平均，没有搜索权重。虽然它通过历史保留规则，仍不能称为独立验证；完整边界见 objective_blend_protocol.json",
+    "scripts": [
+      "audit.py",
+      "build_manifest.py",
+      "build_notebook.py",
+      "core.py",
+      "joint.py",
+      "objective_blend.py",
+      "package.py",
+      "predict_frozen.py",
+      "seed_run.py",
+      "verify.py",
+      "write_report.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "accuracy_shape_next",
+    "summary": "# 继续优化：以新五指标候选为基准\n\n先看 [RESULTS.md](RESULTS.md) 和已执行的 [分析 Notebook](output/jupyter-notebook/shape-review.ipynb)。独立复算与留用结论分别保存在 `runs/independent_audit.json`、`runs/retention_decision.json`。\n\n本轮直接比较上一轮保留的 `asinh_c288_q35_mean`。相对更旧 quantile15 的累计收益另列，不能重复算作本轮新增提升。\n\n三条路线：`../lstm_midband_next` 从零训练LSTM、处理可见训练标签中的中流量损失与偏差；`../fusion_margin_next` 用固定专家比较负载/跨度门控和更均衡的组合目标；本目录测试预测曲线的局部平滑及低频收缩。纯LSTM不使用外部预测训练。\n\n本目录32组包括两个仅校准对照，以及Gaussian/median/DCT的有界修正，分别最大化平均或最弱指标收益。滤波只使用最后72个可见观测及完整的289步预测，不读取未来真实观测。滤波跨预测步利用的是模型已预测的数值；它不等同于读取未来答案。\n\n各分支仅用720/864/1008开发起点选型，冻结最多两个；联合阶段再按登记的18组组合三路冻结专家。联合冻结之前不读取三条分支本轮的576/1152/1439确认分数。预测最终起点1728，旧CSV保留，不提交比赛。\n\n全局组合系数使用DEV标签，而输入特征只读历史前缀。所有历史窗口已反复曝光、且相互重叠；本轮不是独立时间盲测，不能把六折当六个独立统计样本。\n\n最终保留规则在运行确认前已经写入 `audit.py`：直接对新基准，优先五项均值全部改善、至少4/6区间平均改善、最大单项退步≤2%；无五项候选时才选四项备选。合格候选按平均收益排序，未通过则保留原方案。\n\n```bash\n# 单次登记和筛选，已存在冻结文件时拒绝覆盖\npython shape.py register\npython shape.py verify\npython shape.py search\npython joint.py register\npython joint.py bind --manifest development_packet.json\npython joint.py search\n# 联合冻结后才执行分支确认和绑定确认输入\npython shape.py confirm\npython joint.py confirm --manifest confirmation_packet.json\npython audit.py --manifest audit_packet.json\n```\n\n复现冻结联合候选的最终 CSV（从已绑",
+    "scripts": [
+      "audit.py",
+      "build_notebook.py",
+      "export_seed_diagnostics.py",
+      "finish.py",
+      "joint.py",
+      "package.py",
+      "packets.py",
+      "predict_frozen.py",
+      "seed_audit.py",
+      "shape.py",
+      "timestamp_audit.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "bottleneck_diagnosis_20261022b",
+    "summary": "",
+    "scripts": [
+      "diagnose.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "bottleneck_round_20261022b",
+    "summary": "",
+    "scripts": [
+      "audit_diagnostics.py",
+      "build_notebook.py",
+      "calendar_coverage.py",
+      "diagnose_frozen_bridge_geometry.py",
+      "diagnose_joint_direction_cone.py",
+      "diagnose_transfer_geometry.py",
+      "prepare_joint_repr_bridge.py",
+      "prepare_population_bridge.py",
+      "prepare_recent_stats_bridge.py",
+      "prepare_recent_stats_bridge_code.py",
+      "refresh_report.py",
+      "server_smoke_20261023.py",
+      "verify_chronos_input.py",
+      "verify_event.py",
+      "verify_frozen_event.py",
+      "verify_population.py",
+      "verify_pure.py",
+      "verify_returned_iterate.py",
+      "verify_tail.py",
+      "verify_tempo.py",
+      "verify_timesfm.py",
+      "verify_timesfm_experts.py",
+      "verify_timesfm_seeds.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "branch_transfer_20261018",
+    "summary": "# 纯 LSTM 改进增量迁移：DEV 未通过\n\n预登记 12 个增量配方和 6 个匹配纯校准对照全部选择 alpha=0、cal=0，即保留已发布融合预测。冻结集合为空，因此没有读取本轮纯模型 CONF、新生成最终候选或比赛提交。默认方案不变。\n\n目的：纯 LSTM 内部改进是否也能改善当前混合方案。纯分支先独立在 DEV 冻结首候选 head09_alpha0p25，随后本实验才接入它；没有用基础模型输出训练或选择纯 LSTM。\n\nold 为 lstm_accuracy_next/runs/final/ensemble/equal_average；new 为 0.75*old+0.25*lstm_shapelevel_next/runs/final/candidate0/equal_average；g 为已发布 foundation_gate/load1000000_all_exclude_M6；原目标 baseline 为 accuracy_seed_next/objective_blend/equal_average。\n\n两个固定修正：additive d=clip(new-old,-0.5*g,0.5*g)；relative d=clip(g*(new-old)/(old+1),-0.5*g,0.5*g)。预测 p=g*(1+cal)+alpha*d，alpha∈[0,1]，cal∈[-0.005,0.005]，保证 p≥0.495*g≥0。所有输入仅为已冻结预测，不按未来真流量分流。\n\n矩阵为 2 种修正 × 6 个保护集合（全部五项，或任选四项），另加 6 个校准对照。目标是原 baseline 五项误差比值均值加 0.001*alpha²+0.01*cal²。每 DEV 折每指标相对原 baseline 和 g 都不能退步超过 2%；受保护指标相对 g 的均值不能退步。统一使用 1e-8 比值容差。候选还须对两参考都至少四项实际均值改善、多数区间改善、综合下降；优先对 g 五项改善。\n\n直觉解释：纯模型的错误和混合方案的错误不同。对纯模型有利的改动可能已经被混合方案其他成员补偿过。这里零点的增量导数只改善 M3，其余四项方向均恶化；校准又需要同时兼顾这些指标，预定保护约束下找不到更好的非零方案。runs/direction_diagnostics.json 中的局部线性诊断只解释失败，没有据此新增拟合或选型。\n\n先看 protocol.json、runs/development_summary.csv、runs/frozen.json、runs/independent_audit.json。已核对新纯缓存与固定 .75/.25 组合精确相同；new==old 时修正为零；clip 非负边界；解析梯度与规范五指标一致；18 组 DEV 保存数组",
+    "scripts": [
+      "branch.py",
+      "finish_failure.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "calibration_continuation_20261018",
+    "summary": "# 固定分布修正的重复应用控制\n\n本轮只检验已经保留的分布修正公式是否还有追加力度的空间；不是新模型。\n在原已应用一次的结果上，预先固定总应用次数为二次或三次，系数、历史窗与映射均不重新拟合。\n\n三个开发起点 720、864、1008：\n\n| 总应用次数 | 相对当前平均误差下降 | 改善指标数 | 改善窗口数 | 决策 |\n|---|---:|---:|---:|---|\n| 2 | 0.014713% | 3/5 | 2/3 | 不保留 |\n| 3 | 0.003312% | 1/5 | 1/3 | 不保留 |\n\n第二次应用改善 MAE、RMSE、MAPE，但 M3、M6 退步；第三次只有 MAPE 改善。\n虽然平均数略降，仍不满足用户要求的至少四项改善。未读取另外三个检验窗口，未运行 GPU，未改变默认预测。\n\n`protocol.json` 记录预登记、来源哈希和精确公式；`development.json` 含全部结果；`frozen.json` 是空冻结。\n复核：`python calibration_continuation_20261018/audit.py --check`（在 competition 目录执行，先恢复历史数组与官方数据）。\n",
+    "scripts": [
+      "audit.py",
+      "continuation.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "calibration_loadshape_20261018",
+    "summary": "",
+    "scripts": [
+      "loadshape.py",
+      "verify.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "calibration_round_20261018",
+    "summary": "# 校准轮与 2026-10-19 后续：结果\n\n**新默认是 `calibration_loadshape_20261018` 的 `load_shape_balanced_exclude_MAE`。** 相对固定目标 `accuracy_seed_next/runs/objective_blend/equal_average`，六窗口五指标平均相对误差下降 **0.934%**，五项都改善；相对上一默认只再下降 **0.011%**。**1% 的目标没有达成。** 结果都是在六个已曝光、互相重叠的历史窗口上做的探索回测，不是盲测，也没有提交比赛。\n\n正式文件：`calibration_loadshape_20261018/runs/final/load_shape_balanced_exclude_MAE/candidate_official.csv`，289 行 × 218 列，SHA256 `c23b6bcfea2d84468f516f69f16dc266e9e6e7cb521c41437994e05b08c04e57`。\n\n## 全局冻结后的确认\n\n确认之前，`global_frozen.json` 已锁定四个分支的协议、冻结记录、审计和确认脚本的哈希，并固定了候选排名。确认窗口只在这之后读取一次，没有再改任何参数。\n\n| 排名 | 候选 | 相对上一默认 | 改善指标 | 改善窗口 | 最差单项退步 | 相对固定目标 | 结果 |\n|---:|---|---:|---:|---:|---:|---:|---|\n| 1 | `load_shape_balanced_exclude_MAE` | +0.0112% | 4/5 | 5/6 | 0.076% | +0.934% | 采纳 |\n| 2 | `global_shape_balanced_exclude_MAPE` | +0.0045% | 5/5 | 5/6 | 0.015% | +0.927% | 通过，排名靠后 |\n| 3 | `raw_ma3_balanced_exclude_M6`（Toto 平滑输入） | −0.0017% | 2/5 | 3/6 | 0.043% | +0.921% | 未通过 |\n\n采纳方案相对上一默认，MAE、RMSE、M3、M6 分别改善 0.038%、0.014%、0.020%、0.005%，MAPE 退步 0.020%。按冻结排名先看五项全改善的候选，两个 loadshape 候选都是五项开发改善，所以由固定目标的开发收益排序决定；第 2 名虽然确认时五项全改善，规则不允许按确认结果改选。\n\n另外两个分支已在开发阶段空冻结：重复应用分布修正（`calibration_continuation_20261018`），以及纯 LSTM normal 成员替换",
+    "scripts": [
+      "build_notebook.py",
+      "global_freeze.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "chronos_input_temporal_20261023",
+    "summary": "",
+    "scripts": [
+      "aggregate.py",
+      "audit.py",
+      "capacity_smoke.py",
+      "core.py",
+      "diagnose_horizon_support.py",
+      "experiment.py",
+      "optimize.py",
+      "preflight.py",
+      "preflight_v2.py",
+      "preflight_v3.py",
+      "smoke.py",
+      "smoke_batch32.py",
+      "train.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "chronos_support_bridge_20261024",
+    "summary": "",
+    "scripts": [
+      "bridge.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "comparison_20261013",
+    "summary": "",
+    "scripts": [
+      "compare.py",
+      "verify_and_receipt.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "complementary_groups_20261020",
+    "summary": "# 互补注意力分组：空冻结\n\n12份新DEV原生预测与18次固定融合拟合完成。互补分组、随机交换sham和纯校准均选择零修正；未产生候选，未进入CONF，当前推荐不变。\n\n保留旧matched的第一个seed42分组；其他两份分组从原划分开始，每份提出固定2000次标签交换，只接受能够减少“与既有分组重复同组的小区对”的交换。sham使用同样提案次数和初始组大小，接受任意跨组交换。它保持分组容量，优化的是组合覆盖代理，不保证预测误差独立，也不是地理图或已证实的精度收益。\n\n独立审计验证：分组只使用起点前576点；三个DEV的未来1e12替换、前缀截断与记录分组逐位一致；组大小、交换前后代价及12份原生SHA均匹配。已保存的GPU未来替换、重载、标签重命名、隔组干预均为0差；独立审计本身没有重复启动GPU。18行/54份固定预测与五指标独立复算差为0。\n\n先看 `protocol.json`、`runs/groups/`、`runs/native_verification.json`、`runs/development.json`、`runs/frozen.json`、`audit.json`。在competition目录的独立审计入口为：\n\n```text\npython subspace_reliability_20261020/audit_independent.py --project complementary_groups_20261020\n```\n\n报告拒绝覆盖；复核请在独立副本操作。原始fit.py顶层说明沿用可靠性/频域模板，但实际机制以本目录protocol、common.py和native.py为准，冻结源码未改。目录内未知`.!!!`文件未读取/执行，不属于交付。\n\n所有窗口重复曝光，结果属于历史探索，无盲测或比赛提交声明。\n",
+    "scripts": [
+      "common.py",
+      "fit.py",
+      "native.py",
+      "register.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "damping_20261019",
+    "summary": "# 日内振幅收缩\n\n**两个系统都空冻结，没有读取确认窗口，默认方案不变。** 只用 CPU。\n\n这是在 `../lstm_amplitude_20261019` 看到 bestpure 的日内形状斜率约 0.91 之后登记的。每个小区把预测的对数偏离日均乘以系数 \\(a\\)，再把前 288 步的算术均值调回原来的水平。日均不变，只改变峰谷的分配。\\(a\\) 在 0.70 到 1.10 之间取 41 个点，六个保护子集各选一个。\n\n对照是只做整体校准，以及对预测做居中滑动平均。\n\n纯 LSTM（bestpure 加波动决策层）和融合默认在六个保护子集上选出的 \\(a\\) 全部是 1，也就是不改。收缩或放大都会让受保护的指标变差。纯模型的平滑对照在宽度 7、不保护 MAPE 时相对当前方案改善 0.018%，四项形式合格，但按协议它只是对照，不能入选。\n\n`protocol.json` 是运行前登记的公式和输入哈希，`runs/development.json` 是全部网格结果，`runs/frozen.json` 是空冻结。\n",
+    "scripts": [
+      "damping.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "difference_actual_four_20261018",
+    "summary": "# 按四项实际改善检验固定差分配方\n\n本目录只检验一个已经得到的有限系数配方，没有重新拟合，也不增加模型、分位数或种子。\n\n此前 `foundation_difference_20261018` 的内部优化约束要求四个受保护均值各改善至少0.01%。其 `logratio_c288__independent_exclude_M6` 返回了一个未收敛的有限系数解，四个实际均值均改善，但有两项改善小于0.01%，因此原实验正确地记录为空冻结。\n\n用户实际要求是四项改善，并没有规定每项至少改善0.01%。因此另立本目录，保留原失败记录，直接把这组有界系数当作固定预测提案做后续检验。**它不是成功收敛的优化解，不能宣称最优**。候选的开发平均改善为0.010422%，四项均值改善、两处开发区间改善，第五项 M6 退步0.078420%；这些仅是开发结果。\n\n配方是 `p=(1+cal)*g+alpha*g/(g+1e6)*(q-g)`，其中 g 为此前发布预测，q 为固定 Toto 对数季节变化预测，alpha约0.004918832，cal约-0.002421886。完整系数和输入哈希见 `protocol.json`。每项实际改善的比值容差仍是1e-8；双参考的整体、多数区间及最坏2%退步规则保持不变。\n\n先登记一个配方，再纳入 `structure_round_20261018/global_frozen.json` 的开发排序，之后才进行一次后续历史检验。不根据后续结果重新优化。\n\n```bash\n# 仅在固定GPU环境、全局冻结完成后执行；已有缓存不重复覆盖\npython difference_actual_four_20261018/infer.py\npython difference_actual_four_20261018/actual_four.py confirm\n# CPU重算检查，无需官方预训练权重\npython difference_actual_four_20261018/audit.py\n```\n\n最终结果在 `runs/confirmation.json`；即使生成CSV，未通过规则也仅供研究，不能替换默认候选。所有历史区间已曝光且重叠，不是独立盲测，不执行比赛提交。\n\n<!-- COMPLETED_RESULT -->\n## 固定配方的完整结果\n\n六个历史区间相对本轮稳定版平均误差下降 0.018848%，3/5 项平均指标改善、5/6 个窗口整体改善。相对固定旧目标下降 0.889574%。保留资格：未通过。\n\n正数为改善，负数为退步。源码与原始失败记录未改，未根据后续区间重新拟合。详细结果见 runs/confirmation.json；独立重算见 runs/independent_audit.json。\n",
+    "scripts": [
+      "actual_four.py",
+      "audit.py",
+      "finish.py",
+      "infer.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "direct_matured_calibration_20261024",
+    "summary": "",
+    "scripts": [
+      "calibrate.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "direct_matured_canonical_20261024",
+    "summary": "",
+    "scripts": [
+      "calibrate.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "direct_matured_guarded_20261024",
+    "summary": "",
+    "scripts": [
+      "guarded.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "direct_matured_threshold_20261024",
+    "summary": "",
+    "scripts": [
+      "threshold.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "distribution_20261018",
+    "summary": "# 新专家、分布解码与纯模型增强\n\n本轮目标仍是相对 `accuracy_seed_next/runs/objective_blend/equal_average` 的五项平均相对误差下降至少1%。发布参考固定为 `foundation_gate_20261018/runs/final/load1000000_all_exclude_M6`；该参考既有六折收益0.8706233249455%，不能把它当作本轮新增收益。\n\n保留条件：相对当前发布参考与固定目标，至少四项平均指标改善、整体均值下降、多数区间改善；沿用最差折/指标2%退步上限及1e-8数值容差。五项改善优先。所有历史窗口此前已经看过且互相重叠，本轮为历史探索，不是盲测。\n\n| 路线 | 改动 | 原则 |\n|---|---|---|\n| Time-MoE | 官方50M/200M名称模型，raw/log1p、288/576上下文，8专家 | 独立预测后再验证互补性；名称不是总参数数 |\n| Sundial风险解码 | 同384原始样本改取MAPE加权中位数/五风险代理 | 只改变点预测决策，不训练或重新抽取DEV样本 |\n| 四项正收益约束 | 四项均值至少改善0.01% | 单独登记的新优化，不把原来零提升改算成进步 |\n| 有界带符号修正 | 固定Sundial专家可用负系数 | DEV冻结顺序决定首个合格推荐，不按CONF排序 |\n| 纯LSTM Mixup | 同时间原始小区轨迹混合，所有特征重算 | 自己随机初始化，只用本比赛前缀；无外部教师 |\n\nDEV为720/864/1008。只有开发冻结合格的固定方案才读取576/1152/1439进行后续评价。CSV正式起点1728，长289，未自动提交比赛。\n\n目录：`foundation_timemoe_20261018`、`sundial_decision_20261018`、`strict_four_20261018`、`lstm_mixup_20261018`、`signed_sundial_20261018`。\n\n本轮已完成，**没有新方案满足升级条件，默认预测不变**。不是所有指标都必须改善；失败原因是新候选连四项均值改善及多数区间改善的条件也没有同时满足。\n\n| 路线 | 实测结果 | 决定 |\n|---|---|---|\n| Time-MoE | 8 个原生专家均落后；48 项融合拟合及 6 项校准控制没有合格候选，专家系数均为零 | 开发阶段停止 |\n| Sundial 风险解码 | 最佳开发平均下降约 0.038558%，仅 3 项均值改善 | 开发阶段停止 |\n| 四项正收益约束 | 两个冻结候选六折相对发布版分别恶化 0.054640%、0.034945% | 不升级 |\n| 带符号 Sundial | 首候选开发下降",
+    "scripts": [
+      "audit_pure.py",
+      "audit_signed.py",
+      "audit_signed_samples.py",
+      "audit_timemoe.py",
+      "build_report.py",
+      "build_summary.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "distribution_shape_20261018",
+    "summary": "# 历史分布形状修正：单方向试验\n\n这组单方向试验没有产生合格升级。42次有限拟合中，最高开发平均改善0.197134%，但只有三项指标改善，未达到至少四项的要求；因此冻结为空，没有继续计算本分支的确认区间成绩。\n\n这里没有训练或调用新的预训练模型。用起点前288或576条真实历史形成经验分布，根据现有289点预测各自的高低排名，轻微调整幅度。测试绝对分布映射、保持预测中位数的分布映射，以及同历史窗口的线性IQR对照；每个修正限制在原预测的±50%，再学习一个非负全局混合权重和±0.5%的全局校正。\n\n直觉是保留原预测“什么时候高、什么时候低”的次序，仅修正高低幅度。但真实历史包含不可预测噪声，条件点预测本来就可能比观测分布更窄，所以匹配历史分布不保证降低MAE、RMSE或MAPE。本试验不能称为已校准的条件分位数预测。\n\n## 文件和复现\n\n- `protocol.json`：在拟合前登记的六种方向、42次拟合、历史边界、双参考门槛和来源。\n- `experiment.py`：映射、五指标、解析梯度及有限开发搜索。\n- `check_v2.py`、`check_protocol_v2.json`、`cpu_checks.json`：重复值、常数/零列、单调性、未来扰动、数值梯度检查。原1e-6差分步长跨过绝对值损失折点；补充检查固定使用1e-7，未改变模型、损失、搜索或门槛，原注册源码保留。\n- `development.json`、`frozen.json`：全部成绩和空冻结。\n- `audit.py`、`audit_result.json`：独立重算126份预测及五指标，最大比值差5.56e-16。\n\n已有结果的只读核对可导入模块并重算；`audit.py`写入`audit_result.json`，为避免覆盖旧证据，已有该文件时需在独立复制目录运行。\n\n```powershell\npython distribution_shape_20261018/audit.py\n```\n\n完整开发命令依次为`experiment.py register`、`check_v2.py`、`experiment.py develop`、`audit.py`。这些命令都拒绝覆盖已登记结果；重新实验应复制到独立工作目录，并保留原数据与稳定基准缓存。\n\n本分支完成后，主线程另外登记了联合试验，研究不同修正是否互补。联合配方及其最终判断请看`../temporal_round_20261018/`，不能把联合试验成绩写成此单方向试验的成功。\n\n## 参考与限制\n\n[Robeson等的经验分位数映射研究](https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2019GL086689)提供方法背景；其任务是水文重建，不能直接推导",
+    "scripts": [
+      "audit.py",
+      "check_v2.py",
+      "experiment.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "ensemble_aware_feasibility_20261023",
+    "summary": "# 直接优化最终融合误差：可行性记录\n\n结论：本轮暂不启动这条训练路线。现保留方案含固定 576 点上下文的 Toto 分支；精确回放该方案的最早历史起点为 576，完整 289 步标签要到外层起点 865 才全部可见。因此 DEV 720、864 和 CONF 576 均没有合法的完整跨度监督窗口。扩大显存或训练次数不能补出这些标签。\n\n设想是直接优化 `loss(y, B + α(Fθ − F0))`，其中强融合 B 与未适配专家 F0 冻结。动机来自 TimesFM 实验：专家自身改善不等于其改变量对强融合有益。这里记录的是待研究目标，不是已经验证的收益。\n\n已核查的旧实验中，round 4/5 的 Chronos LoRA 使用基础模型自身的监督目标，训练后才与其他预测组合；round 4 的小型神经校准器学习成熟历史残差，但没有更新基础模型。因而“直接让 LoRA 优化最终融合误差”与这几条已执行路径有区别；残差学习和融合校准本身早已做过，不能作为新方法宣传。这是对明确列出的代码的去重结论，不是对全部历史或文献的新颖性断言。\n\n`foundation_groups_20261020/common.py` 的 `inputs` 明确要求 `origin >= 576`；`foundation_subspace_20261020/common.py` 原样复用它。强融合现有缓存的起点只有 576、720、864、1008、1152、1439、1728。早期 Chronos＋TimesFM 的 288 缓存并非同一个 B，不能替换后声称仍在训练当前融合。\n\n`feasibility.json` 记录源码与缓存哈希、每个外层起点的成熟窗口数量，以及既有 Toto 推理耗时元数据。窗口计数只用起点与跨度的整数关系，不读取标签数组、不计算新候选分数、不占用 GPU。时间元数据来自旧环境，只能作为量级参考；当前服务器若重建精确强融合，还需其固定权重、依赖与整个前置预测链。\n\n可考虑的后续变化只有明确登记的部分标签监督，或早折不适配的规则；它们会改变实验问题，本记录没有注册或执行这些方案。也没有把外层 DEV/CONF 标签用于训练。\n",
+    "scripts": [
+      "inspect.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "event_bridge_20261023",
+    "summary": "",
+    "scripts": [
+      "audit.py",
+      "bridge.py",
+      "optimize.py",
+      "preflight.py",
+      "register_protocol.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "forecast",
+    "summary": "",
+    "scripts": [
+      "build_cpu_preds.py",
+      "common.py",
+      "dump_chronos.py",
+      "dump_new_models.py",
+      "dump_round2.py",
+      "dump_toto.py",
+      "gpu_chronos.py",
+      "hybrid_search.py",
+      "run_cpu.py",
+      "search_ensemble.py",
+      "search_timesfm.py",
+      "try_plans.py",
+      "try_round2.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "foundation_composition_20261022",
+    "summary": "# 2026-10-22：预测小区份额，保持全网预测总量\n\n本轮 **没有合格升级，冻结候选为空**。继续使用 `foundation_subspace_20261020/runs/final/matched_mean_exclude_M6`。本轮保留收益为0%，此前相对旧固定目标累计1.011785%不是本轮新收益。\n\n只使用开发起点720、864、1008；没有新CONF评分、最终预测或比赛提交。历史窗口已多次曝光且重叠，本实验属于探索性回测。\n\n## 新机制与匹配对照\n\n这里检验的是“各小区占全网流量的份额”，不是修改全网总量。每个起点仅取此前576点：\n\n- `raw_share`：每时刻 `(流量+1)/全网(流量+1)之和`。\n- `clr_share`：每时刻 `log1p(流量)−跨小区log1p均值`，预测后用稳定softmax还原份额。\n- `raw_closure_control`：把已有相同576点输入的原始Toto中位数归一化成份额；其他还原与系数拟合完全相同，用于区分新的输入表示与单纯输出归一化。\n- 单独整体校准作为另一个对照。\n\n两种新输入均使用同一冻结Toto1B、FP32、MATH SDPA、固定种子42，仅取原生第5条分位预测（q50）。没有新训练、下载权重或挑选随机种子。CLR及其逆变换得到的是点预测启发式，不代表原始流量空间的已校准联合概率分布。\n\n设当前预测为g，预测份额为s。对每个未来时刻求一个正数k，使\n\n`q = clip(k*s, 0.5*g, 1.5*g)` 且 `sum(q)=sum(g)`。\n\n投影前将份额下限固定为1e-12再归一化。用80步二分求k，得到有界、保总量的修正。最终 `p=g+α(q−g)+cal*g`，α∈[0,1]、cal∈[−0.005,0.005]，因此预测至少为0.495g；只有单独cal会改变总量。全部289步使用同一规则，未来其他小区真值和真实总量均不进入预测。\n\n这借鉴 [Aitchison组成数据分析](https://rss.onlinelibrary.wiley.com/doi/10.1111/j.2517-6161.1982.tb01195.x)及[组成时间序列预测研究](https://www.sciencedirect.com/science/article/pii/S0169207017300043)，CLR定义参照[scikit-bio官方文档](https://scikit.bio/docs/latest/generated/skbio.stats.composition.clr.html)和[实现](https://github.com/scikit-bio/scikit-bio/blob/main/skbio/stats/composition/_",
+    "scripts": [
+      "audit.py",
+      "composition.py",
+      "cpu_checks.py",
+      "diagnose_directions.py",
+      "fit.py",
+      "register.py",
+      "runtime.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "foundation_coordinates_20261022",
+    "summary": "# 完整可逆坐标中的冻结模型预测\n\n本实验是有明确对照的组合设计，不声称发明 PCA 或新基础模型。只使用预测起点之前的 576 行计算各小区均值、标准差及完整 217 维正交基；在坐标序列上调用原有冻结 Toto，再完整逆变换回流量。\n\n- 主方案：标准化历史协方差的全秩 PCA 坐标。\n- 匹配对照：相同标准化但保持原坐标；固定种子 42 的随机 Haar 旋转。\n- 第三个对照：仅对当前冠军作微小整体校准。\n- 不降维、不白化、不截断负潜变量；逆变换后的流量才投影为非负。\n- 各潜变量边际中位数的逆变换只是点预测，并非原始空间的联合中位数或可信区间。\n\n创新假设是：冻结预测器不具备任意旋转等变性，因而数据相关的坐标可能比小区原坐标更便于建模。这个假设必须胜过身份变换和随机旋转，才能把收益归因于相关性表示；不能只比较是否胜过较弱的原始单模型。\n\n采用此前已登记的 3 个开发起点和 3 个补充检验起点；这些历史窗口均已接触过，且有重叠，不能称为盲测。24 个有限拟合均先只用 DEV；只有预先冻结且符合四项均值改善、多数窗口改善、单项最大退步 2% 的候选才能继续补充检验。\n\n## 复现\n\n从竞赛目录运行（需旧 Release 的数据和依赖）：\n\n```text\npython foundation_coordinates_20261022/register.py\npython foundation_coordinates_20261022/native.py\npython foundation_coordinates_20261022/fit.py\n```\n\n登记与结果文件不可覆盖，完整重跑应使用新的实验目录。原生预测依赖原有 Toto 1B 权重；权重哈希及模型源码哈希见 protocol.json。已发布缓存可直接用于独立评分，无需重新下载预训练权重。\n\nCPU 检查首先发现输入内存布局不同会产生浮点级的 PCA 差异，已在评分前统一连续复制历史前缀；原尝试协议保留。float32 坐标重建以训练历史标准差归一化误差检查，避免原始流量接近零时相对误差失真；同时记录绝对和相对误差，没有隐去它们。实际部署使用保存的完整基及输入，GPU 权重重载须精确一致。\n\n## 研究依据\n\n- [PCA 增强时序 Transformer 原始论文](https://arxiv.org/abs/2401.00230)：启发相关性坐标；本文保留全秩并使用冻结模型，与文中的降维训练设置不同。\n- [ChaTSFM，ICML 2026](https://proceedings.mlr.press/v306/li26bu.html)：表明通道适配是值得验证的研究方向；我们未使用其外部预训练适配器，也不声称复现它。\n- [Toto 2 官方代码](https://github.com",
+    "scripts": [
+      "common.py",
+      "fit.py",
+      "native.py",
+      "register.py",
+      "verify_diagnostic.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "foundation_crosssection_20261022",
+    "summary": "# 全网总量方向的诊断：未进入模型实验\n\n这里只做三开发起点720、864、1008的结构诊断，未拟合系数、未运行GPU、未读取新CONF。当前参照是 `foundation_subspace_20261020/runs/final/matched_mean_exclude_M6`。\n\n为了检验共同总量偏差是否值得修正，诊断使用了**不可部署的未来真实全网总量**，分别按当前预测份额或训练前缀季节创新平方均值分摊总量差；每小区方向夹在±0.5g，观察预先固定的0.01及1两个强度。这不是候选模型、收益预估或所有损失下的严格上界。\n\n1%小步时，历史季节创新分配仅MAE/RMSE/M6改善，MAPE退0.186446%、M3退0.040773%，整体均值反退0.007084%。按预测份额分配也仅3项改善。没有据此继续扫强度或训练总量专家，改为单独登记 `foundation_composition_20261022` 的份额预测假设。\n\n依据是[层次预测协调原研究](https://collaborate.robjhyndman.com/publications/mint/)及[作者教材](https://otexts.com/fpp3/reconciliation.html)关于不同聚合层信息的讨论；本诊断不是MinT实现，也没有误差协方差最优性的保证。\n\n首次前缀替换检查因C/F数组内存布局导致浮点归约末位变化而失败。原 `diagnose.py`、`diagnostic_protocol.json`保留；正式 `diagnose_fixed.py`固定连续内存前缀，唯一修订见 `diagnostic_layout_revision.json`，未改变分配公式或观察强度。修订后未来替换与截断严格一致，结果为 `diagnostics_development.json`。原失败不是未来数据泄漏。\n",
+    "scripts": [
+      "diagnose.py",
+      "diagnose_fixed.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "foundation_difference_20261018",
+    "summary": "# Toto 季节差分实验\n\n这是独立的新实验目录，沿用固定版本的 Toto-2.0-1B 权重，将输入目标改成较前一天的变化量。未经开发筛选及固定历史检验的结果不会替换当前稳定候选。\n\n已完成84个拟合及6个校准控制，原严格保护线下无合格收敛候选，冻结为空。18份原生预测、90组融合结果已独立重算通过。本目录不生成后续区间预测。\n\n有一个有限系数提案实际改善四项，但未达到本实验每个保护项0.01%的额外条件，且优化器未正常收敛。按用户实际四项要求，另立 `difference_actual_four_20261018` 做固定提案检验；不改写本目录的失败结果，也不声称优化收敛。完整诊断在 `delivery_summary.json`。\n\n## 机制与对照\n\n对每个可见历史点计算 `d[t] = y[t] - y[t-288]`，另比较对数比率和按前缀均值缩放的 asinh 差分。Toto 预测未来变化量，再加回可见的前一天流量。第 289 步的基值必须使用预测第 1 步，不读取预测起点的真实值。全部变换只读取起点前数据。\n\n六个模型专家是三种变换乘两种历史长度（288、576）。只使用固定中位数，第 289 步是递推点预测，不能解释为准确的和分布中位数。第七个专家是零变化的季节朴素预测；如果它胜出，只能归因于季节基线。\n\n每个专家分别尝试替换原有 Toto 分量、独立加入稳定融合两种方式，并比较六种受保护指标集合，共 84 个拟合及 6 个校准对照。详细边界和权重范围在 `protocol.json`，运行代码与输入哈希在 `source_registration.json`。\n\n## 复现顺序\n\n从 `competition` 目录运行：\n\n```bash\n# 纯 CPU 正确性检查（开发前已登记的原报告应保留）\npython foundation_difference_20261018/cpu_checks.py\n# 使用固定 toto-2==2.0.0 环境及已有 foundation_toto_20261018/checkpoint\npython foundation_difference_20261018/runtime.py dev\npython foundation_difference_20261018/fit.py verify\npython foundation_difference_20261018/fit.py search\npython foundation_difference_20261018/fit.py freeze\n# 仅当 runs/frozen.json selected 非空时继续：\npython foundation_difference_20261018/runtime.py confirmation\npyt",
+    "scripts": [
+      "audit_difference.py",
+      "cpu_checks.py",
+      "finish_difference.py",
+      "fit.py",
+      "register.py",
+      "runtime.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "foundation_gate_20261018",
+    "summary": "# Toto 预测流量门控：2026-10-18\n\n推荐本轮第一个DEV冻结候选 `load1000000_all_exclude_M6`。相对最新底座 `accuracy_seed_next/runs/objective_blend/equal_average`，六折五指标平均相对误差下降 **0.870623%**，五项均值全部改善、5/6个区间整体改善，单项最大退步 **1.625760%**，低于2%。尚未达到额外1%的目标，但满足最新保留要求。\n\n这是**看到上一轮联合方案确认折失败后开展的新探索**。所有历史窗口已反复曝光且重叠，不能称为独立盲测，也不能承诺官方隐藏测试同样提升。本轮协议先登记，开发折拟合后冻结至多两个候选，再一次性评估确认折；没有根据新确认成绩调阈值、换权重或手选小区模型。\n\n| 指标 | 六折平均相对误差下降 |\n|---|---:|\n| MAE | 0.653298% |\n| RMSE | 0.311815% |\n| MAPE | 1.428798% |\n| M3 | 1.255431% |\n| M6 | 0.703774% |\n\n开发折平均下降 1.110182%，本轮确认折平均下降 0.631065%。各区间整体变化（正为改善）：\n\n| 起点行号 | 五指标平均改善 |\n|---:|---:|\n| 576 | +0.400526% |\n| 720 | +2.623269% |\n| 864 | +0.753545% |\n| 1008 | -0.046267% |\n| 1152 | +1.102996% |\n| 1439 | +0.389671% |\n\n第二个冻结候选 `load1000000_all_exclude_M3` 得分几乎相同，保留作复核；推荐仍按DEV冻结顺序使用第一个，不因为确认折分数重新调权。\n\n## 下载后先看与运行\n\n先看 `delivery_summary.json`、`runs/confirmation.json`、`runs/independent_audit.json` 和 `runs/replay_audit.json`。正式格式文件是 `runs/final/load1000000_all_exclude_M6/candidate_official.csv`，**289行×218列，timestamp第一列+217个Cell列**，SHA256 `183e5d1762fd34e535730a6d5ee6e5b2321cb9ed01497fec30e6a8b3a4dfd547`。原 `candidate.csv` 仅含217个数值列，是辅助文件，**不是官方模板格式**。\n\n下载最新资源包后，在 `competition` 目录（本目录的上级）用CPU重放；若在GitHub仓库根目录运行，脚本",
+    "scripts": [
+      "audit.py",
+      "build_replay_manifest.py",
+      "export_official.py",
+      "finish.py",
+      "gate.py",
+      "predict_frozen.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "foundation_granite_20261018",
+    "summary": "# IBM Granite PatchTST-FM-r2\n\n官方来源：[模型卡](https://huggingface.co/ibm-granite/granite-timeseries-patchtst-fm-r2)、[代码](https://github.com/ibm-granite/granite-tsfm)、[论文](https://arxiv.org/abs/2602.06909)。固定revision与两文件SHA256在protocol.json。384,600,192参数，Conformer/重叠patch，直接使用官方ForPrediction；FP32权重与官方BF16 autocast，未改预训练权重。\n\nraw/asinh × 上下文288/576/最多1152 × q=.3/.4/.5，共18专家。输入为217条独立单变量序列，batch4；缩放只拟合当前历史。18次DEV完整预测完成，最佳 raw_uni_c1152 q.4 比最新融合平均误差高9.734397%。跨家族联合权重仅为约1e-17数值误差，没有有效贡献；为严格逐项重建仍保留这些极小权重对应的预测。\n\n## 运行\n\n从competition目录，使用独立Python3.12环境。已验证torch2.11.0+cu128、granite-tsfm0.3.10、transformers4.57.6、huggingface-hub0.36.0、numpy2.5.4、pandas3.0.6、scipy1.18.1；datasets4.2.0、scikit-learn1.7.2、joblib1.5.2。版本详见environment.json和requirements.lock.txt。服务器共享挂载拒绝复制joblib的一个测试fixture，因此把完整joblib安装在服务器/root/.cache独立目录并通过.pth正常导入；算法及包源码未修改。新主机通常不需此路径安排。\n\n```bash\npython foundation_granite_20261018/download_public.py foundation_granite_20261018/checkpoint\npython foundation_granite_20261018/run.py dev\n```\n\nprotocol已固定，请勿再次register。预训练权重约1.54GB，GitHub只分享下载脚本与哈希；复算报告用history中的预测即可。其他历史区间仅在joint冻结后生成，不能根据它们倒调本轮参数。\n",
+    "scripts": [
+      "download_public.py",
+      "run.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "foundation_groups_20261020",
+    "summary": "# 基于历史形状的小区分组：未通过开发筛选\n\nToto 的 `series_ids` 决定哪些序列能相互进行变量注意力。本实验只修改这个分组，不改变预训练权重，也不使用预测起点之后的小区真值。\n\n取预测前 576 点，对每个小区的 `log1p` 序列去均值并作 L2 归一化，再用 Ward 聚类分成 4 或 16 组。相同组大小的随机分组、全部联合和每小区单独成组作为控制。没有地理信息，因此这些组不是地理邻接图。\n\n候选修正公式为：\n\n```text\np = g + alpha * clip(g/(g+1e6) * (分组Toto - 联合Toto), -0.5*g, 0.5*g) + calibration*g\n```\n\n`g` 是本轮固定融合基准；alpha 限制在 [0, 0.6]，calibration 在 [-0.005, 0.005]。全部选择仅使用 720、864、1008 三个开发起点。\n\n36 次拟合结束后，Ward 主方案未通过保留门槛，`runs/frozen.json` 为空。随机分组控制反而有小幅收益，由此提出后续假设，另登记在 `../foundation_subspace_20261020/`。不能把控制结果描述为 Ward 聚类有效。\n\n`native.py` 生成原生分位数；`fit.py` 完成有限开发搜索；`../innovation_round_20261020/audit_interventions.py` 独立重算全部预测和指标。已验证未来替换、截断输入、组编号改名、其他组输入干预和权重重载：被检查预测均逐位一致。环境和权重版本见 `environment_gpu.json`、`protocol.json`。\n\n运行路径为工程根目录；原生推理需要按 `../fusion_recovery_20261020/README.md` 恢复 Toto 和 CUDA 环境。已有输出不会被覆盖，复现实验应使用独立工程副本。\n\n```bash\npython foundation_groups_20261020/native.py\npython foundation_groups_20261020/fit.py\n```\n\n参考：[Toto 官方实现](https://github.com/DataDog/toto)。本实验是对已有注意力分组接口的任务适配，不是新的基础模型。\n",
+    "scripts": [
+      "common.py",
+      "fit.py",
+      "native.py",
+      "register.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "foundation_moirai_20261018",
+    "summary": "# Moirai-2.0：固定版本的开发折实验\n\n本轮没有产生可保留的单家族升级，当前方案仍是 `accuracy_seed_next/runs/objective_blend/equal_average`。18 个专家在固定有界融合中均取零权重（最大浮点权重 5.55e-17）。最好的独立专家 `asinh_cfull_q40` 的五指标平均相对误差比当前高 31.3093%。仅全局校准带来 0.040449% 平均收益，但只改善两项，未满足用户至少四项要求，因此 `runs/frozen.json` 的候选列表为空。\n\n这是反复曝光的历史开发折研究，不是盲测；没有读取本轮确认折预测/评分，没有生成失败候选的正式 CSV。全部专家仍交给主流程做另行登记的跨模型联合实验；单家族零权重不能直接证明跨家族组合无用。\n\n先看 `delivery_summary.json`、`runs/experts_development.json`（每个单专家五指标及54个预测哈希）、`runs/screen.json`（含失败的全部38拟合）和 `runs/independent_audit.json`。全部开发折预测为 `runs/experts/{raw|asinh}_c{288|576|full}_q{30|40|50}/{720|864|1008}.npy`。`runs/native` 另保留官方输出的九个分位数；本轮只允许使用预登记的0.3/0.4/0.5，不根据额外分位数追加选择。\n\n模型来自 [Salesforce 官方 uni2ts](https://github.com/SalesforceAIResearch/uni2ts) 和 [Moirai-2.0-R-small 权重](https://huggingface.co/Salesforce/moirai-2.0-R-small)。`source_lock.json` 锁定 Git/HuggingFace commit、源码压缩包与两个权重文件 SHA256；权重共11,387,208参数、45,557,824字节。官方模型源码未修改，也未微调。官方代码直接预测64步，再按原生递归分位数算法扩展到289步。\n\n217个小区作为独立单变量序列批量推理。输入只使用起点前数据。raw保留原量纲；asinh的每小区尺度是**完整可见前缀**的算术均值，即使模型只读取最近288/576点；变换后取指定上下文，输出sinh逆变换再裁非负。原生分位数不排序、不插值。第一个输出对应起点，第289个对应起点+288，包含非整点起点的索引检查。\n\n矩阵固定为 raw/asinh × context288/576/full × q0.3/0.4/0.5，共18专家。每个专家分别做mean和weakest两目标，加两个匹配校准对",
+    "scripts": [
+      "audit_dev.py",
+      "bootstrap_env.py",
+      "environment_audit.py",
+      "finish_moirai.py",
+      "moirai_meta.py",
+      "moirai_run.py",
+      "prepare_sources.py",
+      "remote_session.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "foundation_multivariate_20261018",
+    "summary": "# TiRex-2 固定版本零样本实验\n\n[官方代码](https://github.com/NX-AI/tirex-2)、[论文](https://arxiv.org/abs/2607.01204)、[权重](https://huggingface.co/NX-AI/TiRex-2)。源码commit、权重revision与SHA256分别见source_receipt.json、checkpoint_manifest.json，禁止用动态main替代冻结版本。82.5M预训练xLSTM，属于外部模型融合分支，不是我们从随机权重训练的LSTM。\n\n10个输入配置 × 3个分位数 =30专家。raw/asinh、单变量/217变量联合、288/576上下文，联合576还测试已知时钟协变量。DEV最佳单专家 asinh_joint_c576_clock1 q.4 比当前融合平均误差高16.225975%。62个固定单家融合拟合未产生合格模型；另行登记的跨家族融合仍给其零权重。\n\n## 运行与兼容说明\n\n独立Python3.12、torch2.14.1+cu130；安装固定commit 55f72c0c6094d2dca71e436bd73a071ab9f96886 的官方源码（PyPI同版本曾缺少当前safetensors接口），实际依赖记录在checkpoint_manifest.json。服务器缺少可编译融合sLSTM内核的完整C++20工具链，使用官方FlashRNN vanilla PyTorch backend在CUDA运行；未改权重。该后端已在评分前固定于protocol.json，不代表论文的最优速度。\n\n```bash\npython foundation_multivariate_20261018/download_public.py foundation_multivariate_20261018/checkpoint\npython foundation_multivariate_20261018/safe_run.py dev\n```\n\n从competition目录运行。请使用safe_run.py，已冻结select会在写文件前拒绝覆盖。报告/metadata按源码、协议、权重、预测哈希验证。历史修订快照保留；不要重新运行register或record_local_checkpoint.py覆盖已共享的冻结清单。复算无需下载预训练权重。\n",
+    "scripts": [
+      "download_public.py",
+      "record_local_checkpoint.py",
+      "run.py",
+      "safe_run.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "foundation_scale_next",
+    "summary": "# 基础模型输入变换：五指标候选\n\n保留 `asinh_c288_q35_mean`：六个历史区间相对本轮固定 quantile15 基准的五项平均误差下降 **0.454887%**，五指标均值全部改善，**5/6** 区间平均改善。相对上一轮四指标备选 `q45_three_seed_equal_average` 再改善 **0.316976%**，也是五指标均值全部改善、5/6区间平均改善。\n\n| 参照为本轮固定基准 | MAE | RMSE | MAPE | M3 | M6 |\n|---|---:|---:|---:|---:|---:|\n| 误差下降 | 0.112792% | 0.405817% | 0.514650% | 0.099054% | 1.142124% |\n\n六折平均改善不表示每一折、每一指标都改善；最大单项退步0.754620%，最差区间平均退步0.075965%。另存 `asinh_c288_q35_weakest`：平均改善0.252366%，五项均值都改善，但相对上一轮四指标备选的M6退步，不把不同参照混为一谈。\n\n## 实验设计\n\n输入原值、log1p、asinh三种尺度；历史长度288/2048；输出35/45/55%分位数；组合目标为平均误差或最弱指标，共36组。仅在DEV三个起点拟合有界组合、冻结两个候选，再读取另外三个起点。无确认后调参，全部失败配置在`runs/screen.json`。\n\n胜出专家用各小区可见历史均值 `s` 缩放：`z = asinh(y / s)`，读取最近288点，预测35%分位数后以 `y_hat = sinh(z_hat) * s` 还原。35%是分位数水平，不是置信度。变换既压缩极大流量，又保留低流量附近的近似线性关系；是否有用由本次实验决定，不能从数学形式保证。\n\n专家与当前融合通过5个预测负载平滑权重组合；权重[0,0.4]，额外校准±2%，专家与基准之间的对数差截在±log(1.5)。分组使用预测负载，不使用未来真值。未来协变量仅日内时钟。Chronos本身还有内部标准化，此处是额外的可逆变换实验。\n\n这属于预训练融合路线，不能称为纯LSTM。纯LSTM仍见`../lstm_accuracy_next/`，其训练不接触这些预测。\n\n## 复现\n\n服务器目录：`/ai/aiaiai/aie1903-next-20261013/foundation_scale_next`。GPU依赖环境隔离于`.venv`；基础PyTorch环境在父目录`.venv`。权重不复制进结果包，放在`checkpoint`，由公开固定revision下载并检查SHA256。\n\n```bash\n# 在父项目目录执行。准备隔离依赖，复用父环境的PyTorch。\n.venv/bin/python founda",
+    "scripts": [
+      "bootstrap_remote.py",
+      "download_checkpoint.py",
+      "pack_results.py",
+      "record_checkpoint.py",
+      "replay.py",
+      "scale.py",
+      "unpack_results.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "foundation_smoothclock_20261018",
+    "summary": "# 保持 5 分钟时钟的平滑输入：提案与开发残差诊断\n\n**目前只有 CPU 诊断与方案，不存在新模型成绩。** 没有启动 GPU、下载模型、拟合候选或读取新确认区间。新参照为 `temporal_round_20261018/runs/joint_final/distribution_balanced_exclude_none`；旧 gate 仅供背景比较。固定目标仍为 `accuracy_seed_next/runs/objective_blend/equal_average`。\n\n上轮粗尺度 Toto 在开发区间只有 1–10 个历史 patch，原频率模型有 22–31 个。它同时改变了频率、上下文长度和流量分布，不能断言失败仅由 patch 数少造成。这里提出一个可区分这些因素的有限实验：只把历史局部变化平滑，每 5 分钟依旧保留一个点，再让同一固定 Toto 预测平滑后的未来序列。\n\n开发诊断对残差先去掉每小区平均偏差，再做 3/6/12 点因果滑动平均，仍保留约 77.73%/65.85%/54.56% 的能量；同小区随机打乱对照仅保留 32.91%/16.42%/8.19%。这说明残差存在慢变化结构，**不证明它能被预测或带来相应收益**。该比值也不是正交分解的“可解释比例”。可见历史的快速增量显著被平滑，但有用突变也可能丢失。\n\n建议只做 4 个输入：raw MA3/MA6/MA12，加严格同长度 raw MA1 控制。所有输入统一使用 `floor((origin-11)/32)*32` 个时刻，不降采样、不填未来值。在 864 起点，四者都用 832 点；不能让控制额外多看一段历史。\n\n未来参考值对“可见历史尾部 + 当前 289 点预测”施加同一因果平均。新模型预测与该参考值形成有界比例校正，系数仅在开发区间拟合。第 1 点使用已知历史尾部，第 289 点使用已有预测末段；不需要任何未来实际流量，也不做容易放大噪声的反卷积。重叠滑动窗口的校正不保证严格协调一致性。\n\n完整候选提案见 `proposal.json`：4 输入 × 6 个保护指标子集 × 2 个固定目标，加匹配校准控制，共建议 60 次有限拟合。这个矩阵尚待父任务确定并正式登记；不会因为看到确认结果追加窗口或调权重。\n\n`diagnostic_protocol.json` 已先登记，再执行 `diagnostics.py`。12 个开发输入的未来替换、截断前缀、显式窗口、零校正恒等、非负界与首末步映射全部通过。复算仅诊断可以在独立副本运行：\n\n```bash\npython foundation_smoothclock_20261018/diagnostics.py register\npython foundation_smoothclock_20261018/diagno",
+    "scripts": [
+      "audit.py",
+      "cpu_checks.py",
+      "diagnostics.py",
+      "fit.py",
+      "register.py",
+      "run_smooth.py",
+      "smoothclock.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "foundation_subspace_20261020",
+    "summary": "# 随机小区分组的固定多种子平均\n\n这是 Ward 分组实验结束后登记的新假设：随机限制小区间的注意力交互，再对不同分组的预测取平均，可能降低短历史下不稳定的跨小区依赖。不是先挑一个效果好的随机种子。\n\n两个固定家族：\n\n- `matched_mean`：保留历史 Ward 四组的大小，随机打乱成员；\n- `balanced_mean`：使用 55/54/54/54 的四组，再随机打乱成员。\n\n两者均固定种子 42、1903、2026，三份预测等权平均。仅使用预测前 576 点产生分组；Toto 权重冻结，推理采用 FP32、确定性的 MATH SDPA。取非负中位数预测，与同设置的联合预测相减，再以有界残差加入原融合模型。\n\n```text\nq = mean(Toto(group_seed42), Toto(group_seed1903), Toto(group_seed2026))\nd = clip(g/(g+1e6) * (q - Toto(joint)), -0.5*g, 0.5*g)\np = g + alpha*d + calibration*g\n```\n\n18 次开发拟合后冻结两个候选及其顺序，见 `runs/frozen.json`。全局确认授权和源码绑定见 `../innovation_round_20261020/global_frozen.json`。确认阶段不重新优化参数。\n\n文件：\n\n- `protocol.json` / `source_registration.json`：数据、权重、源码及搜索范围；\n- `native.py` / `confirm_native.py`：开发与确认的原生推理及未来替换、组隔离、重载检查；\n- `fit.py` / `confirm.py`：开发拟合和冻结后的确认；\n- `runs/confirmation.json`：若已完成，包含六区间、双基准的最终结果；\n- `../innovation_round_20261020/final_audit.json`：父级独立复算与保留决定。\n\n从工程根目录运行。完整原生推理需要恢复 Toto 环境和固定权重，方法见 `../fusion_recovery_20261020/README.md`；纯 CPU 结果复现以总体交付的 `predict_frozen.py` 为准。脚本拒绝覆盖已有实验预测。\n\n```bash\npython foundation_subspace_20261020/native.py\npython foundation_subspace_20261020/fit.py\n# 仅在完整全局冻结、源码绑定和GPU检查完成后：\npython foundation_subspace_20261020/confirm_native.py\npy",
+    "scripts": [
+      "common.py",
+      "confirm.py",
+      "confirm_native.py",
+      "fit.py",
+      "native.py",
+      "register.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "foundation_sundial_20261018",
+    "summary": "# Sundial 固定采样对照：未产生新候选\n\n本轮完成 4 个输入配置、每个配置 3 个开发起点、每起点 3 个固定随机种子；随后完成 48 个专家融合与 6 个匹配校准对照。**全部新增专家权重和校准系数均精确为 0，DEV 冻结为空，保留已发布方案。未运行 CONF、最终起点或生成比赛 CSV。**\n\n本轮所有历史区间早已多次用于研究且相互重叠。这是明确登记的后续探索，不是独立盲测，不构成隐藏测试集上的效果保证。没有上传或提交比赛预测。\n\n## 先看这些文件\n\n- `delivery_summary.json`：结论、8 个原生专家和逐种子诊断、算力记录。\n- `runs/development.json`：完整 54 次拟合，包括全部失败和匹配校准对照。\n- `runs/frozen.json`：空选择列表；`runs/independent_audit.json`：独立聚合、指标及公式重算。\n- `protocol.json`、`source_registration.json`：有限矩阵、数据及源码绑定。\n- `runs/model_verification.json`：未来数据修改、权重重载及第 289 步检查。\n- `median_compat_amendment.json`、`archives/pre_median_compat/`：评分前兼容修订及原失败记录。\n\n## 方法和结果\n\n官方 Sundial 128M 是从分布中采样未来轨迹的开源预测模型。本轮仅做零样本推理，不微调；每个小区独立输入最近 288 或 576 点，分别使用 raw / log1p，共 4 个固定配置。\n\n随机种子固定为 42、1903、2026，每种子 128 条轨迹，总共 384 条。raw 在每条轨迹上执行 `max(x,0)`；log1p 先以 float64 执行 `expm1`，遇到溢出即失败，再执行 `max(x,0)`。没有按标签选择的上限裁剪。先合并全部种子，再计算原流量空间的 mean 或 NumPy median；384 为偶数，median 使用中间两条的平均，不能与 torch 的 lower-middle median 混用，也不能平均三个种子的中位数。\n\n开发起点为 720、864、1008。下表为原生点预测相对已发布 Toto 融合方案的五指标平均相对误差**增加**，越小越好；这些原生预测没有校准或融合。\n\n| 输入 | 均值点预测 | 中位数点预测 |\n|---|---:|---:|\n| raw，288 点 | 86.0042% | 75.6888% |\n| log1p，288 点 | 66.1192% | 59.3146% |\n| raw，576 点 | 51.1026% | 41.8073% |\n| log1p，576 点",
+    "scripts": [
+      "amend_median_compat.py",
+      "audit_sundial.py",
+      "bootstrap_runtime.py",
+      "build_audit_source.py",
+      "build_fit_source.py",
+      "cpu_checks.py",
+      "deterministic_median.py",
+      "download_public.py",
+      "fit_sundial.py",
+      "install_support.py",
+      "make_manifest.py",
+      "package_results.py",
+      "register.py",
+      "register_sources.py",
+      "run_sundial.py",
+      "seed_sensitivity.py",
+      "summarize.py",
+      "unpack_results.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "foundation_t0_20261018",
+    "summary": "# t0-gamma 有限对照：未找到合格升级\n\n本轮按预登记的 **4 个输入配置、24 个融合拟合、6 个校准对照**完成。开发冻结为空，未运行确认区间、最终起点或创建新候选 CSV，当前已发布模型不变。\n\n所有历史窗口此前已经反复查看，且有重叠。本轮属于后续探索，不是盲测；没有根据本轮确认结果改配方，因为没有进入确认阶段。\n\n## 结论与比较口径\n\n直接主参考是已发布的 `foundation_gate_20261018/runs/final/load1000000_all_exclude_M6`；同时约束原目标 `accuracy_seed_next/runs/objective_blend/equal_average`，不能只胜过较弱的原目标就升级。\n\n24 个融合候选中，23 个新增专家权重回到零。唯一非零候选 `raw_uni_c576_calendar0_exclude_M6` 权重 `0.005784107917`、校准 `-0.000290879152`，开发五误差平均仅降低 **0.000862935%**。只有 RMSE（+0.016013%）和 M3（+0.007013%）改善；MAE、MAPE落在浮点平局，M6退步 0.018711%。不满足至少四项实际改善，故未冻结。\n\n下面是原生 t0 中位预测相对已发布融合的开发指标变化，正数为误差下降，负数为退步。这是失败解释，未据此增加配置或选择新分位数：\n\n| 固定输入 | MAE | RMSE | MAPE | M3 | M6 |\n|---|---:|---:|---:|---:|---:|\n| raw_uni_c576_calendar0 | -4.3452% | +0.4775% | -74.9005% | -5.9871% | -5.3960% |\n| raw_uni_c576_calendar1 | -2.8937% | -4.2732% | -64.3684% | -7.4198% | -4.0280% |\n| raw_joint_c576_calendar0 | -5.4476% | -3.7217% | -61.4460% | -7.5743% | -5.7583% |\n| raw_joint_c576_calendar1 | -5.3819% | -3.4811% | -60.1708% | -7.3195% | -5.9139% |\n\n本题 MAPE 明显不利，加入有限权重后也无法同时满足四项要求。这个结果只适用于登记的四种设置，不表示模型家族在其他数据或输入下无效。\n\n## 固定模型与因果输入\n\n- 官方模型：[`theforecastingcompany/t0-gamma`](https://huggingface.co/theforecastingcompan",
+    "scripts": [
+      "amend_determinism.py",
+      "audit_t0.py",
+      "bootstrap_runtime.py",
+      "build_fit_source.py",
+      "check_mutation.py",
+      "correct_analysis_syntax.py",
+      "cpu_checks.py",
+      "diagnose_numerics.py",
+      "download_public.py",
+      "finish_delivery.py",
+      "fit_t0.py",
+      "fit_t0_fixed.py",
+      "register.py",
+      "register_sources.py",
+      "research_metadata.py",
+      "run_t0.py",
+      "unpack_transfer.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "foundation_tabicl_20261018",
+    "summary": "# TabICLv2 时间特征回归与匹配树模型对照\n\n本目录研究一个尚未用于本项目的模型家族：把每个小区的已知时间戳及历史周期特征组成表格，让 TabICLv2 从历史样本预测未来 289 点。模型权重来自官方公开预训练模型；这属于外部模型融合路线，不属于从零训练的 LSTM。\n\n当前状态以 `runs/delivery_summary.json` 为准；文件尚未生成表示实验尚未完成。不能把已发布底座相对旧目标的已有收益当成本轮新模型收益。所有历史窗口均多次曝光且互相重叠，本轮是预先限定规模的历史探索，不是独立盲测。\n\n## 先读什么\n\n- `protocol.json`：评分前登记的输入、权重、54 组有限拟合与保留规则。\n- `runs/delivery_summary.json`：完成后的结果与是否允许升级；空冻结则不会生成确认区间预测。\n- `runs/development.json`、`runs/frozen.json`：所有成功和失败拟合、固定候选顺序。\n- `runs/confirmation.json`：仅开发阶段存在合格候选时生成。\n- `runs/independent_audit.json`：独立公式重算、输入绑定及最终保留规则审计。\n- `runs/cpu_smoke.json`、`runs/gpu_smoke.json`：合成数据接口、未来突变和重新加载检查，不包含比赛准确率。\n\n## 设计与边界\n\n固定四种输入：最近 576 点或全部可见前缀，各使用原始流量或 `log1p`；只取模型的中位数点预测。特征使用官方默认 `IndexEncoder + DatetimeEncoder + AutoPeriodicEncoder`。FFT 候选周期仅从历史目标中提取；未来 289 行目标强制为空，仅时间戳可知，不包含其他小区未来真值。\n\n同时运行相同四种特征矩阵的 LightGBM-L1 对照，用来区分收益来自表格基础模型还是时间特征。两类均可成为候选；若只有树模型获胜，只能归因于该回归方案，不能声称 TabICL 有贡献。没有对预训练模型进行微调。\n\n各专家使用固定的两参数融合：`p=(1+cal)*g+w*g/(g+1e6)*(q-g)`。其中 `g` 是已发布预测，`q` 是本轮专家，`w∈[0,0.6]`，`cal∈[-0.005,0.005]`。每个专家拟合全部五项或五种四项保护子集，共 48 组，加 6 组仅校准对照。保护指标开发均值至少改善 0.01%；逐折单指标对两套参考均不得恶化超过 2%，比值数值容差为 `1e-8`。\n\n开发起点为 720、864、1008；确认起点为 576、1152、1439。开发阶段最多冻结两个候选，优先五项实际改善；确认后按冻结顺序保留首个合格候选，不按确认分数重新排序。升级要求对两套参考",
+    "scripts": [
+      "audit_tabicl.py",
+      "bootstrap_environment.py",
+      "build_fit.py",
+      "download_public.py",
+      "environment_audit.py",
+      "finalize_delivery.py",
+      "fit_tabicl.py",
+      "gpu_smoke.py",
+      "prepare_proposal.py",
+      "register.py",
+      "repair_environment.py",
+      "restore_runtime_wheel.py",
+      "run_tabicl.py",
+      "summarize.py",
+      "support.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "foundation_temporal_20261018",
+    "summary": "# 独立粗时间尺度 Toto：单方向开发筛选失败\n\n7 个配置、21 份开发预测和 54 次有限拟合已经完成，**单方向没有合格候选，冻结列表为空**。所有专家/校准系数均回到 0，预测等于旧默认，不产生新收益。旧目录、旧默认候选均不修改；本分支不自行做确认评分或最终 CSV。\n\n粗尺度方向的主要冲突是 MAPE：以 raw 30 分钟为例，零混合强度附近 MAE/RMSE/M3/M6 的方向更好，但 MAPE 损害超过其余收益。常数块上采样诊断也弱于发布版本；该诊断前 288 点来自粗预测，末点仍沿用发布值，**不是原生完整 289 点模型单独成绩**。不能把潜在组合互补解释为 Toto 单体更准确。全部失败与匹配控制保存在 `runs/development.json`，独立审计通过 21 份原生预测、54 次拟合/资格和空冻结。`diagnostics_development.json` 与 `development_summary.json` 保留逐指标方向诊断。\n\n主线程另行预先登记了分布形状与这些固定粗尺度专家的联合研究。`runtime_joint.py` 在其全局冻结授权后，已补齐 6 配置 × 4 起点共 24 份原生缓存；它不改变本分支空冻结、不拟合权重、不读取确认评分。补充来源用独立 `joint_runtime_registration.json` 和 `runs/joint_provenance` 绑定。补充推理的未来替换、重复及重载误差均为 0；本地 `audit_joint_caches.py` 也复算了输入哈希、逆变换和来源链。联合候选的成绩与保留决定以主线程 `temporal_round_20261018` 报告为准。\n\n当前参照是 `foundation_gate_20261018/runs/final/load1000000_all_exclude_M6`，固定目标是 `accuracy_seed_next/runs/objective_blend/equal_average`。当前默认相对固定目标的六折平均相对误差降低约 **0.870623%**，这不是本轮新收益。所有历史窗口早已反复使用且重叠，后续开发与确认也不属于独立盲测。\n\n## 假设与查重\n\n主线程仅开发集诊断发现，15/30/60 分钟块均值误差分别占总平方误差约 83.68%/74.01%/65.16%。这说明慢变化水平值得检查，并不说明实际模型能够取得相同改善。用未来真块均值替换的 oracle 仅为问题诊断；一小时硬比例校正甚至损害 MAPE，因此本实验不用硬性协调。\n\n已审阅旧路线：`fusion_online_next` 的成熟残差平滑、`fusion_regime_next` 的状态门控、`fusion_mean_next` 的带符号混合、`",
+    "scripts": [
+      "audit.py",
+      "audit_joint_caches.py",
+      "cpu_checks.py",
+      "finish.py",
+      "fit.py",
+      "register.py",
+      "runtime.py",
+      "runtime_joint.py",
+      "summarize_development.py",
+      "temporal.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "foundation_timemoe_20261018",
+    "summary": "# Time-MoE 固定专家对照：空冻结，保留已发布方案\n\n本轮检验一个尚未在本项目试过的预测模型家族能否提供互补误差。50M/200M 两种官方型号 × 历史长度 288/576 × raw/log1p，共 8 个固定专家，在 3 个开发起点生成 24 份预测。48 个融合拟合和 6 个匹配校准对照全部完成，**所有新增权重与校准系数精确为 0，没有合格候选**。未运行本轮 CONF、最终起点或生成候选 CSV，默认方案保持不变。\n\n所有历史区间以前已多次曝光且有重叠；这是后续探索，不是独立盲测。本目录没有执行 GitHub 发布或比赛提交。\n\n## 结果与失败原因\n\n下表是原生 Time-MoE 点预测相对已发布方案的五指标平均相对误差**增加**；越小越好。\n\n| 官方型号 | 输入 | 288 点历史 | 576 点历史 |\n|---|---|---:|---:|\n| 50M | raw | 102.7032% | 88.4100% |\n| 50M | log1p | 65.9338% | 49.5869% |\n| 200M | raw | 98.0944% | 78.0753% |\n| 200M | log1p | 65.4117% | 44.8981% |\n\n最接近的 `200M_log1p_c576`，MAE、RMSE、MAPE、M3、M6 分别增加 **32.7314%、12.7360%、109.6253%、42.1491%、27.2487%**。较长历史、log1p 和较大型号降低了本轮整体差距，但不足以改善现有方案；百分比误差尤其大。8 个原生专家的五项均值均未获胜，有限融合也没有找到满足四项改善的方向。结果不能证明该模型在所有数据或所有融合设计上都无效，也不能单凭本实验将差距归因于某一个架构原因。\n\n54 次 SLSQP 均成功退出，新增权重均为 0；不存在可报告的“最佳非零候选”。开发报告中相对原目标的约 1.11018% 改善，是已发布方案本身的开发期成绩，**不是 Time-MoE 新增收益**。本轮新增收益为 0，现有发布版六折相对原目标约改善 0.870623% 的结论未改变。\n\n## 有限协议\n\n- DEV 为 720、864、1008；仅非空冻结才允许一次 CONF 576、1152、1439 和最终 1728。本轮在 DEV 空冻结后停止。\n- 固定锚点 `g`：`foundation_gate_20261018/runs/final/load1000000_all_exclude_M6`；原目标参考：`accuracy_seed_next/runs/objective_blend/equal_average`。\n- 只使用每个小区在起点以前最近 288/576 点；无未来真值、跨小区未来值或日历协变量，不微调。\n- ",
+    "scripts": [
+      "amend_layout.py",
+      "audit_timemoe.py",
+      "build_analysis.py",
+      "cpu_checks.py",
+      "download_public.py",
+      "fit_timemoe.py",
+      "make_manifest.py",
+      "package_results.py",
+      "register.py",
+      "register_sources.py",
+      "remote_session.py",
+      "research_sources.py",
+      "run_timemoe.py",
+      "summarize.py",
+      "unpack_results.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "foundation_toto_20261018",
+    "summary": "# Toto-2 1B：不同预测来源的互补实验\n\n官方来源：[代码](https://github.com/DataDog/toto)、[论文](https://arxiv.org/abs/2605.20119)、[权重](https://huggingface.co/Datadog/Toto-2.0-1B)。固定 revision、SHA256 和实际版本在 protocol_v2.json / environment_v2.json。1,041,033,024 参数，只做零样本预测，没有比赛数据微调。\n\n12 个输入配置 × 3 个分位数，共36专家；每个DEV完整217×289任务。raw/asinh、单变量/联合、上下文288/576/最多1152。归一化仅用当前可见历史。原 run.py 在最长前缀720处遇到32点patch整除要求；未评分前另建 run_v2.py/protocol_v2.json，从左侧截去最早不足32的点，保留原协议与原缓存，不使用未来补齐。\n\n36次DEV前向共44.388秒，峰值约5.087GiB（不是冷启动或20次标准测速）。DEV最佳单专家 raw_joint_c576 q0.5 比最新融合平均误差高1.089646%，两项更好。它与raw_uni_c576 q0.3进入跨家族联合配方；完整复核见 ../innovation_20261018/README.md，不能用DEV分数宣称最终提升。\n\n## 运行\n\n先按仓库根README准备官方数据。独立Python3.12环境安装受5090支持的PyTorch；本次torch2.14.1+cu130、toto-2==2.0.0、numpy2.5.4、pandas2.3.3、scipy1.18.1，详细冻结列表在requirements.lock.txt。\n\n```bash\npython foundation_toto_20261018/download_public.py foundation_toto_20261018/checkpoint\npython foundation_toto_20261018/run_v2.py dev\n```\n\n请从competition目录运行。protocol_v2已登记，不能重复register。缓存会验证协议与预测SHA；同一环境可重放，重新推理可能存在GPU浮点差异。run_v2不读取CONF，只有跨家族joint/frozen.json先固定后才运行confirm_models.py。报告复算无需下载4.16GB预训练权重，history包已有预测。\n",
+    "scripts": [
+      "download_public.py",
+      "run.py",
+      "run_v2.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "foundation_toto_scale_20261018",
+    "summary": "# Toto 2.5B 固定输入规模对照：DEV 未通过\n\n固定的 18 次拟合没有合格候选。组件替换六组全部选择 alpha=0；独立加入仅一个配方有约 0.007591% 的平均误差收益，但只有三项平均指标改善，达不到至少四项要求。冻结集合为空，未执行 CONF、最终 1728 或额外 20 次测速。已发布默认方案保持不变。\n\n这次只改变 Toto 同系列模型规模：从 1B 换成官方 [Datadog/Toto-2.0-2.5B](https://huggingface.co/Datadog/Toto-2.0-2.5B)。raw_joint_c576、217 小区联合预测、FP32、seed42、289 步、原生中位数及 forecast 参数均与旧 1B 对照一致。没有扫描上下文、变换或分位数，也没有用模型卡榜单代替本题实测。\n\ncheckpoint revision 为 51a2812bbe449437c01b79c0e425ed578f335f5b；9,817,176,960 字节模型 SHA256 为 dc08942b20751ac906167194d4ca4aa06b4367e80aabe5f1d5153b30b874bdb9。598 字节 config SHA256 为 172904c65bb5af77a95e1a81cdd9214f4c9d983651d6dceef1375d3d09f47a36。下载、服务器上传及加载前哈希均核验；预训练权重排除出交付。\n\noriginal target 是 accuracy_seed_next/runs/objective_blend/equal_average；published 是 foundation_gate_20261018/runs/final/load1000000_all_exclude_M6。增量选择要求相对两个参考都至少四项实际均值改善、多数区间改善及整体下降，逐折逐指标退步上限 2%，比值浮点容差统一为 1e-8，published 五项改善优先。\n\n两种固定结构 × 六个保护集合，加六个纯校准对照，共 18 次 CPU 拟合。组件替换将 published 中的 Toto 1B 分量逐渐换成 2.5B，alpha∈[0,1] 且 alpha≤1+cal，等价于非负组合 (1-alpha+cal)*published+alpha*swap_big；独立加入以固定 predicted/(predicted+1000000) 函数加入 2.5B 修正，权重∈[0,0.6]。两者 cal∈[-0.005,0.005]，正则 0.001*coefficient²+0.01*cal²，优化目标为 original target 五指标相对误差均值。完整公式在 protocol.json。\n\nD",
+    "scripts": [
+      "audit_scale.py",
+      "cpu_checks.py",
+      "download_checkpoint.py",
+      "download_public.py",
+      "finish_failure.py",
+      "fit_scale.py",
+      "register.py",
+      "register_sources.py",
+      "run_scale.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "frozen_event_bridge_20261023",
+    "summary": "",
+    "scripts": [
+      "audit.py",
+      "bridge.py",
+      "optimize.py",
+      "preflight.py",
+      "register_protocol.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "fusion_accuracy_next",
+    "summary": "# 新残差专家：历史动态、低秩信息与尺度损失\n\n本轮以 `log_quantile40_l15_n150_joint5` 为当前参考；同时对比更早的强原参考。旧默认候选和旧冻结文件全部保留。当前目录是新的有限实验，不自动上传 GitHub 或提交比赛。\n\n## 为什么重新训练专家\n\n旧树已覆盖 19/35 特征、L1/五指标/对数分位数损失与小树容量；旧融合主要改变它们的组合。本轮训练包含新特征的新树，检验可见历史中的共同误差是否提供互补信息。\n\n1. **动态残差：**最近 1、3、12、24 小时已观测到的预测误差，分别计算小区与全网偏差、波动；加入固定步长衰减和历史同钟点残差。\n2. **低秩共同变化：**仅在历史矩阵拟合秩 2/8 的协方差投影，输出逐小区重构量；不直接使用会随符号、排序变化的 PCA 分量坐标，不假设小区有地理邻接关系。\n3. **不同预测目标：**对数残差 0.35 分位数、几何尺度归一化 L1，以及平滑五指标目标。更大的树配更强正则，而非单纯增加参数。\n\n方法依据为 [动态回归交通预测论文](https://arxiv.org/abs/2301.06650)、[低秩预测作者页面](https://stanford.edu/~boyd/papers/low_rank_forecasting.html) 及其 [官方代码](https://github.com/cvxgrp/low_rank_forecasting_code)。这里借鉴误差结构和低秩思想，**不声称复现论文算法**。树参数与损失依据 [LightGBM 官方文档](https://lightgbm.readthedocs.io/en/latest/Parameters.html)。不需要安装额外框架或新预训练权重。\n\n## 冻结协议\n\n`protocol.json` 预登记 36 个配置：3 组特征 × 3 个目标 × 2 组容量 × 2 个树数检查点。每组容量实际训练 400 树，保存 120/400 树预测。控制组保留旧 35 特征，用于区分收益是否来自新特征。固定 10 参数有界门控分别拟合每个专家，未额外搜索门控结构。\n\nDEV 为 720/864/1008，CONF 为 576/1152/1439。每折训练独立；标签绝对时间小于该折起点。每条训练样本在其自己的历史预测起点重建特征，不能用整折历史统计替代。使用缓存中已可观测的重叠预测对，按同一绝对标签的重复次数倒数加权，防止重复时段被无意放大。\n\n只在 DEV 拟合和选择最多两个候选，然后一次 CONF。优先五项六折平均改善，其次四项；同时看多数区间和单项 2% 退步上限。这些历史窗口重叠且过去多次曝光，**不是独立盲测**，隐藏测试集的泛化结论仍未知。\n\n## 运行\n\n在已有 Python 环境执行（需 ",
+    "scripts": [
+      "accuracy_audit.py",
+      "accuracy_run.py",
+      "build_report.py",
+      "inspect_development.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "fusion_balanced",
+    "summary": "# 五项均衡融合：本轮未找到合格升级\n\n独立智能体在已有预测缓存上测试了 24 个有界融合配置，包含残差树、从零训练的周期 LSTM，以及平滑负载校准。开发折中有配方同时胜过原强基准和上轮折中候选的全部五项指标；冻结后复验，最早区间仍出现 MAE、M3 退步，**三个冻结候选均不满足“每个区间至少四项改善”**，因此不替换旧默认方案。\n\n这里的原强基准是 `fusion_frontier/runs/final_models/{origin}/candidate.npy`。另一个比较对象是上轮四指标折中候选 `fusion_next/runs/tradeoff/seed42/{origin}.npy`。没有改用更弱的旧基准。\n\n## 结果\n\n| 冻结候选 | 六折平均改善：原基准 | 六折平均改善：上轮候选 | 原基准单项最大退步 | 每折五项 | 每折至少四项 |\n|---|---:|---:|---:|---|---|\n| sign3_dual_minimum_p0.001 | 0.48047% | 0.40477% | 0.22091% | 不满足 | 不满足 |\n| sign3_baseline_p0.001 | 0.48996% | 0.41405% | 0.29061% | 不满足 | 不满足 |\n| volatility3_baseline_p0.001 | 0.47401% | 0.39800% | 0.15711% | 不满足 | 不满足 |\n\n平均改善为 `100 × (1 − 五项相对误差比值平均数)`，不是比赛官方综合分。以第一行为例，六折平均 MAE、RMSE、MAPE、M3、M6 分别改善约 0.2083%、0.3070%、0.9102%、0.2202%、0.7567%，但最早区间只有三项胜过原基准、两项胜过上轮候选。不能把五项的六折平均改善说成每一折都改善。\n\n这是有限探索的失败结论，不是证明所有融合方法都不可能满足五项要求。所有六个区间此前已多次曝光并重叠，本轮冻结复验也不是全新的独立盲测。\n\n## 方法与约束\n\n固定开发起点 `720、864、1008`；冻结后仅复验 `576、1152、1439`。首先登记全部 24 个配置：四种结构 × 三个正则强度 × 两种指标约束。\n\n- 结构：3 个预测负载档；5 个平滑负载档；3 档加辅助分支升降方向；3 档加历史波动软门控。\n- 分支：已冻结的 300 棵浅层误差树，以及 144 点输入、600 步更新、seed 42 的周期 LSTM。\n- 双基准约束取每折每指标两基准中较小的误差，优先最大化最弱指标改善幅度；另一组只约束原强基准，同时报告相对上轮候选的真实差距。\n- 每个辅助分支权重限制在 0～0.3，两个分支合计至多 0.6；辅助预测的对数偏离截断为 ±log(1.5)；校",
+    "scripts": [
+      "balanced.py",
+      "handoff.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "fusion_blockgate_20261019",
+    "summary": "# 高流量段的 30 分钟块均值修正：训练前诊断\n\n**门槛未通过，没有拟合，也没有读取确认窗口。默认方案不变。** 只用 CPU 和已有缓存。\n\n假设是：当前默认剩下的慢误差里，有一部分是 30 分钟块均值；已有的 raw 30 分钟 Toto 在高预测流量上指向 RMSE、M3、M6 更好的方向，在低流量上伤害 MAPE。所以只在预测已经较高的点上，把块均值向这份缓存靠。\n\n修正是 `g * (1 + 0.02 * s(g) * (r - 1))`。`r` 是 Toto 块预测除以当前预测的块均值，限制在 0.5 到 1.5。`s(g) = g⁴ / (g⁴ + 1000000⁴)`，30 万附近约 0.008，100 万处为 0.5。第 289 点不改。α 固定为 0.02，没有优化。\n\n开发窗口 720、864、1008，相对当前默认：\n\n| 探针 | 平均误差变化 | 改善的指标 |\n|---|---:|---|\n| 主探针 | +0.0115% | MAE、MAPE、M3 |\n| 同一时间块内打乱小区的块比值 | −0.0003% | MAE、RMSE、M6 |\n| 只保留高流量段的平均水平、去掉块间形状 | 0.000% | MAE、RMSE、M6 |\n\n主探针只有三项改善，而且 RMSE −0.001%、M6 −0.004%。登记条件要求至少四项，并且必须同时有 MAPE 和 RMSE、M3、M6 里的至少两项。旧门控预测上测到的“高流量变好、低流量变差”的分裂，在现在的默认方案上已经没有了。按协议停止。\n\n`protocol.json` 是运行前登记的公式和门槛，`diagnostic.json` 是结果，`blockgate.py` 是代码。\n",
+    "scripts": [
+      "blockgate.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "fusion_blockphase_20261019",
+    "summary": "# 用 30 分钟 Toto 轮廓预测时间位移\n\n**门槛未通过，融合这条备用路线停止，没有拟合。**\n\n这是 `../fusion_blockgate_20261019` 的主探针失败后才登记的。每个小区在 ±6 个 5 分钟步里，找让当前预测的块轮廓最接近缓存 raw 30 分钟 Toto 的整数位移，再和最接近真值的位移比方向。\n\n开发窗口上，两边位移都非零的 438 个小区里，方向一致率是 **52.7%**。把 Toto 的块预测在小区之间打乱后，一致率是 48.9%。登记条件是至少 60%，并且比打乱对照高出至少 10 个百分点。两条都不满足。\n\n`protocol.json` 是运行前登记的门槛，`diagnostic.json` 是结果，`phase.py` 是代码。\n",
+    "scripts": [
+      "phase.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "fusion_context_20261019",
+    "summary": "# Toto 同起点多上下文平均（备用）\n\n**D2 停止，默认方案不变。** 这是 `../fusion_lagged_20261019` 停止后研究备忘录里写好的备用方案。起点不变，上下文分别取 288、416、576 后平均，所以不会少看最新的数据。5090 上 21 次前向。\n\n改动幅度与门控原改动之比的中位数为 0.654，多样性足够。但平均后的 Toto 单独来看五项全部变差，平均差 3.28%，其中 MAPE 差 9.60%、MAE 差 2.30%。短上下文的成员明显更差，平均只会把预测往差的方向拉。按协议停止，不进入融合评估。\n\n`context.py` 包含登记、生成和诊断；`protocol.json`、`runs/members.json`、`runs/diagnostic.json` 是对应记录。\n",
+    "scripts": [
+      "context.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "fusion_frontier",
+    "summary": "# 五指标相对误差再下降 1%：实验记录\n\n已达到登记的历史回测目标：开发三折平均下降 **1.1355%**，冻结后另三折平均下降 **1.3918%**，六折平均下降 **1.2637%**。各折平均均改善；冻结后三折五项指标全部改善。这里比较的是同起点重建的 Chronos-2＋TimesFM＋LoRA＋时刻平滑基线，不是旧日历日 CSV 的官方成绩。\n\n这些日期均已在旧项目中查看，且窗口重叠。分块自助法仅描述当前历史窗口的不确定性，不能消除调参选择偏差；隐藏测试集成绩未知。六折并非每折都下降 1%，最早一折下降 0.8588%。\n\n## 最终方法\n\n原融合预测 F 仍是主体。浅层 LightGBM 从已兑现的历史模型预测误差学习修正，辅助分支是已有的三个随机种子、各 300 次更新的 log-LSTM。两种辅助预测先限制到 `(prediction+1)/(F+1)` 在 `[1/1.5,1.5]` 内，再按 **F 的预测流量**分三档加权。未来真实流量不用于分档。\n\n预测流量阈值为 30 万和 100 万。三个档位的树权重为 `[0.554400, 0.221852, 0.301966]`，LSTM 权重为 `[0.245600, 0.088911, 0.142221]`，原方案权重为剩余部分。完整精度参数见 `runs/frozen.json`。六个权重用开发区间优化，冻结后不再调整。\n\n收益主要来自降低低流量时的相对误差；不能将平均降幅解释成 MAE/RMSE 各下降 1%。开发折允许的小幅退步仍存在。单个 LSTM 种子用于同一冻结配方时，六折平均收益约 1.22%—1.25%，但其中两个种子未在所有开发折满足“三项改善”门槛；最终交付用三个种子的平均。\n\n## 实际试验与复现\n\n试验了正则化谐波校准、历史片段检索、历史预测残差树、直接多步树、N-HiTS 启发的网络、TSMixer 启发的网络、IBM TTM 新预训练分支，以及旧 LSTM 的互补组合。网络改编并非论文完整复现。95 种预测方案进行了 760 次单分支融合评分、1,000 次双分支融合评分，随后测试 4 个六参数分档配方。完整列表保留在 `runs/`，未删除不利结果。\n\n在本目录运行（继续使用项目已有 Python 环境）：\n\n```powershell\npython cpu_models.py\npython tree_refine.py\npython direct_tree.py\npython screen.py\npython combine.py\npython gated.py\npython verify_results.py\npython predict_candidate.py --device cpu --out new_prediction.csv\n```\n",
+    "scripts": [
+      "baseline_extension.py",
+      "combine.py",
+      "common.py",
+      "cpu_models.py",
+      "direct_tree.py",
+      "finish.py",
+      "gated.py",
+      "neural.py",
+      "package_delivery.py",
+      "predict_candidate.py",
+      "prepare.py",
+      "report.py",
+      "run_baselines.py",
+      "screen.py",
+      "sqrt_confirm.py",
+      "tree_refine.py",
+      "ttm.py",
+      "verify_results.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "fusion_huber_decision_20261020",
+    "summary": "# 分位区间自适应 Huber 决策：未改善，空冻结\n\n24 次预登记 CPU 拟合全部结束；主方案、两个匹配机制对照和纯校准都选择零修正。本轮没有升级，未读取或评分新 CONF，未生成最终 CSV，也未使用 GPU。原推荐 `foundation_subspace_20261020/runs/final/matched_mean_exclude_M6` 保持不变。\n\n## 机制与匹配对照\n\n固定同一 Toto 权重、同一上下文、同一随机分组和三个种子，仅改变已保留分组增量的点决策。Huber 中心把小偏差按平方损失处理，大偏差按绝对损失处理，兼顾均值的分布信息与中位数的稳健性。这个思想来自 [Taggart 的点预测研究](https://arxiv.org/abs/2108.12426)，其评分实现可参见 [SciPy 官方 Huber](https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.huber.html) 和 [nci/scores](https://github.com/nci/scores/blob/develop/src/scores/continuous/consistent_impl.py)。本实验是独立任务适配，不是论文完整复现或五指标解析最优解。\n\n9 个原生分位数先非负投影、排序，在 q.1–q.9 间线性插值为 81 个固定概率点，以梯形权重表示中央 80% 分布。没有外推尾部。主方向的 Huber 截断尺度为 max(0.5×IQR,1 流量单位)；所有变量均来自已缓存预测，不读取未来真值。\n\n- 主方向 `local_iqr_huber`：每个小区/预测步使用自身分位区间尺度。\n- 机制控制 `constant_relative_huber`：用该起点四份预测的共同相对 IQR，移除局部尺度适配。\n- 机制控制 `central_mean`：相同中央分布的积分均值，不声称完整预测分布的真实均值。\n- 六个纯校准控制：相同优化器、目标、保护集合与校准正则。\n\n三个方向各配六个保护集合，另加六个纯校准，共 24 个拟合。只有主方向预先允许入选，机制控制用于解释，不能看到结果后提升为主方案。\n\n## 精确替换与数据边界\n\nB 为上版 loadshape 基准，g 为最新 matched 基准。先分别计算原中位数与新中心的分组差分，并分别按原配方限幅，再相减：\n\n```text\nold = clip(B/(B+1e6) × (mean(median_seed) - median_joint), ±0.5B)\nnew = clip(B/(B+1e6) × (mean(center_seed) - center_joint), ±0.5B)\nd = cli",
+    "scripts": [
+      "audit.py",
+      "core.py",
+      "diagnose.py",
+      "fit.py",
+      "fit_fixed.py",
+      "register.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "fusion_innovation_20261018",
+    "summary": "# 2026-10-18：粗尺度独立预测与条件分布实验\n\n本轮唯一基准为 `accuracy_seed_next/runs/objective_blend/equal_average`。没有覆盖旧方案、上传 GitHub 或提交比赛。\n仅使用开发起点720/864/1008进行筛选；这些历史区间早已多次曝光且重叠，不是盲测。\n\n## 结果\n\n|路线|CPU模型|整合拟合|保留候选|\n|---|---:|---:|---|\n|独立粗尺度Ridge|36|26|无|\n|残差条件分布森林|12|18|无|\n\n每项整合使用新专家强度和匹配全局校准两个参数；比较平均目标和最弱指标目标。筛选优先五项均值改善，其次四项，并要求多数开发区间改善、整体改善、单项退步≤2%。\n\n- 粗尺度最高DEV平均变化：+0.040282%，2/5项均值改善，3/3区间平均改善。\n- 条件分布最高DEV平均变化：+0.040449%，2/5项均值改善，3/3区间平均改善。\n\n**两条路线均未通过保留条件，1%目标未达到，继续保留当前方案。** 新专家权重收缩到零；微小收益来自匹配校准，并非新算法贡献。因此停止于DEV，不读取CONF、不训练最终起点、不生成冒充升级的新CSV。\n\n## 机制与数据边界\n\n- 粗尺度：独立学习每小区未来30分钟/1小时/2小时块的算术或几何水平，再保留当前5分钟形状。块边界锚定预测起点，包括1439；前288步整块处理，第289步保持当前值。每个输出头只使用块末点严格早于该折起点的标签。\n- 条件分布：LightGBM随机森林分叶后估计过去C/T残差的分布，258个固定区间保留尾部及一、二阶矩。对照为同分布中位数，新输出最小化五指标的预测风险近似。M3/M6事件和事件概率来自预测分布中的可能值，绝不来自未来实际标签。\n- 所有监督特征均在其历史预测起点重建；重复标签按绝对时刻倒数加权。风险归一化常数来自训练期。新预训练模型不能直接替换该分布锚点，必须另行登记匹配的历史预测。\n- 完美小时总量的10.85%方向诊断使用了未来DEV真值，只说明结构空间，**不是模型成绩、预期收益或已实现提升**。完美全网总量直接按比例上调仍会损害MAPE，因此没有强制网络总量一致。\n\n## 如何复现\n\n从 `数据竞赛` 执行，使用现有numpy/scipy/pandas/lightgbm环境，不需要GPU。\n\n```bash\npython fusion_innovation_20261018/coarse_audit.py\npython fusion_innovation_20261018/distribution_audit.py\n```\n\n依赖版本和来源哈希在 coarse_environment.json、conditional/environment.json 和各协议中",
+    "scripts": [
+      "coarse_audit.py",
+      "coarse_run.py",
+      "diagnose.py",
+      "distribution_audit.py",
+      "distribution_run.py",
+      "finish.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "fusion_lagged_20261019",
+    "summary": "# Toto 起点错位平均：零拟合代入冻结链\n\n**D2 停止，没有进入融合评估，默认方案不变。** 5090 上一共做了 56 次 Toto 前向，其余在 CPU 上完成。\n\n假设是：Toto 按 32 点切块，固定起点时切块边界总落在同一段钟点，中位数里有一部分误差只和这件事有关。用同一个 Toto 从 \\(o-j\\)（\\(j\\in\\{0,4,\\dots,28\\}\\)）出预测，再对同一目标时刻取平均，也许能去掉这部分噪声。平均后的结果按原系数代入门控 → 分布修正 → 分档形状这条冻结链，不做任何拟合。\n\n| 检查 | 结果 |\n|---|---|\n| 冻结链重放 | 用缓存 Toto 代入，七个起点与当前默认的最大差为 0 |\n| D0 可复现 | 重新生成的 lag 0 与缓存的中位相对差 \\(1.0\\times10^{-7}\\)，不逐位相同，统一使用重新生成的版本 |\n| D1 多样性 | 改动幅度与门控原改动之比：J4 为 0.677，J8 为 0.819，远高于 0.08 |\n| D2 Toto 单独 | 平均后反而更差：J4 −0.93%（只有 MAPE 改善），J8 −1.41%（0/5） |\n\n成员之间确实差异很大，但从更早的起点出预测，少看几步最新数据的代价，超过了平均掉切块噪声的收益。按协议不进入融合评估，也不读确认窗口。\n\n`protocol.json` 是登记的门槛和输入哈希，`generate.py` 是 GPU 生成脚本，`lagged.py` 是重放与判门代码，`runs/members.json`、`runs/diagnostic.json` 是成员记录和诊断结果。\n",
+    "scripts": [
+      "generate.py",
+      "lagged.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "fusion_margin_next",
+    "summary": "# 新基准的负载与跨度融合实验\n\n本轮唯一主参考为 `foundation_scale_next/runs/final/asinh_c288_q35_mean`。正数表示误差下降；先逐折算相对误差，再平均。不是官方综合分。所有窗口多次曝光且存在重叠，以下为探索性历史回测，不是独立盲测。\n\n## 冻结结果\n\n|候选|DEV平均|CONF平均|六折平均|五项均值改善数|区间均值改善数|最大单项退步|\n|---|---:|---:|---:|---:|---:|---:|\n|diverse_joint9_minimum_gain_p0.01|+0.369976%|+0.045703%|+0.207839%|5/5|5/6|0.964470%|\n|diverse_joint9_minimum_gain_p0.1|+0.303720%|+0.116512%|+0.210116%|5/5|5/6|0.645471%|\n\n### diverse_joint9_minimum_gain_p0.01\n\n|指标|六折平均改善|\n|---|---:|\n|MAE|+0.267224347%|\n|RMSE|+0.095922929%|\n|MAPE|+0.178320264%|\n|M3|+0.240856401%|\n|M6|+0.256872378%|\n\n|起点|平均改善|改善指标数|\n|---|---:|---:|\n|576|-0.318426%|1/5|\n|720|+0.345498%|5/5|\n|864|+0.578286%|5/5|\n|1008|+0.186144%|4/5|\n|1152|+0.407245%|5/5|\n|1439|+0.048288%|3/5|\n\n相同门控、目标和正则的纯校准对照六折平均改善 -0.002342%；成员组合额外改善 +0.210181 个百分点。\n\n|固定种子替换|平均改善|五项均值改善数|区间改善数|\n|---|---:|---:|---:|\n|42|+0.239003%|5/5|5/6|\n|1903|+0.172911%|5/5|5/6|\n|2026|+0.173694%|5/5|5/6|\n|equal_average|+0.209606%|5/5|5/6|\n\nCSV SHA256：`efb0a26c4c8ad6802263f386eceb372d739f7c6c9ab156ff5c03d2556699c0f2`。\n\n### diverse_joint9_minimum_gain_p0.1\n\n|指标|六折平均改善|\n|---|---:|\n|MAE|+0.305621477%|\n|RMSE|+0.128365371%|\n|MAPE|+0.225608637%|\n|M3|+0.172230309%|\n|M6|+0.218753220%|\n\n|起",
+    "scripts": [
+      "build_report.py",
+      "margin_run.py",
+      "predict_margin.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "fusion_mean_next",
+    "summary": "# 平均指标优先的后续融合：有收益，也有明确代价\n\n当前主对照是已经升级的 quantile15 融合（`log_quantile40_l15_n150_joint5`），不是更早的弱模型。本轮固定 24 配置、冻结 3 个后只复验一次；三个候选都提高相对当前的平均误差表现，但没有一个同时改善相对当前的四项或五项六折均值。应作为单列取舍候选，不能称全面升级。旧默认方案没有改变。\n\n| 冻结配方 | 相对当前平均改善 | 相对强原基准平均改善 | 当前改善区间数 | 当前改善指标均值数 | 相对当前最大单项退步 |\n|---|---:|---:|---:|---:|---:|\n| two_tree_cycle_3_p0.1 | 0.134961% | 0.617764% | 5/6 | 3/5 | 0.471233% |\n| three_tree_cycle_5_p0.0 | 0.435279% | 0.914781% | 6/6 | 2/5 | 0.943399% |\n| three_tree_cycle_3_p0.1 | 0.192404% | 0.674490% | 5/6 | 3/5 | 0.553718% |\n\n## 五项六折均值的具体变化（正数为改善）\n\n| 配方 | 比较对象 | MAE | RMSE | MAPE | M3 | M6 |\n|---|---|---:|---:|---:|---:|---:|\n| two_tree_cycle_3_p0.1 | current | -0.016629% | +0.100529% | +0.162033% | -0.108446% | +0.537316% |\n| two_tree_cycle_3_p0.1 | strong | +0.165911% | +0.340949% | +1.051089% | +0.088063% | +1.442806% |\n| three_tree_cycle_5_p0.0 | current | -0.047236% | -0.083827% | +1.660092% | -0.151607% | +0.798974% |\n| three_tree_cycle_5_p0.0 | strong | +0.135453% | +0.156754% | +2.534943% | +0.044929% | +1.701825% |\n| three_tree_cycle_3_p0.1 | current | -0.023695% | +0.087752% | +0.424560% | -0.128519% | +0.601923% |\n| three_tree_cycle_3_p0.1 | strong | +0.158866% | +0.328164% | +1.31063",
+    "scripts": [
+      "build_handoff.py",
+      "mean_audit.py",
+      "mean_run.py",
+      "reconstruct.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "fusion_next",
+    "summary": "# 本轮优化：四项指标改善与推理加速\n\n保留了一个**折中候选**：周期 LSTM + 原融合 + 减半的负载校准。六个历史区间各有四项改善；六区间五项相对误差平均下降 **0.0740%**，MAPE 最大退步 **0.9175%**。三个随机种子分别改善 0.0740%、0.0706%、0.0598%，均满足每区间四项改善。\n\n最早区间的五项平均误差仍退步 0.0439%，所以不属于“每个区间综合误差都下降”的升级。所有区间已经多次曝光且重叠，不能据此保证隐藏测试收益。旧默认方案保持不变，候选未提交比赛。\n\n## 先看什么\n\n1. `reports/RESULTS.md`：逐区间结果、三种子、失败实验、成本与结论边界。\n2. `output/jupyter-notebook/next-fusion.ipynb`：已从头执行的分析 Notebook；只读结果，不自动训练。\n3. `runs/tradeoff_final/cycle_lstm_guarded_seed42.csv`：新增折中候选，289 行 ×（时间戳 + 217 小区）。\n4. `runs/accelerated_final/candidate.csv`：原方案预测的加速重载版本，只有浮点舍入差异，精度未改善。\n5. `runs/delivery_summary.json`、`reports/selected_metrics.csv`：可供程序读取的结论与五指标表。\n\n## 目录依赖\n\n本轮为增量工程，需要原交付包中的同级 `fusion_frontier/`、`lstm_robust/`、`lstm_scratch/` 和数据/基础模型预测缓存。保持原目录布局。已有团队 GitHub 工程及其 release 附件包含旧依赖；新增增量包解压到这些目录的父目录，让它新增 `fusion_next/`，无需修改旧文件。\n\n```text\n数据竞赛/\n  fusion_next/       # 本轮\n  fusion_frontier/   # 比较基准、旧树、经验证的预测\n  lstm_robust/       # 原三个种子的 LSTM 权重\n  lstm_scratch/      # 公共数据、评分、基础预测缓存\n  forecast/         # 原工程相关代码/资源\n```\n\n服务器本轮目录位于 `/ai/aiaiai/aie1903-next-20261013/fusion_next`，独立 Python 位于父目录 `.venv/bin/python`。环境为 Python 3.12、PyTorch 2.11.0+cu128、RTX 5090。完整 Linux 依赖快照见 `environment.lock.txt`；不要将包含 CUDA Linux 包的快照直接安",
+    "scripts": [
+      "audit_final.py",
+      "build_report.py",
+      "calibration.py",
+      "export_observed.py",
+      "fast_pipeline.py",
+      "finalize.py",
+      "gpu_tree.py",
+      "guard.py",
+      "inference.py",
+      "inspect_results.py",
+      "margin_finalize.py",
+      "margin_runner.py",
+      "margin_search.py",
+      "neural.py",
+      "package_delivery.py",
+      "predict.py",
+      "refit_blend.py",
+      "screen_next.py",
+      "speed.py",
+      "stability_next.py",
+      "support.py",
+      "tradeoff_predict.py",
+      "trees.py",
+      "validate.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "fusion_online_next",
+    "summary": "# 最近误差的在线修正：未采用\n\n本轮独立登记24种前缀修正：最近36/144点指数平滑，分别取全网、逐小区或二者组合；以及上一周期13/37点平滑的季节残差。修正随预测步长衰减，幅度和拟合系数受限。只使用预测起点前已经揭晓的真实值与当时预测缓存，第289步重复可见历史周期，不使用未知标签。\n\n先在720/864/1008三个开发起点拟合并冻结，再一次检查576/1152/1439。23种方案的系数接近零。唯一非零候选 `season_w13_d36` 的系数约0.01758，六折平均相对当前方案仅改善 **0.000745%**，仅3/6区间平均改善，只有MAPE、M6的指标均值改善。因此不满足多数区间要求，不作为候选提交或替换默认。\n\n这说明这些受限的短期误差特征对本数据的289步预测增益很弱，不能据此推断所有在线修正算法无效。\n\n复算见 `../fusion_progress_20261013/audit.py`。`protocol.json` 是预登记，`runs/frozen.json` 是开发冻结，`runs/confirmation.json` 是完整固定检查；`runs/verification.json` 记录前缀扰动和289步检查。源码及输入缓存的SHA256均有记录。本轮0 GPU训练小时，使用CPU拟合。\n\n参考动机：[FORESEE](https://arxiv.org/abs/2602.21757) 与 [Corrected Forecast Combinations](https://arxiv.org/abs/2601.09999)。这里是独立的简化机制实验，并非论文完整复现。\n\n在本目录可运行 `python online.py verify` 检查边界。`register/search/confirm` 属于实验创建入口，已冻结目录不要重复改写；重做实验应复制到新目录登记。\n",
+    "scripts": [
+      "online.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "fusion_phase_20261019",
+    "summary": "# 融合默认方案的峰谷时间诊断\n\n**按登记的停止条件终止，不拟合位移修正。** 只用 CPU，没有新增模型。\n\n对当前默认方案 `temporal_round_20261018/runs/joint_final/distribution_balanced_exclude_none`，在开发窗口 720、864、1008 上做两件事：\n\n1. 每个小区用真值挑出最佳整数位移，范围 ±6 步（±30 分钟）。这一行用了未来标签，只是上限：五项平均误差最多下降 **1.176%**。\n2. 只用起点之前最近两天的同钟点日内轮廓，估计预测曲线的错位方向。在 232 个两边位移都非零的小区里，方向与真值一致的只有 **53.0%**。\n\n登记的停止条件是：真值位移收益低于 0.5%，或方向一致率低于 60%。第二条触发，说明时间错位无法只靠历史可靠预测。这和纯 LSTM 分支的诊断（`../lstm_phase_gate_20261019/`）结论一致。\n\n`protocol.json` 是运行前登记的定义与哈希，`diagnostic.json` 是结果，`phase.py` 是代码。\n",
+    "scripts": [
+      "phase.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "fusion_pit_20261020",
+    "summary": "# 条件 PIT 校准：主方向未通过，保留反证控制\n\n42 个固定 DEV 拟合结束，主方法 `local_median`、`local_mape` 均未满足至少四项均值改善，`runs/frozen.json` 保持空集合。没有读取 CONF 成绩，也没有改变当前默认。\n\n此协议在 RACE 残差均值方向失败后登记，是已查看历史开发数据后的新探索，不是独立盲测。协议当时以恢复时最新默认计算目标；用户随后澄清最终目标为**相对旧固定 objective_equal_average 累计提升 1%**。本轮冻结文件不因此改写；该最新目标由后续单独登记实验处理。\n\n## 不同于此前幅值映射的机制\n\n从同一 c256 Toto 的成熟历史九分位数分布计算真实结果的概率秩 PIT，再映射到当前查询的九分位预测分布。主方法复用固定 60 个历史近邻，但不按残差 MAD 删掉分布尾部。每个预测步分别按 `(历史绝对时间,小区)` 的重复出现次数降权，避免重叠预测窗口重复计算同一事件。\n\n校准样本与固定 99 个均匀概率秩的 prior 各占一半质量；普通中位数与 MAPE 加权中位数使用相同决策实现。只把“校准点预测−同决策的未校准点预测”的小幅变化作用于当前默认，不再次整体加入较弱的 c256 专家。逐样本支持下限固定为 1；有限九分位只覆盖概率 .1～.9，尾部被夹在端点，不能声称完整概率校准或覆盖率保证。\n\n[KReF](https://arxiv.org/abs/2608.06748) 为检索经验分布与 PIT 提供研究动机，本实现不是其复现。[MAPE 研究](https://arxiv.org/abs/1605.02541) 说明逆结果值加权的绝对损失形式；本轮不声称这种点决策对五指标组合具有解析最优保证。\n\n## 结果与取舍\n\n| DEV 固定配方 | 平均误差下降 | 改善项数 | 窗口改善 | 结论 |\n|---|---:|---:|---:|---|\n| local_median_exclude_M3 | 0.0122766% | 3 | 2/3 | 不合格 |\n| global_mape_exclude_RMSE | 0.0213549% | 3 | 3/3 | 诊断控制，不合格 |\n| shuffled_mape_exclude_none | 0.0493901% | 4 | 3/3 | 合格的诊断控制，协议禁止入选 |\n\n主方法最好行的 RMSE 没有实际改善，M3 退步 0.07185%。不能将浮点附近的零误差变化算作第四项改善。\n\n打乱控制的四项收益为 MAE 0.0271821%、MAPE 0.0537568%、M3 0.0452785%、M6 0.1207331%；RMSE 约为零，最坏单折指标退步 0.0798951%。它比相似近邻主",
+    "scripts": [
+      "audit.py",
+      "pit_core.py",
+      "pit_fit.py",
+      "register.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "fusion_pit_bagging_20261020",
+    "summary": "# 随机成熟历史 PIT 分布校准：固定五种子检验\n\n本轮不升级：六区间相对运行时现行方案平均误差降低 **0.026419%**，只有 **3/5** 项平均指标改善；旧固定目标累计降低 **0.960058%**，未达到 1%。4/6 区间整体改善，最坏单项退步 0.146412%。\n\n| 指标 | 相对运行时现行方案改善 | 相对旧固定目标改善 |\n|---|---:|---:|\n| MAE | +0.039851% | +0.777886% |\n| RMSE | +0.026811% | +0.375507% |\n| MAPE | -0.020735% | +1.505924% |\n| M3 | -0.012623% | +1.313858% |\n| M6 | +0.098790% | +0.827112% |\n\n正数表示误差降低。现行参考是 `calibration_loadshape_20261018/runs/final/load_shape_balanced_exclude_MAE`；旧固定目标是 `accuracy_seed_next/runs/objective_blend/equal_average`。不能用旧目标的五项改善掩盖对现行方案只有三项改善。\n\n## 假设与边界\n\n这是看到前一轮近邻 PIT 无效、随机库对照有微小收益后的**后续探索**。所有历史窗口反复曝光且相互重叠，既不称盲测，也不声称已经证明隐藏测试集泛化。\n\n使用同一冻结 Toto 1B 的 context=256、9 个分位数。每个查询从已兑现历史均匀抽取 60 条记录，固定种子 42、1903、2026、7、17；不使用近邻编号、距离或未来真值路由。每个查询步按 `(历史绝对时间, 小区)` 的逆重复次数加权；只允许完整 289 点标签全部早于查询起点。残差概率按日内钟点对齐，289 步使用首步相位。\n\n原生分位数排序并下限投影至 1；PIT 限制在 0.1–0.9，平坦分位数采用 midrank。99 个均匀先验概率与历史校准分布各占一半质量，使用相同的 MAPE 加权中位数决策。该中央分布无法恢复未建模的极端尾部。\n\n两个主方向分别为“先逐种子求点预测，再平均五个点”和“先合并五个库，再求一点”；全库方向只作为匹配控制。共 **18 个结构/保护子集拟合 + 6 个校准控制 = 24 次**，仅在 DEV 720、864、1008 拟合和冻结一个候选。冻结后才运行 CONF 576、1152、1439 和最终 1728，无重新拟合或选择种子。\n\n固定候选 `point_bag_exclude_M3`：\n\n```text\nd = clip(g/(g+1e6) * (five_seed_point - identical_prior_point), -0.5*g,",
+    "scripts": [
+      "audit.py",
+      "audit_confirmation.py",
+      "bag_core.py",
+      "bag_fit.py",
+      "confirm.py",
+      "confirm_native.py",
+      "finish.py",
+      "predict_frozen.py",
+      "register.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "fusion_progress_20261013",
+    "summary": "# 本轮优化与取舍（2026-10-13）\n\n本轮找到额外平均收益，也完成实际推理加速；**没有找到相对本轮开始版本五项均值同时改善的新方案**。当前均衡版本保留，新增候选独立保存，不自动提交比赛。\n\n## 先看结果\n\n“当前”是上一轮保留的 `log_quantile40_l15_n150_joint5`，不能把更早的 `fusion_frontier` 分数冒充当前水平。下表百分数为先逐起点计算五指标相对误差比，再等权平均后的误差下降；负数表示退步。\n\n| 候选 | 相对当前平均下降 | 改善的区间 | 改善的指标均值 | 定位 |\n|---|---:|---:|---:|---|\n| 三种子纯LSTM桥接 | **0.138371%** | **5/6** | **4/5** | 按四项优先偏好保留的备选 |\n| 多分支高平均收益融合 | **0.435279%** | **6/6** | 2/5 | 平均收益更大，存在三项指标代价 |\n| 单种子纯LSTM桥接 | 0.144321% | 5/6 | 3/5 | 开发阶段冻结主候选，作为对照 |\n| 最近误差在线修正 | 0.000745% | 3/6 | 2/5 | 未通过多数区间要求，不采用 |\n\n| 相对当前的指标改善 | MAE | RMSE | MAPE | M3 | M6 |\n|---|---:|---:|---:|---:|---:|\n| 三种子桥接 | +0.002267% | +0.237230% | **−0.171778%** | +0.010828% | +0.613307% |\n| 高平均收益融合 | −0.047236% | −0.083827% | +1.660092% | −0.151607% | +0.798974% |\n\n三种子桥接最差单个区间/指标退步0.422924%，高平均收益候选为0.943399%，均在此前2%护栏内。桥接的MAE/M3收益很小，不应解释为稳定显著优势。该三种子均值来自预登记的敏感性检查，只有新增纯模型更换种子，当前底座固定；没有根据确认结果重新拟合系数，也没有改选开发阶段主候选。\n\n相对更早的强方案 `fusion_frontier`，上述两个候选累计平均改善分别为 **0.621547% / 0.914781%**，五项均值均改善。高平均收益候选的三种子敏感性平均收益为0.43528% / 0.36040% / 0.39093%（相对当前），三者均六个区间平均下降，但都保留指标取舍。\n\n## 为什么继续加大纯 LSTM 没有稳定提升\n\n从零纯模型本轮比较10配置×4检查点。平滑输出头、150步训练胜过更长训练或部分更复杂结构，说明限制输出自由度比增加参数更有帮助。固定seed42比旧纯单模型平均改善0.310%，却只改善3/6区间，收益",
+    "scripts": [
+      "audit.py",
+      "build_notebook.py",
+      "fast_bridge.py",
+      "fast_bundle.py",
+      "package_round.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "fusion_pure_bridge",
+    "summary": "# 新纯 LSTM 与当前方案桥接：保留四项均值改善备选\n\n三种子等权桥接相对当前 quantile15 的六折平均误差下降 **0.138371%**，5/6 个区间平均改善，四项指标的六折均值改善；MAPE 均值退步。相对强原基准平均下降 **0.621547%**，五项六折均值均改善。它是四项备选，不是五项全面升级，当前默认方案保持不变。\n\n## 五项均值\n\n| 指标 | 相对当前 quantile15 改善 | 相对强原基准改善 |\n|---|---:|---:|\n| MAE | +0.002267112% | +0.184899277% |\n| RMSE | +0.237229894% | +0.477513589% |\n| MAPE | -0.171778213% | +0.719922921% |\n| M3 | +0.010827705% | +0.207210646% |\n| M6 | +0.613306927% | +1.518189895% |\n\n相对当前最大单折单指标退步 **0.422924%**，在原 2% 界限内。MAE/M3 均值改善很小，其他随机种子不全都改善这两项，因此不能声称稳健的四项或五项全面胜出。\n\n| 起点 | 相对当前五指标平均改善 | 相对当前改善项数 | 相对强原基准平均改善 |\n|---|---:|---:|---:|\n| 576 | +0.245509327% | 4/5 | +0.547887348% |\n| 720 | +0.239051881% | 5/5 | +0.712915321% |\n| 864 | -0.066238756% | 1/5 | +0.274744354% |\n| 1008 | +0.253090214% | 4/5 | +0.917085042% |\n| 1152 | +0.092491939% | 2/5 | +0.502154817% |\n| 1439 | +0.066319504% | 3/5 | +0.774496712% |\n\n## 与平均优先取舍候选比较\n\n| mean 候选 | 桥接相对它的平均改善 | 桥接改善指标均值数 | 桥接改善区间数 |\n|---|---:|---:|---:|\n| two_tree_cycle_3_p0.1 | +0.002462121% | 4/5 | 4/6 |\n| three_tree_cycle_5_p0.0 | -0.305368460% | 3/5 | 0/6 |\n| three_tree_cycle_3_p0.1 | -0.055348448% | 4/5 | 3/6 |\n\n桥接比最大的平均收益方案整体误差更高，但 MAE/RMSE/M3 更好；它们代表不同取舍，不能据此挑每个小区或区间的赢家再拼接。\n\n## 三种子与独立",
+    "scripts": [
+      "bridge_audit.py",
+      "bridge_confirm.py",
+      "bridge_dev.py",
+      "bridge_predict.py",
+      "build_handoff.py",
+      "prepare_dev_packet.py",
+      "register_bridge.py",
+      "verify_portable_paths.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "fusion_race_20261020",
+    "summary": "# 成熟历史残差检索：本轮未产生升级\n\n本轮固定 48 个开发拟合全部返回 `alpha=0, cal=0`；`runs/frozen.json` 的 `selected=[]`。当前默认保持不变。没有生成确认集查询专家、评分确认集或输出新提交 CSV。\n\n比较基准是 2026-10-20 恢复时的最新默认 `calibration_loadshape_20261018/runs/final/load_shape_balanced_exclude_MAE`，本轮目标是在它上再降 1%。不是相对更弱的早期模型计算提升。\n\n## 机制与边界\n\n从同一个 Toto-2.0-1B、相同 256 点上下文得到历史和查询的 289 点预测。只检索起点 `m=256+64k` 且 `m+289<=query_origin` 的完整已兑现残差，217 个小区均遵守该截止线。历史与预测共同形成标准化描述；选 60 个近邻，再用 MAD 筛除不一致邻居。\n\n主方向将邻居前 288 个残差按已知日内钟点循环对齐，第 289 步复用第 1 步相位；查询历史均值恢复量纲，残差修正限于预测值的 ±50%。最后以两参数有界修正当前默认：`p=g+alpha*clip(q-g,-.5*g,.5*g)+cal*g`。\n\n这是独立借鉴 [RACE-TF](https://arxiv.org/html/2610.00405v1) 的简化机制，没有复现其学习型效用 Gate；未找到原论文公开代码。描述仍按原始相对步长对齐，因此不能声称整套检索具有相位不变性。未来小区真值不参与检索、缩放或路由。\n\n## 固定对照与结果\n\n主方向、仅历史描述、无 MAD、残差打乱、全库平均、未校正 c256、原步长残差对齐，共 7 个方向各 6 组指标保护集合；再加 6 个相同校准控制，总计 48 拟合。只有主方向可进入冻结候选，控制用于解释来源。保护门槛没有额外的 0.01% 收益要求；实际合格的有限有界可行系数不会仅因优化器状态被删除。\n\n| DEV 独立专家 | 五指标平均相对误差变化（负数表示变差） |\n|---|---:|\n| 未校正 c256 | −17.5858% |\n| 联合检索＋钟点对齐＋MAD | −25.1043% |\n| 仅历史检索＋MAD | −24.3112% |\n| 联合检索、不用 MAD | −33.5214% |\n| 残差打乱＋MAD | −26.9200% |\n| 全库残差均值 | −39.2713% |\n| 联合检索、原步长对齐 | −27.7386% |\n\n上述是整个专家替代当前默认的诊断，不能冒充融合结果。主方向在零融合权重处，MAE/RMSE/M6 的方向导数有利，但 MAPE/M3 不利，五指标平均方向导数为 +0.0175548。固定 4/5 项保护的线性切向诊断均没有",
+    "scripts": [
+      "audit.py",
+      "diagnose.py",
+      "fit.py",
+      "native.py",
+      "race_core.py",
+      "register.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "fusion_recovery_20261020",
+    "summary": "# 新服务器恢复记录\n\n2026-10-20，在用户指定的 SSH 端口 30421 恢复原工程；没有修改旧虚拟环境、源码或模型权重。\n\n- 原工程保留，RTX 5090、32 GB 显存。新独立解释器为 Python 3.12.15。\n- 原 10 个缺失文件按历史 SHA256 从服务器恢复，见 `restored_artifacts_verified.json`。其中 7 个是当前默认基准原始 NPY，绝不以重新计算的近似值替代。\n- 安装到工程挂载目录第一次解包失败，错误为 Tcl 编码文件权限拒绝。改为正常安装到 `/root/aie1903-runtime-20261020`，未改旧目录权限。\n- LSTM 合成前向、反向、保存与重载通过，重载最大差 0。\n- Toto 旧路径对照：恢复原 F 连续输入布局、默认 SDPA、逐点非负投影后，217×9×289 输出与原缓存逐位相同，重复最大差 0。之前 C 连续布局与严格 MATH 的差异保留在失败报告中，属于执行路径对照，不能解释成数据错误或预测性能退化。\n- 新 RACE 实验统一采用严格 MATH，为查询和历史库重新生成同一 c256 模型预测，不混用两种执行路径。\n\n运行命令（工程目录 `/ai/aiaiai/aie1903-next-20261013`）：\n\n```sh\nPYTHONPATH=\"$PWD/.venv/lib/python3.12/site-packages\" /root/aie1903-runtime-20261020/cpython-3.12.15-linux-x86_64-gnu/bin/python3.12 -B YOUR_SCRIPT.py\nPYTHONPATH=\"$PWD/.venv-tirex2/lib/python3.12/site-packages\" /root/aie1903-runtime-20261020/cpython-3.12.15-linux-x86_64-gnu/bin/python3.12 -B YOUR_TOTO_SCRIPT.py\n```\n\n第一条使用 torch 2.11.0+cu128，第二条使用 torch 2.14.1+cu130、toto-2 2.0.0。没有对任何研究候选评分。密码与私人连接工具不纳入交付。\n",
+    "scripts": [
+      "runtime_smoke.py",
+      "runtime_smoke_legacy_path.py",
+      "runtime_smoke_projected.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "fusion_refine_20261018",
+    "summary": "# Toto 预测区间门控复验（研究保留，不替换默认）\n\n相对本轮最初目标基线，最佳冻结候选将五项相对误差均值降低 0.985365%，尚未达到 1%。两个候选相对最初目标均为五项平均指标改善；但相对已发布稳定版均仅 MAPE、M3 改善，MAE、RMSE、M6 退步。因此保留为准确率取舍研究，默认仍为已发布的 foundation_gate 方案。\n\n全部六个历史窗口此前都已多次查看且存在重叠。本轮是在已知上一轮确认结果后登记的新探索，不是独立盲测。只用 DEV=[720,864,1008] 拟合和排序，冻结两候选后一次性计算 CONF=[576,1152,1439]；没有用本轮 CONF 重调权重、门控或分位数。\n\n两个参考必须分清：target 为 accuracy_seed_next/runs/objective_blend/equal_average；published 为 foundation_gate_20261018/runs/final/load1000000_all_exclude_M6。以下数值均为百分比，正号代表误差下降。\n\n| 候选 | target 平均下降 | target 改善项数 | target 改善区间 | target 最大单项退步 | published 平均下降 | published 改善项数 |\n|---|---:|---:|---:|---:|---:|---:|\n| uniform_exclude_RMSE | 0.985364864 | 5/5 | 5/6 | 2.000000000 | 0.119292681 | 2/5 |\n| precision_exclude_RMSE | 0.945700176 | 5/5 | 6/6 | 1.875802663 | 0.078646509 | 2/5 |\n\n| 候选 / 参考 | MAE | RMSE | MAPE | M3 | M6 |\n|---|---:|---:|---:|---:|---:|\n| uniform_exclude_RMSE / target | +0.538476291 | +0.072390190 | +2.289181022 | +1.677723193 | +0.349053626 |\n| uniform_exclude_RMSE / published | -0.115354153 | -0.238471482 | +0.879583821 | +0.427950315 | -0.357245097 |\n| precision_exclude_RMSE / target | +0.488537043 | +0.048538470 | +2.270294455 | +1.608929915 | +0.312200997 |\n| pre",
+    "scripts": [
+      "audit_delivery.py",
+      "finish.py",
+      "predict_frozen.py",
+      "rebind_serialization.py",
+      "refine.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "fusion_regime_next",
+    "summary": "# 可见历史状态门控融合\n\n本轮唯一主要参考是 `accuracy_shape_next/runs/joint_final/all_g5_weakest`，不是更早的 asinh 或 q15。正数为误差下降；平均分先逐折计算五个误差比再平均，不是比赛官方综合分。\n\n全部历史区间已多次曝光且重叠。各模型输入特征只读起点之前，但本层共同权重由三DEV标签拟合；不能把较早CONF解释为时间顺序上的独立盲测。本轮没有根据CONF改权重或重新选种子。\n\n## 冻结候选\n\n|候选|DEV平均|CONF平均|六折平均|五项均值改善数|改善区间数|最差单项退步|\n|---|---:|---:|---:|---:|---:|---:|\n|diverse_volatility_mean_p0.03|+0.380879%|+0.322041%|+0.351460%|3/5|4/6|0.424116%|\n|diverse_volatility_minimum_gain_p0.03|+0.266992%|+0.096900%|+0.181946%|4/5|5/6|0.918866%|\n\n### diverse_volatility_mean_p0.03\n\n|指标|六折平均改善|\n|---|---:|\n|MAE|-0.022452937%|\n|RMSE|+0.466065413%|\n|MAPE|+1.143841985%|\n|M3|-0.044706163%|\n|M6|+0.214552919%|\n\n|起点|平均改善|改善项数|\n|---|---:|---:|\n|576|+0.644158%|4/5|\n|720|+0.985352%|5/5|\n|864|+0.172535%|4/5|\n|1008|-0.015249%|2/5|\n|1152|+0.345015%|4/5|\n|1439|-0.023049%|2/5|\n\n匹配纯校准对照六折平均改善 +0.110666%，此组合相对该对照多 +0.240794 个百分点。\n\n|固定成员种子|平均改善|五项均值改善数|改善区间数|\n|---|---:|---:|---:|\n|42|+0.356976%|3/5|5/6|\n|1903|+0.342329%|3/5|4/6|\n|2026|+0.345634%|3/5|4/6|\n|equal_average|+0.350728%|3/5|4/6|\n\nCSV SHA256：`72c7d3cfbccdb84b119a38c92f4bf5f1c893e2314f84e3adc6983b7fc70543d8`。\n\n### diverse_volatility_minimum_gain_p0.03\n\n|指标|六折平均改善|\n|---|---:|\n|MAE|+0.218876236%|\n|RMSE|+0.5026",
+    "scripts": [
+      "build_report.py",
+      "independent_audit.py",
+      "predict_regime.py",
+      "regime_run.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "fusion_review_20261013",
+    "summary": "# 两条路线优化后的取舍（2026-10-13）\n\n按照用户最新要求，不再要求每个区间每个指标都改善。本次采用“至少 4/6 区间五项相对误差平均下降、总平均下降、五项指标六折均值优先全部改善、单项退步不超过原 2% 上限”的判断；另外完整报告逐区间指标，不隐藏代价。\n\n推荐保留 **log_quantile40_l15_n150_joint5（seed 42）** 作为均衡主候选：相对原强融合，五项相对误差平均下降 **0.4840%**，**6/6 区间平均都下降**，五项六折均值全部改善；4/6 区间五项全胜，另两区间分别改善 3/5、4/5 项，最差单项退步仅 **0.0378%**。相对上轮四项候选再下降 **0.4085%**，五项六折均值也均改善。\n\n这个配方在放宽要求前已经冻结、训练并确认，之前因最早区间只有三项改善而淘汰；现在重新评价既有候选，**不是新训练取得一次额外提升**。没有重拟合权重，也没有根据确认结果挑随机种子。该结论是反复查看过且有重叠的历史回测，尚无官方隐藏测试集结果。\n\n## 可选择的三个方案\n\n| 方案 | 原强融合平均误差下降 | 最大单项退步 | 取舍 |\n|---|---:|---:|---|\n| 推荐：quantile15 + 周期 LSTM | 0.4840% | 0.0378% | 两个参考的五项均值都改善，退步较小 |\n| 平均优先：已有 spareM6 树融合 | 0.5095% | 0.3563% | 相对原强融合五项均值都改善，但 MAE 仅改善 0.0091%；比上轮候选的 MAE/M3 均值退步 |\n| 严格逐区间：linear L1 + 周期 LSTM | 0.3782% | 0 | 固定 seed42 六区间五项全部改善，但最小收益仅 0.002%，换种子不再逐项全胜 |\n\n平均更高的 spareMAE（0.5956%）使 MAE 六折均值退步 0.1069%，因此按“五项均值优先”的偏好只作为取舍记录，不列为主方案。完整已冻结候选排名见 `runs/relaxed_ranking.csv`。这里的“平均”是六区间、五指标相对误差比值的等权平均，**不是官方综合分，也不是百分点**。\n\n## 推荐方案的逐区间结果\n\n正数表示误差下降，负数表示退步。\n\n| 预测起点（2024年） | MAE | RMSE | MAPE | M3 | M6 | 平均 | 改善项数 |\n|---|---:|---:|---:|---:|---:|---:|---:|\n| 12-02 23:00 | -0.0058% | +0.0150% | +0.8225% | -0.0164% | +0.7000% | +0.3031% | 3/5 |\n| 12-03 11:00 | +0.2661% | +0.3071% | ",
+    "scripts": [
+      "audit_candidates.py",
+      "build_review.py",
+      "diagnose.py",
+      "joint_review.py",
+      "predict_balanced.py",
+      "predict_balanced_dense.py",
+      "predict_balanced_native.py",
+      "predict_shortlist.py",
+      "review_all.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "fusion_unroll_20261019",
+    "summary": "# 原生专家单层重组：2026-10-19\n\n**开发阶段冻结为空，没有读取确认窗口，默认方案不变。** 只用 CPU 和已有预测缓存，没有训练或推理新模型。\n\n## 做了什么\n\n现在的默认方案是逐轮叠出来的：每一层都以上一轮输出为参考，再加修正。本轮检验另一种做法：把它拆回原生专家，只拟合一层权重，能否追上或超过现有默认。\n\n- 锚点 `A` 是最早的 Chronos-LoRA + TimesFM + 时刻修正底座。576/864/1152/1439/1728 取自 `lstm_robust/runs/enhanced`，720/1008 取自 `fusion_frontier/runs/reference`，两边配方相同。\n- 专家有 5 个：Chronos-2 asinh（288 上下文，q0.35）、纯 LSTM 最佳组合、log-LSTM 三种子平均、LightGBM 残差树、Toto-2 联合输入中位数。\n- 组合公式是 `p = A + Σ w_j (E_j − A) + w_T (T − A)·A/(A+1e6) + cal·A`。所有权重非负，非 Toto 权重之和不超过 1，校准系数在 ±1% 以内，并向不读标签的投影权重做收缩。\n- 拟合 4 次：两个目标（固定目标的五项平均；对当前默认最弱一项的保护）× 两个专家集（全部、删去权重低于 0.02 的专家），另加两个 50/50 平均派生行。\n\n## 开发结果（720、864、1008）\n\n正数表示误差下降。\n\n| 行 | 相对固定目标 | 相对当前默认 | 改善指标 | 最差单项退步 |\n|---|---:|---:|---:|---:|\n| 全部专家拟合 | −0.447% | −1.621% | 0/5 | 3.73% |\n| 删弱后拟合 | −0.449% | −1.625% | 0/5 | 3.46% |\n| 不读标签的投影权重（对照） | −0.812% | −2.000% | — | — |\n| 1/6 权重（对照） | −3.482% | −4.709% | — | — |\n| 当前默认上只拟合校准（对照） | +1.163% | +0.015% | — | — |\n\n四次拟合都无效：在这组专家张成的组合里，没有一个点能让开发窗口所有单项相对当前默认的退步都不超过 2%，最小约束松弛量为 −0.017。两个目标停在同一个最接近可行的点上。\n\n把当前默认减去锚点 `A` 后投影到这些专家方向上，仍有 18.6% 的相对均方根残差。这说明逐层融合里有一部分信息不在这 5 个原生专家里，比如多结构的 LSTM 组合和多样化的融合输出。拆回原生专家不仅没有减少重复加权，反而丢掉了这部分信息。\n\n## 文件\n\n- `inventory.py`、`inventory.json`：不读",
+    "scripts": [
+      "inventory.py",
+      "unroll.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "generalization_20261018",
+    "summary": "# 泛化诊断与新基础模型试验\n\n本轮继续接受**至少四项平均指标改善、五项相对误差的平均值下降、多数历史区间改善**，第五项允许有限退步。五项全部改善仅是优先条件。各子试验保留登记的单折单指标2%退步上限，不在看到结果后改门槛。\n\n直接升级参考是当前已发布的 Toto 门控融合；目标进度仍相对固定的 `accuracy_seed_next/runs/objective_blend/equal_average` 计算。纯 LSTM 分支单独与 pure9 比较。这些百分比不可混用或直接相加。\n\n全部历史区间已被此前试验查看，且有重叠，属于后续探索，不是独立盲测。没有执行比赛提交。\n\n## 已完成的三项试验\n\n| 试验 | 规模 | 结果与决定 |\n|---|---:|---|\n| t0-gamma | 四种输入、24个融合候选、6个校准控制 | 唯一非零专家权重只带来约0.000863%的开发平均改善，仅两项指标改善；空冻结，不运行后续区间 |\n| 限制 LSTM 可训练参数 | 两种起点×三种范围×三个检查点，18候选 | 最好的开发平均改善0.059922%，只有两项指标改善，单折单项最大退步2.787%；空冻结，不运行后续区间 |\n| Sundial | 四种输入、三个固定采样种子、均值/中位数，共48个融合候选与6个控制 | 没有通过四项门槛的候选；空冻结，不运行后续区间 |\n\nLSTM的阴性结果仍有解释价值：仅训练预测头，相比相同条件下全参数续训，平均误差降低3.26%–8.67%。但全参数续训本身已经退步，胜过它不代表胜过原有最佳纯模型。训练损失下降约30%的同时，部分开发误差上升，尤其是低流量高估，支持把重点从“训练更多”转向泛化控制。\n\nt0-gamma来自固定官方权重，比较单变量/联合217小区、有/无已知日内时间特征。其原生预测在本题的MAPE明显不利，低权重融合也没有通过四项门槛。此结论只覆盖登记的四种设置，不能推论所有t0配置都无效。\n\n## Sundial 采样试验\n\n登记四种输入：288/576历史长度×原流量/log1p。每个输入与起点固定三个随机种子，每种子128条预测，合并384条后比较均值和中位数，共八种专家、48个融合候选与6个校准控制。固定 `np.median` 定义，不选最佳随机种子。\n\n每条模型域样本先逆变换到原流量，再作非负投影，最后聚合。对数空间先平均再取指数，通常不等于流量空间的均值。若逆变换溢出则记录失败，不按标签设上限。\n\nSundial已完成36份原生采样及54个拟合与对照，开发冻结为空，不运行CONF或正式起点，不生成新CSV。原目标上的约1.11%开发改善是既有融合的成绩，不能计作Sundial带来的提升。单次217小区×128条样本约1.94秒，峰值约0.630 GiB；这是单次日志，不是20次性",
+    "scripts": [
+      "audit_pure.py",
+      "audit_sundial.py",
+      "audit_t0.py",
+      "build_report.py",
+      "build_summary.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "innovation_20261018",
+    "summary": "# 2026-10-18 新一轮优化\n\n**本轮最终推荐：`foundation_gate_20261018` 的预测流量门控 Toto-2 融合。** 相对上版六折五指标平均误差下降 **0.870623%**，五项均值全改善、5/6区间整体改善、单区间单指标最大退步1.625760%。直接相对最初同起点融合累计下降3.592024%，不是逐轮百分比相加。尚未达到本轮1%的进取目标，但达到用户放宽后的保留标准。\n\n推荐配方约为 `p = 1.0032131*b + 0.5434514 * b/(b+1e6) * (Toto_joint_median - b)`。b是上版预测：预测10万时Toto修正权重约4.94%，预测100万时约27.17%。它降低了低预测流量点上新模型的影响；不读取未来真值。参数仅DEV拟合，随后冻结；CONF平均也改善0.631065%。本方案是在此前固定权重复核失败后另行登记的探索，历史数据反复曝光的限制仍在。\n\n先看 [最终门控方案说明](../foundation_gate_20261018/README.md)、[冻结后复核结果](../foundation_gate_20261018/runs/confirmation.json)、[本轮教学Notebook](output/jupyter-notebook/open-models-review.ipynb)。以下保留未采用的固定权重实验过程，不能将中间CSV误当成最终推荐。\n\n目标：相对 `accuracy_seed_next/runs/objective_blend/equal_average`，六个历史区间五项相对误差均值再下降至少 1%。较小的可复现收益也保留。优先五项平均指标均改善，四项作为备选；至少四个区间整体改善，任一区间单指标退步不超过 2%。\n\n## 实验安排\n\n1. 恢复服务器 Python 3.12 入口，复用原 PyTorch 2.11.0+cu128；验证 5090 的前反向计算。新增依赖使用独立环境。\n2. 按用户追加要求，扩展至四个开源家族：TiRex-2、Toto-2、Moirai-2、Granite PatchTST-FM-r2。全部固定版本、开发集先行，联合权重冻结后再历史复核；具体矩阵见 `open_models_plan.md`。\n3. `fusion_innovation_20261018`：预测每小区的时间聚合块并软修正 5 分钟预测。不强行校正全网算术总量。最多 12 个专家，与同等自由度的纯校准作对照。\n4. `lstm_innovation_20261018`：12 个闭式回归、8 个因果轨迹检索配置，仅用本比赛过去数据。它们是新对照方法，不冒称 LSTM 改进；通过后才考虑为自训 LSTM 提供历史特征。\n5. 根据 DE",
+    "scripts": [
+      "benchmark_toto.py",
+      "build_report.py",
+      "common.py",
+      "compare_initial.py",
+      "confirm_models.py",
+      "deliver.py",
+      "joint.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "innovation_round_20261020",
+    "summary": "# 2026-10-20：恢复服务器与机制创新实验\n\n**已达到用户确认的累计 1% 目标。** 冻结候选 `matched_mean_exclude_M6` 经六区间确认和父级独立复算，\n相对旧固定基准平均误差下降 **1.011785%**；五项平均指标全部改善，6/6 区间的综合误差改善。\n相对本轮起点再改善 **0.079021%**，四项平均指标改善、4/6 区间改善，M6 均值退步 0.184454%。\n本轮不是额外提升 1%；这些结果仍属于反复曝光后的历史回测。\n\n推荐直接从以下文件开始：\n\n1. 本 README：模型、结论与边界；\n2. `innovation_results.ipynb`：已执行的教学分析与七起点结果重放；\n3. `final_audit.json`：独立重算的全部候选、指标和保留顺序；\n4. `replay_manifest.json` / `predict_frozen.py`：无需 GPU 的冻结结果重放；\n5. `../foundation_subspace_20261020/`：新增机制的完整实现和原生推理记录。\n\n正式候选位于\n`../foundation_subspace_20261020/runs/final/matched_mean_exclude_M6/candidate_official.csv`，\nSHA256 为 `43711dc459e0a6ce88a0d4bc5040ad003f4ea8565349f1822056c323538a8d6b`。\n289 行、217 个小区，另有时间戳列；列序、非负、有限值和无缺失检查均通过。没有自动提交比赛。\n\n## 最终指标\n\n正数表示误差下降，负数表示退步。\n\n| 指标 | 相对旧固定基准改善 | 相对本轮起点改善 |\n|---|---:|---:|\n| MAE | 0.753928% | 0.015725% |\n| RMSE | 0.436519% | 0.088538% |\n| MAPE | 1.831365% | 0.308747% |\n| M3 | 1.491092% | 0.166547% |\n| M6 | 0.546020% | -0.184454% |\n| 五指标相对误差平均 | **1.011785%** | **0.079021%** |\n\n相对旧基准最差单折单项退步 1.610088%；相对本轮起点为 0.266234%，均在既定 2% 护栏内。\n六区间整体都改善不等于每个区间的每个指标都改善。\n\n主候选采用固定三种子的小区随机分组平均：保留 Ward 四组的大小，打乱成员，\n分别调用冻结 Toto，再取三份中位数预测均值；与同设置的联合预测之差经负载权重和限幅后加入原融合。\n最终系数 alpha=0.6、calibration=-0.0",
+    "scripts": [
+      "audit_interventions.py",
+      "baseline.py",
+      "build_notebook.py",
+      "evaluation.py",
+      "final_audit.py",
+      "global_freeze.py",
+      "predict_baseline.py",
+      "predict_frozen.py",
+      "prepare_delivery.py",
+      "review_race.py",
+      "seal_delivery.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "input_temporal_research_20261023",
+    "summary": "",
+    "scripts": [
+      "check_history_domain.py",
+      "cpu_api_check.py",
+      "cpu_checkpoint_smoke.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "joint_repr_bridge_20261024",
+    "summary": "",
+    "scripts": [
+      "audit.py",
+      "bridge.py",
+      "optimize.py",
+      "preflight.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "joint_strict_validation_20261024",
+    "summary": "",
+    "scripts": [
+      "confirm.py",
+      "freeze.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "legacy_round24_audit_20261023",
+    "summary": "# 季节修正候选的恢复与独立审计\n\n这是对仓库中 `model_round_20261024` 已有固定候选的恢复，不是本轮新发现的算法。原配方、系数和时刻相位均保留，没有重新搜索。本次补齐历史预测、独立复算和可移植的 CPU 重放入口。\n\n相对上一版 `matched_mean_exclude_M6`，六个历史区间、五项误差比值的平均值下降 **0.039798%**。五项平均指标改善，4/6 区间综合误差下降，最差单折单项退步 **0.121154%**，通过“至少四项、大部分区间、单项退步不超过 2%”的门槛。\n\n| 指标 | 相对上一版改善 |\n|---|---:|\n| MAE | 0.014731% |\n| RMSE | 0.032363% |\n| MAPE | 0.064205% |\n| M3：真实流量 ≥ 30 万的 MAPE | 0.038023% |\n| M6：真实流量 ≥ 100 万的 MAPE | 0.049670% |\n\n| 预测起点（行号） | 五项平均改善 |\n|---|---:|\n| 576 | 0.062939% |\n| 720 | 0.146037% |\n| 864 | -0.015595% |\n| 1008 | 0.004121% |\n| 1152 | 0.084502% |\n| 1439 | -0.043214% |\n\n正数表示误差下降。相对最早固定基准 `objective_equal_average` 的累计改善为 **1.050527%**，从 30 个误差比值直接重算，不能把历轮百分比相加。当前“相对研究起点再超过 1%”的目标尚未完成，其固定起点仍是 `matched_mean_exclude_M6`。\n\n## 模型直觉与边界\n\n在原强融合预测上，挑选预测总流量较高、处于预定峰值时段的位置，轻微靠近过去同一钟点的几何平均，再整体乘以 0.999。\n\n设原预测为 B，历史同钟点几何平均为 S，时段门控为 g，则：\n\n`prediction = 0.999 × expm1(log1p(B) + 0.08 × g × (log1p(S) − log1p(B)))`\n\n`g` 由两个高斯时间权重及“原预测全网均值至少达到本次预测的中位数”组成，不使用未来真实流量。第 289 点与第 1 点使用同一组已知同钟点历史。\n\n原程序按行号定义名义 10 点与 19 点峰值，但数据起始时刻为 23:00，实际对应 9 点与 18 点。审计保留这一相位，没有看完分数后改成别的时间。\n\n所有六个历史区间已反复用于研究并存在重叠；这不是独立盲测、官方综合分或班级排名。旧档案缺少历史基准的 `.npy` 文件，无法证明那些旧数组逐字节相同；正式基准 CSV 哈希完全一致，使用当前已登记基准能够精确复现旧报告分数。新生成的正式候选 CSV",
+    "scripts": [
+      "build_replay.py",
+      "predict_frozen.py",
+      "replay.py",
+      "verify.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "level_memory_20261019",
+    "summary": "# 逐小区水平误差的日间持续性，以及周末检查\n\n**两项都没有带来可用的修正，没有生成候选。**\n\n## 前一天已兑现误差能否修正下一天（`diagnose.py`）\n\n864、1008、1152、1439、1728 这几个起点，前一天都有同一系统完整兑现的预测。用前一天每个小区的平均对数误差去修正当天：\n\n| 系统 | 合并相关 | 864 | 1008 | 修正 λ=0.5 的五项平均变化 |\n|---|---:|---:|---:|---:|\n| 融合默认 | 0.047 | 0.469 | −0.261 | −4.86% |\n| 纯 LSTM | 0.406 | 0.646 | 0.200 | −1.43% |\n\n按 `diagnostic_protocol.json` 登记的门槛停止。\n\n## 周末（`weekend_profile.py`、`day_trend.py`、`backtest_level.py`、`final_level_check.py`）\n\n测试日是周六，回测窗口全是工作日，所以先看系统是否低估了周末。`weekend_profile.py` 和 `final_level_check.py` 的参照用了逐点几何平均，会放大比值，以 `day_trend.py` 的算术口径为准：训练里每个 23 点到 23 点的日水平都在周一到周三均值的 0.98–1.02 之间，周日只高约 2%。\n\n`backtest_level.py` 显示，预测日总量在每个回测窗口都是实际的 0.82–0.88，正式起点 1728 是 0.86，落在同一区间。没有证据表明对周六有额外低估，因此不加周末因子。\n",
+    "scripts": [
+      "backtest_level.py",
+      "day_trend.py",
+      "diagnose.py",
+      "final_level_check.py",
+      "mix_look.py",
+      "recent_shock.py",
+      "untried.py",
+      "weekend_profile.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "lstm_accuracy_next",
+    "summary": "# 纯 LSTM：多尺度、分位数和分布预测实验\n\n仅比赛原始 CSV，从随机权重开始训练。没有预训练模型、外部预测输入、教师或蒸馏。外部预测仅由独立评分模块读取。训练主干仍是 LSTM，增加多尺度编码、历史相关小区上下文和预测头；不宣称发明新的 LSTM 算法。\n\n本轮登记 **24 结构 × 4 检查点 × 3 个开发起点**。从每类预测头选一个，共三种结构，开发集再固定纯模型内部混合权重 **[0.1, 0.2, 0.7]**，随后才评确认区间。三个结构分别是：point_peer_direct@1000, mq_peer_season@1000, normal_peer_season@100。各自三种子均重新训练，不根据确认结果挑选。\n\n最终固定配方、三个种子平均，相对旧纯 LSTM 三种子平均：六区间平均相对误差改善 **+1.3636%**，改善 **5/6** 个区间；五项均值全改善为 **False**，最差单项退步 **5.2760%**。正数表示改善，负数表示退步。相对旧纯单模型改善 +1.9489%；相对上一轮纯三种子改善 +1.2610%；对当前 quantile15 融合仍有 **+4.4428%** 差距（负数代表纯模型更优）。\n\n五指标六区间均值改善：MAE +1.0286% | RMSE +0.8671% | MAPE +2.3678% | M3 -1.0331% | M6 +3.5876%。固定种子 42 的纯内部融合改善 +1.2465%，三种子收益单独报告，避免把随机平均效果都归因于结构。\n\n失败实验同样计入：96个单结构/检查点里，开发平均误差改善的有 **1** 个，五指标开发均值全改善的有 **0** 个。完整表展示较长训练与额外机制是否过拟合；不能把内部组合的开发收益直接等同于单头结构突破。\n\n分组解释：高流量（≥100万）MAPE改善 +3.5876%，30万–100万中流量MAPE改善为 -4.5049%（负数是退步），这是M3仍弱的直接来源。中流量平均相对有符号偏差由旧方案 -2.8386% 变为 +2.4401%；低流量MAPE改善但RMSE改善为 -23.5470%，说明还存在局部大误差。它们是结果诊断，不是因果证明，也没有用于本轮确认后调参。\n\n所有区间历史已反复查看且部分重叠；不是独立盲测，没有统计显著性保证，隐藏测试结果未知。既有模型与候选均保留，本轮候选没有自动提交比赛。\n\n## 假设与实现\n\n- 分段和多尺度：每 12 点构成 LSTM token，共享 LSTM 处理尺度 1/3/6；历史窗口加入 13/73 点平滑量。未来查询结合时间、身份和可见季节值，通过注意力读取编码状态，预测 73 个节点并插值为 289 点。\n- 三类头：单一 pinball、严格有序的 q20/q40/q50/q6",
+    "scripts": [
+      "accuracy.py",
+      "build_report.py",
+      "check_training_prefix.py",
+      "evaluate_accuracy.py",
+      "finish_accuracy.py",
+      "package.py",
+      "predict.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "lstm_amplitude_20261019",
+    "summary": "# 纯 LSTM 经验贝叶斯振幅锚点：训练前门槛\n\n**三条门槛都没过，没有训练。** 只用 CPU。\n\n假设是：normal 成员只训练 100 步，预测基本等于初始锚点，而锚点只保留了季节日形状一半的振幅（`prior = 0.5`）。所以预测的日内起伏被压平，恢复振幅可以同时改善 MAPE（波谷更低）和高流量指标（波峰更高）。\n\n| 开发起点 | bestpure 日内形状斜率 | normal 成员有效振幅 | 前缀伪回测估计的振幅 \\(\\hat\\alpha\\) |\n|---:|---:|---:|---:|\n| 720 | 0.906 | 1.074 | 0.885 |\n| 864 | 0.908 | 1.089 | 0.888 |\n| 1008 | 0.919 | 1.056 | 0.914 |\n\n斜率小于 1，说明预测的日内起伏已经比最优幅度大，没有被压平。normal 成员的有效振幅也已经高于前缀估计，自动估计只会把振幅调小。\n\n用真值做上限检验，把 normal 成员的振幅放大 5%，套上冻结的决策层后有四项改善，但整体只改善 0.084%，M3 退步 0.42%。放大得越多，M3 退得越厉害，达不到 0.30% 且同时改善 MAPE 和两项高流量指标的要求。\n\n`gate_protocol.json` 是运行前登记的门槛，`gate.json` 是结果，`gate.py` 是代码。\n",
+    "scripts": [
+      "gate.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "lstm_bottleneck_20261022",
+    "summary": "# 纯 LSTM：压缩历史记忆的信息瓶颈\n\n本轮为空冻结，未升级当前纯模型。停止于 DEV，没有读取本轮 CONF、训练正式起点或产生新比赛 CSV。\n\n直觉：只有六天历史时，模型可能记住窗口中的偶然细节。把每个 128 维历史记忆压成 32 维随机潜变量，并惩罚它偏离标准正态分布，尝试促使网络保留更容易泛化的历史信息。本轮参考 [Deep VIB（ICLR 2017）原论文](https://arxiv.org/abs/1612.00410)及[作者代码](https://github.com/alexalemi/vib_demo)，并查阅时间序列方向 [TimeSieve](https://arxiv.org/abs/2406.05036)及[作者实现](https://github.com/xll0328/TimeSieve)。这属于已发表机制的受控改编，不宣称发明新算法。没有下载其权重，也没有外部预测、数据或蒸馏。\n\n| 配方/更新数 | 相对当前纯冠军 | 相对同结构零 KL | 相对 pure9 | 改善指标/窗口 | 最差退步 |\n|---|---:|---:|---:|---|---:|\n| stochastic_zero_step100 | -0.086326% | +0.000000% | +0.436205% | 1/5；1/3 | +0.720932% |\n| stochastic_zero_step250 | -0.897546% | +0.000000% | -0.370116% | 0/5；0/3 | +2.347627% |\n| vib_1e3_step100 | -0.114220% | -0.027616% | +0.408203% | 1/5；1/3 | +0.887509% |\n| vib_1e3_step250 | -0.384845% | +0.505546% | +0.139264% | 1/5；0/3 | +1.922120% |\n\n正数表示五项相对误差平均下降，负数表示变差。结果只覆盖 DEV `[720,864,1008]`，不能当作六折结果。主参照是上轮 IID 三种子纯组合；pure9 是更早、更弱的纯组合。仅战胜随机噪声控制不足以升级当前冠军。\n\n100 步 VIB 相对当前纯冠军为 -0.114220%，相对同结构零 KL 为 -0.027616%；五项均值变化（正为改善）为 {\"MAE\": -0.09795030325212561, \"RMSE\": -0.11040243485613832, \"MAPE\": 0.052190853449041175, \"M3\": -0.31811898837905694, \"M6\": -0.09681882852585755}。\n250 步 VIB 相对当前纯冠军",
+    "scripts": [
+      "audit.py",
+      "audit_composition.py",
+      "checks.py",
+      "check_bottleneck.py",
+      "delivery.py",
+      "dependency_versions.py",
+      "evaluate.py",
+      "finish.py",
+      "ingest_results.py",
+      "inspect_prior.py",
+      "memory_bottleneck.py",
+      "predict_frozen.py",
+      "register.py",
+      "runner.py",
+      "run_stage.py",
+      "sync_bundle.py",
+      "verify_replay.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "lstm_event_regime_20261023",
+    "summary": "# 双侧事件专门化：独立 LSTM 实验\n\n本实验用原始训练数据从随机权重学习，不读取预训练模型预测或权重。27 组 GPU 训练及 54 权重审计已完成；六个候选均未胜过当前纯模型，冻结空集，没有执行 CONF。先看 [RESULTS.md](RESULTS.md) 的结果与瓶颈诊断。\n\n先读 [proposal.md](proposal.md) 理解机制与边界，再读 [protocol_draft.json](protocol_draft.json) 的固定配方。注册后以 `protocol.json` 和 `runs/registration.json` 为准。事件分类相对可见季节水平；幅度辅助目标相对当前基础预测，二者不能混为同一种残差。\n\n三配方总参数精确相同，主干、基础预测头、分类头初始化与 dropout 流匹配。`event_selective` 必须同时超过两个同步控制才能将收益归因于事件分支专门化；合格控制仍可保留。每配方三个种子、三个 DEV、100/250 步，固定 27 组训练，不按中途分数改变设置。\n\n本地先运行：\n\n```powershell\n& 'C:/Users/poror/.cache/aie1903-lstm-venv/Scripts/python.exe' checks.py\n& 'C:/Users/poror/.cache/aie1903-lstm-venv/Scripts/python.exe' register.py\n```\n\n新 5090 环境的工作目录为 `/ai/aiaiai/aie1903-bottleneck-20261023`。确认 GPU 交接并写入授权记录后运行：\n\n```bash\ncd /ai/aiaiai/aie1903-bottleneck-20261023\n.venv/bin/python -B lstm_event_regime_20261023/run_stage.py\n```\n\n脚本先运行实际模型 CUDA 预检，再训练、重载审计、DEV 选型和独立复算。它不自动执行 CONF。所有来源哈希封存；部分完成任务不能直接覆盖重启。DEV/CONF 都是项目此前见过的历史区间，不是新的盲测。\n\n方法依据为 [NEC+](https://arxiv.org/abs/2211.15891) 和 [DEMMA](https://arxiv.org/abs/2310.07435) 的条件建模思路。本任务没有零流量且只有数天记录，因此不套用零值 hurdle/GPD，也不声称提出全新算法或复制原论文收益。\n",
+    "scripts": [
+      "analyze.py",
+      "audit.py",
+      "checks.py",
+      "delivery.py",
+      "diagnose_events.py",
+      "evaluate.py",
+      "event.py",
+      "gpu_preflight.py",
+      "ingest.py",
+      "inspect_prior.py",
+      "predict_frozen.py",
+      "register.py",
+      "runner.py",
+      "run_stage.py",
+      "summarize.py",
+      "sync_bundle.py",
+      "verify_replay.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "lstm_flatness_20261018",
+    "summary": "# 纯 LSTM：SAM 与固定权重轨迹平均\n\n本轮已完成 **36 个开发候选＋4 个计算预算诊断控制**，冻结为空。没有升级既有纯模型或发布混合方案；按预登记规则未读取本轮确认区间、未增加种子、未训练正式 1728 起点模型，也未生成正式候选 CSV。\n\n## 结果及其正确解释\n\n三个开发起点为 720、864、1008。每项误差除以同窗口基准误差，五指标及三窗口等权平均；正收益表示相对误差下降。这是内部比较口径，不是官方综合分，也不是六折成绩。\n\n本轮最接近既有最佳纯模型的是 **normal_sam005_swa50_step600**：normal 头，SAM 扰动半径 0.05，600 更新，50/60/…/600 步权重等权平均。\n\n| 该候选的参考方案 | 平均误差下降 | 改善的指标均值 | 改善窗口 | 最坏单折单指标退步 |\n|---|---:|---:|---:|---:|\n| 当前最佳纯组合 bestpure | **−0.851984%** | 1/5 | 1/3 | 5.041963% |\n| 较早 pure9 组合 | −0.433006% | 1/5 | 1/3 | 3.462811% |\n| 已发布 hybrid | −7.860754% | 0/5 | 0/3 | 16.339405% |\n| 同头、同 600 更新 AdamW | +4.586539% | 5/5 | 2/3 | 1.855078% |\n| 同头、同 1200 前反向计算 AdamW2x | +2.354073% | 5/5 | 2/3 | 6.450540% |\n| 同一 SAM 训练轨迹的第 600 步当前权重 | +3.239666% | 5/5 | 2/3 | 0.888020% |\n\n因此，**减轻长训练退步的证据成立，但没有超过最佳纯组合**。相对 bestpure，该候选 MAPE 均值改善 3.045057%，MAE/RMSE/M3/M6 分别退步 1.149935%/1.370423%/3.457906%/1.326712%。不能将同更新或同计算预算控制上的收益写成对现有最佳方案的提升。\n\n分位数头也呈现类似情况：`mq_sam005_swa50_step600` 比同更新 AdamW 好 4.070850%、比双更新控制好 4.362492%，但仍比 bestpure 差 1.504822%。所有 40 行、每项指标与窗口比值均保留；没有事后增加平均配方或挑种子。\n\n## 研究依据与未重复性\n\n只读检索了此前 15 个纯模型目录、203 个源码/协议/README 文件，未发现 SAM、ASAM、SWA、EMA、AveragedModel 等实验。旧预测组合不等于权重平均。扫描清单和三份官方实现的只读 SHA 在 `runs/res",
+    "scripts": [
+      "audit.py",
+      "checks.py",
+      "delivery_checks.py",
+      "evaluate.py",
+      "flatness.py",
+      "make_notebook.py",
+      "package.py",
+      "prepare_reproduction.py",
+      "replay.py",
+      "research_record.py",
+      "summarize.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "lstm_flatness_seeds_20261018",
+    "summary": "# 固定 SAM 配方的三种子方差检验\n\n本轮已完成，**冻结为空，停止于 DEV**。未读取本轮 CONF、未训练 1728 正式起点模型、未生成正式 CSV。GPU 已释放，旧轮及现有默认方案保持不变。\n\n## 已验证结果\n\n下表为三个开发窗口的五指标等权相对误差；正数表示误差下降，不是官方综合分，也不是六折成绩。\n\n| 三种子 SAM＋SWA 候选的参考 | 平均误差下降 | 改善指标均值 | 改善窗口 | 最坏单项退步 |\n|---|---:|---:|---:|---:|\n| 当前最佳纯组合 bestpure | **−0.341564%** | 1/5 | 1/3 | 3.089531% |\n| 旧 pure9 组合 | +0.072598% | 1/5 | 1/3 | 2.243620% |\n| 已发布 hybrid | −7.326060% | 0/5 | 0/3 | 15.208066% |\n| 同三种子、同600更新 AdamW控制 | +3.036851% | 5/5 | 2/3 | 1.133435% |\n| 原配方 seed42 单模型 | +0.503817% | 5/5 | 2/3 | 2.058533% |\n\n三种子平均确实改善了单种子预测，但仍未达到最佳纯组合升级门槛。相对 bestpure，MAPE 均值改善 3.186936%，MAE/RMSE/M3/M6 分别退步 0.701228%/0.624649%/2.853346%/0.715536%。不能因比旧 pure9 平均略好，就忽略其只有一项指标改善和超出 2% 的单项退步。\n\n候选各单种子相对 bestpure 的平均误差分别高 0.851984%（42）、0.728211%（1903）、0.777043%（2026），三者均低于同种子的 AdamW控制；等权平均进一步缩小误差。这个结果支持方差降低和匹配训练收益，但不证明已达到主模型升级标准。\n\n## 实验设计\n\n本轮是在看到旧轮单种子 DEV 成绩后独立登记的后续检验，不修改 `lstm_flatness_20261018` 的空冻结结论。旧单种子候选比 pure9 组合差 0.433%，因此检验差距是否部分来自随机初始化方差；不保证三种子平均一定更好。\n\n唯一候选为 `normal_sam005_swa50_step600`：42、1903、2026 三种子的预测按 float64 等权平均。唯一控制为同三种子的 `normal_adamw_raw_step600`，只做诊断，不可被选为主方案。种子 42 是既有非独立证据，复用原权重/预测并固定哈希；1903、2026 从随机权重训练。不得新增头、检查点、损失、种子权重或择窗替换。\n\n新训练共 12 次：2 方法 × 2 新种子 × 3 开发起点（720、86",
+    "scripts": [
+      "audit_results.py",
+      "checks.py",
+      "delivery_checks.py",
+      "evaluate.py",
+      "make_notebook.py",
+      "package.py",
+      "prepare_reproduction.py",
+      "replay_mean.py",
+      "seeds.py",
+      "summarize.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "lstm_frozen_event_compat_20261023",
+    "summary": "# 冻结自训 LSTM 主干：精确推理兼容修订\n\n本目录仅修复 `lstm_frozen_event_heads_20261023` 的冻结参数推理路径；原目录的封存源码、GPU 预检失败和无训练诊断保留。\n\n原 attention 四参数全部设为 `requires_grad=False` 时，虽然数学公式未变，GPU 推理有约 2e-6 相对浮点差异。原模型在新服务器能逐元素复现旧预测，因此不能把该差异归因于迁移或算成收益。本修订仅在 `no_grad` 主干前向中临时恢复 attention 标志，`finally` 恢复冻结标志；缓存全部 detach，优化器显式只持有新增分类与幅度头，主干梯度须始终为空且权重哈希不变。\n\n模型、监督、随机种子、三配方、250/1000 更新步数和候选门槛均与原协议相同。重新执行 CPU/GPU 精确重放检查后，才运行固定的 27 训练与 54 权重审计。没有自动 CONF。\n\n新服务器环境路径：`/ai/aiaiai/aie1903-bottleneck-20261023/.venv/bin/python`。\n\n```bash\n.venv/bin/python -u -B lstm_frozen_event_compat_20261023/run_stage.py\n```\n\n完整训练执行需注册文件、数据、来源权重、参考数组及父级 GPU 授权令牌。依赖版本和复现检查记录在 `runs/`。\n\n现已完成 27 训练、54 权重审计及本地复算，六个固定候选均未通过门槛，因此没有本分支 CONF 或正式 CSV。先阅读 [RESULTS.md](RESULTS.md)，再看 `runs/DEV_results.json`、`runs/frozen.json` 与审计文件。样本内/未来差距、事件语义反证和真实历史残差诊断也已保留；没有据诊断再挑选新步数或训练新候选。\n",
+    "scripts": [
+      "analyze.py",
+      "analyze_gap.py",
+      "analyze_semantics.py",
+      "audit.py",
+      "checks.py",
+      "delivery.py",
+      "evaluate.py",
+      "frozen.py",
+      "gpu_preflight.py",
+      "ingest.py",
+      "make_payload.py",
+      "oos_evidence.py",
+      "oos_middle_diagnostic.py",
+      "predict_frozen.py",
+      "register.py",
+      "runner.py",
+      "run_stage.py",
+      "summarize.py",
+      "sync_bundle.py",
+      "verify_replay.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "lstm_frozen_event_heads_20261023",
+    "summary": "# 冻结自训 LSTM，单独学习事件残差头\n\n状态：CPU 实现与注册准备，未开始新的 DEV 训练，GPU 优先留给另一分支。\n\n上一轮事件头在 100 步幅度未学好，250 步分类和幅度改善时主预测却已退步。本轮固定我们自己同折、同种子的 100 步 LSTM 权重，只训练 25,221 个新增参数，检验分阶段学习。第一阶段权重仍由比赛原始数据从随机初始化训练；没有使用外部模型权重、教师标签或蒸馏。\n\n固定三配方是单残差、全部位置幅度监督、事件专门化，统一 `1e-3` 头部学习率、250/1000 更新，三种子、三个 DEV，共 27 组。主干始终 eval 且没有梯度，缓存逐窗口形成，再按相同形状拼接；三配方源权重和缓存 hash 匹配。正式 GPU 预检要求初始 normal 和最终纯组合与旧标准数组精确一致，不能把初始化误差算为提升。\n\n幅度辅助目标来自同一前缀拟合的主干，属于样本内残差代理，不是 OOS 误差。CPU 与已有 GPU 的重载舍入差异单独记录；同后端缓存和逐点计算必须相同。全局类频、小区类频、固定日内 6 时段类频和无修正只作诊断，不据此重选候选。\n\n先读 `protocol_draft.json`，注册后以 `protocol.json`、`runs/registration.json` 为准。`checks.py` 是 CPU 正确性检查；`gpu_preflight.py` 通过后 `run_stage.py` 才运行固定 DEV 队列。最多保留一个主方案及一个最佳控制；CONF 仍须父级全局冻结和单独绑定其来源权重。\n",
+    "scripts": [
+      "analyze.py",
+      "audit.py",
+      "checks.py",
+      "delivery.py",
+      "diagnose_attention_compat.py",
+      "diagnose_grad_dispatch.py",
+      "diagnose_initial_gpu.py",
+      "evaluate.py",
+      "frozen.py",
+      "gpu_preflight.py",
+      "ingest.py",
+      "make_payload.py",
+      "make_protocol.py",
+      "predict_frozen.py",
+      "register.py",
+      "runner.py",
+      "run_stage.py",
+      "summarize.py",
+      "sync_bundle.py",
+      "verify_replay.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "lstm_generalization_20261018",
+    "summary": "# 只改变可训练参数范围的纯 LSTM 续训实验\n\n当前状态：**6组、18个开发区间候选已完成，空冻结，按协议停止。没有运行CONF、三种子扩展或全量预测，没有替换原模型。** 旧实验目录保持只读。\n\n## 执行结果\n\n最小平均误差来自 `normal_supervised_head_extra500`：相对pure9平均下降 **0.059922%**，但只有 **2/5** 项平均指标改善，2/3个DEV窗口改善，某折单项最多退步 **2.78702%**。它既不满足四项改善，也超过2%护栏，因此不是可交付的新候选。\n\n| 该方案相对pure9 | MAE | RMSE | MAPE | M3 | M6 |\n|---|---:|---:|---:|---:|---:|\n| 误差下降比例 | −1.20703% | −1.65095% | +4.76133% | +0.01965% | −1.62339% |\n\n正数表示改善。它的MAPE收益被MAE、RMSE及M6退步抵消，说明冻结参数并没有解决五指标之间的冲突。\n\n同样额外训练500步，限制参数确实明显减轻了全量续训的退步：\n\n| 起点与续训范围 | 相对pure9平均收益 | 相对匹配full-reset平均收益 |\n|---|---:|---:|\n| normal，全量 | −3.907508% | 0 |\n| normal，仅预测MLP | +0.059922% | +3.258848% |\n| normal，仅最后线性层 | −0.080296% | +3.102207% |\n| point预训练600，全量 | −12.695644% | 0 |\n| point预训练600，仅预测MLP | −0.900790% | +8.673798% |\n| point预训练600，仅最后线性层 | −1.085264% | +8.498838% |\n\n匹配对照收益也按每折逐指标比值计算，不能直接用表中两个跨折均值相减。该实验支持“少更新能减轻一部分过拟合”，不支持“已经升级最佳纯模型”。18个结果全保留在 `runs/all_dev_results.json`，没有从失败后另挑步数或增加配置。\n\n54份CUDA固定权重重载预测全部逐位一致，最大绝对差0；18行成绩的pure9、匹配full和原100步三个参考均复算一致。登记阶段累计耗时 **70.542137秒（0.019595GPU小时）**，包括重载审计，未达到预算上限。GPU已释放。\n\n## 为什么做这一轮\n\n上一轮从 forecast 100 步训练到 600 步，训练目标继续下降，但 DEV 误差上升：\n\n| 原始训练配方 | 训练损失变化 | DEV 五指标平均相对误差变化 | 低流量 MAPE 变化 |\n|---|---:|---:|-",
+    "scripts": [
+      "audit.py",
+      "diagnose.py",
+      "evaluate.py",
+      "make_notebook.py",
+      "package.py",
+      "subspace.py",
+      "summarize.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "lstm_horizon_gradient_20261022b",
+    "summary": "# 跨预测跨度的 LSTM 梯度协调：已完成，未达到保留标准\n\n本轮检验 PCGrad 能否缓解前、中、后预测跨度的训练冲突。只使用原始比赛训练数据、随机初始化和现有独立 LSTM；不引入基础预测模型的权重、预测或蒸馏。\n\n**18 组 GPU 训练已完成，但没有合格提升。** PCGrad 100/250 步相对当前独立 LSTM 分别退步 0.022919% / 0.520574%；36 份权重重载、未来替换、独立指标复算和 12 次重放通过，冻结候选为空，未运行新的 CONF。完整结果与归因请先读 [RESULTS.md](RESULTS.md)。独立 CPU 备用队列已经中断并归档在相邻 `lstm_horizon_gradient_cpu_20261022b`，未评分，也未混入 GPU 输出。下文保留准备过程和固定设计；最终状态以 `RESULTS.md` 和 `runs/frozen.json` 为准。\n\n## 为什么尝试这一方向\n\n- 最早 DEV 折虽有 72 个训练起点，但只有 24 个具有完整 289 步标签；相邻输入重叠 97.92%，不能把这些窗口当作独立的日历样本。\n- 对旧 seed42 权重的固定 CPU 诊断中，100→250 步时训练目标下降，而前中后跨度梯度负内积比例从 30.56% 增至 38.89%，前段与末段的平均余弦从 +0.0782 降至 −0.0173。\n- 这只是可检验的关联，不能证明梯度冲突导致退步。新的匹配实验才用于验证是否值得保留。\n\n详见 `proposal.md`、`research/diagnosis.json` 和 `research/diagnostic_summary.json`。`proposal.md`、`protocol_draft.json` 保留提案时的状态；执行授权另记在 `runs/gpu_authorization.json`，不回写历史提案。\n\n## 冻结实验\n\n保持 302,226 参数的原网络、原正态似然与五指标监督、采样、dropout、AdamW 和训练步数。将原标量目标对网络输出的梯度分成前 96、中 96、后 97 步，计算三个 VJP；不重新归一化各段 RMSE。对照直接求和，实验组通过 PCGrad 去除梯度冲突分量后求和，两组计算预算一致。\n\n固定 2 配方 × 3 种子 × 3 DEV = 18 组训练，每组保留 100/250 步，共 36 份权重、2 个实际 PCGrad 候选。候选须相对当前纯方案至少 4 项均值改善、整体误差下降、2/3 DEV 窗口改善、最大单折单项退步不超过 2%，并整体及多数窗口胜过同期控制。最多冻结 1 个，通过父级全局冻结后才运行 CONF。\n\n## 已完成的验证\n\n`runs/cpu_checks.json`：原梯度与",
+    "scripts": [
+      "audit.py",
+      "audit_composition.py",
+      "checks.py",
+      "check_surgery.py",
+      "cpu_timing.py",
+      "delivery.py",
+      "dependency_versions.py",
+      "diagnose.py",
+      "evaluate.py",
+      "gpu_preflight.py",
+      "horizon.py",
+      "ingest_results.py",
+      "predict_frozen.py",
+      "readiness_audit.py",
+      "register.py",
+      "runner.py",
+      "run_stage.py",
+      "sync_bundle.py",
+      "verify_replay.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "lstm_horizon_gradient_cpu_20261022b",
+    "summary": "# CPU 备用执行记录：已中断，不参与选型\n\n旧服务器端口无法连接期间，父任务批准将原封存算法复制到独立 CPU 目录。模型、数据、种子、100/250 步、梯度方法与选择门槛不变；执行设备改为 CPU、4 线程，源码差异完整保存在 `execution_amendment.json`。\n\n随后用户提供新 GPU 服务器，CPU 队列因此停止，转回原 GPU 分支从零训练。\n\n- 完成：`horizon_sum / seed42 / origin720`、`origin864`，各保留 100/250 步。\n- 不完整：`horizon_sum / seed42 / origin1008`，只保留 100 步。\n- 尚未训练任何 PCGrad 组；没有评分、冻结候选或读取新的 CONF。\n- 所有已有检查点及完成标记原样保留，哈希见 `runs/interruption.json`。\n\n这些 CPU 记录仅用于追踪执行过程，不能与 GPU 训练输出合并、当作额外种子或声称准确率提升。请继续使用相邻 `lstm_horizon_gradient_20261022b` 的原 GPU 协议；不要恢复本目录队列。\n\n`runs/backend_reload.json` 对 6 份旧 GPU 权重做了只读 CPU 推理核验：最大预测相对差约 3.84e-6，最大指标相对差约 6.39e-8。这是后端数值差异，不是模型改进。\n",
+    "scripts": [
+      "audit.py",
+      "audit_composition.py",
+      "backend_reload.py",
+      "checks.py",
+      "check_surgery.py",
+      "delivery.py",
+      "dependency_versions.py",
+      "evaluate.py",
+      "horizon.py",
+      "predict_frozen.py",
+      "register.py",
+      "revalidate_preflight.py",
+      "runner.py",
+      "run_stage.py",
+      "sync_bundle.py",
+      "verify_replay.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "lstm_hybrid",
+    "summary": "# 原融合方案 + 从零 LSTM\n\n已经执行少量全局权重的预测层融合试验；不重训、不修改 LSTM，也不把预训练模型预测当作教师标签。\n\n最新总览见 `summary.html` 和 `comparison.csv`。独立训练中的第四轮 LSTM 已在开发集选中；同一融合脚本在 `runs/v4` 仍选出 5% 权重，重复历史平均收益只有 **0.054%**，改善三项，MAE、MAPE 退步。独立 LSTM 在开发上的微小优势没有转化为更好的历史表现，两版融合都缺乏跨折一致性；不能据历史结果回选分支，也没有稳定提升的证据。完整最新过程见 `output/jupyter-notebook/hybrid-round4-results.ipynb`。\n\n当前 `runs/v3` 使用上一版冻结六成员 LSTM。开发折总体均衡标准选出 **95% 原融合 + 5% LSTM（算术平均）**。重复历史回测相对对齐原基线平均改善约 **0.184%**；把同一权重直接用于引用任务里的 LoRA + 平滑修正方案，又比该方案改善约 **0.180%**，四项改善，MAE 退步约 **0.086%**。\n\n但第二开发折只有一项改善，平均误差略增，**没有通过所有开发折的逐折均衡标准**。只保留实验候选，不替换旧候选、不宣称稳定收益。历史区间已曝光，官方隐藏测试未知。内部相对误差均值不是官方综合分；旧提交 CSV 的日历日校准与本次对齐基线不同，不能将这些数字当成旧提交与新提交的真实增益。\n\n阅读已执行的 `output/jupyter-notebook/hybrid-results.ipynb` 或 `runs/v3/report.html`。候选为 `runs/v3/latest_plus_lstm_candidate.csv`；另一份 `original_plus_lstm_candidate.csv` 使用原对齐基线。未提交比赛。\n\n补充比较 log-MSE、sqrt-pinball、asinh-pinball 三条训练分支与原六成员 LSTM，共 56 种混合。没有组合在三个开发折均满足平均改善、至少三项改善、单项退步不超过 2% 的更严格标准。因此停止该分支，未为这些组合追加种子或重复历史评分。登记和完整结果位于同级 `lstm_round4/runs/hybrid_diversity`，包括负面结果。\n\n复现依赖同级 `lstm_scratch` 的数据和对齐预测、`lstm_refinement` 的冻结模型记录与开发预测，以及 `forecast/research_round5_20261012/extension` 的已核验 LoRA/平滑预测：\n\n```bash\npython blend.py --lstm-project ../lstm_refin",
+    "scripts": [
+      "blend.py",
+      "compare_versions.py",
+      "mix_csv.py",
+      "report.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "lstm_innovation_20261018",
+    "summary": "# 闭式 Ridge 与历史检索新对照（2026-10-18）\n\n本轮没有提高准确率，不替换现有模型。它是纯比赛数据的新增线性/非参数对照，**不是 LSTM 升级**。完成 20 组×3 开发区间，按预登记规则冻结前两组，再检验三个确认区间及训练全量候选。全部历史均被重复查看过，不能称为盲测。\n\n| 固定候选 | 相对最佳纯 LSTM 的平均误差增幅 | 相对最新融合的平均误差增幅 | 改善的区间 |\n|---|---:|---:|---:|\n| candidate0 / ridge_t72_a0.1 | 12.4662% | 18.5826% | 0/6 |\n| candidate1 / ridge_t24_a0.01 | 13.5716% | 19.7037% | 0/6 |\n\n两候选五项指标均值都未胜过任一主对照。最好的 Ridge 主要差在 MAPE；近期短窗口相似的轨迹不一定有相似的未来整天形状，检索更差。这个解释是诊断推断，不是已证明的因果结论。没有据此反复修改确认区间配方，也没有进一步放大神经网络。\n\n## 先看什么\n\n1. `protocol.json`：方法、20组有限矩阵、选择顺序、因果边界。\n2. `runs/frozen.json`、`runs/development_rank.csv`：全部开发结果及冻结前两项。\n3. `runs/final_summary.json`：开发、确认、六折五指标原值及相对误差。\n4. `output/jupyter-notebook/innovation.ipynb`：已执行的解释与诊断。\n5. `runs/validation.json`、`runs/resource_ledger.json`：复现验证和资源记录。\n\n## 方法与限制\n\n- **Ridge**：288点输入池化为多尺度统计；末段24/72/288点确定过去可见的归一化；13个预测步线性基函数共享回归系数，闭式求解季节基线的对数残差。与旧的梯度训练线性模型机制不同。没有逐小区挑选外部模型。\n- **检索**：48/96点原始上下文跨小区相似度，K=8/32，时钟门控无/±1小时；检索轨迹的完整289点后续必须在当前查询起点之前。仅原始数值归一化距离，没有预训练嵌入。\n- 第289步的同钟点基线显式排除查询起点及以后。576折没有直接观测的训练第289步标签，模型通过共享系数外推；没有填造标签。\n- 纯训练模块 `innovation.py` 不读取外部预测；旧纯LSTM与最新融合缓存仅由 `evaluate.py` 用来比较。\n- 这两个算法没有随机初始化、随机分组或优化轨迹，因此没有伪造三份种子结果。已验证独立进程载入所有14份固定模型与缓存逐位一致。\n- 重新求解线性方程与原缓存的最大相对数值差约3.8e-15；相同内存布局下仅",
+    "scripts": [
+      "build_report.py",
+      "checks.py",
+      "evaluate.py",
+      "innovation.py",
+      "package.py",
+      "predict.py",
+      "validate.py",
+      "verify_references.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "lstm_joint_target_repr_20261023",
+    "summary": "# 联合标签表示：CPU机制审查材料\n\n当前没有比赛数据训练、GPU运行或新预测候选。`proposal.md` 是短说明，`protocol_draft.json` 是尚未封存的两臂草案。只新增1128个辅助参数，原预测主干302226参数；部署不执行辅助分支。\n\n已通过：\n\n- `synthetic_checks_final.json`：两侧对齐梯度都存在；24/1/0个完整块遮罩、不可见标签/末步替换、空辅助窗口、双精度有限差分、初始化与CPU随机流一致。\n- `control_checks.json`：原LSTM架构在完全合成输入上做两次CPU诊断更新。零对齐的loss、全部梯度、分别clip后的主干梯度、权重及AdamW状态，与原main逐元素相同；缺少target或把辅助参数改成NaN，原推理仍完全一致。\n- `decay_checks.json`：单独模拟AdamW衰减分量，检验连续matrix_exp参数化保持正交。\n\n主干和辅助分别clip1、分别AdamW；如果把重建梯度加入共同clip，零对齐也会改变主干学习，这不是合格对照。原main和辅助损失从未共用一个全参数裁剪范数。\n\n正交不保证目标表示方差不坍缩：合成反例的latent最大方差约4.2e-31，但重建残差能量比为1。方案使用固定重建约束并记录上述量，不能仅凭正交误差小就宣称解决坍缩。\n\n保留的过程记录：\n\n- `revisions/householder/`：初稿及有限差分失败。Householder包含离散对角符号，不适合原样套用本实验的权重衰减；没有为它另开参数搜索。\n- `revisions/preclip_return/`：诊断接口曾返回主梯度张量的引用，clip原地修改后使“裁剪前”比较失真。现接口在clip前复制诊断值，实际更新公式未改。最初 `synthetic_checks.json` 对应这个目录里的源码快照；以 `synthetic_checks_final.json` 和当前源码为准。\n- `../lstm_timealign_review_20261023/withdrawn_stopgrad_proposal.md`：已撤回的单向目标分支设想，未实现或训练。当前分支是真实标签联合监督，不通过改名保留教师蒸馏。\n\n只能将未来两臂收益归因于“加入这个联合辅助机制”，不能宣称学习W优于固定基。后者需要另一个预先登记的机制对照；当前未包含。\n",
+    "scripts": [
+      "audit.py",
+      "checks.py",
+      "check_control.py",
+      "check_decay.py",
+      "check_synthetic.py",
+      "continuation.py",
+      "deterministic.py",
+      "evaluate.py",
+      "finish.py",
+      "gpu_preflight.py",
+      "joint.py",
+      "model.py",
+      "register.py",
+      "runner.py",
+      "run_stage.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "lstm_lowrank_20261018",
+    "summary": "# 纯LSTM：历史空间子空间正则\n\n本轮冻结为空，停止于开发集；不读取CONF，不训练全量，不生成正式候选CSV。\n\n最好的正交候选（仅诊断，不代表入选）为 `orthogonal_0p3_step100_three_seed_mean`。相对当前最强纯组合 bestpure，平均相对误差改善 **-0.653971%**，1/5项均值改善、1/3窗口平均改善，最差单窗口单指标退步4.878554%。正数是误差下降，负数是变差。\n\n同更新数的零正则对照改善+0.040728%，同强度各向同性对照改善+0.270874%。这些是不同参照，不能把弱控制上的收益描述为超过最佳纯模型。\n\n无正则模型从100步到600步，预测修正的平均标准化能量从0.146升至0.225，其中正交方向能量占比从17.21%升至27.61%；它与继续训练后退步的现象相符，但不是因果证明。λ=0.3在600步相对零正则改善0.319586%，仍比bestpure差3.576711%，说明这个有限强度的约束没有解决整体泛化问题。原始只读诊断在`runs/none_residual_geometry.json`。\n\n## 本轮改了什么\n\n保留现有normal头LSTM及完整217维输出，只在训练目标中加入空间残差能量约束。每个训练窗口仅从自身过去288点计算rank8 PCA基底U；按历史log标准差缩放的预测修正R，被分为共享方向和正交方向R−U(UᵀR)。惩罚后者，推理时不用PCA，也不对输出硬压秩。\n\n正交惩罚按209=217−8维归一化，普通收缩按217维归一化。均使用原训练目标的可见标签掩码和覆盖权重；遮罩外位置不参与本轮惩罚。原normal似然、尺度支路、季节中心、模型容量和点预测转换保持不变。\n\n5种配方×3种子×3开发窗口，共45次随机初始化训练；固定100/600步保存90份权重。只有4种正交配方/步数组合的三种子预测平均参与筛选；6个零正则/各向同性控制行只解释机制。每步4个完整时间窗口，每个包含按官方列顺序排列的全部217个小区。匹配初始化、采样流、dropout流、AdamW、更新数。\n\n## 全部结果（DEV）\n\n| 三种子平均配置 | 相对bestpure改善% | 改善均值数 | 胜出窗口 | 最差退步% | 相对零正则改善% |\n|---|---:|---:|---:|---:|---:|\n| none_step100（控制） | -0.697041 | 1 | 1/3 | 5.162702 | +0.000000 |\n| none_step600（控制） | -3.883355 | 0 | 0/3 | 20.556471 | +0.000000 |\n| isotropic_0p03_step100（控制） | -0.711816 | 1 | 1/3 | 5",
+    "scripts": [
+      "audit_results.py",
+      "checks.py",
+      "cpu_geometry_checks.py",
+      "delivery_checks.py",
+      "diagnose_residual.py",
+      "draft_protocol.py",
+      "evaluate.py",
+      "make_notebook.py",
+      "package.py",
+      "prepare_reproduction.py",
+      "regularizer.py",
+      "replay_mean.py",
+      "research_prefix.py",
+      "runner.py",
+      "summarize.py",
+      "write_report.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "lstm_member_swap_20261018",
+    "summary": "# 纯LSTM：normal成员替换与配对差分\n\n**本轮空冻结，保留原纯模型。没有GPU训练、CONF评分或正式候选CSV。**\n\n固定其他成员后，normal完整替换使平均相对误差退步0.072948%；严格配对差分仅改善0.001710%，且只有3项指标均值和1/3窗口改善，未达至少4项及多数窗口要求。这表明上一轮淘汰并不只是“单成员对丰富组合不公平”造成；当前正则修正仍不能稳定改善原组合。\n\n## 实际成员与匹配控制\n\n当前bestpure是12网络：0.075×point@1000＋0.15×mq@1000＋0.525×normal@100＋0.25×recent_log_s13@250。每个家族均为种子42/1903/2026的预测等权平均。旧normal记为N，完整已保存组合记为B。\n\n新R=orthogonal0.3/100、C=none/100、I=isotropic0.3/100均来自上一轮，三种子均值。R/C/I逐种子同起点初始参数、采样表与缓存hash严格匹配；旧N与新C则只配方/数据/种子编号/步数一致，采样及dropout流不同。因此不能把R替换N的收益全部归因正则。\n\nA类为normal槽位替换：`B+0.525α(R−N)`，其余成员权重保持。D类为配对差分迁移：`max(0,B+0.525α(R−C))`，含负C系数，属于纯模型差分修正而不是凸集成。α固定0.25/0.5/1；另有B、A_C、A_I、D_I共10个诊断行。所有实际输出均无需触发裁剪。\n\n## 六个固定候选\n\n| 候选 | 相对bestpure改善% | 改善均值数 | 胜出窗口 | 最差退步% |\n|---|---:|---:|---:|---:|\n| A_R_a0p25 | -0.013194 | 3/5 | 0/3 | 0.256779 |\n| D_R_a0p25 | +0.000730 | 3/5 | 1/3 | 0.056828 |\n| A_R_a0p5 | -0.029684 | 3/5 | 0/3 | 0.517724 |\n| D_R_a0p5 | +0.001253 | 3/5 | 1/3 | 0.113831 |\n| A_R_a1p0 | -0.072948 | 3/5 | 0/3 | 1.051667 |\n| D_R_a1p0 | +0.001710 | 3/5 | 1/3 | 0.228362 |\n\n正数表示误差下降。D_R_a1p0的MAE/RMSE/M6分别改善0.044968%/0.091559%/0.030669%，MAPE/M3分别退步0.144095%/0.014554%。完整A替换相对匹配A_C仅改善0.000870%，并没有消除对原组合的总体退步。全部16行×4参照在`reports/all_comparisons.csv",
+    "scripts": [
+      "audit.py",
+      "checks.py",
+      "delivery_checks.py",
+      "finish.py",
+      "inspect_members.py",
+      "make_notebook.py",
+      "package.py",
+      "predict_frozen.py",
+      "prepare_replay.py",
+      "trial.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "lstm_midband_next",
+    "summary": "# 纯LSTM：中流量损失与稳健性\n\n本轮只调整训练目标，保持上一轮三类 LSTM 主干与容量。全部模型从随机权重训练，仅用比赛原始 CSV；没有读取外部模型预测来训练或构造特征。\n\n**结论：作为研究候选保留，不替换上一轮纯 LSTM：综合均值没有改善，且指标取舍明显。**\n\n登记 **24 配方 × 4 检查点 × 3 开发起点**，每个预测头按 DEV 选一个配方，再以步长0.1搜索三个纯模型的内部权重，随后冻结才评其余三个历史起点。固定配方：point_balanced075_bias025@500, mq_balanced075_bias025@250, normal_balanced075_bias025@250；权重 **[0.4, 0.3, 0.3]**。种子42/1903/2026均按同配方训练；根联合实验使用seed42，种子均值单独报告。\n\n最终三个种子平均，相对上一轮 `lstm_accuracy_next` 九网络组合，六区间平均误差改善 **-0.0371%**，改善 **4/6** 区间，五项均值全部改善：**否**；最差单项退步 **11.4337%**。正数是改善，负数是退步。相对更早旧纯三种子改善 **+1.3225%**，相对当前强融合 `asinh_c288_q35_mean` 的误差差距为 **+5.0332%**（负数代表纯模型更好）。固定seed42相对上一轮九网络的平均改善为 -0.4617%。\n\n五指标六区间均值变化：MAE -2.1813%、RMSE -5.8815%、MAPE +7.9369%、M3 +2.4087%、M6 -2.4681%。\n\n数值复现边界：36个相同配方随机重训对照中，只有3个满足原来的严格预测容差；配置级开发平均指标变化最大 0.2362%，单折单指标变化最大 4.2533%。cuDNN确定性设置不等于所有训练算子都确定；具体原因尚未证实。这里记录的是重新训练轨迹的变化，固定权重的重载一致性另外核验。小于这种观察到的控制漂移的收益不能单独宣称结构突破，仍需结合多种子和区间结果。\n\n因此另行登记了冻结后匹配控制：同主干、同seed、同训练步数，但使用原始控制损失，覆盖六个历史起点与全量1728；固定混合权重也完全相同。新损失的最终三seed组合相对此匹配控制平均改善 **+1.1654%**，五项均值全改善为 **否**，改善 4/6 区间。配对结果只用于归因与稳定性，不重新选型；同seed仍不等于逐位确定。\n\n开发矩阵中，96个单结构/检查点有 2 个平均误差改善，0 个五项均值全改善。全部失败结果保留，不根据确认区间再挑配方、轮数或种子。所有历史均已反复曝光且部分重叠，不是独立盲测，不能直接推断隐藏测试表现。\n\n## 损失的直觉与边界\n\n上一轮中流量30万–100万偏高，本轮尝试让",
+    "scripts": [
+      "build_report.py",
+      "bundle.py",
+      "check_training_prefix.py",
+      "control_reproduction.py",
+      "evaluate_midband.py",
+      "finish_midband.py",
+      "midband.py",
+      "package.py",
+      "predict.py",
+      "validate_delivery.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "lstm_mixup_20261018",
+    "summary": "# 纯 LSTM：同时间原始轨迹混合增强\n\n本轮没有产生可升级的候选。12 个结构 × 固定 100/300/1000 次更新，共 36 个 DEV 候选全部完成；`runs/frozen.json` 为空。按事先协议止于 DEV，未读取本轮 CONF、未增加种子、未训练正式 1728 起点模型，也未生成新的比赛候选 CSV。原有纯模型和发布融合默认均不变。\n\n## 结论与比较口径\n\n所有数字是三个开发窗口 720/864/1008 的五项相对误差等权平均。正收益表示误差下降；这些不是六折成绩或官方隐藏测试成绩。\n\n| 诊断配置 | 对同头、同更新数 none 的收益 | 对当前最佳纯组合的收益 | 含义 |\n|---|---:|---:|---|\n| normal_similar08，100 更新 | +0.126669% | −0.786893% | 本轮总体最接近现有纯方案，仍不合格 |\n| mq_similar02，1000 更新 | +1.907153% | −2.764408% | 五项均值、3/3 窗优于匹配控制；未超过最佳纯组合 |\n| normal_similar02，1000 更新 | +1.216170% | −2.624247% | 五项均值、2/3 窗优于匹配控制；未超过最佳纯组合 |\n\n本轮最接近现有纯方案的 `normal_similar08_step100`，相对当前 bestpure 仅 MAPE 均值改善 1.990981%；MAE/RMSE/M3/M6 分别恶化 1.371206%/2.029821%/1.335418%/1.189001%。只赢 1/3 窗，最坏单折单指标退步 5.216747%，因此没有放宽门槛。\n\n同一个配置相对更早的 pure9 平均误差高 0.370887%，相对本轮锁定发布混合方案高 7.798118%。这三个基准不可互换：\n\n- bestpure（主要门槛）：`../lstm_refine_20261018/runs/cache_final/head09_alpha0p25/{origin}.npy`，先前纯内部 75/25 组合。\n- pure9：`../lstm_accuracy_next/runs/final/ensemble/equal_average/{origin}.npy`，先前三头 × 三种子组合。\n- published_hybrid（仅评分）：`../foundation_gate_20261018/runs/final/load1000000_all_exclude_M6/{origin}.npy`。\n\n**可归因的发现**：弱强度、相似小区配对缓解了分位数和正态头长训练的退步，但没有解决与最佳纯组合之间的差距。随机配对在 1000 更新处令 point/mq/norm",
+    "scripts": [
+      "amend_cache_metadata.py",
+      "audit.py",
+      "cpu_extra_checks.py",
+      "delivery_checks.py",
+      "evaluate.py",
+      "make_notebook.py",
+      "mixup.py",
+      "package.py",
+      "prepare_reproduction.py",
+      "replay.py",
+      "summarize.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "lstm_noembed_20261019",
+    "summary": "# 纯 LSTM：去掉小区身份嵌入\n\n**开发阶段空冻结，没有读取确认窗口，纯模型冠军不变。**\n\n这是振幅锚点门槛（`../lstm_amplitude_20261019`）停止后的备用实验。假设是 normal 成员里 16 维的小区身份嵌入在记忆训练段的小区偏移，导致训练越久越差。\n\n- G：嵌入照常初始化，以保持随机数消耗不变，随后置零并冻结。\n- R0：原 `normal_peer_season` 配方，用同一份脚本重训，作为匹配对照。\n\n两者都替换 bestpure 里 0.525 的 normal 份额，再套上冻结的决策层（`gated_t300000_cell_block_exclude_M3`）。三个种子、三个开发窗口，各保存 100 和 250 步，共 18 次训练，GPU 约 1 分钟。\n\n| 行 | 相对冠军 | 改善指标 | 相对同步数 R0 |\n|---|---:|---:|---:|\n| G@100 | −0.242% | 0/5 | −0.242% |\n| G@250 | −0.515% | 0/5 | +0.212% |\n| R0@250 | −0.728% | — | — |\n\n去掉嵌入后五项全部变差，所以嵌入有用。G 在 250 步比 100 步更差，说明“训练越久越差”不是嵌入造成的。R0 在 100 步与旧 normal 成员的三种子预测，最大绝对差为 22–132（流量量级为 10 万到百万），相对冠军的差为 0.000%，脚本复现了原配方。\n\n`protocol.json` 是登记的门槛，`runs/checks.json` 是初始化一致和前缀不变检查，`runs/development.json`、`runs/frozen.json` 是开发结果和空冻结。\n",
+    "scripts": [
+      "noembed.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "lstm_origin_consistency_20261020",
+    "summary": "# 相邻起点预测一致性：纯 LSTM 有限实验\n\n空冻结，停止于 DEV。未运行新 CONF，也未生成全量权重或候选 CSV。\n\n最低平均误差的实际候选是 `aligned_cosine10_step100`。相对当前纯冠军平均变化 **+0.093941%**（正数为改善），5/5 项均值改善、2/3 个区间改善，最坏单项退步 0.267070%。它相对同起点配对、同步数零正则控制变化 -0.001223%；这些是不同参照，不能互换。完整 14 行、84 个比较见 `runs/comparisons.csv`。\n\n本轮主参照为 `volatility_subsets_20261019` 的 `gated_t300000_cell_block_exclude_M3`，即旧75/25纯组合加固定波动门控。只替换组合中0.525的normal成员，其他纯模型成员和门控参数不变。**没有读取外部模型预测进行训练或选型**。用户随后明确全局目标为相对旧固定混合基准累计达到1%；本轮纯模型内部变化不能直接加到混合模型的累计收益上。\n\n诊断行 `paired_zero_step100` 相对当前纯冠军改善 0.095159%，五项均值改善、2/3窗口改善；`iid_zero_step100` 改善 0.072695%。但 paired 相对 IID 只改善 0.021626%，仅2/5指标和1/3窗口改善，尚不能说配对采样稳定优于IID。两行均为预登记诊断对照，不在本轮事后转正。父级可另立协议检验普通监督训练的收益与互补性，原空冻结保持不变。\n\n100步时，一致性最好的实际候选仍略差于不加一致性项的配对控制，证据不支持将上述收益归因于一致性。250步时，各实际候选相对当前纯冠军全部退步；例如 cosine30 比同步数配对控制改善0.025094%，却仍比冠军差0.188322%。较弱控制上的改善没有转化为最佳纯模型升级。\n\n## 机制与可证伪假设\n\n对起点相隔12行的一对窗口，将较早预测的第13–289项，与较晚预测的第1–277项比较：两者指向同一绝对时间。辅助项惩罚这种预测修订，不惩罚一条预测曲线内部的尖峰。只有位于本折训练前缀内的共同目标参加辅助项；两份监督标签同样严格遮罩。\n\n保留原normal LSTM、原NLL及五误差辅助监督目标。辅助梯度范数最多是主梯度的10%或30%；保护版另外乘正的梯度余弦，冲突时不使用。它只是局部欧氏梯度保护，不能保证AdamW实际一步或泛化误差必然改善。\n\n7配方×3种子×3开发折，共63次随机初始化训练；固定100/250步得到8个实际候选、6个诊断行。三种子42/1903/2026先等权平均，再按预登记规则选型。paired-zero、IID-zero、错位配对是诊断对照，不能事后转正。所有配方两个同步dropout的for",
+    "scripts": [
+      "audit.py",
+      "audit_v2.py",
+      "checks.py",
+      "consistency.py",
+      "delivery.py",
+      "dependency_versions.py",
+      "evaluate.py",
+      "evaluate_v2.py",
+      "finish.py",
+      "ingest_results.py",
+      "inspect_prior.py",
+      "prefix_diagnostic.py",
+      "register.py",
+      "runner.py",
+      "run_stage.py",
+      "sync_bundle.py",
+      "verify_gate.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "lstm_paired_sampling_20261020",
+    "summary": "# 普通监督 LSTM：固定采样确认实验\n\n24次新训练和24次CUDA重载/未来替换已完成，另复用18份已冻结DEV权重。候选顺序始终为paired主、IID次，没有根据确认集更换配方或参数。\n\n| 候选 | 六折平均误差下降，相对最新纯冠军 | 改善指标均值 | 改善窗口 | 最坏单项退步 | 通过纯升级门槛 |\n|---|---:|---:|---:|---:|---|\n| paired_zero | -0.009846% | 2/5 | 4/6 | 1.228587% | False |\n| iid_zero | +0.056391% | 4/5 | 4/6 | 0.792284% | True |\n\n这里的百分比只相对纯模型，不是混合模型收益，也不能直接加到用户“相对旧固定混合基准累计达到1%”的目标上。完整DEV、CONF、六折，以及旧pure9/未门控75:25参照，见 `runs/confirmation_results.json`。\n\n## 为什么另开这个实验\n\n上一轮一致性正则失败：最好的实际候选在DEV改善0.093941%，但不加正则的paired控制改善0.095159%。原实验保持空冻结。这一轮在看到该诊断结果后另行登记，把两种普通监督采样作为固定候选，不把收益归因于一致性。原DEV没有重新训练或重新评分。\n\n两候选的原DEV分别改善0.095159%与0.072695%，均五指标均值、2/3窗口改善。paired相对IID仅平均改善0.021626%、2项指标和1/3窗口更好，因此不预先声称成对采样全面优于IID。历史窗口已多次探索，不能称盲测。\n\n相对旧normal成员，本轮普通训练的窗口抽样、随机流及两次forward的损失归约方式共同变化。因此即使IID候选通过，也只能归因到这一固定训练流程，不能单凭结果证明“IID采样”本身优于旧实现，更不称为新网络结构。paired与IID之间才是同期匹配采样对照。\n\n## 训练与预测组成\n\n全部新权重从随机初始化开始，只使用各起点之前的比赛数据。保持旧normal LSTM、原损失、AdamW学习率1e-4/权衰减0.01/梯度裁剪1、100次更新和42/1903/2026种子。paired每批两个相邻起点对（间距12行）；IID每批四个独立窗口。保留原两次梯度计算和同步dropout，辅助梯度系数为0，仅用于匹配计算/RNG流程。\n\n三种子normal预测先等权平均，替换旧75/25纯组合中0.525的normal槽位，再应用已固定的波动门控。门控非线性，所以 `equal_average` 指normal成员先平均；单seed最终组合只作诊断，不把它们再平均替代主输出。没有任何外部预训练模型预测、权重或蒸馏信号。\n\n本轮IID三个单seed组合相对纯冠军的平均变化分别为-0.01",
+    "scripts": [
+      "audit.py",
+      "delivery.py",
+      "dependency_versions.py",
+      "evaluate.py",
+      "finish.py",
+      "ingest_results.py",
+      "predict_frozen.py",
+      "prepare_confirmation.py",
+      "register.py",
+      "run_confirmation.py",
+      "sampling.py",
+      "seed_diagnostics.py",
+      "sync_bundle.py",
+      "verify_replay.py",
+      "verify_restoration.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "lstm_phase_gate_20261019",
+    "summary": "# 纯 LSTM 峰谷位移：训练前诊断门槛\n\n**门槛未通过，峰谷位移 LSTM 不训练。** 没有使用 GPU，没有生成新的预测候选。\n\n计划是在 bestpure 的 normal 头里加入只用过去信息的季节中心相位位移。动手训练前，先用已保存的 bestpure 开发预测（720、864、1008）回答两个问题：峰谷时间错位是不是主要误差，以及只用起点之前的数据能不能预测这个错位。门槛在运行前登记于 `protocol.json`。\n\n| 诊断（全部 289 步） | 相对 bestpure 平均误差下降 | 改善指标 | 改善窗口 |\n|---|---:|---:|---:|\n| 真值挑选的逐小区位移（±12 步，仅作上限） | 1.711% | 5/5 | 3/3 |\n| 真值挑选的逐小区乘法尺度（同为 25 档，仅作上限） | 4.154% | 5/5 | 3/3 |\n| 只用过去估计的位移 × 0.5 | −0.633% | 0/5 | 0/3 |\n\n过去估计的滞后与真值位移的合并秩相关为 −0.054，三个窗口分别为 −0.019、−0.006、−0.136。\n\n登记条件中，真值位移收益达到 1.5% 这一条通过；但它不到真值尺度收益的一半，说明主要误差在幅度而不是时间。只用过去信息的位移不仅预测不了方向，还让五项全部变差。按协议，本路线到此停止，不追加位移范围、系数或切片。\n\n真值挑选的两行用到了未来标签，只是误差上限，不能当作可实现的收益。三个开发窗口重叠且早已反复使用。\n\n## 文件与复算\n\n- `gate.py`：登记和诊断代码，只需要 NumPy 与 pandas。\n- `protocol.json`：运行前登记的门槛、输入哈希与停止规则。\n- `diagnostic.json`：前 96 步和全部 289 步的逐指标结果、位移直方图和检查项。\n\n在 `competition` 目录、放好 `lstm_refine_20261018/runs/cache_final/head09_alpha0p25/{720,864,1008}.npy` 和官方数据后运行 `python lstm_phase_gate_20261019/gate.py run`。已有 `diagnostic.json` 时脚本会拒绝覆盖，需要在独立副本中复算。\n",
+    "scripts": [
+      "gate.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "lstm_population_den_20261023",
+    "summary": "# 纯 LSTM：只改小批量损失分母\n\n本轮隔离一个训练估计因素：原来每个二窗口 loss 除以该批可见标签质量，候选改除以训练前缀的总体期望质量。网络、主权重、尺度、采样、优化器、随机初始化和更新数不变。不使用外部模型，也不训练事件头。\n\n依据见相邻 `lstm_target_weight_probe_20261023/README.md`。这不是绝对目标时间去重：原重叠标签权重仍存在。NLL/MAE/MAPE/M3/M6 的线性项在精确算术下恢复其原总体加权风险的无偏估计；RMSE 的批内开根仍有非线性偏差。不能称为五指标无偏目标或新预测算法。\n\n固定两臂、三种子、三个 DEV，100/250 更新，共 18 次训练、36 权重。最多一个候选，必须同时通过当前 pure 基线门槛并优于同一步数新训练控制。CPU 检查通过；GPU 运行仍需父级明确交接。没有自动 CONF 或正式 CSV。\n\n先看 `protocol.json`、`runs/cpu_checks.json` 和 `runs/layout_checks.json`。布局检查证明本地组合与原门控函数逐元素相同；本地与旧平台存档的最后几位舍入差异单独记录，不算成收益。CPU 检查中一次 tensor 转标量警告仅来自零阈值断言，不影响值或梯度；诊断更新的权重已丢弃。\n\n授权后在工程根目录运行：\n\n```bash\n.venv/bin/python -u -B lstm_population_den_20261023/run_stage.py\n```\n\n阶段依次为真实模型 GPU 预检、18 训练、36 重载/未来污染检查、固定 DEV 选型与独立审计。脚本保留旧产物，不应在已完成目录覆盖重跑。环境沿用已验证的 Python 3.12.15、PyTorch 2.11.0+cu128、RTX 5090。\n",
+    "scripts": [
+      "audit.py",
+      "checks.py",
+      "deterministic_interpolation_probe.py",
+      "diagnose_backward.py",
+      "diagnose_deterministic.py",
+      "evaluate.py",
+      "gpu_preflight.py",
+      "population.py",
+      "register.py",
+      "runner.py",
+      "run_stage.py",
+      "verify_layout.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "lstm_population_den_compat_20261023",
+    "summary": "# 固定总体分母：确定性执行修订\n\n本实验只检验损失分母这一因素。候选使用训练前缀的总体期望权重质量，控制保留原小批量随机分母；模型、采样、窗口权重、五指标归一化、优化器与训练步数不变。RMSE 仍在小批量内开根，因此不声称所有指标估计无偏。普通加权估计与确定性计算属于已有方法，不是新预测算法。\n\n原目录 `../lstm_population_den_20261023` 在 GPU 预检时停止，尚未训练候选。原插值 CUDA 反传自身存在约 1e-8 相对量级的不确定性；严格模式明确指出 `upsample_linear1d_backward_out_cuda` 无确定性实现。失败记录和原协议完整保留。\n\n此目录的唯一执行修订见 `execution_amendment.json`：两臂共同启用确定性计算，73→289 线性插值保留原生前向，只用固定七项加和计算精确线性算子的转置反传。固定比例为4，权重为1/4的整数倍；不得用于其他插值尺寸。求和顺序与旧 atomic CUDA 不同，因此重新训练匹配控制，不能将历史后端差异解释为分母收益。\n\n优先阅读：\n\n- `protocol.json`、`execution_amendment.json`：预注册方案与数值修订。\n- `runs/cpu_checks.json`、`runs/gpu_preflight.json`：解析梯度、重复反传、未来替换、随机流和重载检查。\n- `runs/all_dev_results.json`、`runs/frozen.json`、`runs/audit.json`：固定候选与审计，只有阶段完成后存在。\n\n新服务器实际环境是 `/ai/aiaiai/aie1903-bottleneck-20261023/.venv/bin/python`，PyTorch 2.11.0+cu128，RTX 5090。既有目录不可直接重启覆盖。全新副本按顺序运行：\n\n```bash\npython checks.py\npython verify_layout.py\npython register.py\n# GPU 授权令牌绑定注册协议，须由父级协调者生成。\nCUBLAS_WORKSPACE_CONFIG=:4096:8 python gpu_preflight.py\n# 父级互补性桥接协议封存后：\nCUBLAS_WORKSPACE_CONFIG=:4096:8 python runner.py screen\nCUBLAS_WORKSPACE_CONFIG=:4096:8 python runner.py audit\npython evaluate.py\npython audit.py\n```\n\n固定18次训练（2配方×3种子×3开发起点）、36个100/250步检查点。最多选一个纯模型候选；无确",
+    "scripts": [
+      "audit.py",
+      "checks.py",
+      "compatibility_checks.py",
+      "continue_stage.py",
+      "deterministic.py",
+      "diagnose_results.py",
+      "evaluate.py",
+      "finish.py",
+      "gpu_preflight.py",
+      "population.py",
+      "register.py",
+      "runner.py",
+      "run_stage.py",
+      "verify_layout.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "lstm_predictive_basis_probe_20261024",
+    "summary": "",
+    "scripts": [
+      "diagnostic.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "lstm_pure_next",
+    "summary": "# 纯自建 LSTM 独立优化\n\n本轮只用比赛原始训练 CSV，从随机权重训练共享 LSTM；没有预训练模型、外部模型预测、蒸馏或教师。独立试验12种配置、每种3个训练步数；随后根据开发集过拟合现象，单独登记前4种配置75/150/225步检查，共48个开发候选，最多冻结两种后才看确认区间。\n\n选定 `direct_log_metric4_early@225`。相对旧纯 LSTM 单模型（`log_metric25`，300步，种子42）：开发区间平均改善 **-0.224%**，六区间平均改善 **0.194%**（负数表示退步）；相对更强的原融合仍有 **5.821%** 五项平均相对误差差距。每个区间五项都改善：**False**；每个区间至少四项改善：**False**。这是独立纯模型研究结果，不自动替换原融合。\n\n六区间都曾被历史实验查看且有重叠，属于探索性历史回测，不能说盲测。结构及步数由开发区间固定，三种子验证不再重新挑选。完整指标包括各随机种子和等权种子平均，见 `runs/stability.json`、`reports/metric_gains.csv`。\n\n## 文件与复现\n\n- `pure_lstm.py`：独立模型、仅原始数据的特征/训练、预算与泄漏检查。\n- `protocol.json`、`runs/frozen.json`：搜索范围、选择规则、数据与源码哈希。\n- `runs/models/`：全部配置日志、预测及权重；种子42/1903/2026。\n- `runs/final/42/candidate.csv`：选定纯模型候选，289行、217小区，尚未提交。\n- `output/jupyter-notebook/pure-lstm.ipynb`：已执行分析 Notebook，只读结果。\n- `environment.json`：运行版本；`runs/budget.json`：本轮独立GPU阶段计时。\n\n依赖同级 `lstm_scratch/data/` 及其只读 Data/metrics 工具。评分另外依赖同级旧实验结果；预测/训练不会读取它们。服务器目录 `/ai/aiaiai/aie1903-next-20261013/lstm_pure_next`，Python为父目录 `.venv/bin/python`。\n\n```bash\npython predict_pure.py --device cuda --seed 42 --out my_pure_lstm.csv\npython predict_pure.py --device cpu --seed 42 --out my_pure_lstm_cpu.csv\npython pure_lstm.py verify\n# 完整搜索会消耗GPU；已有完成记录且身份一致时跳过\n",
+    "scripts": [
+      "build_pure_report.py",
+      "evaluate_pure.py",
+      "finish_pure.py",
+      "package_pure.py",
+      "predict_pure.py",
+      "pure_lstm.py",
+      "short_search.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "lstm_pure_refine",
+    "summary": "# 低容量纯 LSTM 定向优化\n\n仅比赛原始训练CSV，从随机初始化训练LSTM。没有外部模型预测、预训练权重、教师或蒸馏；外部预测只出现在独立评分程序。\n\n本轮登记10个配置×4个训练步数（75/150/300/600），开发区间选定 `smooth64_q45@150`，随后冻结两种配置并一次评估其余历史区间。仍有指标或区间取舍，不能宣称五项均衡提升。旧纯模型与融合默认方案均保持不变。\n\n固定种子42：相对旧纯LSTM单模型六折平均误差下降 **0.3096%**，改善 **3/6** 区间；相对旧纯三种子均值改善 **-0.2833%**；相对上一轮纯单模型改善 **0.0886%**。负数表示退步。与原强融合fusion_frontier仍差 **5.7406%**。完整三个种子及种子平均见 `runs/summary.json`。\n\n五指标的六折平均改善：MAE -0.5739%、RMSE -0.8334%、MAPE 2.0571%、M3 0.3059%、M6 0.5922%。最差单项退步 5.1947%，如超过2%旧护栏会明确保留为研究，不能掩盖。所有历史窗口反复曝光且重叠，不是独立盲测，隐藏测试未知。\n\n## 实现与假设\n\n采用32/64维单层共享LSTM。分段编码减少递归长度；平滑输出头只学习73个节点并插值到289步，试图减少噪声拟合。比较分位数.45/.50、增加MAE/RMSE损失权重、季节残差收缩/幅度约束、历史12/72步趋势。季节统计只取预测起点以前数据，289步同钟点索引有专门检查。\n\n`configs.json` 是完整十项矩阵。`protocol.json` 在训练前登记；`runs/frozen.json` 记录开发选择、预测及源码哈希。不根据确认结果重选结构、步数或种子。确定性cuDNN、TF32关闭的设置同时用于训练和重载；不据此承诺跨不同硬件逐位一致。\n\n开发实验观察：同为64维、q=.45、150步，分段输出相对旧纯模型退步约0.645%，平滑节点输出改善约0.331%。提高MAE/RMSE训练权重使开发RMSE略改善，但总体收益缩小到约0.168%。季节占比、约束残差和额外趋势未胜过上述主模型；150步后继续训练通常更差。它们支持“输出正则化和训练强度值得考虑”，并未证明可以同时解决所有负载与指标。\n\n## 复现\n\n保持同级 `lstm_pure_next/` 和 `lstm_scratch/`，仅复用前者原始数据Bank和后者Data/metrics工具；不加载其模型权重。依赖文件哈希也参与新权重身份校验。Python/PyTorch等版本见 `environment.json`。\n\n```bash\n# 只加载权重，不重新训练，输出路径必须尚不存在\npython predict.py --device cud",
+    "scripts": [
+      "build_report.py",
+      "evaluate_refine.py",
+      "finish_refine.py",
+      "package.py",
+      "predict.py",
+      "refine.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "lstm_recent_stats_20261024",
+    "summary": "",
+    "scripts": [
+      "model.py",
+      "replay.py",
+      "runner.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "lstm_refine_20261018",
+    "summary": "# 纯 LSTM：已有模型互补与遮挡重建预训练\n\n这是独立纯数据研究分支。训练只用比赛原始 1,728×217 数据，从随机权重开始，没有外部权重、外部数据、外部预测输入或蒸馏。所有旧目录只读；本轮不自动提交比赛。\n\n先阅读 `runs/delivery_summary.json` 和已执行的 `output/jupyter-notebook/refine_experiment.ipynb`。`runs/cache_confirmation.json` 是固定纯缓存组合的六折结果；`runs/ssl_confirmation.json` 是本轮新训练模型及匹配控制。正收益表示相对该表明确列出的基准误差下降，不能把纯模型内部进步当成对强融合的提升。\n\n纯缓存首选为 **0.75×pure9 + 0.25×日形状 LSTM 三种子均值**。六折相对 pure9 平均相对误差下降 **0.275877%**，MAE/RMSE/M3/M6 四项均值改善，MAPE 退步 0.192489%，4/6 窗口均值改善，最差单项退步 1.7694%。更保守的 90/10 组合下降 0.155954%，MAPE 仅退 0.007582%，5/6 窗口改善。两者距原 objective_blend 仍差 5.20048%/5.32552%，距最新已发布门控融合仍差 6.12637%/6.25229%。**旧纯模型默认与融合默认均未替换**。\n\n父线程另行登记的“把该纯组合修正迁移到强融合”的 DEV 试验未找到合格候选，因此纯内部收益没有被包装成融合收益。预训练模型的结果和控制归因见本目录独立记录。\n\n新训练的两个冻结结构均没有超过 pure9：normal_supervised@100 的三种子均值六折平均误差高 **0.518062%**；point_pretrain600→fine100 高 **2.483550%**。后者虽然比同总 700 次更新的监督控制平均好 1.378350%，但只赢 3/6 窗口，最差单指标退步 19.4761%；比同样 100 次预测微调的监督控制好 1.867587%，并不等于胜过已有最佳组合。它对低流量的相对误差尤其不稳，整体 MAPE 比 pure9 退步 9.624716%。延长微调在 DEV 上明显恶化，符合小数据下过拟合的迹象，但不能据此排除结构/损失不匹配的影响。\n\n本轮 GPU 阶段共记账 **994.332441 秒（0.276203 小时）**。42/42 组固定权重 CUDA 重载逐位一致。独立父线程重新计算的指标、三种子均值、固定组合、选择顺序与匹配控制也通过核对；相邻根目录 `refinement_20261018/pure_independent_audit.json` 保存独立审计结果。\n\n## 两项独立实验\n\n1",
+    "scripts": [
+      "artifact_sets.py",
+      "bundle.py",
+      "cache_complement.py",
+      "delivery.py",
+      "diagnose_ssl.py",
+      "evaluate_ssl.py",
+      "predict_frozen.py",
+      "reconstruction.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "lstm_refinement",
+    "summary": "# LSTM 第二轮定向优化\n\n这是上一轮历史结果已公开之后进行的探索性优化。以三个开发折选型；1439 起点只用于冻结后重复历史回测，不能再称为盲测。官方隐藏测试仍未知。\n\n新增 24 组配置重点比较：部分标签窗口、逆预测步覆盖加权、分位数 0.3/0.4/0.5/0.6、混合五指标损失、峰值/小区尺度/近期样本加权、同钟点历史轮廓、训练窗口步长、容量及正则化。各模型仍是随机初始化 LSTM，没有外部训练数据、预训练权重或教师预测。\n\n部分窗口只读取截止时间之前的标签；未知标签由布尔掩码排除损失和梯度，逆覆盖权重防止短期预测因样本多而占据目标。样本重叠不等于独立信息量同比增加。\n\n## 复现\n\n使用同级 lstm_scratch 的数据、参考预测和已锁定环境，设置环境变量 AIE1903_BASE_PROJECT。AIE1903_PREVIOUS_PROJECT 指向同级 lstm_research。\n\n    python -m unittest discover -s tests -v\n    python -m research search --out runs/main\n    python -m research stability --out runs/main\n    python -m research freeze --out runs/main\n    python -m research finalize --out runs/main\n    python -m research verify --out runs/main\n\ntrain/backtest/predict/benchmark 命令保留，具体参数见 --help。只能在开发折选训练轮数，全量重训采用开发折最佳轮数的中位数。训练使用同一个 48 GPU 小时总预算账本。\n\n完整保留旧两轮目录和候选，不自动提交比赛。若新候选未在开发折改善，仍保留上一轮候选。所有已完成的已知标签窗口、训练配置、代码哈希、数据哈希、随机种子及学习曲线写入 runs。\n\\nrun_iteration.sh 和 continue_stability.sh 是本次服务器调度记录，含当次进程号。复现时使用上面的显式命令，不原样执行这两个调度脚本。\\n\n## 冻结前追加的训练强度对照\n\n首批部分窗口配置在 1–2 轮达到开发最优后过拟合。新增窗口同时增加每轮更新次数，因此另外登记六组学习率/批大小对照，记录在 phase2_amendment.json 和 configs/phase2_matrix.json。它们属于看到首批开发结果后的自适应探索，不声称事先固定：\n\n    python -m research search --out runs/phase2 --configs configs/",
+    "scripts": [
+      "benchmark_members.py",
+      "gpu_smoke.py",
+      "make_notebook.py",
+      "make_outputs.py",
+      "package_delivery.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "lstm_research",
+    "summary": "# 从零训练循环模型：论文驱动的扩展实验\n\n这是 `lstm_scratch` 的独立扩展，保留旧实验代码、权重与全部结果。扩展发生在最终历史检验之前，起因是用户要求增加研究维度、模型容量并改善 GPU 吞吐。\n\n## 实验范围\n\n- 原有 32 组标准/改进 LSTM 保留；新增 27 组模块化比较，全部随机初始化。\n- 完整残差 LSTM 约 206 万参数，宽深版本约 1,120 万参数。\n- 考虑：容量、时间分块、多尺度、趋势/残差、窗口归一化、历史跨小区混合、注意力预测头、矩阵记忆、五种训练目标、正则化、输入遮蔽、批大小及 BF16。\n- 单小区共享模型和 MLP/注意力机制的对照分别标记，绝不把 Transformer 称为 LSTM。\n- 没有外部训练数据、预训练权重、教师输出或蒸馏。论文与 GitHub 只提供机制参考，具体改动和未采用方向保存在 `research/protocol.py` 及运行后的 `runs/main/protocol.json`。\n\n新增机制不是完整论文复现，也不声称发明新算法。mLSTM 只实现稳定的矩阵记忆机制；RevIN 使用窗口统计与逆变换，未照搬可学习仿射层；FreDF 使用预先固定的频域辅助项。\n\n## 协议与预算\n\n沿用开发起点 720/864/1008、一次性历史检验 1439、正式预测起点 1728，以及完整 289 步、217 列、五项评分。每折只读取起点前的值；标准化、季节基线、跨小区输入也遵守这一边界。\n\n新增配置先训练最多 15 轮，循环模型前四延长至最多 100 轮，耐心 12。最好的两个扩展配置各运行 42/1903/2026 三个种子，同时与原版候选比较单模型和种子平均。最优扩展配置的每个已启用机制都做同设置移除实验，作为解释证据；消融结果不产生未登记的新候选。\n\n结构搜索结束后，对胜出结构本身再登记最多六个精调配置：其余四种损失，以及学习率 1e-4/1e-3。此阶段发生在冻结前，配置写入 `refinement_plan.json` 后才执行；与最初 27 个结构探针分别记录，不把事后选择写成事先固定。`refine_winner.py` 是本轮运行的衔接脚本，含具体进程号；复现时应按记录配置调用 `backtest`，不要原样启动该衔接脚本。\n\n季节残差开启时预测头从零修正开始，关闭时使用框架默认初始化。该项消融反映整个训练配置的差别，不能将差值完全归因于残差公式本身。\n\n整体胜出规则仍为：五指标相对误差均值 < 1、至少三项改善、最差项退步不超过 2%。开发折重叠，不能作独立统计样本。冻结后历史检验只评一次，不能根据其结果再调参。全量训练轮数取开发折最佳轮数中位数。\n\n两个工程共用原工程的 `runs/main/budget.json`，单台 5090 串行，累计上限仍为 48",
+    "scripts": [
+      "benchmark_single_member.py",
+      "make_final_analysis.py",
+      "make_notebook.py",
+      "package_project.py",
+      "refine_winner.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "lstm_robust",
+    "summary": "# LSTM 退步诊断与稳健融合\n\n本轮已完成。结果入口为 `reports/report.html` 和已执行的 `output/jupyter-notebook/robust-fusion.ipynb`。\n\n## 结论\n\n- 上一轮 MAPE 增加 4.7099 个百分点，低于 10 万的真实流量点贡献净增量的 97.235%。相同 652 次更新、相同三种子下，log1p 与 sqrt 目标的 MAPE 分别为 46.1047% 和 55.9629%；sqrt 的 RMSE 更低。这是指标权衡，不能简单用“模型太小”解释。\n- 相同轮数对应不同更新次数。受控实验显示更多更新损伤 MAE/RMSE，却改善 MAPE；所以也不能简单断定训练太久是全部原因。旧两条分支的预测逐元素复现，详见 `runs/mechanism`。\n- 新方案为 `log_metric25`、三个种子 42/1903/2026、各 300 次更新。独立 LSTM 没有超过原融合；此次直接按融合在最差开发折的表现选型。\n- 采用有界 log1p 相对修正，权重 0.1，修正前对数比截断到 ±log(1.5)。对“原预测加一”的最大改变为约 -3.97% / +4.14%，不是普通 90%/10% 算术平均。\n- 对齐原融合的六个起点均通过均衡标准，平均误差改善 0.184%–0.408%；新版 LoRA + 平滑方案已有精确缓存的四个历史起点也均通过，改善 0.180%–0.347%。每折至少三项改善、平均误差降低、单项退步不超过 2%，不代表每项都更好。\n- 720、864、1008 用于选择；冻结后扩展到 576、1152，1439 为已曝光历史压力检验。数据相互重叠且已经被查看，不是独立盲测。部分配对时间块重采样区间跨 0，未修正多次选型偏差；隐藏测试优势未知。\n\n## 文件\n\n- `runs/final/enhanced_frozen_candidate.csv`：在新版原方案基础上的新实验候选。\n- `runs/final/aligned_original_candidate.csv`：在对齐原融合基础上的新实验候选。\n- `runs/steps/frozen.json`：开发选择与冻结证据。\n- `runs/steps/log_metric25/seed*/1728/step0300.pt`：正式候选的三个权重。\n- `runs/final/scores.csv`、`bootstrap.json`：逐区间与不确定性。\n- `runs/diagnostics`、`runs/mechanism`：误差分解、解释性对照。\n- `runs/steps/screening.json`：全部固定更新次数配置，含失败结果。\n- `runs/delivery_checks.json`：C",
+    "scripts": [
+      "blend_ops.py",
+      "diagnose.py",
+      "finalize.py",
+      "mechanism_audit.py",
+      "package_delivery.py",
+      "package_results.py",
+      "predict.py",
+      "prepare_enhanced.py",
+      "report.py",
+      "robust_blend.py",
+      "step_experiment.py",
+      "verify.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "lstm_round4",
+    "summary": "# LSTM 第四轮：早期窗口与目标变换\n\n此轮承接 `lstm_refinement` 的冻结六成员模型，继续从随机初始化训练。只用三个开发折选型。1439 起点的历史结果已公开，此后只能称为重复回测；真正泛化胜负仍需官方隐藏测试。\n\n## 这轮改变什么\n\n16 组配置比较以下机制，完整矩阵写入 `runs/main/protocol.json`：\n\n- 输入长度 288 / 144 / 96。每种短输入保留从 288 开始的对照，再单独允许从其输入长度开始构造训练窗口，以区分输入长度与更早标签的影响。\n- `log1p(y)`、`sqrt(y)`、`asinh(y/s)` 三种目标变换，`s` 为当前训练折各小区流量中位数，最小为 1。\n- 部分真实标签、完整标签、分位数和五指标辅助损失的对照。所有标签必须在该折截止之前；缺失标签的梯度严格为零。\n\n短于一天的早期窗口若缺少同钟点历史，历史基线特征回退到该窗口之前可见流量的几何平均。它只用于历史特征/误差归一化，从不伪造训练标签。`asinh` 尺度和标准化参数只拟合训练前缀。`log_mse` 选项为兼容旧 CLI 保留名称，实际含义是所选变换空间、按小区标准差归一化的 MSE；不能把平方根空间 MSE 写成对数 MSE。\n\n网络仍采用随机初始化的共享 LSTM，包含历史分块、多尺度编码、历史跨小区投影、窗口归一化和未来时间查询。没有预训练权重、外部数据、教师模型预测或蒸馏。\n\n## 复现\n\n在此目录使用此前锁定的独立环境。目录旁保留 `lstm_scratch` 与 `lstm_refinement`；也可通过 `AIE1903_BASE_PROJECT` 和 `AIE1903_PREVIOUS_PROJECT` 指定位置。服务器沿用 `/root/aie1903_lstm_20261012/.venv/bin/python`。\n\n```bash\npython -m unittest discover -s tests -v\npython gpu_smoke.py\npython -m research search --out runs/reproduce\npython -m research stability --out runs/reproduce\npython -m research freeze --out runs/reproduce\npython -m research finalize --out runs/reproduce\npython -m research verify --out runs/reproduce\n```\n\n先各训练至多 20 轮，前四配置延长到最多 80 轮（连续 12 轮无改善早停），前两配置使用 42、1903、2026 三个种子。比较单模型、三种子均值、两",
+    "scripts": [
+      "benchmark_members.py",
+      "gpu_smoke.py",
+      "hybrid_diversity.py",
+      "make_notebook.py",
+      "make_outputs.py",
+      "package_complete_delivery.py",
+      "package_delivery.py",
+      "status.py",
+      "validate_delivery.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "lstm_scale_probe_20261019",
+    "summary": "# 纯 LSTM：前一窗五项最优尺度\n\n**诊断未通过，纯 LSTM 路线按登记条件关闭，没有训练，也没有读取确认窗口。**\n\n比较对象是当前冠军：bestpure 加上波动决策层。对已经完整结束的前一窗，按五项误差贡献给每个小区选一个 0.8 到 1.25 之间的乘数，再把当天预测在对数域加上这个乘数对数的一半。720 没有完整的前一窗，保持原预测。\n\n| 检查 | 结果 |\n|---|---|\n| 与前一窗平均对数误差的秩相关 | 0.603，低于 0.85，不是已经否掉的水平记忆信号 |\n| 三个开发窗口的平均误差 | −0.142% |\n| 改善的指标 | 只有 MAPE |\n| 864 | +0.534% |\n| 1008 | −0.961% |\n\n864 变好、1008 变差，说明这个逐小区尺度传不到下一天。登记条件要求平均至少改善 0.15%、至少四项（含 MAPE 和两项高流量指标）、两个可修正窗口都变好。没有一条满足。\n\n`protocol.json` 是运行前登记的门槛，`diagnostic.json` 是结果，`scale.py` 是代码。\n",
+    "scripts": [
+      "scale.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "lstm_scratch",
+    "summary": "# 从零训练 LSTM：217 小区、289 步预测\n\n本轮执行状态：用户追加了论文调研、模型扩容和 GPU 吞吐优化，最终选型与唯一一次历史检验已转到同级 `lstm_research` 工程。这里保留原有 32 组搜索、损失比较、多种子与消融结果，并提供共享对照缓存和累计预算；本轮不再独立执行这里的 `freeze/finalize`。最终权重、报告和候选见 `../lstm_research/runs/main/`。以下初始流程保留供理解和独立复现。\n\n本工程只用课程训练 CSV，从随机初始化训练模型。Chronos-2 和 TimesFM-3 仅通过独立入口生成对照预测；LSTM 不读取对照预测作为输入、标签或教师信号。\n\n## 环境和数据\n\nPython 3.12，PyTorch 2.11.0。服务器使用 CUDA 12.8 构建，本地验证使用 CPU 构建。服务器执行 `bash setup_server.sh` 创建独立 `.venv`，不替换系统 Python 或驱动。安装完成后保存 `environment.lock.txt`；每次训练另存实际环境版本。\n\n将 `cell_217_train.csv` 和 `cell_217_test.csv` 放在本工程 `data/`。本地若不存在此目录，默认读取相邻 `../forecast/data/`；也可显式传入 `--data-dir`。原始数据不改写。\n\n```bash\n.venv/bin/python -m unittest discover -s tests -v\n.venv/bin/python -m lstm_lab --data-dir data --device cpu backtest --out runs/seasonal.json\n.venv/bin/python -m lstm_lab --data-dir data --device cuda train --origin 864 --epochs 2 --max-batches 4 --out runs/smoke\n```\n\n最后一条是检查训练链路的短运行，使用季节基线作临时早停参考，**不属于正式搜索、不能用来声称胜过旧模型**。\n\n## 固定协议\n\n| 阶段 | 起点索引 | 时间 | 标签范围 |\n|---|---:|---|---|\n| 开发 | 720 | 12-03 11:00 | 720…1008 |\n| 开发 | 864 | 12-03 23:00 | 864…1152 |\n| 开发 | 1008 | 12-04 11:00 | 1008…1296 |\n| 最终历史检验 | 1439 | 12-05 22:55 | 1439…1727 |\n| 正式预测 | 1728 | 12-06 23:00 | 17",
+    "scripts": [
+      "make_notebook.py",
+      "package_project.py",
+      "remote.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "lstm_shape_time_20261020",
+    "summary": "# 纯 LSTM 形状与时点辅助监督\n\n本轮为空冻结；没有候选同时通过当前纯冠军与匹配对照要求，不进入 CONF 或正式起点训练，也不产生新的比赛 CSV。旧纯模型和发布融合推荐保持原样。\n\n本轮只有原始比赛数据和随机初始化权重。它是 [DILATE，NeurIPS 2019](https://arxiv.org/abs/1909.09020) 的小规模改编，参考[官方实现](https://github.com/vincent-leguen/DILATE)；没有外部模型预测、权重或蒸馏。新辅助损失使用同一起点的已可见训练标签；此前失败的一致性方案约束的是不同起点的输出，两者机制不同。\n\n| 配方与步数 | 相对当前纯冠军 | 相对匹配零辅助 | 相对 pure9 | 改善指标/窗口 | 最差退步 |\n|---|---:|---:|---:|---|---:|\n| iid_shape_zero_step100 | -0.000000% | +0.000000% | +0.521539% | 0/5；0/3 | +0.000008% |\n| iid_shape_zero_step250 | -0.483117% | +0.000000% | +0.040843% | 1/5；0/3 | +1.397085% |\n| iid_dilate10_step100 | -0.015358% | -0.015358% | +0.506441% | 3/5；0/3 | +0.296972% |\n| iid_dilate10_step250 | -0.517694% | -0.034545% | +0.006808% | 1/5；0/3 | +2.094035% |\n\n正数表示平均相对误差下降，负数表示变差。所有值仅来自 DEV `[720,864,1008]`，不是六折结论。主参考是上一轮 IID 三种子纯组合；pure9 是更早的纯组合，二者不可混称。零辅助配方仅为匹配归因控制，不参与新候选选型。\n\n100 步 DILATE 的 MAE、RMSE、M6 均值分别改善约 0.0383%、0.0768%、0.0582%，但 MAPE 退步 0.2389%、M3 退步 0.0112%，最终总体变差，三个开发窗口均未胜出。250 步的零辅助对照自身已退步约 0.4831%，说明延长训练的泛化退步并非 DILATE 独有；DILATE 又比这个匹配对照差约 0.0345%。这些结果支持保留较短训练，不能证明所有形状损失都无效。\n\n零辅助 100 步相对旧 IID 的整体差仅约 `4.17e-7` 个百分点，但 9 次重训的正常分量不是逐位一致，最大相对输出差 `4.83e-06`。因此严格区分重训漂移与固定权重重载：后者 36 次均为零差。DILATE 的退步明显大于这次对照漂移",
+    "scripts": [
+      "alignment.py",
+      "audit.py",
+      "audit_composition.py",
+      "checks.py",
+      "check_alignment.py",
+      "delivery.py",
+      "dependency_versions.py",
+      "diagnose_alignment.py",
+      "evaluate.py",
+      "finish.py",
+      "ingest_results.py",
+      "inspect_prior.py",
+      "predict_frozen.py",
+      "register.py",
+      "runner.py",
+      "run_stage.py",
+      "sync_bundle.py",
+      "verify_replay.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "lstm_shapelevel_next",
+    "summary": "# 纯模型：日形状、水平与峰值双LSTM\n\n从随机权重训练，只使用比赛原始 CSV。复用标准数据读取/评分组件，不使用旧模型权重、外部模型预测或蒸馏。旧纯主基准仍是 `lstm_accuracy_next` 九网络；midband 没有替换它。当前融合只做独立评估。\n\n**结论：本轮两个固定候选均未超过旧纯九网络，保留完整失败记录，不替换纯模型主方案。**\n\n## 固定方案与结果\n\n18结构 = 3水平锚点 × 3专家组合 × 2日形状平滑宽度。检查点100/250/500/1000，DEV720/864/1008选择最多两个结构后冻结；不根据CONF576/1152/1439重新选结构、步数或种子。随后先补固定结构三种子DEV平均供根联合登记，再进行CONF；种子42/1903/2026等权平均，不能挑最佳seed。所有历史已曝光且部分重叠，不是盲测。\n\n正数为误差改善；对强融合“差距”的正数则表示纯模型较差。以下均为六区间五指标相对误差比的平均变化。\n\n|候选|固定配方|比旧纯九网络改善|改善区间|五项均值全改善|对当前联合强融合差距|\n|---|---|---:|---:|---|---:|\n|candidate0|recent_log_s13@250|-1.0758%|1/6|False|+6.3806%|\n|candidate1|recent_mean_s13@250|-1.6792%|1/6|False|+7.0157%|\n\n|候选|MAE|RMSE|MAPE|M3|M6|\n|---|---:|---:|---:|---:|---:|\n|candidate0|-0.8308%|-0.4898%|-3.8300%|+1.1297%|-1.3582%|\n|candidate1|-0.8846%|-0.6304%|-6.8391%|+0.6253%|-0.6673%|\n\n开发矩阵72个结构/检查点中，0个综合平均改善，0个五项均值全改善。全部失败保留在 `reports/development_all.csv`，三种子逐折结果在 `reports/metric_gains.csv`。候选编号完全由DEV冻结顺序决定，报告不按CONF改名或替换主候选。每个候选还与同锚点、平滑、步数、种子的log-only模型作匹配对照，结果在 `reports/matched_controls.csv`；选中本来就是log-only时，对照为自身。\n\n## 机制及因果边界\n\n每个训练/预测窗口只取起点之前最多5个完整288点日块。先对 log1p 流量逐日去均值，按0.5的日间衰减平均日形状；平滑只在这个可见日形状内部循环，宽度1或13。水平锚点分别为最近一天均值、去季节后最近24点均值、两者各半。第289步仅重复历史首相位，不读取起点及之后的流量。\n\n慢LSTM读取1",
+    "scripts": [
+      "build_report.py",
+      "bundle.py",
+      "checks.py",
+      "evaluate_shape.py",
+      "finish_shape.py",
+      "package.py",
+      "predict_shape.py",
+      "prefix_all.py",
+      "shapelevel.py",
+      "validate_delivery.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "lstm_skip_20261019",
+    "summary": "# 纯 LSTM 的跨尺度残差和解码残差\n\n**开发阶段空冻结，没有读取确认窗口。纯模型冠军不变。**\n\n现有 normal 成员已经在 LSTM、前馈层和注意力周围有残差。这一轮只加原来没有的两条，并且让它们从零开始，所以训练前的预测和原模型逐位相同：\n\n- S：每个更粗的时间尺度加上上一层更细尺度的结果，两个系数初始为 0。\n- D：细尺度编码器的摘要经过一个初始为 0 的线性层，加到每个解码查询上。\n- R0：同一脚本重训的原配方，用来区分“重新训练”和“新残差”。\n\n三个种子、三个开发窗口、各 100 步，共 27 次训练。新预测替换 bestpure 里 0.525 的 normal 份额，再套上已经冻结的波动决策层，决策层不重新拟合。\n\n| 方案 | 相对冠军 | 改善指标 | 改善窗口 | 相对同步重训的原配方 |\n|---|---:|---:|---:|---:|\n| R0 | 0.000% | — | — | — |\n| S 跨尺度残差 | −0.0004% | 2/5 | 1/3 | −0.0004% |\n| D 解码残差 | −0.0206% | 3/5 | 1/3 | −0.0206% |\n\n重新训练原配方得到的结果和现有冠军相同。跨尺度残差几乎没有离开 0。解码残差动了预测，但 MAPE 退 0.167%、RMSE 退 0.055%，没有达到至少四项改善，也没有超过原配方。\n\n前缀不变和初始预测一致的检查在 `runs/checks.json`。`protocol.json` 是训练前登记的门槛，`runs/development.json` 和 `runs/frozen.json` 是开发结果和空冻结。\n",
+    "scripts": [
+      "skip.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "lstm_target_weight_probe_20261023",
+    "summary": "# 主损失窗口权重诊断：先分清重复与归一化\n\n状态：只有 CPU 读取与枚举计算，**没有训练、候选预测、DEV 评分或 CONF**。封存的事件头结论不变。本目录是独立下一方向证据，普通重权和比率估计不能称为新算法。\n\n## 找到了什么\n\n`lstm_pure_next.Bank` 原主权重为 `w[i,h] = visible[i,h] × N / visible_count[h]`。因此它在全总体分母下平衡预测步 h，不按绝对目标时间 t 去重。同一标签在 1–49 个窗口出现。实际 iid_zero 采用两个 batch-size=2 的 loss 等权平均；每个 loss 又除以当批 `sum(w)`，于是不同可见长度的窗口被再次重新分配权重。\n\n设 `d[i]=sum_h w[i,h]`，均匀独立抽取两个窗口 i、j，NLL/MAE/MAPE 在固定尺度前的线性名义系数为：\n\n`a[i,h] = w[i,h] × (2/N²) × sum_j 1/(d[i]+d[j])`。\n\n这里按全部小区聚合。`diagnose.py` 计算上式，`verify_thresholds.py` 另外直接枚举 N² 对窗口核验。报告描述名义系数，不能视作模型实际梯度影响。RMSE 的开根和 M3/M6 的阈值分母需分别处理。\n\n| DEV cutoff | 最近 144 点实际期望质量 | 均匀目标时间质量 | 平均数据龄 / 均匀龄（行） | 前/中/后段 horizon 质量 |\n|---|---:|---:|---:|---|\n| 720 | 61.66% | 33.33% | 128.3 / 215.5 | 40.71 / 31.75 / 27.54% |\n| 864 | 41.08% | 25.00% | 198.6 / 287.5 | 38.05 / 32.19 / 29.76% |\n| 1008 | 30.78% | 20.00% | 270.2 / 359.5 | 36.77 / 32.45 / 30.78% |\n\n三个 horizon 段按 `array_split(289,3)` 划分，为 97/96/96 点；严格均匀 h 时不是三个完全相等的 1/3。5 分钟一行。原 100 更新三种子的真实抽样记录也有相近偏向，逐 seed 数值保存在 `mass_diagnostic.json`。其中六时段汇总以数据首个时刻 23:00 为周期起点，每段四小时，并非自然日从 00:00 开始的六等分。\n\n固定总体分母但不去重时，最近 144 点质量变为 54.40%/34.45%/25.43%，仍存在绝对时间的不均衡。因此**重复目标权重和随机分母是两个独立因素**。反过来，仅把每份出现权重除以该目标总出现质量、仍保留随机分母，也不能得到精确目标均衡：",
+    "scripts": [
+      "diagnose.py",
+      "verify_thresholds.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "lstm_timealign_review_20261023",
+    "summary": "# TimeAlign：只读机制核对，尚未注册或训练\n\n**设计状态更正：下文最初的 stop-grad 目标分支适配已撤回，不会实施。** 原稿保存在 `withdrawn_stopgrad_proposal.md`，仅作历史。用户明确排除教师模型预测/蒸馏；实际待检验方案另见 `../lstm_joint_target_repr_20261023/proposal.md`，采用两侧都回传的纯联合真实标签监督，没有停止梯度目标分支。论文原机制与项目实际改编必须分别描述。\n\n结论：**目标重建表征对齐是本项目尚未实测的训练机制，可以保留为下一项小对照，但现有证据不足以承诺收益。** 它不能增加独立时间跨度，也不能让不可预测尖峰变得可预测。当前固定分母实验优先，不据此扩展网格。\n\nTimeAlign 训练时另建目标序列的自编码器，将预测分支的表征与停止梯度的目标表征对齐；部署只使用历史预测分支。论文讨论频谱失配，实际方法是表征对齐，而非直接增加频域误差项。这里可引用其机制，不称为自行发明的新算法。[论文 v4](https://arxiv.org/html/2509.14181v4)\n\n核对作者仓库固定提交 `ab2dff5bde250f82e29d8755f87a494921857d71`：实际模型调用 `glocal_align_ablation`，含局部项与 token Gram 关系项；目标表征在对齐处 detach，重建损失仍训练其自编码器。原脚本的主目标是 L1。我们的五指标主损失若保留，就属于机制改编，不能称为完整复现。[模型代码](https://github.com/TROUBADOUR000/TimeAlign/blob/ab2dff5bde250f82e29d8755f87a494921857d71/models/TimeAlign.py)、[训练代码](https://github.com/TROUBADOUR000/TimeAlign/blob/ab2dff5bde250f82e29d8755f87a494921857d71/exp/exp_long_term_forecasting.py)\n\n| 已有方向 | 已核对的实际机制 | 与此方向的区别 |\n|---|---|---|\n| `lstm_lowrank_20261018` | 历史窗口 PCA 基底约束空间修正能量 | 没有目标自编码器或历史→目标表征对齐 |\n| `lstm_midband_next` | 按真实流量高低划分损失，增加中流量组误差/偏差项 | midband 是流量范围，不是频谱中频 |\n| `lstm_shape_time_20261020` | 可见标签块上的 DILATE 曲线形状/时点约束 | 约束输出路径，不学习重建目标表征 |\n| `lstm_b",
+    "scripts": [],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "mechanism_joint_20261020",
+    "summary": "# 固定机制联合：只有三项改善，空冻结\n\n在三个单方向分支失败后另行登记：互补分组、局部IQR-Huber、统一增强三个方向非负组合，再加全局校准。总系数≤1，每方向已夹至±0.5当前预测，所以最小输出仍≥0.495当前预测。没有新增网络、预测缓存或参数网格。\n\n六个保护集合对应6次联合拟合，另6次统一增强+校准匹配控制。联合最好的DEV平均改善0.022941%，只改善RMSE、MAPE、M3三项，MAE恰在零改进边界，M6退步0.093040%。匹配控制平均改善0.022942%，略好于联合，亦只有三项。未达到四项门槛，也没有证明新机制互补带来独立收益。\n\n控制行名保留为`calibration_*`，但本分支的实际控制含**uniform boost和calibration两个系数**，并非纯校准；protocol和common.design的定义明确。fit.py顶层模板说明不用于解释此分支。原冻结字节不改。\n\n独立审计重建所有方向，核对系数总和、非负保证、匹配正则/边界、规范指标、控制归因和冻结排序；12行/36份预测及指标最大差为0。三个方向依赖均按原注册SHA核验。未评分新的CONF，不更换推荐。\n\n优先查看 `protocol.json`、`runs/development.json`、`runs/attribution.json`、`runs/frozen.json`、`audit.json`。competition目录下入口：\n\n```text\npython subspace_reliability_20261020/audit_independent.py --project mechanism_joint_20261020\n```\n\n审计拒绝覆盖既有报告，完整复核请使用独立副本。该方向是看到单分支DEV失败后的新探索，所有历史窗口均反复曝光，不称盲测。\n",
+    "scripts": [
+      "common.py",
+      "fit.py",
+      "register.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "mechanism_round_20261020",
+    "summary": "# 累计 1% 之后的机制研究\n\n本轮固定参照为已发布的 `matched_mean_exclude_M6`，不把此前累计改善再算成本轮收益。目标为至少四项平均指标改善、六个区间中多数整体改善、五项相对误差平均下降，且任一区间单项退步不超过 2%。五项均改善优先。\n\n开发阶段先要求 **2/3 窗口改善**，冻结后最终复验才要求 **4/6 窗口改善**。本轮融合在开发阶段即停止，没有生成或评分新的 CONF 候选；下面的 102 次拟合不是 102 次六折复验。\n\n本轮融合路线没有产生合格升级，继续推荐上一版正式 CSV：\n`../foundation_subspace_20261020/runs/final/matched_mean_exclude_M6/candidate_official.csv`。\n它相对旧固定基准的六区间五指标平均相对误差累计下降 **1.011785%**；五项平均指标全部改善，6/6 区间整体改善。此数字是上一轮结果，本轮新增融合收益为 **0%**。\n\n## 做了哪些实验\n\n| 方向 | 机制和对照 | 实际计算 | 开发阶段结论 |\n|---|---|---:|---|\n| 分歧与频谱修正 | 根据三个分组预测的分歧降权、符号一致性降权、DCT 低频投影；配统一收缩/增强对照 | 48 次拟合 | 主机制没有通过门槛 |\n| 稳健分布决策 | 从同一模型九个分位数中求 IQR 尺度 Huber 中心；配固定相对尺度、中央均值对照 | 24 次拟合 | 最优修正为零 |\n| 互补分组 | 固定三视图，交换小区标签减少重复出现的小区对；配不看重复代价的随机交换对照 | 12 次新原生预测、18 次拟合 | 最优修正为零 |\n| 固定联合修正 | 互补分组、局部 Huber 和统一增强三方向组合，非负权重总和不超过 1 | 12 次拟合 | 最好约 0.022941% 改善，但只有三项改善；简单增强对照约 0.022942% |\n| 自建 LSTM | 逐点主损失加小时尺度 DILATE 形状／时点监督；配相同计算预算的零辅助控制 | 18 次训练、36 份权重检查 | 100 步比当前纯模型退步约 0.015358%，250 步退步约 0.517694%，未保留 |\n\n融合共 **102 次固定拟合**。同一预测上拟合少量系数是 CPU 工作，不能称为 102 次大模型训练。互补分组使用已有冻结 Toto 权重；纯 LSTM 从随机权重开始，不借助外部模型预测。\n\n纯 LSTM 的 100 步零辅助对照与上一版 IID 组合的平均误差差异仅约 `0.000000417` 个百分点；因此 DILATE 的退步可与数值漂移区分。250 步零辅助对照也退步约 0.483117%，说明本配置训练更久并没有改善开发预测。以上均为三个 D",
+    "scripts": [
+      "audit_fusion.py",
+      "close_empty_round.py",
+      "evaluation.py",
+      "verify_delivery.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "partial_residual_gp_20261022b",
+    "summary": "# 同一预测路径的部分误差条件校准\n\n本轮未产生合格候选，不执行新候选的确认折评分，不生成正式 CSV。\n\n## 结果\n\n在开发起点 720、864、1008 上完成 3 条 Toto 原生预测、18 条修正方向和 42 组约束拟合。6 个机制是学习协方差 GP、固定协方差、常数偏差衰减、EMA 衰减、季节误差 GP、打乱时间顺序 GP；另有单独全局校准对照。\n\n- 最大平均相对误差改善为 **0.026158864%**，来自常数偏差对照，改善 3 项指标、2/3 个区间。\n- 该配置 RMSE 改善 0.125774%，MAPE 改善 0.039515%，M6 改善 0.009683%；MAE 基本不变，M3 退步 0.044177%。未满足至少四项改善。\n- 学习协方差 GP 最好仅改善约 0.001036%，只有 2 项指标改善。\n- 独立重建 18 条方向及 126 个预测，重算全部 42 组五指标和验收门槛，结果一致。GPU 原生预测通过重复调用、输入截断、未来替换和权重重载检查。\n\n先看 `runs/independent_audit.json`，详细配置与结果见 `protocol.json`、`runs/development.json`。`runs/retention_frozen.json` 的候选列表为空。\n\n## 方法及边界\n\n在当前起点前 48 步启动冻结的 Toto，用此前 512 步预测 337 步。当走到当前起点时，前 48 步真实值已知，剩余 289 步仍未知。只用这 48 步的对数误差估计两个指数协方差分量与噪声的幅度：时间常数分别为 12 步（1 小时）和 144 步（12 小时）。\n\n后验均值为 `K_future,past @ solve(K_past,past, observed_error)`。它产生对当前保留融合模型的有界乘法修正；不是直接采用较旧的预测。误差归一化、幅度估计和所有特征仅访问起点前数据。\n\n三个开发折中，学到的慢变化分量幅度为 0.0073–0.0108，明显小于快变化分量 0.44–0.73。模型将近期误差主要解释为短期变化，推到一天后修正已经很弱。这支持“短期误差难以稳定外推到整天”这一解释，但不证明所有在线适配方法均无效。\n\n项目已有 `fusion_online_next` 使用部分已知标签的 EMA；本轮新增点是**同一预测路径上的双时间尺度条件推断**，不能宣称首次利用部分标签，也不是新发明 GP。协方差用于构造点预测修正；经过裁剪和迁移到另一融合预测后，不宣称提供校准的预测区间。\n\n研究参考：[TAFAS](https://arxiv.org/abs/2501.04970) 的部分已观测标签适配思路；[GPML](https://gaussianprocess.org/gpml/",
+    "scripts": [
+      "audit.py",
+      "common.py",
+      "fit.py",
+      "make_directions.py",
+      "native.py",
+      "register.py",
+      "select_candidates.py",
+      "verify.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "population_bridge_20261023",
+    "summary": "",
+    "scripts": [
+      "audit.py",
+      "bridge.py",
+      "optimize.py",
+      "preflight.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "quantile_decision_20261018",
+    "summary": "# Toto 原生分位数决策：DEV 未通过\n\n本轮 12 组配方相对已发布融合方案仅有 2 或 3 项平均指标实际改善，未达到至少四项要求；6 个纯校准对照均未满足约束。冻结集合为空，未读取本轮 CONF、未生成新最终 CSV、未修改默认候选。\n\n不同评价损失可能对应不同的最佳点预测，这是本实验的动机。[Gneiting: Making and Evaluating Point Forecasts](https://arxiv.org/abs/0912.0902) 讨论预测目标与评分函数的匹配。本实现是有限样本五指标约束拟合，没有解析 Bayes 最优保证，也不是贝叶斯方法复现。另一篇建议文献 [Quantiles as optimal point forecasts](https://www.sciencedirect.com/science/article/pii/S0169207010000063) 的出版社页面返回 403，未据未读取的正文作结论。\n\n明确区分参考：original target 为 accuracy_seed_next/runs/objective_blend/equal_average；published 为 foundation_gate_20261018/runs/final/load1000000_all_exclude_M6。DEV 720/864/1008；CONF 576/1152/1439。所有历史窗口此前已反复曝光且重叠，本轮是在旧门控复验和纯增量迁移之后登记的探索，不是盲测。\n\n固定输入仅为 Toto raw_joint_c576 的 q0.3、q0.5、q0.7。b 是 original target 预测，g=b/(b+1000000)。shared 对各分位使用 dτ=g*(qτ-b)；partitioned 分别用 d0.3=g*(1-g)*(q0.3-b)、d0.5=g*(q0.5-b)、d0.7=g²*(q0.7-b)。p=(1+cal)*b+Σwτ*dτ。未根据本轮 CONF 更换分位点或门控。\n\n权重非负且和≤0.6，cal∈[-0.01,0.01]，保证预测≥0.39*b。正则为 0.01*((Σw)²+w0.3²+w0.7²+cal²)；两个旁侧分位权重为零时，与原中位数配方的正则精确相同，避免复制专家造成正则人为减小。初值采用已发布配方完整精度 [0,0.5434514105979565,0,0.003213100078256729]。\n\n2 种结构 × 6 保护集合（五项全保护或五个四项子集）=12 拟合，另加 6 校准对照。目标为 original target 的五指标误差比值均值；逐 DEV 折每指标相对两参考均不可退步超过 2%；受保护均值相对 published 不可退步。浮点",
+    "scripts": [
+      "decision.py",
+      "finish_failure.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "recent_stats_bridge_20261024",
+    "summary": "",
+    "scripts": [
+      "audit.py",
+      "bridge.py",
+      "optimize.py",
+      "preflight.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "refinement_20261018",
+    "summary": "# 发布后继续优化：2026-10-18\n\n本轮固定比较目标仍为 `accuracy_seed_next/runs/objective_blend/equal_average`，不因上轮发布而移动目标。上轮已发布的 `foundation_gate_20261018/load1000000_all_exclude_M6` 另作稳定参照。原定额外1%目标尚未完成，已发布结果为0.870623%。\n\n所有历史区间已经看过且存在重叠；本轮只可能提供进一步的探索性回测证据。DEV为720、864、1008，后续固定检查为576、1152、1439，正式预测起点1728。每个子实验先登记有限设计、仅用DEV选定并冻结，再检查其余区间；本轮结果不能称为独立盲测。\n\n## 已确认结果与阅读顺序\n\n| 试验 | 六区间结果 | 处理 |\n|---|---|---|\n| 旧选择器数值边界审计 | 相对原目标下降0.923667%，相对已发布版只有两项改善 | 保留研究记录 |\n| 匹配固定权重 / 区间宽度条件权重 | 最好相对原目标下降0.985365%；比发布版下降0.119293%，但只改善MAPE/M3 | 保留候选CSV，不替换默认，不把0.985%写成达到1% |\n| 纯LSTM内部75/25组合 | 相对pure9下降0.275877%，四项均值改善，4/6区间改善 | 保留纯分支候选；仍比已发布融合差6.12637% |\n| 新LSTM监督 / 遮挡重建预训练 | 冻结三种子均值分别比pure9差0.51806% / 2.48355% | 不替换旧纯模型 |\n| 纯组合变化量迁移到融合 | 18个DEV拟合/对照，无合格候选 | 空冻结，未继续CONF |\n| Toto分位数非负组合 | 18个DEV拟合/对照，无合格候选 | 空冻结，未继续CONF |\n| Toto2.0 2.5B规模对照 | 18个DEV拟合/对照；直接替换1B时修正权重为0，独立加入的微弱收益只有三项改善 | 空冻结，未继续CONF，不替换默认 |\n\n同一个百分比必须带上参照对象。纯分支的进步不是对混合模型的进步；对原目标底座的进步也不等于对最新发布版的进步。候选“保留”表示可审计的研究成果，不等于自动替换比赛推荐。\n\n新LSTM的训练实验不是完全无效：600步重建后100步预测微调，比相同700总步数的监督控制平均好1.37835%，但只有3/6窗口更好，且个别指标波动很大；它仍落后现有pure9。增加训练复杂度有局部作用，但不足以抵消编码器/训练方案的总体差距。不能把对弱控制的改善说成对当前最佳模型的改善。完整GPU训练、验证、匹配控制及42次重载共记账994.332441秒（0.276203 GPU小时），固定权重重载全部逐点一致。\n\n先看本README和已执行的 `output/",
+    "scripts": [
+      "audit_fusion.py",
+      "audit_pure.py",
+      "audit_scale.py",
+      "build_report.py",
+      "build_summary.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "relative_adapter_transfer_20261023",
+    "summary": "",
+    "scripts": [
+      "audit.py",
+      "optimize.py",
+      "preflight.py",
+      "register_protocol.py",
+      "transfer.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "relative_strict_transfer_20261023",
+    "summary": "",
+    "scripts": [
+      "audit.py",
+      "optimize.py",
+      "preflight.py",
+      "register_protocol.py",
+      "transfer.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "representation_joint_20261022",
+    "summary": "# 表示方向的有限联合检验\n\n在坐标分支空冻结后、查看份额分支开发分数前登记 12 次联合拟合。主组合为 PCA 原生预测差、raw_share、CLR_share 三个方向；对照为标准化原坐标差和旧 Toto 预测闭合份额。保留与单项实验完全一致的基准、评价和非负预测约束。\n\n方向系数非负、总和不超过 1；另外仅允许 ±0.5% 整体校准。这样每个受限方向叠加后仍保持预测非负。使用解析梯度 SLSQP，并检查数值梯度、实际评分、系数边界和约束可行性。结果表中的 `calibration_*` 是沿用执行器的名称，此处实际包含**两个匹配对照方向和校准项**，不是纯校准。\n\n结果：六个主组合均选择零修正。最好的对照平均相对误差下降 0.005603247%，但只有三项均值改善、1/3 开发窗口改善，RMSE 退步 0.107005%，未达门槛。冻结候选为空，没有新增确认评分。\n\n为排除优化器误停的解释，空冻结后另用线性规划检查当前点的可行下降方向；六种受保护指标集合下，主组合的一阶最优方向目标均为零。该检查是局部诊断，不是对所有可能预测器的全局不可改善证明，也未生成新候选。\n\n复现入口：`register.py` 绑定已有原生预测和源码，`fit.py` 完成固定 12 次 DEV 拟合。`protocol.json` 为搜索前协议；`source_registration.json`、`runs/gradient_checks.json`、`runs/frozen.json`、`local_feasibility_diagnostic.json` 为核对记录。完整独立评分见上层 `representation_round_20261022/audit.py`。\n",
+    "scripts": [
+      "common.py",
+      "fit.py",
+      "register.py",
+      "verify_local_diagnostic.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "representation_round_20261022",
+    "summary": "# 2026-10-22：表示学习与历史信息压缩\n\n**本轮没有合格升级，推荐预测与纯 LSTM 冠军均保持不变。** 新增保留收益为 0%，全部失败实验仍交付用于复核。\n\n本轮从已发布的 `matched_mean_exclude_M6` 继续。它在既有六个历史区间相对旧固定基准的五项相对误差平均下降 **1.011784701%**。这不是本轮新增收益，也不是官方隐藏测试集成绩。\n\n筛选仍要求：至少四项平均指标严格改善、超过半数窗口的平均相对误差下降、整体均值下降，且任一窗口任一指标退步不超过 2%。有重叠且反复接触过的历史窗口只用于探索，不能用作独立泛化证明。\n\n本轮机制与对照：\n\n| 方向 | 新机制 | 匹配对照 |\n|---|---|---|\n| 完整坐标预测 | 在全秩 PCA 坐标中调用冻结模型，再完整逆变换 | 原坐标标准化、固定随机旋转 |\n| 份额预测 | 单独预测小区占全网流量的份额，有界恢复并保持逐时总量 | 旧模型预测的归一化份额 |\n| 联合修正 | 固定组合 PCA 与两种份额修正，检查误差是否互补 | 对应原坐标与旧份额组合 |\n| 纯 LSTM 信息瓶颈 | 压缩历史记忆，抑制对无关细节的依赖 | 同结构、同噪声、无 KL 约束 |\n\n前三支已完成 **15 份新增原生预测、60 次融合拟合、180 份开发预测独立复算**，没有通过保留门槛的候选。最佳非零对照仅改善 0.005603247%，只有三项均值和 1/3 开发窗口改善。PCA 加入 1% 修正的解释性检查表明它改善绝对误差，却同时伤害 MAPE 和 M3；这说明换坐标本身并不保证得到更合适的点预测。\n\n总量协调先做了 DEV 的理想化诊断：即便使用真实未来总量，当前分摊方法也不能满足多指标目标，因此没有继续运行总量专家。这个诊断不属于可部署模型，不计入性能改善。\n\n纯 LSTM 完成 18 次从随机权重训练和 36 份权重重载检查。100 步信息瓶颈版相对当前纯冠军退步约 0.114220%；250 步版退步约 0.384845%。250 步版虽然比同结构、同噪声、无 KL 的对照改善约 0.505546%，仍不构成对当前冠军的升级。它缓解了这一设置的长训练退步，但没有证明能进一步提升本任务准确率。\n\n没有新增确认阶段、正式候选 CSV 或比赛提交。完整结论及逐指标结果见 `final_audit.json` 和已执行的 `representation_results.ipynb`。\n\n## 队友从哪里开始\n\n1. 阅读本页和 `final_audit.json`，区分研究版本与正式推荐预测。\n2. 打开 `representation_results.ipynb`，复查表格、基准与失败原因。\n3. 运行 `python representation_round",
+    "scripts": [
+      "audit.py",
+      "close_empty_round.py",
+      "verify_delivery.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "returned_iterate_validation_20261023",
+    "summary": "",
+    "scripts": [
+      "aggregate.py",
+      "api_check.py",
+      "assess.py",
+      "audit.py",
+      "compatibility.py",
+      "core.py",
+      "engine.py",
+      "experiment.py",
+      "numerical_safety.py",
+      "preflight.py",
+      "register.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "sampling_bridge_20261020",
+    "summary": "# 普通 LSTM 训练变化能否迁移到融合方案？\n\n纯模型上的提升不一定能改善已有融合。这里固定使用纯分支的 `paired_zero_step100`、`iid_zero_step100` 三种子均值，将“新纯模型减旧纯冠军”的差分有界加入本轮融合基准，并与单独整体标定作比较。\n\n```text\np = g + alpha * clip(new_pure - old_pure, -0.5*g, 0.5*g) + calibration*g\n```\n\n18 次开发拟合后没有候选满足至少四指标改善等保留条件，冻结为空，不执行确认。最佳尝试也只有三项指标改善。完整系数、失败结果见 `runs/development.json`，独立复算见 `../innovation_round_20261020/sampling_bridge_20261020_audit.json`。\n\n这项失败说明新 LSTM 与原融合已有成分可能重复，不能把纯分支收益直接加到融合收益上；本实验并未证明所有 LSTM 差分融合都无效。\n",
+    "scripts": [
+      "common.py",
+      "fit.py",
+      "register.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "selector_precision_20261018",
+    "summary": "# 旧门控选择器的数值边界审计\n\n本目录不改变已发布方案，也不修改上轮冻结文件。上轮优化器认可很小的约束误差，后续筛选却严格比较 `ratio <= 1.02`，使一个已有的开发候选因约 `2.4e-11` 的比例差被排除。\n\n本次预先登记统一的比例容差 `1e-8`，从原30个开发候选中按原规则重选**一个**，冻结后才评估其余历史区间；没有重新训练、增加流量阈值或根据本次确认结果换候选。\n\n选中 `load300000_all_exclude_RMSE`，结果：\n\n- 相对本轮原目标底座，六折平均相对误差下降 **0.9236666%**，五项均值改善，5/6区间整体改善。\n- 最大单项退步 **2.0000000024%**，与2%仅有浮点误差量级差异。\n- 相对已经发布的0.870623%方案，综合仅改善 **0.0567255%**；MAPE与M3改善，但MAE、RMSE与M6退步。\n- **保留为数值审计结果，暂不替换已发布候选；仍未达到原定额外1%目标。**\n\n这不是新算法收益，也不是独立盲测。历史区间已反复用于研究。本次容差只用于一致处理数值误差，不能解读为事后放宽实际退步门槛。\n\n`protocol.json`记录事前规则与来源哈希；`frozen.json`保存唯一选择；`evaluation.json`包含逐折五指标以及相对两个固定参照的结果；`predictions/`为七个登记起点的辅助数组，未生成比赛提交。\n\n初次执行顺序如下，现有文件受到拒绝覆盖保护：\n\n```bash\npython selector_precision_20261018/audit_selection.py register\npython selector_precision_20261018/audit_selection.py evaluate\n```\n",
+    "scripts": [
+      "audit_selection.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "signed_sundial_20261018",
+    "summary": "# Sundial 有界反向偏离校正：确认失败，保留发布版\n\n本轮没有可升级方案。开发区间首选曾有五项均值改善，但固定系数在三个确认区间全部出现综合误差退步。六折只剩 MAE、MAPE 两项改善，且相对原目标的单区间 RMSE 退步超过 2%；不能用略好的总体均值掩盖这些失败。\n\n这些历史窗口在之前研究中已经多次曝光，且互有重叠。本轮是在旧非负融合全部得到零系数后的明确新探索，**不是独立盲测**。所有新参数仅在 DEV=[720,864,1008] 拟合，冻结两候选后只评一次 CONF=[576,1152,1439]，未再改权重、阈值或采样种子。\n\n## 固定机制\n\n令 `g` 为已发布 Toto 融合预测，`q` 为原 Sundial 预测：\n\n```text\nd = clip(g/(g+1e6) * (q-g), -0.5*g, 0.5*g)\np = g + alpha*d + cal*g\nalpha ∈ [-0.6,0.6], cal ∈ [-0.005,0.005]\npenalty = 0.001*alpha² + 0.01*cal²\n```\n\n所有修正特征只来自可部署预测值，无未来真流量路由。边界保证 `0.695*g ≤ p ≤ 1.305*g`，无需事后裁剪预测。负系数表示朝模型偏离的反方向校正，不是对 Sundial 本身精度更高的主张。\n\n8 个固定专家为 raw/log1p × context288/576 × mean/median。每个配六种保护子集（五项或任意四项），共 48 拟合，另有 6 个匹配纯校准对照。保护指标 DEV 平均比值要求 ≤0.9999，即至少改善 0.01%；双参考每折每指标≤1.02，统一比值容差 1e-8。SLSQP 使用零初始和解析梯度。DEV 冻结优先五项实际改善，再兼顾总体收益；最终按冻结顺序保留首个通过 ALL6 门槛者，不能按确认成绩重新排序。两候选均失败，最终保留为空。\n\n参考：负权重的可能价值及估计风险见 [Radchenko 等的原始论文](https://www.sciencedirect.com/science/article/pii/S0169207021001242) 和 [Hedging Forecast Combinations](https://arxiv.org/abs/2308.15384)。本项目实现的是两个参数的经验校正，不是论文估计器复现，也不提供无偏控制变量保证。旧 `fusion_mean_next` 已试过其他专家的有符号修正；本轮的新检验是 Sundial 偏离、当前参考及正收益约束的组合。\n\n## 结果\n\n以下正数表示误差下降，负数表示退步；单位均为百分比。综合值是相对误差比值的平均下降，不是官方综合分。\n\n| 冻结候选 | DEV vs 发布版 | CO",
+    "scripts": [
+      "audit_samples.py",
+      "audit_signed.py",
+      "benchmark_increment.py",
+      "bind_selection.py",
+      "build_audit.py",
+      "build_source.py",
+      "future.py",
+      "make_manifest.py",
+      "register.py",
+      "register_sources.py",
+      "seed_sensitivity.py",
+      "signed.py",
+      "summarize.py",
+      "support.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "strict_four_20261018",
+    "summary": "# 四项明确正收益约束的独立实验\n\n在Sundial风险解码空冻结后，另行登记一次有限搜索：将保护项的均值约束从“不退步”改为“至少改善0.01%”。这个约束直接对应四项改善的要求；不是把旧结果中数值等于零的指标算成进步。\n\n固定48个专家拟合+6校准对照，8专家及所有其它设置不变。开发阶段冻结两个raw_c288方案：五风险决策相对发布版平均下降0.0341911%，MAPE加权中位数下降0.00638852%；两者开发四项均值改善。\n\n冻结后只生成同一raw_c288的576/1152/1439/1728，使用原三个种子各128条样本。原Sundial目录只读，追加样本保存在本目录。4区间未来变动及第289步差均0，重新加载检查差0。\n\n**后续检验失败，默认模型不变。** 六折相对已发布方案：五风险方案平均误差增加0.0546401%，仅2项均值改善；MAPE方案增加0.0349448%，仅1项均值改善。均只有2/6区间改善。不能用开发成绩宣称全区间收益。正式起点CSV仅保存为失败实验候选，未提交。\n\n复现：`register.py`只用于首次登记；`fit.py verify/search/freeze`开发；冻结后`future.py register/run`生成额外预测；`fit.py confirm`只执行一次固定评价；`audit.py`独立核对原始样本风险条件、全部54拟合、两个六折结果及CSV格式。已有结果重算优先运行audit，不覆盖冻结文件。\n\n额外GPU仅复用旧Sundial权重，未训练新模型；当前窗口均历史曝光且重叠，不是独立盲测。\n",
+    "scripts": [
+      "audit.py",
+      "fit.py",
+      "future.py",
+      "register.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "strict_interior_transfer_20261023",
+    "summary": "",
+    "scripts": [
+      "audit.py",
+      "optimize.py",
+      "preflight.py",
+      "register_protocol.py",
+      "transfer.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "structure_round_20261018",
+    "summary": "# 季节差分、表格基础模型与 LSTM 训练实验\n\n先看 `RESULTS.md` 的简明结论、`round_summary.json` 的精确记录和已执行的 `output/jupyter-notebook/structure-review.ipynb`。Notebook 解释算法直觉、对照实验与固定结果，只用 CPU，不会重新训练或提交比赛。\n\n本轮包括三个独立方向：\n\n| 目录 | 问题 | 固定比较范围 |\n|---|---|---|\n| `lstm_flatness_20261018` | 同一纯 LSTM 能否通过 SAM、EMA、轨迹权重平均改善？ | 36 个候选，4 个计算预算诊断控制 |\n| `lstm_flatness_seeds_20261018` | 固定最佳单种子结构，匹配三种子预测平均后能否超过旧纯组合？ | 1 个候选及1个三种子普通训练控制，旧种子42复用，两新种子随机训练 |\n| `foundation_difference_20261018` | 预测较前一天变化量是否优于预测原始流量？ | 6 个 Toto 专家及 1 个季节朴素对照，84 个组合拟合及 6 个校准控制 |\n| `foundation_tabicl_20261018` | 表格基础模型能否提供不同的预测信息？ | 4 个 TabICL 专家、4 个同特征树模型，共48个组合拟合及6个校准控制 |\n| `difference_actual_four_20261018` | 严格优化器保护线之外，实际四项改善提案是否有效？ | 1 个已算出的有限系数配方，无重新拟合，不声称优化收敛 |\n| `tabicl_actual_four_20261018` | 同一实际改善规则用于表格分支是否有效？ | 只固定一个已有树模型提案；五项优先，无新拟合和新专家 |\n\n保留标准是至少四项平均指标改善、整体平均下降、多数区间改善；五项改善优先，单个区间某项退步不超过2%（浮点比值容差1e-8）。混合模型同时与固定目标及本轮开始时的稳定发布版本比较。纯 LSTM 只根据最佳纯 LSTM 参考筛选，外部模型预测不参与它的训练和选择。\n\n开发起点为720、864、1008，后续历史检验为576、1152、1439，正式候选起点1728。先冻结配方，才生成后续预测；开发未通过则停止该分支。六个历史区间已被多轮研究查看且互有重叠，不是独立盲测。\n\n在仓库 `competition` 目录运行：\n\n```bash\npython structure_round_20261018/audit_pure.py\npython structure_round_20261018/audit_seed_average.py\npython foundation_difference_20261018",
+    "scripts": [
+      "audit_pure.py",
+      "audit_seed_average.py",
+      "build_report.py",
+      "build_summary.py",
+      "freeze_cross_branch.py",
+      "register_round_v3.py",
+      "write_conclusion.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "subspace_reliability_20261020",
+    "summary": "# 分组预测的可靠性门控与频域投影：空冻结\n\n48 次 DEV 拟合完成，主方向无合格候选，未进入本轮 CONF，默认推荐不变。五个主方向是信号门控、符号一致性门控、DCT12、DCT24，以及信号门控后 DCT12；另有 uniform shrink/boost 和纯校准控制。\n\n这里的三种子方差只是随机分组预测的分歧代理，不是校准置信区间。频域投影处理全部289个**已预测**时间点，没有读取未来真实流量。方向严格替换旧分组增量：先按原配方分别限幅旧/新差分，再相减，最后夹至±0.5当前预测。\n\n最好诊断控制 `uniform_boost_exclude_M6` 的开发平均改善0.022942%，只改善RMSE、MAPE、M3三项；MAE位于零改进边界，M6退步0.093047%。因此它不满足至少四项要求，也不能归因于可靠性门控。未根据确认分数扩大阈值或改配方。\n\n独立审计重新构建7个方向。DCT使用独立显式余弦基矩阵，最大方向数值差1.5134e-9流量单位；48行、144份保存预测及规范五指标复算差均为0。冻结资格、控制归因及排序均与原记录一致。\n\n先看 `protocol.json`、`runs/development.json`、`runs/attribution.json`、`runs/frozen.json`、`audit.json`。独立入口为 `python subspace_reliability_20261020/audit_independent.py --project subspace_reliability_20261020`，运行于competition目录；报告拒绝覆盖，重复核验请使用独立副本。该入口也能审计另外两分支，使用 `--all`。它不会启动GPU或重新拟合。\n\n所有窗口历史上已曝光且重叠，只能作为探索回测。开发720/864/1008，确认576/1152/1439本轮未评分。原注册代码及冻结文件字节未改。\n",
+    "scripts": [
+      "audit_independent.py",
+      "common.py",
+      "fit.py",
+      "register.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "sundial_decision_20261018",
+    "summary": "# Sundial样本的指标适配决策\n\n8个固定点专家=4输入配置×2决策；48次融合拟合及6校准对照全部完成，冻结为空，未运行CONF。\n\n最佳开发均值下降0.0385584%，仅3项均值改善；MAE实际上位于零改进约束边界。不能满足至少4项的要求，也不能把已有发布方案的1.11018%开发收益算成本实验收益。\n\nMAPE的最优点是按1/y加权的样本中位数。五风险代理包含四个绝对误差项与 `sqrt(E squared error)`，尺度由可见训练前缀的季节朴素误差决定。阈值事件使用预测样本，不使用实际未来值。它不是官方综合分，也不是随机RMSE或随机阈值比值的精确期望。\n\n原始样本来自已封存的Sundial三种子×128条。为使百分比风险有限，本实验预先固定每个样本下限1个流量单位，两个决策使用同一下限，无上限截断。没有选种子。\n\n`decision.py register`在运行前固定协议；`checks.py`验证小规模最优性；`decision.py generate`产生24份DEV预测；`fit.py verify/search/freeze`执行有限搜索；`audit.py`独立核对24组风险最优性和54组指标/门槛。\n\n已通过独立审计。第一次未来变动检查在任何预测/评分之前暴露内存布局归约舍入差异，统一连续float64前缀后修复，原源码和协议保留在archives。未放宽未来隔离容差。\n\n后续四项明确正收益探索另立`strict_four_20261018`，不修改本轮空冻结。\n\n来源：[点预测与评分函数](https://arxiv.org/abs/0912.0902)、[Sundial](https://github.com/thuml/Sundial)。解码思想此前在本项目残差森林实验探索过，本轮改变预测分布来源，不称新算法。\n",
+    "scripts": [
+      "audit.py",
+      "checks.py",
+      "decision.py",
+      "fit.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "synthetic_prior_research_20261023",
+    "summary": "",
+    "scripts": [
+      "fetch_sources.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "tabicl_actual_four_20261018",
+    "summary": "# 已有固定树模型配方：按用户实际四项要求复核\n\n这是一项**看过开发结果后的独立探索**，不是原实验的盲测，也不是重新收敛出的最优解。原 `foundation_tabicl_20261018` 的源码、54 组拟合与两个冻结候选保持不变。\n\n原严格实验额外要求受保护指标至少改善 0.01%，并要求优化器报告收敛。五个既有有限有界配方虽不满足这些额外条件，但实际满足用户的两参考四项改善、总体下降、多数窗口改善和逐折单项退步不超过 2%。本目录只从这五个配方中，按“开发五项优先、旧目标开发收益取七位小数降序、系数平方范数、名称”选择唯一固定配方，**不重新拟合任何系数**。原优化器状态及最小约束余量完整保存在协议中，不宣称求解最优性。\n\n所选专家来自同特征的 LightGBM-L1 对照，不是 TabICL 预训练模型的贡献。继续使用原始流量、576 点前缀、官方时间与历史周期特征；未来目标为空，预测后 289 点。确认四个起点只生成一套 CPU 树模型预测，与原两个候选复用，不增加基础模型推理。\n\n树模型的重复一致性检查会重新拟合同一历史样本；不是读取序列化树权重。通用 metadata 沿用 `reload_first_cell_max_error` 字段名，实际含义以此说明为准。\n\n先看 `protocol.json`、`runs/frozen.json` 和 `runs/development_audit.json`。父级统一 `global_frozen` 登记后，才允许 `infer_cpu.py` 生成确认及正式起点专家；结果统一保存在原分支的 `runs/forecasts/lightgbm_raw_c576`，新脚本来源和本协议 SHA 另行绑定。`actual_four.py confirm` 输出同一标准的双参考六折报告及带时间戳 289×218 CSV，`audit.py` 独立重算指标、冻结排序、保存数组和 CSV。\n\n在 `competition` 目录（本目录上级）运行；若从 GitHub 仓库根目录运行，路径加 `competition/`：\n\n```bash\npython tabicl_actual_four_20261018/actual_four.py register\npython tabicl_actual_four_20261018/audit.py\n# 只有父级global_frozen已写入后：\npython tabicl_actual_four_20261018/infer_cpu.py\npython foundation_tabicl_20261018/fit_tabicl.py confirm\npython tabicl_actual_four_20261018/actual_four.py confir",
+    "scripts": [
+      "actual_four.py",
+      "audit.py",
+      "finish.py",
+      "infer_cpu.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "tail_completion_20261022b",
+    "summary": "# 本轮尾部补全实验：没有合格提升\n\n固定执行 18 组：GPD 上尾补全 6 组、q90 截断均值控制 6 组、仅全局校准 6 组。每组对应全部五指标或排除一个指标的六种保护约束。全部优化成功、回到零权重，三个开发窗口上的预测均与当前冠军逐值一致，改善为 0%，冻结候选为空。没有新读确认窗口标签，没有生成正式候选，也没有触发 GitHub 更新。\n\n当前对照为 `foundation_subspace_20261020/runs/final/matched_mean_exclude_M6`。准入仍要求至少四项平均相对误差严格下降、开发折至少 2/3 改善、任意单折单指标退步不超过 2%。数值容差为 1e-8。\n\n## 试验的具体问题\n\n已有诊断发现少数极端点主导平方误差。Toto 缓存只含 q10 至 q90；本实验测试：保留这些中央分位点，仅对上方 10% 尾部增加历史超额的期望，能否改善当前融合。\n\n对每个预测起点，只用此前已观察到的真实值与当时已经发出的 Toto q90 预测。重叠预测中的每个真实时间点只分配给最新一次已发出预测，不重复计数。超额用 `max(q90-q80,0.01*q50,1)` 归一化，在所有小区间池化；通过带惩罚的 GPD 似然拟合，并按不同历史时间点数向指数尾先验收缩。尾部均值为 `beta/(1-xi)`。\n\n原 q10—q90 线性插值保持不变，下方未知 10% 放在 q10，上方未知 10% 的截断控制放在 q90；主方法只给上尾增加 `0.1*width*beta/(1-xi)`。随后使用现有的负荷门控与幅度限制形成一条修正方向，拟合一个混合系数及一个全局校准系数。最早的确认起点 576 没有更早的同模型缓存，预先固定为截断控制回退；此次未进入确认，所以没有执行这一分支。\n\n## 样本和失败原因\n\n| 开发起点 | 可见超额点数 | 不同时间点数 | 不同小区数 | q90 实际超出比例 | 收缩后 xi |\n|---|---:|---:|---:|---:|---:|\n| 720 | 2,691 | 144 | 211 | 8.612% | 0.1123 |\n| 864 | 5,728 | 288 | 217 | 9.165% | 0.1541 |\n| 1008 | 8,522 | 432 | 217 | 9.091% | 0.1714 |\n\n拟合没有触及参数边界，也没有出现数值错误。补全给原生均值每点平均增加约 5.56 万、5.82 万、5.75 万流量单位，但这不等于可实现的误差改善。\n\n独立的一阶诊断显示，沿 GPD 修正方向，MAE、RMSE、M6 初始变好，MAPE、M3 初始变差。加入全局校准方向后，对六种保护子集分别做线性可行性诊断，最优可行下降量全部为 0。结果支持：**这一条无条件尾部修正无法",
+    "scripts": [
+      "audit.py",
+      "common.py",
+      "diagnose.py",
+      "fit.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "tempo_synthetic_prior_20261023",
+    "summary": "",
+    "scripts": [
+      "audit.py",
+      "cpu_import_check.py",
+      "download_checkpoint.py",
+      "experiment.py",
+      "gpu_smoke.py",
+      "infer.py",
+      "inputs.py",
+      "optimize.py",
+      "preflight.py",
+      "preflight_v2.py",
+      "preflight_v3.py",
+      "register_protocol.py",
+      "runtime.py",
+      "verify_runtime_dependencies.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "temporal_round_20261018",
+    "summary": "# 时间聚合、分布修正与LSTM空间正则 · 2026-10-18\n\n联合候选通过四项及以上改善门槛，保留为新版本：`distribution_balanced_exclude_none`。 当前保留方案相对固定目标平均误差下降 **0.922898%**；直接对齐最早Chronos/TimesFM/时刻修正方案，下降 **3.642409%**。这些是六个已曝光历史区间的探索回测，不能代表官方隐藏测试或班级名次。\n\n## 本轮做了什么\n\n1. 诊断开发区间中15/30/60分钟块均值误差占比；约半小时74%的平方误差可由块均值偏差解释。未来真值辅助的oracle仅用于诊断，未成为训练输入、候选或收益承诺。\n2. 已有固定Toto1B权重直接预测聚合历史，6种粗尺度/变换加严格原频率fullprefix对照，21份开发预测；另与旧raw576对照做54次有限融合拟合，原分支没有合格候选。\n3. 六种过去经验分布/IQR幅度修正做42次单方向拟合，没有至少四项改善的合格方案。\n4. 在未阅读新Toto成绩前另登记54次联合拟合，比较均值目标与最弱受保护指标目标；冻结两组五项改善配方后，才评估其余三个历史区间。\n5. 纯LSTM独立完成45次随机初始化训练、90个100/600步检查点：rank8空间正交惩罚、同强度各向同性与零正则控制，固定三种子。没有外部权重或外部预测进入纯模型训练/筛选。\n\n## 两个冻结融合候选\n\n表中收益均相对进入本轮时的稳定版；正数表示误差减少。是否保留还同时检查固定目标基准。\n\n| 候选 | 开发平均改善 | 六区间平均改善 | 平均指标改善数 | 改善区间 | 单折单项最大退步 | 决定 |\n|---|---:|---:|---:|---:|---:|---|\n| distribution_balanced_exclude_none | 0.040928% | 0.052923% | 5/5 | 5/6 | 0.116374% | 保留 |\n| joint_balanced_exclude_RMSE | 0.039157% | 0.031607% | 4/5 | 4/6 | 0.128109% | 保留 |\n\n开发结果与六区间结果的差异必须如实保留，不能看完其余区间后修改权重或挑选个别小区。冻结记录为`global_frozen.json`，所有原生预测、系数和失败结果都保存。\n\n## 纯LSTM结果\n\n四个可选三种子候选中，开发平均最佳为`orthogonal_0p3_step100_three_seed_mean`，相对当前最佳纯方案平均改善 **-0.653971%**，改善1/5项、1/3区间。相对同训练步数零正则控制改善0.040728%，相对同强度各向同性控制改善0.270874%。负数表示更差；不能用胜过较弱控制替代",
+    "scripts": [
+      "audit_final.py",
+      "build_notebook.py",
+      "build_replay.py",
+      "confirm_joint.py",
+      "diagnostics.py",
+      "finish_round.py",
+      "freeze_round.py",
+      "joint.py",
+      "predict_frozen.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "timesfm_lora_safe_20261023",
+    "summary": "# 零方差反向传播修复后的完整重复试验\n\n旧试验 timesfm_lora_unroll_20261023 因梯度非有限终止，保留原源码、已完成两折和失败诊断；尚未进行 DEV 评分。此目录将对所有臂同时应用只改变零方差导数的修复，并完整重做 6 次训练。所有超参数、采样和验收规则保持不变，细节及修复证据见 repair_registration.json、numerical_checks.json。\n\n# TimesFM 2.5 完整跨度 LoRA 对照实验\n\n本轮测试“短跨度训练与 289 步任务不匹配”是否构成可利用的瓶颈。主方案将原生 128 步预测连续展开为 128＋128＋33 步，后段的误差可以沿前段预测回传；它是已有 LoRA 与自回归训练机制的任务化组合，不声称发明新算法。当前尚无本轮准确率结论。\n\n## 固定设计\n\n- 模型是 Google TimesFM **2.5**，不是现有方案中的 TimesFM 3。权重版本、上游源码提交与哈希见 `upstream.json`；没有把模型原生输出维度改成 289。\n- 上下文固定 256。最早起点 576 有 32 个完整 256＋289 单步平移窗口，步长 32 后只有 1 个位置；720/864/1008 分别只有 6/10/15 个位置。217 个小区提供多序列样本，窗口高度相关，不能当独立样本。\n- `native128` 与 `unroll289` 都执行三段相同路径，只有训练损失范围不同；前者用前 128 标签，后者用完整 289 标签。二者使用同一采样序列、LoRA 初始化、100 次更新、batch 8、rank 4、AdamW 1e−5、FP32。骨干冻结，无教师预测；回传不截断，不使用真值续接。\n- 每折独立训练，所有训练标签早于该折起点。零样本对照用同一权重、256 上下文、翻转平均、非负截断与三段预测路径。\n- 当前保留对照为 `legacy_round24_audit_20261023/runs`；本次 >1% 目标的固定锚为 `foundation_subspace_20261020/runs/final/matched_mean_exclude_M6`，中途不换锚。\n- DEV 固定 720/864/1008，CONF 固定 576/1152/1439。只先做 6 次 DEV 训练，再做 18 个有界融合拟合；最多冻结 1 个完整跨度候选及 1 个短跨度/校准控制。两套参照均需至少 4 项均值改善、多数折改善、总体下降，且任一折任一指标退步不超过 2%。控制如合格可以保留，但不计作完整跨度机制的创新收益。\n\n## 为什么手写损失\n\n官方固定源码 `official_sources/modeling_timesfm2_5.py` 第 718 行按 `config.q",
+    "scripts": [
+      "api_check.py",
+      "audit_development.py",
+      "core.py",
+      "cpu_check.py",
+      "diagnose_development.py",
+      "failed_batch_check.py",
+      "gpu_chain_check.py",
+      "lab.py",
+      "late_gradient_check.py",
+      "numerical_check.py",
+      "numerical_safety.py",
+      "preflight.py",
+      "selection.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "timesfm_lora_unroll_20261023",
+    "summary": "# TimesFM 2.5 完整跨度 LoRA 对照实验\n\n本轮测试“短跨度训练与 289 步任务不匹配”是否构成可利用的瓶颈。主方案将原生 128 步预测连续展开为 128＋128＋33 步，后段的误差可以沿前段预测回传；它是已有 LoRA 与自回归训练机制的任务化组合，不声称发明新算法。当前尚无本轮准确率结论。\n\n## 固定设计\n\n- 模型是 Google TimesFM **2.5**，不是现有方案中的 TimesFM 3。权重版本、上游源码提交与哈希见 `upstream.json`；没有把模型原生输出维度改成 289。\n- 上下文固定 256。最早起点 576 有 32 个完整 256＋289 单步平移窗口，步长 32 后只有 1 个位置；720/864/1008 分别只有 6/10/15 个位置。217 个小区提供多序列样本，窗口高度相关，不能当独立样本。\n- `native128` 与 `unroll289` 都执行三段相同路径，只有训练损失范围不同；前者用前 128 标签，后者用完整 289 标签。二者使用同一采样序列、LoRA 初始化、100 次更新、batch 8、rank 4、AdamW 1e−5、FP32。骨干冻结，无教师预测；回传不截断，不使用真值续接。\n- 每折独立训练，所有训练标签早于该折起点。零样本对照用同一权重、256 上下文、翻转平均、非负截断与三段预测路径。\n- 当前保留对照为 `legacy_round24_audit_20261023/runs`；本次 >1% 目标的固定锚为 `foundation_subspace_20261020/runs/final/matched_mean_exclude_M6`，中途不换锚。\n- DEV 固定 720/864/1008，CONF 固定 576/1152/1439。只先做 6 次 DEV 训练，再做 18 个有界融合拟合；最多冻结 1 个完整跨度候选及 1 个短跨度/校准控制。两套参照均需至少 4 项均值改善、多数折改善、总体下降，且任一折任一指标退步不超过 2%。控制如合格可以保留，但不计作完整跨度机制的创新收益。\n\n## 为什么手写损失\n\n官方固定源码 `official_sources/modeling_timesfm2_5.py` 第 718 行按 `config.quantiles` 逐一构造分位损失，第 794 行明确分位列从 1 开始，第 804–805 行取 `decode_index=5` 作为 `mean_predictions`。该名称在本模型实际指第 5 列/q50 点预测，不应称统计均值。第 828 行的原生训练分支用 `i != decode_index` 选分位列，因此纳入第 0 列且遗漏 q50，与这次所需的显式九分位配对不同。\n\n本实验不传 ",
+    "scripts": [
+      "api_check.py",
+      "audit_development.py",
+      "core.py",
+      "cpu_check.py",
+      "debug_nonfinite.py",
+      "diagnose_development.py",
+      "gpu_chain_check.py",
+      "lab.py",
+      "late_gradient_check.py",
+      "preflight.py",
+      "selection.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "timesfm_seed_stability_20261023",
+    "summary": "",
+    "scripts": [
+      "aggregate.py",
+      "api_check.py",
+      "audit.py",
+      "compatibility.py",
+      "core.py",
+      "diagnose.py",
+      "engine.py",
+      "experiment.py",
+      "numerical_safety.py",
+      "preflight.py",
+      "selection.py",
+      "transfer_geometry_diagnostic.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "volatility_decision_20261019",
+    "summary": "",
+    "scripts": [
+      "decision.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "volatility_gate_20261019",
+    "summary": "",
+    "scripts": [
+      "gated.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "volatility_subsets_20261019",
+    "summary": "# 波动感知的决策层：2026-10-19\n\n**纯 LSTM 升级通过；融合未通过，默认融合方案不变。** 只用 CPU，没有新模型、没有新训练，两个参数（κ、cal）。结果都是在六个已曝光、互相重叠的历史窗口上做的探索回测，不是盲测，也没有提交比赛。\n\n## 想法\n\n预测系统在每个窗口都把日总量压到实际的 0.82–0.88，这是五项指标折中出来的整体收缩，其中 MAPE 偏好低估。设 \\(y = f e^{\\varepsilon}\\)、\\(\\varepsilon\\sim N(0,\\sigma^2)\\)：MAE 的最优点是 \\(f\\)，RMSE 是 \\(f e^{\\sigma^2/2}\\)，MAPE 是 \\(f e^{-\\sigma^2}\\)。所以最优收缩应该随每个点的不确定性变化，而现有方案对所有小区用同一套收缩。\n\n这一层只用起点前一天的日间对数变化估计每个小区（及每个 4 小时时段）的波动 \\(v\\)，再按 \\(v\\) 调整收缩。不读未来值，也不读其他模型的预测，所以可以直接套在纯 LSTM 上。打乱小区间的 \\(v\\) 后，收益在所有设置下都明显下降，说明信息来自每个小区自己的波动，不是额外的自由度。\n\n## 三步记录\n\n| 目录 | 设计 | 开发结果 |\n|---|---|---|\n| `../volatility_decision_20261019` | 居中：\\(p\\,e^{-\\kappa(v-\\bar v)}(1+\\text{cal})\\)，只保护五项全部 | MAPE 改善，但稳定的高流量小区被抬高，M3/M6 变差；空冻结 |\n| `../volatility_gate_20261019` | 流量门控：\\(p\\,e^{-\\kappa v\\,t/(p+t)}(1+\\text{cal})\\)，\\(t\\) 只取官方阈值 30 万 / 100 万 | 五项平均最多改善 0.29%，但只赢 MAPE 一项；空冻结 |\n| 本目录 | 两种设计都改用仓库惯例的六个保护子集（五项全保护，或任选四项保护） | 两个系统各冻结 1 个 |\n\n后两步都是在看过前一步开发结果后才登记的，各自的 `protocol.json` 写明了这一点。所有设计的确认窗口只读了一次，就是在本目录冻结之后。\n\n## 冻结与确认（六个窗口）\n\n| 系统 | 冻结配方 | 参照 | 平均改善 | 改善指标 | 改善窗口 | 最差单项退步 | 结果 |\n|---|---|---|---:|---:|---:|---:|---|\n| 纯 LSTM | `gated_t300000_cell_block_exclude_M3`，κ=0.1，cal=+0.0045 | bestpure | +0.0518% | 4/5 | 6/6 | 0.214% | **通过** |\n| 融合",
+    "scripts": [
+      "subsets.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "forecast/research_round2_20260924",
+    "summary": "",
+    "scripts": [
+      "aligned_gpu.py",
+      "audit_cursor.py",
+      "block_diagnostics.py",
+      "check_round2.py",
+      "evaluate_aligned.py",
+      "retrieval_pilot.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "forecast/research_round3_20260924",
+    "summary": "",
+    "scripts": [
+      "audit_update.py",
+      "benchmark_cpu.py",
+      "check_round3.py",
+      "diagnostics.py",
+      "distribution_action.py",
+      "evaluate_distribution.py",
+      "fast_io.py",
+      "fast_io_exact.py",
+      "gpu_exact_benchmark.py",
+      "gpu_speed_and_quantiles.py",
+      "raw_reaudit.py",
+      "search_ensemble_before.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "forecast/research_round4_20261012",
+    "summary": "",
+    "scripts": [
+      "evaluate_saved_lora.py",
+      "lora_trial.py",
+      "make_lora_outputs.py",
+      "make_notebook.py",
+      "pilot.py",
+      "verify.py",
+      "verify_lora.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "forecast/research_round5_20261012",
+    "summary": "",
+    "scripts": [
+      "export_gpu.py",
+      "extend_champion.py",
+      "methods.py",
+      "report.py",
+      "run.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "lstm_research/research",
+    "summary": "",
+    "scripts": [
+      "common.py",
+      "data.py",
+      "experiment.py",
+      "model.py",
+      "performance.py",
+      "protocol.py",
+      "report.py",
+      "train.py",
+      "__init__.py",
+      "__main__.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  },
+  {
+    "legacy": "lstm_refinement/research",
+    "summary": "",
+    "scripts": [
+      "common.py",
+      "data.py",
+      "experiment.py",
+      "model.py",
+      "protocol.py",
+      "train.py",
+      "__init__.py",
+      "__main__.py"
+    ],
+    "cell30": "pending",
+    "grid273": "pending"
+  }
+]

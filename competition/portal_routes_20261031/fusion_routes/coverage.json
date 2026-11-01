@@ -1,0 +1,2422 @@
+{
+  "rows": [
+    {
+      "legacy": "forecast",
+      "family": "classical",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Shared linear/ridge, trees, phase-aware historical retrieval, seasonal baselines. Native pretrained/neural arms owned by other branches; not a full identical old search.",
+      "patterns": [
+        "cpu_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "fusion_frontier",
+      "family": "classical",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Shared linear/ridge, trees, phase-aware historical retrieval, seasonal baselines. Native pretrained/neural arms owned by other branches; not a full identical old search.",
+      "patterns": [
+        "cpu_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "forecast/research_round2_20260924",
+      "family": "classical",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Shared linear/ridge, trees, phase-aware historical retrieval, seasonal baselines. Native pretrained/neural arms owned by other branches; not a full identical old search.",
+      "patterns": [
+        "cpu_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "fusion_next",
+      "family": "tree_residual",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Classical residual experts plus bounded integration. Independent coarse targets and leaf-conditional quantiles require cpu_more outputs; neural and external models separate.",
+      "patterns": [
+        "cpu_",
+        "coarse_",
+        "qrf_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "fusion_mean_next",
+      "family": "tree_residual",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Classical residual experts plus bounded integration. Independent coarse targets and leaf-conditional quantiles require cpu_more outputs; neural and external models separate.",
+      "patterns": [
+        "cpu_",
+        "coarse_",
+        "qrf_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "fusion_innovation_20261018",
+      "family": "tree_residual",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Classical residual experts plus bounded integration. Independent coarse targets and leaf-conditional quantiles require cpu_more outputs; neural and external models separate.",
+      "patterns": [
+        "cpu_",
+        "coarse_",
+        "qrf_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "fusion_balanced",
+      "family": "protected_mixture",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Exact zero-safe five-metric derivatives, bounded SLSQP, all-five protection then four-metric subsets on shortlist. Review/audit aliases; not new trained networks.",
+      "patterns": [
+        "member_",
+        "gated_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "fusion_margin_next",
+      "family": "protected_mixture",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Exact zero-safe five-metric derivatives, bounded SLSQP, all-five protection then four-metric subsets on shortlist. Review/audit aliases; not new trained networks.",
+      "patterns": [
+        "member_",
+        "gated_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "strict_four_20261018",
+      "family": "protected_mixture",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Exact zero-safe five-metric derivatives, bounded SLSQP, all-five protection then four-metric subsets on shortlist. Review/audit aliases; not new trained networks.",
+      "patterns": [
+        "member_",
+        "gated_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "selector_precision_20261018",
+      "family": "protected_mixture",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Exact zero-safe five-metric derivatives, bounded SLSQP, all-five protection then four-metric subsets on shortlist. Review/audit aliases; not new trained networks.",
+      "patterns": [
+        "member_",
+        "gated_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "comparison_20261013",
+      "family": "protected_mixture",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Exact zero-safe five-metric derivatives, bounded SLSQP, all-five protection then four-metric subsets on shortlist. Review/audit aliases; not new trained networks.",
+      "patterns": [
+        "member_",
+        "gated_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "fusion_review_20261013",
+      "family": "protected_mixture",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Exact zero-safe five-metric derivatives, bounded SLSQP, all-five protection then four-metric subsets on shortlist. Review/audit aliases; not new trained networks.",
+      "patterns": [
+        "member_",
+        "gated_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "fusion_progress_20261013",
+      "family": "protected_mixture",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Exact zero-safe five-metric derivatives, bounded SLSQP, all-five protection then four-metric subsets on shortlist. Review/audit aliases; not new trained networks.",
+      "patterns": [
+        "member_",
+        "gated_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "fusion_regime_next",
+      "family": "regime_gate",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Prefix level/volatility/periodicity/disagreement, forecast-load and horizon-block gates. Coarse-expert binding remains distinct from ordinary horizon gating.",
+      "patterns": [
+        "gated_",
+        "horizon_block"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "volatility_gate_20261019",
+      "family": "regime_gate",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Prefix level/volatility/periodicity/disagreement, forecast-load and horizon-block gates. Coarse-expert binding remains distinct from ordinary horizon gating.",
+      "patterns": [
+        "gated_",
+        "horizon_block"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "volatility_subsets_20261019",
+      "family": "regime_gate",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Prefix level/volatility/periodicity/disagreement, forecast-load and horizon-block gates. Coarse-expert binding remains distinct from ordinary horizon gating.",
+      "patterns": [
+        "gated_",
+        "horizon_block"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "fusion_blockgate_20261019",
+      "family": "regime_gate",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Prefix level/volatility/periodicity/disagreement, forecast-load and horizon-block gates. Coarse-expert binding remains distinct from ordinary horizon gating.",
+      "patterns": [
+        "gated_",
+        "horizon_block"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "fusion_online_next",
+      "family": "online_calibration",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Strictly mature residual innovations, exact weighted five-loss canonical fit with duplicate-time correction and lead-support guard; ridge alternative explicitly separate.",
+      "patterns": [
+        "online_",
+        "matured_",
+        "canonical_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "direct_matured_calibration_20261024",
+      "family": "online_calibration",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Strictly mature residual innovations, exact weighted five-loss canonical fit with duplicate-time correction and lead-support guard; ridge alternative explicitly separate.",
+      "patterns": [
+        "online_",
+        "matured_",
+        "canonical_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "direct_matured_canonical_20261024",
+      "family": "online_calibration",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Strictly mature residual innovations, exact weighted five-loss canonical fit with duplicate-time correction and lead-support guard; ridge alternative explicitly separate.",
+      "patterns": [
+        "online_",
+        "matured_",
+        "canonical_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "direct_matured_guarded_20261024",
+      "family": "online_calibration",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Strictly mature residual innovations, exact weighted five-loss canonical fit with duplicate-time correction and lead-support guard; ridge alternative explicitly separate.",
+      "patterns": [
+        "online_",
+        "matured_",
+        "canonical_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "direct_matured_threshold_20261024",
+      "family": "online_calibration",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Strictly mature residual innovations, exact weighted five-loss canonical fit with duplicate-time correction and lead-support guard; ridge alternative explicitly separate.",
+      "patterns": [
+        "online_",
+        "matured_",
+        "canonical_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "distribution_shape_20261018",
+      "family": "shape_calibration",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Raw-scale midrank ECDF, median/IQR anchored shape, official-threshold load bands and trajectory filters; final joint wrappers use the same fitted directions.",
+      "patterns": [
+        "ecdf_",
+        "loadshape_",
+        "gaussian",
+        "median",
+        "smooth",
+        "frequency",
+        "amplitude"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "calibration_loadshape_20261018",
+      "family": "shape_calibration",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Raw-scale midrank ECDF, median/IQR anchored shape, official-threshold load bands and trajectory filters; final joint wrappers use the same fitted directions.",
+      "patterns": [
+        "ecdf_",
+        "loadshape_",
+        "gaussian",
+        "median",
+        "smooth",
+        "frequency",
+        "amplitude"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "accuracy_shape_next",
+      "family": "shape_calibration",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Raw-scale midrank ECDF, median/IQR anchored shape, official-threshold load bands and trajectory filters; final joint wrappers use the same fitted directions.",
+      "patterns": [
+        "ecdf_",
+        "loadshape_",
+        "gaussian",
+        "median",
+        "smooth",
+        "frequency",
+        "amplitude"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "calibration_continuation_20261018",
+      "family": "repeated_calibration",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Fixed second/third application must be generated by supplemental replay; registration/summary wrappers are aliases.",
+      "patterns": [
+        "repeat_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "calibration_round_20261018",
+      "family": "repeated_calibration",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Fixed second/third application must be generated by supplemental replay; registration/summary wrappers are aliases.",
+      "patterns": [
+        "repeat_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "fusion_phase_20261019",
+      "family": "phase",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Prefix daily-profile phase correction implemented. Genuine coarse-native expert phase needs that native cache and is not replaced by smoothing.",
+      "patterns": [
+        "phase",
+        "coarse_phase"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "fusion_blockphase_20261019",
+      "family": "phase",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Prefix daily-profile phase correction implemented. Genuine coarse-native expert phase needs that native cache and is not replaced by smoothing.",
+      "patterns": [
+        "phase",
+        "coarse_phase"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "damping_20261019",
+      "family": "amplitude",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Prefix level/daytrend/recent-shock and amplitude changes. Mean-preserving damping supplemental; no unidentifiable weekend effect claimed from six days.",
+      "patterns": [
+        "amplitude",
+        "damping_",
+        "level_shock",
+        "member_cpu_seasonal_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "level_memory_20261019",
+      "family": "amplitude",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Prefix level/daytrend/recent-shock and amplitude changes. Mean-preserving damping supplemental; no unidentifiable weekend effect claimed from six days.",
+      "patterns": [
+        "amplitude",
+        "damping_",
+        "level_shock",
+        "member_cpu_seasonal_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "volatility_decision_20261019",
+      "family": "volatility_decision",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Half variance of bounded day-over-day log1p changes, per-series/per-clock-block decision redistribution; zero-compatible transform adaptation.",
+      "patterns": [
+        "volatility_decision_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "fusion_accuracy_next",
+      "family": "lowrank",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Historical eigenspace residual projection and bounded member differences. Native representation/subspace experts must additionally be supplied by external branch.",
+      "patterns": [
+        "lowrank",
+        "member_difference"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "representation_joint_20261022",
+      "family": "lowrank",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Historical eigenspace residual projection and bounded member differences. Native representation/subspace experts must additionally be supplied by external branch.",
+      "patterns": [
+        "lowrank",
+        "member_difference"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "mechanism_joint_20261020",
+      "family": "lowrank",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Historical eigenspace residual projection and bounded member differences. Native representation/subspace experts must additionally be supplied by external branch.",
+      "patterns": [
+        "lowrank",
+        "member_difference"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "subspace_reliability_20261020",
+      "family": "lowrank",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Historical eigenspace residual projection and bounded member differences. Native representation/subspace experts must additionally be supplied by external branch.",
+      "patterns": [
+        "lowrank",
+        "member_difference"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "quantile_decision_20261018",
+      "family": "quantile_decision",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Real native q10..q90 central quadrature, local/constant Huber and quantile decisions; no synthetic distribution around point forecasts.",
+      "patterns": [
+        "_decision_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "fusion_huber_decision_20261020",
+      "family": "quantile_decision",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Real native q10..q90 central quadrature, local/constant Huber and quantile decisions; no synthetic distribution around point forecasts.",
+      "patterns": [
+        "_decision_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "fusion_refine_20261018",
+      "family": "quantile_decision",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Real native q10..q90 central quadrature, local/constant Huber and quantile decisions; no synthetic distribution around point forecasts.",
+      "patterns": [
+        "_decision_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "fusion_race_20261020",
+      "family": "race",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Native mature path library, joint/context retrieval, robust residual consensus; sparse available-native-library adaptation with explicit timestamps.",
+      "patterns": [
+        "_race_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "fusion_pit_20261020",
+      "family": "pit",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Native CDF midrank interpolation, prior plus local/global/shuffled PIT, inverse event multiplicity; modulo-cell-stratum bagging is a disclosed adaptation.",
+      "patterns": [
+        "_pit_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "fusion_pit_bagging_20261020",
+      "family": "pit",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Native CDF midrank interpolation, prior plus local/global/shuffled PIT, inverse event multiplicity; modulo-cell-stratum bagging is a disclosed adaptation.",
+      "patterns": [
+        "_pit_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "tail_completion_20261022b",
+      "family": "tail",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Native q90 exceedance GPD completion with finite-mean constraint and truncated control. Minimum cell count adapted to 30-cell track.",
+      "patterns": [
+        "_gpd_mean",
+        "_truncated_mean"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "partial_residual_gp_20261022b",
+      "family": "gp",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Seasonal GP/EMA/bias/shuffled controls implemented; native-model residual GP requires horizon337 cache issued48 steps early. Seasonal control alone is partial coverage.",
+      "patterns": [
+        "gp_seasonal_",
+        "gp_native_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "accuracy_joint_next",
+      "family": "joint",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Joint selection/report/audit wrappers over component routes; six-fold confirmation and final candidate publication are parent-owned and not yet implied by DEV execution.",
+      "patterns": [
+        "joint_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "accuracy_seed_next",
+      "family": "joint",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Joint selection/report/audit wrappers over component routes; six-fold confirmation and final candidate publication are parent-owned and not yet implied by DEV execution.",
+      "patterns": [
+        "joint_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "innovation_20261018",
+      "family": "joint",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Joint selection/report/audit wrappers over component routes; six-fold confirmation and final candidate publication are parent-owned and not yet implied by DEV execution.",
+      "patterns": [
+        "joint_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "innovation_round_20261020",
+      "family": "joint",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Joint selection/report/audit wrappers over component routes; six-fold confirmation and final candidate publication are parent-owned and not yet implied by DEV execution.",
+      "patterns": [
+        "joint_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "mechanism_round_20261020",
+      "family": "joint",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Joint selection/report/audit wrappers over component routes; six-fold confirmation and final candidate publication are parent-owned and not yet implied by DEV execution.",
+      "patterns": [
+        "joint_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "representation_round_20261022",
+      "family": "joint",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Joint selection/report/audit wrappers over component routes; six-fold confirmation and final candidate publication are parent-owned and not yet implied by DEV execution.",
+      "patterns": [
+        "joint_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "refinement_20261018",
+      "family": "joint",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Joint selection/report/audit wrappers over component routes; six-fold confirmation and final candidate publication are parent-owned and not yet implied by DEV execution.",
+      "patterns": [
+        "joint_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "structure_round_20261018",
+      "family": "joint",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Joint selection/report/audit wrappers over component routes; six-fold confirmation and final candidate publication are parent-owned and not yet implied by DEV execution.",
+      "patterns": [
+        "joint_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "temporal_round_20261018",
+      "family": "joint",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Joint selection/report/audit wrappers over component routes; six-fold confirmation and final candidate publication are parent-owned and not yet implied by DEV execution.",
+      "patterns": [
+        "joint_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "generalization_20261018",
+      "family": "joint",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Joint selection/report/audit wrappers over component routes; six-fold confirmation and final candidate publication are parent-owned and not yet implied by DEV execution.",
+      "patterns": [
+        "joint_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "distribution_20261018",
+      "family": "joint",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Joint selection/report/audit wrappers over component routes; six-fold confirmation and final candidate publication are parent-owned and not yet implied by DEV execution.",
+      "patterns": [
+        "joint_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "bottleneck_round_20261022b",
+      "family": "joint",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Joint selection/report/audit wrappers over component routes; six-fold confirmation and final candidate publication are parent-owned and not yet implied by DEV execution.",
+      "patterns": [
+        "joint_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "joint_strict_validation_20261024",
+      "family": "joint",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Joint selection/report/audit wrappers over component routes; six-fold confirmation and final candidate publication are parent-owned and not yet implied by DEV execution.",
+      "patterns": [
+        "joint_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "branch_transfer_20261018",
+      "family": "transfer",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Additive/relative increments must bind real paired old/new model predictions. Not equivalent to mixing new model directly; supplemental replay tracks binding.",
+      "patterns": [
+        "transfer_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "fusion_pure_bridge",
+      "family": "transfer",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Additive/relative increments must bind real paired old/new model predictions. Not equivalent to mixing new model directly; supplemental replay tracks binding.",
+      "patterns": [
+        "transfer_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "sampling_bridge_20261020",
+      "family": "transfer",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Additive/relative increments must bind real paired old/new model predictions. Not equivalent to mixing new model directly; supplemental replay tracks binding.",
+      "patterns": [
+        "transfer_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "relative_adapter_transfer_20261023",
+      "family": "transfer",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Additive/relative increments must bind real paired old/new model predictions. Not equivalent to mixing new model directly; supplemental replay tracks binding.",
+      "patterns": [
+        "transfer_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "relative_strict_transfer_20261023",
+      "family": "transfer",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Additive/relative increments must bind real paired old/new model predictions. Not equivalent to mixing new model directly; supplemental replay tracks binding.",
+      "patterns": [
+        "transfer_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "strict_interior_transfer_20261023",
+      "family": "transfer",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Additive/relative increments must bind real paired old/new model predictions. Not equivalent to mixing new model directly; supplemental replay tracks binding.",
+      "patterns": [
+        "transfer_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "population_bridge_20261023",
+      "family": "transfer",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Additive/relative increments must bind real paired old/new model predictions. Not equivalent to mixing new model directly; supplemental replay tracks binding.",
+      "patterns": [
+        "transfer_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "event_bridge_20261023",
+      "family": "transfer",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Additive/relative increments must bind real paired old/new model predictions. Not equivalent to mixing new model directly; supplemental replay tracks binding.",
+      "patterns": [
+        "transfer_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "frozen_event_bridge_20261023",
+      "family": "transfer",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Additive/relative increments must bind real paired old/new model predictions. Not equivalent to mixing new model directly; supplemental replay tracks binding.",
+      "patterns": [
+        "transfer_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "joint_repr_bridge_20261024",
+      "family": "transfer",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Additive/relative increments must bind real paired old/new model predictions. Not equivalent to mixing new model directly; supplemental replay tracks binding.",
+      "patterns": [
+        "transfer_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "recent_stats_bridge_20261024",
+      "family": "transfer",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Additive/relative increments must bind real paired old/new model predictions. Not equivalent to mixing new model directly; supplemental replay tracks binding.",
+      "patterns": [
+        "transfer_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "chronos_support_bridge_20261024",
+      "family": "transfer",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Additive/relative increments must bind real paired old/new model predictions. Not equivalent to mixing new model directly; supplemental replay tracks binding.",
+      "patterns": [
+        "transfer_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "lstm_amplitude_20261019",
+      "family": "pure_output",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Output calibration/diagnostic applied to a pure model, no extra model training; separate reference and transfer comparison.",
+      "patterns": [
+        "pure_output_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "lstm_phase_gate_20261019",
+      "family": "pure_output",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Output calibration/diagnostic applied to a pure model, no extra model training; separate reference and transfer comparison.",
+      "patterns": [
+        "pure_output_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "lstm_scale_probe_20261019",
+      "family": "pure_output",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Output calibration/diagnostic applied to a pure model, no extra model training; separate reference and transfer comparison.",
+      "patterns": [
+        "pure_output_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "lstm_hybrid",
+      "family": "mixed_wrappers",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Fusion arm only; scratch architecture/training evidence belongs to parent pure-route coverage.",
+      "patterns": [
+        "member_scratch",
+        "member_pure",
+        "gated_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "lstm_robust",
+      "family": "mixed_wrappers",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Fusion arm only; scratch architecture/training evidence belongs to parent pure-route coverage.",
+      "patterns": [
+        "member_scratch",
+        "member_pure",
+        "gated_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "lstm_round4",
+      "family": "mixed_wrappers",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Fusion arm only; scratch architecture/training evidence belongs to parent pure-route coverage.",
+      "patterns": [
+        "member_scratch",
+        "member_pure",
+        "gated_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "lstm_refinement",
+      "family": "mixed_wrappers",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Fusion arm only; scratch architecture/training evidence belongs to parent pure-route coverage.",
+      "patterns": [
+        "member_scratch",
+        "member_pure",
+        "gated_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "fusion_context_20261019",
+      "family": "pending_native",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Requires original-context/shifted-origin/native-sample or explicit model-family cache. Pending until native adapter supplies it; ordinary members cannot mark this complete.",
+      "patterns": [
+        "native_special_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "fusion_lagged_20261019",
+      "family": "pending_native",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Requires original-context/shifted-origin/native-sample or explicit model-family cache. Pending until native adapter supplies it; ordinary members cannot mark this complete.",
+      "patterns": [
+        "native_special_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "fusion_unroll_20261019",
+      "family": "pending_native",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Requires original-context/shifted-origin/native-sample or explicit model-family cache. Pending until native adapter supplies it; ordinary members cannot mark this complete.",
+      "patterns": [
+        "native_special_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "difference_actual_four_20261018",
+      "family": "pending_native",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Requires original-context/shifted-origin/native-sample or explicit model-family cache. Pending until native adapter supplies it; ordinary members cannot mark this complete.",
+      "patterns": [
+        "native_special_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "tabicl_actual_four_20261018",
+      "family": "pending_native",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Requires original-context/shifted-origin/native-sample or explicit model-family cache. Pending until native adapter supplies it; ordinary members cannot mark this complete.",
+      "patterns": [
+        "native_special_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "signed_sundial_20261018",
+      "family": "pending_native",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Requires original-context/shifted-origin/native-sample or explicit model-family cache. Pending until native adapter supplies it; ordinary members cannot mark this complete.",
+      "patterns": [
+        "native_special_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "sundial_decision_20261018",
+      "family": "pending_native",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Requires original-context/shifted-origin/native-sample or explicit model-family cache. Pending until native adapter supplies it; ordinary members cannot mark this complete.",
+      "patterns": [
+        "native_special_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "bottleneck_diagnosis_20261022b",
+      "family": "diagnostics",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Historical diagnosis/environment/replay wrapper; source narrative is not a new model experiment and cannot be counted as an extra algorithm.",
+      "patterns": [
+        "diagnostic_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "ensemble_aware_feasibility_20261023",
+      "family": "diagnostics",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Historical diagnosis/environment/replay wrapper; source narrative is not a new model experiment and cannot be counted as an extra algorithm.",
+      "patterns": [
+        "diagnostic_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "legacy_round24_audit_20261023",
+      "family": "diagnostics",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Historical diagnosis/environment/replay wrapper; source narrative is not a new model experiment and cannot be counted as an extra algorithm.",
+      "patterns": [
+        "diagnostic_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    },
+    {
+      "legacy": "fusion_recovery_20261020",
+      "family": "diagnostics",
+      "implementation": [
+        "fusion_routes/cpu.py",
+        "fusion_routes/suite.py",
+        "fusion_routes/distribution.py"
+      ],
+      "scope": "Historical diagnosis/environment/replay wrapper; source narrative is not a new model experiment and cannot be counted as an extra algorithm.",
+      "patterns": [
+        "diagnostic_"
+      ],
+      "tracks": {
+        "cell30": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        },
+        "grid273": {
+          "status": "pending",
+          "direction_names": [],
+          "fitted_names": [],
+          "heldout_scored": false
+        }
+      }
+    }
+  ],
+  "source_directories": 87,
+  "note": "Not all legacy routes are complete. Execution evidence, pending native inputs and alias scopes are separate."
+}

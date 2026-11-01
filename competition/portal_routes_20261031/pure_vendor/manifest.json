@@ -1,0 +1,124 @@
+{
+  "shape": {
+    "legacy_source": "lstm_shapelevel_next/shapelevel.py",
+    "source_sha256": "7ff7645287ee1330602f08025910114419c7d136ded94223b39c7b6edaec34d6",
+    "definitions": [
+      "Config",
+      "components",
+      "Bank",
+      "Model"
+    ],
+    "adaptation": "track-sized channels; track thresholds; runner/metrics replaced with current prefix-only protocol"
+  },
+  "modular": {
+    "legacy_source": "lstm_research/research/model.py",
+    "source_sha256": "b818dc32ec88a6b432314f914d30b4478c3878c3583751522b416f090320b5e7",
+    "definitions": [
+      "Config",
+      "MatrixMemory",
+      "Block",
+      "Forecaster"
+    ],
+    "adaptation": "track-sized channels; track thresholds; runner/metrics replaced with current prefix-only protocol"
+  },
+  "bottleneck": {
+    "legacy_source": "lstm_bottleneck_20261022/memory_bottleneck.py",
+    "source_sha256": "680513639e084a71927c8d97c1fd3c724d8b782bdaae22136cea7a7b3296111e",
+    "definitions": [
+      "gaussian_kl",
+      "local_noise",
+      "MemoryBottleneckAttention",
+      "Model"
+    ],
+    "adaptation": "track-sized channels; track thresholds; runner/metrics replaced with current prefix-only protocol"
+  },
+  "event": {
+    "legacy_source": "lstm_event_regime_20261023/event.py",
+    "source_sha256": "909478269f050b14465ba686b45ed53e4271565536c8c410c3cb3643e36cfa87",
+    "definitions": [
+      "Bank",
+      "Model",
+      "loss_parts"
+    ],
+    "adaptation": "track-sized channels; track thresholds; runner/metrics replaced with current prefix-only protocol"
+  },
+  "alignment": {
+    "legacy_source": "lstm_shape_time_20261020/alignment.py",
+    "source_sha256": "0bcde1fd6d5dee04ed2fd1d1d23815c95e5a9a84f5c440bd7def07714df43221",
+    "definitions": [
+      "soft_shape_time",
+      "auxiliary",
+      "mixed_gradients"
+    ],
+    "adaptation": "track-sized channels; track thresholds; runner/metrics replaced with current prefix-only protocol"
+  },
+  "horizon": {
+    "legacy_source": "lstm_horizon_gradient_20261022b/horizon.py",
+    "source_sha256": "797490874a3d5ee0848e22acc99a2d7816c4d04a8b387805252ad2aeca208880",
+    "definitions": [
+      "horizon_surrogates",
+      "project_vectors",
+      "combine_gradients"
+    ],
+    "adaptation": "track-sized channels; track thresholds; runner/metrics replaced with current prefix-only protocol"
+  },
+  "joint": {
+    "legacy_source": "lstm_joint_target_repr_20261023/joint.py",
+    "source_sha256": "105be174c557d823fc026962db81324899f34ddc19c67db7517b88e38d1c7a48",
+    "definitions": [
+      "JointTargetRepresentation",
+      "optimization_step"
+    ],
+    "adaptation": "track-sized channels; track thresholds; runner/metrics replaced with current prefix-only protocol"
+  },
+  "ssl": {
+    "legacy_source": "lstm_refine_20261018/reconstruction.py",
+    "source_sha256": "4419d1958a6ca39e9f09f96897d7fea89ce0098706ac77187e000a4224fef425",
+    "definitions": [
+      "Config",
+      "Bank",
+      "mask_patches",
+      "Model"
+    ],
+    "adaptation": "track-sized channels; track thresholds; runner/metrics replaced with current prefix-only protocol"
+  },
+  "skip": {
+    "legacy_source": "lstm_skip_20261019/skip.py",
+    "source_sha256": "2a31d129c407fabb1da5b33c22ce2742decdd205a97133fd16931097f7abade1",
+    "definitions": [
+      "preserve_rng",
+      "ScaleSkip",
+      "DecoderSkip",
+      "encode",
+      "decode"
+    ],
+    "adaptation": "track-sized channels; track thresholds; runner/metrics replaced with current prefix-only protocol"
+  },
+  "mixup": {
+    "legacy_source": "lstm_mixup_20261018/mixup.py",
+    "source_sha256": "322848ddfb86b925f5324753ab584cda58eb95f4ef597868a5ccb948e3000d31",
+    "definitions": [
+      "matrix",
+      "augmented"
+    ],
+    "adaptation": "track-sized channels; track thresholds; runner/metrics replaced with current prefix-only protocol"
+  },
+  "refine": {
+    "legacy_source": "lstm_pure_refine/refine.py",
+    "source_sha256": "0a7eadd4ab52de2f564e23bc33b50d8f4fc5a58082a00aec8128487ff0de03f2",
+    "definitions": [
+      "Model"
+    ],
+    "adaptation": "track-sized channels; track thresholds; runner/metrics replaced with current prefix-only protocol"
+  },
+  "midband": {
+    "legacy_source": "lstm_midband_next/midband.py",
+    "source_sha256": "18d7bec9de4709a417c66f967967153c59e6c6145797e51cd3fadfd52e38551e",
+    "definitions": [
+      "group_reduce",
+      "group_bias",
+      "loss"
+    ],
+    "adaptation": "track-sized channels; track thresholds; runner/metrics replaced with current prefix-only protocol"
+  }
+}
