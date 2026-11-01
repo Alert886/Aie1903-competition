@@ -1,0 +1,89 @@
+{
+  "rows": [
+    {
+      "policy": "load_quantile",
+      "comparison": {
+        "gain_percent": 0.45938391085154073,
+        "metric_wins": 4,
+        "fold_wins": 6,
+        "metric_gains": {
+          "MAE": 0.49462834581426307,
+          "RMSE": 0.4338442195259806,
+          "MAPE": 1.1870218328802085,
+          "MAPE_ge_10000": 0.21906661165015384,
+          "MAPE_ge_100000": -0.03764145561289123
+        },
+        "fold_gains": [
+          0.6317577435663524,
+          0.5999705103073572,
+          0.5745272289633618,
+          0.4202566046716205,
+          0.3877317072278119,
+          0.1420596703727739
+        ],
+        "worst_regression": 0.21388414303382675
+      },
+      "qualifies_vs_rebuilt": true,
+      "reference_reproduced": false,
+      "qualifies_historical": false,
+      "goal_1pct": false
+    },
+    {
+      "policy": "uncertainty_shrink",
+      "comparison": {
+        "gain_percent": 0.3536048518799295,
+        "metric_wins": 5,
+        "fold_wins": 6,
+        "metric_gains": {
+          "MAE": 0.39416912886607314,
+          "RMSE": 0.3354728152785036,
+          "MAPE": 0.8496212340188047,
+          "MAPE_ge_10000": 0.15654621028446947,
+          "MAPE_ge_100000": 0.03221487095189657
+        },
+        "fold_gains": [
+          0.4714820922853358,
+          0.42460737015076466,
+          0.4154036874539413,
+          0.3187283918154593,
+          0.2887750699962388,
+          0.20263249957789276
+        ],
+        "worst_regression": 0.0849652888013086
+      },
+      "qualifies_vs_rebuilt": true,
+      "reference_reproduced": false,
+      "qualifies_historical": false,
+      "goal_1pct": false
+    },
+    {
+      "policy": "smooth_innovation",
+      "comparison": {
+        "gain_percent": 0.44043345708416615,
+        "metric_wins": 4,
+        "fold_wins": 6,
+        "metric_gains": {
+          "MAE": 0.4613267868444737,
+          "RMSE": 0.40534928920191726,
+          "MAPE": 1.1775268833534747,
+          "MAPE_ge_10000": 0.2074212285884336,
+          "MAPE_ge_100000": -0.049456902567524
+        },
+        "fold_gains": [
+          0.5951047814006016,
+          0.5813631479779646,
+          0.553955281909746,
+          0.40826436768679475,
+          0.3741876524616883,
+          0.12972551106816832
+        ],
+        "worst_regression": 0.22322935713230407
+      },
+      "qualifies_vs_rebuilt": true,
+      "reference_reproduced": false,
+      "qualifies_historical": false,
+      "goal_1pct": false
+    }
+  ],
+  "exposed_history": true
+}

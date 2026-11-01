@@ -1,0 +1,12 @@
+{
+  "source": "24881f13bd75ff84493e12e24043f92621ef8945183da7282be8f032ea51d00f",
+  "quantile_quadrature": "equal weights at q10 through q90; tails truncated",
+  "point_objective": "MAE + quadratic RMSE surrogate + three masked relative absolute errors",
+  "normalization": "training-prefix causal seasonal errors and observed mask frequencies",
+  "expert_weight": 0.25,
+  "correction_clip": 0.25,
+  "uncertainty_shrink": true,
+  "exposed_history": true,
+  "reference_paper": "https://arxiv.org/abs/0912.0902",
+  "official_scores_used_in_fitting": false
+}

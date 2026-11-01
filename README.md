@@ -1,4 +1,4 @@
-> **2026-11-01 Cell30 / Grid273 最新结果**：[完整实验与过拟合诊断](competition/portal_routes_20261031/ROUND_RESULTS_20261101.md) · [候选 CSV](competition/portal_routes_20261031/submissions_20261101) · [复现步骤](competition/portal_routes_20261031/REPRODUCE_20261101.md)。本轮未达到新增1%；Cell30历史增益0.143%，Grid273相对重建参考0.238%，均非官网成绩。[前序迁移与官网复盘](competition/portal_routes_20261031/PROGRESS_20261101.md)。下文是旧217列赛道，不能直接混用。
+> **2026-11-01 三次官网反馈后的最新研究**：[完整结果与取舍](competition/portal_routes_20261031/SCORE_FEEDBACK_RESULTS_20261101.md) · [新候选 CSV](competition/portal_routes_20261031/submissions_20261101_feedback) · [三次官网成绩与方法](competition/portal_routes_20261031/OFFICIAL_FEEDBACK_20261101.md)。Grid历史研究版0.831%、LSTM备选1.260%（均相对重建参考，非官网提升）；Cell四项版0.423%、五项版0.057%。[前阶段与复现环境](competition/portal_routes_20261031/REPRODUCE_20261101.md)。下文是旧217列赛道，不能直接混用。
 
 # AIE1903 数据竞赛 · 最新共享版本（2026-10-23）
 

@@ -1,0 +1,23 @@
+{
+  "source": "06a41732970edd9213dbfce25aefaa0c04f2e730b830c2a3e45628b71ae922a4",
+  "policies": [
+    "load_quantile",
+    "uncertainty_shrink",
+    "smooth_innovation"
+  ],
+  "quantile_range": [
+    0.35,
+    0.55
+  ],
+  "expert_weight": 0.1,
+  "clip": 0.25,
+  "smoothing": 13,
+  "exposed_history": true,
+  "inference_features": "own base forecast and native expert quantiles only",
+  "data": {
+    "grid_train.csv": "5be53de5fe390439b540a5285123e817b90163d10c7e9819d5937dbace2ddfff",
+    "grid_cell_membership.csv": "8081c0d4233ffcea78a8d4622e827f6319305daf94319eb333aa01ab7e214412",
+    "grid_test.csv": "5b300fbafad85766186f1c006e4dc4d19dc1d45df4d246ea249e8e305737103b"
+  },
+  "official_scores_used_in_fitting": false
+}
