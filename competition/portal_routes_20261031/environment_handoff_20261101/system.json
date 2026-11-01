@@ -1,0 +1,53 @@
+{
+  "captured_at": "2026-11-01T10:11:39.497095+00:00",
+  "platform": "Linux-5.15.0-186-generic-x86_64-with-glibc2.31",
+  "os_release": "NAME=\"Ubuntu\"\nVERSION=\"20.04.4 LTS (Focal Fossa)\"\nID=ubuntu\nID_LIKE=debian\nPRETTY_NAME=\"Ubuntu 20.04.4 LTS\"\nVERSION_ID=\"20.04\"\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nVERSION_CODENAME=focal\nUBUNTU_CODENAME=focal\n",
+  "gpu": {
+    "args": [
+      "nvidia-smi"
+    ],
+    "returncode": 0,
+    "stdout": "Sun Nov  1 18:11:39 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 610.43.03              KMD Version: 610.43.03     CUDA UMD Version: 13.3     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA GeForce RTX 5090        On  |   00000000:37:00.0 Off |                  N/A |\n| 30%   28C    P8              5W /  575W |       2MiB /  32607MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|  No running processes found                                                             |\n+-----------------------------------------------------------------------------------------+\n",
+    "stderr": ""
+  },
+  "libc": {
+    "args": [
+      "ldd",
+      "--version"
+    ],
+    "returncode": 0,
+    "stdout": "ldd (Ubuntu GLIBC 2.31-0ubuntu9.7) 2.31\nCopyright (C) 2020 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\nWritten by Roland McGrath and Ulrich Drepper.\n",
+    "stderr": ""
+  },
+  "cpu": {
+    "args": [
+      "lscpu"
+    ],
+    "returncode": 0,
+    "stdout": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nByte Order:                              Little Endian\nAddress sizes:                           52 bits physical, 57 bits virtual\nCPU(s):                                  256\nOn-line CPU(s) list:                     0-255\nThread(s) per core:                      2\nCore(s) per socket:                      64\nSocket(s):                               2\nNUMA node(s):                            2\nVendor ID:                               AuthenticAMD\nCPU family:                              25\nModel:                                   17\nModel name:                              AMD EPYC 9534 64-Core Processor\nStepping:                                1\nFrequency boost:                         enabled\nCPU MHz:                                 1500.000\nCPU max MHz:                             3719.5830\nCPU min MHz:                             1500.0000\nBogoMIPS:                                4892.86\nVirtualization:                          AMD-V\nL1d cache:                               4 MiB\nL1i cache:                               4 MiB\nL2 cache:                                128 MiB\nL3 cache:                                512 MiB\nNUMA node0 CPU(s):                       0-63,128-191\nNUMA node1 CPU(s):                       64-127,192-255\nVulnerability Gather data sampling:      Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Mitigation; safe RET\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl and seccomp\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; STIBP always-on; PBRSB-eIBRS Not affected; BHI Not affected\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Mitigation; Clear CPU buffers\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Mitigation; IBPB before exit to userspace\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 invpcid_single hw_pstate ssbd mba ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local avx512_bf16 clzero irperf xsaveerptr rdpru wbnoinvd amd_ppin cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid overflow_recov succor smca fsrm flush_l1d ibpb_exit_to_user\n",
+    "stderr": ""
+  },
+  "disk": {
+    "args": [
+      "df",
+      "-h",
+      "/root/aie1903"
+    ],
+    "returncode": 0,
+    "stdout": "Filesystem      Size  Used Avail Use% Mounted on\noverlay         3.5T   87G  3.2T   3% /\n",
+    "stderr": ""
+  },
+  "processes": {
+    "args": [
+      "ps",
+      "-eo",
+      "pid,args"
+    ],
+    "returncode": 0,
+    "stdout": "    PID COMMAND\n      1 /bin/bash /usr/local/bin/run.sh\n     25 sshd: /usr/sbin/sshd [listener] 0 of 10-100 startups\n     39 /usr/bin/python3 /usr/local/bin/jupyter-notebook --config=/etc/jupyter/jupyter_notebook_config.py\n     40 sleep infinity\n   6253 sshd: root@notty\n   6264 /usr/lib/openssh/sftp-server\n   6265 /root/aie1903/.venv/bin/python -u /root/aie1903/collect_environment_handoff.py\n   6272 ps -eo pid,args\n",
+    "stderr": ""
+  },
+  "exclusions": [
+    "No SSH keys, passwords, tokens, shell history, or full environment variables captured."
+  ]
+}

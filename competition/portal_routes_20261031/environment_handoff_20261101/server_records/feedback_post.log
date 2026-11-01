@@ -1,0 +1,17 @@
+cell30 FEEDBACK_CHECKS_PASSED {'masked_labels_invariant': True, 'prefix_invariant': True, 'gradients_finite': True, 'uncertainty_only_reduces_correction': True, 'source': 'e869f7dcc9d8ea7f706f60d044bbe13035322fea89ad6621df5abe81212dc9e3'}
+LSTM_BRIDGE cell30 vs parent {'gain_percent': 0.0, 'metric_wins': 0, 'fold_wins': 0, 'metric_gains': {'MAE': 0.0, 'RMSE': 0.0, 'MAPE': 0.0, 'MAPE_ge_300000': 0.0, 'MAPE_ge_1000000': 0.0}, 'fold_gains': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'worst_regression': 0.0} vs original {'gain_percent': 0.42348468813958595, 'metric_wins': 4, 'fold_wins': 6, 'metric_gains': {'MAE': 0.04655518032606887, 'RMSE': -0.22509283088929521, 'MAPE': 0.9167382304013483, 'MAPE_ge_300000': 0.6562182714286435, 'MAPE_ge_1000000': 0.7230045894312531}, 'fold_gains': [0.17186822278236757, 0.5325603308003579, 0.45568020372682705, 0.7240141452701132, 0.3272370016978776, 0.32954822456007227], 'worst_regression': 0.4632258798052735} ADOPT False
+/root/aie1903/.venv_toto/lib/python3.12/site-packages/gluonts/json.py:101: UserWarning: Using `json`-module for json-handling. Consider installing one of `orjson`, `ujson` to speed up serialization and deserialization.
+  warnings.warn(
+FULL_CONTEXT cell30 full_history 576 0.0 0
+FULL_CONTEXT cell30 full_history 720 0.0 0
+FULL_CONTEXT cell30 full_history 864 0.0 0
+FULL_CONTEXT cell30 full_history 1008 0.0 0
+FULL_CONTEXT cell30 full_history 1152 0.0 0
+Traceback (most recent call last):
+  File "/root/aie1903/portal_routes_20261031/full_context_expert_round.py", line 82, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/root/aie1903/portal_routes_20261031/full_context_expert_round.py", line 48, in main
+    assert raw.shape==(1,CELLS,9,289),raw.shape
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: torch.Size([9, 1, 30, 289])

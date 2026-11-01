@@ -1,5 +1,7 @@
 > **2026-11-01 Cell30 重点优化轮已完成**：[结果与过拟合诊断](competition/portal_routes_20261031/ROUND06_RESULTS_20261101.md) · [新候选 CSV](competition/portal_routes_20261031/submissions_20261101_round06) · [复现入口](competition/portal_routes_20261031/ROUND06_REPRODUCE_20261101.md)。相对上一轮 primary，Cell 历史平均相对误差再降 **0.243%**（四项均值改善、6/6区间变好，未达0.5%）；Grid 再降 **1.159%**（六折30项全改善）。Cell另保留五指标备选。未官网提交或验证。[上轮记录](competition/portal_routes_20261031/ROUND05_RESULTS_20261101.md)。下文为旧217列赛道，不能混用。
 
+> **服务器删除前资料已保存**：[环境、依赖与恢复步骤](competition/portal_routes_20261031/environment_handoff_20261101/README.md)。1240个训练检查点、4523个预测数组已核对归档；基础模型按固定revision重新下载。
+
 # AIE1903 数据竞赛 · 最新共享版本（2026-10-23）
 
 当前推荐：**原强融合 + 固定季节修正**。相对上一版 `matched_mean_exclude_M6`，六区间五指标平均相对误差再下降 **0.039798%**；五项平均指标都改善，4/6 区间变好，最差单项退步 **0.121154%**。

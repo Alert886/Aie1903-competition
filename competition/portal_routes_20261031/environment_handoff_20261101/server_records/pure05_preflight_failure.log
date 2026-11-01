@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "/root/aie1903/portal_routes_20261031/round05_quantile_lstm.py", line 161, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/root/aie1903/portal_routes_20261031/round05_quantile_lstm.py", line 148, in main
+    if not (DIRECTORY/'checks.json').exists():verify()
+                                              ^^^^^^^^
+  File "/root/aie1903/portal_routes_20261031/round05_quantile_lstm.py", line 73, in verify
+    out=model(b);before=objective(out,b,cfg,bank,'quantile_log')
+        ^^^^^^^^
+  File "/root/aie1903/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/aie1903/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/aie1903/portal_routes_20261031/round05_quantile_lstm.py", line 33, in forward
+    center=super().forward(b)['point'];n,c,l=b['x'].shape
+           ^^^^^^^^^^^^^^^^^^
+  File "<string>", line 36, in forward
+  File "/root/aie1903/portal_routes_20261031/strict_replay_probe.py", line 23, in interpolate
+    return x@cache[key]
+           ~^~~~~~~~~~~
+RuntimeError: Inference tensors cannot be saved for backward. Please do not use Tensors created in inference mode in computation tracked by autograd. To work around this, you can make a clone to get a normal tensor and use it in autograd, or use `torch.no_grad()` instead of `torch.inference_mode()`.
