@@ -1,0 +1,133 @@
+{
+  "arm": "regularized_ema",
+  "step": 250,
+  "seeds": [
+    {
+      "seed": 42,
+      "result": {
+        "gain_percent": 1.3184671110628043,
+        "metric_wins": 4,
+        "fold_wins": 4,
+        "metric_gains": {
+          "MAE": 0.9989296529406944,
+          "RMSE": 1.1438562399618823,
+          "MAPE": 4.072081865681287,
+          "MAPE_ge_10000": -0.46064769025226937,
+          "MAPE_ge_100000": 0.8381154869824159
+        },
+        "fold_gains": [
+          1.6370760422311115,
+          -0.062211246771193274,
+          0.7496506438048889,
+          3.923765515368305,
+          3.181086851355741,
+          -1.518565139612038
+        ],
+        "worst_regression": 9.068429461597539
+      }
+    },
+    {
+      "seed": 1903,
+      "result": {
+        "gain_percent": 1.5371133398273118,
+        "metric_wins": 4,
+        "fold_wins": 4,
+        "metric_gains": {
+          "MAE": 0.6514998503652669,
+          "RMSE": 0.6277338863628024,
+          "MAPE": 6.746658679155537,
+          "MAPE_ge_10000": -0.5562813277408374,
+          "MAPE_ge_100000": 0.2159556109938232
+        },
+        "fold_gains": [
+          5.0231668328387435,
+          -0.13567496000592705,
+          -0.17967281110571331,
+          3.4980909514508385,
+          0.6894811376646715,
+          0.3272888881213021
+        ],
+        "worst_regression": 3.1936283965089185
+      }
+    },
+    {
+      "seed": 2026,
+      "result": {
+        "gain_percent": 0.08881771366973101,
+        "metric_wins": 4,
+        "fold_wins": 3,
+        "metric_gains": {
+          "MAE": 0.34277540106627535,
+          "RMSE": 0.5178434250157626,
+          "MAPE": 0.11039946506866682,
+          "MAPE_ge_10000": -0.7022340187984311,
+          "MAPE_ge_100000": 0.17530429599642572
+        },
+        "fold_gains": [
+          3.256823769391737,
+          0.8606580495314708,
+          -0.24770028617975282,
+          1.024123314541292,
+          -0.007890321024861535,
+          -4.353108244241466
+        ],
+        "worst_regression": 21.678679200823492
+      }
+    }
+  ],
+  "three_seed_comparison": {
+    "gain_percent": 0.5385021264827539,
+    "metric_wins": 4,
+    "fold_wins": 3,
+    "metric_gains": {
+      "MAE": 0.2396862795635002,
+      "RMSE": 0.5016562889289422,
+      "MAPE": 3.2528783056348876,
+      "MAPE_ge_10000": -1.3143667270956838,
+      "MAPE_ge_100000": 0.012656485382045446
+    },
+    "fold_gains": [
+      2.72471701223449,
+      -0.2773545636649333,
+      -0.41176857439535475,
+      2.395407906011593,
+      0.8352378861044452,
+      -2.0352269073938167
+    ],
+    "worst_regression": 9.337851566299339
+  },
+  "reference_component_replay": [
+    {
+      "origin": 576,
+      "equal": true,
+      "max_difference": 0.0
+    },
+    {
+      "origin": 720,
+      "equal": true,
+      "max_difference": 0.0
+    },
+    {
+      "origin": 864,
+      "equal": true,
+      "max_difference": 0.0
+    },
+    {
+      "origin": 1008,
+      "equal": true,
+      "max_difference": 0.0
+    },
+    {
+      "origin": 1152,
+      "equal": true,
+      "max_difference": 0.0
+    },
+    {
+      "origin": 1439,
+      "equal": true,
+      "max_difference": 0.0
+    }
+  ],
+  "fresh_module_reload_exact": true,
+  "warning": "Architecture/checkpoint chosen after exploratory diagnostics. Seed replication measures optimization stability, not new independent temporal generalization."
+}

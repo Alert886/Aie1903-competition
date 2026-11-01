@@ -1,0 +1,59 @@
+{
+  "rows": [
+    {
+      "policy": "toto_low_load",
+      "comparison": {
+        "gain_percent": 0.08527254836204756,
+        "metric_wins": 3,
+        "fold_wins": 6,
+        "metric_gains": {
+          "MAE": 0.024943228835461184,
+          "RMSE": -0.0374518022304704,
+          "MAPE": 0.2985918437254931,
+          "MAPE_ge_300000": 0.16138346136398418,
+          "MAPE_ge_1000000": -0.021103989884219132
+        },
+        "fold_gains": [
+          0.01823604965711656,
+          0.12079435920817616,
+          0.08847281099303439,
+          0.17128442063130134,
+          0.058948638246258955,
+          0.05389901143635356
+        ],
+        "worst_regression": 0.08463230242128361
+      },
+      "reference_reproduced": true,
+      "qualifies_historical": false,
+      "goal_1pct": false
+    },
+    {
+      "policy": "cross_track_high_load",
+      "comparison": {
+        "gain_percent": 0.03584059386796401,
+        "metric_wins": 3,
+        "fold_wins": 4,
+        "metric_gains": {
+          "MAE": -0.044586146265257476,
+          "RMSE": -0.11438074298497636,
+          "MAPE": 0.15827908092954646,
+          "MAPE_ge_300000": 0.16489712101287468,
+          "MAPE_ge_1000000": 0.014993656647621645
+        },
+        "fold_gains": [
+          0.037873642637364924,
+          0.03892694089021598,
+          0.11236283874941355,
+          0.11666534511356463,
+          -0.06866109961902733,
+          -0.022124104563769897
+        ],
+        "worst_regression": 0.19473121509268054
+      },
+      "reference_reproduced": true,
+      "qualifies_historical": false,
+      "goal_1pct": false
+    }
+  ],
+  "warning": "Exploratory historical checks, not independent validation."
+}

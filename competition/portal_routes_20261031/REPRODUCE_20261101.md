@@ -69,3 +69,47 @@ Cell30 较大结构 250 步与 Grid273 EMA 250 步是在探索性曲线后选择
 ## 结果边界
 
 六个历史区间已经被前序研究使用；新代码的时间边界检查不能抹去这一事实。结果应同时报告五项指标、各折变化、未通过候选和官网已有成绩。1% 指五项逐折相对误差平均下降 1%，不是官方综合分提升。所有脚本均不自动提交比赛。
+
+## 完整快照与最终候选
+
+先阅读 `ROUND_RESULTS_20261101.md`。Release `generalization-complete-20261101` 的 `generalization_complete_20261101.tar.gz` 保存本轮全部训练权重、逐折预测、数据、代码和日志；不包含预训练模型原始权重。解压在独立目录可直接重算指标与导出CSV，无需再次训练。它包含两个同级项目，保留了Cell30旧缓存依赖。
+
+```bash
+for TRACK in cell30 grid273; do
+  export TRACK
+  .venv/bin/python cross_track_shrinkage.py
+  .venv/bin/python load_gated_ablation.py
+  .venv/bin/python complementary_fusion.py
+  .venv/bin/python export_research_candidates.py
+done
+```
+
+上述融合命令依赖快照中已经保存的Toto预测；若要从原始权重重跑Toto，先执行下一节。`submissions_20261101/*_candidate_summary.json` 对应各CSV来源与五指标变化。Grid研究版相对重建参考，不能沿用旧权重成绩。输出检查包括289行、正确时间戳/列序、非负有限值和CSV保存前后一致性。
+
+## Toto固定专家复现
+
+本轮实际运行的是 `toto-2==2.0.0`（导入名 `toto2`）；单独环境的增量依赖记录在 `toto_environment.lock.txt`，基础依赖由原环境提供。保持原基础环境不变：
+
+```bash
+uv venv --python 3.12 .venv_toto
+uv pip install --python .venv_toto/bin/python --no-deps -r toto_environment.lock.txt
+BASE_SITE=$(.venv/bin/python -c 'import sysconfig; print(sysconfig.get_paths()["purelib"])')
+TOTO_SITE=$(.venv_toto/bin/python -c 'import sysconfig; print(sysconfig.get_paths()["purelib"])')
+printf '%s\n' "$BASE_SITE" > "$TOTO_SITE/base_environment.pth"
+.venv_toto/bin/python -c 'from huggingface_hub import snapshot_download; snapshot_download("Datadog/Toto-2.0-2.5B", revision="51a2812bbe449437c01b79c0e425ed578f335f5b", local_dir="models/toto25b", allow_patterns=["config.json","model.safetensors"])'
+for TRACK in cell30 grid273; do
+  export TRACK
+  .venv_toto/bin/python large_expert_round.py
+done
+```
+
+固定1152上下文、多变量联合、原始尺度，q40/q50平均作为点预测；不做微调。只测试固定10%有界修正，以及只使用过去已可见误差的权重选择。模型来源：[官方模型卡](https://huggingface.co/Datadog/Toto-2.0-2.5B)。
+
+## 训练数值复现检查
+
+```bash
+TRACK=grid273 .venv/bin/python replay_probe.py
+TRACK=grid273 .venv/bin/python strict_replay_probe.py
+```
+
+前者展示旧训练同种子不能完全重复的问题。后者开启严格确定性，使用等价矩阵插值替代CUDA线性插值反向，并检验前向/梯度一致性及两次完整500步训练预测一致性。旧失败日志保留在 `strict_replay_first_failure.log`，成功日志为 `strict_replay.log`。**这改变了运行算法，不能据此恢复已丢失的旧Grid权重。** 老训练入口没有静默切换；未来新训练若采用此机制，应登记为新的运行配置。

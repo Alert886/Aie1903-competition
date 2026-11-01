@@ -4,6 +4,7 @@ import torch
 from common import *
 from generalization_round import OUT, ORIGINS, config
 import pure_routes as pure
+import scratch_core as core
 
 
 def main():
@@ -24,7 +25,9 @@ def main():
         expected=np.load(RUN/'reference_recovery_20261101'/f'pure_{o}.npy')
         replay.append(dict(origin=o,equal=bool(np.array_equal(p,expected)),max_difference=float(abs(p-expected).max())))
     # A fresh module is loaded here, not just reloading the original object.
-    cfg=config(arm,1903);bank,model=pure.make(cfg,d,1439)
+    cfg=config(arm,1903)
+    core.runtime(cfg.seed)
+    bank,model=pure.make(cfg,d,1439)
     checkpoint=torch.load(OUT/arm/'s1903'/'1439'/'step250.pt',weights_only=True)
     model.load_state_dict(checkpoint['state_dict'])
     np.testing.assert_array_equal(pure.prediction(model,bank,cfg),ensembles['larger'][1][-1])

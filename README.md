@@ -1,4 +1,4 @@
-> **2026-11-01 新赛道记录**：[Cell30 / Grid273 迁移与官网成绩复盘](competition/portal_routes_20261031/PROGRESS_20261101.md)。原有 217 列实验与当前赛道不能直接混用。
+> **2026-11-01 Cell30 / Grid273 最新结果**：[完整实验与过拟合诊断](competition/portal_routes_20261031/ROUND_RESULTS_20261101.md) · [候选 CSV](competition/portal_routes_20261031/submissions_20261101) · [复现步骤](competition/portal_routes_20261031/REPRODUCE_20261101.md)。本轮未达到新增1%；Cell30历史增益0.143%，Grid273相对重建参考0.238%，均非官网成绩。[前序迁移与官网复盘](competition/portal_routes_20261031/PROGRESS_20261101.md)。下文是旧217列赛道，不能直接混用。
 
 # AIE1903 数据竞赛 · 最新共享版本（2026-10-23）
 

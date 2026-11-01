@@ -1,0 +1,55 @@
+{
+  "identity": {
+    "config": {
+      "cells": 273,
+      "name": "mq_peer",
+      "lookback": 288,
+      "width": 128,
+      "patch": 12,
+      "transform": "log",
+      "seasonal": "smooth",
+      "quantile": 0.45,
+      "head": "mq",
+      "peers": true,
+      "prior": 0.5,
+      "augment": 0.0,
+      "multiscale": true,
+      "short_anchor": 0.0,
+      "metric_weight": 3.0,
+      "lr": 0.0001,
+      "windows": 4,
+      "seed": 42,
+      "dropout": 0.1
+    },
+    "origin": 864,
+    "steps": [
+      100,
+      250,
+      500
+    ],
+    "data": {
+      "grid_train.csv": "5be53de5fe390439b540a5285123e817b90163d10c7e9819d5937dbace2ddfff",
+      "grid_cell_membership.csv": "8081c0d4233ffcea78a8d4622e827f6319305daf94319eb333aa01ab7e214412",
+      "grid_test.csv": "5b300fbafad85766186f1c006e4dc4d19dc1d45df4d246ea249e8e305737103b"
+    },
+    "core_sha": "6377c5ab86d738cae307c79ee61101c570618454c0fad586dc9b2342a44b4111"
+  },
+  "history": [
+    {
+      "step": 100,
+      "loss": 2.957404360771179,
+      "seconds": 1.5103058009408414
+    },
+    {
+      "step": 250,
+      "loss": 2.63151407957077,
+      "seconds": 3.7698507169261575
+    },
+    {
+      "step": 500,
+      "loss": 2.5637206840515137,
+      "seconds": 7.53102559200488
+    }
+  ],
+  "reload_exact": true
+}
