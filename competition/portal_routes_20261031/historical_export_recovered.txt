@@ -1,0 +1,121 @@
+Recovered from read_thread 01a195f9-f8e0-7800-98f7-81a6b5535ec9, preceding completed turn.
+Recipe excerpt only; old print lines omitted. Historical code, NOT the new runnable entry point.
+The original exporter imports both tracks in one process; use recover_reference.py instead.
+
+import os, json, numpy as np
+
+for track in ['grid273', 'cell30']:
+    os.environ['TRACK'] = track
+    import importlib, common, baseline, pure_routes as pure, fusion_routes.suite as suite
+    importlib.reload(common)
+    importlib.reload(suite)
+    d = common.Data(track)
+    origins = [576, 720, 864, 1008, 1152, 1439, 1728]
+    dev_idx = [1, 2, 3]
+    chk_idx = [0, 4, 5]
+    all_idx = [0, 1, 2, 3, 4, 5]
+
+    if track == 'grid273':
+        short = json.loads(open('/root/aie1903_routes_20261031/runs/grid273/grid273_interim_candidate_manifest.json').read())
+        def make_interim(o, seeds=(42,)):
+            b = suite.clockbase(d.values, o)
+            clipped = lambda q: np.clip(q - b, -0.5 * b, 0.5 * b)
+            gates = suite.loadgates(b)
+            def avg(m, step):
+                return np.mean([np.load(common.RUN / f'scratch/{m}/s{s}/{o}/prediction{step}.npy') for s in seeds], axis=0)
+            dirs = {
+                'member_scratch_mq_peer_250': clipped(avg('mq_peer', 250)),
+                'member_scratch_mq_peer_500': clipped(avg('mq_peer', 500)),
+                'member_scratch_point_direct_250': clipped(avg('point_direct', 250)),
+                'member_scratch_mq_peer_100': clipped(avg('mq_peer', 100)),
+                'calibration_load0': b * gates[..., 0],
+                'calibration_load1': b * gates[..., 1],
+                'calibration_load2': b * gates[..., 2],
+            }
+            mat = np.stack([dirs[n] for n in short['names']], -1)
+            coef = np.array(short['coefficients'], dtype='float64')
+            return np.maximum(b + np.einsum('hck,k->hc', mat, coef), 0.0)
+
+        prev_preds = {o: make_interim(o, (42,)) for o in origins}
+        clock_preds = {o: suite.clockbase(d.values, o) for o in origins}
+        new_preds = {}
+        for o in origins:
+            int_s42 = prev_preds[o]
+            int_3s = make_interim(o, (42, 1903, 2026))
+            clk = clock_preds[o]
+            r2_sqrt500 = np.mean([np.load(common.RUN / f'pure_round2/r2_sqrt_balanced/s{s}/{o}/prediction500.npy') for s in [42, 1903, 2026]], axis=0)
+            base = 0.25 * int_3s + 0.75 * int_s42
+            new_preds[o] = np.maximum(0.80 * base + 0.10 * clk + 0.10 * r2_sqrt500, 0.0)
+    else:
+        prev_preds = {o: np.load(f'/root/aie1903_cell30_20261031/followup/runs/prediction_{o}.npy') for o in origins}
+        clock_preds = {o: np.load(f'/root/aie1903_cell30_20261031/runs/predictions/foundation_{o}.npy') for o in origins}
+        new_preds = {}
+        for o in origins:
+            b = prev_preds[o]
+            z = np.log1p(d.values[:o])
+            change = np.clip(z[-288:] - z[-576:-288], -np.log(3), np.log(3))
+            slots = ((np.arange(o-288, o) % 288) * 6) // 288
+            v6 = np.array([np.minimum(0.5 * change[slots==k].var(0), 1) for k in range(6)])
+            v = v6[(((o + np.arange(289)) % 288) * 6) // 288]
+            vol2 = b * np.exp(np.clip(-2.0 * (v - v.mean(1, keepdims=True)), -np.log(1.5), np.log(1.5)))
+            q_tf = np.load(common.RUN / f'experts/timesfm_variants/log1p_c1152/{o}/quantiles.npy').astype('float64')
+            tf_log = np.maximum(0.5 * (q_tf[3] + q_tf[4]), 0.0)
+            r2_ref = np.mean([np.load(common.RUN / f'pure_round2/r2_refine_smooth_1.0/s{s}/{o}/prediction500.npy') for s in [42, 1903, 2026]], axis=0)
+            g_low = 1.0 / (1.0 + (b / 5e5) ** 2)
+            clip = lambda x: np.clip(x - b, -0.25*b, 0.25*b)
+            new_preds[o] = np.maximum(b + 0.05 * clip(vol2) + 0.06 * clip(tf_log) + 0.06 * g_low * clip(r2_ref), 0.0)
+
+    hist_origins = origins[:6]
+    sc_new = [common.evaluate(d, o, new_preds[o]) for o in hist_origins]
+    sc_prev = [common.evaluate(d, o, prev_preds[o]) for o in hist_origins]
+    sc_clk = [common.evaluate(d, o, clock_preds[o]) for o in hist_origins]
+
+    rep = {
+        'track': track,
+        'vs_first_submission': {
+            'dev_3': common.compare([sc_new[i] for i in dev_idx], [sc_prev[i] for i in dev_idx]),
+            'check_3': common.compare([sc_new[i] for i in chk_idx], [sc_prev[i] for i in chk_idx]),
+            'holdout_1439': common.compare([sc_new[5]], [sc_prev[5]]),
+            'all_6': common.compare(sc_new, sc_prev),
+        },
+        'vs_clock_foundation': {
+            'dev_3': common.compare([sc_new[i] for i in dev_idx], [sc_clk[i] for i in dev_idx]),
+            'check_3': common.compare([sc_new[i] for i in chk_idx], [sc_clk[i] for i in chk_idx]),
+            'holdout_1439': common.compare([sc_new[5]], [sc_clk[5]]),
+            'all_6': common.compare(sc_new, sc_clk),
+        }
+    }
+    common.write(common.RUN / 'anti_overfit_summary.json', rep)
+    common.csv(d, new_preds[1728], common.RUN / f'{track}_anti_overfit_fusion_submission.csv')
+\"\"\"
+
+c = paramiko.SSHClient()
+c.set_missing_host_key_policy(paramiko.AutoAddPolicy())
+c.connect('10.27.126.1', port=32403, username='root', password='[REDACTED_SECRET]', timeout=15)
+sftp = c.open_sftp()
+with sftp.open('/root/aie1903_routes_20261031/export_anti_overfit.py', 'w') as f:
+    f.write(export_py)
+_, out, err = c.exec_command('cd /root/aie1903_routes_20261031 && .venv/bin/python export_anti_overfit.py')
+
+local_root = Path(r\"Z:\\Allen's document\\大二\\AIE1903\\数据竞赛\\portal_routes_20261031\")
+sub_dir = local_root / 'submissions_20261031'
+for t in ['grid273', 'cell30']:
+    sftp.get(f'/root/aie1903_routes_20261031/runs/{t}/{t}_anti_overfit_fusion_submission.csv', str(sub_dir / f'{t}_anti_overfit_fusion_submission.csv'))
+    sftp.get(f'/root/aie1903_routes_20261031/runs/{t}/anti_overfit_summary.json', str(local_root / 'runs' / t / 'anti_overfit_summary.json'))
+sftp.close()
+c.close()
+
+for fname, prev_name, tmpl in [
+    ('cell30_anti_overfit_fusion_submission.csv', 'cell_30_submission.csv', local_root / 'data/cell30/cell_30_test.csv'),
+    ('grid273_anti_overfit_fusion_submission.csv', 'grid_273_submission.csv', local_root / 'data/grid273/grid_test.csv'),
+]:
+    sub = pd.read_csv(sub_dir / fname)
+    prev = pd.read_csv(sub_dir / prev_name)
+    test = pd.read_csv(tmpl)
+    assert list(sub.columns) == list(test.columns)
+    assert list(sub['timestamp']) == list(test['timestamp'])
+    vals = sub.iloc[:, 1:].to_numpy(dtype='float64')
+    pvals = prev.iloc[:, 1:].to_numpy(dtype='float64')
+    assert vals.shape == test.iloc[:, 1:].shape and np.isfinite(vals).all() and (vals >= 0).all()
+    rel_diff = np.mean(np.abs(vals - pvals) / np.maximum(pvals, 1.0)) * 100
+'@ | & \"C:\\Users\\poror\\AppData\\Local\\Programs\\Python\\Python313\\python.exe\" -
