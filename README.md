@@ -1,3 +1,5 @@
+> **2026-11-02 新服务器训练完成**：[结果与复现说明](competition/round07_20261102/README.txt) · [Grid273 新纯 LSTM CSV](competition/round07_20261102/submissions/grid273_PURE_LSTM_STATE_AUX_5PCT.csv) · [Cell30 纯 LSTM CSV](competition/pure_selection_20261101/local_csv_delivery/cell30_PURE_LSTM_larger_250_3seeds.csv)。Grid 新纯模型相对上一纯模型历史平均误差下降 **0.1251%**，五项均值、5/6区间改善，最大单项退步1.37%。相对旧重建纯基线下降0.9756%，四项、4/6区间改善。均为已暴露历史回测，非官网成绩；完整 Fusion 和 Cell30 保持原版。[权重与全部实验归档](https://github.com/Alert886/Aie1903-competition/releases/tag/round07-20261102)。
+
 > **2026-11-01 Cell30 重点优化轮已完成**：[结果与过拟合诊断](competition/portal_routes_20261031/ROUND06_RESULTS_20261101.md) · [新候选 CSV](competition/portal_routes_20261031/submissions_20261101_round06) · [复现入口](competition/portal_routes_20261031/ROUND06_REPRODUCE_20261101.md)。相对上一轮 primary，Cell 历史平均相对误差再降 **0.243%**（四项均值改善、6/6区间变好，未达0.5%）；Grid 再降 **1.159%**（六折30项全改善）。Cell另保留五指标备选。未官网提交或验证。[上轮记录](competition/portal_routes_20261031/ROUND05_RESULTS_20261101.md)。下文为旧217列赛道，不能混用。
 
 > **服务器删除前资料已保存**：[环境、依赖与恢复步骤](competition/portal_routes_20261031/environment_handoff_20261101/README.md)。1240个训练检查点、4523个预测数组已核对归档；基础模型按固定revision重新下载。
