@@ -1,3 +1,5 @@
+> **2026-11-02 Round16：Grid273五项共同改善候选**：[结果与完整对照](competition/round16_grid273_20261102/README.md) · [新融合CSV](competition/round16_grid273_20261102/submissions/grid273_FULL_FUSION_ROUND16.csv) · [完整归档](https://github.com/Alert886/Aie1903-competition/releases/tag/round16-grid273-balanced-20261102)。相对Round10，历史五项平均相对误差下降**0.019327%**，五项均值都下降，4/6区间整体改善、2个保持原样；最差单折单项退步0.058121%。采用最差指标风险训练与未覆盖时段回退。**收益很小，未官网验证；保留Round10，不自动提交。**112份预测重放和新增层隔离检查通过。
+
 > **2026-11-02 Round15：Grid273新方向研究完成**：[22组实验与五项对照](competition/round15_grid273_20261102/README.md) · [完整归档](https://github.com/Alert886/Aie1903-competition/releases/tag/round15-grid273-structure-20261102)。时间块协调、平滑、近期误差、条件修正和逐网格收缩均未产生合格升级。最好平均相对误差下降0.471481%，但仅MAPE改善，其余四项退步；**不采用、不发布新推荐CSV，保留Round10完整融合**。154份预测重放及新增层未来数据隔离通过，未官网提交。
 
 > **2026-11-02 Round14：稠密滚动校准，27组实验完成**：[结果与瓶颈分析](competition/round14_dense_cell30_20261102/README.md) · [完整归档](https://github.com/Alert886/Aie1903-competition/releases/tag/round14-dense-cell30-20261102)。三路基础预测池在13个历史区间校准后平均误差下降0.567007%，四项改善；**向当前完整融合迁移仍只改善两项，没有合格升级、不发布新推荐CSV**。重放273份预测及新增层未来数据隔离通过。新增7个时段仍为已暴露重叠历史；池内收益不能当作参赛融合收益，未官网提交。
