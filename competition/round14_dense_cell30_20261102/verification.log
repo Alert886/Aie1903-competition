@@ -1,0 +1,141 @@
+{
+  "dense_configs": 6,
+  "direct_transfers": 18,
+  "full_gate_configs": 3,
+  "arrays_replayed": 273,
+  "all_predictions_replayed": true,
+  "new_layer_future_invariant": true,
+  "metrics_and_gradients_checked": true,
+  "qualified_full_fusion": [],
+  "recommendation": "keep_previous_candidates",
+  "official_submission": false,
+  "exposed_overlapping_history": true,
+  "dependencies": {
+    "python": "3.13.5",
+    "numpy": "2.4.1",
+    "pandas": "2.3.3",
+    "scipy": "1.18.1"
+  },
+  "data": {
+    "cell_30_test.csv": "2438831f07c893cd6cf51b926139672e555410acedf8dae9e3deaea72470c8da",
+    "cell_30_train.csv": "5a9f5ce10c99f725faa4f44adb668138e351856935eb4f2f5350eccd34432f76"
+  },
+  "diagnostic_groups": [
+    {
+      "group": "actual_below_3e5",
+      "count": 7339,
+      "count_percent": 14.108035371011148,
+      "squared_error_share_percent": 0.19726025996716195,
+      "mae": 69266.23398539308,
+      "rmse": 96198.09901337024,
+      "signed_bias": 36521.996126877224,
+      "target_mean": 162268.9542171958
+    },
+    {
+      "group": "actual_3e5_to_1e6",
+      "count": 15787,
+      "count_percent": 30.34794309880815,
+      "squared_error_share_percent": 4.075585557067202,
+      "mae": 229483.03096471523,
+      "rmse": 298133.19617278845,
+      "signed_bias": 94896.27897652092,
+      "target_mean": 661561.6017609426
+    },
+    {
+      "group": "actual_ge_1e6",
+      "count": 28894,
+      "count_percent": 55.5440215301807,
+      "squared_error_share_percent": 95.72715418296563,
+      "mae": 606237.3802120979,
+      "rmse": 1068018.7400203748,
+      "signed_bias": -409860.5504881284,
+      "target_mean": 2045552.875545096
+    },
+    {
+      "group": "predicted_below_3e5",
+      "count": 7472,
+      "count_percent": 14.363706266820452,
+      "squared_error_share_percent": 5.813729698076108,
+      "mae": 154578.7320287401,
+      "rmse": 517575.9877284674,
+      "signed_bias": -113499.02898087737,
+      "target_mean": 275028.2774357602
+    },
+    {
+      "group": "predicted_3e5_to_1e6",
+      "count": 16417,
+      "count_percent": 31.559015763168013,
+      "squared_error_share_percent": 19.549680886254205,
+      "mae": 324549.9479384064,
+      "rmse": 640306.7358355016,
+      "signed_bias": -172692.1107241282,
+      "target_mean": 841999.0893585917
+    },
+    {
+      "group": "predicted_ge_1e6",
+      "count": 28131,
+      "count_percent": 54.07727797001154,
+      "squared_error_share_percent": 74.63658941566969,
+      "mae": 539073.1784822281,
+      "rmse": 955759.0978175043,
+      "signed_bias": -227265.19262462636,
+      "target_mean": 1950199.3995592052
+    },
+    {
+      "group": "lead_0_96",
+      "count": 17280,
+      "count_percent": 33.21799307958477,
+      "squared_error_share_percent": 27.289276854130033,
+      "mae": 344826.44485575473,
+      "rmse": 737376.4748661618,
+      "signed_bias": -165446.67731660517,
+      "target_mean": 1011842.3484953704
+    },
+    {
+      "group": "lead_96_192",
+      "count": 17280,
+      "count_percent": 33.21799307958477,
+      "squared_error_share_percent": 32.94033265299019,
+      "mae": 439103.8795774744,
+      "rmse": 810134.7374014414,
+      "signed_bias": -200876.3138442302,
+      "target_mean": 1444078.6637152778
+    },
+    {
+      "group": "lead_192_289",
+      "count": 17460,
+      "count_percent": 33.56401384083045,
+      "squared_error_share_percent": 39.77039049287976,
+      "mae": 464003.4569702703,
+      "rmse": 885570.0925892608,
+      "signed_bias": -214563.97323982,
+      "target_mean": 1620896.5954753724
+    }
+  ],
+  "full_vs_three_view_pool": {
+    "gain_percent": 2.416373553190121,
+    "metric_wins": 4,
+    "fold_wins": 6,
+    "metric_gains": {
+      "MAE": 0.6640023720018262,
+      "RMSE": -1.032666102904689,
+      "MAPE": 7.542098036162415,
+      "MAPE_ge_300000": 3.822651760312601,
+      "MAPE_ge_1000000": 1.085781700378463
+    },
+    "fold_gains": [
+      2.9815936330994552,
+      3.642681016852567,
+      2.2584799846100845,
+      2.332420675592617,
+      1.6266077796429967,
+      1.6564582293430163
+    ],
+    "worst_regression": 1.7321016377460419
+  },
+  "source": {
+    "round14_dense.py": "b32292541c84f6a3d53a7e7b7720bfe2698da030477158bf1be4aa91bda59ebb",
+    "round14_full_gate.py": "17a1707e41b3041b4defc82efa71dbc675172d4c897e312aa956e7e88d38fa71",
+    "round14_report.py": "438bb6028a50e578179edb3ad8201c84fc7a2c85dc0846aee115c260b919a5b9"
+  }
+}
