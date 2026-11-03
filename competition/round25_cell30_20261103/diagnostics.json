@@ -1,0 +1,63 @@
+{
+  "representative": "equal_l8_a0.5",
+  "chosen_sources": {
+    "timesfm_raw": 1037,
+    "timesfm_log": 920,
+    "chronos_log": 798,
+    "toto": 303,
+    "pure_lstm": 88,
+    "anti_fusion": 1078
+  },
+  "true_flow_strata": [
+    {
+      "group": "low",
+      "counts": [
+        1174,
+        1222,
+        1217,
+        1258,
+        1263,
+        1205
+      ],
+      "gains": {
+        "MAE": -0.016576415427005387,
+        "RMSE": -0.02173730623598047,
+        "MAPE": 0.0034124925732736955
+      }
+    },
+    {
+      "group": "middle",
+      "counts": [
+        2714,
+        2745,
+        2682,
+        2595,
+        2533,
+        2518
+      ],
+      "gains": {
+        "MAE": -0.1824510452523187,
+        "RMSE": -0.161419186197298,
+        "MAPE": -0.15842140744914968
+      }
+    },
+    {
+      "group": "high",
+      "counts": [
+        4782,
+        4703,
+        4771,
+        4817,
+        4874,
+        4947
+      ],
+      "gains": {
+        "MAE": 0.10923988372527615,
+        "RMSE": 0.0820160775757639,
+        "MAPE": 0.05732367668015437
+      }
+    }
+  ],
+  "diagnostic_only": true,
+  "overlapping_forecast_events": true
+}
