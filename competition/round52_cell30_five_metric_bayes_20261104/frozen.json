@@ -1,0 +1,226 @@
+{
+  "records": [
+    {
+      "origin": 336,
+      "last_observed_index": 335,
+      "scales": {
+        "s_mae": 452874.5291666667,
+        "s_rmse": 765692.0895890809,
+        "s_mape": 0.754281405024632,
+        "s_m30": 0.5392021049417952,
+        "s_m100": 0.42363202958235674,
+        "p30": 0.8303571428571429,
+        "p100": 0.5030753968253968
+      },
+      "mean_selected_quantile": 0.4824163783160323,
+      "chosen": "hybrid_bayes_tree",
+      "selection": {
+        "reason": "fixed_cold_start_primary",
+        "origins": []
+      }
+    },
+    {
+      "origin": 625,
+      "last_observed_index": 624,
+      "scales": {
+        "s_mae": 571594.3495548961,
+        "s_rmse": 951125.2451583991,
+        "s_mape": 0.6170086692970049,
+        "s_m30": 0.5077941715796779,
+        "s_m100": 0.4256736078583486,
+        "p30": 0.84,
+        "p100": 0.52048
+      },
+      "mean_selected_quantile": 0.4714971164936563,
+      "chosen": "hybrid_bayes_tree",
+      "selection": {
+        "reason": "fixed_cold_start_primary",
+        "origins": []
+      }
+    },
+    {
+      "origin": 861,
+      "last_observed_index": 860,
+      "scales": {
+        "s_mae": 577321.3410703897,
+        "s_rmse": 967757.4104900361,
+        "s_mape": 0.5607445545316357,
+        "s_m30": 0.475568116364074,
+        "s_m100": 0.3980966458057663,
+        "p30": 0.853852109949671,
+        "p100": 0.5427409988385599
+      },
+      "mean_selected_quantile": 0.46569434832756634,
+      "chosen": "hybrid_bayes_tree",
+      "selection": {
+        "reason": "fixed_cold_start_primary",
+        "origins": []
+      }
+    },
+    {
+      "origin": 1150,
+      "last_observed_index": 1149,
+      "scales": {
+        "s_mae": 581534.4702242846,
+        "s_rmse": 1000440.7173670569,
+        "s_mape": 0.5819403788198656,
+        "s_m30": 0.48361069392120887,
+        "s_m100": 0.39575734582633354,
+        "p30": 0.8552463768115942,
+        "p100": 0.5445507246376812
+      },
+      "mean_selected_quantile": 0.4686343713956171,
+      "chosen": "pure_bayes",
+      "selection": {
+        "origins": [
+          625
+        ],
+        "last_label": 913,
+        "candidates": [
+          {
+            "candidate": "hybrid_bayes_tree",
+            "mean_ratio": 0.9895496480498928,
+            "qualifies": true,
+            "metrics": [
+              430571.6556116696,
+              777806.5464715342,
+              36.376407291734616,
+              31.703504961332303,
+              26.914064561609628
+            ],
+            "blocks": [
+              5
+            ]
+          },
+          {
+            "candidate": "pure_bayes",
+            "mean_ratio": 0.9895326401804109,
+            "qualifies": true,
+            "metrics": [
+              430860.0602983557,
+              777716.1015602918,
+              36.28160472699702,
+              31.757129178513672,
+              26.920442184780796
+            ],
+            "blocks": [
+              5
+            ]
+          },
+          {
+            "candidate": "anchored_bayes",
+            "mean_ratio": 0.9905523633801693,
+            "qualifies": true,
+            "metrics": [
+              430803.15843989607,
+              777506.7580268424,
+              36.41130430464363,
+              31.742136905669987,
+              26.988308034888053
+            ],
+            "blocks": [
+              5
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "origin": 1439,
+      "last_observed_index": 1438,
+      "scales": {
+        "s_mae": 578713.3446278599,
+        "s_rmse": 1009852.3115957045,
+        "s_mape": 0.5671965413572185,
+        "s_m30": 0.4751335991514882,
+        "s_m100": 0.39165443099087655,
+        "p30": 0.8550845494556405,
+        "p100": 0.5480657864257586
+      },
+      "mean_selected_quantile": 0.4685294117647059,
+      "chosen": "hybrid_bayes_tree",
+      "selection": {
+        "origins": [
+          625,
+          1150
+        ],
+        "last_label": 1438,
+        "candidates": [
+          {
+            "candidate": "hybrid_bayes_tree",
+            "mean_ratio": 0.9888864692880558,
+            "qualifies": false,
+            "metrics": [
+              422251.32133476966,
+              785823.2076180537,
+              34.93011231370556,
+              30.75209634975316,
+              26.20134849137982
+            ],
+            "blocks": [
+              5,
+              3
+            ]
+          },
+          {
+            "candidate": "pure_bayes",
+            "mean_ratio": 0.9897832797357016,
+            "qualifies": false,
+            "metrics": [
+              423227.8583322532,
+              786734.3066101248,
+              34.88259151842661,
+              30.79930755476624,
+              26.222888016157636
+            ],
+            "blocks": [
+              5,
+              3
+            ]
+          },
+          {
+            "candidate": "anchored_bayes",
+            "mean_ratio": 0.9900563596754042,
+            "qualifies": false,
+            "metrics": [
+              422410.5408169042,
+              785477.2035513448,
+              35.03853754748971,
+              30.797552589638688,
+              26.239772890580294
+            ],
+            "blocks": [
+              5,
+              3
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "prediction_hashes": {
+    "336/hybrid_bayes_tree": "da117b53f06fd53b7d8a5221bd9956c3abf9102dd41f7c96d92364a034b7bf70",
+    "336/pure_bayes": "3b78797635321608291a3b76244fde66fdeed72c8d4518d8bdce961478719f99",
+    "336/anchored_bayes": "da117b53f06fd53b7d8a5221bd9956c3abf9102dd41f7c96d92364a034b7bf70",
+    "336/causal_selected": "da117b53f06fd53b7d8a5221bd9956c3abf9102dd41f7c96d92364a034b7bf70",
+    "625/hybrid_bayes_tree": "0be6d63c2440e16f726c154a0c501021214822d642aa5f2bcd7bc05af846bf89",
+    "625/pure_bayes": "67b63d4017f4ff334a78771f78787136baac1e4c8c43ea713f33e0a7bfe659a3",
+    "625/anchored_bayes": "ac3b05c58f8b514424dd7c724798af9af74f317a960824bb53a7d06e68feace0",
+    "625/causal_selected": "0be6d63c2440e16f726c154a0c501021214822d642aa5f2bcd7bc05af846bf89",
+    "861/hybrid_bayes_tree": "d5a661951b09eeefa916f1fd3142f8ce9ed74ed8a54f4c346ddb5b110ea365e1",
+    "861/pure_bayes": "d4a8d262e2ece5a2878f5f653b0f70c46764b91416ad2695f1530c8c214d71e5",
+    "861/anchored_bayes": "1856d5a090ba5ab8ac0b9c09214ead9151bc7552782d8adcc91ebe5fa822cad1",
+    "861/causal_selected": "d5a661951b09eeefa916f1fd3142f8ce9ed74ed8a54f4c346ddb5b110ea365e1",
+    "1150/hybrid_bayes_tree": "0725f1088ca01610bcc5d4954955bc2830801d8341f839077badf7a4cef35cb7",
+    "1150/pure_bayes": "6706b8b3da6691f0582f13d878703e4b2c6f14dc2c8d84c307f52d4df51816c3",
+    "1150/anchored_bayes": "d3f0e4a0d58fd9a13acaa1d984c1436f66158548c84ca4021f8186019dd7a5f3",
+    "1150/causal_selected": "6706b8b3da6691f0582f13d878703e4b2c6f14dc2c8d84c307f52d4df51816c3",
+    "1439/hybrid_bayes_tree": "448bc5354bc57f967388d5fc2d2cfa906c40fce06b29dc1a179299e7b6d936dd",
+    "1439/pure_bayes": "c17bd992038ed5fca878e881cb428ae81aed723b6e4ac6334d287e6e79349dca",
+    "1439/anchored_bayes": "f1ef019eef7c35fd731d375eb28705edbb64dbc2d84e321f5ef0cebaf00d3287",
+    "1439/causal_selected": "448bc5354bc57f967388d5fc2d2cfa906c40fce06b29dc1a179299e7b6d936dd"
+  },
+  "primary": "hybrid_bayes_tree",
+  "outer_scores_read": false,
+  "automatic_submission": false
+}

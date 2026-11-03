@@ -1,3 +1,12 @@
+## Cell30 Rounds 48–59：严格前向因果验证、五指标贝叶斯分位数决策与 MAE/RMSE 专项研究（2026-11-04）
+
+- **综合五指标突破（Round 54）**：相对同协议重建的冻结对照 `R45_style_causal_rebuild`，在严格前向三窗口 `(861, 1150, 1439)`、289步下，主方案 `ultra_high_35` 与因果选型 `causal_selected` 的五项误差比值平均降至 **`0.989865`（`-1.013%`）** 与 **`0.989813`（`-1.019%`）**，汇总 4 项改善、三窗口 `[3, 4, 4]` 改善。[R54 报告](competition/round54_cell30_ultra_high_gate_bayes_20261104/README.md) · [R54 脚本](competition/portal_routes_20261031/round54_ultra_high_gate_bayes.py)
+- **五项全改善分支（Round 56 `fourier_r54_bridge`）**：引入仅拟合工作日历史行的单小区 6 谐波 Fourier 锚点，三前向窗口汇总 **五项指标全部严格改善**（`MAE -0.422% [-1,773.69]`、`RMSE -0.353% [-2,991.87]`、`MAPE -2.190% [-0.7562]`、`Masked>=30万 -0.019%`、`Masked>=100万 -0.387%`，五项平均相对误差下降 **`0.674%`**，三窗口改善项数 `[4, 5, 4]`）。[R56 记录](competition/round56_cell30_fourier_regime_hybrid_20261104)
+- **MAE/RMSE 专项与帕累托桥接（Rounds 55–59）**：
+  - `R59 pareto_bridge_50_50`：汇总 `MAE -0.439% (-1,842.90)`、`RMSE -0.409% (-3,466.12)`、`MAPE -1.096% (-0.3784)`、`Masked>=100万 -0.424%`，仅 `Masked>=30万` 微撤 `+0.101%`（`+0.0304`）；全部 5 个生成窗口 `(336, 625, 861, 1150, 1439)` 汇总 `MAE -1.298% (-5,634.78)`、`RMSE -0.961% (-7,924.84)`。
+  - `R59 pareto_tri_40_30_30`：汇总 `MAE -0.400% (-1,678.92)`、`RMSE -0.518% (-4,383.40)`、`MAPE -0.825%`、`Masked>=100万 -0.536%`。
+  - `R57 dual_regime_600k`：汇总 `MAE -0.239% (-1,003.87)`、`RMSE -0.761% (-6,448.55)`。
+- **容量上界诊断（`capacity_diagnostic.json`）**：在 19 个因果专家池（4 大基础模型分位数/积分＋LSTM＋3 棵状态树＋2 类 Fourier）上，即便事后直接用外层三窗口真值拟合全局非负单纯形权重，乐观上界也仅为 `MAE -0.426%`、`RMSE -0.931%~-1.014%`，尚未达到外层三窗口同时 `-1.5%`；要突破该上界，需在 GPU 服务器可用时从原始序列训练针对条件方差/峰值增量的全新基础专家。所有历史窗口均已暴露且外层三窗口为工作日，不代表官网周六隐藏测试集保证；未自动提交比赛。[R55–R59 综合报告](competition/round59_cell30_pareto_bridge_and_bound_20261104/README.md) · [容量诊断](competition/round59_cell30_pareto_bridge_and_bound_20261104/capacity_diagnostic.json)
 ## Cell30 Round28：有界中段残差（2026-11-03）
 
 20组配置已完成：固定Round11，学习2%/5%以内的中段残差，并验证历史同钟点一致性与低、高流量保护。无合格综合提升，仍保留Round11，未官网提交。一个四项/四折改善的诊断分支仅改善0.0042%，且中段退步、时间验证未通过，不能晋级。[研究报告](competition/round28_cell30_20261103/README.md) · [模型参数和完整结果](competition/round28_cell30_20261103) · [可复现归档](https://github.com/Alert886/Aie1903-competition/releases/tag/round28-cell30-residual-20261103)。280份预测已在独立解压目录通过核对。
@@ -99,3 +108,4 @@ python competition/legacy_round24_audit_20261023/predict_frozen.py --output repr
 - [队友的独立模型研究](competition/MODEL_ROUNDS_20261021_NOTES.md)
 
 此前代码、权重和候选均保留。下载所有历史资源可运行 `python scripts/download_artifacts.py --profile history`。外部预训练权重不重新分发。新 5090 上的 LSTM 梯度冲突及 TimesFM 完整跨度微调正在独立研究中，尚未混入本次候选。
+
