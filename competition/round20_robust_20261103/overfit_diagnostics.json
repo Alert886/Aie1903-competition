@@ -1,0 +1,123 @@
+{
+  "shifts": [
+    {
+      "origin": 576,
+      "timestamp": "2024-12-02 23:50:00",
+      "weekday": "Monday",
+      "target_weekdays": [
+        "Monday",
+        "Tuesday"
+      ],
+      "net_shift_percent": 7.743139462945692e-10,
+      "absolute_correction_percent": 0.17503547526395508,
+      "saturated_fraction": 0.875914166571606
+    },
+    {
+      "origin": 720,
+      "timestamp": "2024-12-03 11:50:00",
+      "weekday": "Tuesday",
+      "target_weekdays": [
+        "Tuesday",
+        "Wednesday"
+      ],
+      "net_shift_percent": 0.0,
+      "absolute_correction_percent": 0.18048027735237648,
+      "saturated_fraction": 0.8727454782818105
+    },
+    {
+      "origin": 864,
+      "timestamp": "2024-12-03 23:50:00",
+      "weekday": "Tuesday",
+      "target_weekdays": [
+        "Tuesday",
+        "Wednesday"
+      ],
+      "net_shift_percent": -0.32013414003385643,
+      "absolute_correction_percent": 0.3778980357401081,
+      "saturated_fraction": 0.8752043803946918
+    },
+    {
+      "origin": 1008,
+      "timestamp": "2024-12-04 11:50:00",
+      "weekday": "Wednesday",
+      "target_weekdays": [
+        "Thursday",
+        "Wednesday"
+      ],
+      "net_shift_percent": 0.23859130899686054,
+      "absolute_correction_percent": 0.508171749029382,
+      "saturated_fraction": 0.8382448001825165
+    },
+    {
+      "origin": 1152,
+      "timestamp": "2024-12-04 23:50:00",
+      "weekday": "Wednesday",
+      "target_weekdays": [
+        "Thursday",
+        "Wednesday"
+      ],
+      "net_shift_percent": 0.31678635711693826,
+      "absolute_correction_percent": 0.5585830448762473,
+      "saturated_fraction": 0.8404248577258958
+    },
+    {
+      "origin": 1439,
+      "timestamp": "2024-12-05 23:45:00",
+      "weekday": "Thursday",
+      "target_weekdays": [
+        "Friday",
+        "Thursday"
+      ],
+      "net_shift_percent": 0.17977974355101178,
+      "absolute_correction_percent": 0.6579857491077505,
+      "saturated_fraction": 0.8346578450384678
+    },
+    {
+      "origin": 1728,
+      "timestamp": "2024-12-06 23:50:00",
+      "weekday": "Friday",
+      "target_weekdays": [
+        "Friday",
+        "Saturday"
+      ],
+      "net_shift_percent": 0.8311704148033394,
+      "absolute_correction_percent": 0.9787301341816175,
+      "saturated_fraction": 0.8468256080712828
+    }
+  ],
+  "bootstrap_sensitivity": {
+    "method": "72-step shared time-block and parent-grid cluster resampling; conditional sensitivity, not a post-selection confidence interval",
+    "seed": 42,
+    "attempts": 500,
+    "valid": 493,
+    "metric_positive_fraction": {
+      "MAE": 0.4766734279918864,
+      "RMSE": 0.9574036511156186,
+      "MAPE": 1.0,
+      "MAPE_ge_10000": 0.8701825557809331,
+      "MAPE_ge_100000": 0.0
+    },
+    "q10": {
+      "MAE": -0.07113460821326725,
+      "RMSE": 0.01152402895069275,
+      "MAPE": 1.5420239837614635,
+      "MAPE_ge_10000": -0.013294716119901143,
+      "MAPE_ge_100000": -0.5244399949641565
+    },
+    "q90": {
+      "MAE": 0.09118193726128804,
+      "RMSE": 0.17442563056866275,
+      "MAPE": 1.816115413161768,
+      "MAPE_ge_10000": 0.32200361949394907,
+      "MAPE_ge_100000": -0.31743556213763346
+    },
+    "joint_four_and_mean_positive_fraction": 0.43204868154158216
+  },
+  "evaluated_time_rows": 1734,
+  "unique_time_rows": 1152,
+  "unique_days": 4.0,
+  "round19_historical_gain_percent": 0.318304379655554,
+  "official_gain_percent": 0.04734878581398316,
+  "future_labels_used": false,
+  "causality": "Official aggregate scores cannot identify which grids or timestamps caused the failure."
+}
