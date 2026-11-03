@@ -1,3 +1,16 @@
+## Cell30 Rounds 60–65：连接 RTX 5090 引入多表示（Asinh/TotalShare/Downsample3）与新模型家族（Datadog Toto-2-1B / 22M / T0-beta）突破（2026-11-04）
+
+- **五项全改善新冠军（Round 64 `toto2_r56_bridge`）**：在 RTX 5090（`10.27.126.1:36281`）上完成 Datadog `Toto-2-1B`、`Toto-2-22M`、`T0-beta` 及多表示基础模型的 190 组前缀因果推理后，`toto2_r56_bridge` 在外层三窗口 `(861, 1150, 1439)` 上实现 **五项指标全部严格优于 `R45_style_causal_rebuild`**：
+  - `MAE`：`420,199.8762 -> 417,789.5566`（进步 **+2,410.3196** / **`-0.574%`**）
+  - `RMSE`：`846,903.0579 -> 843,357.9867`（进步 **+3,545.0712** / **`-0.419%`**）
+  - `MAPE`：`34.5342 -> 33.6986`（进步 **+0.8356** / **`-2.420%`**）
+  - `Masked >=30万`：`30.1548 -> 30.1119`（进步 **+0.0429** / **`-0.142%`**）
+  - `Masked >=100万`：`26.4333 -> 26.3418`（进步 **+0.0914** / **`-0.346%`**）
+  - 五项平均相对误差下降 **`0.780%`**（比值均值 `0.992200`），三窗口改善项数 `[4, 5, 4]`。
+- **七大家族大帕累托融合（Round 65 `causal_selected` / `grand_pareto_br_g60`）**：
+  - 外层三窗口 `(861, 1150, 1439)`：`MAE = 417,746.0236`（进步 **+2,453.8526** / **`-0.584%`**，突破此前 19 专家单纯形上界 `-0.426%` 达 37%），`RMSE = 842,329.7546`（进步 **+4,573.3033** / **`-0.540%`**），`MAPE = 33.9147`（**-1.794%**），`Masked >=100万 = 26.3574`（**-0.287%**），仅 `Masked >=30万` 微撤 `+0.175%`（`+0.0527`），三窗口改善 `[4, 5, 4]`。
+  - 全部 5 个生成窗口 `(336, 625, 861, 1150, 1439)` 汇总（五项全进步）：`MAE -1.383% (+6,002.24)`、`RMSE -1.024% (+8,437.56)`、`MAPE -2.309% (+0.8309)`、`Masked>=30万 -0.033%`、`Masked>=100万 -1.300%`。
+- [R60–R65 综合报告](competition/round65_cell30_seven_family_grand_pareto_20261104/README.md) · [R64 脚本](competition/portal_routes_20261031/round64_toto2_t0beta_families.py) · [R65 脚本](competition/portal_routes_20261031/round65_seven_family_grand_pareto.py)
 ## Cell30 Rounds 48–59：严格前向因果验证、五指标贝叶斯分位数决策与 MAE/RMSE 专项研究（2026-11-04）
 
 - **综合五指标突破（Round 54）**：相对同协议重建的冻结对照 `R45_style_causal_rebuild`，在严格前向三窗口 `(861, 1150, 1439)`、289步下，主方案 `ultra_high_35` 与因果选型 `causal_selected` 的五项误差比值平均降至 **`0.989865`（`-1.013%`）** 与 **`0.989813`（`-1.019%`）**，汇总 4 项改善、三窗口 `[3, 4, 4]` 改善。[R54 报告](competition/round54_cell30_ultra_high_gate_bayes_20261104/README.md) · [R54 脚本](competition/portal_routes_20261031/round54_ultra_high_gate_bayes.py)
@@ -108,4 +121,5 @@ python competition/legacy_round24_audit_20261023/predict_frozen.py --output repr
 - [队友的独立模型研究](competition/MODEL_ROUNDS_20261021_NOTES.md)
 
 此前代码、权重和候选均保留。下载所有历史资源可运行 `python scripts/download_artifacts.py --profile history`。外部预训练权重不重新分发。新 5090 上的 LSTM 梯度冲突及 TimesFM 完整跨度微调正在独立研究中，尚未混入本次候选。
+
 
