@@ -1,3 +1,7 @@
+## Cell30 Round28：有界中段残差（2026-11-03）
+
+20组配置已完成：固定Round11，学习2%/5%以内的中段残差，并验证历史同钟点一致性与低、高流量保护。无合格综合提升，仍保留Round11，未官网提交。一个四项/四折改善的诊断分支仅改善0.0042%，且中段退步、时间验证未通过，不能晋级。[研究报告](competition/round28_cell30_20261103/README.md) · [模型参数和完整结果](competition/round28_cell30_20261103) · [可复现归档](https://github.com/Alert886/Aie1903-competition/releases/tag/round28-cell30-residual-20261103)。280份预测已在独立解压目录通过核对。
+
 > **2026-11-03 Round27：Cell30早期配方恢复、五项专项与动态门控**：[完整结果与过拟合诊断](competition/round27_cell30_20261103/README.md) · [单项CSV](competition/round27_cell30_20261103/submissions) · [权重与独立复现包](https://github.com/Alert886/Aie1903-competition/releases/tag/round27-cell30-specialists-20261103)。恢复原导出配方并重训42个缺失成员，但旧权重未找回、正式CSV仍有0.145749%平均相对差；明确标为early_rebuilt，不继承旧官方成绩。另完成70次专项LSTM训练与24组门控：描述性单项最优的RMSE/MAPE/Masked@30万/Masked@100万历史降幅约1.2602%/1.1008%/2.4595%/12.4016%，MAE仍以Round11最佳；专项牺牲其他指标，不能拼成综合成绩。**未出现四项改善且多数区间变好的综合升级，不替换Round11，未提交。**336份门控预测重放通过，新LSTM同种子独立重训一致；MAPE继续训练出现12/12组训练改善而历史未来恶化。
 
 > **2026-11-03 Round26：Cell30早期方案与中段保护**：[12配置、误差分段与失配诊断](competition/round26_cell30_20261103/README.md) · [独立复现包](https://github.com/Alert886/Aie1903-competition/releases/tag/round26-cell30-protected-20261103)。按预测值与成熟残差分布路由，显式保护30万—100万段。12配置均仅RMSE微幅改善，没有达成四项改善。真实中段23.64%被预测为百万以上；最初方案与anti修正方向相关0.9907，旧方案优势在历史与正式数据中部分反转。**无合格升级、不发布新推荐CSV、不提交。**300套门控、84份预测及约束/隔离/梯度核验通过。
