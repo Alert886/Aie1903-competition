@@ -1,0 +1,80 @@
+{
+  "task": "rmse",
+  "seed": 42,
+  "steps": 600,
+  "origin": 576,
+  "curve": [
+    {
+      "step": 100,
+      "loss": 0.18718881905078888,
+      "seconds": 2.811947870068252
+    },
+    {
+      "step": 200,
+      "loss": 0.1694353222846985,
+      "seconds": 3.8131211139261723
+    },
+    {
+      "step": 300,
+      "loss": 0.16054072976112366,
+      "seconds": 4.815542151220143
+    },
+    {
+      "step": 400,
+      "loss": 0.1536875069141388,
+      "seconds": 5.820342736784369
+    },
+    {
+      "step": 500,
+      "loss": 0.15293541550636292,
+      "seconds": 6.821925101801753
+    },
+    {
+      "step": 600,
+      "loss": 0.14545971155166626,
+      "seconds": 7.832741300109774
+    }
+  ],
+  "seconds": 7.857806304004043,
+  "source": "4f6a7738c4fd5b3eed8c650f9f8f8b7e84328749d2e83063532ee0791ebddb63",
+  "core": "6377c5ab86d738cae307c79ee61101c570618454c0fad586dc9b2342a44b4111",
+  "forward": "d396e8e30e5bbaa21a8ebb7ccfd87163a117e37915807097f238788471231f39",
+  "config": {
+    "cells": 273,
+    "name": "point_none_direct",
+    "lookback": 288,
+    "width": 64,
+    "patch": 12,
+    "transform": "log",
+    "seasonal": "smooth",
+    "quantile": 0.45,
+    "head": "point",
+    "peers": true,
+    "prior": 1.0,
+    "augment": 0.0,
+    "multiscale": true,
+    "short_anchor": 0.0,
+    "metric_weight": 3.0,
+    "lr": 0.0003,
+    "windows": 4,
+    "seed": 42,
+    "dropout": 0.15
+  },
+  "data": {
+    "grid_test.csv": "5b300fbafad85766186f1c006e4dc4d19dc1d45df4d246ea249e8e305737103b",
+    "grid_cell_membership.csv": "8081c0d4233ffcea78a8d4622e827f6319305daf94319eb333aa01ab7e214412",
+    "grid_train.csv": "5be53de5fe390439b540a5285123e817b90163d10c7e9819d5937dbace2ddfff"
+  },
+  "reload_exact": true,
+  "parameters": 84049,
+  "scores": {
+    "MAE": 129193.81846708234,
+    "RMSE": 488392.6910264269,
+    "MAPE": 810.6392467851455,
+    "MAPE_n": 72769,
+    "MAPE_ge_10000": 64.66419230210471,
+    "MAPE_ge_10000_n": 40256,
+    "MAPE_ge_100000": 42.88416979895149,
+    "MAPE_ge_100000_n": 13336
+  }
+}

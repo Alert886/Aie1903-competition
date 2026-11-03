@@ -1,0 +1,80 @@
+{
+  "task": "mae",
+  "seed": 42,
+  "steps": 600,
+  "origin": 1152,
+  "curve": [
+    {
+      "step": 100,
+      "loss": 1.1495072841644287,
+      "seconds": 2.2156347264535725
+    },
+    {
+      "step": 200,
+      "loss": 1.0951100587844849,
+      "seconds": 3.706304543185979
+    },
+    {
+      "step": 300,
+      "loss": 1.0819191932678223,
+      "seconds": 4.748738445341587
+    },
+    {
+      "step": 400,
+      "loss": 1.0738694667816162,
+      "seconds": 5.743730468209833
+    },
+    {
+      "step": 500,
+      "loss": 1.0551382303237915,
+      "seconds": 6.741123571060598
+    },
+    {
+      "step": 600,
+      "loss": 1.062197208404541,
+      "seconds": 7.74027293920517
+    }
+  ],
+  "seconds": 7.7616728520952165,
+  "source": "4f6a7738c4fd5b3eed8c650f9f8f8b7e84328749d2e83063532ee0791ebddb63",
+  "core": "6377c5ab86d738cae307c79ee61101c570618454c0fad586dc9b2342a44b4111",
+  "forward": "d396e8e30e5bbaa21a8ebb7ccfd87163a117e37915807097f238788471231f39",
+  "config": {
+    "cells": 273,
+    "name": "point_none_direct",
+    "lookback": 288,
+    "width": 64,
+    "patch": 12,
+    "transform": "log",
+    "seasonal": "smooth",
+    "quantile": 0.45,
+    "head": "point",
+    "peers": true,
+    "prior": 1.0,
+    "augment": 0.0,
+    "multiscale": true,
+    "short_anchor": 0.0,
+    "metric_weight": 3.0,
+    "lr": 0.0003,
+    "windows": 4,
+    "seed": 42,
+    "dropout": 0.15
+  },
+  "data": {
+    "grid_test.csv": "5b300fbafad85766186f1c006e4dc4d19dc1d45df4d246ea249e8e305737103b",
+    "grid_cell_membership.csv": "8081c0d4233ffcea78a8d4622e827f6319305daf94319eb333aa01ab7e214412",
+    "grid_train.csv": "5be53de5fe390439b540a5285123e817b90163d10c7e9819d5937dbace2ddfff"
+  },
+  "reload_exact": true,
+  "parameters": 84049,
+  "scores": {
+    "MAE": 129959.02184582686,
+    "RMSE": 592088.8534439907,
+    "MAPE": 652.9750326095319,
+    "MAPE_n": 72646,
+    "MAPE_ge_10000": 53.48085046669255,
+    "MAPE_ge_10000_n": 39971,
+    "MAPE_ge_100000": 43.08427266771372,
+    "MAPE_ge_100000_n": 13578
+  }
+}

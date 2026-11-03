@@ -1,4 +1,6 @@
-> **2026-11-02 Round16：Grid273五项共同改善候选**：[结果与完整对照](competition/round16_grid273_20261102/README.md) · [新融合CSV](competition/round16_grid273_20261102/submissions/grid273_FULL_FUSION_ROUND16.csv) · [完整归档](https://github.com/Alert886/Aie1903-competition/releases/tag/round16-grid273-balanced-20261102)。相对Round10，历史五项平均相对误差下降**0.019327%**，五项均值都下降，4/6区间整体改善、2个保持原样；最差单折单项退步0.058121%。采用最差指标风险训练与未覆盖时段回退。**收益很小，未官网验证；保留Round10，不自动提交。**112份预测重放和新增层隔离检查通过。
+> **2026-11-03 Round17：Grid273单项专家研究**：[结果、取舍与复现](competition/round17_specialists_20261103/README.md) · [五份单项CSV](competition/round17_specialists_20261103/submissions) · [代码、权重与全部实验归档](https://github.com/Alert886/Aie1903-competition/releases/tag/round17-grid273-specialists-20261103)。五个单项各有历史更优候选：MAE **0.240%**、RMSE **1.343%**、MAPE **1.217%**、Masked@1e4 **17.626%**、Masked@1e5 **27.530%**。MAPE参考旧最佳单项，其余参考Round16。**这些是不同文件的历史成绩，不能合成一张五项冠军成绩单；224个融合候选均未达到至少四项改善，完整融合仍用Round16。**用户选择保留评分名额，本轮未官网提交。
+
+> **2026-11-02 Round16：Grid273五项共同改善候选**：[结果与完整对照](competition/round16_grid273_20261102/README.md) · [新融合CSV](competition/round16_grid273_20261102/submissions/grid273_FULL_FUSION_ROUND16.csv) · [完整归档](https://github.com/Alert886/Aie1903-competition/releases/tag/round16-grid273-balanced-20261102)。相对Round10，历史五项平均相对误差下降**0.019327%**，五项均值都下降，4/6区间整体改善、2个保持原样；最差单折单项退步0.058121%。采用最差指标风险训练与未覆盖时段回退。**2026-11-03已读取用户提交的官网结果：五项均优于Round06，详见结果页；Round10至Round16的单独官方增益仍未知。**112份预测重放和新增层隔离检查通过。
 
 > **2026-11-02 Round15：Grid273新方向研究完成**：[22组实验与五项对照](competition/round15_grid273_20261102/README.md) · [完整归档](https://github.com/Alert886/Aie1903-competition/releases/tag/round15-grid273-structure-20261102)。时间块协调、平滑、近期误差、条件修正和逐网格收缩均未产生合格升级。最好平均相对误差下降0.471481%，但仅MAPE改善，其余四项退步；**不采用、不发布新推荐CSV，保留Round10完整融合**。154份预测重放及新增层未来数据隔离通过，未官网提交。
 
@@ -22,7 +24,7 @@
 
 > **服务器删除前资料已保存**：[环境、依赖与恢复步骤](competition/portal_routes_20261031/environment_handoff_20261101/README.md)。1240个训练检查点、4523个预测数组已核对归档；基础模型按固定revision重新下载。
 
-# AIE1903 数据竞赛 · 最新共享版本（2026-10-23）
+# AIE1903 数据竞赛 · 旧217列赛道归档（2026-10-23）
 
 当前推荐：**原强融合 + 固定季节修正**。相对上一版 `matched_mean_exclude_M6`，六区间五指标平均相对误差再下降 **0.039798%**；五项平均指标都改善，4/6 区间变好，最差单项退步 **0.121154%**。
 
