@@ -1,3 +1,5 @@
+> **2026-11-03 Round22：高流量保护与低流量修正**：[12个配置、分层诊断与完整结果](competition/round22_protected_20261103/README.md) · [独立复现包](https://github.com/Alert886/Aie1903-competition/releases/tag/round22-grid273-protected-20261103)。联合分工保住回测高流量MAE/RMSE，低流量MAE/MAPE分别改善0.264%/0.523%；相对Round16总体MAE、RMSE、MAPE改善，但两项Masked退步，综合改善0.076084%、4/6区间改善。**只有三项改善，未达标；不发布新推荐CSV、不替换现有方案、未提交。**相对Round18仅两项改善；84份预测重放及新增层隔离检查通过。
+
 > **2026-11-03 Round21：跨网格共享与防过拟合实验**：[12个配置与完整结果](competition/round21_shared_20261103/README.md) · [独立复现包](https://github.com/Alert886/Aie1903-competition/releases/tag/round21-grid273-shared-20261103)。相似网格形状共享、共同子空间去噪、跨父小区六档校准均未达到四项指标改善。后者四个可调整区间均改善，但只改善三个百分比指标，MAE/RMSE仍退步。**不替换现有模型、不发布新推荐CSV、未提交门户。**84份预测重放、未来标签隔离、目标父小区标签隔离检查通过；所有历史仍是反复使用的回测。
 
 > **2026-11-03 Round20：官方反馈与过拟合审查**：[官方五项对照、诊断与新实验](competition/round20_robust_20261103/README.md) · [完整复现包](https://github.com/Alert886/Aie1903-competition/releases/tag/round20-grid273-generalization-20261103)。**Round19官方仅三项改善，MAE退步0.262110%、Masked@1e5退步0.809812%；内部综合降幅0.047349%，未在官方实现回测中的四项改善。**存在验证选型不稳定、正式预测偏移超出回测范围以及工作日/周末差异。调研2025—2026论文并完成8个稳健校准配置和1个时间顺序选型，均未达四项要求；不发布新推荐CSV、不自动提交，Round16保留为官方对照。63份预测与系数重放已核对。

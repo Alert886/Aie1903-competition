@@ -1,0 +1,96 @@
+{
+  "risk_proxy": [
+    {
+      "mode": "point",
+      "high_count": 54524,
+      "high_exposed_count": 13033,
+      "high_exposed_percent": 23.90323527254053,
+      "low_count": 153320,
+      "low_frozen_count": 55,
+      "low_frozen_percent": 0.03587268458126794
+    },
+    {
+      "mode": "upper",
+      "high_count": 54524,
+      "high_exposed_count": 5219,
+      "high_exposed_percent": 9.571931626439733,
+      "low_count": 153320,
+      "low_frozen_count": 4305,
+      "low_frozen_percent": 2.807852856770154
+    }
+  ],
+  "representative": "joint_point_l20.002_w1.0",
+  "flow_strata": [
+    {
+      "lower": 0,
+      "upper": 10000.0,
+      "counts": [
+        38641,
+        38597,
+        38201,
+        38421,
+        38926,
+        37909
+      ],
+      "metric_gains": {
+        "MAE": 0.26383910496931007,
+        "RMSE": -0.012793768574259623,
+        "MAPE": 0.5230278714865921
+      }
+    },
+    {
+      "lower": 10000.0,
+      "upper": 100000.0,
+      "counts": [
+        26920,
+        27064,
+        27096,
+        26696,
+        26393,
+        27374
+      ],
+      "metric_gains": {
+        "MAE": -0.09753961265832611,
+        "RMSE": -0.06502227889833012,
+        "MAPE": -0.11359044174525934
+      }
+    },
+    {
+      "lower": 100000.0,
+      "upper": 1000000.0,
+      "counts": [
+        5365,
+        5383,
+        5714,
+        5901,
+        5710,
+        5716
+      ],
+      "metric_gains": {
+        "MAE": -0.02036255288559996,
+        "RMSE": -0.022538930179205607,
+        "MAPE": -0.01739330778240955
+      }
+    },
+    {
+      "lower": 1000000.0,
+      "upper": null,
+      "counts": [
+        7971,
+        7853,
+        7886,
+        7879,
+        7868,
+        7898
+      ],
+      "metric_gains": {
+        "MAE": 0.006003458837622322,
+        "RMSE": 0.0071124760701146705,
+        "MAPE": 0.00023425778102881267
+      }
+    }
+  ],
+  "diagnostic_only": true,
+  "forecast_events_include_overlapping_timestamps": true,
+  "hidden_labels_used": false
+}
