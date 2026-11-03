@@ -1,3 +1,5 @@
+> **2026-11-03 Round23：1万—100万流量段修复**：[8配置、分层与路由诊断](competition/round23_middle_20261103/README.md) · [独立复现包](https://github.com/Alert886/Aie1903-competition/releases/tag/round23-grid273-middle-20261103)。两种流量门、两种保护条件及两档正则均未产生合格升级；相对Round22四项微幅改善的分支仅2/6区间变好，相对Round16仍仅三项改善。点预测将真实10万—100万样本中55.92%分到低于10万，单纯按预测值分段仍会误伤被低估的较大流量。**不替换模型、不发布推荐CSV、未提交门户。**56份预测及新增层隔离、分层损失和解析梯度核验通过。
+
 > **2026-11-03 Round22：高流量保护与低流量修正**：[12个配置、分层诊断与完整结果](competition/round22_protected_20261103/README.md) · [独立复现包](https://github.com/Alert886/Aie1903-competition/releases/tag/round22-grid273-protected-20261103)。联合分工保住回测高流量MAE/RMSE，低流量MAE/MAPE分别改善0.264%/0.523%；相对Round16总体MAE、RMSE、MAPE改善，但两项Masked退步，综合改善0.076084%、4/6区间改善。**只有三项改善，未达标；不发布新推荐CSV、不替换现有方案、未提交。**相对Round18仅两项改善；84份预测重放及新增层隔离检查通过。
 
 > **2026-11-03 Round21：跨网格共享与防过拟合实验**：[12个配置与完整结果](competition/round21_shared_20261103/README.md) · [独立复现包](https://github.com/Alert886/Aie1903-competition/releases/tag/round21-grid273-shared-20261103)。相似网格形状共享、共同子空间去噪、跨父小区六档校准均未达到四项指标改善。后者四个可调整区间均改善，但只改善三个百分比指标，MAE/RMSE仍退步。**不替换现有模型、不发布新推荐CSV、未提交门户。**84份预测重放、未来标签隔离、目标父小区标签隔离检查通过；所有历史仍是反复使用的回测。
