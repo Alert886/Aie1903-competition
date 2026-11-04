@@ -1,3 +1,13 @@
+## Cell 30 Round 81：全天八时段精细分解 + 14模型33分位贝叶斯决策 + 钟点条件调和门控，较 R78 五项全胜、外层三窗突破 `-1.58%`（15/15 全胜）且全五窗达 `-2.11%`（2026-11-04）
+
+- **将 Grid 273 R79–R80 的优化路径完整迁移至 Cell 30（`round81_cell30_eight_phase.py`）**：
+  1. **全天八时段平滑单位分解（8-Phase Smooth Partition of Unity，`w1..w8`）**：将 24 小时细分为**凌晨时段（`00:00–06:00`）、早高峰（`06:00–09:00`）、早上时段（`09:00–11:30`）、中午时段（`11:30–14:00`）、下午时段（`14:00–17:00`）、晚高峰（`17:00–20:00`）、晚上时段（`20:00–22:00`）、夜间高峰（`22:00–24:00`）**；
+  2. **双温区八时段专家库定向合成（`<1.15M` 与 `>=1.15M` 解耦路由）**：
+     - 在 `<1.15M` 中低流温区，分时段引入 `Toto-2-1B`（凌晨 `log_joint_q50`、早高峰与早上 `asinh_joint_q50`）、`TimesFM-3 raw_q50`（中午）、`Timestral raw_q50`（下午）、`R56` 傅里叶桥接（晚高峰）与 `R60` 多表征 Pareto（夜间高峰）；
+     - 在 `>=1.15M` 高峰温区，分时段引入 `Toto-2-1B` 分位积分（凌晨 `log/asinh_joint_int` 降 `-25.8k RMSE`）、`T0-gamma raw_q50`（早高峰降 `-24.5k RMSE`）、`TimesFM-3` 积分（中午 `raw_int`、晚高峰与夜间高峰 `log_int` 降 `-15.9k ~ -19.1k RMSE`）及 `R61` 钟点尺度校准专家；
+  3. **14 模型 33 分位（`u ∈ [0.10, 0.90]`）解析 `1/y` 贝叶斯决策（`b_mape, b_300, b_1m`）**：将 R78 的 8 模型 9 十分位升级为 **7 大家族 14 路表征的 33 分位精细网格**，直接求解相对误差条件中位数，单专家在 `origin=1439` 上将 `Masked >= 1M` 压至 `23.75`；
+  4. **钟点条件调和均值门控（`clock_hm`）与非对称 `M300k` 上拉保护**：在历史前缀 `y_prefix[:o]` 的同钟点窗口（`±30 min`）内计算调和均值 `clock_hm`，仅当 20% 分位 `q33[4] >= 24万` 且 `clock_hm >= 22万` 时才允许 `g_300_pure` 向上拉升预测（彻底消除假阳性上拉对 `MAPE` 的副作用），实现**相对 R78 与 R45 双基准 5/5 五项指标全部严格提升**（外层三窗相对 R45 平均下降 **`-1.579%`**、窗口胜率最高达 **`[5, 5, 5]`（15/15 全胜）**，全五窗平均下降 **`-2.111%`**）。
+- [Cell 30 R81 报告](competition/round81_cell30_eight_phase_harmonic_bayes_20261104/README.md) · [R81 参赛 CSV 目录](competition/round81_cell30_eight_phase_harmonic_bayes_20261104/submissions) · [Track 1: Cell 30 总览](competition/track_cell30/README.md)
 ## Grid 273 Round 80：全天八时段精细划分（8-Phase Diurnal Partition）+ 跨轮次多专家库扩充 + 钟点条件调和门控，较 R79 再前进 >1% 且五项全胜（2026-11-04）
 
 - **在 R79 最优基准上完成 5 项零泄露机制升级（`round80_grid273_eight_phase.py`）**：
@@ -206,6 +216,7 @@ python competition/legacy_round24_audit_20261023/predict_frozen.py --output repr
 - [队友的独立模型研究](competition/MODEL_ROUNDS_20261021_NOTES.md)
 
 此前代码、权重和候选均保留。下载所有历史资源可运行 `python scripts/download_artifacts.py --profile history`。外部预训练权重不重新分发。新 5090 上的 LSTM 梯度冲突及 TimesFM 完整跨度微调正在独立研究中，尚未混入本次候选。
+
 
 
 

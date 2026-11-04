@@ -64,6 +64,8 @@ CELL30_ROUNDS = [
     ("round62_cell30_sunday_purged_context_20261104", "R62", "Cell30 Sunday-purged context diagnostic"),
     ("round63_cell30_per_cell_shrinkage_routing_20261104", "R63", "Cell30 per-cell softmin shrinkage routing"),
     ("round64_cell30_toto2_t0beta_families_20261104", "R64", "Cell30 Datadog Toto-2-1B/22M & T0-beta GPU inference (5/5 win)"),
+    ("round78_cell30_diurnal_four_zone_20261104", "R78", "Cell30 Diurnal-Phase Conditioned 4-Zone Synthesis"),
+    ("round81_cell30_eight_phase_harmonic_bayes_20261104", "R81", "Cell30 8-Phase Fine Diurnal Partition, 14-Model 33-Quantile Bayes & Clock-Harmonic Gating (Outer +1.58%, All-5 +2.11%, 15/15 window wins, Latest)"),
     ("round65_cell30_seven_family_grand_pareto_20261104", "R65", "Cell30 7-family grand Pareto bridge"),
     ("round78_cell30_diurnal_four_zone_20261104", "R78", "Cell30 Diurnal-Phase Conditioned 4-Zone Synthesis & Relative-Risk Tree (Latest)"),
 ]
@@ -128,7 +130,7 @@ sync_track(
     TRACK_CELL30,
     CELL30_ROUNDS,
     "cell30_",
-    ["round11*.py", "round13*.py", "round14*.py", "round25*.py", "round26*.py", "round27*.py", "round28*.py", "round29*.py", "round30*.py", "round31*.py", "round32*.py", "round33*.py", "round34*.py", "round35*.py", "round36*.py", "round37*.py", "round38*.py", "round39*.py", "round40*.py", "round41*.py", "round42*.py", "round43*.py", "round44*.py", "round45*.py", "round46*.py", "round47*.py", "round48*.py", "round49*.py", "round50*.py", "round51*.py", "round52*.py", "round53*.py", "round54*.py", "round55*.py", "round56*.py", "round57*.py", "round58*.py", "round59*.py", "round60*.py", "round61*.py", "round62*.py", "round63*.py", "round64*.py", "round65*.py", "round78*.py", "test_round78*.py"],
+    ["round11*.py", "round13*.py", "round14*.py", "round25*.py", "round26*.py", "round27*.py", "round28*.py", "round29*.py", "round30*.py", "round31*.py", "round32*.py", "round33*.py", "round34*.py", "round35*.py", "round36*.py", "round37*.py", "round38*.py", "round39*.py", "round40*.py", "round41*.py", "round42*.py", "round43*.py", "round44*.py", "round45*.py", "round46*.py", "round47*.py", "round48*.py", "round49*.py", "round50*.py", "round51*.py", "round52*.py", "round53*.py", "round54*.py", "round55*.py", "round56*.py", "round57*.py", "round58*.py", "round59*.py", "round60*.py", "round61*.py", "round62*.py", "round63*.py", "round64*.py", "round65*.py", "round78*.py", "round81*.py", "test_round78*.py", "test_round81*.py"],
 )
 
 sync_track(
@@ -139,5 +141,6 @@ sync_track(
 )
 
 print("TRACK_CELL30 and TRACK_GRID273 organized successfully.")
+
 
 
