@@ -1,0 +1,56 @@
+{
+  "hypothesis": "A single loss or a discrete head choice cannot balance conditional tail and relative risks. Learn continuous, smooth-flow combinations of distinct causal mean/median/joint tree residuals.",
+  "origins": [
+    336,
+    625,
+    861,
+    1150,
+    1439
+  ],
+  "outer": [
+    861,
+    1150,
+    1439
+  ],
+  "heads": [
+    "joint",
+    "mean",
+    "median"
+  ],
+  "primary": "risk_stack",
+  "input_hashes": {
+    "336/joint": "3b99a7c4a52ef08f0239dbf399ca56ac292213f50b92aa7a9b716539ed4d1f34",
+    "336/mean": "3b99a7c4a52ef08f0239dbf399ca56ac292213f50b92aa7a9b716539ed4d1f34",
+    "336/median": "3b99a7c4a52ef08f0239dbf399ca56ac292213f50b92aa7a9b716539ed4d1f34",
+    "625/joint": "08f27c47b95ad86bd05a186320f551186eff59d404225e19b1e6478db345f03b",
+    "625/mean": "a8f062f984e3dfcbe963c3a15fc2bd95bc3bec22e5da9d265a2304eb36938f7c",
+    "625/median": "fde5e1074af76a9163a42ad2a15cca90fed284bbf38aaaca0af859c8d5e4eb54",
+    "861/joint": "3306b4eedb0b8ddd7cbe8c2e69b30b57ce335fbadcce7d7df9625c500099ee77",
+    "861/mean": "afecfe56a1f3b03db9fd41464f39f7f5c3a0cacc2c38337c40b5ed04c5e9e843",
+    "861/median": "029620221c0f859ed5e737f8ad4ed72ff1cc19056398e104448d517e55854ed7",
+    "1150/joint": "19fcd035e5cc3eee183d764805da96dd94b94b26c0b7fdde51cfd5a99c69d4eb",
+    "1150/mean": "949e0f9c767970f33bc42491056da409e3525ec833ef7ba26a546e0d5c6bda4f",
+    "1150/median": "bc5392f44e407ab648b677e7597f402dcd9701bfd21984b54ffa8dd35bd4e3d3",
+    "1439/joint": "9e88718e81800bc621aa3866a7b1877fbee04934fe1b2534496e769b80a2d333",
+    "1439/mean": "c353ebc93f8f9191744c32747696b0a3c8c3c933f9da4a1746f35dc3d74b41c4",
+    "1439/median": "5c4022ea7d44748d643a9e99d3a010ae97a3127a7a32c53fe8d136e251675121"
+  },
+  "reference_hashes": {
+    "336": "3b99a7c4a52ef08f0239dbf399ca56ac292213f50b92aa7a9b716539ed4d1f34",
+    "625": "1f46033487a6431e75aa91311fce79e64add016745a92e001bfb751852287b1d",
+    "861": "7e2cbd8616a9545e18ef1401de1b3ef5ce8c4b18eef5b65f0c994386b5af4991",
+    "1150": "bd5d0cfea3de26f8ef95944e5b1a900431c2d8b2a56fcfa9cb51b5cfe96b93e9",
+    "1439": "0b3eeded68b829f587705a4bc733b6244307e5abe7405a1ad071ff7d3106d079"
+  },
+  "coefficients": "9 shared nonnegative coefficients: 3 heads x 3 smooth predicted-flow partitions; sum<=2 per partition",
+  "regularization": 0.01,
+  "objective": "equal five relative errors; hard no-regression constraints for all five risks on every complete training block",
+  "training": "exclude destination cell group; head forecasts must have been generated before their labels; only completed disjoint windows with a trained head are eligible",
+  "cold_start": "unchanged R50 joint head when no completed trained-head forecast exists",
+  "fixed_before_scores": true,
+  "no_outer_hyperparameter_search": true,
+  "all_history_previously_exposed": true,
+  "reference_is_causal_rebuild": true,
+  "weekend_validation": false,
+  "automatic_submission": false
+}

@@ -1,0 +1,35 @@
+{
+  "methods": [
+    "global_safe",
+    "flow_safe",
+    "flow_worst_day"
+  ],
+  "experts": [
+    "timesfm_raw",
+    "timesfm_log",
+    "chronos_log",
+    "toto",
+    "pure_lstm_3seeds",
+    "timestral_raw_uni_clock_median",
+    "timestral_raw_uni_clock_integral",
+    "t0gamma_log_joint_clock_median",
+    "t0gamma_raw_uni_clock_median",
+    "t0gamma_raw_uni_clock_integral",
+    "early_rebuilt",
+    "R34_forward"
+  ],
+  "cap": 0.2,
+  "l2": 0.003,
+  "primary": "flow_worst_day",
+  "train": "mature nonoverlapping label blocks; five excluded destination cell groups",
+  "constraints": "MAE/RMSE/MAPE <= R30 on every training day; nonnegative weights, sum<=1 in each soft flow band",
+  "features": "predicted flow only; knots 300000 and 1000000; no true future flow",
+  "outcome": "primary model fixed before scoring; no automatic submission or historical winner selection",
+  "outer": [
+    576,
+    1008,
+    1439
+  ],
+  "all_history_previously_exposed": true,
+  "limitations": "frozen experts inherit previous historical model selection; only gate uses repaired causal protocol"
+}

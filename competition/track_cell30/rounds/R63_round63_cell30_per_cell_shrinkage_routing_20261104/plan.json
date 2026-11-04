@@ -1,0 +1,92 @@
+{
+  "study": "R63 per-cell shrinkage-regularized expert routing on mature prefix blocks",
+  "hypothesis": "Global weights force all 30 heterogeneous cells to share the same expert mixture. Evaluating a 10-expert multi-representation pool per cell on completed disjoint past blocks (strictly before origin) and shrinking empirical softmin weights (temperature=15) toward a robust global prior w0 allows each cell to favor its best representation (raw, log, asinh, totalshare, or Fourier) without cross-cell or future leakage.",
+  "reference": "R48 R45_style_causal_rebuild (frozen)",
+  "origins": [
+    336,
+    625,
+    861,
+    1150,
+    1439
+  ],
+  "outer": [
+    861,
+    1150,
+    1439
+  ],
+  "horizon": 289,
+  "reference_hashes": {
+    "336": "3b99a7c4a52ef08f0239dbf399ca56ac292213f50b92aa7a9b716539ed4d1f34",
+    "625": "1f46033487a6431e75aa91311fce79e64add016745a92e001bfb751852287b1d",
+    "861": "7e2cbd8616a9545e18ef1401de1b3ef5ce8c4b18eef5b65f0c994386b5af4991",
+    "1150": "bd5d0cfea3de26f8ef95944e5b1a900431c2d8b2a56fcfa9cb51b5cfe96b93e9",
+    "1439": "0b3eeded68b829f587705a4bc733b6244307e5abe7405a1ad071ff7d3106d079"
+  },
+  "r50_mean_hashes": {
+    "336": "3b99a7c4a52ef08f0239dbf399ca56ac292213f50b92aa7a9b716539ed4d1f34",
+    "625": "a8f062f984e3dfcbe963c3a15fc2bd95bc3bec22e5da9d265a2304eb36938f7c",
+    "861": "afecfe56a1f3b03db9fd41464f39f7f5c3a0cacc2c38337c40b5ed04c5e9e843",
+    "1150": "949e0f9c767970f33bc42491056da409e3525ec833ef7ba26a546e0d5c6bda4f",
+    "1439": "c353ebc93f8f9191744c32747696b0a3c8c3c933f9da4a1746f35dc3d74b41c4"
+  },
+  "r56_bridge_hashes": {
+    "336": "7659ace059f16832b126a3250d48d47c178563750550fc99a93e0b6bfbb3819c",
+    "625": "6b259c93f876f13ca41ca0beff8b3da4699e17c4c1b9e5abed207eb0c5d8348c",
+    "861": "2d5a4b5a8c2a967f5a88872cdd5bc2fac161ee84615e09ffd0b94c24424e2b16",
+    "1150": "49323fe74b23eb891539fabb80a20b9bba9cf42ec20c376e19cb2b7195bf8976",
+    "1439": "5b9457ffe607f8707bc640390744dc4adb417e5ed8fc9ca146eba92d9cb4431c"
+  },
+  "prefix_hashes": {
+    "336": "c298724bcbcf304bd16e52374eec8e673157101dd274cec53ef0e235cb94ecae",
+    "625": "278ef0b0bdd6c8b8262564bcaabc3c02a9ae146f3ba8ebcc3856cddc009e3418",
+    "861": "dc06481673e1f7c08ab616a6695b622259e8939769a930223837f746fb9b5d04",
+    "1150": "43c98b61bcedfdee039c071e8a97801440d5ef30c9a9939c841e8d992b600ffe",
+    "1439": "8e7c3e271fc0a0a1aab90b90184ec7f057fe72561d03e33dfb4d561930f89148"
+  },
+  "experts": [
+    "R45_ref",
+    "R56_fourier_bridge",
+    "timesfm_raw_q50",
+    "timesfm_log_q50",
+    "timesfm_asinh_q50",
+    "timesfm_totalshare_q50",
+    "t0gamma_log_q50",
+    "timestral_log_q50",
+    "weekday_fourier_log",
+    "R50_mean_tree"
+  ],
+  "prior_w0": [
+    0.0,
+    0.45,
+    0.15,
+    0.1,
+    0.1,
+    0.05,
+    0.05,
+    0.0,
+    0.05,
+    0.05
+  ],
+  "softmin_temperature": 15.0,
+  "candidates": [
+    "cell_shrink_30",
+    "cell_shrink_20",
+    "prior_w0_only"
+  ],
+  "primary": "cell_shrink_30",
+  "ablations": [
+    "cell_shrink_20",
+    "prior_w0_only"
+  ],
+  "selection_rule": "Before any completed non-cold past origin (origins <= 861), use primary cell_shrink_30. Once mature non-cold past origins exist (origins 1150, 1439), evaluate candidates on completed disjoint past blocks ending strictly before origin; pick lowest 0.5*(MAE_ratio + RMSE_ratio) among candidates with >=4 improved metrics and max relative metric ratio <= 1.008; otherwise fall back to primary.",
+  "target_mae_ratio": 0.985,
+  "target_rmse_ratio": 0.985,
+  "max_other_metric_ratio": 1.008,
+  "no_current_or_future_labels": true,
+  "no_outer_hyperparameter_tuning": true,
+  "all_history_previously_exposed": true,
+  "chronological_weekday_validation": true,
+  "weekend_generalization_proven": false,
+  "official_scores_used_for_fit": false,
+  "automatic_submission": false
+}

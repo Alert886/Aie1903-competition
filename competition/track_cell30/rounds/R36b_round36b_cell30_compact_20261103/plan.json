@@ -1,0 +1,28 @@
+{
+  "methods": [
+    "compact_worst",
+    "compact_mape",
+    "stable_flow_mape"
+  ],
+  "primary": "compact_worst",
+  "cap": 0.2,
+  "l2": 0.003,
+  "outer": [
+    576,
+    1008,
+    1439
+  ],
+  "compact_directions": [
+    "negative part of median of median experts",
+    "positive part of median of two quantile-integral experts",
+    "early reconstructed reference"
+  ],
+  "parameters_per_group": {
+    "compact": 9,
+    "stable_flow_mape": 33
+  },
+  "constraints": "all three metrics no worse on every mature training block; convex weights in each predicted-flow band",
+  "stability": "remove adaptive R34 recipe; five excluded destination cell groups; same disjoint mature windows",
+  "batch": "registered after R36 diagnostics; historical exploration, not a fresh holdout",
+  "submission": false
+}

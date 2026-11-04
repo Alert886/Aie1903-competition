@@ -1,0 +1,102 @@
+{
+  "role_change": "User explicitly requests Sunday-based tuning on 2026-11-04; Sunday is now a development set",
+  "expert_training": "Unchanged weekday-only weights; no Sunday gradient training",
+  "alignment": "R41 midnight input and first288 slots for every Sunday comparison. Final contest inference is separately at1438/23:50.",
+  "old_model_comparison": "R41 scores replayed; R42 weekday-fitted gate coefficients replayed on the exact same midnight expert inputs",
+  "grid": {
+    "distribution_gate_a0.0_b0.0": {
+      "method": "distribution_gate",
+      "alpha": 0.0,
+      "beta": 0.0
+    },
+    "distribution_gate_a0.0_b0.5": {
+      "method": "distribution_gate",
+      "alpha": 0.0,
+      "beta": 0.5
+    },
+    "distribution_gate_a0.0_b1.0": {
+      "method": "distribution_gate",
+      "alpha": 0.0,
+      "beta": 1.0
+    },
+    "distribution_gate_a0.25_b0.0": {
+      "method": "distribution_gate",
+      "alpha": 0.25,
+      "beta": 0.0
+    },
+    "distribution_gate_a0.25_b0.5": {
+      "method": "distribution_gate",
+      "alpha": 0.25,
+      "beta": 0.5
+    },
+    "distribution_gate_a0.25_b1.0": {
+      "method": "distribution_gate",
+      "alpha": 0.25,
+      "beta": 1.0
+    },
+    "distribution_gate_a0.5_b0.0": {
+      "method": "distribution_gate",
+      "alpha": 0.5,
+      "beta": 0.0
+    },
+    "distribution_gate_a0.5_b0.5": {
+      "method": "distribution_gate",
+      "alpha": 0.5,
+      "beta": 0.5
+    },
+    "distribution_gate_a0.5_b1.0": {
+      "method": "distribution_gate",
+      "alpha": 0.5,
+      "beta": 1.0
+    },
+    "distribution_history_a0.0_b0.0": {
+      "method": "distribution_history",
+      "alpha": 0.0,
+      "beta": 0.0
+    },
+    "distribution_history_a0.0_b0.5": {
+      "method": "distribution_history",
+      "alpha": 0.0,
+      "beta": 0.5
+    },
+    "distribution_history_a0.0_b1.0": {
+      "method": "distribution_history",
+      "alpha": 0.0,
+      "beta": 1.0
+    },
+    "distribution_history_a0.25_b0.0": {
+      "method": "distribution_history",
+      "alpha": 0.25,
+      "beta": 0.0
+    },
+    "distribution_history_a0.25_b0.5": {
+      "method": "distribution_history",
+      "alpha": 0.25,
+      "beta": 0.5
+    },
+    "distribution_history_a0.25_b1.0": {
+      "method": "distribution_history",
+      "alpha": 0.25,
+      "beta": 1.0
+    },
+    "distribution_history_a0.5_b0.0": {
+      "method": "distribution_history",
+      "alpha": 0.5,
+      "beta": 0.0
+    },
+    "distribution_history_a0.5_b0.5": {
+      "method": "distribution_history",
+      "alpha": 0.5,
+      "beta": 0.5
+    },
+    "distribution_history_a0.5_b1.0": {
+      "method": "distribution_history",
+      "alpha": 0.5,
+      "beta": 1.0
+    }
+  },
+  "selection": ">=4 metrics improve over Timestral; global/high MAE and RMSE do not regress; middle MAE improves; then lowest mean relative five errors",
+  "internal_check": "four leave-six-hours-out selections from the same fixed grid; same-day dependence remains, not independent days",
+  "limitations": "Reverse-time same-clock transfer. One Sunday is not Saturday; selected-on-Sunday score is optimistic.",
+  "submission": false
+}

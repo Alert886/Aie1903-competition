@@ -1,0 +1,125 @@
+{
+  "experiment": "R46 blocked Sunday value holdout with retrospective clock transfer",
+  "folds": [
+    {
+      "fold": 0,
+      "rows": [
+        2,
+        74
+      ],
+      "time": [
+        "2024-12-01 00:00:00",
+        "2024-12-01 05:55:00"
+      ],
+      "eligible_pairs": 422518,
+      "heldout_mutation_invariant": true,
+      "sanitized_sha256": "fd76e0a46142c4121089df432a41696ab291759fb829d7eb3afed64279c8c7fb"
+    },
+    {
+      "fold": 1,
+      "rows": [
+        74,
+        146
+      ],
+      "time": [
+        "2024-12-01 06:00:00",
+        "2024-12-01 11:55:00"
+      ],
+      "eligible_pairs": 407569,
+      "heldout_mutation_invariant": true,
+      "sanitized_sha256": "cc05a286f450fe585d899e4224d4b00415f0461dd5c301ac5e0200f9e67ce0dc"
+    },
+    {
+      "fold": 2,
+      "rows": [
+        146,
+        218
+      ],
+      "time": [
+        "2024-12-01 12:00:00",
+        "2024-12-01 17:55:00"
+      ],
+      "eligible_pairs": 402385,
+      "heldout_mutation_invariant": true,
+      "sanitized_sha256": "7c10b8710c67dbaa935fa7c90167f5ee198f41e7bc9ffe1e6b2c995e5391de08"
+    },
+    {
+      "fold": 3,
+      "rows": [
+        218,
+        290
+      ],
+      "time": [
+        "2024-12-01 18:00:00",
+        "2024-12-01 23:55:00"
+      ],
+      "eligible_pairs": 397201,
+      "heldout_mutation_invariant": true,
+      "sanitized_sha256": "d973668ac26cf81e863f0f7e3e6905cd16bab87f3c1b5fdf839649218618e189"
+    }
+  ],
+  "seeds": [
+    42,
+    1903,
+    2026,
+    1103,
+    3407
+  ],
+  "base_steps": 2000,
+  "head_steps": 500,
+  "training_end": 1728,
+  "inference_origin": 1730,
+  "context": 48,
+  "horizon": 289,
+  "backbones": [
+    "R36_style_weekday_refit",
+    "timestral_raw_median"
+  ],
+  "expert_names": [
+    "chronos_raw_median",
+    "chronos_log_median",
+    "timesfm_raw_median",
+    "timesfm_log_median",
+    "timestral_raw_median",
+    "timestral_raw_integral",
+    "t0gamma_raw_median",
+    "t0gamma_raw_integral",
+    "t0gamma_log_median",
+    "lstm_simple",
+    "lstm_legacy_multiscale",
+    "weekday_clock_mean"
+  ],
+  "backbone_prediction_hashes": {
+    "lstm_simple": "c44a76fa5a5d9f579af8bf8bcb83f9339a19fddc5755a8d3d43caa93c27aafc1",
+    "timesfm_log_median": "0e4d45415c9af00bd09c6b5c405d051874f9e6d48710f573aee2a0e99bc4f22d",
+    "t0gamma_raw_median": "0ce4a0bb063d1d39ae37a0f138ca5511a09d77fb3b60a1948ce9b3236b04b72b",
+    "t0gamma_raw_integral": "4493e329a6f5849ea583f45bf56d66e8d7834cf7bf6013d7f105291ee8190f7e",
+    "t0gamma_log_median": "85966d334d6bf7ced183d00ae0a93b9608e1b4c281e9c2f85a0c253dd4737be0",
+    "timesfm_raw_median": "6c7668cb3ada0f6a3469e2d21472154a49dae4b45abc3cc2946ff7272045e877",
+    "R36_style_weekday_refit": "821d97e2661c83b75ccd6207f802cc81d8b7cd8c38d823df2a7da5fa83222d8a",
+    "chronos_raw_median": "e867eab670269031c2ab2880dc1e8407aa6b184e3e647260efd70aed2f3e606e",
+    "timestral_raw_median": "1ed6365c8a64dfc42948ea38f7c6db67c559d049b8ff94ccc738cd0a1ab22e90",
+    "timestral_raw_integral": "b7af9e422f96ec92abfea4d0f95c4f6b4967fbc9dcc626015807d6b74d867c7c",
+    "lstm_legacy_multiscale": "d65a0611c691fdf34599afb63e9e6c9a8b03734eda5e2f2033b63cab30eb4f4a",
+    "weekday_clock_mean": "e22fb3655a0da50d0d8a90d54d98aa8e1c73b730b4af732c25282f8ea63a0d99",
+    "chronos_log_median": "00f82182521ce063c77a38b8d744cd67e6d1e008ea6f62d99e99db5f3df15866"
+  },
+  "methods": [
+    "backbone",
+    "R44_method",
+    "R45_method",
+    "R46_consensus_retraction"
+  ],
+  "new_method": "base + 0.5*(R44-base) + 1.25*(R45-R44); fixed before scores; no outer selection of weights",
+  "scale_fit": "only real weekday values; heldout excluded; bridge never a training target",
+  "sampling": "eligible observed target; valid lead whose entire 48-row input avoids heldout; uniform cell",
+  "training": "fresh weekday-target base per fold/seed; paired equal/4x-weekend heads; encoder frozen",
+  "inference": "last Friday 48 inputs; last two slots bridged from Mon-Thu same-clock means; align first288 forecasts to Sunday clock",
+  "comparison_scope": "R44/R45 mechanisms on clean rebuilt weekday-only backbones; NOT original submitted models",
+  "training_after_validation_date": true,
+  "historically_exposed_sunday": true,
+  "independent_forward_validation": false,
+  "original_submission_weights_reused": false,
+  "heldout_labels_uploaded": false,
+  "automatic_submission": false
+}

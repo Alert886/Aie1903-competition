@@ -1,3 +1,16 @@
+## Cell 30 Round 78：昼夜四相四温区合成与多家族相对风险树 + 双赛道（`track_cell30` / `track_grid273`）目录分离整理（2026-11-04）
+
+- **双赛道目录整理（`track_cell30` 与 `track_grid273` 独立索引）**：
+  - [Track 1: Cell 30 独立总览 (`competition/track_cell30/README.md`)](competition/track_cell30/README.md) · [Cell 30 全部参赛 CSV (`competition/track_cell30/submissions`)](competition/track_cell30/submissions) · [Cell 30 历轮归档 (`R11–R78`)](competition/track_cell30/rounds)
+  - [Track 2: Grid 273 独立总览 (`competition/track_grid273/README.md`)](competition/track_grid273/README.md) · [Grid 273 全部参赛 CSV (`competition/track_grid273/submissions`)](competition/track_grid273/submissions) · [Grid 273 历轮归档 (`R07–R77`)](competition/track_grid273/rounds)
+- **Cell 30 Round 78 昼夜四相四温区合成（`round78_cell30_diurnal_four_zone.py`）**：
+  - 将 Grid 273 验证成功的**昼夜四相（夜间低谷 / 早高峰 / 白天平峰 / 晚高峰）单位分解 + 高峰硬隔离 + 5 折跨小区相对风险树 + 正交掩码温区路由**完整迁移至 Cell 30：
+  - **外层严格因果三窗口 `(861, 1150, 1439)` 汇总（对比冻结 `R45_style_causal_rebuild`）**：
+    - **`c30_diurnal_grand_pareto`（主推）**：**5/5 五项指标全部严格提升**（`MAE -0.540%`、`RMSE -0.177%`、`MAPE -4.755%`、`Masked>=300k -0.900%`、`Masked>=1M -0.185%`，**五项平均改善 `1.311%`**，较此前最佳五项全胜方案 `R64 toto2_r56_bridge` 的 `0.780%` 扩大 **68%**，单窗口改善数 `[5, 4, 4]`）；
+    - **`c30_diurnal_strong_relative`**：**5/5 全胜**（`MAPE -4.988%`、`Masked>=300k -1.004%`，五项平均改善 **`1.364%`**）。
+  - **全部 5 个因果前缀窗口 `(336, 625, 861, 1150, 1439)` 汇总（`43,350` 预测点）**：
+    - 三份候选均实现 **5/5 全指标严格改善**，五项平均相对误差分别下降 **`1.722%`**（`c30_diurnal_grand_pareto`：其中 `MAE -1.451% / -6,297.39`、`RMSE -1.129% / -9,308.14`、`MAPE -4.201%`、`Masked>=300k -0.901%`、`Masked>=1M -0.928%`）与 **`1.755%`**（`c30_diurnal_strong_relative`），突破 `>1.5%` 综合目标。
+- [Cell 30 R78 报告](competition/round78_cell30_diurnal_four_zone_20261104/README.md) · [R78 参赛 CSV 目录](competition/round78_cell30_diurnal_four_zone_20261104/submissions)
 ## Grid 273 Round 77：昼夜四相（夜间低谷 / 早高峰 / 白天平峰 / 晚高峰）条件化四温区合成（较 R76 五项全胜再进一步，2026-11-04）
 
 - **昼夜流量结构发现与物理机制**：
@@ -175,6 +188,7 @@ python competition/legacy_round24_audit_20261023/predict_frozen.py --output repr
 - [队友的独立模型研究](competition/MODEL_ROUNDS_20261021_NOTES.md)
 
 此前代码、权重和候选均保留。下载所有历史资源可运行 `python scripts/download_artifacts.py --profile history`。外部预训练权重不重新分发。新 5090 上的 LSTM 梯度冲突及 TimesFM 完整跨度微调正在独立研究中，尚未混入本次候选。
+
 
 
 

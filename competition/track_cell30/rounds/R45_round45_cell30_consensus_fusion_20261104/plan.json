@@ -1,0 +1,37 @@
+{
+  "primary": "protected_consensus_boost",
+  "anchor": "exact submitted R44; retain R36 only as a reference",
+  "original_seeds": [
+    42,
+    1903,
+    2026
+  ],
+  "extra_seeds": [
+    1103,
+    3407
+  ],
+  "origins": [
+    1439,
+    1728
+  ],
+  "training": "same paired R44 weekday-base/equal/weekend-head training; only add two seeds",
+  "models": [
+    "R44",
+    "five_seed_reestimate",
+    "consensus_boost",
+    "protected_consensus_boost"
+  ],
+  "consensus": "median of five paired weekend-minus-equal predictions; require >=4/5 agreeing and same direction as original R44 shift",
+  "confidence": "agreement-strength times |median|/(|median|+MAD); zero at zero median or disagreement",
+  "step": "add 0.10 * confidence * clip(median_shift, +/-0.20*R36) to R44; <=0.02*R36 extra",
+  "high_guard": "predicted high-risk based on upper quartile of R36 expert pool plus R36 level; suppress extra downshift; extra upshift requires lower-quartile support",
+  "high_thresholds": [
+    700000,
+    1300000
+  ],
+  "basis": "Known-history R36 true-high signed errors negative in all three original outer windows; not inferred hidden labels",
+  "evaluation": "existing Friday-prefix forced-weekend stress; normal weekday route unchanged; no independent weekend holdout",
+  "selection": "primary specified before extra-seed training and scores; no weight search using portal aggregate scores",
+  "sunday_is_training": true,
+  "official_submission": false
+}

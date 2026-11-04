@@ -1,0 +1,44 @@
+{
+  "methods": [
+    "global",
+    "linear",
+    "nonlinear"
+  ],
+  "primary_experimental_method": "nonlinear",
+  "baseline": "R30",
+  "expert_names": [
+    "t0gamma_log_joint_clock_integral",
+    "t0gamma_log_joint_clock_median",
+    "t0gamma_raw_joint_clock_integral",
+    "t0gamma_raw_joint_clock_median",
+    "t0gamma_raw_uni_clock_integral",
+    "t0gamma_raw_uni_clock_median",
+    "timestral_log_joint_clock_integral",
+    "timestral_log_joint_clock_median",
+    "timestral_raw_joint_clock_integral",
+    "timestral_raw_joint_clock_median",
+    "timestral_raw_uni_clock_integral",
+    "timestral_raw_uni_clock_median",
+    "timesfm_raw",
+    "timesfm_log",
+    "chronos_log",
+    "toto",
+    "pure_lstm_3seeds",
+    "early_rebuilt"
+  ],
+  "cap": 0.35,
+  "l2": 0.003,
+  "baseline_prior": 0.6,
+  "seed": 42,
+  "outer": [
+    576,
+    1008,
+    1439
+  ],
+  "crossfit": "5 fixed cell groups; exclude destination group",
+  "train_windows": "complete nonoverlapping windows ending before forecast origin",
+  "features": "past values, known clock, predicted levels and expert disagreement; no future truth",
+  "all_history_previously_exposed": true,
+  "submission": false,
+  "export": "nonlinear experimental candidate and forward-only guarded policy; no outer winner selection"
+}

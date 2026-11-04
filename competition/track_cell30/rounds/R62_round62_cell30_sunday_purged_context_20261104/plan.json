@@ -1,0 +1,62 @@
+{
+  "study": "R62 Sunday-purged weekday-only context & truncated window study on RTX 5090",
+  "hypothesis": "Test whether purging Sunday rows (<290) or restricting foundation context to the most recent 576 weekday steps improves foundation forecast accuracy relative to full-prefix context. Because causal selection requires >=4 improved metrics on completed past blocks (origin 625) before replacing the R60 gpu_gated_pareto anchor, if shorter context degrades foundation attention calibration, causal_select will automatically reject it and preserve R60.",
+  "reference": "R48 R45_style_causal_rebuild (frozen)",
+  "origins": [
+    336,
+    625,
+    861,
+    1150,
+    1439
+  ],
+  "outer": [
+    861,
+    1150,
+    1439
+  ],
+  "horizon": 289,
+  "reference_hashes": {
+    "336": "3b99a7c4a52ef08f0239dbf399ca56ac292213f50b92aa7a9b716539ed4d1f34",
+    "625": "1f46033487a6431e75aa91311fce79e64add016745a92e001bfb751852287b1d",
+    "861": "7e2cbd8616a9545e18ef1401de1b3ef5ce8c4b18eef5b65f0c994386b5af4991",
+    "1150": "bd5d0cfea3de26f8ef95944e5b1a900431c2d8b2a56fcfa9cb51b5cfe96b93e9",
+    "1439": "0b3eeded68b829f587705a4bc733b6244307e5abe7405a1ad071ff7d3106d079"
+  },
+  "r60_gpu_hashes": {
+    "336": "188721ddbbbc7e33f422b8779ec829ce0ce9fa6e6e44c5bfff7c90af38583c48",
+    "625": "c9b76eb32cf86dc64d74353bb28e0fccd3913b20e070fb2f62a11994d9abb3b7",
+    "861": "0e3e50b1aceea91a3dd0a5306061e57efa53bc3528d67690600e8b2be282f3f5",
+    "1150": "82d821920ea2bb76bda333b3c36b9b32fb6d9dad58f02718ec42f711660e684f",
+    "1439": "4cae07c7ffc1ee72870d8934984c6893dc34f814dbc88b8f5734163fd5c33b09"
+  },
+  "prefix_hashes": {
+    "336": "c298724bcbcf304bd16e52374eec8e673157101dd274cec53ef0e235cb94ecae",
+    "625": "278ef0b0bdd6c8b8262564bcaabc3c02a9ae146f3ba8ebcc3856cddc009e3418",
+    "861": "dc06481673e1f7c08ab616a6695b622259e8939769a930223837f746fb9b5d04",
+    "1150": "43c98b61bcedfdee039c071e8a97801440d5ef30c9a9939c841e8d992b600ffe",
+    "1439": "8e7c3e271fc0a0a1aab90b90184ec7f057fe72561d03e33dfb4d561930f89148"
+  },
+  "modes": [
+    "wk_full",
+    "wk_576",
+    "asinh_wk_full"
+  ],
+  "candidates": [
+    "wk_purged_blend_15",
+    "wk_576_blend_15",
+    "wk_purged_pure"
+  ],
+  "primary": "causal_selected",
+  "fallback": "R60 gpu_gated_pareto",
+  "selection_rule": "Before any completed non-cold past origin (origins <= 861), use fallback R60 gpu_gated_pareto. Once mature non-cold past origins exist (origins 1150, 1439), evaluate candidates on completed disjoint past blocks ending strictly before origin; pick lowest 0.5*(MAE_ratio + RMSE_ratio) among candidates with >=4 improved metrics vs R60 gpu_gated_pareto; otherwise keep fallback.",
+  "target_mae_ratio": 0.985,
+  "target_rmse_ratio": 0.985,
+  "max_other_metric_ratio": 1.008,
+  "no_current_or_future_labels": true,
+  "no_outer_hyperparameter_tuning": true,
+  "all_history_previously_exposed": true,
+  "chronological_weekday_validation": true,
+  "weekend_generalization_proven": false,
+  "official_scores_used_for_fit": false,
+  "automatic_submission": false
+}

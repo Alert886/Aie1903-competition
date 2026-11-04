@@ -1,0 +1,99 @@
+{
+  "pooled": [
+    {
+      "model": "reference",
+      "MAE": 420199.8762087707,
+      "RMSE": 846903.0579076598,
+      "MAPE": 34.53420773164165,
+      "MAPE_ge_300000": 30.154769872841484,
+      "MAPE_ge_1000000": 26.43329592963707
+    },
+    {
+      "model": "global",
+      "MAE": 420278.99958963256,
+      "RMSE": 846387.3072122678,
+      "MAPE": 34.56439214649127,
+      "MAPE_ge_300000": 30.211297601897254,
+      "MAPE_ge_1000000": 26.43679913025189
+    },
+    {
+      "model": "flow",
+      "MAE": 420327.69332792185,
+      "RMSE": 846120.9040868403,
+      "MAPE": 34.743611295904934,
+      "MAPE_ge_300000": 30.253616211293288,
+      "MAPE_ge_1000000": 26.397694268125328
+    },
+    {
+      "model": "causal_selected",
+      "MAE": 420278.99958963256,
+      "RMSE": 846387.3072122678,
+      "MAPE": 34.56439214649127,
+      "MAPE_ge_300000": 30.211297601897254,
+      "MAPE_ge_1000000": 26.43679913025189
+    }
+  ],
+  "comparisons": [
+    {
+      "model": "reference",
+      "mean_ratio": 1.0,
+      "improved_metrics": 0,
+      "blocks": [
+        0,
+        0,
+        0
+      ],
+      "qualifies": false,
+      "reaches_target": false
+    },
+    {
+      "model": "global",
+      "mean_ratio": 1.0004920950975913,
+      "improved_metrics": 1,
+      "blocks": [
+        3,
+        1,
+        2
+      ],
+      "qualifies": false,
+      "reaches_target": false
+    },
+    {
+      "model": "flow",
+      "mean_ratio": 1.0014750819785965,
+      "improved_metrics": 2,
+      "blocks": [
+        1,
+        2,
+        3
+      ],
+      "qualifies": false,
+      "reaches_target": false
+    },
+    {
+      "model": "causal_selected",
+      "mean_ratio": 1.0004920950975913,
+      "improved_metrics": 1,
+      "blocks": [
+        3,
+        1,
+        2
+      ],
+      "qualifies": false,
+      "reaches_target": false
+    }
+  ],
+  "primary": {
+    "model": "causal_selected",
+    "mean_ratio": 1.0004920950975913,
+    "improved_metrics": 1,
+    "blocks": [
+      3,
+      1,
+      2
+    ],
+    "qualifies": false,
+    "reaches_target": false
+  },
+  "automatic_submission": false
+}

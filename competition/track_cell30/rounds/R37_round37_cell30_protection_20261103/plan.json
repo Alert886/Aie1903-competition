@@ -1,0 +1,26 @@
+{
+  "methods": [
+    "five_guard",
+    "five_minimax",
+    "tail_retract"
+  ],
+  "primary": "five_guard",
+  "cap": 0.1,
+  "l2": 0.003,
+  "baseline": "frozen R36 flow_worst_day",
+  "train": "only complete past disjoint windows; exclude each destination cell group",
+  "constraints": "all FIVE metrics no worse than R36 on every training block",
+  "objectives": {
+    "five_guard": "worst of first three risks across blocks",
+    "five_minimax": "worst of all five risks across blocks",
+    "tail_retract": "one parameter: reduce R36 correction toward R30 using predicted high-flow membership"
+  },
+  "outer": [
+    576,
+    1008,
+    1439
+  ],
+  "official_scores_used_in_fit": false,
+  "submission": false,
+  "historical_data_previously_exposed": true
+}

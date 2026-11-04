@@ -1,0 +1,125 @@
+{
+  "experiment": "R47 nested blocked calibration on R45; all outer folds scored once after freezing",
+  "pairs": [
+    {
+      "pair": [
+        0,
+        1
+      ],
+      "tag": "f0_1",
+      "sha256": "d54ff15460648ad6e459a5a940a0cc21c3d106f5d3113add7d5500a0edb1ff62",
+      "eligible_pairs": 401710
+    },
+    {
+      "pair": [
+        0,
+        2
+      ],
+      "tag": "f0_2",
+      "sha256": "15a8dc687c75c29044713558237aef403f54aa19e5dfc7e441abf3c7850b991d",
+      "eligible_pairs": 386327
+    },
+    {
+      "pair": [
+        0,
+        3
+      ],
+      "tag": "f0_3",
+      "sha256": "d98e608dede5ea7a41dd7ee5c8fc1be16e1fa8562f00574515c52178ec523306",
+      "eligible_pairs": 381143
+    },
+    {
+      "pair": [
+        1,
+        2
+      ],
+      "tag": "f1_2",
+      "sha256": "ef18957ab65f67e15a28378ec1eae4cc51b3f4a9a58d11a426905d663642cd2a",
+      "eligible_pairs": 384817
+    },
+    {
+      "pair": [
+        1,
+        3
+      ],
+      "tag": "f1_3",
+      "sha256": "9338a2a381e6c7ba0f4210f58e79750f3a04a38ceab3f5f504b7ef95542c135f",
+      "eligible_pairs": 369434
+    },
+    {
+      "pair": [
+        2,
+        3
+      ],
+      "tag": "f2_3",
+      "sha256": "ec4bc527c88728c283e04ca77276d5720b324c6b774df107e1ba57121975889e",
+      "eligible_pairs": 374449
+    }
+  ],
+  "seeds": [
+    42,
+    1903,
+    2026,
+    1103,
+    3407
+  ],
+  "base_steps": 2000,
+  "head_steps": 500,
+  "primary_backbone": "R36_style_weekday_refit",
+  "backbones": [
+    "R36_style_weekday_refit",
+    "timestral_raw_median"
+  ],
+  "expert_names": [
+    "chronos_raw_median",
+    "chronos_log_median",
+    "timesfm_raw_median",
+    "timesfm_log_median",
+    "timestral_raw_median",
+    "timestral_raw_integral",
+    "t0gamma_raw_median",
+    "t0gamma_raw_integral",
+    "t0gamma_log_median",
+    "lstm_simple",
+    "lstm_legacy_multiscale",
+    "weekday_clock_mean"
+  ],
+  "backbone_prediction_hashes": {
+    "lstm_simple": "c44a76fa5a5d9f579af8bf8bcb83f9339a19fddc5755a8d3d43caa93c27aafc1",
+    "timesfm_log_median": "0e4d45415c9af00bd09c6b5c405d051874f9e6d48710f573aee2a0e99bc4f22d",
+    "t0gamma_raw_median": "0ce4a0bb063d1d39ae37a0f138ca5511a09d77fb3b60a1948ce9b3236b04b72b",
+    "t0gamma_raw_integral": "4493e329a6f5849ea583f45bf56d66e8d7834cf7bf6013d7f105291ee8190f7e",
+    "t0gamma_log_median": "85966d334d6bf7ced183d00ae0a93b9608e1b4c281e9c2f85a0c253dd4737be0",
+    "timesfm_raw_median": "6c7668cb3ada0f6a3469e2d21472154a49dae4b45abc3cc2946ff7272045e877",
+    "R36_style_weekday_refit": "821d97e2661c83b75ccd6207f802cc81d8b7cd8c38d823df2a7da5fa83222d8a",
+    "chronos_raw_median": "e867eab670269031c2ab2880dc1e8407aa6b184e3e647260efd70aed2f3e606e",
+    "timestral_raw_median": "1ed6365c8a64dfc42948ea38f7c6db67c559d049b8ff94ccc738cd0a1ab22e90",
+    "timestral_raw_integral": "b7af9e422f96ec92abfea4d0f95c4f6b4967fbc9dcc626015807d6b74d867c7c",
+    "lstm_legacy_multiscale": "d65a0611c691fdf34599afb63e9e6c9a8b03734eda5e2f2033b63cab30eb4f4a",
+    "weekday_clock_mean": "e22fb3655a0da50d0d8a90d54d98aa8e1c73b730b4af732c25282f8ea63a0d99",
+    "chronos_log_median": "00f82182521ce063c77a38b8d744cd67e6d1e008ea6f62d99e99db5f3df15866"
+  },
+  "outer_models": "R46 fresh single-block-excluded R45 models, unchanged",
+  "inner_models": "fresh R45 models excluding BOTH outer and inner blocks, including inputs/scalers/targets",
+  "families": [
+    "flow",
+    "flow_clock",
+    "flow_experts"
+  ],
+  "strengths": [
+    0.5,
+    1.0
+  ],
+  "correction_cap": 0.15,
+  "ridge": 0.03,
+  "features": "only prediction values, clean expert forecasts and known sin/cos clock; no true-flow routing",
+  "fitting": "mean of five metric ratios relative to training R45 + coefficient ridge; L-BFGS-B; shared 3/9/6 coefficients; no cell/time lookup tables",
+  "selection": "pool the three inner holdouts; require >=4 improved metrics, >=2/3 blocks with >=4 improvements, remaining ratio<=1.02; minimum mean metric ratio, then smaller model and strength; otherwise identity",
+  "outer_acceptance": ">=4 pooled improvements AND >=3/4 blocks with >=4 improvements; remaining ratio<=1.02",
+  "no_outer_scores_used_for_selection": true,
+  "additional_outer_tuning_forbidden": true,
+  "retrospective_clock_transfer": true,
+  "historically_exposed_Sunday": true,
+  "independent_forward_validation": false,
+  "automatic_submission": false
+}

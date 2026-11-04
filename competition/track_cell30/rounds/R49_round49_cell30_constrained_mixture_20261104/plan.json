@@ -1,0 +1,58 @@
+{
+  "hypothesis": "R48 traded absolute error for percentage loss. Enforce all five risks separately on each complete historical day while learning a bounded convex expert mixture.",
+  "reference": "unchanged R48 R45_style_causal_rebuild",
+  "origins": [
+    336,
+    625,
+    861,
+    1150,
+    1439
+  ],
+  "outer": [
+    861,
+    1150,
+    1439
+  ],
+  "reference_hashes": {
+    "336": "3b99a7c4a52ef08f0239dbf399ca56ac292213f50b92aa7a9b716539ed4d1f34",
+    "625": "1f46033487a6431e75aa91311fce79e64add016745a92e001bfb751852287b1d",
+    "861": "7e2cbd8616a9545e18ef1401de1b3ef5ce8c4b18eef5b65f0c994386b5af4991",
+    "1150": "bd5d0cfea3de26f8ef95944e5b1a900431c2d8b2a56fcfa9cb51b5cfe96b93e9",
+    "1439": "0b3eeded68b829f587705a4bc733b6244307e5abe7405a1ad071ff7d3106d079"
+  },
+  "experts": [
+    "chronos_raw_median",
+    "chronos_log_median",
+    "timesfm_raw_median",
+    "timesfm_log_median",
+    "timestral_raw_median",
+    "timestral_raw_integral",
+    "t0gamma_raw_median",
+    "t0gamma_raw_integral",
+    "t0gamma_log_median",
+    "lstm_simple",
+    "lstm_legacy_multiscale",
+    "clock_mean"
+  ],
+  "policies": [
+    "global",
+    "flow"
+  ],
+  "primary": "causal_selected",
+  "correction_cap": 0.5,
+  "regularization": 0.01,
+  "anchor": "nonnegative expert coefficients; sum<=0.5 per partition; residual clip +/-0.5*reference => output change <=0.25*reference",
+  "constraints": "each of five metrics <= reference on EACH complete training block; exclude destination cell group; infeasible/failed solver returns reference",
+  "shrinkage": "multiply correction by number_of_mature_blocks/(number_of_mature_blocks+1)",
+  "selection": "global default; flow chosen only if >=4 pooled metrics improve versus global on completed disjoint past policy forecasts, majority past blocks >=4 improvements, no ratio>1.02; never score current/future labels",
+  "hypothesis_fixed_before_scores": true,
+  "no_outer_coefficient_tuning": true,
+  "all_history_previously_exposed": true,
+  "target_mean_ratio": 0.99,
+  "min_improved_metrics": 4,
+  "min_four_metric_winning_blocks": 2,
+  "max_single_metric_ratio": 1.02,
+  "chronological": true,
+  "weekend_validation": false,
+  "automatic_submission": false
+}

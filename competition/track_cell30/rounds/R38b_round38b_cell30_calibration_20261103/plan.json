@@ -1,0 +1,56 @@
+{
+  "specs": {
+    "mae_rmse_high": [
+      0,
+      1,
+      4
+    ],
+    "mae_mape_high": [
+      0,
+      2,
+      4
+    ],
+    "mae_masked_pair": [
+      0,
+      3,
+      4
+    ],
+    "rmse_mape_high": [
+      1,
+      2,
+      4
+    ],
+    "rmse_masked_pair": [
+      1,
+      3,
+      4
+    ],
+    "relative_three": [
+      2,
+      3,
+      4
+    ]
+  },
+  "knots": [
+    100000.0,
+    300000.0,
+    1000000.0,
+    3000000.0,
+    10000000.0
+  ],
+  "cap": 0.15,
+  "l2_and_smoothness": 0.001,
+  "primary": "mae_masked_pair",
+  "target_training_day_caps": 1.0,
+  "sacrificed_training_day_caps": 1.05,
+  "objective": "worst targeted risk over mature days; 5 global coefficients per excluded destination cell group",
+  "outer": [
+    576,
+    1008,
+    1439
+  ],
+  "previously_seen_history": true,
+  "registered_after": "R38 diagnostics",
+  "official_scores_used_in_fit": false,
+  "submission": false
+}
