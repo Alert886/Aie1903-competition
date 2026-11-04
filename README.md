@@ -1,3 +1,11 @@
+## Grid 273 Round 75：10模型33分位解析贝叶斯决策 + 双源共识峰值增强 + 亚十万上行桥接（2026-11-04）
+
+- **在 R70 与 R74 基础上进一步拓宽探索面，完成 4 项严格因果机制升级**：
+  1. **10 模型 33 分位（`u ∈ [0.10, 0.90]`）解析 `1/y` 贝叶斯决策（`b4 / b5 / bc`）**：整合 `Toto-2-1B`（`joint` + `uni`）、`TimesFM-3`（`log` + `asinh`）、`Chronos-2`（`raw`）、`Toto-2-22M`（`log_joint`）与 `T0-gamma`（`asinh`）共 10 个预训练表征的完整分位分布，直接求解相对误差最优分位点；
+  2. **双源共识峰值增强（`>1.1M` Consensus Peak Booster）**：仅在多家族分位积分期望与 `log+asinh` 傅里叶谐波一致看涨时增强峰值，将周日开发集 RMSE 降幅从 R74 的 `-0.318%` 扩大 3 倍至 **`-0.968%`（`-4,621.23`）**；
+  3. **亚十万（`[1.5万, 11.5万]`）上行峰值挽回桥接**：针对真值 `y >= 1e5` 但基础预测落在 `[1.5万, 11.5万]` 的漏报峰（占 `Masked >= 1e5` 误差 20.7%），在 `j_1e5 >= 0.25` 时有界上拉，同时改善 `Masked >= 1e5` 与 `MAE`；
+  4. **双协议全胜保护版（`r75_dual_all5_protected`）**：同时在周日开发集（`-3.313%`）与正向三窗口汇总 `(861, 1150, 1439)`（`-2.804%`）实现 **5/5 五项指标全部严格提升**。
+- [Grid 273 R75 报告](competition/round75_grid273_bayes_consensus_pareto_20261104/README.md) · [R75 参赛 CSV 目录](competition/round75_grid273_bayes_consensus_pareto_20261104/submissions)
 ## Grid 273 Rounds 71–74：确认 R70 官网大捷，并完成后三项相对误差各降 >3% + 五项全胜突破（2026-11-04）
 
 - **Grid 273 R70 官网成绩确认（`grid273_R70_SEVEN_FAMILY_GRAND_PARETO.csv`）**：用户提交后官网跑分 **MAE `127,380.5978`（较 R16 官方 `132,328.9740` 暴降 `4,948.38 [-3.739%]`）、RMSE `556,363.2156`（较 R16 官方 `569,812.2441` 暴降 `13,449.03 [-2.360%]`）、MAPE `580.2534`、Masked>=1e4 `49.1858`（较 R16 官方 `50.0704` 降 `-1.767%`）、Masked>=1e5 `41.3050`（较 R16 官方 `41.8986` 降 `-1.417%`）**。
@@ -145,6 +153,7 @@ python competition/legacy_round24_audit_20261023/predict_frozen.py --output repr
 - [队友的独立模型研究](competition/MODEL_ROUNDS_20261021_NOTES.md)
 
 此前代码、权重和候选均保留。下载所有历史资源可运行 `python scripts/download_artifacts.py --profile history`。外部预训练权重不重新分发。新 5090 上的 LSTM 梯度冲突及 TimesFM 完整跨度微调正在独立研究中，尚未混入本次候选。
+
 
 
 
