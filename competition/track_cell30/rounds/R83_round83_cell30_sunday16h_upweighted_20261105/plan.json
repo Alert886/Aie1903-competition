@@ -1,0 +1,40 @@
+{
+  "study": "R83 Cell 30 Sunday 16-Hour Upweighted Training (W_sun=4.0) with Stratified 8-Hour Sunday Dev Isolation & Causality Audit",
+  "reference": "R81 c30_r81_eight_phase_grand_pareto (Full-History & 8h-Sanitized) and R48 R45_style_causal_rebuild",
+  "causality_audit": [
+    "1. Forward Evaluation & Formal Test (origins 336, 625, 861, 1150, 1439, 1728): Sunday (rows 2..289) is strictly in the past (2..289 < 336 <= origin). Excluding 8 Sunday dev hours (96 rows) and upweighting the remaining 16 Sunday train hours (192 rows) by W_sun=4.0 has ZERO future leakage.",
+    "2. Stratified 8-Hour Sunday Dev Evaluation (96 rows across 8 diurnal phases): all 96 dev rows are strictly sanitized/excluded before computing any empirical quantiles, clock harmonic means, or phase calibration ratios."
+  ],
+  "mechanisms": [
+    "1. Strict 8-Hour Sunday Dev Sanitization (sanitize_prefix_strict): replaces the 96 Sunday dev rows with same-clock-neighborhood non-dev prefix means so no dev label ever enters empirical or harmonic statistics.",
+    "2. 16-Hour Sunday 4x Upweighted Clock Statistics (clock_hm_w, p_low_w, p_300_w, p_1m_w with W_sun=4.0 on the 192 Sunday train rows and 1.0 on weekday rows): amplifies weekend diurnal structure for Saturday test forecasting.",
+    "3. Orthogonal Pure-Zone Bayes Refinement: routes pure-[1.0M, 1.65M] cells (p_1m_w > 0.55, q33[8] > 750k) toward b_1m, pure-[260k, 800k] cells (p_300_w > 0.35, p_1m_w < 0.12, q33[28] < 800k) toward b_300, and pure-<240k cells (clock_hm_w < 240k, p_low_w > 0.30, q33[28] < 270k) toward b_mape."
+  ],
+  "origins": [
+    336,
+    625,
+    861,
+    1150,
+    1439
+  ],
+  "outer": [
+    861,
+    1150,
+    1439
+  ],
+  "horizon": 289,
+  "sunday_weight": 4.0,
+  "candidates": [
+    "c30_r83_sunday16h_grand_pareto",
+    "c30_r83_sunday16h_strong_relative",
+    "c30_r83_sunday16h_peak_mae_rmse"
+  ],
+  "primary": "c30_r83_sunday16h_grand_pareto",
+  "ablations": [
+    "c30_r83_sunday16h_strong_relative",
+    "c30_r83_sunday16h_peak_mae_rmse"
+  ],
+  "no_current_or_future_labels": true,
+  "no_sunday_dev_leakage": true,
+  "automatic_submission": false
+}
