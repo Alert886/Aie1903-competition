@@ -1,3 +1,14 @@
+## Grid 273 Rounds 66–70：周日开发集隔离、RTX 5090 七大家族推理与 MAE/RMSE 突破（2026-11-04）
+
+- **Cell 30 官网成绩确认（`cell30_R65_SEVEN_FAMILY_GRAND_PARETO_WEEKEND_ADAPTED.csv`）**：用户提交后官网跑分 **MAE `420,913.9280`、RMSE `853,683.0441`、MAPE `37.1372`、Masked>=30万 `31.1870`、Masked>=100万 `25.7540`**，相对上一轮 `R44`（`429,615.3405 / 865,122.4507 / 37.4055 / 31.3292 / 26.1302`）**五项官方指标全部大幅进步（MAE 降 `8,701.41 [-2.025%]`、RMSE 降 `11,439.41 [-1.322%]`、Masked>=100万 降 `0.3762 [-1.440%]`），重新夺回 Cell 30 领先地位**。
+- **Grid 273 周日开发集与前向因果双协议（Rounds 66–70）**：
+  - 将周日 `2024-12-01`（288 行 × 273 网格）本地密封为开发检验集（不上传服务器），在 RTX 5090 上对 `Chronos-2`、`TimesFM-3`、`Timestral`、`T0-gamma`、`T0-beta`、`Datadog Toto-2-1B`、`Datadog Toto-2-22M` 完成 **234 组全新分位数推理**。
+  - **周日开发集（288 步 × 273 网格）**：
+    - `grand_pareto_5m`：相对 `early_dual_foundation` **五项全部改善**，**MAE `-3.168%`（`124,634.54 -> 120,686.18`）**、**RMSE `-4.088%`（`497,523.08 -> 477,184.93`）**、**MAPE `-30.598%`（`1086.20 -> 753.84`）**、**Masked>=1e4 `-0.056%`**、**Masked>=1e5 `-0.158%`**，**五项平均相对误差下降 `7.613%`**；相对 `R30_style_refit` 同样 **5/5 全改善**（`MAE -2.270%`、`RMSE -2.386%`、五项均值 `-7.661%`）。
+    - `peak_boost_500k`：相对 `early_dual` **MAE `-3.166%`**、**RMSE `-4.485%`（`497,523.08 -> 475,211.60`）**；相对 `R30_style_refit` **5/5 全改善**（`MAE -2.267%`、`RMSE -2.790%`、五项均值 `-7.669%`）。
+    - `peak_boost_350k`：相对 `early_dual` **MAE `-3.084%`**、**RMSE `-4.645%`（`497,523.08 -> 474,412.35`）**；相对 `R30_style_refit` **MAE `-2.185%`**、**RMSE `-2.953%`**。
+  - **正向 5 窗口汇总 `(336, 625, 861, 1150, 1439)`**：`grand_pareto_5m` 相对 `early_dual` **5/5 全改善**（`MAE -2.799%`、`RMSE -2.707%`、`MAPE -30.551%`、`Masked>=1e4 -0.752%`、`Masked>=1e5 -0.770%`，五项均值 `-7.516%`）；相对 `R30_style_refit` **5/5 全改善**（五项均值 `-7.010%`）。
+- [Grid 273 R66–R70 报告](competition/round66_grid273_sunday_protocol_20261104/README.md) · [Grid 273 参赛 CSV 目录](competition/round66_grid273_sunday_protocol_20261104/submissions)
 ## Cell30 Rounds 60–65：连接 RTX 5090 引入多表示（Asinh/TotalShare/Downsample3）与新模型家族（Datadog Toto-2-1B / 22M / T0-beta）突破（2026-11-04）
 
 - **五项全改善新冠军（Round 64 `toto2_r56_bridge`）**：在 RTX 5090（`10.27.126.1:36281`）上完成 Datadog `Toto-2-1B`、`Toto-2-22M`、`T0-beta` 及多表示基础模型的 190 组前缀因果推理后，`toto2_r56_bridge` 在外层三窗口 `(861, 1150, 1439)` 上实现 **五项指标全部严格优于 `R45_style_causal_rebuild`**：
@@ -121,5 +132,6 @@ python competition/legacy_round24_audit_20261023/predict_frozen.py --output repr
 - [队友的独立模型研究](competition/MODEL_ROUNDS_20261021_NOTES.md)
 
 此前代码、权重和候选均保留。下载所有历史资源可运行 `python scripts/download_artifacts.py --profile history`。外部预训练权重不重新分发。新 5090 上的 LSTM 梯度冲突及 TimesFM 完整跨度微调正在独立研究中，尚未混入本次候选。
+
 
 
