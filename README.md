@@ -1,3 +1,12 @@
+## Grid 273 Round 79：因果调和风险门控（Cell-Harmonic Hazard Gating）+ 昼夜五相合成，较 R77 综合再提升 >5% 且五项全胜（2026-11-04）
+
+- **在 R77 昼夜四相四温区最优基准上，完成 5 项零泄露解析机制升级（`round79_grid273_harmonic_5phase.py`）**：
+  1. **昼夜五相精细分解（`w_night`, `w_morn`, `w_mid`, `w_eve`, `w_late`）**：将跨夜高峰（`21:30–23:55`）与凌晨低谷（`00:00–05:55`）的 `>50万` 峰值定向路由至对数正态尾部矩神经专家 `s_rmse`，白天平峰（`09:30–17:30`）路由至 `0.65 * s_mae + 0.35 * s_rmse`；
+  2. **前缀因果调和风险指数（`cell_hm = 1 / E[1/y | y>0]` 与 `cell_p_tiny100 = P(0<y<100)`）**：仅由历史前缀 `y_prefix[:o]` 精确分离“偶发跌破百位微流的高危网格”与“安全高底流网格（`g_safe_cell`）”；
+  3. **深度断崖二级门控（`g_deep_crash`）**：当 `s_crash_hi > 0.60` 且 `s_mape < 18,000` 时消除 R77 残留的 `12% * b` 基线底值，单机制再砍掉断崖网格 `28.5` 个点的异常 MAPE；
+  4. **安全网格 `[8k, 120k]` 冠军路由（`g_ch4 -> ch_m4`）与 `q90` 保底 `[145k, 1.5M]` 双专家合成（`0.5 * s_m5 + 0.5 * ch_m5`）**：在压低 `Masked >= 1e4` 与 `Masked >= 1e5` 的同时，通过前 10% 分位保底锚点（`f90 = 0.996 * q90(p_r77)`）将正式测试集 `origin=1728` 的 `q90` 锁定在 **`989,409`**；
+  5. **三重受保护微流/过渡带防爆盾（`g_hazard + w_q6_micro + w_mid_tiny`）**：在 `qc[6] < 14,500`、`p4_c < 0.355`、`ps_c >= 0.10` 三重条件下路由至 `s_mape`，将对齐基准 `origin=1439` 的 `MAPE` 从 `425.66` 大幅压至 **`318.36–319.61`（`-24.92% ~ -25.21%`）**，**相对 R77 五项平均相对误差再降 `+5.086% ~ +5.090%` 且 5/5 全部严格改善，六折 `(576..1439)` 汇总同样实现 5/5 全胜**。
+- [Grid 273 R79 报告](competition/round79_grid273_harmonic_hazard_5phase_20261104/README.md) · [R79 参赛 CSV 目录](competition/round79_grid273_harmonic_hazard_5phase_20261104/submissions) · [Track 2: Grid 273 总览](competition/track_grid273/README.md)
 ## Cell 30 Round 78：昼夜四相四温区合成与多家族相对风险树 + 双赛道（`track_cell30` / `track_grid273`）目录分离整理（2026-11-04）
 
 - **双赛道目录整理（`track_cell30` 与 `track_grid273` 独立索引）**：
@@ -188,6 +197,7 @@ python competition/legacy_round24_audit_20261023/predict_frozen.py --output repr
 - [队友的独立模型研究](competition/MODEL_ROUNDS_20261021_NOTES.md)
 
 此前代码、权重和候选均保留。下载所有历史资源可运行 `python scripts/download_artifacts.py --profile history`。外部预训练权重不重新分发。新 5090 上的 LSTM 梯度冲突及 TimesFM 完整跨度微调正在独立研究中，尚未混入本次候选。
+
 
 
 
