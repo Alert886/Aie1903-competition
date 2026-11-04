@@ -1,3 +1,12 @@
+## Grid 273 Round 80：全天八时段精细划分（8-Phase Diurnal Partition）+ 跨轮次多专家库扩充 + 钟点条件调和门控，较 R79 再前进 >1% 且五项全胜（2026-11-04）
+
+- **在 R79 最优基准上完成 5 项零泄露机制升级（`round80_grid273_eight_phase.py`）**：
+  1. **全天八时段平滑单位分解（8-Phase Smooth Partition of Unity，`w1..w8`）**：严格按预测目标分钟数将 24 小时细分为**凌晨时段（`00:00–06:00`）、早高峰（`06:00–09:00`）、早上时段（`09:00–11:30`）、中午时段（`11:30–14:00`）、下午时段（`14:00–17:00`）、晚高峰（`17:00–20:00`）、晚上时段（`20:00–22:00`）、夜间高峰（`22:00–24:00`）**，八相梯形基函数严格非负且处处和为 1；
+  2. **跨轮次与跨家族专家库扩充**：新引入此前未在 R79 使用的 **`R24` 自适应尺度双目标专家 `r24_ad1`（`adaptive_scale1_l20.005`）**、**`R19` 父小区有界投影专家 `r19`**、**`R17` 固定/缩放神经与收缩专家（`s_mae_fx, s_rmse_sc, ch_mape, sh_m5`）**，以及 5 窗口交叉验证筛选出的**分时段最优基础大模型专家**（早高峰 `T0-beta raw_q50`、凌晨 `T0-gamma raw_q50`、中午与晚高峰 `Chronos-2 raw_q50`、下午 `T0-beta log_int`、晚上与夜间高峰 `TimesFM-3 log_int`）；
+  3. **八时段峰值定向合成（`>450k`）与 `q90` 保底**：在保住正式测试集 `q90 = 988,486` 的前提下，将对齐基准 `origin=1439` 的 `MAE` 从 R79 的 `123,250.29` 压至 **`122,888.04–122,928.80`（再降 `-321.5 ~ -362.3`）**，`RMSE` 从 `554,187.30` 压至 **`551,826.21–552,057.60`（再降 `-2,129.7 ~ -2,361.1`）**；
+  4. **钟点条件调和底流与微流风险门控（`clock_hm` 与 `clock_p_tiny100`）**：严格在历史前缀 `y_prefix[:o]` 的同钟点窗口（`±30 min`）内计算钟点调和均值与百位微流率，将安全高底流钟点（`clock_hm > 200` 且 `s_mape > 450`）路由至 `ch_m4`，将钟点微流高危样本（`clock_p_tiny100 > 0.012, p4_c < 0.34, s_mape < 250`）路由至 `ch_mape`（`MAPE 76.79`），把 `MAPE` 从 `319.61` 进一步压至 **`304.75–304.95`（较 R79 再降 `-4.59% ~ -4.65%`）**；
+  5. **双基准全胜（`origin=1439` 与 `6-Fold` 均较 R79 再前进 `>1%` 且 `5/5` 全胜）**：在 `origin=1439` 上较 R79 五项平均相对误差再降 **`+1.056% ~ +1.072%`**（较 R77 累计提升 **`+5.913% ~ +5.926%`**，较 R70 累计提升 **`+16.120%`**）；在 6 折 `(576..1439)` 汇总上较 R79 五项平均相对误差再降 **`+1.106%`** 且 **5/5 全部严格改善**。
+- [Grid 273 R80 报告](competition/round80_grid273_eight_phase_specialist_synthesis_20261104/README.md) · [R80 参赛 CSV 目录](competition/round80_grid273_eight_phase_specialist_synthesis_20261104/submissions) · [Track 2: Grid 273 总览](competition/track_grid273/README.md)
 ## Grid 273 Round 79：因果调和风险门控（Cell-Harmonic Hazard Gating）+ 昼夜五相合成，较 R77 综合再提升 >5% 且五项全胜（2026-11-04）
 
 - **在 R77 昼夜四相四温区最优基准上，完成 5 项零泄露解析机制升级（`round79_grid273_harmonic_5phase.py`）**：
@@ -197,6 +206,7 @@ python competition/legacy_round24_audit_20261023/predict_frozen.py --output repr
 - [队友的独立模型研究](competition/MODEL_ROUNDS_20261021_NOTES.md)
 
 此前代码、权重和候选均保留。下载所有历史资源可运行 `python scripts/download_artifacts.py --profile history`。外部预训练权重不重新分发。新 5090 上的 LSTM 梯度冲突及 TimesFM 完整跨度微调正在独立研究中，尚未混入本次候选。
+
 
 
 

@@ -88,7 +88,8 @@ GRID273_ROUNDS = [
     ("round75_grid273_bayes_consensus_pareto_20261104", "R75", "Grid273 10-model 33-point Bayes decision (official 130,094.43 / MAPE 523.99 / M1e4 47.58 / M1e5 40.59)"),
     ("round76_grid273_four_zone_synthesis_20261104", "R76", "Grid273 discrepancy correction & 4-Zone Decoupled Specialist Synthesis (q90 restored to 987k)"),
     ("round77_grid273_diurnal_four_zone_20261104", "R77", "Grid273 Diurnal-Phase Conditioned 4-Zone Synthesis (5/5 win over R76)"),
-    ("round79_grid273_harmonic_hazard_5phase_20261104", "R79", "Grid273 Cell-Harmonic Hazard Gating & 5-Phase Diurnal Synthesis (+5.09% 5/5 win over R77, Latest)"),
+    ("round79_grid273_harmonic_hazard_5phase_20261104", "R79", "Grid273 Cell-Harmonic Hazard Gating & 5-Phase Diurnal Synthesis (+5.09% 5/5 win over R77)"),
+    ("round80_grid273_eight_phase_specialist_synthesis_20261104", "R80", "Grid273 8-Phase Fine Diurnal Partition & Multi-Round Specialist Bank (+1.07% 5/5 win over R79, +5.93% over R77, Latest)"),
 ]
 
 
@@ -134,8 +135,9 @@ sync_track(
     TRACK_GRID273,
     GRID273_ROUNDS,
     "grid273_",
-    ["round07*.py", "round08*.py", "round09*.py", "round10*.py", "round15*.py", "round16*.py", "round17*.py", "round18*.py", "round19*.py", "round20*.py", "round21*.py", "round22*.py", "round23*.py", "round24*.py", "round66*.py", "round74*.py", "round75*.py", "round76*.py", "round77*.py", "round79*.py", "test_round74*.py", "test_round75*.py", "test_round76*.py", "test_round77*.py", "test_round79*.py"],
+    ["round07*.py", "round08*.py", "round09*.py", "round10*.py", "round15*.py", "round16*.py", "round17*.py", "round18*.py", "round19*.py", "round20*.py", "round21*.py", "round22*.py", "round23*.py", "round24*.py", "round66*.py", "round74*.py", "round75*.py", "round76*.py", "round77*.py", "round79*.py", "round80*.py", "test_round74*.py", "test_round75*.py", "test_round76*.py", "test_round77*.py", "test_round79*.py", "test_round80*.py"],
 )
 
 print("TRACK_CELL30 and TRACK_GRID273 organized successfully.")
+
 
