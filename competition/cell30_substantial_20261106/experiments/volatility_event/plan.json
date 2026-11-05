@@ -1,0 +1,29 @@
+{
+  "source_sha256": "e87550517c0377c7bc30811a8823ac0574217d43759f31b4bc4be6f93504c9db",
+  "teachers": [
+    "event_mean",
+    "event_median",
+    "bank_mean",
+    "bank_minimax"
+  ],
+  "primary": [
+    861,
+    1150,
+    1439
+  ],
+  "partitions": [
+    "flow_volatility",
+    "flow_clock_volatility"
+  ],
+  "volatility": "Rank of observed prefix seasonal-lag squared errors per cell, soft top-half gate, computed without forecast labels",
+  "prior": "0.5 bank_mean+0.5 bank_minimax, zero event prior; paired anchor-zero prior",
+  "loss": [
+    "mean",
+    "minimax"
+  ],
+  "fitting": "Fully completed past forecasts, weights/inverse multiplicity, five risk constraints, per-partition convex sums<=1",
+  "practical_target": "All five error reductions>=0.1% and2/3 absolute windows",
+  "post_selection_development": true,
+  "independent_hidden_test": false,
+  "automatic_submission": false
+}

@@ -1,0 +1,33 @@
+{
+  "source_sha256": "4ca408c0f7eef5ed62270f98008b2bf80d79b6415677264d6d95cd20ed49c596",
+  "reference": "joint300_meta_flow_clock_mean",
+  "method": "raw_risk_absolute",
+  "weights": [
+    0.25,
+    0.4,
+    0.1,
+    0.1,
+    0.15
+  ],
+  "objective": "Original quantile loss+weighted five physical-unit point risks, lambda1; sorted median used for auxiliary risk to match inference ordering repair; context576,batch32,300steps,lr1e-5",
+  "origins": [
+    625,
+    861,
+    1150,
+    1439,
+    1728
+  ],
+  "seeds": [
+    42,
+    1903
+  ],
+  "steps": [
+    100,
+    300
+  ],
+  "total_fits": 10,
+  "practical_target": "All five pooled reductions>=0.1% against latest published candidate, absolute errors2/3 windows",
+  "post_selection_development": true,
+  "independent_hidden_test": false,
+  "automatic_submission": false
+}

@@ -1,0 +1,41 @@
+{
+  "source_sha256": "ad323a0f1a95a99cd560a057cde998d5272bb38cfc9fde461cb513acef8227ad",
+  "methods": [
+    "raw_risk",
+    "log_joint",
+    "raw_long"
+  ],
+  "origins": [
+    625,
+    861,
+    1150,
+    1439,
+    1728
+  ],
+  "primary": [
+    861,
+    1150,
+    1439
+  ],
+  "seeds": [
+    42,
+    1903
+  ],
+  "checkpoints": [
+    100,
+    300
+  ],
+  "reference": "Latest published joint300_meta_flow_clock_mean, not older R83/LoRA",
+  "practical_target": "All five pooled errors lower by >=0.1% versus latest candidate, MAE/RMSE together lower in>=2/3 primary windows; amplitude goal, not a statistical-significance claim",
+  "raw_risk": "30-target raw joint LoRA, context576; ordinary quantile loss plus1.0 times equal five normalized ORIGINAL-UNIT median forecast risks",
+  "normalizers": "Latest reference errors on earliest-first disjoint fully completed past forecasts; prefix seasonal naive fallback; no current/future validation labels",
+  "log_joint": "log1p target transform, joint LoRA, context576; inverse expm1 for all21 quantiles",
+  "raw_long": "Raw joint LoRA, train context1152 instead of576, same inference context2048; early short prefixes naturally truncate",
+  "common": "Frozen pinned Chronos-2 initialization, rank8/alpha16,lr1e-5,300steps,batch32,min_past144,bf16,tf32False; two independent seeds",
+  "future_mutation": "Compare prepared training tensors, normalizers, and reloaded forecast outputs when all values at/after origin are mutated",
+  "budgets": "30 independent fits,60 checkpoints; no foundation download or raw data change",
+  "history_previously_explored": true,
+  "independent_hidden_test": false,
+  "official_score_available": false,
+  "automatic_submission": false
+}

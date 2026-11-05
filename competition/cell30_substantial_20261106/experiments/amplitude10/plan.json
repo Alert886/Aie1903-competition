@@ -1,0 +1,20 @@
+{
+  "source_sha256": "acebd320d9cd224b950c755d0f1c3ab562ae19a92084803e3f77546ea5d35582",
+  "primary": [
+    861,
+    1150,
+    1439
+  ],
+  "change": "One trust-radius ablation. Same8 teacher deltas, same past-only fitting, uniform prior. Per-regime weight sum upper bound1->2 and individual coefficient upper bound1->2, allowing at most10% update instead of5%.",
+  "recipes": [
+    "flow_mean",
+    "flow_minimax",
+    "flow_clock_mean",
+    "flow_clock_minimax"
+  ],
+  "constraints": "Five weighted completed-past risks<=reference plus numerical tolerance. Same disjoint primary development windows.",
+  "practical_target": "All five pooled reductions>=0.1% against latest published candidate andabsolute errors2/3 windows",
+  "post_selection_development": true,
+  "independent_hidden_test": false,
+  "automatic_submission": false
+}

@@ -1,0 +1,16 @@
+{
+  "source_sha256": "57baf792d6c98d4da539b00af33e10d31b4640dd8e881e4acbae6a303b7142ae",
+  "reference": "joint300_meta_flow_clock_mean",
+  "primary": [
+    861,
+    1150,
+    1439
+  ],
+  "added_teacher": "Raw joint LoRA with absolute-focused risk weights25/40/10/10/15% and sorted median alignment",
+  "bank": "8 teachers:4 model methods x median/mean innovation; same5% bounds, convex per flow/clock partition, priors and objectives as previous bank",
+  "practical_target": "All five pooled error reductions>=0.1%, absolute errors>=2/3 windows",
+  "capacity_diagnostic": "If needed, fit a noncausal oracle on all primary labels ONLY to measure family capacity; not validation, not selected, no submission CSV",
+  "post_selection_development": true,
+  "independent_hidden_test": false,
+  "automatic_submission": false
+}
