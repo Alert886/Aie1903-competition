@@ -1,0 +1,43 @@
+{
+  "source_sha256": "e6d09560d70af282f96682ae626962d3516095362c37d20937ca8a6a473f33ba",
+  "teachers": [
+    "joint100",
+    "joint300",
+    "joint_peak100",
+    "joint_peak300"
+  ],
+  "gates": [
+    "flow_high",
+    "probability_high",
+    "protect_mid",
+    "quarter_tailhead"
+  ],
+  "meta": {
+    "flow_mean": {
+      "partition": "flow",
+      "loss": "mean"
+    },
+    "flow_minimax": {
+      "partition": "flow",
+      "loss": "minimax"
+    },
+    "flow_clock_mean": {
+      "partition": "flow_clock",
+      "loss": "mean"
+    },
+    "flow_clock_minimax": {
+      "partition": "flow_clock",
+      "loss": "minimax"
+    }
+  },
+  "flow_high": "clip((reference-300k)/700k,0,1)",
+  "probability_high": "Native quantile-mass P(y>=1M)",
+  "protect_mid": "Low and high predicted-flow partitions retain update; medium partition retains reference",
+  "quarter_tailhead": "0.75 median-replacement teacher +0.25 separately trained tailhead_mean",
+  "meta_fit": "Nonnegative weights0..1 of median replacement, mean tail head, minimax tail head by predicted-flow/clock partitions; five weighted past-risk constraints; all completed past blocks only; cold reference",
+  "objective": "Mean or minimax of five normalized risks plus1e-4 ridge; same fixed3 primary development windows",
+  "post_selection_development": true,
+  "independent_hidden_test": false,
+  "official_score_available": false,
+  "automatic_submission": false
+}

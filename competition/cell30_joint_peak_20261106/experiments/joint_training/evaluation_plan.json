@@ -1,0 +1,105 @@
+{
+  "specs": {
+    "joint100_replace_median": {
+      "method": "joint",
+      "step": 100,
+      "fusion": "replace_median"
+    },
+    "joint100_delta_median": {
+      "method": "joint",
+      "step": 100,
+      "fusion": "delta_median"
+    },
+    "joint100_blend05": {
+      "method": "joint",
+      "step": 100,
+      "fusion": "blend05"
+    },
+    "joint100_tail_guard": {
+      "method": "joint",
+      "step": 100,
+      "fusion": "tail_guard"
+    },
+    "joint300_replace_median": {
+      "method": "joint",
+      "step": 300,
+      "fusion": "replace_median"
+    },
+    "joint300_delta_median": {
+      "method": "joint",
+      "step": 300,
+      "fusion": "delta_median"
+    },
+    "joint300_blend05": {
+      "method": "joint",
+      "step": 300,
+      "fusion": "blend05"
+    },
+    "joint300_tail_guard": {
+      "method": "joint",
+      "step": 300,
+      "fusion": "tail_guard"
+    },
+    "joint_peak100_replace_median": {
+      "method": "joint_peak",
+      "step": 100,
+      "fusion": "replace_median"
+    },
+    "joint_peak100_delta_median": {
+      "method": "joint_peak",
+      "step": 100,
+      "fusion": "delta_median"
+    },
+    "joint_peak100_blend05": {
+      "method": "joint_peak",
+      "step": 100,
+      "fusion": "blend05"
+    },
+    "joint_peak100_tail_guard": {
+      "method": "joint_peak",
+      "step": 100,
+      "fusion": "tail_guard"
+    },
+    "joint_peak300_replace_median": {
+      "method": "joint_peak",
+      "step": 300,
+      "fusion": "replace_median"
+    },
+    "joint_peak300_delta_median": {
+      "method": "joint_peak",
+      "step": 300,
+      "fusion": "delta_median"
+    },
+    "joint_peak300_blend05": {
+      "method": "joint_peak",
+      "step": 300,
+      "fusion": "blend05"
+    },
+    "joint_peak300_tail_guard": {
+      "method": "joint_peak",
+      "step": 300,
+      "fusion": "tail_guard"
+    }
+  },
+  "primary": [
+    861,
+    1150,
+    1439
+  ],
+  "reference": "Published joint_cells_temporal_minimax candidate",
+  "replace": "Exact published guarded formula, replace only cross-cell adapted median",
+  "delta": "Published candidate+0.125*clip(newmedian-publishedoldjointmedian,+/-0.1*candidate), same negative-peak guard",
+  "blend05": "95% published candidate+5% new median",
+  "tail_guard": "Median replacement plus positive full21-minus-trim9 integral difference, times0.025*flowgate, capped0.5% of reference",
+  "controls": [
+    "Old independent300-step adapters predicted as native32 group",
+    "Frozen base predicted as native32 group"
+  ],
+  "tail_head": "8 features from upper-tail span/skew, P>=1M, flow, and observed per-cell burst frequency; fit equal-five mean or minimax on completed past blocks only, cap2% times strength0.25",
+  "selection": "Past primary windows only, five pooled past metrics all improve; otherwise retain published reference",
+  "promotion": "Five pooled metrics lower vs published candidate; MAE/RMSE jointly lower in >=2/3 primary windows",
+  "source_sha256": "1e70e3d53deea0c18ba08573b23f94b6d79ea3428de8650398f2f989cc6682b3",
+  "history_previously_explored": true,
+  "independent_hidden_test": false,
+  "automatic_submission": false
+}
