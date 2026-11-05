@@ -1,0 +1,81 @@
+{
+  "source_sha256": "35a59e2c91d1268361a21d13557199c52e8ea85c4935e44f0ffda5009479afe5",
+  "variants": {
+    "full_shared_mean": {
+      "family": "full",
+      "scope": "shared",
+      "loss": "mean",
+      "cap": 0.02
+    },
+    "full_shared_minimax": {
+      "family": "full",
+      "scope": "shared",
+      "loss": "minimax",
+      "cap": 0.02
+    },
+    "full_cell_mean": {
+      "family": "full",
+      "scope": "cell",
+      "loss": "mean",
+      "cap": 0.02
+    },
+    "full_cell_minimax": {
+      "family": "full",
+      "scope": "cell",
+      "loss": "minimax",
+      "cap": 0.02
+    },
+    "ablation_shared_mean": {
+      "family": "ablation",
+      "scope": "shared",
+      "loss": "mean",
+      "cap": 0.02
+    },
+    "ablation_shared_minimax": {
+      "family": "ablation",
+      "scope": "shared",
+      "loss": "minimax",
+      "cap": 0.02
+    },
+    "ablation_cell_mean": {
+      "family": "ablation",
+      "scope": "cell",
+      "loss": "mean",
+      "cap": 0.02
+    },
+    "ablation_cell_minimax": {
+      "family": "ablation",
+      "scope": "cell",
+      "loss": "minimax",
+      "cap": 0.02
+    }
+  },
+  "origins": [
+    336,
+    625,
+    861,
+    1150,
+    1439,
+    1728
+  ],
+  "primary": [
+    861,
+    1150,
+    1439
+  ],
+  "horizon": 289,
+  "temporal_purge": "Include all completed past forecast blocks, max label < origin; overlapping training rows inverse-multiplicity weighted, never claimed independent samples",
+  "training": "All 30 recurring cells permitted; optional strongly regularized cell intercepts; no current or future validation labels",
+  "time_weights": "Exponential recency e^(-(origin-1-label)/576), divided by timestamp multiplicity",
+  "loss": "Equal five normalized weighted training risks or minimax five risks plus ridge regularization",
+  "caps": 0.02,
+  "ridge": 0.002,
+  "cell_ridge": 0.02,
+  "maxiter": 180,
+  "evaluation": "Same three disjoint pooled official-metric windows; comparable to previous LoRA anchor; no metric averaging across distinct files",
+  "selection": "Only completed primary windows, all five pooled historical risks improve, then smallest mean ratio; otherwise anchor",
+  "history_previously_explored": true,
+  "independent_hidden_test": false,
+  "official_score_used": false,
+  "automatic_submission": false
+}

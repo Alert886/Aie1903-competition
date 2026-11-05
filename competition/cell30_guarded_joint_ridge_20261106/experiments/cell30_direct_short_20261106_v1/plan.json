@@ -1,0 +1,49 @@
+{
+  "source_sha256": "0b30a2c0872290a15c3269ef8229613f618a1d934bb5dc3fec6adf9de30547e2",
+  "origins": [
+    336,
+    625,
+    861,
+    1150,
+    1439,
+    1728
+  ],
+  "primary": [
+    861,
+    1150,
+    1439
+  ],
+  "leads": [
+    1,
+    3,
+    6,
+    12,
+    24
+  ],
+  "params": {
+    "num_leaves": 15,
+    "max_depth": 4,
+    "learning_rate": 0.04,
+    "min_data_in_leaf": 128,
+    "lambda_l2": 30.0,
+    "verbosity": -1,
+    "seed": 1903,
+    "deterministic": true,
+    "force_col_wise": true,
+    "num_threads": 4,
+    "feature_pre_filter": false
+  },
+  "losses": [
+    "joint",
+    "mae",
+    "mse"
+  ],
+  "train": "Direct residual relative to last observed flow, pooled recurring cells, features from observation index t or earlier; target at t+h before training cutoff; every3 anchors",
+  "inner_validation": "Last72 prefix rows, three disjoint 24-step forecasts; train labels strictly before prefix_end-72; choose 40/80/160 trees by mean ratio of five metrics versus persistence; refit full prefix",
+  "cold": "If prefix end<432, fixed80 rounds; no backward or future fill",
+  "outer": "Original three disjoint 289-step forecast windows; new short expert used only leads1..24 then original parent",
+  "integration": "Parents previous LoRA or learned full_mae04; exponential tau3/6/12; global or predicted-flow clip((parent-300k)/700k)",
+  "history_previously_explored": true,
+  "independent_hidden_test": false,
+  "automatic_submission": false
+}

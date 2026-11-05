@@ -1,0 +1,61 @@
+{
+  "source_sha256": "53883c1090492da0e281f5e383e4d9adad59e58c62687039ebb60c458734167d",
+  "specs": {
+    "flow_primary_mean": {
+      "partition": "flow",
+      "schedule": "primary",
+      "loss": "mean"
+    },
+    "flow_primary_minimax": {
+      "partition": "flow",
+      "schedule": "primary",
+      "loss": "minimax"
+    },
+    "flow_all_warm_mean": {
+      "partition": "flow",
+      "schedule": "all_warm",
+      "loss": "mean"
+    },
+    "flow_all_warm_minimax": {
+      "partition": "flow",
+      "schedule": "all_warm",
+      "loss": "minimax"
+    },
+    "flow_clock_primary_mean": {
+      "partition": "flow_clock",
+      "schedule": "primary",
+      "loss": "mean"
+    },
+    "flow_clock_primary_minimax": {
+      "partition": "flow_clock",
+      "schedule": "primary",
+      "loss": "minimax"
+    },
+    "flow_clock_all_warm_mean": {
+      "partition": "flow_clock",
+      "schedule": "all_warm",
+      "loss": "mean"
+    },
+    "flow_clock_all_warm_minimax": {
+      "partition": "flow_clock",
+      "schedule": "all_warm",
+      "loss": "minimax"
+    }
+  },
+  "primary": [
+    861,
+    1150,
+    1439
+  ],
+  "experts": [
+    "learned full_mae04",
+    "temporal full_shared_minimax",
+    "Ridge short tau6"
+  ],
+  "design": "Nonnegative expert correction weights by smooth predicted-flow partition, optionally clock partition; gates never use current truth",
+  "optimization": "Mean or minimax five weighted training risk ratios; hard pooled training risk <=1.0000001; coefficients0..1; ridge1e-4; maxiter250",
+  "training": "Completed primary or all warm forecast blocks only; inverse timestamp multiplicity and 2day recency weights; cold anchor",
+  "history_previously_explored": true,
+  "independent_hidden_test": false,
+  "automatic_submission": false
+}

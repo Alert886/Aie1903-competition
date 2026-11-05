@@ -1,0 +1,37 @@
+{
+  "source_sha256": "07acff24031488cb575d96523ea6834a606fb162ee1d7cf215964c390c79d3c2",
+  "specs": {
+    "joint_cells_temporal_minimax": {
+      "mode": "joint_cells",
+      "calibration": "temporal_minimax"
+    },
+    "joint_cells_learned_mae": {
+      "mode": "joint_cells",
+      "calibration": "learned_mae"
+    },
+    "joint_with_total_temporal_minimax": {
+      "mode": "joint_with_total",
+      "calibration": "temporal_minimax"
+    },
+    "joint_with_total_learned_mae": {
+      "mode": "joint_with_total",
+      "calibration": "learned_mae"
+    }
+  },
+  "weights": [
+    0.9,
+    0.1
+  ],
+  "primary": [
+    861,
+    1150,
+    1439
+  ],
+  "guarded_core": "Cross-cell adapted innovation with negative peak guard, plus symmetric bounded external Ridge correction",
+  "calibration": "Previously trained temporal minimax or full_mae04; fit all coefficients on completed past blocks only; no new true-flow gate",
+  "selection": "Conservative9:1 shrinkage after3:1 failed window stability, during iterative DEVELOPMENT; all recipes and failed cases retained; these are not fresh holdout scores",
+  "history_previously_explored": true,
+  "post_selection_development": true,
+  "independent_hidden_test": false,
+  "automatic_submission": false
+}

@@ -1,0 +1,77 @@
+{
+  "source_sha256": "b28614b96a94772b09e9dc2d6a2eeb0e8a528285572bb42d15dda17cdc556899",
+  "specs": {
+    "joint_cells_plain_bounded": {
+      "mode": "joint_cells",
+      "cross_guard": "plain",
+      "ridge_policy": "bounded"
+    },
+    "joint_cells_plain_upward_only": {
+      "mode": "joint_cells",
+      "cross_guard": "plain",
+      "ridge_policy": "upward_only"
+    },
+    "joint_cells_plain_downward_only": {
+      "mode": "joint_cells",
+      "cross_guard": "plain",
+      "ridge_policy": "downward_only"
+    },
+    "joint_cells_protect_downward_peak_bounded": {
+      "mode": "joint_cells",
+      "cross_guard": "protect_downward_peak",
+      "ridge_policy": "bounded"
+    },
+    "joint_cells_protect_downward_peak_upward_only": {
+      "mode": "joint_cells",
+      "cross_guard": "protect_downward_peak",
+      "ridge_policy": "upward_only"
+    },
+    "joint_cells_protect_downward_peak_downward_only": {
+      "mode": "joint_cells",
+      "cross_guard": "protect_downward_peak",
+      "ridge_policy": "downward_only"
+    },
+    "joint_with_total_plain_bounded": {
+      "mode": "joint_with_total",
+      "cross_guard": "plain",
+      "ridge_policy": "bounded"
+    },
+    "joint_with_total_plain_upward_only": {
+      "mode": "joint_with_total",
+      "cross_guard": "plain",
+      "ridge_policy": "upward_only"
+    },
+    "joint_with_total_plain_downward_only": {
+      "mode": "joint_with_total",
+      "cross_guard": "plain",
+      "ridge_policy": "downward_only"
+    },
+    "joint_with_total_protect_downward_peak_bounded": {
+      "mode": "joint_with_total",
+      "cross_guard": "protect_downward_peak",
+      "ridge_policy": "bounded"
+    },
+    "joint_with_total_protect_downward_peak_upward_only": {
+      "mode": "joint_with_total",
+      "cross_guard": "protect_downward_peak",
+      "ridge_policy": "upward_only"
+    },
+    "joint_with_total_protect_downward_peak_downward_only": {
+      "mode": "joint_with_total",
+      "cross_guard": "protect_downward_peak",
+      "ridge_policy": "downward_only"
+    }
+  },
+  "primary": [
+    861,
+    1150,
+    1439
+  ],
+  "formula": "b+0.125*guard*clip(joint_adapted_median-frozen_independent_median,+/-0.1*b)+0.5*clip(0.05*flowgate*(Ridge-b),+/-0.02*b)",
+  "guards": "Optional suppress negative Chronos innovation above predicted600k..1.2M. Ridge symmetric, upward-only or downward-only bounded correction.",
+  "selection": "Exploratory policies evaluated on previously explored development windows; no independent hidden test",
+  "history_previously_explored": true,
+  "post_selection_development": true,
+  "independent_hidden_test": false,
+  "automatic_submission": false
+}

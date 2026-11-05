@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-06",
+  "variants": [
+    "control_replay",
+    "adapted_core",
+    "adapted_external"
+  ],
+  "primary_origins": [
+    861,
+    1150,
+    1439
+  ],
+  "horizon": 289,
+  "foundation_update": "Chronos raw: two seed mean, LoRA v1 300 steps; cold origin336 frozen fallback; all other families fixed",
+  "training_update": "Refit R48 gate/state, R50 trees and downstream R52..R83 calibrations; adapted_external adds prefix Ridge/daily as upstream experts",
+  "selection": "No hyperparameter search; report both predetermined recipes without retrospective winner switching",
+  "comprehensive_upgrade_gate": "All five pooled metrics improve vs BOTH original R83 and previous LoRA; >=2/3 windows improve MAE and RMSE together",
+  "limitations": [
+    "All history previously explored",
+    "Primary blocks weekdays only",
+    "Official Saturday labels unavailable"
+  ],
+  "original_results_immutable": true,
+  "automatic_submission": false,
+  "driver_sha256": "a902f82a85eae9371ad9c8c76d1d8eb523588bd580a5f4c21bbccb32fe31ba41"
+}
