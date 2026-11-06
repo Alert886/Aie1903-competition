@@ -1,0 +1,186 @@
+{
+  "selected_model": "joint_cells_temporal_minimax",
+  "origins": [
+    336,
+    625,
+    861,
+    1150,
+    1439,
+    1728
+  ],
+  "primary": [
+    861,
+    1150,
+    1439
+  ],
+  "model": {
+    "model": "joint_cells_temporal_minimax",
+    "vs_lora": {
+      "metrics": {
+        "MAE": 416810.2928948444,
+        "RMSE": 844765.6554763155,
+        "MAPE": 32.6001893648624,
+        "MAPE_ge_300000": 29.793872244129155,
+        "MAPE_ge_1000000": 26.29797082771827
+      },
+      "gains_pct": {
+        "MAE": 0.015364525000993723,
+        "RMSE": 0.013369743476687734,
+        "MAPE": 0.07348958230979363,
+        "MAPE_ge_300000": 0.012684205845181484,
+        "MAPE_ge_1000000": 0.02442303177030425
+      },
+      "all_five_improved": true,
+      "dual_absolute_winning_windows": 2,
+      "comprehensive_gate_passed": true,
+      "windows": [
+        {
+          "origin": 861,
+          "gains_pct": {
+            "MAE": 0.030166650340768264,
+            "RMSE": 0.001234464195809526,
+            "MAPE": 0.06819199144256771,
+            "MAPE_ge_300000": 0.03115660712537105,
+            "MAPE_ge_1000000": 0.034080277581605145
+          }
+        },
+        {
+          "origin": 1150,
+          "gains_pct": {
+            "MAE": -0.013722679995953335,
+            "RMSE": -0.00695498362726088,
+            "MAPE": 0.047225413646101444,
+            "MAPE_ge_300000": 0.005217229401766055,
+            "MAPE_ge_1000000": 0.0003864227245742313
+          }
+        },
+        {
+          "origin": 1439,
+          "gains_pct": {
+            "MAE": 0.028915061897549776,
+            "RMSE": 0.03522872135396371,
+            "MAPE": 0.10541843001299345,
+            "MAPE_ge_300000": 0.0013757913279288658,
+            "MAPE_ge_1000000": 0.03773219271453465
+          }
+        }
+      ]
+    },
+    "vs_r83": {
+      "metrics": {
+        "MAE": 416810.2928948444,
+        "RMSE": 844765.6554763155,
+        "MAPE": 32.6001893648624,
+        "MAPE_ge_300000": 29.793872244129155,
+        "MAPE_ge_1000000": 26.29797082771827
+      },
+      "gains_pct": {
+        "MAE": 0.0551709321987337,
+        "RMSE": 0.024747759582122164,
+        "MAPE": 0.24183856535323622,
+        "MAPE_ge_300000": 0.07267705409416125,
+        "MAPE_ge_1000000": 0.012080500687339235
+      },
+      "all_five_improved": true,
+      "dual_absolute_winning_windows": 3,
+      "comprehensive_gate_passed": true,
+      "windows": [
+        {
+          "origin": 861,
+          "gains_pct": {
+            "MAE": 0.030166650340768264,
+            "RMSE": 0.001234464195809526,
+            "MAPE": 0.06819199144256771,
+            "MAPE_ge_300000": 0.03115660712537105,
+            "MAPE_ge_1000000": 0.034080277581605145
+          }
+        },
+        {
+          "origin": 1150,
+          "gains_pct": {
+            "MAE": 0.07785793688933618,
+            "RMSE": 0.00709957504342329,
+            "MAPE": 0.36292609002315235,
+            "MAPE_ge_300000": 0.19106168788118882,
+            "MAPE_ge_1000000": -0.031809162759222076
+          }
+        },
+        {
+          "origin": 1439,
+          "gains_pct": {
+            "MAE": 0.057154894536382006,
+            "RMSE": 0.0522965630926131,
+            "MAPE": 0.2969365401599089,
+            "MAPE_ge_300000": -0.002061348696180687,
+            "MAPE_ge_1000000": 0.032272028981872314
+          }
+        }
+      ]
+    },
+    "gate_passed": true
+  },
+  "formula": "0.9*guarded_joint_Ridge_core + 0.1*temporally_fitted_minimax_calibration",
+  "baseline": "Previous LoRA causal-selected; R83 fallback only336/625",
+  "ridge_refit_audit": [
+    {
+      "origin": 336,
+      "ridge_refit_max_absolute_difference": 0.0,
+      "features_shape": [
+        289,
+        30,
+        27
+      ]
+    },
+    {
+      "origin": 625,
+      "ridge_refit_max_absolute_difference": 0.0,
+      "features_shape": [
+        289,
+        30,
+        27
+      ]
+    },
+    {
+      "origin": 861,
+      "ridge_refit_max_absolute_difference": 0.0,
+      "features_shape": [
+        289,
+        30,
+        27
+      ]
+    },
+    {
+      "origin": 1150,
+      "ridge_refit_max_absolute_difference": 0.0,
+      "features_shape": [
+        289,
+        30,
+        27
+      ]
+    },
+    {
+      "origin": 1439,
+      "ridge_refit_max_absolute_difference": 0.0,
+      "features_shape": [
+        289,
+        30,
+        27
+      ]
+    },
+    {
+      "origin": 1728,
+      "ridge_refit_max_absolute_difference": 0.0,
+      "features_shape": [
+        289,
+        30,
+        27
+      ]
+    }
+  ],
+  "replay": "Cached same-prefix inputs plus actual saved parameters; not a standalone27-parameter replacement for seven upstream pretrained models",
+  "post_selection_development": true,
+  "history_previously_explored": true,
+  "independent_hidden_test": false,
+  "official_score_available": false,
+  "automatic_submission": false
+}

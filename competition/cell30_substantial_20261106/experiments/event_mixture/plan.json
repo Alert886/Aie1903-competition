@@ -1,0 +1,33 @@
+{
+  "source_sha256": "2e738b26974cc7578f98b5a4a1e2d4af1c3a326cf0add7111058f018c534710e",
+  "reference": "joint300_meta_flow_clock_mean",
+  "primary": [
+    861,
+    1150,
+    1439
+  ],
+  "event": "Observed future y>2*reference forecast, used ONLY as training labels from fully completed past forecast blocks",
+  "features": "20 causal fields: cell id, current reference, observed previous-day values/momentum/burst rate, clock/horizon, three newly trained models median/tail/probability features",
+  "model": "Natural-frequency binary LightGBM, probability0.5 model+0.5 smoothed per-cell past frequency; positive-excess severity model; non-event mean and median models; predicted mixture bounded+/-10% reference",
+  "params": {
+    "num_leaves": 7,
+    "max_depth": 3,
+    "min_data_in_leaf": 256,
+    "learning_rate": 0.03,
+    "lambda_l2": 30.0,
+    "verbosity": -1,
+    "seed": 1903,
+    "num_threads": 4,
+    "deterministic": true,
+    "force_col_wise": true,
+    "feature_pre_filter": false
+  },
+  "probability_rounds": 128,
+  "severity_rounds": 64,
+  "non_event_rounds": 128,
+  "meta": "4 teachers: previous neural-bank mean/minimax plus event mixture mean/median; predicted flow/clock convex weights; anchor/uniform prior; mean/minimax objectives, same completed past labels only",
+  "practical_target": "All five pooled errors>=0.1% reduction against latest published candidate and>=2/3 absolute-error windows",
+  "post_selection_development": true,
+  "independent_hidden_test": false,
+  "automatic_submission": false
+}

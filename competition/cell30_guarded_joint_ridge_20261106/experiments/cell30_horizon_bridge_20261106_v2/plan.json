@@ -1,0 +1,53 @@
+{
+  "specs": {
+    "persistence_tau3": {
+      "expert": "persistence",
+      "tau": 3
+    },
+    "persistence_tau6": {
+      "expert": "persistence",
+      "tau": 6
+    },
+    "persistence_tau12": {
+      "expert": "persistence",
+      "tau": 12
+    },
+    "ridge_tau3": {
+      "expert": "ridge",
+      "tau": 3
+    },
+    "ridge_tau6": {
+      "expert": "ridge",
+      "tau": 6
+    },
+    "ridge_tau12": {
+      "expert": "ridge",
+      "tau": 12
+    },
+    "var_tau3": {
+      "expert": "var",
+      "tau": 3
+    },
+    "var_tau6": {
+      "expert": "var",
+      "tau": 6
+    },
+    "var_tau12": {
+      "expert": "var",
+      "tau": 12
+    }
+  },
+  "source_sha256": "44863ae002ab095bb0b6c464af37097ca2a1925b3c75d2305a3b4cb6e86242b3",
+  "primary": [
+    861,
+    1150,
+    1439
+  ],
+  "formula": "anchor+exp(-h/tau)*(short_expert-anchor); tau in 5-minute steps; first forecast uses h=1",
+  "training": "Ridge from original package prefix-only recursion; VAR fits all prefix one-step log-standardized return labels, alpha100, lags1/2/3; persistence last observed value",
+  "selectors": "Completed disjoint primary forecasts only; require all five past pooled metrics improve; fixed baseline if none",
+  "no_current_future_truth": true,
+  "history_previously_explored": true,
+  "official_score_available": false,
+  "automatic_submission": false
+}

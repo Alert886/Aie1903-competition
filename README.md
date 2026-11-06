@@ -1,3 +1,9 @@
+## Cell30 集群训练研究候选（2026-11-06，草稿分支）
+
+[八专家风险融合报告与复现说明](competition/cell30_substantial_20261106/README.md)：新增40次GPU微调、80个检查点。相对上一版联合训练候选，同一份预测的MAE/RMSE/MAPE/≥300k/≥1M池化误差分别下降0.0922%/0.0739%/0.0593%/0.0632%/0.1051%；MAE和RMSE在2/3主窗口同时改善。**五项各下降至少0.1%的幅度目标未达到，不能称为显著提升**。这是反复探索后的历史开发结果，没有独立隐藏验证或官网成绩。真实权重、预测缓存、负面实验及哈希审计见[预发布归档](https://github.com/Alert886/Aie1903-competition/releases/tag/cell30-risk-bank-upgrade-20261106)。未自动提交比赛。
+
+上游依赖：[联合训练候选](competition/cell30_joint_peak_20261106/README.md)与[Guarded Joint Ridge候选](competition/cell30_guarded_joint_ridge_20261106/README.md)。以下保留原仓库历轮记录；其原始成绩与本次重建研究结果应分别解读。
+
 ## Cell 30 Round 83：周日 8h/16h 方案未来函数严格审计 + Cell 30 周日 16 小时四倍加权优化，较 R81 再获双基准 5/5 全胜（外层 `-1.60%`、全五窗 `-2.14%`）（2026-11-05）
 
 - **未来函数（Future Leakage）严格数学审计**：

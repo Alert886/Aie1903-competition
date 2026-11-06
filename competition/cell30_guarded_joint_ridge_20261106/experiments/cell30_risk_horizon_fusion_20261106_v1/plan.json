@@ -1,0 +1,82 @@
+{
+  "source_sha256": "2a95f988600e439d708a46ddab5e5699a1752b41d27e876deb2f9ede686e82a7",
+  "specs": {
+    "anchor_protect300k_tau3": {
+      "parent": "anchor",
+      "gate": "protect300k",
+      "tau": 3
+    },
+    "anchor_protect300k_tau6": {
+      "parent": "anchor",
+      "gate": "protect300k",
+      "tau": 6
+    },
+    "anchor_protect300k_tau12": {
+      "parent": "anchor",
+      "gate": "protect300k",
+      "tau": 12
+    },
+    "anchor_protect1m_tau3": {
+      "parent": "anchor",
+      "gate": "protect1m",
+      "tau": 3
+    },
+    "anchor_protect1m_tau6": {
+      "parent": "anchor",
+      "gate": "protect1m",
+      "tau": 6
+    },
+    "anchor_protect1m_tau12": {
+      "parent": "anchor",
+      "gate": "protect1m",
+      "tau": 12
+    },
+    "learned_mae_protect300k_tau3": {
+      "parent": "learned_mae",
+      "gate": "protect300k",
+      "tau": 3
+    },
+    "learned_mae_protect300k_tau6": {
+      "parent": "learned_mae",
+      "gate": "protect300k",
+      "tau": 6
+    },
+    "learned_mae_protect300k_tau12": {
+      "parent": "learned_mae",
+      "gate": "protect300k",
+      "tau": 12
+    },
+    "learned_mae_protect1m_tau3": {
+      "parent": "learned_mae",
+      "gate": "protect1m",
+      "tau": 3
+    },
+    "learned_mae_protect1m_tau6": {
+      "parent": "learned_mae",
+      "gate": "protect1m",
+      "tau": 6
+    },
+    "learned_mae_protect1m_tau12": {
+      "parent": "learned_mae",
+      "gate": "protect1m",
+      "tau": 12
+    }
+  },
+  "primary": [
+    861,
+    1150,
+    1439
+  ],
+  "formula": "parent + exp(-(h+1)/tau)*predicted_flow_gate*(Ridge-parent)",
+  "gates": {
+    "protect300k": "clip((parent-300000)/700000,0,1)",
+    "protect1m": "clip((parent-1000000)/1000000,0,1)"
+  },
+  "learned_parent": "Previously fitted full_mae04, trained only completed past forecasts; all existing coefficients frozen",
+  "hypothesis": "Global short bridge improved RMSE and 1M but damaged low-flow percentage errors; preserve those predictions using gates based ONLY on forecast values",
+  "selection": "Completed primary forecasts only, require five historical pooled metrics all improve, otherwise anchor",
+  "post_exploration_research": true,
+  "history_previously_explored": true,
+  "independent_hidden_test": false,
+  "automatic_submission": false
+}

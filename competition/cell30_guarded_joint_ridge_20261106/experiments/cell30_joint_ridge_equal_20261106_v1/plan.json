@@ -1,0 +1,24 @@
+{
+  "source_sha256": "d0b350d9af4cf94983333233fc7e46ec62aa6656a7a4ec586fe8772a438651ad",
+  "variants": [
+    "joint_cells",
+    "joint_with_total"
+  ],
+  "primary": [
+    861,
+    1150,
+    1439
+  ],
+  "expert_a": "b+0.25*clip(new cross-cell adapted median - old independent frozen median, +/-0.1*b)",
+  "expert_b": "b+0.05*clip((b-600000)/600000,0,1)*(external Ridge-b)",
+  "weights": [
+    0.5,
+    0.5
+  ],
+  "selection": "Fixed equal pair selected during iterative historical development; no independent holdout or official improvement claimed",
+  "promotion": "All five pooled metrics improve vs previous LoRA and R83, MAE/RMSE jointly improve in >=2/3 windows vsLoRA",
+  "history_previously_explored": true,
+  "post_selection_development": true,
+  "independent_hidden_test": false,
+  "automatic_submission": false
+}

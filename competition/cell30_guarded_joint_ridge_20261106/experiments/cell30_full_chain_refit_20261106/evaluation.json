@@ -1,0 +1,257 @@
+{
+  "rows": [
+    {
+      "variant": "adapted_core",
+      "metrics": {
+        "MAE": 416990.5078463914,
+        "RMSE": 845034.6175251579,
+        "MAPE": 32.63107100059885,
+        "MAPE_ge_300000": 29.797079830650507,
+        "MAPE_ge_1000000": 26.307150360571136
+      },
+      "comparisons": {
+        "control_replay": {
+          "gains_pct": {
+            "MAE": 0.011958101721987191,
+            "RMSE": -0.007083019169118465,
+            "MAPE": 0.14733926141720088,
+            "MAPE_ge_300000": 0.06191895150280402,
+            "MAPE_ge_1000000": -0.022821142406970196
+          },
+          "all_five_improved": false,
+          "windows": [
+            {
+              "origin": 861,
+              "gains_pct": {
+                "MAE": 0.020854538481407392,
+                "RMSE": -0.0030465122508926967,
+                "MAPE": 0.13036174531539935,
+                "MAPE_ge_300000": 0.02371433986428917,
+                "MAPE_ge_1000000": 0.018581826902619447
+              },
+              "improved_count": 4
+            },
+            {
+              "origin": 1150,
+              "gains_pct": {
+                "MAE": 0.008978276674742602,
+                "RMSE": -0.03396743195105412,
+                "MAPE": 0.20928530071003815,
+                "MAPE_ge_300000": 0.1315617957147519,
+                "MAPE_ge_1000000": -0.0423805902766583
+              },
+              "improved_count": 3
+            },
+            {
+              "origin": 1439,
+              "gains_pct": {
+                "MAE": 0.0064562401672740855,
+                "RMSE": 0.008559136127639366,
+                "MAPE": 0.1020967334241063,
+                "MAPE_ge_300000": 0.03186652464538531,
+                "MAPE_ge_1000000": -0.043484842705843185
+              },
+              "improved_count": 4
+            }
+          ]
+        },
+        "previous_lora": {
+          "gains_pct": {
+            "MAE": -0.027865516446468064,
+            "RMSE": -0.018464657882200086,
+            "MAPE": -0.021169195913728345,
+            "MAPE_ge_300000": 0.0019196444676072844,
+            "MAPE_ge_1000000": -0.010474303057406154
+          },
+          "all_five_improved": false,
+          "windows": [
+            {
+              "origin": 861,
+              "gains_pct": {
+                "MAE": 0.020854538481407392,
+                "RMSE": -0.0030465122508926967,
+                "MAPE": 0.13036174531539935,
+                "MAPE_ge_300000": 0.02371433986428917,
+                "MAPE_ge_1000000": 0.018581826902619447
+              },
+              "improved_count": 4
+            },
+            {
+              "origin": 1150,
+              "gains_pct": {
+                "MAE": -0.08266546977968581,
+                "RMSE": -0.048027762818114716,
+                "MAPE": -0.10690218744502378,
+                "MAPE_ge_300000": -0.0543934516922473,
+                "MAPE_ge_1000000": -0.010181602342163032
+              },
+              "improved_count": 0
+            },
+            {
+              "origin": 1439,
+              "gains_pct": {
+                "MAE": -0.02179791787437768,
+                "RMSE": -0.0085161745518203,
+                "MAPE": -0.08979564156756936,
+                "MAPE_ge_300000": 0.035302498544997896,
+                "MAPE_ge_1000000": -0.03802054118859921
+              },
+              "improved_count": 1
+            }
+          ]
+        },
+        "previous_learned_MAPE": {
+          "gains_pct": {
+            "MAE": 0.03757372676651549,
+            "RMSE": 0.10279867719545921,
+            "MAPE": -0.9699544526707626,
+            "MAPE_ge_300000": -0.17675378783976736,
+            "MAPE_ge_1000000": 0.010092679902429236
+          },
+          "all_five_improved": false
+        }
+      },
+      "dual_absolute_winning_windows_vs_lora": 0,
+      "comprehensive_research_gate_passed": false
+    },
+    {
+      "variant": "adapted_external",
+      "metrics": {
+        "MAE": 416975.98107323423,
+        "RMSE": 845052.0597446365,
+        "MAPE": 32.625918597437206,
+        "MAPE_ge_300000": 29.7921894234351,
+        "MAPE_ge_1000000": 26.303118062056306
+      },
+      "comparisons": {
+        "control_replay": {
+          "gains_pct": {
+            "MAE": 0.015441403081983829,
+            "RMSE": -0.009147248793883733,
+            "MAPE": 0.16310586512072733,
+            "MAPE_ge_300000": 0.07832115988802846,
+            "MAPE_ge_1000000": -0.007489878183597476
+          },
+          "all_five_improved": false,
+          "windows": [
+            {
+              "origin": 861,
+              "gains_pct": {
+                "MAE": 0.02836618802936064,
+                "RMSE": -0.0068141210172401045,
+                "MAPE": 0.16894160793294866,
+                "MAPE_ge_300000": 0.04778345024104569,
+                "MAPE_ge_1000000": 0.009719223810367161
+              },
+              "improved_count": 4
+            },
+            {
+              "origin": 1150,
+              "gains_pct": {
+                "MAE": 0.01618586729786875,
+                "RMSE": -0.03259013934853172,
+                "MAPE": 0.22904254864152263,
+                "MAPE_ge_300000": 0.15993087649972537,
+                "MAPE_ge_1000000": 0.018134289107862855
+              },
+              "improved_count": 4
+            },
+            {
+              "origin": 1439,
+              "gains_pct": {
+                "MAE": 0.002669783073117049,
+                "RMSE": 0.0052757859674734675,
+                "MAPE": 0.09051848305280386,
+                "MAPE_ge_300000": 0.028733384267731754,
+                "MAPE_ge_1000000": -0.04748962092750997
+              },
+              "improved_count": 4
+            }
+          ]
+        },
+        "previous_lora": {
+          "gains_pct": {
+            "MAE": -0.02438082774394168,
+            "RMSE": -0.02052912243346583,
+            "MAPE": -0.005375984946587309,
+            "MAPE_ge_300000": 0.018331700161544617,
+            "MAPE_ge_1000000": 0.00485506867128338
+          },
+          "all_five_improved": false,
+          "windows": [
+            {
+              "origin": 861,
+              "gains_pct": {
+                "MAE": 0.02836618802936064,
+                "RMSE": -0.0068141210172401045,
+                "MAPE": 0.16894160793294866,
+                "MAPE_ge_300000": 0.04778345024104569,
+                "MAPE_ge_1000000": 0.009719223810367161
+              },
+              "improved_count": 4
+            },
+            {
+              "origin": 1150,
+              "gains_pct": {
+                "MAE": -0.07545127325738754,
+                "RMSE": -0.04665027662946741,
+                "MAPE": -0.08708233855294623,
+                "MAPE_ge_300000": -0.025971547617653634,
+                "MAPE_ge_1000000": 0.05031380011808473
+              },
+              "improved_count": 1
+            },
+            {
+              "origin": 1439,
+              "gains_pct": {
+                "MAE": -0.02558544486916947,
+                "RMSE": -0.011800085402202676,
+                "MAPE": -0.1013961324253021,
+                "MAPE_ge_300000": 0.032169465855558244,
+                "MAPE_ge_1000000": -0.0420251006722383
+              },
+              "improved_count": 1
+            }
+          ]
+        },
+        "previous_learned_MAPE": {
+          "gains_pct": {
+            "MAE": 0.04105613575038358,
+            "RMSE": 0.10073671562057518,
+            "MAPE": -0.9540114297603708,
+            "MAPE_ge_300000": -0.16031240759968313,
+            "MAPE_ge_1000000": 0.025418899172036102
+          },
+          "all_five_improved": false
+        }
+      },
+      "dual_absolute_winning_windows_vs_lora": 0,
+      "comprehensive_research_gate_passed": false
+    }
+  ],
+  "control_replay_max_absolute_error": {
+    "861": 0.0,
+    "1150": 0.0,
+    "1439": 0.0,
+    "1728": 0.0
+  },
+  "primary_origins": [
+    861,
+    1150,
+    1439
+  ],
+  "weekdays_only": true,
+  "history_previously_explored": true,
+  "independent_hidden_test": false,
+  "official_score_available": false,
+  "automatic_submission": false,
+  "comprehensive_gate_passed_variants": [],
+  "recommendation": "Retain previous balanced model; neither full-chain refit passed the comprehensive gate.",
+  "external_expert_increment_pct_vs_adapted_core": {
+    "MAE": 0.003483717946528575,
+    "RMSE": -0.0020640834253349283,
+    "MAPE": 0.01578986837897922,
+    "MAPE_ge_300000": 0.016412370753104977,
+    "MAPE_ge_1000000": 0.015327766251993502
+  }
+}

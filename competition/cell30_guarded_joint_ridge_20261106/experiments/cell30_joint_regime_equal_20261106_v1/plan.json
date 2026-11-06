@@ -1,0 +1,24 @@
+{
+  "source_sha256": "a1e9731b92fd3495b7531a060fe7487aa809c8d73c758a44906979ddad152a12",
+  "variants": [
+    "joint_cells",
+    "joint_with_total"
+  ],
+  "primary": [
+    861,
+    1150,
+    1439
+  ],
+  "weights": [
+    0.5,
+    0.5
+  ],
+  "expert_a": "Cross-cell Chronos 300-step two-seed mean median, 5% blend into causal learned full_mae04",
+  "expert_b": "flow_clock_primary_mean: nonnegative regime meta weights fitted on completed past primary forecasts only",
+  "model_selection": "Equal weights, not optimized; pair selected after inspecting previous historical experiments. These windows are DEVELOPMENT data, not an independent holdout.",
+  "promotion": "All five pooled metrics improve vs previous LoRA AND original R83; at least2 primary windows improve MAE and RMSE together versus LoRA",
+  "official_score_available": false,
+  "post_selection_development": true,
+  "independent_hidden_test": false,
+  "automatic_submission": false
+}

@@ -1,0 +1,74 @@
+{
+  "source_sha256": "2281ec9512e8dd888e066b95b0389077ad7c257b6dcb564e57d5b55eab838104",
+  "reference": "joint300_meta_flow_clock_mean",
+  "methods": [
+    "raw_risk",
+    "log_joint",
+    "raw_long"
+  ],
+  "steps": [
+    100,
+    300
+  ],
+  "direct": [
+    "median_delta",
+    "mean_delta",
+    "bounded_blend",
+    "pipeline_replace"
+  ],
+  "meta": {
+    "flow_anchor_mean": {
+      "partition": "flow",
+      "prior": "anchor",
+      "loss": "mean"
+    },
+    "flow_anchor_minimax": {
+      "partition": "flow",
+      "prior": "anchor",
+      "loss": "minimax"
+    },
+    "flow_uniform_mean": {
+      "partition": "flow",
+      "prior": "uniform",
+      "loss": "mean"
+    },
+    "flow_uniform_minimax": {
+      "partition": "flow",
+      "prior": "uniform",
+      "loss": "minimax"
+    },
+    "flow_clock_anchor_mean": {
+      "partition": "flow_clock",
+      "prior": "anchor",
+      "loss": "mean"
+    },
+    "flow_clock_anchor_minimax": {
+      "partition": "flow_clock",
+      "prior": "anchor",
+      "loss": "minimax"
+    },
+    "flow_clock_uniform_mean": {
+      "partition": "flow_clock",
+      "prior": "uniform",
+      "loss": "mean"
+    },
+    "flow_clock_uniform_minimax": {
+      "partition": "flow_clock",
+      "prior": "uniform",
+      "loss": "minimax"
+    }
+  },
+  "median_delta": "Reference +0.25*clip(new median - matching reference median,+/-0.2*reference)",
+  "mean_delta": "Reference +0.1*clip(new quantile integral - matching reference integral,+/-0.5*reference)",
+  "bounded_blend": "Reference +0.1*clip(new median-reference,+/-0.5*reference)",
+  "innovation_references": "Raw methods compare against previous joint300; log method compares against frozen native joint log forecast. All physical output units.",
+  "pipeline_replace": "New quantiles replace only old joint quantiles throughout the published guard/tail/meta recipe; old learned coefficients fixed",
+  "expert_bank": "6 teachers: median/mean innovations of3 model methods, all100 or all300-step bank. Predicted-flow/time partitions, nonnegative coefficients; per-partition teacher sums<=1 => net output remains within5% of reference.",
+  "meta_fit": "Completed past blocks only, inverse timestamp multiplicity and2day recency; five weighted normalized risks constrained<=1+1e-7; reg1e-4",
+  "priors": "Anchor prior shrinks weights toward0; uniform prior toward1/6 per teacher, preserving an untuned ensemble when completed teacher deltas are all0 at cold prefixes",
+  "practical_target": "Five pooled improvements>=0.1%, MAE/RMSE together improve in>=2/3 primary windows",
+  "selection": "Historical development data only; report ordinary five-positive and practical targets separately; no independent significance claim",
+  "history_previously_explored": true,
+  "independent_hidden_test": false,
+  "automatic_submission": false
+}

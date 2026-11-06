@@ -1,0 +1,38 @@
+{
+  "source_sha256": "2f8a0d0def2e0a4a1133df66f27f300d5d170aa5df135e3663cde64c4111e463",
+  "specs": {
+    "all_warm_mean": {
+      "schedule": "all_warm",
+      "loss": "mean"
+    },
+    "all_warm_minimax": {
+      "schedule": "all_warm",
+      "loss": "minimax"
+    },
+    "primary_mean": {
+      "schedule": "primary",
+      "loss": "mean"
+    },
+    "primary_minimax": {
+      "schedule": "primary",
+      "loss": "minimax"
+    }
+  },
+  "primary": [
+    861,
+    1150,
+    1439
+  ],
+  "experts": [
+    "learned full_mae04",
+    "all-cell temporal full_shared_minimax",
+    "Ridge short bridge tau6"
+  ],
+  "fit": "Nonnegative [0,1] expert correction weights; all five training risks <=anchor; mean or minimax objective; reg1e-5; fully matured past forecasts only",
+  "all_warm": "Origins625 and later, all completed blocks; inverse-multiplicity and 2-day recency weights",
+  "primary_schedule": "Only completed disjoint primary origins; cold-start anchor",
+  "selection": "No retrospective switching; report all four fixed training recipes",
+  "history_previously_explored": true,
+  "independent_hidden_test": false,
+  "automatic_submission": false
+}

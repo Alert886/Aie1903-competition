@@ -1,0 +1,40 @@
+{
+  "source_sha256": "b0dd6ea4b7c28f2fd3ed1e197c41c835f6af1204ea7c11e0f360d1d746fabfb1",
+  "methods": [
+    "joint",
+    "joint_peak"
+  ],
+  "origins": [
+    625,
+    861,
+    1150,
+    1439,
+    1728
+  ],
+  "primary": [
+    861,
+    1150,
+    1439
+  ],
+  "seeds": [
+    42,
+    1903
+  ],
+  "checkpoints": [
+    100,
+    300
+  ],
+  "initialization": "Pinned frozen Chronos-2, fresh LoRA for every origin/method/seed",
+  "training": "One 30-target task with two clock covariates, 32 variates/group; all target rows share same group id; batch32, context576,min_past144,lr1e-5,300steps,bf16,tf32False",
+  "peak_method": "25% of task sampling probability assigned to up to4 high observed-energy completed289-row windows separated>=72 rows; 75% uniform full-prefix slicing. No observations at/after origin.",
+  "peak_selection": "Top5% squared raw observed traffic energy within each completed window, computed from the current observed prefix only",
+  "inference": "Same 30-target+2-clock group (32 total series), no duplicated per-cell clock covariates; all21 native quantiles01..99 retained",
+  "controls": "Published old independent-adapter joint dataframe inference and new native32 inference from same old adapters; isolate inference structure and retraining",
+  "parameter_budget": "Same300 optimizer steps/batch32 for joint versus joint_peak; old independent training batch24 differs in target count, not an equal-compute causal ablation",
+  "reference": "Published guarded joint_cells_temporal_minimax development candidate",
+  "gate": "All five pooled metrics improve against published candidate; MAE/RMSE together improve in >=2/3 primary windows",
+  "history_previously_explored": true,
+  "independent_hidden_test": false,
+  "official_score_available": false,
+  "automatic_submission": false
+}

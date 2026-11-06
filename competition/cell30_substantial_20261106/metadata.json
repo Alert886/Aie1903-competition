@@ -1,0 +1,34 @@
+{
+  "selected_model": "amplitude10_flow_minimax",
+  "primary": [
+    861,
+    1150,
+    1439
+  ],
+  "origins": [
+    336,
+    625,
+    861,
+    1150,
+    1439,
+    1728
+  ],
+  "reference": "joint300_meta_flow_clock_mean",
+  "reference_release": "cell30-joint-peak-upgrade-20261106",
+  "reference_archive_sha256": "65e95ca93f874182ba9df5333e2a73443270b5a4076b198ce90af2a4244a956b",
+  "trained_jobs": 40,
+  "retained_checkpoints": 80,
+  "selected_step": 300,
+  "teacher_methods": [
+    "raw_risk",
+    "log_joint",
+    "raw_long",
+    "raw_risk_absolute"
+  ],
+  "base_model": "amazon/chronos-2",
+  "base_revision": "29ec3766d36d6f73f0696f85560a422f50e8498c",
+  "base_weight_sha256": "ddcda3c7508bf2528087723e98a20707cc04b7f370ae275a9fd88078ddba4f42",
+  "limitations": "Fixed-origin cached upstream anchor and21-quantile replay. New-date inference requires upstream reference generation, LoRA inference and causal meta refitting; base pretrained weights are not duplicated. Original six days have been repeatedly explored; no independent validation or statistical significance claim.",
+  "automatic_submission": false,
+  "practical_target_passed": false
+}
