@@ -1,3 +1,19 @@
+## XMTech Cell 30 官网实测记录（2026-11-06）
+
+`CELL30_FROZEN_OVERALL_RESEARCH.csv` 于 2026-11-06 20:24:15（Asia/Shanghai）完成官网评分。以下五项来自同一份提交，评分版本为 `aie1903-pdf-1`。
+
+| 指标 | 本次官网成绩 | 相对上一份已评分均衡文件 |
+|---|---:|---:|
+| MAE | 422788.8227 | 上升 0.624% |
+| RMSE | 865397.0187 | 上升 0.930% |
+| MAPE | 34.8691 | 下降 2.803% |
+| Masked MAPE ≥30万 | 30.4317 | 下降 1.473% |
+| Masked MAPE ≥100万 | 25.5266 | 下降 0.383% |
+
+相对 `CELL30_SUBSTANTIAL_RESEARCH.csv`，五项相对误差等权平均下降 **0.621%**。这是 XMTech 的单文件比较口径。评分后的榜单截图中，这份提交取得 MAPE 和 Masked MAPE ≥30万两项第一。该文件作为后续实验的实测比较基准，最终提交待定。
+
+[CSV 与复现包](https://github.com/Alert886/Aie1903-competition/releases/tag/cell30-frozen-overall-20261106)
+
 ## Cell 30 Round 83：周日 8h/16h 方案未来函数严格审计 + Cell 30 周日 16 小时四倍加权优化，较 R81 再获双基准 5/5 全胜（外层 `-1.60%`、全五窗 `-2.14%`）（2026-11-05）
 
 - **未来函数（Future Leakage）严格数学审计**：
