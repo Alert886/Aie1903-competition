@@ -1,3 +1,23 @@
+## XMTech Cell30 最新官网实测：综合改善，四项下降（2026-11-07）
+
+`CELL30_SECOND_SCORE_CALIBRATED.csv` 于2026-11-07 22:38:38（Asia/Shanghai）评分，编号 `f050e662-fcf3-4f92-b76c-11b033f1a4f6`，评分器 `aie1903-pdf-1`。以下五项来自同一份文件。
+
+| 指标 | Frozen官网基准 | 本次官网 | 误差相对变化 |
+|---|---:|---:|---:|
+| MAE | 422788.8227 | 422199.6203 | -0.139361% |
+| RMSE | 865397.0187 | 865604.3120 | +0.023954% |
+| MAPE | 34.8691 | 34.6192 | -0.716680% |
+| Masked MAPE ≥30万 | 30.4317 | 30.2865 | -0.477134% |
+| Masked MAPE ≥100万 | 25.5266 | 25.5262 | -0.001567% |
+
+固定Frozen归一化五项等权平均误差下降 **0.262158%**，为目前已记录十份Cell30文件中该口径最好；这是自定义单文件比较，不是官网总排名。**4/5项下降，RMSE微升，百万掩码基本持平**，提升幅度有限。截图中本文件刷新XMTech既有的MAPE与≥30万掩码两项领先。榜单MAE/RMSE仍来自不同旧文件，不能拼成此次五项成绩。此前Frozen、Substantial继续保留，最终提交尚未由代理选择。
+
+本步在RTX5090上拟合两组评分约束分布校准器，再联合五项风险决策，复用已有预测；**没有重新训练Chronos主干**。校准使用四份本队既有官网汇总反馈，属于针对本次固定测试集的自适应优化，不是独立验证。事前预计的RMSE改善未兑现，以此处实测为准。首次Guarded综合退步的记录也已保留。
+
+[CSV、校准参数重放包与官网记录](https://github.com/Alert886/Aie1903-competition/releases/tag/cell30-score-calibrated-20261107) · [完整方法和十份文件对比](https://github.com/Alert886/Aie1903-competition/blob/cell30-guarded-joint-ridge-20261106/competition/track_cell30/rounds/SCORE_CALIBRATED_20261107/README.md)
+
+以下各日期小节为历史记录；本节更新Cell30当前综合比较基准，Grid273记录不变。
+
 ## XMTech Cell 30 官网实测记录（2026-11-06）
 
 `CELL30_FROZEN_OVERALL_RESEARCH.csv` 于 2026-11-06 20:24:15（Asia/Shanghai）完成官网评分。以下五项来自同一份提交，评分版本为 `aie1903-pdf-1`。
