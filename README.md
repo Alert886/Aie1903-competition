@@ -14,23 +14,23 @@
 
 [CSV 与复现包](https://github.com/Alert886/Aie1903-competition/releases/tag/cell30-frozen-overall-20261106)
 
-## XMTech Grid 273 官网实测记录（2026-11-06）
+## XMTech Grid 273 官网实测记录（2026-11-07）
 
-`grid273_R70_GPU_GUARDED.csv` 于 2026-11-06 22:33:27（Asia/Shanghai）完成官网评分，提交编号为 `e2052125-25b6-41dc-8c3d-5c5bea30dc8d`，评分版本为 `aie1903-pdf-1`。该文件以 **553327.6034** 取得截图中的 Grid 273 RMSE 第一。
+`grid273_R70_GPU_BALANCED_V2.csv` 于 2026-11-07 14:51:38（Asia/Shanghai）完成官网评分，提交编号为 `4cca1581-6acf-4bf4-b0d5-c8a6c2d5b417`，评分版本为 `aie1903-pdf-1`。V2 相对上一份 R70 GPU 文件的五项等权平均相对误差下降 **3.529%**。
 
-| 指标 | R70 官网 | R75 官网 | R84 官网 | R70 GPU 官网 | R70 GPU 相对 R70 |
-|---|---:|---:|---:|---:|---:|
-| MAE | 127380.5978 | 130094.4316 | 128347.6049 | 127890.4981 | 上升 0.400% |
-| RMSE | 556363.2156 | 564964.3570 | 557454.8264 | 553327.6034 | 下降 0.546% |
-| MAPE | 580.2534 | 523.9867 | 386.3733 | 512.4291 | 下降 11.689% |
-| Masked MAPE ≥1万 | 49.1858 | 47.5835 | 47.8946 | 49.4130 | 上升 0.462% |
-| Masked MAPE ≥10万 | 41.3050 | 40.5929 | 41.2961 | 41.5171 | 上升 0.513% |
+| 指标 | R70 官网 | R75 官网 | R84 官网 | R70 GPU 官网 | GPU V2 官网 | V2 相对 R70 GPU |
+|---|---:|---:|---:|---:|---:|---:|
+| MAE | 127380.5978 | 130094.4316 | 128347.6049 | 127890.4981 | 128010.7275 | 上升 0.094% |
+| RMSE | 556363.2156 | 564964.3570 | 557454.8264 | 553327.6034 | 553668.2255 | 上升 0.062% |
+| MAPE | 580.2534 | 523.9867 | 386.3733 | 512.4291 | 422.4267 | 下降 17.564% |
+| Masked MAPE ≥1万 | 49.1858 | 47.5835 | 47.8946 | 49.4130 | 49.3337 | 下降 0.160% |
+| Masked MAPE ≥10万 | 41.3050 | 40.5929 | 41.2961 | 41.5171 | 41.4845 | 下降 0.079% |
 
-以 R70 各项为分母，R70 GPU、R75 和 R84 的五项等权平均相对误差分别下降 **2.172%**、**2.200%** 和 **7.021%**。这四份已评分文件中，R84 的等权综合误差最低。此次榜单截图中，XMTech 的 MAE 第一来自 R70，RMSE 第一来自 R70 GPU，两项掩码 MAPE 第一来自 R75。
+以 R70 各项为共同分母，R70 GPU、GPU V2、R75 和 R84 的五项等权平均相对误差分别下降 **2.172%**、**5.291%**、**2.200%** 和 **7.021%**。这五份已评分文件中，R84 的等权综合误差最低。2026-11-07 的榜单截图中，XMTech 的 MAE 第一来自 R70，RMSE 第一来自 R70 GPU，两项掩码 MAPE 第一来自 R75。V2 比上一份 GPU 文件改善三项相对误差，MAE 和 RMSE 略有上升。
 
-R84 的文件 `grid273_R84_R70_ANCHORED_EIGHT_PHASE_HYBRID.csv` 于 2026-11-05 00:26:17 评分，五项成绩来自 XMTech 提交截图，原 CSV 待归档。
+R70 GPU 文件 `grid273_R70_GPU_GUARDED.csv` 于 2026-11-06 22:33:27 评分，提交编号为 `e2052125-25b6-41dc-8c3d-5c5bea30dc8d`。R84 文件 `grid273_R84_R70_ANCHORED_EIGHT_PHASE_HYBRID.csv` 于 2026-11-05 00:26:17 评分，原 CSV 待归档。以上官网成绩由 XMTech 提交截图确认。
 
-[R70 和 R75 官网成绩来源](competition/track_grid273/rounds/R76_round76_grid273_four_zone_synthesis_20261104/plan.json) · [R70 GPU CSV 和训练归档](https://github.com/Alert886/Aie1903-competition/releases/tag/grid273-r70-gpu-guarded-20261106)
+[R70 和 R75 官网成绩来源](competition/track_grid273/rounds/R76_round76_grid273_four_zone_synthesis_20261104/plan.json) · [R70 GPU 训练归档](https://github.com/Alert886/Aie1903-competition/releases/tag/grid273-r70-gpu-guarded-20261106) · [GPU V2 训练归档](https://github.com/Alert886/Aie1903-competition/releases/tag/grid273-balanced-v2-20261107)
 
 ## Cell 30 Round 83：周日 8h/16h 方案未来函数严格审计 + Cell 30 周日 16 小时四倍加权优化，较 R81 再获双基准 5/5 全胜（外层 `-1.60%`、全五窗 `-2.14%`）（2026-11-05）
 
