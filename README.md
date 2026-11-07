@@ -291,3 +291,12 @@ RTX 5090 上已完成 Chronos-2 的联合/逐网格、原始/log1p 共 16 次训
 去掉微调的对照仍改善 1.3662%，LoRA 额外贡献约 0.1081 个百分点，主要来自绝对误差和掩码指标。已从保存适配器逐位复现 1439/1728 预测，核对未来标签隔离与 CSV 格式。
 
 [研究代码](https://github.com/Alert886/Aie1903-competition/tree/grid273-r70-gpu-guarded-20261106/competition/track_grid273/rounds/R70_chronos_lora_v3_20261107)（研究分支/PR #3）；[CSV、权重、日志和复验报告](https://github.com/Alert886/Aie1903-competition/releases/tag/grid273-chronos-lora-v3-20261107)。当前 main 的官网成绩表维持已确认分数，V3 暂列研究候选。
+
+
+### Grid 273 Tiny/Peak V4 研究记录（2026-11-07，官网未测）
+
+RTX 5090 上完成 40 次新增专家训练、保存 80 份检查点，比较极小流量识别、多指标预测头、24 小时历史曲线卷积编码与层级峰值校准。最终采用前两类模型的融合。
+
+已探索的 1439 历史窗口中，相对 V3，MAPE 下降 5.0710%、≥10万掩码误差下降 0.1421%，MAE、RMSE、≥1万掩码误差分别上升 0.1320%、0.0886%、0.2025%；五项平均相对误差下降 0.9580%。本轮未获得五项同时显著下降。相对 V2 的平均改善为 2.3639%，包含此前 V3 的贡献。窗口已反复用于研究，官网尚未评分。
+
+已从 1439/1728 保存权重逐位重放预测与类别概率，核对未来标签隔离及 CSV 格式。[研究代码](https://github.com/Alert886/Aie1903-competition/tree/grid273-r70-gpu-guarded-20261106/competition/track_grid273/rounds/R70_tiny_peak_v4_20261107)；[CSV、权重和完整对照](https://github.com/Alert886/Aie1903-competition/releases/tag/grid273-tiny-peak-v4-20261107)。官网成绩表继续仅列已确认分数。
