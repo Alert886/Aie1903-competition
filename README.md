@@ -35,9 +35,19 @@
 
 V5 于2026-11-07 19:02:19（Asia/Shanghai）评分，编号 `af05330a-abb7-4fbe-a41d-fd13c83de965`，版本 `aie1903-pdf-1`。相对 V2：MAE上升0.616%、RMSE上升1.640%、MAPE下降48.147%、≥1万掩码上升0.416%、≥10万掩码下降0.641%；五项等权相对误差平均下降9.223%。
 
-R8 的原始CSV、代码和含69份检查点的归档已从原 Release 恢复并核对GitHub SHA256。其历史起点为576/720/864/1008/1152/1439，不能直接当作V5的861/1150缓存使用。当前仅完成恢复与检查，尚未宣称新融合有效。Cell30记录单独保存，不与Grid273混算。
+R8 的原始CSV、代码和含69份检查点的归档已从原 Release 恢复并核对GitHub SHA256。其历史起点为576/720/864/1008/1152/1439，不能直接当作V5的861/1150缓存使用。历史记录补全时仅完成恢复与检查；后续对齐训练和融合候选见下节。Cell30记录单独保存，不与Grid273混算。
 
 [完整逐文件成绩记录](https://github.com/Alert886/Aie1903-competition/blob/grid273-r70-gpu-guarded-20261106/competition/track_grid273/rounds/R70_coverage_v5_20261107/competition_official_history_20261107.json) · [R8原始模型归档](https://github.com/Alert886/Aie1903-competition/releases/tag/round08-mape-20261102) · [V5官网结果与训练归档](https://github.com/Alert886/Aie1903-competition/releases/tag/grid273-coverage-v5-20261107)
+
+## Grid 273 R8 × V5 融合 V6 候选（2026-11-07，尚未官网评分）
+
+目标是本次竞赛网站测试集上的单文件综合表现。V5仍是已记录十份文件中固定R70归一化均值最低的实测文件；V6新增6次RTX5090历史前缀训练，与R8/V5精确对齐后融合，正式模型权重复用已有训练结果。
+
+V6在861/1150/1439历史筛选窗口中，相对V5的MAPE分别降低17.572%、23.417%、17.396%；固定R70综合误差分别降低0.708%、1.103%、3.305%。部分其他指标退步，未实现五项同时降低，**尚无V6官网成绩**。正式预测平均绝对改变量909.6618、均方根改变量6553.0141；在原V5文件身份及测试集/评分器不变的条件下，MAE/RMSE最坏上升约0.706%/1.164%，不是成绩预测。
+
+独立重建与CSV检查通过，研究代码、权重、选择记录和审计已归档。主候选`grid273_R8_V5_FUSION_V6.csv`；未操作官网上传或最终提交。
+
+[V6候选与研究归档](https://github.com/Alert886/Aie1903-competition/releases/tag/grid273-r8-v5-fusion-v6-20261107) · [完整实验说明](https://github.com/Alert886/Aie1903-competition/blob/grid273-r70-gpu-guarded-20261106/competition/track_grid273/rounds/R8_V5_fusion_v6_20261107/README.md)
 
 ## Cell 30 Round 83：周日 8h/16h 方案未来函数严格审计 + Cell 30 周日 16 小时四倍加权优化，较 R81 再获双基准 5/5 全胜（外层 `-1.60%`、全五窗 `-2.14%`）（2026-11-05）
 
