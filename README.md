@@ -282,3 +282,12 @@ python competition/legacy_round24_audit_20261023/predict_frozen.py --output repr
 
 
 
+
+
+### Grid 273 LoRA V3 研究记录（2026-11-07，官网未测）
+
+RTX 5090 上已完成 Chronos-2 的联合/逐网格、原始/log1p 共 16 次训练，保存 32 份 LoRA 检查点。以 GPU V2 为统一参考，已探索的 1439 历史窗口中，MAE、RMSE、MAPE、Masked MAPE ≥1万、≥10万分别下降 0.1619%、0.1211%、6.7419%、0.1155%、0.2307%；五项平均相对误差下降 1.4742%。窗口已有研究暴露，属于回顾性结果，官网尚未评分。
+
+去掉微调的对照仍改善 1.3662%，LoRA 额外贡献约 0.1081 个百分点，主要来自绝对误差和掩码指标。已从保存适配器逐位复现 1439/1728 预测，核对未来标签隔离与 CSV 格式。
+
+[研究代码](https://github.com/Alert886/Aie1903-competition/tree/grid273-r70-gpu-guarded-20261106/competition/track_grid273/rounds/R70_chronos_lora_v3_20261107)（研究分支/PR #3）；[CSV、权重、日志和复验报告](https://github.com/Alert886/Aie1903-competition/releases/tag/grid273-chronos-lora-v3-20261107)。当前 main 的官网成绩表维持已确认分数，V3 暂列研究候选。
