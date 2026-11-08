@@ -1,3 +1,23 @@
+## XMTech Cell30 本日收尾：第二份五项实测下降（2026-11-08）
+
+`CELL30_20261108_SECOND_GUARDED.csv` 于23:40:03（Asia/Shanghai）评分，编号 `e10641af-83c7-4960-bd90-3853de71887c`，版本 `aie1903-pdf-1`。
+
+| 指标 | 当天第一份V2 | 第二份官网 | 误差相对变化 |
+|---|---:|---:|---:|
+| MAE | 420797.3245 | 419470.4158 | -0.315332% |
+| RMSE | 865927.8003 | 863985.5115 | -0.224301% |
+| MAPE | 33.3553 | 33.3211 | -0.102532% |
+| Masked ≥30万 | 30.0634 | 29.9891 | -0.247144% |
+| Masked ≥100万 | 25.5825 | 25.5537 | -0.112577% |
+
+相对第一份V2五项全部下降，归一化等权平均误差降低 **0.200377%**。相对11月7日ScoreCalibrated综合下降 **1.091463%**，百万掩码仍略差；不能跨基准称五项全胜，也不是官网综合排名。
+
+RMSE事前核算区间863985.511219～863985.512027，实测863985.5115吻合。最终为九份已评分CSV的仿射融合；反馈后新增的8次深度训练、24次GPU树模型训练未通过采用门槛，未被计作这份文件的提分来源。最终提交未由代理选择。用户确认Grid273 V6未提交，接下来转向Grid273，以R70为基准继续研究。
+
+[官网记录、CSV与精简重放包](https://github.com/Alert886/Aie1903-competition/releases/tag/cell30-second-guarded-official-20261108) · [方法及真实训练审计](https://github.com/Alert886/Aie1903-competition/blob/cell30-guarded-joint-ridge-20261106/competition/track_cell30/rounds/SECOND_GUARDED_OFFICIAL_20261108/README.md)
+
+以下小节为历史记录。
+
 ## XMTech Cell30 最新官网实测：RELATIVE V2（2026-11-08）
 
 `CELL30_20261108_RELATIVE_V2.csv` 于2026-11-08 23:02:03（Asia/Shanghai）评分，编号 `5328fb14-aa40-4948-9274-8bfa2eaa2caa`，版本 `aie1903-pdf-1`。以下五项来自同一份文件。
