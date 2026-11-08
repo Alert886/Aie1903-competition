@@ -1,3 +1,15 @@
+## XMTech Grid273训练预算对照：V12待官网验证（2026-11-09）
+
+本轮实际新增40次CUDA树模型训练及3次R8 LSTM训练（9个检查点）。树模型融合未通过采用门槛；R8补训统一历史861窗口的训练预算，正式预测仍使用原有1500步权重，V12由重新选择融合系数产生。
+
+V12相对V5在三个历史窗口的MAPE下降5.72%–16.27%，固定R70归一化五项均值下降0.44%–0.88%；MAE/RMSE约上升0.06%–0.14%，≥1万掩码约上升0.96%–1.17%。这些窗口被反复用于调参与筛选，不是独立测试。V12比V6的历史MAPE收益更小、掩码代价较小，是保守备选；**V12及V6均未提交官网，未宣称官网提升。**
+
+独立CPU重放与因果边界检查通过。评分分布路线的旧计算错误与修正后压力测试失败均保留，未将失败候选列作提升。
+
+[候选CSV、真实训练审计、完整研究归档](https://github.com/Alert886/Aie1903-competition/releases/tag/grid273-r8-budget-control-20261109) · [详细报告](https://github.com/Alert886/Aie1903-competition/blob/grid273-r70-gpu-guarded-20261106/competition/track_grid273/rounds/R8_BUDGET_CONTROL_20261109/README.md)
+
+以下为历史记录。
+
 ## XMTech Cell30 本日收尾：第二份五项实测下降（2026-11-08）
 
 `CELL30_20261108_SECOND_GUARDED.csv` 于23:40:03（Asia/Shanghai）评分，编号 `e10641af-83c7-4960-bd90-3853de71887c`，版本 `aie1903-pdf-1`。
