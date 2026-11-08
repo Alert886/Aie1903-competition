@@ -1,0 +1,115 @@
+{
+  "development": [
+    861,
+    1150
+  ],
+  "safety_window": 1439,
+  "safety_window_previously_explored": true,
+  "objective": "mean of metrics divided by the fixed official R70 metrics",
+  "r70_official_scales": [
+    127380.5978,
+    556363.2156,
+    580.2534,
+    49.1858,
+    41.305
+  ],
+  "known_v5_official_metrics": [
+    128799.8793,
+    562749.5159,
+    219.0422,
+    49.5387,
+    41.2184
+  ],
+  "profiles": {
+    "strict_half": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.001,
+        0.001,
+        0.003,
+        0.002,
+        0.002
+      ],
+      0.005
+    ],
+    "balanced_half": [
+      [
+        0.002,
+        0.002,
+        0.0,
+        0.004,
+        0.004
+      ],
+      [
+        0.004,
+        0.004,
+        0.005,
+        0.008,
+        0.008
+      ],
+      0.005
+    ],
+    "overall_one": [
+      [
+        0.01,
+        0.01,
+        0.0,
+        0.01,
+        0.01
+      ],
+      [
+        0.015,
+        0.015,
+        0.005,
+        0.015,
+        0.015
+      ],
+      0.01
+    ],
+    "overall_two": [
+      [
+        0.02,
+        0.02,
+        0.0,
+        0.02,
+        0.02
+      ],
+      [
+        0.025,
+        0.025,
+        0.005,
+        0.025,
+        0.025
+      ],
+      0.02
+    ],
+    "overall_five": [
+      [
+        0.02,
+        0.02,
+        0.0,
+        0.02,
+        0.02
+      ],
+      [
+        0.025,
+        0.025,
+        0.005,
+        0.025,
+        0.025
+      ],
+      0.05
+    ]
+  },
+  "damping": 0.8,
+  "source_sha256": "638a7a41508d911bd78b4515395ca56ad5d3150888fbcc561670734dd4fac4ca",
+  "r8_audit_sha256": "740c2c016b9a084fb49ea0764f648819a2c1bb7c193cda12d2eead62556a8b7a",
+  "formal_prediction_use": "Only known predictions and prior aggregate scores constrain changes; no hidden target values.",
+  "bound_conditions": "V5 file identity, unchanged target set and the same pooled MAE/RMSE scorer are required. Masked metrics have no such formal guarantee."
+}
