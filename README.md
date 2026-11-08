@@ -1,3 +1,23 @@
+## XMTech Cell30 最新官网实测：RELATIVE V2（2026-11-08）
+
+`CELL30_20261108_RELATIVE_V2.csv` 于2026-11-08 23:02:03（Asia/Shanghai）评分，编号 `5328fb14-aa40-4948-9274-8bfa2eaa2caa`，版本 `aie1903-pdf-1`。以下五项来自同一份文件。
+
+| 指标 | 昨晚ScoreCalibrated官网 | 本次官网 | 误差相对变化 |
+|---|---:|---:|---:|
+| MAE | 422199.6203 | 420797.3245 | -0.332140% |
+| RMSE | 865604.3120 | 865927.8003 | +0.037371% |
+| MAPE | 34.6192 | 33.3553 | -3.650864% |
+| Masked MAPE ≥30万 | 30.2865 | 30.0634 | -0.736632% |
+| Masked MAPE ≥100万 | 25.5262 | 25.5825 | +0.220558% |
+
+五项归一化等权平均误差相对昨晚文件下降 **0.892341%**，相对固定Frozen基准下降 **1.148470%**；这是自定义单文件比较，不是官网总排名。**三项下降，RMSE和百万掩码上升**。MAPE仍高于此前截图中对方的32.0365，未宣称反超或新增冠军，最终提交待定。
+
+生成此文件时使用已有预测，完成12次GPU分布参数拟合与67组配置搜索，没有重新训练Chronos主干。七模型事前估计的RMSE与百万掩码改善未兑现，真实成绩以本节为准。收到本次反馈后启动的新增训练不能计作此文件来源。未评分候选与历史实测分开保存。
+
+[CSV、重放包与官网记录](https://github.com/Alert886/Aie1903-competition/releases/tag/cell30-relative-v2-official-20261108) · [完整方法与偏差说明](https://github.com/Alert886/Aie1903-competition/blob/cell30-guarded-joint-ridge-20261106/competition/track_cell30/rounds/RELATIVE_V2_OFFICIAL_20261108/README.md)
+
+以下日期小节为历史记录。
+
 ## XMTech Cell30 最新官网实测：综合改善，四项下降（2026-11-07）
 
 `CELL30_SECOND_SCORE_CALIBRATED.csv` 于2026-11-07 22:38:38（Asia/Shanghai）评分，编号 `f050e662-fcf3-4f92-b76c-11b033f1a4f6`，评分器 `aie1903-pdf-1`。以下五项来自同一份文件。
