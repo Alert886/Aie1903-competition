@@ -16,3 +16,5 @@ TimeGPT 单独预测在低流量点上的相对误差较大。真实流量低于
 完整 ZIP 包含原始 Grid273 训练数据、两组请求共用的 24 网格历史输入、时间戳与列序、验证真值、V5/V12 对照、两组 TimeGPT 的对齐预测、两组融合数组、参数与评分记录、运行代码、复算脚本和文件 SHA256 清单。云端微调在预测调用内执行，归档使用服务返回并经本地对齐的点预测。
 
 解压后使用 NumPy 和 Pandas 执行 `python replay_grid_timegpt.py`。脚本校验文件摘要并复算全部六行五项指标。重新调用服务可在 `grid273_timegpt_20261109` 目录中执行 `python run_pilot.py --run`，已有两组预测会从缓存读取。完整包可在下方发布页下载。 [GitHub 发布](https://github.com/Alert886/Aie1903-competition/releases/tag/grid273-timegpt-pilot-20261109)
+
+[查看实际运行参数和复现步骤](TIMEGPT_RUNBOOK.md)
