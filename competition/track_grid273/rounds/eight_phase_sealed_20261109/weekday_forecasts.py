@@ -16,18 +16,20 @@ import torch
 
 
 WEEKDAY_SHA = "3741d4054b84a8f69bb9353ab89464fa80eaa0cba35564c0f1ca3a4bf2e40306"
+CELL30_SHA = "6c5cb04191f336a292aca51e75f6719239ca83d6e091b3bf640f70cf99ab70ae"
 ORIGINS = (288, 576, 864, 1152, 1438)
+CELL30_ORIGINS = tuple(sorted((*ORIGINS, 571, 860, 1149)))
 HORIZON = 289
 LEVELS = [i / 10 for i in range(1, 10)]
 SEED = 1903
 
 
-def load_weekdays(path):
-    if hashlib.sha256(path.read_bytes()).hexdigest() != WEEKDAY_SHA:
-        raise ValueError("Expected the unchanged 1,438-row weekday-only R70 file")
+def load_weekdays(path, weekday_sha, series):
+    if hashlib.sha256(path.read_bytes()).hexdigest() != weekday_sha:
+        raise ValueError("Expected the unchanged 1,438-row weekday-only file")
     frame = pd.read_csv(path, index_col=0)
     index = pd.to_datetime(frame.index)
-    if (frame.shape != (1438, 273) or (index.dayofweek >= 5).any()
+    if (frame.shape != (1438, series) or (index.dayofweek >= 5).any()
             or not index.equals(pd.date_range(index[0], periods=len(index), freq="5min"))):
         raise ValueError("Weekday-only prefix schema or time boundary changed")
     return frame
@@ -46,7 +48,7 @@ def restored(values, name, scale):
     elif name == "asinh":
         values = np.sinh(np.clip(values, -30, 30)) * scale[None, None, :]
     result = np.sort(np.maximum(values, 0.), axis=0).astype(np.float32)
-    if result.shape != (9, HORIZON, 273) or not np.isfinite(result).all():
+    if result.shape != (9, HORIZON, len(scale)) or not np.isfinite(result).all():
         raise ValueError("Invalid foundation forecast")
     return result
 
@@ -95,7 +97,7 @@ def toto_forecast(model, x):
     return output.float().cpu().numpy().transpose(1, 2, 0, 3).reshape(-1, 9, HORIZON).transpose(1, 2, 0)
 
 
-def run_family(name, folder, values, start, forecasts):
+def run_family(name, folder, values, start, forecasts, origins):
     if name == "chronos":
         from chronos import Chronos2Pipeline
         model = Chronos2Pipeline.from_pretrained(str(folder / "chronos2"), local_files_only=True, device_map="cuda")
@@ -109,7 +111,7 @@ def run_family(name, folder, values, start, forecasts):
         from toto2 import Toto2Model
         model = Toto2Model.from_pretrained(folder / "toto1b", local_files_only=True, token=False).to("cuda").eval()
         transforms = ("raw", "asinh", "log")
-    for origin in ORIGINS:
+    for origin in origins:
         prefix = values[:origin]
         dates, clock = clock_data(start, origin)
         for transform in transforms:
@@ -134,23 +136,27 @@ def main():
     parser.add_argument("--weekday", type=Path, required=True)
     parser.add_argument("--models", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--track", choices=("grid273", "cell30"), default="grid273")
     args = parser.parse_args()
     if not torch.cuda.is_available():
         raise RuntimeError("CUDA unavailable")
-    frame = load_weekdays(args.weekday)
+    weekday_sha, series, origins = (CELL30_SHA, 30, CELL30_ORIGINS) if args.track == "cell30" else (
+        WEEKDAY_SHA, 273, ORIGINS)
+    frame = load_weekdays(args.weekday, weekday_sha, series)
     torch.set_num_threads(4)
     torch.manual_seed(SEED)
     values = frame.to_numpy(float)
     forecasts = {}
     for family in ("chronos", "times", "toto"):
-        run_family(family, args.models, values, pd.Timestamp(frame.index[0]), forecasts)
+        run_family(family, args.models, values, pd.Timestamp(frame.index[0]), forecasts, origins)
     args.output.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(args.output / "weekday_bank.npz", **forecasts)
     (args.output / "weekday_bank.json").write_text(json.dumps({
-        "weekday_file_sha256": WEEKDAY_SHA, "seed": SEED, "device": torch.cuda.get_device_name(),
+        "weekday_file_sha256": weekday_sha, "track": args.track, "series": series,
+        "seed": SEED, "device": torch.cuda.get_device_name(),
         "origins": {str(origin): {"max_observation": str(frame.index[origin - 1]),
                                    "forecast_start": str(pd.Timestamp(frame.index[origin - 1]) + pd.Timedelta(minutes=5))}
-                    for origin in ORIGINS},
+                    for origin in origins},
         "quantile_levels": LEVELS, "forecast_keys": sorted(forecasts), "torch": torch.__version__,
         "bank_sha256": hashlib.sha256((args.output / "weekday_bank.npz").read_bytes()).hexdigest(),
     }, indent=2), encoding="utf-8")
