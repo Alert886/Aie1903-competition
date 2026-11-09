@@ -1,0 +1,2850 @@
+{
+  "original_origin": 1439,
+  "period": [
+    "2024-12-05 23:45:00",
+    "2024-12-06 23:45:00"
+  ],
+  "metrics_vs_incumbent": {
+    "old": {
+      "MAE": 434876.72230242414,
+      "RMSE": 954231.5263894891,
+      "MAPE": 33.64483488803382,
+      "MAPE_ge_300000": 29.744761146562862,
+      "MAPE_ge_1000000": 26.80515763997356
+    },
+    "new": {
+      "MAE": 434865.9225498668,
+      "RMSE": 954424.8625534694,
+      "MAPE": 33.63267338813877,
+      "MAPE_ge_300000": 29.7394557223679,
+      "MAPE_ge_1000000": 26.803807958959716
+    },
+    "error_change_pct": {
+      "MAE": -0.002483405527009541,
+      "RMSE": 0.020260928153548186,
+      "MAPE": -0.03614670702211109,
+      "MAPE_ge_300000": -0.017836499573220532,
+      "MAPE_ge_1000000": -0.0050351541743376416
+    },
+    "passes": false
+  },
+  "by_phase": {
+    "凌晨": {
+      "points": 1080,
+      "squared_error_share_pct": 8.275681644797189,
+      "rmse_gap_contribution": 42.982551485781485,
+      "bias": -243276.8667892238,
+      "rmse_within_group": 777931.4024747744,
+      "underprediction_sse_pct_within_group": 97.6571153483247
+    },
+    "早晨": {
+      "points": 1080,
+      "squared_error_share_pct": 1.0633845571340963,
+      "rmse_gap_contribution": 5.829062047996752,
+      "bias": -52183.53475152163,
+      "rmse_within_group": 278858.9511751276,
+      "underprediction_sse_pct_within_group": 92.3077114515659
+    },
+    "早高峰": {
+      "points": 1080,
+      "squared_error_share_pct": 2.914195919922987,
+      "rmse_gap_contribution": 3.049719687802881,
+      "bias": -42055.35554508618,
+      "rmse_within_group": 461635.0632228501,
+      "underprediction_sse_pct_within_group": 87.70122734546901
+    },
+    "中午": {
+      "points": 1440,
+      "squared_error_share_pct": 7.734016262996214,
+      "rmse_gap_contribution": 32.342546237854116,
+      "bias": -124393.25830321804,
+      "rmse_within_group": 651287.2665204549,
+      "underprediction_sse_pct_within_group": 84.05759513013463
+    },
+    "下午": {
+      "points": 1080,
+      "squared_error_share_pct": 25.305311501668395,
+      "rmse_gap_contribution": 154.04062745524496,
+      "bias": -345028.24296982866,
+      "rmse_within_group": 1360333.0792682518,
+      "underprediction_sse_pct_within_group": 97.00027722734193
+    },
+    "晚高峰": {
+      "points": 1080,
+      "squared_error_share_pct": 32.317282489319474,
+      "rmse_gap_contribution": 111.28404946913284,
+      "bias": -170533.63445314683,
+      "rmse_within_group": 1537293.6466222706,
+      "underprediction_sse_pct_within_group": 95.16119184681631
+    },
+    "晚上": {
+      "points": 720,
+      "squared_error_share_pct": 7.153121500137134,
+      "rmse_gap_contribution": 137.08745768476095,
+      "bias": -270953.4259970617,
+      "rmse_within_group": 885794.2270283839,
+      "underprediction_sse_pct_within_group": 86.82458156952566
+    },
+    "夜间高峰": {
+      "points": 1110,
+      "squared_error_share_pct": 15.23700612402451,
+      "rmse_gap_contribution": -293.27985008832627,
+      "bias": -218008.4414382715,
+      "rmse_within_group": 1041213.1022525278,
+      "underprediction_sse_pct_within_group": 85.04321839170206
+    }
+  },
+  "by_cell": {
+    "Cell_001": {
+      "points": 289,
+      "squared_error_share_pct": 2.6007047943525623,
+      "rmse_gap_contribution": -56.24431483140675,
+      "bias": -286158.1062762398,
+      "rmse_within_group": 843039.4552250181,
+      "underprediction_sse_pct_within_group": 87.82666600690358
+    },
+    "Cell_002": {
+      "points": 289,
+      "squared_error_share_pct": 1.7382528969588489,
+      "rmse_gap_contribution": -9.518123745101875,
+      "bias": -185798.3884362139,
+      "rmse_within_group": 689221.5567054577,
+      "underprediction_sse_pct_within_group": 83.78462095130497
+    },
+    "Cell_003": {
+      "points": 289,
+      "squared_error_share_pct": 2.8442588849480477,
+      "rmse_gap_contribution": -7.1741621824546336,
+      "bias": -108032.10511229787,
+      "rmse_within_group": 881631.1637596623,
+      "underprediction_sse_pct_within_group": 90.7622258469923
+    },
+    "Cell_004": {
+      "points": 289,
+      "squared_error_share_pct": 1.7285025150159623,
+      "rmse_gap_contribution": -2.4672501483587497,
+      "bias": -129838.80268817816,
+      "rmse_within_group": 687285.813113786,
+      "underprediction_sse_pct_within_group": 95.95038621578573
+    },
+    "Cell_005": {
+      "points": 289,
+      "squared_error_share_pct": 2.017167170943107,
+      "rmse_gap_contribution": 17.340556278165636,
+      "bias": -74293.08945166346,
+      "rmse_within_group": 742460.4379210016,
+      "underprediction_sse_pct_within_group": 79.92136820132235
+    },
+    "Cell_006": {
+      "points": 289,
+      "squared_error_share_pct": 2.978537262612509,
+      "rmse_gap_contribution": -36.88737653009335,
+      "bias": -171317.49960989508,
+      "rmse_within_group": 902202.2176376677,
+      "underprediction_sse_pct_within_group": 86.65076925424833
+    },
+    "Cell_007": {
+      "points": 289,
+      "squared_error_share_pct": 2.9121430064227787,
+      "rmse_gap_contribution": -101.24229341988963,
+      "bias": -269210.75847716973,
+      "rmse_within_group": 892090.101361867,
+      "underprediction_sse_pct_within_group": 95.63292014440258
+    },
+    "Cell_008": {
+      "points": 289,
+      "squared_error_share_pct": 0.7697659598061871,
+      "rmse_gap_contribution": 2.3778850830475906,
+      "bias": 119001.73811120473,
+      "rmse_within_group": 458650.3428226995,
+      "underprediction_sse_pct_within_group": 44.738260364486706
+    },
+    "Cell_009": {
+      "points": 289,
+      "squared_error_share_pct": 2.5063455754023396,
+      "rmse_gap_contribution": 21.69757673767339,
+      "bias": -190641.38289225227,
+      "rmse_within_group": 827604.5070796447,
+      "underprediction_sse_pct_within_group": 96.81645321599005
+    },
+    "Cell_010": {
+      "points": 289,
+      "squared_error_share_pct": 1.7574707092725663,
+      "rmse_gap_contribution": 20.00390540912406,
+      "bias": -302005.4297966281,
+      "rmse_within_group": 693021.0389410638,
+      "underprediction_sse_pct_within_group": 90.44137852521986
+    },
+    "Cell_011": {
+      "points": 289,
+      "squared_error_share_pct": 3.085563087465454,
+      "rmse_gap_contribution": -124.95686753539933,
+      "bias": -354154.28539219213,
+      "rmse_within_group": 918268.2885419794,
+      "underprediction_sse_pct_within_group": 95.95565731749262
+    },
+    "Cell_012": {
+      "points": 289,
+      "squared_error_share_pct": 3.0225169366580977,
+      "rmse_gap_contribution": 0.033347634331474335,
+      "bias": -229605.76830436918,
+      "rmse_within_group": 908838.5560011561,
+      "underprediction_sse_pct_within_group": 96.8799152306564
+    },
+    "Cell_013": {
+      "points": 289,
+      "squared_error_share_pct": 0.31632213078748317,
+      "rmse_gap_contribution": -1.1469961560052924,
+      "bias": 52763.71766255212,
+      "rmse_within_group": 294013.42425654567,
+      "underprediction_sse_pct_within_group": 53.801801338599404
+    },
+    "Cell_014": {
+      "points": 289,
+      "squared_error_share_pct": 1.5689131368875675,
+      "rmse_gap_contribution": 36.60393304024543,
+      "bias": -131607.2550039828,
+      "rmse_within_group": 654789.6727755339,
+      "underprediction_sse_pct_within_group": 80.94033139931159
+    },
+    "Cell_015": {
+      "points": 289,
+      "squared_error_share_pct": 2.3124232276352314,
+      "rmse_gap_contribution": 74.4624156342376,
+      "bias": -264164.2834418527,
+      "rmse_within_group": 794943.0797020812,
+      "underprediction_sse_pct_within_group": 83.3033797702469
+    },
+    "Cell_016": {
+      "points": 289,
+      "squared_error_share_pct": 1.0405529484405267,
+      "rmse_gap_contribution": 9.888098996514463,
+      "bias": -130683.68433985065,
+      "rmse_within_group": 533254.4195468636,
+      "underprediction_sse_pct_within_group": 92.56209081771225
+    },
+    "Cell_017": {
+      "points": 289,
+      "squared_error_share_pct": 2.9177523953966356,
+      "rmse_gap_contribution": 120.04790989071367,
+      "bias": 86053.91988315513,
+      "rmse_within_group": 892948.8629271713,
+      "underprediction_sse_pct_within_group": 56.13060785867201
+    },
+    "Cell_018": {
+      "points": 289,
+      "squared_error_share_pct": 0.43222940048910174,
+      "rmse_gap_contribution": -2.174812393920511,
+      "bias": -104873.15419581259,
+      "rmse_within_group": 343684.1657158743,
+      "underprediction_sse_pct_within_group": 90.5768122492493
+    },
+    "Cell_019": {
+      "points": 289,
+      "squared_error_share_pct": 1.1146571999488772,
+      "rmse_gap_contribution": -9.912577783421371,
+      "bias": -189587.67168140932,
+      "rmse_within_group": 551916.0633466644,
+      "underprediction_sse_pct_within_group": 94.51665725271683
+    },
+    "Cell_020": {
+      "points": 289,
+      "squared_error_share_pct": 1.8971209277759666,
+      "rmse_gap_contribution": -0.02868225679614159,
+      "bias": -204759.58777173032,
+      "rmse_within_group": 720028.8182969798,
+      "underprediction_sse_pct_within_group": 86.61659487257198
+    },
+    "Cell_021": {
+      "points": 289,
+      "squared_error_share_pct": 5.633132869571458,
+      "rmse_gap_contribution": -26.32901126814871,
+      "bias": -183845.0311592823,
+      "rmse_within_group": 1240730.2448617583,
+      "underprediction_sse_pct_within_group": 94.79803673894314
+    },
+    "Cell_022": {
+      "points": 289,
+      "squared_error_share_pct": 1.0803656866258178,
+      "rmse_gap_contribution": 1.9812187350120365,
+      "bias": -176052.2430101597,
+      "rmse_within_group": 543360.1229780013,
+      "underprediction_sse_pct_within_group": 87.01650965533459
+    },
+    "Cell_023": {
+      "points": 289,
+      "squared_error_share_pct": 2.825234531073674,
+      "rmse_gap_contribution": -9.319987186953062,
+      "bias": -298072.6995161616,
+      "rmse_within_group": 878677.7399416378,
+      "underprediction_sse_pct_within_group": 86.4851606615154
+    },
+    "Cell_024": {
+      "points": 289,
+      "squared_error_share_pct": 28.88493882980454,
+      "rmse_gap_contribution": 112.661804254679,
+      "bias": -645369.2121281485,
+      "rmse_within_group": 2809558.6178548373,
+      "underprediction_sse_pct_within_group": 99.66153916957815
+    },
+    "Cell_025": {
+      "points": 289,
+      "squared_error_share_pct": 15.540359179868972,
+      "rmse_gap_contribution": 142.22553633929346,
+      "bias": -549644.5503803726,
+      "rmse_within_group": 2060786.0108952753,
+      "underprediction_sse_pct_within_group": 99.32213880233395
+    },
+    "Cell_026": {
+      "points": 289,
+      "squared_error_share_pct": 0.652562256855177,
+      "rmse_gap_contribution": -9.008017538379958,
+      "bias": 101902.26537145529,
+      "rmse_within_group": 422292.47933883016,
+      "underprediction_sse_pct_within_group": 43.90074315189524
+    },
+    "Cell_027": {
+      "points": 289,
+      "squared_error_share_pct": 0.4656032181010526,
+      "rmse_gap_contribution": 2.312115380641477,
+      "bias": -23728.25597874041,
+      "rmse_within_group": 356705.9537083055,
+      "underprediction_sse_pct_within_group": 75.37575675423182
+    },
+    "Cell_028": {
+      "points": 289,
+      "squared_error_share_pct": 2.9249233328118542,
+      "rmse_gap_contribution": 21.83456151790431,
+      "bias": -257863.98681348294,
+      "rmse_within_group": 894045.4862947436,
+      "underprediction_sse_pct_within_group": 90.81589245624089
+    },
+    "Cell_029": {
+      "points": 289,
+      "squared_error_share_pct": 1.7642110261962882,
+      "rmse_gap_contribution": 13.084070338520679,
+      "bias": -65142.5587814899,
+      "rmse_within_group": 694348.7171801853,
+      "underprediction_sse_pct_within_group": 83.02444916902554
+    },
+    "Cell_030": {
+      "points": 289,
+      "squared_error_share_pct": 0.6674689018713101,
+      "rmse_gap_contribution": -6.808298313527108,
+      "bias": -153430.9297677234,
+      "rmse_within_group": 427088.5118108194,
+      "underprediction_sse_pct_within_group": 93.01711339612876
+    }
+  },
+  "by_half_hour": {
+    "00:00": {
+      "points": 180,
+      "squared_error_share_pct": 1.1551425988527735,
+      "rmse_gap_contribution": 16.049375450855802,
+      "bias": -107854.24954203292,
+      "rmse_within_group": 711922.698950558,
+      "underprediction_sse_pct_within_group": 79.52052258248727
+    },
+    "00:30": {
+      "points": 180,
+      "squared_error_share_pct": 2.768496668294471,
+      "rmse_gap_contribution": 21.670712880214555,
+      "bias": -232061.4990619383,
+      "rmse_within_group": 1102140.7063441684,
+      "underprediction_sse_pct_within_group": 94.11300596625713
+    },
+    "01:00": {
+      "points": 180,
+      "squared_error_share_pct": 1.3619214664801202,
+      "rmse_gap_contribution": 11.89704639209671,
+      "bias": -221551.4729709963,
+      "rmse_within_group": 773020.609669532,
+      "underprediction_sse_pct_within_group": 92.39798016070438
+    },
+    "01:30": {
+      "points": 180,
+      "squared_error_share_pct": 3.6957899317501046,
+      "rmse_gap_contribution": 8.122176392389722,
+      "bias": -407141.8148185617,
+      "rmse_within_group": 1273411.2410161742,
+      "underprediction_sse_pct_within_group": 99.1523202194626
+    },
+    "02:00": {
+      "points": 180,
+      "squared_error_share_pct": 1.2133038868432764,
+      "rmse_gap_contribution": 1.6126967362654678,
+      "bias": -315309.08721761854,
+      "rmse_within_group": 729625.2156940956,
+      "underprediction_sse_pct_within_group": 98.69522514688096
+    },
+    "02:30": {
+      "points": 180,
+      "squared_error_share_pct": 1.436999161172566,
+      "rmse_gap_contribution": 12.443292131190693,
+      "bias": -300746.8958777002,
+      "rmse_within_group": 794041.6763913485,
+      "underprediction_sse_pct_within_group": 99.35463914922136
+    },
+    "03:00": {
+      "points": 180,
+      "squared_error_share_pct": 0.38929902967572233,
+      "rmse_gap_contribution": 8.398270862149326,
+      "bias": -152667.46507252014,
+      "rmse_within_group": 413291.71647737816,
+      "underprediction_sse_pct_within_group": 95.8484983752711
+    },
+    "03:30": {
+      "points": 180,
+      "squared_error_share_pct": 0.17836816887540047,
+      "rmse_gap_contribution": 0.5090689716895643,
+      "bias": -62244.464777945905,
+      "rmse_within_group": 279752.3331201255,
+      "underprediction_sse_pct_within_group": 90.042392895713
+    },
+    "04:00": {
+      "points": 180,
+      "squared_error_share_pct": 0.2266296726875142,
+      "rmse_gap_contribution": -1.6278383676946022,
+      "bias": -56433.19239056897,
+      "rmse_within_group": 315335.9068413303,
+      "underprediction_sse_pct_within_group": 91.1339133746677
+    },
+    "04:30": {
+      "points": 180,
+      "squared_error_share_pct": 0.11759816265335743,
+      "rmse_gap_contribution": -0.7561549008228886,
+      "bias": -29532.76065613386,
+      "rmse_within_group": 227151.34279517646,
+      "underprediction_sse_pct_within_group": 84.43962868165872
+    },
+    "05:00": {
+      "points": 180,
+      "squared_error_share_pct": 0.09141185695860407,
+      "rmse_gap_contribution": -0.5294460028277697,
+      "bias": -16836.05174102109,
+      "rmse_within_group": 200270.18820854416,
+      "underprediction_sse_pct_within_group": 82.26167405682605
+    },
+    "05:30": {
+      "points": 180,
+      "squared_error_share_pct": 0.15620449075546528,
+      "rmse_gap_contribution": 2.1917421281681113,
+      "bias": -76431.95797872412,
+      "rmse_within_group": 261795.27138322388,
+      "underprediction_sse_pct_within_group": 94.89234236916381
+    },
+    "06:00": {
+      "points": 180,
+      "squared_error_share_pct": 0.10241823857647063,
+      "rmse_gap_contribution": 0.21858585302579478,
+      "bias": -49041.83153045678,
+      "rmse_within_group": 211984.2971279663,
+      "underprediction_sse_pct_within_group": 91.96799416818047
+    },
+    "06:30": {
+      "points": 180,
+      "squared_error_share_pct": 0.36912213550268486,
+      "rmse_gap_contribution": 6.332173338148109,
+      "bias": -84825.41421222495,
+      "rmse_within_group": 402439.02220500173,
+      "underprediction_sse_pct_within_group": 97.02343724182927
+    },
+    "07:00": {
+      "points": 180,
+      "squared_error_share_pct": 0.09722846664210387,
+      "rmse_gap_contribution": 1.9910187172675669,
+      "bias": -32288.339251302234,
+      "rmse_within_group": 206543.60771757315,
+      "underprediction_sse_pct_within_group": 84.53942217342068
+    },
+    "07:30": {
+      "points": 180,
+      "squared_error_share_pct": 0.19424831098547837,
+      "rmse_gap_contribution": 0.9423507135259608,
+      "bias": -51106.797403279415,
+      "rmse_within_group": 291940.0418147072,
+      "underprediction_sse_pct_within_group": 74.18208616198946
+    },
+    "08:00": {
+      "points": 180,
+      "squared_error_share_pct": 0.40676050241758865,
+      "rmse_gap_contribution": 5.896340329400029,
+      "bias": -104374.96530520401,
+      "rmse_within_group": 422458.8649116828,
+      "underprediction_sse_pct_within_group": 91.49980661517826
+    },
+    "08:30": {
+      "points": 180,
+      "squared_error_share_pct": 0.24894699233175002,
+      "rmse_gap_contribution": 4.601103215376573,
+      "bias": 1417.9940231596224,
+      "rmse_within_group": 330497.7309151068,
+      "underprediction_sse_pct_within_group": 72.9162547940979
+    },
+    "09:00": {
+      "points": 180,
+      "squared_error_share_pct": 1.68074804862433,
+      "rmse_gap_contribution": -3.1550528621582545,
+      "bias": -94201.36805089415,
+      "rmse_within_group": 858749.2052151492,
+      "underprediction_sse_pct_within_group": 95.42416210785005
+    },
+    "09:30": {
+      "points": 180,
+      "squared_error_share_pct": 0.2862635989217365,
+      "rmse_gap_contribution": -7.2260404256089945,
+      "bias": 28221.342717003092,
+      "rmse_within_group": 354403.58284965594,
+      "underprediction_sse_pct_within_group": 60.064960227999784
+    },
+    "10:00": {
+      "points": 180,
+      "squared_error_share_pct": 0.8893773542355365,
+      "rmse_gap_contribution": -7.92520373584102,
+      "bias": -165573.28967093173,
+      "rmse_within_group": 624680.6791462165,
+      "underprediction_sse_pct_within_group": 89.37159546606706
+    },
+    "10:30": {
+      "points": 180,
+      "squared_error_share_pct": 1.5829172225480486,
+      "rmse_gap_contribution": 2.677620658241537,
+      "bias": -202861.46551721485,
+      "rmse_within_group": 833382.0507339751,
+      "underprediction_sse_pct_within_group": 91.49074432582599
+    },
+    "11:00": {
+      "points": 180,
+      "squared_error_share_pct": 0.8714943101356386,
+      "rmse_gap_contribution": 3.76145407557681,
+      "bias": -80406.8862808755,
+      "rmse_within_group": 618368.4430141129,
+      "underprediction_sse_pct_within_group": 80.68098108220414
+    },
+    "11:30": {
+      "points": 180,
+      "squared_error_share_pct": 0.6847435871745811,
+      "rmse_gap_contribution": -3.8808531600781166,
+      "bias": -74118.3951112644,
+      "rmse_within_group": 548124.2634166509,
+      "underprediction_sse_pct_within_group": 76.84999138809572
+    },
+    "12:00": {
+      "points": 180,
+      "squared_error_share_pct": 1.2868865431915695,
+      "rmse_gap_contribution": 13.67108214976017,
+      "bias": -204887.74713080277,
+      "rmse_within_group": 751424.1868707797,
+      "underprediction_sse_pct_within_group": 89.58831050439916
+    },
+    "12:30": {
+      "points": 180,
+      "squared_error_share_pct": 0.8192340609853738,
+      "rmse_gap_contribution": 7.94428017608155,
+      "bias": -128797.8910228284,
+      "rmse_within_group": 599541.2106112434,
+      "underprediction_sse_pct_within_group": 80.38782223826807
+    },
+    "13:00": {
+      "points": 180,
+      "squared_error_share_pct": 0.759698385867658,
+      "rmse_gap_contribution": 6.512990523048471,
+      "bias": -64936.74290263878,
+      "rmse_within_group": 577345.3098370713,
+      "underprediction_sse_pct_within_group": 74.98152080109874
+    },
+    "13:30": {
+      "points": 180,
+      "squared_error_share_pct": 0.8396647988578086,
+      "rmse_gap_contribution": 9.58117555106472,
+      "bias": -73563.648789188,
+      "rmse_within_group": 606971.1004497077,
+      "underprediction_sse_pct_within_group": 77.11426215051186
+    },
+    "14:00": {
+      "points": 180,
+      "squared_error_share_pct": 1.3006059013152895,
+      "rmse_gap_contribution": -5.127316024398245,
+      "bias": -188719.28070218753,
+      "rmse_within_group": 755418.994000708,
+      "underprediction_sse_pct_within_group": 91.16163068296508
+    },
+    "14:30": {
+      "points": 180,
+      "squared_error_share_pct": 1.6488497125695785,
+      "rmse_gap_contribution": 15.306573495080045,
+      "bias": -321433.06852353737,
+      "rmse_within_group": 850561.2177566615,
+      "underprediction_sse_pct_within_group": 94.88249125770126
+    },
+    "15:00": {
+      "points": 180,
+      "squared_error_share_pct": 6.609821883422085,
+      "rmse_gap_contribution": 63.22757461931,
+      "bias": -490267.24085105606,
+      "rmse_within_group": 1702981.4547174114,
+      "underprediction_sse_pct_within_group": 98.2974088925404
+    },
+    "15:30": {
+      "points": 180,
+      "squared_error_share_pct": 12.513056164264677,
+      "rmse_gap_contribution": 68.98273964577406,
+      "bias": -646752.5664822933,
+      "rmse_within_group": 2343131.902925655,
+      "underprediction_sse_pct_within_group": 99.0115548504009
+    },
+    "16:00": {
+      "points": 180,
+      "squared_error_share_pct": 1.9660047545601271,
+      "rmse_gap_contribution": 0.49187317505116157,
+      "bias": -264567.11306070426,
+      "rmse_within_group": 928768.167802076,
+      "underprediction_sse_pct_within_group": 92.28910066296181
+    },
+    "16:30": {
+      "points": 180,
+      "squared_error_share_pct": 1.2669730855366401,
+      "rmse_gap_contribution": 11.159182544427974,
+      "bias": -158430.18819919377,
+      "rmse_within_group": 745587.7000850203,
+      "underprediction_sse_pct_within_group": 86.4292912966332
+    },
+    "17:00": {
+      "points": 180,
+      "squared_error_share_pct": 0.7636329501401902,
+      "rmse_gap_contribution": 17.189193262045038,
+      "bias": -49389.86628974515,
+      "rmse_within_group": 578838.4475359102,
+      "underprediction_sse_pct_within_group": 63.3541877615761
+    },
+    "17:30": {
+      "points": 180,
+      "squared_error_share_pct": 1.0928731534436456,
+      "rmse_gap_contribution": 25.546575360462075,
+      "bias": 17914.641148226812,
+      "rmse_within_group": 692468.3352806511,
+      "underprediction_sse_pct_within_group": 66.02741657530058
+    },
+    "18:00": {
+      "points": 180,
+      "squared_error_share_pct": 0.5179887235987811,
+      "rmse_gap_contribution": 13.15978262961708,
+      "bias": 15987.037708749902,
+      "rmse_within_group": 476732.9754800616,
+      "underprediction_sse_pct_within_group": 55.444003798024866
+    },
+    "18:30": {
+      "points": 180,
+      "squared_error_share_pct": 23.881093749782355,
+      "rmse_gap_contribution": 49.6621120314399,
+      "bias": -623781.6948917932,
+      "rmse_within_group": 3236995.8829168053,
+      "underprediction_sse_pct_within_group": 99.20861881024837
+    },
+    "19:00": {
+      "points": 180,
+      "squared_error_share_pct": 4.623865234061508,
+      "rmse_gap_contribution": -4.1762798127321705,
+      "bias": -262674.8253170032,
+      "rmse_within_group": 1424352.9656276037,
+      "underprediction_sse_pct_within_group": 95.04934467933036
+    },
+    "19:30": {
+      "points": 180,
+      "squared_error_share_pct": 1.4378286782929937,
+      "rmse_gap_contribution": 9.90266599830091,
+      "bias": -121257.09907731604,
+      "rmse_within_group": 794270.8261899586,
+      "underprediction_sse_pct_within_group": 81.6419429518999
+    },
+    "20:00": {
+      "points": 180,
+      "squared_error_share_pct": 2.3196349788229353,
+      "rmse_gap_contribution": 14.477137504297607,
+      "bias": -312867.3435510676,
+      "rmse_within_group": 1008845.9730608469,
+      "underprediction_sse_pct_within_group": 92.05272249204003
+    },
+    "20:30": {
+      "points": 180,
+      "squared_error_share_pct": 1.2600837866530006,
+      "rmse_gap_contribution": 23.988033552701122,
+      "bias": -201006.7981684982,
+      "rmse_within_group": 743557.8313032552,
+      "underprediction_sse_pct_within_group": 77.35367396835339
+    },
+    "21:00": {
+      "points": 180,
+      "squared_error_share_pct": 1.6835674826010565,
+      "rmse_gap_contribution": 88.73560747388788,
+      "bias": -251440.88091107685,
+      "rmse_within_group": 859469.1739700593,
+      "underprediction_sse_pct_within_group": 84.61014155663064
+    },
+    "21:30": {
+      "points": 180,
+      "squared_error_share_pct": 1.8898352520601416,
+      "rmse_gap_contribution": 9.88667915387435,
+      "bias": -318498.68135760404,
+      "rmse_within_group": 910598.6732304111,
+      "underprediction_sse_pct_within_group": 88.69507147020519
+    },
+    "22:00": {
+      "points": 180,
+      "squared_error_share_pct": 3.5757355091436973,
+      "rmse_gap_contribution": -149.51299889799685,
+      "bias": -388384.85178341286,
+      "rmse_within_group": 1252557.6793187126,
+      "underprediction_sse_pct_within_group": 89.74920779376446
+    },
+    "22:30": {
+      "points": 180,
+      "squared_error_share_pct": 3.472145249643877,
+      "rmse_gap_contribution": -147.52649812834875,
+      "bias": -396366.4542204259,
+      "rmse_within_group": 1234280.8263423885,
+      "underprediction_sse_pct_within_group": 89.22490677827558
+    },
+    "23:00": {
+      "points": 180,
+      "squared_error_share_pct": 3.045899202892991,
+      "rmse_gap_contribution": -68.06401273651794,
+      "bias": -168589.36692745937,
+      "rmse_within_group": 1156039.8471533663,
+      "underprediction_sse_pct_within_group": 77.2904177307803
+    },
+    "23:30": {
+      "points": 210,
+      "squared_error_share_pct": 1.2195868951966982,
+      "rmse_gap_contribution": 34.1035713434669,
+      "bias": -43824.82914348995,
+      "rmse_within_group": 677248.4504012705,
+      "underprediction_sse_pct_within_group": 63.34510969519366
+    }
+  },
+  "by_true_flow": {
+    "0-300000": {
+      "points": 1205,
+      "squared_error_share_pct": 0.13994504740397418,
+      "rmse_gap_contribution": -22.05891648171639,
+      "bias": 54468.11954345755,
+      "rmse_within_group": 95771.55438942199,
+      "underprediction_sse_pct_within_group": 6.430916118912637
+    },
+    "300000-1e+06": {
+      "points": 2518,
+      "squared_error_share_pct": 3.0665474136508135,
+      "rmse_gap_contribution": -34.971926151285295,
+      "bias": 113675.68440792312,
+      "rmse_within_group": 310133.2083006936,
+      "underprediction_sse_pct_within_group": 20.56568807567234
+    },
+    "1e+06-3e+06": {
+      "points": 4247,
+      "squared_error_share_pct": 17.513151390698496,
+      "rmse_gap_contribution": 344.78900938553585,
+      "bias": -163168.62569090357,
+      "rmse_within_group": 570679.5541580697,
+      "underprediction_sse_pct_within_group": 74.21306590325752
+    },
+    "3e+06-5e+06": {
+      "points": 599,
+      "squared_error_share_pct": 16.978163468645683,
+      "rmse_gap_contribution": -104.1640630906041,
+      "bias": -1099351.227962229,
+      "rmse_within_group": 1496177.9051222673,
+      "underprediction_sse_pct_within_group": 98.06559898961824
+    },
+    "5e+06-inf": {
+      "points": 101,
+      "squared_error_share_pct": 62.30219267960104,
+      "rmse_gap_contribution": 9.742060318317588,
+      "bias": -5325810.816543421,
+      "rmse_within_group": 6979788.641480983,
+      "underprediction_sse_pct_within_group": 100.0
+    }
+  },
+  "by_probability_flow": {
+    "0-300000": {
+      "points": 1236,
+      "squared_error_share_pct": 1.5149955020120454,
+      "rmse_gap_contribution": -3.6131753311815182,
+      "bias": -66179.0538228047,
+      "rmse_within_group": 311134.18395106116,
+      "underprediction_sse_pct_within_group": 97.16629865355917
+    },
+    "300000-1e+06": {
+      "points": 2497,
+      "squared_error_share_pct": 14.01914743447803,
+      "rmse_gap_contribution": 22.105613483876468,
+      "bias": -147098.57585033288,
+      "rmse_within_group": 665890.5063857202,
+      "underprediction_sse_pct_within_group": 95.72866468503504
+    },
+    "1e+06-3e+06": {
+      "points": 4603,
+      "squared_error_share_pct": 79.20290274445199,
+      "rmse_gap_contribution": 222.96341812053686,
+      "bias": -219107.53884718384,
+      "rmse_within_group": 1165739.076596031,
+      "underprediction_sse_pct_within_group": 93.22386724866902
+    },
+    "3e+06-5e+06": {
+      "points": 334,
+      "squared_error_share_pct": 5.262954319057946,
+      "rmse_gap_contribution": -48.1196922929841,
+      "bias": -239136.2820468755,
+      "rmse_within_group": 1115559.8100039333,
+      "underprediction_sse_pct_within_group": 73.3469540366801
+    },
+    "5e+06-inf": {
+      "points": 0,
+      "squared_error_share_pct": 0.0,
+      "rmse_gap_contribution": 0.0
+    }
+  },
+  "phase_cell": {
+    "凌晨/Cell_001": {
+      "points": 36,
+      "squared_error_share_pct": 0.043817199527338216,
+      "rmse_gap_contribution": -0.7067521276872094,
+      "bias": -73609.92879926435,
+      "rmse_within_group": 310043.30022188916,
+      "underprediction_sse_pct_within_group": 94.40479210911238
+    },
+    "凌晨/Cell_002": {
+      "points": 36,
+      "squared_error_share_pct": 0.13864425903591357,
+      "rmse_gap_contribution": 1.6507359765759757,
+      "bias": -345766.66448849277,
+      "rmse_within_group": 551506.9477863869,
+      "underprediction_sse_pct_within_group": 97.37678182611813
+    },
+    "凌晨/Cell_003": {
+      "points": 36,
+      "squared_error_share_pct": 1.9370342900172481,
+      "rmse_gap_contribution": -3.2207848152312835,
+      "bias": -238577.62039056313,
+      "rmse_within_group": 2061430.4974349136,
+      "underprediction_sse_pct_within_group": 98.95554094124923
+    },
+    "凌晨/Cell_004": {
+      "points": 36,
+      "squared_error_share_pct": 0.009106433576516755,
+      "rmse_gap_contribution": -0.2604370830155667,
+      "bias": -49507.59381015945,
+      "rmse_within_group": 141342.9673072796,
+      "underprediction_sse_pct_within_group": 95.52876770680868
+    },
+    "凌晨/Cell_005": {
+      "points": 36,
+      "squared_error_share_pct": 0.9740413342383738,
+      "rmse_gap_contribution": 9.550249420986315,
+      "bias": -671410.9980046614,
+      "rmse_within_group": 1461802.6198485743,
+      "underprediction_sse_pct_within_group": 99.86234273437395
+    },
+    "凌晨/Cell_006": {
+      "points": 36,
+      "squared_error_share_pct": 0.0049075423829216805,
+      "rmse_gap_contribution": -0.026108453402801268,
+      "bias": 37160.65747273433,
+      "rmse_within_group": 103760.50383992132,
+      "underprediction_sse_pct_within_group": 49.751737307194915
+    },
+    "凌晨/Cell_007": {
+      "points": 36,
+      "squared_error_share_pct": 1.365085975833036,
+      "rmse_gap_contribution": -4.594294413725052,
+      "bias": -801139.0793905827,
+      "rmse_within_group": 1730533.6356992521,
+      "underprediction_sse_pct_within_group": 99.50620491959619
+    },
+    "凌晨/Cell_008": {
+      "points": 36,
+      "squared_error_share_pct": 0.02825940548286999,
+      "rmse_gap_contribution": 0.8718375622201651,
+      "bias": 69341.68929909624,
+      "rmse_within_group": 248989.79803705422,
+      "underprediction_sse_pct_within_group": 44.10289192283776
+    },
+    "凌晨/Cell_009": {
+      "points": 36,
+      "squared_error_share_pct": 0.003360481753079788,
+      "rmse_gap_contribution": -0.05706269926453231,
+      "bias": 16153.771751044913,
+      "rmse_within_group": 85861.9630028163,
+      "underprediction_sse_pct_within_group": 47.73556691506618
+    },
+    "凌晨/Cell_010": {
+      "points": 36,
+      "squared_error_share_pct": 0.6662268086551639,
+      "rmse_gap_contribution": 7.339404150419715,
+      "bias": -864274.2258268164,
+      "rmse_within_group": 1208957.6694300328,
+      "underprediction_sse_pct_within_group": 98.85066874340657
+    },
+    "凌晨/Cell_011": {
+      "points": 36,
+      "squared_error_share_pct": 0.06993048327153767,
+      "rmse_gap_contribution": 0.8205945779147359,
+      "bias": -265191.411749984,
+      "rmse_within_group": 391681.72356409515,
+      "underprediction_sse_pct_within_group": 96.82811730683804
+    },
+    "凌晨/Cell_012": {
+      "points": 36,
+      "squared_error_share_pct": 0.2867084472485552,
+      "rmse_gap_contribution": -0.4947672102683269,
+      "bias": -182968.0508556359,
+      "rmse_within_group": 793086.0059303701,
+      "underprediction_sse_pct_within_group": 98.7218825805174
+    },
+    "凌晨/Cell_013": {
+      "points": 36,
+      "squared_error_share_pct": 0.013925462724364448,
+      "rmse_gap_contribution": -0.024800970675904938,
+      "bias": -1389.2232040105705,
+      "rmse_within_group": 174785.28217302708,
+      "underprediction_sse_pct_within_group": 65.61572644102714
+    },
+    "凌晨/Cell_014": {
+      "points": 36,
+      "squared_error_share_pct": 0.07217345344551819,
+      "rmse_gap_contribution": -2.9241316871384497,
+      "bias": 71353.35311875276,
+      "rmse_within_group": 397913.60259466094,
+      "underprediction_sse_pct_within_group": 33.21125318206847
+    },
+    "凌晨/Cell_015": {
+      "points": 36,
+      "squared_error_share_pct": 0.0871252571379725,
+      "rmse_gap_contribution": 4.9668406085749846,
+      "bias": -107155.64081302952,
+      "rmse_within_group": 437191.87164996564,
+      "underprediction_sse_pct_within_group": 64.21709978001626
+    },
+    "凌晨/Cell_016": {
+      "points": 36,
+      "squared_error_share_pct": 0.010030189836322591,
+      "rmse_gap_contribution": 0.3051044152122186,
+      "bias": 59902.810944717996,
+      "rmse_within_group": 148338.75129211706,
+      "underprediction_sse_pct_within_group": 30.196377839048147
+    },
+    "凌晨/Cell_017": {
+      "points": 36,
+      "squared_error_share_pct": 0.20074935602266666,
+      "rmse_gap_contribution": 2.641221174219289,
+      "bias": -421852.3002694876,
+      "rmse_within_group": 663631.6997603003,
+      "underprediction_sse_pct_within_group": 96.87550945519828
+    },
+    "凌晨/Cell_018": {
+      "points": 36,
+      "squared_error_share_pct": 0.00694331866861069,
+      "rmse_gap_contribution": -0.014390682298227367,
+      "bias": -6461.890336341929,
+      "rmse_within_group": 123419.44565439796,
+      "underprediction_sse_pct_within_group": 91.17328486642099
+    },
+    "凌晨/Cell_019": {
+      "points": 36,
+      "squared_error_share_pct": 0.014363556505945351,
+      "rmse_gap_contribution": 0.6006435247077164,
+      "bias": -34052.63766574989,
+      "rmse_within_group": 177513.3565623298,
+      "underprediction_sse_pct_within_group": 91.2567072296676
+    },
+    "凌晨/Cell_020": {
+      "points": 36,
+      "squared_error_share_pct": 0.14651920055824652,
+      "rmse_gap_contribution": 2.7442324703835452,
+      "bias": -494914.08795099665,
+      "rmse_within_group": 566953.3328282099,
+      "underprediction_sse_pct_within_group": 100.00000000000001
+    },
+    "凌晨/Cell_021": {
+      "points": 36,
+      "squared_error_share_pct": 0.0069223452323851015,
+      "rmse_gap_contribution": -0.3589494990425542,
+      "bias": 60912.02744072395,
+      "rmse_within_group": 123232.90030597884,
+      "underprediction_sse_pct_within_group": 31.716323126311867
+    },
+    "凌晨/Cell_022": {
+      "points": 36,
+      "squared_error_share_pct": 0.33711297944581725,
+      "rmse_gap_contribution": 3.957686324188251,
+      "bias": -692792.0427661247,
+      "rmse_within_group": 859978.8676515569,
+      "underprediction_sse_pct_within_group": 100.0
+    },
+    "凌晨/Cell_023": {
+      "points": 36,
+      "squared_error_share_pct": 0.18438421004435857,
+      "rmse_gap_contribution": 2.3899083986766043,
+      "bias": -553484.7723094263,
+      "rmse_within_group": 636007.0151487748,
+      "underprediction_sse_pct_within_group": 99.96894672008996
+    },
+    "凌晨/Cell_024": {
+      "points": 36,
+      "squared_error_share_pct": 0.0377936313573121,
+      "rmse_gap_contribution": 2.254487471459861,
+      "bias": -175776.72079934974,
+      "rmse_within_group": 287944.8754080906,
+      "underprediction_sse_pct_within_group": 97.75763291522482
+    },
+    "凌晨/Cell_025": {
+      "points": 36,
+      "squared_error_share_pct": 0.018449608912173166,
+      "rmse_gap_contribution": -0.703076927273245,
+      "bias": -16461.034431344,
+      "rmse_within_group": 201184.0861906434,
+      "underprediction_sse_pct_within_group": 80.10732971652364
+    },
+    "凌晨/Cell_026": {
+      "points": 36,
+      "squared_error_share_pct": 0.08000271496352547,
+      "rmse_gap_contribution": 0.7408506440470239,
+      "bias": -177955.9809721575,
+      "rmse_within_group": 418940.5563803958,
+      "underprediction_sse_pct_within_group": 91.66432606620387
+    },
+    "凌晨/Cell_027": {
+      "points": 36,
+      "squared_error_share_pct": 0.05099403816855924,
+      "rmse_gap_contribution": 1.3633732729789518,
+      "bias": -141511.3145730056,
+      "rmse_within_group": 334471.9828252587,
+      "underprediction_sse_pct_within_group": 98.72332136005399
+    },
+    "凌晨/Cell_028": {
+      "points": 36,
+      "squared_error_share_pct": 1.301895923884813,
+      "rmse_gap_contribution": 15.776998834437988,
+      "bias": -1131082.2546976656,
+      "rmse_within_group": 1690005.725993615,
+      "underprediction_sse_pct_within_group": 99.99261609128584
+    },
+    "凌晨/Cell_029": {
+      "points": 36,
+      "squared_error_share_pct": 0.13945005298699126,
+      "rmse_gap_contribution": -1.3215327494349178,
+      "bias": -8828.080403374617,
+      "rmse_within_group": 553107.292170689,
+      "underprediction_sse_pct_within_group": 93.24666104649575
+    },
+    "凌晨/Cell_030": {
+      "points": 36,
+      "squared_error_share_pct": 0.03972368387905257,
+      "rmse_gap_contribution": -0.28452802276377975,
+      "bias": -156966.75919556015,
+      "rmse_within_group": 295205.7422521226,
+      "underprediction_sse_pct_within_group": 99.8060589299178
+    },
+    "早晨/Cell_001": {
+      "points": 36,
+      "squared_error_share_pct": 0.045745655996814745,
+      "rmse_gap_contribution": 0.9112173338853036,
+      "bias": -54089.234063703385,
+      "rmse_within_group": 316792.55918227864,
+      "underprediction_sse_pct_within_group": 91.52548011066821
+    },
+    "早晨/Cell_002": {
+      "points": 36,
+      "squared_error_share_pct": 0.03866799029432122,
+      "rmse_gap_contribution": -0.40699628849971764,
+      "bias": -47573.04904330809,
+      "rmse_within_group": 291256.64523400797,
+      "underprediction_sse_pct_within_group": 75.2303590728196
+    },
+    "早晨/Cell_003": {
+      "points": 36,
+      "squared_error_share_pct": 0.018266595452227415,
+      "rmse_gap_contribution": -4.7763913587939975,
+      "bias": 64180.13994369184,
+      "rmse_within_group": 200183.76254269463,
+      "underprediction_sse_pct_within_group": 41.60384682070594
+    },
+    "早晨/Cell_004": {
+      "points": 36,
+      "squared_error_share_pct": 0.0009982197932002339,
+      "rmse_gap_contribution": 0.052552411259947786,
+      "bias": 13978.981538754211,
+      "rmse_within_group": 46796.473964542194,
+      "underprediction_sse_pct_within_group": 43.35986938890256
+    },
+    "早晨/Cell_005": {
+      "points": 36,
+      "squared_error_share_pct": 0.010630359931605075,
+      "rmse_gap_contribution": -0.46651211926115177,
+      "bias": 23308.8047231988,
+      "rmse_within_group": 152712.3031878711,
+      "underprediction_sse_pct_within_group": 77.01377291511353
+    },
+    "早晨/Cell_006": {
+      "points": 36,
+      "squared_error_share_pct": 0.016943725284151633,
+      "rmse_gap_contribution": -0.10976594162381166,
+      "bias": -46834.0607933537,
+      "rmse_within_group": 192798.87398923328,
+      "underprediction_sse_pct_within_group": 97.557922086632
+    },
+    "早晨/Cell_007": {
+      "points": 36,
+      "squared_error_share_pct": 0.006644874757222312,
+      "rmse_gap_contribution": -1.3883373839744138,
+      "bias": 71148.03113482875,
+      "rmse_within_group": 120737.8511927306,
+      "underprediction_sse_pct_within_group": 33.56303002840395
+    },
+    "早晨/Cell_008": {
+      "points": 36,
+      "squared_error_share_pct": 0.0037107825499789666,
+      "rmse_gap_contribution": -0.7648715943175503,
+      "bias": 70634.8525078558,
+      "rmse_within_group": 90226.22667937556,
+      "underprediction_sse_pct_within_group": 2.2501357768210277
+    },
+    "早晨/Cell_009": {
+      "points": 36,
+      "squared_error_share_pct": 0.0010701275723997736,
+      "rmse_gap_contribution": 0.13147119178578554,
+      "bias": 31551.868907286094,
+      "rmse_within_group": 48452.68176671176,
+      "underprediction_sse_pct_within_group": 7.985120178982077
+    },
+    "早晨/Cell_010": {
+      "points": 36,
+      "squared_error_share_pct": 0.12565438501345907,
+      "rmse_gap_contribution": 2.373662378474218,
+      "bias": -356070.9215047014,
+      "rmse_within_group": 525035.7392730342,
+      "underprediction_sse_pct_within_group": 99.8675297090089
+    },
+    "早晨/Cell_011": {
+      "points": 36,
+      "squared_error_share_pct": 0.0036019508023559877,
+      "rmse_gap_contribution": -1.03992304772095,
+      "bias": 48103.48920919913,
+      "rmse_within_group": 88893.27991815357,
+      "underprediction_sse_pct_within_group": 9.41667848592585
+    },
+    "早晨/Cell_012": {
+      "points": 36,
+      "squared_error_share_pct": 0.0019603997496322905,
+      "rmse_gap_contribution": -0.04935729181004424,
+      "bias": 17283.679032351545,
+      "rmse_within_group": 65580.14334666138,
+      "underprediction_sse_pct_within_group": 54.353977138947705
+    },
+    "早晨/Cell_013": {
+      "points": 36,
+      "squared_error_share_pct": 0.003293264793521086,
+      "rmse_gap_contribution": -0.6575802996000245,
+      "bias": 62018.73362291943,
+      "rmse_within_group": 84998.91227708948,
+      "underprediction_sse_pct_within_group": 4.602533735021206
+    },
+    "早晨/Cell_014": {
+      "points": 36,
+      "squared_error_share_pct": 0.10242489129071786,
+      "rmse_gap_contribution": 2.216491359627606,
+      "bias": -121418.69868114145,
+      "rmse_within_group": 474026.69331092975,
+      "underprediction_sse_pct_within_group": 91.55564167851831
+    },
+    "早晨/Cell_015": {
+      "points": 36,
+      "squared_error_share_pct": 0.13801221746049433,
+      "rmse_gap_contribution": 4.0576918285306185,
+      "bias": -448864.713315519,
+      "rmse_within_group": 550248.4265329742,
+      "underprediction_sse_pct_within_group": 99.72155237555663
+    },
+    "早晨/Cell_016": {
+      "points": 36,
+      "squared_error_share_pct": 0.0026733586521001554,
+      "rmse_gap_contribution": 0.6222644917471912,
+      "bias": 46372.374624822005,
+      "rmse_within_group": 76582.34415247163,
+      "underprediction_sse_pct_within_group": 20.386034226705018
+    },
+    "早晨/Cell_017": {
+      "points": 36,
+      "squared_error_share_pct": 0.04880354771037724,
+      "rmse_gap_contribution": -0.18890530429960642,
+      "bias": -95321.83748850023,
+      "rmse_within_group": 327209.37570480525,
+      "underprediction_sse_pct_within_group": 98.86427315450622
+    },
+    "早晨/Cell_018": {
+      "points": 36,
+      "squared_error_share_pct": 0.004475751850860424,
+      "rmse_gap_contribution": -0.14223322490349674,
+      "bias": -23531.22174449735,
+      "rmse_within_group": 99090.73331745282,
+      "underprediction_sse_pct_within_group": 95.08116397183528
+    },
+    "早晨/Cell_019": {
+      "points": 36,
+      "squared_error_share_pct": 0.011467110446734631,
+      "rmse_gap_contribution": -0.45801821857751196,
+      "bias": -89039.99328045417,
+      "rmse_within_group": 158608.71264929534,
+      "underprediction_sse_pct_within_group": 97.50044015149216
+    },
+    "早晨/Cell_020": {
+      "points": 36,
+      "squared_error_share_pct": 0.05435219872005346,
+      "rmse_gap_contribution": -1.1157361990558172,
+      "bias": -298908.63314364874,
+      "rmse_within_group": 345309.5592333411,
+      "underprediction_sse_pct_within_group": 99.5383121503641
+    },
+    "早晨/Cell_021": {
+      "points": 36,
+      "squared_error_share_pct": 0.005758632431928142,
+      "rmse_gap_contribution": -0.042307095501299796,
+      "bias": 32346.08213545895,
+      "rmse_within_group": 112398.29460886317,
+      "underprediction_sse_pct_within_group": 57.32918696029911
+    },
+    "早晨/Cell_022": {
+      "points": 36,
+      "squared_error_share_pct": 0.026425169116461762,
+      "rmse_gap_contribution": 0.45061308643489395,
+      "bias": -74631.14814528356,
+      "rmse_within_group": 240773.63539391488,
+      "underprediction_sse_pct_within_group": 95.28069165342507
+    },
+    "早晨/Cell_023": {
+      "points": 36,
+      "squared_error_share_pct": 0.34472088487123953,
+      "rmse_gap_contribution": 12.352872142437365,
+      "bias": -586492.3563430128,
+      "rmse_within_group": 869628.6523846495,
+      "underprediction_sse_pct_within_group": 100.0
+    },
+    "早晨/Cell_024": {
+      "points": 36,
+      "squared_error_share_pct": 0.0020543673628373813,
+      "rmse_gap_contribution": 0.3783014965236939,
+      "bias": 60193.02157056546,
+      "rmse_within_group": 67133.47004482214,
+      "underprediction_sse_pct_within_group": 0.15669879479832965
+    },
+    "早晨/Cell_025": {
+      "points": 36,
+      "squared_error_share_pct": 0.0012080225876097731,
+      "rmse_gap_contribution": 0.013133929141201331,
+      "bias": 3128.8440709960014,
+      "rmse_within_group": 51479.885209504755,
+      "underprediction_sse_pct_within_group": 70.87602755301278
+    },
+    "早晨/Cell_026": {
+      "points": 36,
+      "squared_error_share_pct": 0.018308207711973428,
+      "rmse_gap_contribution": -6.015296365438137,
+      "bias": 149121.88418305808,
+      "rmse_within_group": 200411.6473732716,
+      "underprediction_sse_pct_within_group": 9.090066516870598
+    },
+    "早晨/Cell_027": {
+      "points": 36,
+      "squared_error_share_pct": 0.004202774653173069,
+      "rmse_gap_contribution": -0.1453261622334291,
+      "bias": -18565.271906287926,
+      "rmse_within_group": 96021.41346397703,
+      "underprediction_sse_pct_within_group": 92.0811309600652
+    },
+    "早晨/Cell_028": {
+      "points": 36,
+      "squared_error_share_pct": 0.0008207763035982312,
+      "rmse_gap_contribution": 0.014252736498064878,
+      "bias": 5864.309266008559,
+      "rmse_within_group": 42433.85101228071,
+      "underprediction_sse_pct_within_group": 55.76370529907639
+    },
+    "早晨/Cell_029": {
+      "points": 36,
+      "squared_error_share_pct": 0.019878064327431996,
+      "rmse_gap_contribution": 0.03674466810996907,
+      "bias": 9355.646054882318,
+      "rmse_within_group": 208827.2110000527,
+      "underprediction_sse_pct_within_group": 91.13186372939468
+    },
+    "早晨/Cell_030": {
+      "points": 36,
+      "squared_error_share_pct": 0.0006102496456152142,
+      "rmse_gap_contribution": -0.014649110848145715,
+      "bias": -12755.645618114038,
+      "rmse_within_group": 36589.27551882912,
+      "underprediction_sse_pct_within_group": 87.19667700962383
+    },
+    "早高峰/Cell_001": {
+      "points": 36,
+      "squared_error_share_pct": 0.33478248827353296,
+      "rmse_gap_contribution": 10.234790249025782,
+      "bias": -380005.0719841486,
+      "rmse_within_group": 857001.158304832,
+      "underprediction_sse_pct_within_group": 90.65093558471177
+    },
+    "早高峰/Cell_002": {
+      "points": 36,
+      "squared_error_share_pct": 0.10466472866718642,
+      "rmse_gap_contribution": -1.001105882175643,
+      "bias": 50892.475109260864,
+      "rmse_within_group": 479181.6938777235,
+      "underprediction_sse_pct_within_group": 55.82930694241146
+    },
+    "早高峰/Cell_003": {
+      "points": 36,
+      "squared_error_share_pct": 0.02389680035650605,
+      "rmse_gap_contribution": 1.407838049273362,
+      "bias": -99052.42463769944,
+      "rmse_within_group": 228965.43216419843,
+      "underprediction_sse_pct_within_group": 96.64655186567818
+    },
+    "早高峰/Cell_004": {
+      "points": 36,
+      "squared_error_share_pct": 0.06385390922663495,
+      "rmse_gap_contribution": -0.11155279639396717,
+      "bias": -135334.21733029824,
+      "rmse_within_group": 374277.5584105352,
+      "underprediction_sse_pct_within_group": 96.99656971321568
+    },
+    "早高峰/Cell_005": {
+      "points": 36,
+      "squared_error_share_pct": 0.01825814022609796,
+      "rmse_gap_contribution": -0.5604564517184785,
+      "bias": -431.06864963782976,
+      "rmse_within_group": 200137.42673543628,
+      "underprediction_sse_pct_within_group": 51.44817735080849
+    },
+    "早高峰/Cell_006": {
+      "points": 36,
+      "squared_error_share_pct": 0.05002702400922336,
+      "rmse_gap_contribution": -1.0571129495528606,
+      "bias": -238385.86763009077,
+      "rmse_within_group": 331285.46107598604,
+      "underprediction_sse_pct_within_group": 99.77059471682482
+    },
+    "早高峰/Cell_007": {
+      "points": 36,
+      "squared_error_share_pct": 0.02849428488454526,
+      "rmse_gap_contribution": -0.2507576283381591,
+      "bias": 148355.07022669632,
+      "rmse_within_group": 250022.40215612628,
+      "underprediction_sse_pct_within_group": 22.67925911694666
+    },
+    "早高峰/Cell_008": {
+      "points": 36,
+      "squared_error_share_pct": 0.1072972887214448,
+      "rmse_gap_contribution": 0.14304175785517803,
+      "bias": -153519.35494630263,
+      "rmse_within_group": 485170.53351406864,
+      "underprediction_sse_pct_within_group": 95.677664537554
+    },
+    "早高峰/Cell_009": {
+      "points": 36,
+      "squared_error_share_pct": 0.016911307734323783,
+      "rmse_gap_contribution": 0.3254455407711707,
+      "bias": 85761.31515115121,
+      "rmse_within_group": 192614.34964925237,
+      "underprediction_sse_pct_within_group": 15.120934595714608
+    },
+    "早高峰/Cell_010": {
+      "points": 36,
+      "squared_error_share_pct": 0.03450345537505018,
+      "rmse_gap_contribution": -0.7938216566664718,
+      "bias": 107450.62457821885,
+      "rmse_within_group": 275125.8120701588,
+      "underprediction_sse_pct_within_group": 35.40624087281049
+    },
+    "早高峰/Cell_011": {
+      "points": 36,
+      "squared_error_share_pct": 0.054289870011517694,
+      "rmse_gap_contribution": 0.4633945737415033,
+      "bias": 29019.888196139473,
+      "rmse_within_group": 345111.50953856896,
+      "underprediction_sse_pct_within_group": 53.992022810417815
+    },
+    "早高峰/Cell_012": {
+      "points": 36,
+      "squared_error_share_pct": 1.2702099878437831,
+      "rmse_gap_contribution": -2.679764386402845,
+      "bias": -343100.6355080177,
+      "rmse_within_group": 1669313.1098709065,
+      "underprediction_sse_pct_within_group": 99.81811464895792
+    },
+    "早高峰/Cell_013": {
+      "points": 36,
+      "squared_error_share_pct": 0.010911012912646678,
+      "rmse_gap_contribution": 0.4128241953136834,
+      "bias": -11133.770190534942,
+      "rmse_within_group": 154715.05544905076,
+      "underprediction_sse_pct_within_group": 67.05857714343949
+    },
+    "早高峰/Cell_014": {
+      "points": 36,
+      "squared_error_share_pct": 0.0631084875300279,
+      "rmse_gap_contribution": -0.906220044502688,
+      "bias": -212693.86029002324,
+      "rmse_within_group": 372086.5129467244,
+      "underprediction_sse_pct_within_group": 91.66748629013775
+    },
+    "早高峰/Cell_015": {
+      "points": 36,
+      "squared_error_share_pct": 0.14733735624263916,
+      "rmse_gap_contribution": 2.3269970571217917,
+      "bias": -94751.70103699408,
+      "rmse_within_group": 568534.0483752249,
+      "underprediction_sse_pct_within_group": 97.98838485883675
+    },
+    "早高峰/Cell_016": {
+      "points": 36,
+      "squared_error_share_pct": 0.013959789068684607,
+      "rmse_gap_contribution": -0.33583669502992675,
+      "bias": -35774.8524259155,
+      "rmse_within_group": 175000.57293565804,
+      "underprediction_sse_pct_within_group": 73.05793966810546
+    },
+    "早高峰/Cell_017": {
+      "points": 36,
+      "squared_error_share_pct": 0.026380786741903178,
+      "rmse_gap_contribution": 0.9829194237690547,
+      "bias": -68559.52194574715,
+      "rmse_within_group": 240571.354826568,
+      "underprediction_sse_pct_within_group": 90.4026424448008
+    },
+    "早高峰/Cell_018": {
+      "points": 36,
+      "squared_error_share_pct": 0.027170806052803628,
+      "rmse_gap_contribution": -0.04585967395252735,
+      "bias": -49749.70824097703,
+      "rmse_within_group": 244146.9502368398,
+      "underprediction_sse_pct_within_group": 85.66405780332113
+    },
+    "早高峰/Cell_019": {
+      "points": 36,
+      "squared_error_share_pct": 0.06340463249057186,
+      "rmse_gap_contribution": 0.6798278627487858,
+      "bias": -15768.940628207984,
+      "rmse_within_group": 372958.52383078745,
+      "underprediction_sse_pct_within_group": 93.32755655034279
+    },
+    "早高峰/Cell_020": {
+      "points": 36,
+      "squared_error_share_pct": 0.0339195049548336,
+      "rmse_gap_contribution": -0.24373799296352855,
+      "bias": -10910.799952051362,
+      "rmse_within_group": 272787.7068903619,
+      "underprediction_sse_pct_within_group": 68.37425010464149
+    },
+    "早高峰/Cell_021": {
+      "points": 36,
+      "squared_error_share_pct": 0.05868619280677018,
+      "rmse_gap_contribution": -0.29411478591785806,
+      "bias": 1105.4866136702024,
+      "rmse_within_group": 358812.8687189751,
+      "underprediction_sse_pct_within_group": 77.60289687894752
+    },
+    "早高峰/Cell_022": {
+      "points": 36,
+      "squared_error_share_pct": 0.011943997699425314,
+      "rmse_gap_contribution": 0.7410746551557935,
+      "bias": 43637.64615050497,
+      "rmse_within_group": 161873.17979556648,
+      "underprediction_sse_pct_within_group": 36.626912987337946
+    },
+    "早高峰/Cell_023": {
+      "points": 36,
+      "squared_error_share_pct": 0.043173577669268166,
+      "rmse_gap_contribution": 0.36723315099813203,
+      "bias": 65103.42093187251,
+      "rmse_within_group": 307757.7951168472,
+      "underprediction_sse_pct_within_group": 40.282647634370996
+    },
+    "早高峰/Cell_024": {
+      "points": 36,
+      "squared_error_share_pct": 0.0486538046627443,
+      "rmse_gap_contribution": -0.3647628731903191,
+      "bias": -5471.238499331708,
+      "rmse_within_group": 326707.0047337478,
+      "underprediction_sse_pct_within_group": 83.4811327472914
+    },
+    "早高峰/Cell_025": {
+      "points": 36,
+      "squared_error_share_pct": 0.04259625026663767,
+      "rmse_gap_contribution": 0.06213096140223938,
+      "bias": 7403.9454398806165,
+      "rmse_within_group": 305693.1642947427,
+      "underprediction_sse_pct_within_group": 65.77471870910415
+    },
+    "早高峰/Cell_026": {
+      "points": 36,
+      "squared_error_share_pct": 0.02119093420655054,
+      "rmse_gap_contribution": 0.7666777726091196,
+      "bias": -11039.940654941685,
+      "rmse_within_group": 215613.07529964167,
+      "underprediction_sse_pct_within_group": 60.83130545142556
+    },
+    "早高峰/Cell_027": {
+      "points": 36,
+      "squared_error_share_pct": 0.011260226117282317,
+      "rmse_gap_contribution": 0.15516796066156696,
+      "bias": 77403.63008035795,
+      "rmse_within_group": 157171.42773425707,
+      "underprediction_sse_pct_within_group": 31.448084955101848
+    },
+    "早高峰/Cell_028": {
+      "points": 36,
+      "squared_error_share_pct": 0.09683914736332867,
+      "rmse_gap_contribution": -7.643824153107534,
+      "bias": 85236.29938217014,
+      "rmse_within_group": 460919.9657290004,
+      "underprediction_sse_pct_within_group": 52.792638177910575
+    },
+    "早高峰/Cell_029": {
+      "points": 36,
+      "squared_error_share_pct": 0.07872595247934765,
+      "rmse_gap_contribution": -0.36192392788513267,
+      "bias": -56209.25755071785,
+      "rmse_within_group": 415584.1774587038,
+      "underprediction_sse_pct_within_group": 87.5273756955217
+    },
+    "早高峰/Cell_030": {
+      "points": 36,
+      "squared_error_share_pct": 0.007744175327675346,
+      "rmse_gap_contribution": 0.6312083751536561,
+      "bias": -41138.236110870705,
+      "rmse_within_group": 130342.97546864518,
+      "underprediction_sse_pct_within_group": 87.66736151938377
+    },
+    "中午/Cell_001": {
+      "points": 48,
+      "squared_error_share_pct": 0.4404179503779586,
+      "rmse_gap_contribution": -7.3886569822887145,
+      "bias": 238009.9139051839,
+      "rmse_within_group": 851261.8682288507,
+      "underprediction_sse_pct_within_group": 55.17339033460064
+    },
+    "中午/Cell_002": {
+      "points": 48,
+      "squared_error_share_pct": 0.2477361315817397,
+      "rmse_gap_contribution": 2.037151787706036,
+      "bias": -360012.7521060214,
+      "rmse_within_group": 638447.7341849608,
+      "underprediction_sse_pct_within_group": 89.55398584367066
+    },
+    "中午/Cell_003": {
+      "points": 48,
+      "squared_error_share_pct": 0.1981228596714245,
+      "rmse_gap_contribution": 4.289914740713015,
+      "bias": -211263.1208161999,
+      "rmse_within_group": 570949.8564207238,
+      "underprediction_sse_pct_within_group": 85.69536071926812
+    },
+    "中午/Cell_004": {
+      "points": 48,
+      "squared_error_share_pct": 0.26657785407981943,
+      "rmse_gap_contribution": -1.2785699211220816,
+      "bias": -195744.46526698212,
+      "rmse_within_group": 662281.6283966646,
+      "underprediction_sse_pct_within_group": 92.1257373334803
+    },
+    "中午/Cell_005": {
+      "points": 48,
+      "squared_error_share_pct": 0.21380851041358825,
+      "rmse_gap_contribution": 5.209966053657935,
+      "bias": -243029.5237391089,
+      "rmse_within_group": 593120.8185585662,
+      "underprediction_sse_pct_within_group": 85.02259399789625
+    },
+    "中午/Cell_006": {
+      "points": 48,
+      "squared_error_share_pct": 0.5898537218301042,
+      "rmse_gap_contribution": 7.463686983219548,
+      "bias": -448377.3184398753,
+      "rmse_within_group": 985151.0763106646,
+      "underprediction_sse_pct_within_group": 96.93955142387364
+    },
+    "中午/Cell_007": {
+      "points": 48,
+      "squared_error_share_pct": 0.18170307647349102,
+      "rmse_gap_contribution": 3.2677773167075115,
+      "bias": -156328.24567374194,
+      "rmse_within_group": 546778.9849284719,
+      "underprediction_sse_pct_within_group": 83.93567228069892
+    },
+    "中午/Cell_008": {
+      "points": 48,
+      "squared_error_share_pct": 0.10519969823018283,
+      "rmse_gap_contribution": -3.3448996011817833,
+      "bias": 174915.24643532475,
+      "rmse_within_group": 416042.71435550996,
+      "underprediction_sse_pct_within_group": 26.662970677515762
+    },
+    "中午/Cell_009": {
+      "points": 48,
+      "squared_error_share_pct": 0.23211012288988447,
+      "rmse_gap_contribution": 7.931155660215004,
+      "bias": -295626.3085388429,
+      "rmse_within_group": 617984.6884530687,
+      "underprediction_sse_pct_within_group": 95.14666636169885
+    },
+    "中午/Cell_010": {
+      "points": 48,
+      "squared_error_share_pct": 0.2768750905052628,
+      "rmse_gap_contribution": 0.16635105470605763,
+      "bias": -348893.19051888556,
+      "rmse_within_group": 674951.5777867689,
+      "underprediction_sse_pct_within_group": 96.80709277503433
+    },
+    "中午/Cell_011": {
+      "points": 48,
+      "squared_error_share_pct": 0.032814696067005475,
+      "rmse_gap_contribution": -0.14629143126561303,
+      "bias": 29769.01066912522,
+      "rmse_within_group": 232361.87228467723,
+      "underprediction_sse_pct_within_group": 49.06441163496118
+    },
+    "中午/Cell_012": {
+      "points": 48,
+      "squared_error_share_pct": 0.12839763454060238,
+      "rmse_gap_contribution": -1.2952564833904043,
+      "bias": -194115.24336282653,
+      "rmse_within_group": 459630.865991369,
+      "underprediction_sse_pct_within_group": 85.9702683810717
+    },
+    "中午/Cell_013": {
+      "points": 48,
+      "squared_error_share_pct": 0.06213784351615509,
+      "rmse_gap_contribution": 0.3820939066568498,
+      "bias": 47185.41119353526,
+      "rmse_within_group": 319748.6817540421,
+      "underprediction_sse_pct_within_group": 74.92455579093283
+    },
+    "中午/Cell_014": {
+      "points": 48,
+      "squared_error_share_pct": 0.5100467110221601,
+      "rmse_gap_contribution": 5.74955709284589,
+      "bias": -339161.36942796275,
+      "rmse_within_group": 916084.7422136355,
+      "underprediction_sse_pct_within_group": 97.85122564601724
+    },
+    "中午/Cell_015": {
+      "points": 48,
+      "squared_error_share_pct": 0.1717977824956378,
+      "rmse_gap_contribution": 9.160430629053213,
+      "bias": -199875.0591510526,
+      "rmse_within_group": 531666.6891516198,
+      "underprediction_sse_pct_within_group": 87.77564200915758
+    },
+    "中午/Cell_016": {
+      "points": 48,
+      "squared_error_share_pct": 0.12495746126203978,
+      "rmse_gap_contribution": -1.475317174716806,
+      "bias": -126265.01849573634,
+      "rmse_within_group": 453431.5869906164,
+      "underprediction_sse_pct_within_group": 94.85962492919
+    },
+    "中午/Cell_017": {
+      "points": 48,
+      "squared_error_share_pct": 0.17721749466980313,
+      "rmse_gap_contribution": 0.5634141339928901,
+      "bias": -94301.31316830676,
+      "rmse_within_group": 539987.8280672578,
+      "underprediction_sse_pct_within_group": 77.47188867224571
+    },
+    "中午/Cell_018": {
+      "points": 48,
+      "squared_error_share_pct": 0.09296884082069493,
+      "rmse_gap_contribution": -1.1695428470418558,
+      "bias": -112860.86300056009,
+      "rmse_within_group": 391110.4159618255,
+      "underprediction_sse_pct_within_group": 88.57941060177832
+    },
+    "中午/Cell_019": {
+      "points": 48,
+      "squared_error_share_pct": 0.2765726510668058,
+      "rmse_gap_contribution": -2.191290868408,
+      "bias": -261360.9754992042,
+      "rmse_within_group": 674582.8415613056,
+      "underprediction_sse_pct_within_group": 96.93501073661537
+    },
+    "中午/Cell_020": {
+      "points": 48,
+      "squared_error_share_pct": 0.18515000489083647,
+      "rmse_gap_contribution": 0.597838670007936,
+      "bias": 762.986283543054,
+      "rmse_within_group": 551940.8499977872,
+      "underprediction_sse_pct_within_group": 67.18668433913382
+    },
+    "中午/Cell_021": {
+      "points": 48,
+      "squared_error_share_pct": 0.13357342547459958,
+      "rmse_gap_contribution": -0.761454095951004,
+      "bias": 178304.34165680353,
+      "rmse_within_group": 468803.3494395572,
+      "underprediction_sse_pct_within_group": 31.724065042232095
+    },
+    "中午/Cell_022": {
+      "points": 48,
+      "squared_error_share_pct": 0.20605211439352836,
+      "rmse_gap_contribution": -0.7117851093070382,
+      "bias": -59621.653455188934,
+      "rmse_within_group": 582263.0243365241,
+      "underprediction_sse_pct_within_group": 80.04913795715116
+    },
+    "中午/Cell_023": {
+      "points": 48,
+      "squared_error_share_pct": 0.2566556602548633,
+      "rmse_gap_contribution": -3.9327735416671867,
+      "bias": 68636.33550726202,
+      "rmse_within_group": 649839.4870634496,
+      "underprediction_sse_pct_within_group": 48.84643334955611
+    },
+    "中午/Cell_024": {
+      "points": 48,
+      "squared_error_share_pct": 1.2178811145985917,
+      "rmse_gap_contribution": 13.493514953586567,
+      "bias": -497874.7908016273,
+      "rmse_within_group": 1415575.7758903315,
+      "underprediction_sse_pct_within_group": 95.16782124088846
+    },
+    "中午/Cell_025": {
+      "points": 48,
+      "squared_error_share_pct": 0.24842700534101314,
+      "rmse_gap_contribution": -0.38624180784597845,
+      "bias": -42148.91863113439,
+      "rmse_within_group": 639337.3494611584,
+      "underprediction_sse_pct_within_group": 81.72042571004292
+    },
+    "中午/Cell_026": {
+      "points": 48,
+      "squared_error_share_pct": 0.14180965096756173,
+      "rmse_gap_contribution": 1.4200199242477987,
+      "bias": -26924.299018462723,
+      "rmse_within_group": 483040.52554264496,
+      "underprediction_sse_pct_within_group": 79.83522846867214
+    },
+    "中午/Cell_027": {
+      "points": 48,
+      "squared_error_share_pct": 0.024286832594706674,
+      "rmse_gap_contribution": 0.9911847202320717,
+      "bias": 94354.48410306119,
+      "rmse_within_group": 199901.52800476048,
+      "underprediction_sse_pct_within_group": 12.204999647646881
+    },
+    "中午/Cell_028": {
+      "points": 48,
+      "squared_error_share_pct": 0.2606369466365907,
+      "rmse_gap_contribution": -7.536603340247015,
+      "bias": 75408.43848550708,
+      "rmse_within_group": 654860.301545727,
+      "underprediction_sse_pct_within_group": 60.29394087365216
+    },
+    "中午/Cell_029": {
+      "points": 48,
+      "squared_error_share_pct": 0.509272333400708,
+      "rmse_gap_contribution": 2.640514832387212,
+      "bias": -137454.1347314793,
+      "rmse_within_group": 915389.055943491,
+      "underprediction_sse_pct_within_group": 90.20728172799497
+    },
+    "中午/Cell_030": {
+      "points": 48,
+      "squared_error_share_pct": 0.22095504292885465,
+      "rmse_gap_contribution": -1.4033430176479333,
+      "bias": -287905.35349268746,
+      "rmse_within_group": 602951.8515890583,
+      "underprediction_sse_pct_within_group": 98.08515184140528
+    },
+    "下午/Cell_001": {
+      "points": 36,
+      "squared_error_share_pct": 0.4675679814699176,
+      "rmse_gap_contribution": 24.251356526603395,
+      "bias": -893188.8225560664,
+      "rmse_within_group": 1012797.0418340405,
+      "underprediction_sse_pct_within_group": 100.0
+    },
+    "下午/Cell_002": {
+      "points": 36,
+      "squared_error_share_pct": 0.7975686208402245,
+      "rmse_gap_contribution": -10.817110701232272,
+      "bias": -698482.6477465485,
+      "rmse_within_group": 1322769.1935558987,
+      "underprediction_sse_pct_within_group": 96.7135600932181
+    },
+    "下午/Cell_003": {
+      "points": 36,
+      "squared_error_share_pct": 0.08743098729458935,
+      "rmse_gap_contribution": -0.3760299029707682,
+      "bias": -4606.095867426212,
+      "rmse_within_group": 437958.2721777747,
+      "underprediction_sse_pct_within_group": 61.53861640232224
+    },
+    "下午/Cell_004": {
+      "points": 36,
+      "squared_error_share_pct": 0.1063226047203192,
+      "rmse_gap_contribution": -1.1496913945274594,
+      "bias": -151634.40441871333,
+      "rmse_within_group": 482961.87199239887,
+      "underprediction_sse_pct_within_group": 91.30175665271776
+    },
+    "下午/Cell_005": {
+      "points": 36,
+      "squared_error_share_pct": 0.17271639637306507,
+      "rmse_gap_contribution": -1.0137070070646876,
+      "bias": 75826.65882443952,
+      "rmse_within_group": 615554.9478000945,
+      "underprediction_sse_pct_within_group": 65.93506094395035
+    },
+    "下午/Cell_006": {
+      "points": 36,
+      "squared_error_share_pct": 0.38991878089402043,
+      "rmse_gap_contribution": 5.378902181163346,
+      "bias": -402828.8049684954,
+      "rmse_within_group": 924883.6869162265,
+      "underprediction_sse_pct_within_group": 96.75698965882513
+    },
+    "下午/Cell_007": {
+      "points": 36,
+      "squared_error_share_pct": 0.5670626787172185,
+      "rmse_gap_contribution": 5.040065080537285,
+      "bias": -464433.0301309678,
+      "rmse_within_group": 1115361.308743114,
+      "underprediction_sse_pct_within_group": 97.34204067576415
+    },
+    "下午/Cell_008": {
+      "points": 36,
+      "squared_error_share_pct": 0.2143700513469947,
+      "rmse_gap_contribution": 0.9515164070862607,
+      "bias": -202106.20679030207,
+      "rmse_within_group": 685775.709958541,
+      "underprediction_sse_pct_within_group": 83.13379470578539
+    },
+    "下午/Cell_009": {
+      "points": 36,
+      "squared_error_share_pct": 0.04911780129203184,
+      "rmse_gap_contribution": 0.07002153430562673,
+      "bias": -19696.461025775483,
+      "rmse_within_group": 328261.1611241188,
+      "underprediction_sse_pct_within_group": 57.48622200037478
+    },
+    "下午/Cell_010": {
+      "points": 36,
+      "squared_error_share_pct": 0.23438928857052296,
+      "rmse_gap_contribution": -1.4149572940312416,
+      "bias": -526355.1171701194,
+      "rmse_within_group": 717082.1680251394,
+      "underprediction_sse_pct_within_group": 99.72387638178984
+    },
+    "下午/Cell_011": {
+      "points": 36,
+      "squared_error_share_pct": 0.19861008079951356,
+      "rmse_gap_contribution": 0.5456747998036806,
+      "bias": -181741.29298598057,
+      "rmse_within_group": 660086.2503894411,
+      "underprediction_sse_pct_within_group": 94.344840153473
+    },
+    "下午/Cell_012": {
+      "points": 36,
+      "squared_error_share_pct": 0.058173583679603715,
+      "rmse_gap_contribution": 1.6700540368766512,
+      "bias": -46902.071963293674,
+      "rmse_within_group": 357242.36164038576,
+      "underprediction_sse_pct_within_group": 68.3477389654758
+    },
+    "下午/Cell_013": {
+      "points": 36,
+      "squared_error_share_pct": 0.04903825660283337,
+      "rmse_gap_contribution": 0.9679293432708375,
+      "bias": 114383.18032747244,
+      "rmse_within_group": 327995.24925943784,
+      "underprediction_sse_pct_within_group": 47.03997587670526
+    },
+    "下午/Cell_014": {
+      "points": 36,
+      "squared_error_share_pct": 0.07221090769329506,
+      "rmse_gap_contribution": 0.9965652039092381,
+      "bias": -101368.12339505377,
+      "rmse_within_group": 398016.8373777713,
+      "underprediction_sse_pct_within_group": 83.82983993763315
+    },
+    "下午/Cell_015": {
+      "points": 36,
+      "squared_error_share_pct": 0.32974709281508263,
+      "rmse_gap_contribution": 7.539907390208672,
+      "bias": -492559.6540212118,
+      "rmse_within_group": 850531.7496308048,
+      "underprediction_sse_pct_within_group": 97.91849114514298
+    },
+    "下午/Cell_016": {
+      "points": 36,
+      "squared_error_share_pct": 0.2693631164368247,
+      "rmse_gap_contribution": -0.7360917699104639,
+      "bias": -160842.9663897758,
+      "rmse_within_group": 768721.639211264,
+      "underprediction_sse_pct_within_group": 94.93326031532668
+    },
+    "下午/Cell_017": {
+      "points": 36,
+      "squared_error_share_pct": 0.055377501025458686,
+      "rmse_gap_contribution": -0.038755420198140184,
+      "bias": 99570.40455706035,
+      "rmse_within_group": 348551.3100052035,
+      "underprediction_sse_pct_within_group": 33.11371222885232
+    },
+    "下午/Cell_018": {
+      "points": 36,
+      "squared_error_share_pct": 0.09890878974214196,
+      "rmse_gap_contribution": -1.2057649880598726,
+      "bias": -128384.54773529635,
+      "rmse_within_group": 465819.3085022136,
+      "underprediction_sse_pct_within_group": 92.12227223843371
+    },
+    "下午/Cell_019": {
+      "points": 36,
+      "squared_error_share_pct": 0.28798484271541747,
+      "rmse_gap_contribution": -3.307259252059388,
+      "bias": -419060.6521911642,
+      "rmse_within_group": 794849.4126943976,
+      "underprediction_sse_pct_within_group": 99.25295189294344
+    },
+    "下午/Cell_020": {
+      "points": 36,
+      "squared_error_share_pct": 0.09492305637396942,
+      "rmse_gap_contribution": -5.355558235781602,
+      "bias": 222039.76572880978,
+      "rmse_within_group": 456337.22711149795,
+      "underprediction_sse_pct_within_group": 31.11501842231807
+    },
+    "下午/Cell_021": {
+      "points": 36,
+      "squared_error_share_pct": 4.350815039787555,
+      "rmse_gap_contribution": -17.403516426632173,
+      "bias": -1257839.5774318154,
+      "rmse_within_group": 3089479.7501606788,
+      "underprediction_sse_pct_within_group": 99.00009871225018
+    },
+    "下午/Cell_022": {
+      "points": 36,
+      "squared_error_share_pct": 0.0801285012871827,
+      "rmse_gap_contribution": -0.2834668931356504,
+      "bias": -85599.29470835117,
+      "rmse_within_group": 419269.77205238736,
+      "underprediction_sse_pct_within_group": 72.87688872859044
+    },
+    "下午/Cell_023": {
+      "points": 36,
+      "squared_error_share_pct": 0.20619022955969477,
+      "rmse_gap_contribution": -10.617674143127235,
+      "bias": 308146.1871083884,
+      "rmse_within_group": 672564.7219368913,
+      "underprediction_sse_pct_within_group": 24.153213715681165
+    },
+    "下午/Cell_024": {
+      "points": 36,
+      "squared_error_share_pct": 0.16517142564340792,
+      "rmse_gap_contribution": 10.042849368802521,
+      "bias": -432125.31800772046,
+      "rmse_within_group": 601959.8164546804,
+      "underprediction_sse_pct_within_group": 99.32284772005961
+    },
+    "下午/Cell_025": {
+      "points": 36,
+      "squared_error_share_pct": 14.71488413530625,
+      "rmse_gap_contribution": 133.94786715784088,
+      "bias": -3570632.2883129823,
+      "rmse_within_group": 5681702.185878351,
+      "underprediction_sse_pct_within_group": 99.96615509325521
+    },
+    "下午/Cell_026": {
+      "points": 36,
+      "squared_error_share_pct": 0.08204002007040796,
+      "rmse_gap_contribution": -3.5156964087723472,
+      "bias": 91224.96688452638,
+      "rmse_within_group": 424241.2770350733,
+      "underprediction_sse_pct_within_group": 41.833225992808174
+    },
+    "下午/Cell_027": {
+      "points": 36,
+      "squared_error_share_pct": 0.06081172371406151,
+      "rmse_gap_contribution": -0.11050543983354709,
+      "bias": -16378.893328901271,
+      "rmse_within_group": 365252.9222878446,
+      "underprediction_sse_pct_within_group": 74.88495305429072
+    },
+    "下午/Cell_028": {
+      "points": 36,
+      "squared_error_share_pct": 0.2830509241676027,
+      "rmse_gap_contribution": 7.865038115638967,
+      "bias": -294635.8843553995,
+      "rmse_within_group": 788011.0927304479,
+      "underprediction_sse_pct_within_group": 93.46250142957582
+    },
+    "下午/Cell_029": {
+      "points": 36,
+      "squared_error_share_pct": 0.6880121143375433,
+      "rmse_gap_contribution": 13.040598024416589,
+      "bias": -623464.0269196886,
+      "rmse_within_group": 1228564.8481147133,
+      "underprediction_sse_pct_within_group": 96.93039346110577
+    },
+    "下午/Cell_030": {
+      "points": 36,
+      "squared_error_share_pct": 0.07340496839164456,
+      "rmse_gap_contribution": -0.9219324378821314,
+      "bias": -87172.2701045072,
+      "rmse_within_group": 401294.09615570796,
+      "underprediction_sse_pct_within_group": 79.22756370721486
+    },
+    "晚高峰/Cell_001": {
+      "points": 36,
+      "squared_error_share_pct": 0.19051877963125935,
+      "rmse_gap_contribution": 23.832381094713163,
+      "bias": -262794.07458642294,
+      "rmse_within_group": 646500.6084120929,
+      "underprediction_sse_pct_within_group": 84.84697719133472
+    },
+    "晚高峰/Cell_002": {
+      "points": 36,
+      "squared_error_share_pct": 0.10049826586800813,
+      "rmse_gap_contribution": 6.081173389771676,
+      "bias": 21547.214831933663,
+      "rmse_within_group": 469547.2770756424,
+      "underprediction_sse_pct_within_group": 53.73851277069616
+    },
+    "晚高峰/Cell_003": {
+      "points": 36,
+      "squared_error_share_pct": 0.1490556855735153,
+      "rmse_gap_contribution": 1.3307192428079486,
+      "bias": 125049.56676855704,
+      "rmse_within_group": 571839.7166564617,
+      "underprediction_sse_pct_within_group": 42.0253088678157
+    },
+    "晚高峰/Cell_004": {
+      "points": 36,
+      "squared_error_share_pct": 0.06261132556343652,
+      "rmse_gap_contribution": 0.3393506301367917,
+      "bias": -87871.41488312959,
+      "rmse_within_group": 370617.98597475997,
+      "underprediction_sse_pct_within_group": 86.70273959273293
+    },
+    "晚高峰/Cell_005": {
+      "points": 36,
+      "squared_error_share_pct": 0.163752927932158,
+      "rmse_gap_contribution": -3.573600395574024,
+      "bias": 431216.1758431268,
+      "rmse_within_group": 599369.4173655052,
+      "underprediction_sse_pct_within_group": 12.080017904538574
+    },
+    "晚高峰/Cell_006": {
+      "points": 36,
+      "squared_error_share_pct": 0.14730572595334923,
+      "rmse_gap_contribution": -1.8702130041469889,
+      "bias": 212207.75691105597,
+      "rmse_within_group": 568473.0188368828,
+      "underprediction_sse_pct_within_group": 32.140205420946266
+    },
+    "晚高峰/Cell_007": {
+      "points": 36,
+      "squared_error_share_pct": 0.14488772680942183,
+      "rmse_gap_contribution": -1.5588359315520648,
+      "bias": -217966.8424065445,
+      "rmse_within_group": 563788.0180852272,
+      "underprediction_sse_pct_within_group": 82.08315537027018
+    },
+    "晚高峰/Cell_008": {
+      "points": 36,
+      "squared_error_share_pct": 0.10448877688577225,
+      "rmse_gap_contribution": 1.8668087505395103,
+      "bias": 338987.13270651165,
+      "rmse_within_group": 478778.7485009837,
+      "underprediction_sse_pct_within_group": 6.033196298345742
+    },
+    "晚高峰/Cell_009": {
+      "points": 36,
+      "squared_error_share_pct": 0.897775981541714,
+      "rmse_gap_contribution": 14.412269913738633,
+      "bias": -673702.3099639044,
+      "rmse_within_group": 1403408.2772270583,
+      "underprediction_sse_pct_within_group": 99.79122813234528
+    },
+    "晚高峰/Cell_010": {
+      "points": 36,
+      "squared_error_share_pct": 0.04829462000974582,
+      "rmse_gap_contribution": -0.1099404837589986,
+      "bias": -25047.03127993177,
+      "rmse_within_group": 325498.82044562104,
+      "underprediction_sse_pct_within_group": 62.52458682901722
+    },
+    "晚高峰/Cell_011": {
+      "points": 36,
+      "squared_error_share_pct": 1.496583281022971,
+      "rmse_gap_contribution": -9.227900117081667,
+      "bias": -1069366.041831688,
+      "rmse_within_group": 1811967.8474479602,
+      "underprediction_sse_pct_within_group": 97.14274479534244
+    },
+    "晚高峰/Cell_012": {
+      "points": 36,
+      "squared_error_share_pct": 0.06237114146472214,
+      "rmse_gap_contribution": -2.777191227275003,
+      "bias": 97358.98144450407,
+      "rmse_within_group": 369906.4367491251,
+      "underprediction_sse_pct_within_group": 39.10413803018842
+    },
+    "晚高峰/Cell_013": {
+      "points": 36,
+      "squared_error_share_pct": 0.06617457821243831,
+      "rmse_gap_contribution": -1.1531285909244902,
+      "bias": 33968.88793022278,
+      "rmse_within_group": 381018.1231083579,
+      "underprediction_sse_pct_within_group": 57.59657623354018
+    },
+    "晚高峰/Cell_014": {
+      "points": 36,
+      "squared_error_share_pct": 0.1451907673324352,
+      "rmse_gap_contribution": -22.647891656092465,
+      "bias": 226765.26834883128,
+      "rmse_within_group": 564377.3066920171,
+      "underprediction_sse_pct_within_group": 20.432466555617314
+    },
+    "晚高峰/Cell_015": {
+      "points": 36,
+      "squared_error_share_pct": 0.33528229342689003,
+      "rmse_gap_contribution": 7.949765399288567,
+      "bias": -555468.6111048064,
+      "rmse_within_group": 857640.6389558364,
+      "underprediction_sse_pct_within_group": 97.38865260427802
+    },
+    "晚高峰/Cell_016": {
+      "points": 36,
+      "squared_error_share_pct": 0.035729921058554895,
+      "rmse_gap_contribution": -1.0514153408938192,
+      "bias": 62262.03833511397,
+      "rmse_within_group": 279972.94833006064,
+      "underprediction_sse_pct_within_group": 33.00414666976898
+    },
+    "晚高峰/Cell_017": {
+      "points": 36,
+      "squared_error_share_pct": 0.3127241293151031,
+      "rmse_gap_contribution": -1.5112427744352788,
+      "bias": 591363.1259627021,
+      "rmse_within_group": 828286.7965256564,
+      "underprediction_sse_pct_within_group": 1.8699291863960028
+    },
+    "晚高峰/Cell_018": {
+      "points": 36,
+      "squared_error_share_pct": 0.04752568915102329,
+      "rmse_gap_contribution": -0.6089484951853265,
+      "bias": -126415.32796076396,
+      "rmse_within_group": 322897.18136926595,
+      "underprediction_sse_pct_within_group": 83.45389662309817
+    },
+    "晚高峰/Cell_019": {
+      "points": 36,
+      "squared_error_share_pct": 0.1346072103662212,
+      "rmse_gap_contribution": -1.6213370061005337,
+      "bias": -299568.27116000303,
+      "rmse_within_group": 543418.2310441909,
+      "underprediction_sse_pct_within_group": 94.28813873164839
+    },
+    "晚高峰/Cell_020": {
+      "points": 36,
+      "squared_error_share_pct": 0.5588514323441603,
+      "rmse_gap_contribution": 4.233499120971489,
+      "bias": -472903.21287095506,
+      "rmse_within_group": 1107256.4698954057,
+      "underprediction_sse_pct_within_group": 95.88736752427629
+    },
+    "晚高峰/Cell_021": {
+      "points": 36,
+      "squared_error_share_pct": 0.28200660432572694,
+      "rmse_gap_contribution": -4.377117644827386,
+      "bias": -167985.19842294266,
+      "rmse_within_group": 786556.0611253616,
+      "underprediction_sse_pct_within_group": 73.86778085823391
+    },
+    "晚高峰/Cell_022": {
+      "points": 36,
+      "squared_error_share_pct": 0.07961318312187027,
+      "rmse_gap_contribution": -0.37572887751682454,
+      "bias": -46276.643429139054,
+      "rmse_within_group": 417919.40469337004,
+      "underprediction_sse_pct_within_group": 62.8395007647808
+    },
+    "晚高峰/Cell_023": {
+      "points": 36,
+      "squared_error_share_pct": 0.823751841681191,
+      "rmse_gap_contribution": 37.97883160389299,
+      "bias": -500608.1903798994,
+      "rmse_within_group": 1344306.3241179613,
+      "underprediction_sse_pct_within_group": 93.51263002155767
+    },
+    "晚高峰/Cell_024": {
+      "points": 36,
+      "squared_error_share_pct": 25.288028798128945,
+      "rmse_gap_contribution": 64.01662349366347,
+      "bias": -2725134.2361488547,
+      "rmse_within_group": 7448306.353461037,
+      "underprediction_sse_pct_within_group": 99.95723363171227
+    },
+    "晚高峰/Cell_025": {
+      "points": 36,
+      "squared_error_share_pct": 0.218678282699064,
+      "rmse_gap_contribution": 4.732193218545452,
+      "bias": -326629.2001594442,
+      "rmse_within_group": 692632.5062722724,
+      "underprediction_sse_pct_within_group": 91.76792188512528
+    },
+    "晚高峰/Cell_026": {
+      "points": 36,
+      "squared_error_share_pct": 0.0960530080646024,
+      "rmse_gap_contribution": -2.1903408482456705,
+      "bias": 219876.1696341115,
+      "rmse_within_group": 459045.2813081772,
+      "underprediction_sse_pct_within_group": 32.10783729842966
+    },
+    "晚高峰/Cell_027": {
+      "points": 36,
+      "squared_error_share_pct": 0.04946373168681008,
+      "rmse_gap_contribution": -0.8892874552895723,
+      "bias": 85087.02748723111,
+      "rmse_within_group": 329415.0836514448,
+      "underprediction_sse_pct_within_group": 39.54986564401581
+    },
+    "晚高峰/Cell_028": {
+      "points": 36,
+      "squared_error_share_pct": 0.07771139862058012,
+      "rmse_gap_contribution": 0.26788585276570737,
+      "bias": 60136.28254087562,
+      "rmse_within_group": 412897.6442819576,
+      "underprediction_sse_pct_within_group": 45.31416211016215
+    },
+    "晚高峰/Cell_029": {
+      "points": 36,
+      "squared_error_share_pct": 0.14171395109219667,
+      "rmse_gap_contribution": 0.13313832659377975,
+      "bias": 13438.574081459685,
+      "rmse_within_group": 557578.9192808106,
+      "underprediction_sse_pct_within_group": 56.33801082662742
+    },
+    "晚高峰/Cell_030": {
+      "points": 36,
+      "squared_error_share_pct": 0.056031430435580155,
+      "rmse_gap_contribution": -0.3464707193962376,
+      "bias": -77536.62983221283,
+      "rmse_within_group": 350603.2175127321,
+      "underprediction_sse_pct_within_group": 67.57903255580167
+    },
+    "晚上/Cell_001": {
+      "points": 24,
+      "squared_error_share_pct": 0.24786866441979147,
+      "rmse_gap_contribution": 21.67352931521681,
+      "bias": -175269.7928607037,
+      "rmse_within_group": 903142.9274747217,
+      "underprediction_sse_pct_within_group": 87.98271601864627
+    },
+    "晚上/Cell_002": {
+      "points": 24,
+      "squared_error_share_pct": 0.0737418512808265,
+      "rmse_gap_contribution": 2.46391430884689,
+      "bias": -6939.490660376167,
+      "rmse_within_group": 492609.39468304615,
+      "underprediction_sse_pct_within_group": 52.878653398756185
+    },
+    "晚上/Cell_003": {
+      "points": 24,
+      "squared_error_share_pct": 0.18717984155155007,
+      "rmse_gap_contribution": -0.09411522365375596,
+      "bias": -180419.14767012474,
+      "rmse_within_group": 784829.3026155754,
+      "underprediction_sse_pct_within_group": 72.30014026125306
+    },
+    "晚上/Cell_004": {
+      "points": 24,
+      "squared_error_share_pct": 0.07545175920502604,
+      "rmse_gap_contribution": 1.6834919322776298,
+      "bias": -101814.82932017853,
+      "rmse_within_group": 498287.91806342336,
+      "underprediction_sse_pct_within_group": 83.48560117671667
+    },
+    "晚上/Cell_005": {
+      "points": 24,
+      "squared_error_share_pct": 0.21710545036734322,
+      "rmse_gap_contribution": 1.8945085444780572,
+      "bias": 33691.8141897949,
+      "rmse_within_group": 845241.9342308989,
+      "underprediction_sse_pct_within_group": 52.77670879502814
+    },
+    "晚上/Cell_006": {
+      "points": 24,
+      "squared_error_share_pct": 0.664834659870103,
+      "rmse_gap_contribution": -10.27408494265429,
+      "bias": -392763.30392165016,
+      "rmse_within_group": 1479116.8964966224,
+      "underprediction_sse_pct_within_group": 92.66173184439685
+    },
+    "晚上/Cell_007": {
+      "points": 24,
+      "squared_error_share_pct": 0.12166782143186029,
+      "rmse_gap_contribution": -3.4671456941209295,
+      "bias": -256460.66695344448,
+      "rmse_within_group": 632752.0164171288,
+      "underprediction_sse_pct_within_group": 89.80629161938579
+    },
+    "晚上/Cell_008": {
+      "points": 24,
+      "squared_error_share_pct": 0.12167153774761826,
+      "rmse_gap_contribution": 1.8585810617431804,
+      "bias": 435497.3432168761,
+      "rmse_within_group": 632761.6799760943,
+      "underprediction_sse_pct_within_group": 6.1727097527682915
+    },
+    "晚上/Cell_009": {
+      "points": 24,
+      "squared_error_share_pct": 1.2706198995995401,
+      "rmse_gap_contribution": -1.7804844196431708,
+      "bias": -1125671.2868109306,
+      "rmse_within_group": 2044812.532795278,
+      "underprediction_sse_pct_within_group": 99.9394196197779
+    },
+    "晚上/Cell_010": {
+      "points": 24,
+      "squared_error_share_pct": 0.20187546937932477,
+      "rmse_gap_contribution": -2.7495731196711373,
+      "bias": -669675.2737198175,
+      "rmse_within_group": 815055.9960278567,
+      "underprediction_sse_pct_within_group": 99.79132862942134
+    },
+    "晚上/Cell_011": {
+      "points": 24,
+      "squared_error_share_pct": 0.5226036296930484,
+      "rmse_gap_contribution": -2.0176540153249856,
+      "bias": -1091497.1834085812,
+      "rmse_within_group": 1311390.0459272917,
+      "underprediction_sse_pct_within_group": 99.86684532986862
+    },
+    "晚上/Cell_012": {
+      "points": 24,
+      "squared_error_share_pct": 0.09607431127459633,
+      "rmse_gap_contribution": 4.621600538579399,
+      "bias": -288745.7809790108,
+      "rmse_within_group": 562275.6960805315,
+      "underprediction_sse_pct_within_group": 87.5988699785472
+    },
+    "晚上/Cell_013": {
+      "points": 24,
+      "squared_error_share_pct": 0.0496069455073193,
+      "rmse_gap_contribution": 0.45334801882872267,
+      "bias": -63048.27960754343,
+      "rmse_within_group": 404033.07171252224,
+      "underprediction_sse_pct_within_group": 76.6719943131634
+    },
+    "晚上/Cell_014": {
+      "points": 24,
+      "squared_error_share_pct": 0.18407434387078564,
+      "rmse_gap_contribution": 49.185749889444146,
+      "bias": -306950.1281818586,
+      "rmse_within_group": 778291.5271238668,
+      "underprediction_sse_pct_within_group": 89.63804476662061
+    },
+    "晚上/Cell_015": {
+      "points": 24,
+      "squared_error_share_pct": 0.5051417149611219,
+      "rmse_gap_contribution": 0.02601998753379061,
+      "bias": -819355.99928179,
+      "rmse_within_group": 1289294.9723930112,
+      "underprediction_sse_pct_within_group": 98.98333549339004
+    },
+    "晚上/Cell_016": {
+      "points": 24,
+      "squared_error_share_pct": 0.4382850407641225,
+      "rmse_gap_contribution": 11.442122854852881,
+      "bias": -966924.5088430666,
+      "rmse_within_group": 1200947.4266588185,
+      "underprediction_sse_pct_within_group": 100.0
+    },
+    "晚上/Cell_017": {
+      "points": 24,
+      "squared_error_share_pct": 0.29607079118809004,
+      "rmse_gap_contribution": 10.18035776188636,
+      "bias": 102230.61522837282,
+      "rmse_within_group": 987059.7757814659,
+      "underprediction_sse_pct_within_group": 62.51781990079163
+    },
+    "晚上/Cell_018": {
+      "points": 24,
+      "squared_error_share_pct": 0.03340974155458239,
+      "rmse_gap_contribution": -0.5147400361066617,
+      "bias": -94785.82970390447,
+      "rmse_within_group": 331575.3448814115,
+      "underprediction_sse_pct_within_group": 84.13866467794408
+    },
+    "晚上/Cell_019": {
+      "points": 24,
+      "squared_error_share_pct": 0.07266445272305139,
+      "rmse_gap_contribution": -2.6193700295958346,
+      "bias": -149745.54976404607,
+      "rmse_within_group": 488997.54127670027,
+      "underprediction_sse_pct_within_group": 76.6615605054678
+    },
+    "晚上/Cell_020": {
+      "points": 24,
+      "squared_error_share_pct": 0.09487797441007403,
+      "rmse_gap_contribution": 0.20399407184917415,
+      "bias": 70107.23435999415,
+      "rmse_within_group": 558763.9439068491,
+      "underprediction_sse_pct_within_group": 43.51434054229462
+    },
+    "晚上/Cell_021": {
+      "points": 24,
+      "squared_error_share_pct": 0.08482148722632013,
+      "rmse_gap_contribution": 2.0488468518678222,
+      "bias": 182178.5753842224,
+      "rmse_within_group": 528321.8999989536,
+      "underprediction_sse_pct_within_group": 34.27679447008035
+    },
+    "晚上/Cell_022": {
+      "points": 24,
+      "squared_error_share_pct": 0.08851717406855966,
+      "rmse_gap_contribution": 2.7469780039045397,
+      "bias": -348399.76627305127,
+      "rmse_within_group": 539708.729033601,
+      "underprediction_sse_pct_within_group": 96.1266685528923
+    },
+    "晚上/Cell_023": {
+      "points": 24,
+      "squared_error_share_pct": 0.6670167497135934,
+      "rmse_gap_contribution": 40.21774556699461,
+      "bias": -1164160.8007873325,
+      "rmse_within_group": 1481542.2528647697,
+      "underprediction_sse_pct_within_group": 99.9844876169897
+    },
+    "晚上/Cell_024": {
+      "points": 24,
+      "squared_error_share_pct": 0.14069785122412704,
+      "rmse_gap_contribution": 10.13166551684352,
+      "bias": -503617.61708461615,
+      "rmse_within_group": 680439.3238932533,
+      "underprediction_sse_pct_within_group": 96.29950377507488
+    },
+    "晚上/Cell_025": {
+      "points": 24,
+      "squared_error_share_pct": 0.19962277415736437,
+      "rmse_gap_contribution": 3.990141465456796,
+      "bias": -371467.4635742223,
+      "rmse_within_group": 810495.7004124342,
+      "underprediction_sse_pct_within_group": 95.0770314964637
+    },
+    "晚上/Cell_026": {
+      "points": 24,
+      "squared_error_share_pct": 0.06579301756354208,
+      "rmse_gap_contribution": -0.09866854903421589,
+      "bias": 242607.63028369084,
+      "rmse_within_group": 465302.7022835079,
+      "underprediction_sse_pct_within_group": 14.35889902261032
+    },
+    "晚上/Cell_027": {
+      "points": 24,
+      "squared_error_share_pct": 0.07872742614842507,
+      "rmse_gap_contribution": 3.06068950782959,
+      "bias": -234919.25737720542,
+      "rmse_within_group": 508989.3537864634,
+      "underprediction_sse_pct_within_group": 92.03547391654168
+    },
+    "晚上/Cell_028": {
+      "points": 24,
+      "squared_error_share_pct": 0.09257002599205724,
+      "rmse_gap_contribution": -3.1855808409243918,
+      "bias": 108031.80673841306,
+      "rmse_within_group": 551926.0147574985,
+      "underprediction_sse_pct_within_group": 57.30911650713252
+    },
+    "晚上/Cell_029": {
+      "points": 24,
+      "squared_error_share_pct": 0.14189908027177645,
+      "rmse_gap_contribution": -1.7060617206330395,
+      "bias": 366233.4189060768,
+      "rmse_within_group": 683337.8269296928,
+      "underprediction_sse_pct_within_group": 17.381841204554153
+    },
+    "晚上/Cell_030": {
+      "points": 24,
+      "squared_error_share_pct": 0.11863001297159229,
+      "rmse_gap_contribution": -2.2883489223105276,
+      "bias": -356549.2614358368,
+      "rmse_within_group": 624802.791056744,
+      "underprediction_sse_pct_within_group": 95.24199880177356
+    },
+    "夜间高峰/Cell_001": {
+      "points": 37,
+      "squared_error_share_pct": 0.8299860746559492,
+      "rmse_gap_contribution": -129.05218024087526,
+      "bias": -811485.3189459306,
+      "rmse_within_group": 1331023.838619144,
+      "underprediction_sse_pct_within_group": 97.24282226656493
+    },
+    "夜间高峰/Cell_002": {
+      "points": 37,
+      "squared_error_share_pct": 0.23673104939062875,
+      "rmse_gap_contribution": -9.525886336094825,
+      "bias": 12140.588838102938,
+      "rmse_within_group": 710850.1222106788,
+      "underprediction_sse_pct_within_group": 62.36742669362562
+    },
+    "夜间高峰/Cell_003": {
+      "points": 37,
+      "squared_error_share_pct": 0.24327182503098677,
+      "rmse_gap_contribution": -5.735312914599153,
+      "bias": -303847.4973943151,
+      "rmse_within_group": 720603.4506034086,
+      "underprediction_sse_pct_within_group": 87.33298793474142
+    },
+    "夜间高峰/Cell_004": {
+      "points": 37,
+      "squared_error_share_pct": 1.143580408851009,
+      "rmse_gap_contribution": -1.742393926974044,
+      "bias": -294887.90215828066,
+      "rmse_within_group": 1562369.6147509173,
+      "underprediction_sse_pct_within_group": 98.59370877902951
+    },
+    "夜间高峰/Cell_005": {
+      "points": 37,
+      "squared_error_share_pct": 0.2468540514608755,
+      "rmse_gap_contribution": 6.300108232661669,
+      "bias": -149195.51003030717,
+      "rmse_within_group": 725889.5770903951,
+      "underprediction_sse_pct_within_group": 77.71316140605971
+    },
+    "夜间高峰/Cell_006": {
+      "points": 37,
+      "squared_error_share_pct": 1.1147460823886353,
+      "rmse_gap_contribution": -36.39268040309548,
+      "bias": -74860.4141549369,
+      "rmse_within_group": 1542547.009606091,
+      "underprediction_sse_pct_within_group": 80.69772770220035
+    },
+    "夜间高峰/Cell_007": {
+      "points": 37,
+      "squared_error_share_pct": 0.49659656751598336,
+      "rmse_gap_contribution": -98.29076476542383,
+      "bias": -503724.50757522346,
+      "rmse_within_group": 1029561.4846581346,
+      "underprediction_sse_pct_within_group": 97.71146369342932
+    },
+    "夜间高峰/Cell_008": {
+      "points": 37,
+      "squared_error_share_pct": 0.08476841884132541,
+      "rmse_gap_contribution": 0.7958707391026297,
+      "bias": 300093.57265055756,
+      "rmse_within_group": 425370.60216072894,
+      "underprediction_sse_pct_within_group": 10.730269325908214
+    },
+    "夜间高峰/Cell_009": {
+      "points": 37,
+      "squared_error_share_pct": 0.03537985301936573,
+      "rmse_gap_contribution": 0.664760015764878,
+      "bias": 169415.11848521596,
+      "rmse_within_group": 274807.4125059148,
+      "underprediction_sse_pct_within_group": 21.12870300745087
+    },
+    "夜间高峰/Cell_010": {
+      "points": 37,
+      "squared_error_share_pct": 0.1696515917640368,
+      "rmse_gap_contribution": 15.19278037965192,
+      "bias": 147410.55854803347,
+      "rmse_within_group": 601768.4302155393,
+      "underprediction_sse_pct_within_group": 35.23676889772172
+    },
+    "夜间高峰/Cell_011": {
+      "points": 37,
+      "squared_error_share_pct": 0.7071290957975045,
+      "rmse_gap_contribution": -114.35476287546604,
+      "bias": -696574.4675354682,
+      "rmse_within_group": 1228569.6553844165,
+      "underprediction_sse_pct_within_group": 96.75744590143027
+    },
+    "夜间高峰/Cell_012": {
+      "points": 37,
+      "squared_error_share_pct": 1.1186214308566027,
+      "rmse_gap_contribution": 1.0380296580220492,
+      "bias": -908346.624120202,
+      "rmse_within_group": 1545225.969791,
+      "underprediction_sse_pct_within_group": 99.9005376639571
+    },
+    "夜间高峰/Cell_013": {
+      "points": 37,
+      "squared_error_share_pct": 0.061234766518204885,
+      "rmse_gap_contribution": -1.5276817588749658,
+      "bias": 199309.52087217354,
+      "rmse_within_group": 361534.26447522524,
+      "underprediction_sse_pct_within_group": 12.751504651079365
+    },
+    "夜间高峰/Cell_014": {
+      "points": 37,
+      "squared_error_share_pct": 0.4196835747026274,
+      "rmse_gap_contribution": 4.933812882152152,
+      "bias": -255213.88364576688,
+      "rmse_within_group": 946479.9469191147,
+      "underprediction_sse_pct_within_group": 81.01344196226422
+    },
+    "夜间高峰/Cell_015": {
+      "points": 37,
+      "squared_error_share_pct": 0.5979795130953931,
+      "rmse_gap_contribution": 38.43476273392596,
+      "bias": 380321.0929138982,
+      "rmse_within_group": 1129779.2223222416,
+      "underprediction_sse_pct_within_group": 48.18943648532121
+    },
+    "夜间高峰/Cell_016": {
+      "points": 37,
+      "squared_error_share_pct": 0.14555407136187756,
+      "rmse_gap_contribution": 1.117268215253189,
+      "bias": -202426.33128082566,
+      "rmse_within_group": 557394.4109554032,
+      "underprediction_sse_pct_within_group": 85.91880663693776
+    },
+    "夜间高峰/Cell_017": {
+      "points": 37,
+      "squared_error_share_pct": 1.800428788723234,
+      "rmse_gap_contribution": 107.4189008957791,
+      "bias": 625819.3449581787,
+      "rmse_within_group": 1960371.6129854154,
+      "underprediction_sse_pct_within_group": 56.90872024883553
+    },
+    "夜间高峰/Cell_018": {
+      "points": 37,
+      "squared_error_share_pct": 0.12082646264838445,
+      "rmse_gap_contribution": 1.5266675536274568,
+      "bias": -285746.5721358294,
+      "rmse_within_group": 507845.3278917102,
+      "underprediction_sse_pct_within_group": 96.33413131668657
+    },
+    "夜间高峰/Cell_019": {
+      "points": 37,
+      "squared_error_share_pct": 0.25359274363412937,
+      "rmse_gap_contribution": -0.9957737961366034,
+      "bias": -210323.22379209546,
+      "rmse_within_group": 735730.6384246777,
+      "underprediction_sse_pct_within_group": 92.08505445128958
+    },
+    "夜间高峰/Cell_020": {
+      "points": 37,
+      "squared_error_share_pct": 0.7285275555237927,
+      "rmse_gap_contribution": -1.0932141622073392,
+      "bias": -618735.8642562614,
+      "rmse_within_group": 1247020.009854638,
+      "underprediction_sse_pct_within_group": 94.48152599774816
+    },
+    "夜间高峰/Cell_021": {
+      "points": 37,
+      "squared_error_share_pct": 0.7105491422861735,
+      "rmse_gap_contribution": -5.140398572144257,
+      "bias": -489986.64177956525,
+      "rmse_within_group": 1231537.0747182094,
+      "underprediction_sse_pct_within_group": 98.7951483389587
+    },
+    "夜间高峰/Cell_022": {
+      "points": 37,
+      "squared_error_share_pct": 0.2505725674929728,
+      "rmse_gap_contribution": -4.544152454711928,
+      "bias": -239239.2186268025,
+      "rmse_within_group": 731336.4044960721,
+      "underprediction_sse_pct_within_group": 85.79370670458695
+    },
+    "夜间高峰/Cell_023": {
+      "points": 37,
+      "squared_error_share_pct": 0.2993413772794656,
+      "rmse_gap_contribution": -88.07613036515836,
+      "bias": -429016.47161914874,
+      "rmse_within_group": 799344.1612810693,
+      "underprediction_sse_pct_within_group": 95.06715501786347
+    },
+    "夜间高峰/Cell_024": {
+      "points": 37,
+      "squared_error_share_pct": 1.98465783682657,
+      "rmse_gap_contribution": 12.709124826989664,
+      "bias": -878582.9142885715,
+      "rmse_within_group": 2058226.9121924306,
+      "underprediction_sse_pct_within_group": 99.45388160756094
+    },
+    "夜间高峰/Cell_025": {
+      "points": 37,
+      "squared_error_share_pct": 0.0964931005988596,
+      "rmse_gap_contribution": 0.5693883420260666,
+      "bias": -199839.9307488567,
+      "rmse_within_group": 453835.6017046443,
+      "underprediction_sse_pct_within_group": 91.16966587593582
+    },
+    "夜间高峰/Cell_026": {
+      "points": 37,
+      "squared_error_share_pct": 0.14736470330701337,
+      "rmse_gap_contribution": -0.11556370779353066,
+      "bias": 409604.38788493845,
+      "rmse_within_group": 560850.5728788176,
+      "underprediction_sse_pct_within_group": 7.307746033890097
+    },
+    "夜间高峰/Cell_027": {
+      "points": 37,
+      "squared_error_share_pct": 0.18585646501803463,
+      "rmse_gap_contribution": -2.113181023704154,
+      "bias": -141775.2820834643,
+      "rmse_within_group": 629853.0940555865,
+      "underprediction_sse_pct_within_group": 82.14662602531139
+    },
+    "夜间高峰/Cell_028": {
+      "points": 37,
+      "squared_error_share_pct": 0.8113981898432837,
+      "rmse_gap_contribution": 16.276394312842523,
+      "bias": -941992.856081579,
+      "rmse_within_group": 1316035.0258397511,
+      "underprediction_sse_pct_within_group": 97.7268270373661
+    },
+    "夜间高峰/Cell_029": {
+      "points": 37,
+      "squared_error_share_pct": 0.045259477300292866,
+      "rmse_gap_contribution": 0.6225928849662195,
+      "bias": 79660.92259628091,
+      "rmse_within_group": 310817.3102217557,
+      "underprediction_sse_pct_within_group": 37.284756259325505
+    },
+    "夜间高峰/Cell_030": {
+      "points": 37,
+      "squared_error_share_pct": 0.15036933829129517,
+      "rmse_gap_contribution": -2.180234457832009,
+      "bias": -228226.9186420931,
+      "rmse_within_group": 566539.3436607054,
+      "underprediction_sse_pct_within_group": 98.53091094419585
+    }
+  },
+  "top_squared_errors": [
+    {
+      "time": "2024-12-06 18:45:00",
+      "cell": "Cell_024",
+      "actual": 28952521.0,
+      "probability": 1562611.0594669273,
+      "incumbent": 1569095.6245264637,
+      "squared_error_share_pct": 9.499016081136574
+    },
+    {
+      "time": "2024-12-06 18:50:00",
+      "cell": "Cell_024",
+      "actual": 23682203.0,
+      "probability": 1506527.579328431,
+      "incumbent": 1512664.2141808271,
+      "squared_error_share_pct": 6.226602289625627
+    },
+    {
+      "time": "2024-12-06 18:55:00",
+      "cell": "Cell_024",
+      "actual": 23557685.0,
+      "probability": 1488682.3290300146,
+      "incumbent": 1493053.4561071012,
+      "squared_error_share_pct": 6.166842103137469
+    },
+    {
+      "time": "2024-12-06 19:00:00",
+      "cell": "Cell_024",
+      "actual": 17107115.0,
+      "probability": 1485013.0078560312,
+      "incumbent": 1489395.2101442607,
+      "squared_error_share_pct": 3.090127166332242
+    },
+    {
+      "time": "2024-12-06 15:25:00",
+      "cell": "Cell_025",
+      "actual": 16418195.0,
+      "probability": 1460295.8055363176,
+      "incumbent": 1468257.0033520362,
+      "squared_error_share_pct": 2.8329481014674656
+    },
+    {
+      "time": "2024-12-06 15:50:00",
+      "cell": "Cell_025",
+      "actual": 16319104.0,
+      "probability": 1584423.0129356936,
+      "incumbent": 1591607.2584954721,
+      "squared_error_share_pct": 2.7490262670483636
+    },
+    {
+      "time": "2024-12-06 01:55:00",
+      "cell": "Cell_003",
+      "actual": 13201160.0,
+      "probability": 934074.948634122,
+      "incumbent": 932503.0301873555,
+      "squared_error_share_pct": 1.905373703445382
+    },
+    {
+      "time": "2024-12-06 15:30:00",
+      "cell": "Cell_025",
+      "actual": 13469116.0,
+      "probability": 1570524.2751883215,
+      "incumbent": 1581506.1415504823,
+      "squared_error_share_pct": 1.7926212491811746
+    },
+    {
+      "time": "2024-12-06 15:45:00",
+      "cell": "Cell_021",
+      "actual": 13435569.0,
+      "probability": 1984541.9458136915,
+      "incumbent": 1981222.2477825917,
+      "squared_error_share_pct": 1.6602989598476445
+    },
+    {
+      "time": "2024-12-06 15:15:00",
+      "cell": "Cell_025",
+      "actual": 11587654.0,
+      "probability": 1413857.8741467153,
+      "incumbent": 1423382.4769074963,
+      "squared_error_share_pct": 1.3105798164904934
+    },
+    {
+      "time": "2024-12-06 15:45:00",
+      "cell": "Cell_025",
+      "actual": 11763942.0,
+      "probability": 1639213.0128479153,
+      "incumbent": 1647383.2039770707,
+      "squared_error_share_pct": 1.297968726319846
+    },
+    {
+      "time": "2024-12-06 09:10:00",
+      "cell": "Cell_012",
+      "actual": 10848601.0,
+      "probability": 918345.3519231086,
+      "incumbent": 916454.6260698582,
+      "squared_error_share_pct": 1.2485854591789682
+    }
+  ],
+  "true_3m_plus": {
+    "points": 700,
+    "squared_error_share_pct": 79.28035614824672,
+    "rmse_gap_contribution": -94.42200277228656,
+    "bias": -1709168.9686003723,
+    "rmse_within_group": 2990784.140702974,
+    "underprediction_sse_pct_within_group": 99.58574130889669
+  },
+  "true_3m_plus_forecast_below_3m": {
+    "points": 439,
+    "squared_error_share_pct": 75.09171369719407,
+    "rmse_gap_contribution": 91.17084834276302,
+    "bias": -2396104.5187024977,
+    "rmse_within_group": 3675488.2653256063,
+    "underprediction_sse_pct_within_group": 99.99999999999999
+  },
+  "night_true_3m_plus": {
+    "points": 209,
+    "squared_error_share_pct": 11.247382145755681,
+    "rmse_gap_contribution": -620.315534490609,
+    "bias": -1221224.1402940804,
+    "rmse_within_group": 2061597.4831585037,
+    "underprediction_sse_pct_within_group": 97.40673867388324
+  }
+}
