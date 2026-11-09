@@ -13,3 +13,5 @@
 Frozen 预测在 30 万至 100 万之间时，TimeGPT 权重在对数尺度上从 0 升到 0.5，随后保持 0.5。微调版和对应融合的 RMSE 分别下降 0.0743% 和 0.1082%，其余四项均上升。五项分数均来自这一个历史窗口。试验结论保留 Frozen 作为比较基准。
 
 ZIP 包含原始历史数据、两次调用共用的输入、对齐预测、验证真值、Frozen 对照及其摘要、两组融合数组、配置、分数和复算代码。解压后运行 `python replay_cell30_timegpt.py` 即可本地核对文件摘要并重算五行指标。 [GitHub 发布](https://github.com/Alert886/Aie1903-competition/releases/tag/cell30-timegpt-pilot-20261109)
+
+[查看实际运行参数和复现步骤](TIMEGPT_RUNBOOK.md)
