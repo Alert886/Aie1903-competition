@@ -1,0 +1,93 @@
+{
+  "submission": {
+    "track": "cell30",
+    "submitted_at": "2026-11-12 01:38:17",
+    "file": "cell30_TRIAL23_REGULARIZED_RESEARCH_1728_20261112.csv",
+    "submission_id": "4fa1484a-0913-44fe-b748-9011f3dc454e",
+    "evaluator": "aie1903-pdf-1",
+    "status": "Scored",
+    "MAE": 420862.7013,
+    "RMSE": 864424.1758,
+    "MAPE": 33.6538,
+    "masked_low": 30.0649,
+    "masked_high": 25.4952
+  },
+  "source_url": "http://10.20.30.29:8000/submit",
+  "source_method": "Read-only authenticated visible portal accessibility text",
+  "retrieved_date": "2026-11-12",
+  "timezone": "Asia/Shanghai",
+  "submitted_by": "user",
+  "agent_submitted": false,
+  "local_csv_sha256": "573d51718d93b32a15df813a2c795acbc54058ed3236f18e2b3e60a5fa2b04ec",
+  "csv_identity_note": "User reported submitting supplied file; visible filename matches. Portal does not expose uploaded content hash.",
+  "comparisons": [
+    {
+      "metric": "MAE",
+      "official_this": 420862.7013,
+      "previous_best": 419470.4158,
+      "previous_best_file": "CELL30_20261108_SECOND_GUARDED.csv",
+      "gain_vs_previous_best_pct": -0.33191506422322525,
+      "second_guarded": 419470.4158,
+      "gain_vs_second_guarded_pct": -0.33191506422322525,
+      "new_individual_record": false
+    },
+    {
+      "metric": "RMSE",
+      "official_this": 864424.1758,
+      "previous_best": 853683.0441,
+      "previous_best_file": "cell30_R65_SEVEN_FAMILY_GRAND_PARETO_WEEKEND_ADAPTED.csv",
+      "gain_vs_previous_best_pct": -1.258210734561783,
+      "second_guarded": 863985.5115,
+      "gain_vs_second_guarded_pct": -0.05077218242218174,
+      "new_individual_record": false
+    },
+    {
+      "metric": "MAPE",
+      "official_this": 33.6538,
+      "previous_best": 33.3211,
+      "previous_best_file": "CELL30_20261108_SECOND_GUARDED.csv",
+      "gain_vs_previous_best_pct": -0.998466437182446,
+      "second_guarded": 33.3211,
+      "gain_vs_second_guarded_pct": -0.998466437182446,
+      "new_individual_record": false
+    },
+    {
+      "metric": "masked_low",
+      "official_this": 30.0649,
+      "previous_best": 29.9891,
+      "previous_best_file": "CELL30_20261108_SECOND_GUARDED.csv",
+      "gain_vs_previous_best_pct": -0.25275850225581964,
+      "second_guarded": 29.9891,
+      "gain_vs_second_guarded_pct": -0.25275850225581964,
+      "new_individual_record": false
+    },
+    {
+      "metric": "masked_high",
+      "official_this": 25.4952,
+      "previous_best": 25.5262,
+      "previous_best_file": "CELL30_SECOND_SCORE_CALIBRATED.csv",
+      "gain_vs_previous_best_pct": 0.12144384984839106,
+      "second_guarded": 25.5537,
+      "gain_vs_second_guarded_pct": 0.22892966576268797,
+      "new_individual_record": true
+    }
+  ],
+  "gain_formula": "100*(reference-error)/reference; positive means improvement",
+  "weighted_relative_gain_vs_second_guarded_pct": -0.21822714318583644,
+  "weights": {
+    "MAE": 0.3,
+    "RMSE": 0.3,
+    "MAPE": 0.1,
+    "masked_low": 0.15,
+    "masked_high": 0.15
+  },
+  "goal_fixed_second_guarded_each_metric_improvement_pct": 1,
+  "goal_achieved": false,
+  "approved_upgrade": false,
+  "new_record_only": "MAPE_ge_1000000",
+  "quota_seen": {
+    "cell30_remaining_today": 1,
+    "grid273_remaining_today": 2
+  },
+  "interpretation": "Four metrics regress versus both reference types; high masked MAPE sets a new individual record. Keep Second Guarded incumbent; retain Trial23 only as partial research benefit."
+}

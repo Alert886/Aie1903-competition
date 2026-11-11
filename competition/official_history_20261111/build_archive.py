@@ -18,15 +18,16 @@ def write(name, content):
 def main():
     with (HERE / "official_submissions.csv").open(encoding="utf-8", newline="") as f:
         raw = list(csv.DictReader(f))
-    assert len(raw) == len({r["submission_id"] for r in raw}) == 35
-    assert Counter(r["track"] for r in raw) == {"cell30": 19, "grid273": 16}
+    assert len(raw) == len({r["submission_id"] for r in raw}) == 36
+    assert Counter(r["track"] for r in raw) == {"cell30": 20, "grid273": 16}
     assert all(r["status"] == "Scored" and r["evaluator"] == "aie1903-pdf-1" for r in raw)
     assert all(Decimal(r[k]).is_finite() and Decimal(r[k]) >= 0 for r in raw for k in METRICS)
     rows = [{**r, **{k: float(r[k]) for k in METRICS}} for r in raw]
     masks = {"cell30": [300000, 1000000], "grid273": [10000, 100000]}
-    source = {"retrieved_date": "2026-11-11", "timezone": "Asia/Shanghai", "team": "XMTech",
+    source = {"retrieved_date": "2026-11-12", "timezone": "Asia/Shanghai", "team": "XMTech",
               "source_url": "http://10.20.30.29:8000/submissions", "source_method": "Authenticated visible portal DOM",
-              "scope": "All 35 records visible to the logged-in XMTech member on All submissions; no pagination links",
+              "additional_source_url": "http://10.20.30.29:8000/submit",
+              "scope": "Original 35-record full archive read on2026-11-11 plus Trial23 record4fa1484a read from authenticated Recent submissions on2026-11-12. Not a fresh full-history census.",
               "counts": dict(Counter(r["track"] for r in raw)), "mask_thresholds": masks}
     write("official_submissions.json", {**source, "records": rows})
     reference = {}
