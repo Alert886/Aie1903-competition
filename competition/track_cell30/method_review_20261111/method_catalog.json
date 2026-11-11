@@ -1,0 +1,867 @@
+{
+  "scope": {
+    "track": "Cell30优先，纳入旧217面板与跨赛道可复用方法；不同数据/旧基准成绩不可直接比较",
+    "github_branches_scanned": 16,
+    "verified_document_versions": 250,
+    "release_summaries_scanned": 62,
+    "supplemental_result_files": 11,
+    "main_commit": "48620fb1fb504d2c54f68042f4ad0ff2680068d2",
+    "research_branch": "cell30-second-guarded-residual-research-20261111",
+    "official_target_unchanged": true
+  },
+  "rules": [
+    "新实验先定位最近的已试条目，并读其实际结果记录，不只看计划/README标题。",
+    "同输入、同特征、同训练目标、同模型及同选择方式的实验直接复用结果；换随机种子、强度或名称不算全新方向。",
+    "允许有证据的受控复验，但计划必须写明旧实验、具体缺口、实质改变及停止条件。",
+    "只有计划/环境受阻/实际跑完但失败分别记录；旧217面板的失败不能直接推断当前Cell30方案必败。",
+    "不得以放宽验收、改变池化口径或继承旧版本收益，制造五次有效提升。",
+    "每轮三角色审查与五次有效提升后的联合复核保持不变，Sunday保护边界及同一份官网文件五项各下降5%的目标保持不变。"
+  ],
+  "entries": [
+    {
+      "id": "F01",
+      "family": "七家族基础预测",
+      "methods": [
+        "Chronos-2",
+        "TimesFM-3",
+        "Timestral",
+        "T0-gamma",
+        "T0-beta",
+        "Toto-2-1B",
+        "Toto-2-22M"
+      ],
+      "status": "已有有效组件",
+      "result": "R60–R65、R78、R81 已完成多表征、单变量/联合预测；属于现有基座，不能再次称为新引入。",
+      "evidence": [
+        {
+          "path": "competition/round65_cell30_seven_family_grand_pareto_20261104/README.md",
+          "ref": "48620fb1fb504d2c54f68042f4ad0ff2680068d2",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/round65_cell30_seven_family_grand_pareto_20261104/README.md"
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "family": "Chronos 联合微调与风险专家",
+      "methods": [
+        "LoRA",
+        "cross-learning",
+        "joint300",
+        "raw-risk",
+        "log",
+        "long-context",
+        "100/300 steps"
+      ],
+      "status": "已完成；历史小幅收益",
+      "result": "Guarded Joint→Joint Peak→Substantial 已有联合微调、全21分位、原量纲多风险训练和八专家融合；额外高能量尖峰采样未超过普通联合训练。",
+      "evidence": [
+        {
+          "path": "competition/cell30_guarded_joint_ridge_20261106/README.md",
+          "ref": "2307c9c827c449ff8af2b2b1e2a691325f9050b8",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/2307c9c827c449ff8af2b2b1e2a691325f9050b8/competition/cell30_guarded_joint_ridge_20261106/README.md"
+        },
+        {
+          "path": "competition/cell30_joint_peak_20261106/README.md",
+          "ref": "2307c9c827c449ff8af2b2b1e2a691325f9050b8",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/2307c9c827c449ff8af2b2b1e2a691325f9050b8/competition/cell30_joint_peak_20261106/README.md"
+        },
+        {
+          "path": "competition/cell30_substantial_20261106/README.md",
+          "ref": "2307c9c827c449ff8af2b2b1e2a691325f9050b8",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/2307c9c827c449ff8af2b2b1e2a691325f9050b8/competition/cell30_substantial_20261106/README.md"
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "family": "Moirai 2.0",
+      "methods": [
+        "raw",
+        "log1p",
+        "asinh",
+        "high-flow blending"
+      ],
+      "status": "已完成；Cell30 未升级",
+      "result": "2026-11-09 的 Cell30 原始/对数输入及两种高流融合，三历史窗口五项均差于 Frozen。10月217序列实验也没有合格单家升级。",
+      "evidence": [
+        {
+          "release": "moirai-grid273-cell30-pilot-20261109",
+          "url": "https://github.com/Alert886/Aie1903-competition/releases/tag/moirai-grid273-cell30-pilot-20261109"
+        },
+        {
+          "path": "competition/foundation_moirai_20261018/README.md",
+          "ref": "48620fb1fb504d2c54f68042f4ad0ff2680068d2",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/foundation_moirai_20261018/README.md"
+        }
+      ]
+    },
+    {
+      "id": "F04",
+      "family": "Granite PatchTST-FM",
+      "methods": [
+        "IBM Granite",
+        "raw/asinh",
+        "contexts288/576/1152"
+      ],
+      "status": "已完成；旧217面板未升级",
+      "result": "18个专家；最佳单专家五指标平均误差仍高约9.734%，跨家族新增权重仅数值误差。不是尚未试过的新基础模型。",
+      "evidence": [
+        {
+          "path": "competition/foundation_granite_20261018/README.md",
+          "ref": "48620fb1fb504d2c54f68042f4ad0ff2680068d2",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/foundation_granite_20261018/README.md"
+        }
+      ]
+    },
+    {
+      "id": "F05",
+      "family": "TiRex-2 预训练 xLSTM",
+      "methods": [
+        "raw/asinh",
+        "uni/joint",
+        "clock covariates"
+      ],
+      "status": "已完成；旧217面板未升级",
+      "result": "30个专家与62个固定融合未获合格模型，跨家族为零权重；与随机初始化自训LSTM不同。",
+      "evidence": [
+        {
+          "path": "competition/foundation_multivariate_20261018/README.md",
+          "ref": "48620fb1fb504d2c54f68042f4ad0ff2680068d2",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/foundation_multivariate_20261018/README.md"
+        }
+      ]
+    },
+    {
+      "id": "F06",
+      "family": "Sundial 与 Time-MoE",
+      "methods": [
+        "fixed-seed sampling",
+        "50M/200M",
+        "raw/log1p"
+      ],
+      "status": "已完成；旧217面板未升级",
+      "result": "Sundial与Time-MoE均保留空冻结/零新增权重。不能靠改随机种子再作为全新方向重跑。",
+      "evidence": [
+        {
+          "path": "competition/foundation_sundial_20261018/README.md",
+          "ref": "48620fb1fb504d2c54f68042f4ad0ff2680068d2",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/foundation_sundial_20261018/README.md"
+        },
+        {
+          "path": "competition/foundation_timemoe_20261018/README.md",
+          "ref": "48620fb1fb504d2c54f68042f4ad0ff2680068d2",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/foundation_timemoe_20261018/README.md"
+        }
+      ]
+    },
+    {
+      "id": "F07",
+      "family": "TabICLv2 表格时间回归",
+      "methods": [
+        "TabICL",
+        "matched LightGBM",
+        "calendar features"
+      ],
+      "status": "已完成；旧217面板未升级",
+      "result": "实际delivery_summary为confirmation_completed且upgrade=false；README中早期“等待完成”的文字不是最新结论。",
+      "evidence": [
+        {
+          "path": "competition/foundation_tabicl_20261018/runs/delivery_summary.json",
+          "ref": "48620fb1fb504d2c54f68042f4ad0ff2680068d2",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/foundation_tabicl_20261018/runs/delivery_summary.json"
+        }
+      ]
+    },
+    {
+      "id": "F08",
+      "family": "FlowState、Kairos、Timer-S1",
+      "methods": [
+        "zero-shot",
+        "raw/log1p",
+        "contexts288/576"
+      ],
+      "status": "已完成；旧217面板未升级",
+      "result": "FlowState起初断网、Timer起初配置加载失败，但后续round_conclusion已有实际预测/融合结果。不能只读旧README就判成从未跑过。",
+      "evidence": [
+        {
+          "path": "competition/model_round_20261020/runs/round_conclusion.json",
+          "ref": "48620fb1fb504d2c54f68042f4ad0ff2680068d2",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/model_round_20261020/runs/round_conclusion.json"
+        },
+        {
+          "path": "competition/model_round_20261021/runs/round_conclusion.json",
+          "ref": "48620fb1fb504d2c54f68042f4ad0ff2680068d2",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/model_round_20261021/runs/round_conclusion.json"
+        },
+        {
+          "path": "competition/model_round_20261022/runs/round_conclusion.json",
+          "ref": "48620fb1fb504d2c54f68042f4ad0ff2680068d2",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/model_round_20261022/runs/round_conclusion.json"
+        }
+      ]
+    },
+    {
+      "id": "F09",
+      "family": "基础自训结构与树模型对照",
+      "methods": [
+        "CatBoost",
+        "LightGBM",
+        "ModernTCN",
+        "DLinear",
+        "N-HiTS",
+        "iTransformer-lite"
+      ],
+      "status": "已训练/对照；未升级旧基座",
+      "result": "CatBoost未超过匹配LightGBM；ModernTCN未胜匹配LSTM；第二批结构已有训练及融合记录。旧217数据的失败不等价于任何Cell30配置必败。",
+      "evidence": [
+        {
+          "path": "competition/model_round_20261020/runs/round_conclusion.json",
+          "ref": "48620fb1fb504d2c54f68042f4ad0ff2680068d2",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/model_round_20261020/runs/round_conclusion.json"
+        },
+        {
+          "path": "competition/model_round_20261021/README.md",
+          "ref": "48620fb1fb504d2c54f68042f4ad0ff2680068d2",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/model_round_20261021/README.md"
+        },
+        {
+          "path": "competition/model_round_20261021/runs/round_conclusion.json",
+          "ref": "48620fb1fb504d2c54f68042f4ad0ff2680068d2",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/model_round_20261021/runs/round_conclusion.json"
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "family": "TiDE、TimeMixer、FreTS、自训PatchTST",
+      "methods": [
+        "residual MLP",
+        "multiscale mixing",
+        "frequency MLP",
+        "channel-independent patch Transformer"
+      ],
+      "status": "已完成；旧面板未通过三阶段",
+      "result": "2026-10-25实际结果包含上述四类，winner为空、replacement.reason=no_triple_pass。自训PatchTST与Granite预训练模型分开记录。",
+      "evidence": [
+        {
+          "path": "competition/model_round_20261025/README.md",
+          "ref": "48620fb1fb504d2c54f68042f4ad0ff2680068d2",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/model_round_20261025/README.md"
+        },
+        {
+          "path": "competition/model_round_20261025/runs/round_conclusion.json",
+          "ref": "48620fb1fb504d2c54f68042f4ad0ff2680068d2",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/model_round_20261025/runs/round_conclusion.json"
+        }
+      ]
+    },
+    {
+      "id": "F11",
+      "family": "Chronos-Bolt",
+      "methods": [
+        "zero-shot",
+        "output-head tuning",
+        "full fine-tuning"
+      ],
+      "status": "已完成；旧面板未通过三阶段",
+      "result": "三种模式均已有实际结果，不是尚未引入的模型。",
+      "evidence": [
+        {
+          "path": "competition/model_round_20261025/runs/round_conclusion.json",
+          "ref": "48620fb1fb504d2c54f68042f4ad0ff2680068d2",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/model_round_20261025/runs/round_conclusion.json"
+        }
+      ]
+    },
+    {
+      "id": "F12",
+      "family": "TimeXer、TFT、MOMENT-small",
+      "methods": [
+        "scratch training",
+        "zero-shot",
+        "frozen-encoder forecast head"
+      ],
+      "status": "已完成；旧面板未通过三阶段",
+      "result": "2026-10-26实际experts包含timexer/tft/moment_zeroshot/moment_head，无最终winner。",
+      "evidence": [
+        {
+          "path": "competition/model_round_20261026/README.md",
+          "ref": "48620fb1fb504d2c54f68042f4ad0ff2680068d2",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/model_round_20261026/README.md"
+        },
+        {
+          "path": "competition/model_round_20261026/runs/round_conclusion.json",
+          "ref": "48620fb1fb504d2c54f68042f4ad0ff2680068d2",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/model_round_20261026/runs/round_conclusion.json"
+        }
+      ]
+    },
+    {
+      "id": "F13",
+      "family": "N-BEATS、TimesNet、Lag-Llama",
+      "methods": [
+        "trend/seasonal blocks",
+        "period folding",
+        "rolling zero-shot"
+      ],
+      "status": "已完成；旧面板未通过三阶段",
+      "result": "2026-10-27实际结果有三类专家，无最终winner。",
+      "evidence": [
+        {
+          "path": "competition/model_round_20261027/runs/round_conclusion.json",
+          "ref": "48620fb1fb504d2c54f68042f4ad0ff2680068d2",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/model_round_20261027/runs/round_conclusion.json"
+        }
+      ]
+    },
+    {
+      "id": "F14",
+      "family": "TimeBraid 与 MOMENT-large",
+      "methods": [
+        "zero-shot",
+        "forecast-head tuning"
+      ],
+      "status": "已完成；旧面板未通过三阶段",
+      "result": "2026-10-29实际experts为timebraid/moment_large_zeroshot/moment_large_head，无最终winner。",
+      "evidence": [
+        {
+          "path": "competition/model_round_20261029/runs/round_conclusion.json",
+          "ref": "48620fb1fb504d2c54f68042f4ad0ff2680068d2",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/model_round_20261029/runs/round_conclusion.json"
+        }
+      ]
+    },
+    {
+      "id": "F15",
+      "family": "TabPFN-TS",
+      "methods": [
+        "local/cloud table foundation regression"
+      ],
+      "status": "执行证据未确认；不能标成失败",
+      "result": "已规划，但所核对TabPFN轨道结果主要是matched_lgb_calendar，不能将匹配LGBM预测冒充TabPFN已完整运行。复试前先查真实TabPFN输出/依赖记录。",
+      "evidence": [
+        {
+          "path": "competition/model_round_20261021/runs/round_conclusion.json",
+          "ref": "48620fb1fb504d2c54f68042f4ad0ff2680068d2",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/model_round_20261021/runs/round_conclusion.json"
+        },
+        {
+          "path": "competition/model_round_20261026/README.md",
+          "ref": "48620fb1fb504d2c54f68042f4ad0ff2680068d2",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/model_round_20261026/README.md"
+        }
+      ]
+    },
+    {
+      "id": "F16",
+      "family": "PathFM-300M",
+      "methods": [
+        "public checkpoint availability"
+      ],
+      "status": "旧记录受阻；不是已测失败",
+      "result": "2026-10-29 README明确当时预测模型权重尚未公开，实际experts没有PathFM。若重启，先验证当前权重是否已发布；不能直接重装后声称新成绩。",
+      "evidence": [
+        {
+          "path": "competition/model_round_20261029/README.md",
+          "ref": "48620fb1fb504d2c54f68042f4ad0ff2680068d2",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/model_round_20261029/README.md"
+        },
+        {
+          "path": "competition/model_round_20261029/runs/round_conclusion.json",
+          "ref": "48620fb1fb504d2c54f68042f4ad0ff2680068d2",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/model_round_20261029/runs/round_conclusion.json"
+        }
+      ]
+    },
+    {
+      "id": "F17",
+      "family": "自训 LSTM 系列",
+      "methods": [
+        "scratch",
+        "low-rank",
+        "shape/level",
+        "mixup",
+        "noembed",
+        "skip",
+        "phase gates",
+        "multiseed"
+      ],
+      "status": "大量已试；收益依版本而异",
+      "result": "已有纯模型冠军与多轮消融。小权重并入预训练融合的历史收益不稳定，部分MAE/MAPE退步；不能把自训LSTM当作完全未试方向。",
+      "evidence": [
+        {
+          "path": "competition/lstm_scratch/README.md",
+          "ref": "48620fb1fb504d2c54f68042f4ad0ff2680068d2",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/lstm_scratch/README.md"
+        },
+        {
+          "path": "competition/lstm_research/README.md",
+          "ref": "48620fb1fb504d2c54f68042f4ad0ff2680068d2",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/lstm_research/README.md"
+        },
+        {
+          "path": "competition/lstm_hybrid/README.md",
+          "ref": "48620fb1fb504d2c54f68042f4ad0ff2680068d2",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/lstm_hybrid/README.md"
+        }
+      ]
+    },
+    {
+      "id": "F18",
+      "family": "输入与输出表示变换",
+      "methods": [
+        "raw",
+        "log1p",
+        "asinh",
+        "seasonaldiff",
+        "totalshare",
+        "downsample",
+        "damping",
+        "difference"
+      ],
+      "status": "已有大量完成记录",
+      "result": "R60及旧foundation/temporal分支已覆盖多种表示；单纯换变换、上下文或平滑强度属于已有家族复验，须先复用预测缓存。",
+      "evidence": [
+        {
+          "path": "competition/round65_cell30_seven_family_grand_pareto_20261104/README.md",
+          "ref": "48620fb1fb504d2c54f68042f4ad0ff2680068d2",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/round65_cell30_seven_family_grand_pareto_20261104/README.md"
+        },
+        {
+          "path": "competition/foundation_difference_20261018/README.md",
+          "ref": "48620fb1fb504d2c54f68042f4ad0ff2680068d2",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/foundation_difference_20261018/README.md"
+        },
+        {
+          "path": "competition/temporal_round_20261018/README.md",
+          "ref": "48620fb1fb504d2c54f68042f4ad0ff2680068d2",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/temporal_round_20261018/README.md"
+        }
+      ]
+    },
+    {
+      "id": "F19",
+      "family": "跨小区与表示学习",
+      "methods": [
+        "peer graph",
+        "Ward/random groups",
+        "PCA",
+        "low-rank",
+        "joint forecasts"
+      ],
+      "status": "已探索；结果混合",
+      "result": "多表征R60、分组/随机子空间和可逆PCA都有记录；不能泛称“加图模型/小区聚类”是新方向。完整MinT等具体算法仍需单独确认是否实施。",
+      "evidence": [
+        {
+          "path": "competition/round65_cell30_seven_family_grand_pareto_20261104/README.md",
+          "ref": "48620fb1fb504d2c54f68042f4ad0ff2680068d2",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/round65_cell30_seven_family_grand_pareto_20261104/README.md"
+        },
+        {
+          "path": "competition/foundation_subspace_20261020/README.md",
+          "ref": "48620fb1fb504d2c54f68042f4ad0ff2680068d2",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/foundation_subspace_20261020/README.md"
+        },
+        {
+          "path": "competition/foundation_coordinates_20261022/README.md",
+          "ref": "48620fb1fb504d2c54f68042f4ad0ff2680068d2",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/foundation_coordinates_20261022/README.md"
+        },
+        {
+          "path": "competition/representation_round_20261022/README.md",
+          "ref": "48620fb1fb504d2c54f68042f4ad0ff2680068d2",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/representation_round_20261022/README.md"
+        }
+      ]
+    },
+    {
+      "id": "F20",
+      "family": "按时段分开学习与融合",
+      "methods": [
+        "four-zone",
+        "8-phase",
+        "diurnal",
+        "harmonic clock gates"
+      ],
+      "status": "已有有效组件；工作日重建也已试",
+      "result": "R78/R81已有四温区、八时段与14模型33分位；2026-11-09又做纯工作日八段和时钟残差。八段训练不是待验证的新点子。",
+      "evidence": [
+        {
+          "path": "competition/round78_cell30_diurnal_four_zone_20261104/README.md",
+          "ref": "48620fb1fb504d2c54f68042f4ad0ff2680068d2",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/round78_cell30_diurnal_four_zone_20261104/README.md"
+        },
+        {
+          "path": "competition/round81_cell30_eight_phase_harmonic_bayes_20261104/README.md",
+          "ref": "48620fb1fb504d2c54f68042f4ad0ff2680068d2",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/round81_cell30_eight_phase_harmonic_bayes_20261104/README.md"
+        },
+        {
+          "path": "competition/track_cell30/rounds/eight_phase_sealed_20261109/README.md",
+          "ref": "cell30-second-guarded-residual-research-20261111",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/cell30-second-guarded-residual-research-20261111/competition/track_cell30/rounds/eight_phase_sealed_20261109/README.md"
+        }
+      ]
+    },
+    {
+      "id": "F21",
+      "family": "按流量分档及概率收缩",
+      "methods": [
+        "hard/soft bins",
+        "probability bands",
+        "0.3M/1M/3M",
+        "midband1M-3M"
+      ],
+      "status": "已完成；中流软融合未通过",
+      "result": "共享/硬分段/软分段/概率分档均已实现。100万–300万融合在1439出现退步；原本只在本地的记录本次补入索引。",
+      "evidence": [
+        {
+          "path": "competition/track_cell30/rounds/flow_band_training_weekday_20261109/README.md",
+          "ref": "cell30-second-guarded-residual-research-20261111",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/cell30-second-guarded-residual-research-20261111/competition/track_cell30/rounds/flow_band_training_weekday_20261109/README.md"
+        },
+        {
+          "path": "competition/track_cell30/rounds/probability_soft_midband_weekday_20261109/README.md",
+          "ref": "cell30-second-guarded-residual-research-20261111",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/cell30-second-guarded-residual-research-20261111/competition/track_cell30/rounds/probability_soft_midband_weekday_20261109/README.md"
+        }
+      ]
+    },
+    {
+      "id": "F22",
+      "family": "五风险贝叶斯决策与低流量保护",
+      "methods": [
+        "1/y-weighted median",
+        "masked quantiles",
+        "harmonic means",
+        "micro-flow gates"
+      ],
+      "status": "已有有效组件",
+      "result": "R52–R54、R81及Frozen已做普通/掩码MAPE的条件风险；阈值真值只用于训练/评分，推理须按预测或概率门控。",
+      "evidence": [
+        {
+          "path": "competition/round54_cell30_ultra_high_gate_bayes_20261104/README.md",
+          "ref": "48620fb1fb504d2c54f68042f4ad0ff2680068d2",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/round54_cell30_ultra_high_gate_bayes_20261104/README.md"
+        },
+        {
+          "path": "competition/round81_cell30_eight_phase_harmonic_bayes_20261104/README.md",
+          "ref": "48620fb1fb504d2c54f68042f4ad0ff2680068d2",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/round81_cell30_eight_phase_harmonic_bayes_20261104/README.md"
+        },
+        {
+          "path": "competition/cell30_frozen_overall_20261106/README.md",
+          "ref": "2307c9c827c449ff8af2b2b1e2a691325f9050b8",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/2307c9c827c449ff8af2b2b1e2a691325f9050b8/competition/cell30_frozen_overall_20261106/README.md"
+        }
+      ]
+    },
+    {
+      "id": "F23",
+      "family": "有界残差与状态校准",
+      "methods": [
+        "nested residual",
+        "Ridge",
+        "state trees",
+        "per-cell shrinkage",
+        "clock/flow calibration"
+      ],
+      "status": "多轮已完成；近期无合格提升",
+      "result": "R47–R51已有嵌套残差/状态树/风险头，R61/R63有尺度/小区收缩；2026-11-11再次校准及教师融合，不能统称全新方向。",
+      "evidence": [
+        {
+          "path": "competition/track_cell30/rounds/R47_round47_cell30_nested_residual_20261104/README.md",
+          "ref": "48620fb1fb504d2c54f68042f4ad0ff2680068d2",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/track_cell30/rounds/R47_round47_cell30_nested_residual_20261104/README.md"
+        },
+        {
+          "path": "competition/round48_cell30_causal_state_20261104/README.md",
+          "ref": "48620fb1fb504d2c54f68042f4ad0ff2680068d2",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/round48_cell30_causal_state_20261104/README.md"
+        },
+        {
+          "path": "competition/round54_cell30_ultra_high_gate_bayes_20261104/README.md",
+          "ref": "48620fb1fb504d2c54f68042f4ad0ff2680068d2",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/round54_cell30_ultra_high_gate_bayes_20261104/README.md"
+        },
+        {
+          "path": "competition/track_cell30/rounds/second_guarded_residual_20261111/README.md",
+          "ref": "cell30-second-guarded-residual-research-20261111",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/cell30-second-guarded-residual-research-20261111/competition/track_cell30/rounds/second_guarded_residual_20261111/README.md"
+        }
+      ]
+    },
+    {
+      "id": "F24",
+      "family": "两阶段突发事件模型",
+      "methods": [
+        "hurdle",
+        "spike probability",
+        "excess intensity",
+        "non-event residual",
+        "LightGBM"
+      ],
+      "status": "已完成；原方案不采用",
+      "result": "Substantial已实际训练：事件均值模型RMSE改善约0.950%，但MAE恶化约2.49%、MAPE恶化约10.32%。不能再次把“先分类尖峰再回归幅度”当作未试新方向。",
+      "evidence": [
+        {
+          "path": "competition/cell30_substantial_20261106/README.md",
+          "ref": "2307c9c827c449ff8af2b2b1e2a691325f9050b8",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/2307c9c827c449ff8af2b2b1e2a691325f9050b8/competition/cell30_substantial_20261106/README.md"
+        }
+      ]
+    },
+    {
+      "id": "F25",
+      "family": "夜峰、超300万尖峰与错峰",
+      "methods": [
+        "22:00-01:00",
+        "recurrence",
+        "q80/q90",
+        "±15min shifts",
+        ">3M tail correction"
+      ],
+      "status": "历史改善；已评分版本未泛化",
+      "result": "guarded_joint在旧三窗五项改善，但官网为431210.3036/866207.4744/37.3601/31.6919/25.9507，均未超过Second Guarded；不能重复旧修正后声称新提交。",
+      "evidence": [
+        {
+          "path": "competition/track_cell30/rounds/probability_night_peak_weekday_20261109/README.md",
+          "ref": "cell30-second-guarded-residual-research-20261111",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/cell30-second-guarded-residual-research-20261111/competition/track_cell30/rounds/probability_night_peak_weekday_20261109/README.md"
+        }
+      ]
+    },
+    {
+      "id": "F26",
+      "family": "专家融合与系数优化",
+      "methods": [
+        "convex/simplex",
+        "signed affine",
+        "minimax",
+        "Pareto",
+        "ridge",
+        "consensus"
+      ],
+      "status": "已完成；Second Guarded为当前固定底座",
+      "result": "旧R49/R51/R59已有约束融合与容量诊断，Second Guarded是九路和为1有符号融合。仅重配旧专家是已有方向；需明确新误差来源。",
+      "evidence": [
+        {
+          "path": "competition/round54_cell30_ultra_high_gate_bayes_20261104/README.md",
+          "ref": "48620fb1fb504d2c54f68042f4ad0ff2680068d2",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/round54_cell30_ultra_high_gate_bayes_20261104/README.md"
+        },
+        {
+          "path": "competition/round59_cell30_pareto_bridge_and_bound_20261104/README.md",
+          "ref": "48620fb1fb504d2c54f68042f4ad0ff2680068d2",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/round59_cell30_pareto_bridge_and_bound_20261104/README.md"
+        },
+        {
+          "release": "cell30-second-guarded-official-20261108",
+          "url": "https://github.com/Alert886/Aie1903-competition/releases/tag/cell30-second-guarded-official-20261108"
+        },
+        {
+          "path": "competition/track_cell30/rounds/guarded_affine_weekday_20261109/README.md",
+          "ref": "cell30-second-guarded-residual-research-20261111",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/cell30-second-guarded-residual-research-20261111/competition/track_cell30/rounds/guarded_affine_weekday_20261109/README.md"
+        }
+      ]
+    },
+    {
+      "id": "F27",
+      "family": "周末迁移及训练集划分",
+      "methods": [
+        "Sunday purge/upweight",
+        "weekday-only",
+        "blocked Sunday holdout",
+        "sequential folds"
+      ],
+      "status": "已多次尝试；边界各不相同",
+      "result": "R40–R47/R62/R83已有周末适配、整日/分块隔离和16小时4倍加权。2026-11-11受保护新教师未达门槛。旧16h方案不能冒称满足当前全局保护块。",
+      "evidence": [
+        {
+          "path": "competition/round83_cell30_sunday16h_upweighted_20261105/README.md",
+          "ref": "48620fb1fb504d2c54f68042f4ad0ff2680068d2",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/round83_cell30_sunday16h_upweighted_20261105/README.md"
+        },
+        {
+          "path": "competition/round65_cell30_seven_family_grand_pareto_20261104/README.md",
+          "ref": "48620fb1fb504d2c54f68042f4ad0ff2680068d2",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/round65_cell30_seven_family_grand_pareto_20261104/README.md"
+        },
+        {
+          "path": "competition/track_cell30/rounds/weekend_transfer_20261111/README.md",
+          "ref": "cell30-second-guarded-residual-research-20261111",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/cell30-second-guarded-residual-research-20261111/competition/track_cell30/rounds/weekend_transfer_20261111/README.md"
+        }
+      ]
+    },
+    {
+      "id": "F28",
+      "family": "曲线平滑、傅里叶与时间微移",
+      "methods": [
+        "Fourier",
+        "harmonic",
+        "gaussian smoothing",
+        "advance/delay",
+        "shape/level"
+      ],
+      "status": "已完成；近期微调未通过",
+      "result": "R56/R57已有傅里叶温区组合；新Trial04/05也试过±5/15分钟位移和平滑，收益太小或掩码退步。Trial04的q25实为q30勘误保留。",
+      "evidence": [
+        {
+          "path": "competition/round59_cell30_pareto_bridge_and_bound_20261104/README.md",
+          "ref": "48620fb1fb504d2c54f68042f4ad0ff2680068d2",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/round59_cell30_pareto_bridge_and_bound_20261104/README.md"
+        },
+        {
+          "path": "competition/track_cell30/rounds/second_guarded_residual_20261111/README.md",
+          "ref": "cell30-second-guarded-residual-research-20261111",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/cell30-second-guarded-residual-research-20261111/competition/track_cell30/rounds/second_guarded_residual_20261111/README.md"
+        }
+      ]
+    },
+    {
+      "id": "F29",
+      "family": "分数反馈约束分布校准",
+      "methods": [
+        "score posterior",
+        "synthetic support",
+        "relative V2",
+        "second guarded"
+      ],
+      "status": "已有官方结果；有自适应测试风险",
+      "result": "Score-Calibrated/Relative V2/Second Guarded均有记录；后验支持点是构造变量，不是真实隐藏逐点标签，不能用于伪造独立验证。",
+      "evidence": [
+        {
+          "release": "cell30-score-calibrated-20261107",
+          "url": "https://github.com/Alert886/Aie1903-competition/releases/tag/cell30-score-calibrated-20261107"
+        },
+        {
+          "release": "cell30-relative-v2-official-20261108",
+          "url": "https://github.com/Alert886/Aie1903-competition/releases/tag/cell30-relative-v2-official-20261108"
+        },
+        {
+          "release": "cell30-second-guarded-official-20261108",
+          "url": "https://github.com/Alert886/Aie1903-competition/releases/tag/cell30-second-guarded-official-20261108"
+        }
+      ]
+    },
+    {
+      "id": "F30",
+      "family": "共享数据与浅层教师扩展",
+      "methods": [
+        "Cell217",
+        "aux187",
+        "Cell30/Grid273 pooled DayNet",
+        "two seeds",
+        "shallow LightGBM"
+      ],
+      "status": "已完成；当前无有效提升",
+      "result": "已去除30个重复Cell，新增187序列只有同一周数据；神经/浅树教师和受保护输入均已跑。不能把同日多系列说成额外周末样本。",
+      "evidence": [
+        {
+          "path": "competition/track_cell30/rounds/weekend_transfer_20261111/README.md",
+          "ref": "cell30-second-guarded-residual-research-20261111",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/cell30-second-guarded-residual-research-20261111/competition/track_cell30/rounds/weekend_transfer_20261111/README.md"
+        },
+        {
+          "path": "competition/track_cell30/rounds/boosted_residual_20261111/README.md",
+          "ref": "cell30-second-guarded-residual-research-20261111",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/cell30-second-guarded-residual-research-20261111/competition/track_cell30/rounds/boosted_residual_20261111/README.md"
+        }
+      ]
+    },
+    {
+      "id": "F31",
+      "family": "强基础预测特征＋精确物理风险",
+      "methods": [
+        "63 deciles",
+        "81 features",
+        "unclipped residual",
+        "exact scale losses"
+      ],
+      "status": "新近受控复验；零新增收益",
+      "result": "Trial07为40个90树风险模型；新增无裁剪残差/精确权重的具体差异仍未得到非零合格融合。三角色审查完成，0次有效提升。此家族不是未试方向。",
+      "evidence": [
+        {
+          "path": "competition/track_cell30/rounds/foundation_exact_risk_residual_20261111/README.md",
+          "ref": "cell30-second-guarded-residual-research-20261111",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/cell30-second-guarded-residual-research-20261111/competition/track_cell30/rounds/foundation_exact_risk_residual_20261111/README.md"
+        }
+      ]
+    },
+    {
+      "id": "F32",
+      "family": "TimeGPT",
+      "methods": [
+        "teacher closed model",
+        "TimeGPT2.1",
+        "guarded fusion"
+      ],
+      "status": "用户已明确排除",
+      "result": "保留旧记录便于查重；本目标不再调用TimeGPT，也不消耗该密钥或服务额度。",
+      "evidence": [
+        {
+          "release": "cell30-timegpt-pilot-20261109",
+          "url": "https://github.com/Alert886/Aie1903-competition/releases/tag/cell30-timegpt-pilot-20261109"
+        },
+        {
+          "release": "grid273-timegpt-pilot-20261109",
+          "url": "https://github.com/Alert886/Aie1903-competition/releases/tag/grid273-timegpt-pilot-20261109"
+        }
+      ]
+    },
+    {
+      "id": "F33",
+      "family": "全网总量/份额及数据源寻找",
+      "methods": [
+        "aggregate reconciliation",
+        "total/share",
+        "original dataset matching"
+      ],
+      "status": "部分仅诊断；不能当可部署方法",
+      "result": "旧全网总量诊断曾使用不可部署的真实未来总量，不是候选或MinT实现。数据源搜索不等于已找到可新增日期；复试需先确认真实可见输入与跨层守恒关系。",
+      "evidence": [
+        {
+          "path": "competition/foundation_crosssection_20261022/README.md",
+          "ref": "48620fb1fb504d2c54f68042f4ad0ff2680068d2",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/foundation_crosssection_20261022/README.md"
+        },
+        {
+          "path": "competition/foundation_composition_20261022/README.md",
+          "ref": "48620fb1fb504d2c54f68042f4ad0ff2680068d2",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/foundation_composition_20261022/README.md"
+        }
+      ]
+    },
+    {
+      "id": "F34",
+      "family": "池化验收与逐窗验收",
+      "methods": [
+        "pooled",
+        "per-window",
+        "masked-count aggregation",
+        "forward validation"
+      ],
+      "status": "统计协议；不是新增模型方向",
+      "result": "旧R54/R59/Guarded已用池化评价。改用pooled不能被计成算法创新或追认旧失败；必须先冻结新协议，官网五项各降5%的目标不变。",
+      "evidence": [
+        {
+          "path": "competition/round54_cell30_ultra_high_gate_bayes_20261104/README.md",
+          "ref": "48620fb1fb504d2c54f68042f4ad0ff2680068d2",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/round54_cell30_ultra_high_gate_bayes_20261104/README.md"
+        },
+        {
+          "path": "competition/cell30_guarded_joint_ridge_20261106/README.md",
+          "ref": "2307c9c827c449ff8af2b2b1e2a691325f9050b8",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/2307c9c827c449ff8af2b2b1e2a691325f9050b8/competition/cell30_guarded_joint_ridge_20261106/README.md"
+        },
+        {
+          "path": "competition/track_cell30/rounds/foundation_exact_risk_residual_20261111/PROTOCOL_REASSESSMENT_PLAN.json",
+          "ref": "cell30-second-guarded-residual-research-20261111",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/cell30-second-guarded-residual-research-20261111/competition/track_cell30/rounds/foundation_exact_risk_residual_20261111/PROTOCOL_REASSESSMENT_PLAN.json"
+        }
+      ]
+    }
+  ]
+}

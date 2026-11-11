@@ -1,10 +1,12 @@
 {
   "goal_status": "active",
   "official_five_percent_goal_achieved": false,
-  "attempted_optimizations": 6,
+  "attempted_optimizations": 7,
   "accepted_improvements": 0,
-  "three_role_reviews_completed_for_trials": [1, 2, 3, 4, 5, 6],
+  "three_role_reviews_completed_for_trials": [1, 2, 3, 4, 5, 6, 7],
   "attempt6_path": "../boosted_residual_20261111",
+  "attempt7_path": "../foundation_exact_risk_residual_20261111",
+  "method_catalog": "../../method_review_20261111/method_catalog.json",
   "five_effective_improvement_joint_review_triggered": false,
   "official_submissions_used_this_run": 0,
   "formal_test_csv": null,
@@ -15,11 +17,14 @@
     "3": "no feasible nonzero common-improvement direction",
     "4": "gain below predeclared floor, legacy regressions, q30 mislabeled q25",
     "5": "masked300000 regression and old1439 diagnostics computed before freeze",
-    "6": "shallow boosted teachers have no feasible nonzero common-improvement combination; previous freeze-order defect repaired"
+    "6": "shallow boosted teachers have no feasible nonzero common-improvement combination; previous freeze-order defect repaired",
+    "7": "foundation-conditioned exact-risk teachers still have no nonzero per-window common-improvement combination"
   },
   "next_work": [
     "Reuse the new prediction-only fixed_legacy cache; never call whole replay verify during fitting.",
-    "Do not keep rerunning rejected pooled teachers or microcalibration directions. Investigate residual learning from strong foundation forecast features with causal out-of-fold labels before choosing another model.",
+    "Read the34-family method catalog and actual prior results before selecting a direction. Record closest prior, substantive difference, evidence for retry and stopping condition before training.",
+    "Do not repeat the exact foundation-conditioned teacher, hurdle spike model, Moirai raw/log pilot or existing gating recipes. Reuse their frozen outputs unless a concrete new gap or new data justifies a controlled retest.",
+    "Pooled protocol reassessment is diagnostic only so far; do not retroactively accept attempts1-7 or count a metric-aggregation change as progress.",
     "Keep the same historical windows and global Sunday protection; disclose adaptive reuse and proxy-to-official transfer risk."
   ],
   "notify_user_only": "official five-metric target reached, material failure, or required user action"

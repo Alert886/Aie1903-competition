@@ -1,0 +1,26 @@
+{
+  "attempt": 7,
+  "reviewers": {
+    "overfitting": {
+      "agent": "/root/review_model_strategy",
+      "protocol_passed": true,
+      "performance_accepted": false,
+      "finding": "Canonical released labels and prefix features are causal, fixed reference does not use later blend weights,90 trees are fixed. Independent LP/gradient checks support a genuine zero solution in the five-direction space. Reused windows do not become independent tests; legacy acceptance rules did not cause the zero fit."
+    },
+    "data_distortion": {
+      "agent": "/root/review_official_validation",
+      "protocol_passed": true,
+      "performance_accepted": false,
+      "finding": "Training blocks exactly cover[288,target) without overlap.63 deciles,81 features,q50/reference/scale and physical losses independently checked; equivalence error<=1.01e-14. All40 models reproduce8 teacher outputs;15 final arrays and75 metrics equal bases. Nonempty directions, derivatives and convex LP support zero."
+    },
+    "development_leakage": {
+      "agent": "/root/review_data_protocol",
+      "protocol_passed": true,
+      "performance_accepted": false,
+      "finding": "CSV reads constrained to weekday nrows=target. Future append mutation leaves features/reference/scale unchanged. Selection remains identical when1439 keys and legacy functions are forbidden. Identities and8 sampled90-tree models match; no new Sunday access."
+    }
+  },
+  "decision": "reject_and_keep_fixed_base",
+  "accepted_improvement_count": 0,
+  "official_submission": false
+}
