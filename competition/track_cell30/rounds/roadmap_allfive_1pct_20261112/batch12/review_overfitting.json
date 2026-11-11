@@ -1,0 +1,164 @@
+{
+  "role": "independent_overfitting_reviewer",
+  "protocol_pass": true,
+  "protocol_pass_scope": "仅已完成Clarabel拒绝阶段与已登记SCS数值复核计划；SCS结果/实际replication代码尚未审查。",
+  "performance_qualified": false,
+  "review_finalized": false,
+  "verdict_scope": "Clarabel候选实际source最弱FIT为0.136532%，已过0.1%，但optimal_inaccurate未满足严格状态要求，因此原结果仍拒绝、无1439/晋级。单次SCS同问题数值复核正在运行，当前不预判成功或完整批次资格。",
+  "numerical_replication": {
+    "status": "registered_running_result_pending",
+    "backend": "SCS",
+    "planned_runs": 1,
+    "result_reviewed": false,
+    "exact_problem_identity_verified_from_replication_source": false,
+    "original_Clarabel_result_preserved": true,
+    "interpretation": "原Clarabel结果后的数值补充登记，不是原始单次solve计划的一部分，也不是独立统计验证。"
+  },
+  "blockers": [
+    {
+      "scope": "current_numerical_qualification",
+      "issue": "Clarabel status=optimal_inaccurate，fit_success=false，即使独立物理violation=0且FIT门槛通过也不能放行。",
+      "required_action": "等待单独保存的SCS结果，按同一strict optimal/原风险及物理约束<=1e-8/最低FIT>=0.1%判断，不能提前宣布成功或覆盖原失败。"
+    },
+    {
+      "scope": "full_performance_qualification",
+      "issue": "未构建/评分1439，无三窗完整资格或官网五项各降1%的证据。",
+      "required_action": "即使数值复核合格，也只能先冻结候选；后续实际裁剪、逐窗/pooled/legacy和三审等条件仍须满足。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "OF1201",
+      "severity": "low",
+      "kind": "exact_declared_basis",
+      "finding": "19列与预声明一致：visible LGB5、state LGB5、PFN32五物理head，另加E08、E10、E14和weekday-clock/empirical差值；没有加入其他被拒银行或事后新列。clock列也明确包含多个clock/empirical变化，未冒称纯接线修复。",
+      "actual_clipping": "全部19列在两个FIT起点的clip计数均为0，故统一15%列裁剪在本次FIT没有改变任何方向值。",
+      "implication": "可复用旧输入身份，但当前提升不能归因于重新裁剪；旧单路/旧组合分数也不能代表新联合修正的边际贡献。部分来源此前从未通过完整升级门槛，当前并未追认其为已接受升级。"
+    },
+    {
+      "id": "OF1202",
+      "severity": "medium",
+      "kind": "real_feasible_class_change",
+      "finding": "取消硬L1<=1，改为19系数各[-.5,.5]及每个FIT样本的净修正不超过15%*min(source,R65,R81)，允许较大gross系数抵消。L2与很小L1惩罚是软目标项，不能替代旧硬L1约束。",
+      "returned_candidate": {
+        "L1_report_only": 4.300482305485378,
+        "physical_budget_fraction_used_861": 0.5625406190940027,
+        "physical_budget_fraction_used_1150": 0.6157324243367616
+      },
+      "implication": "这是显式扩大的新拟合类，不能说数值等价重参数化或统计容量未增加。点幅度限制成立不消除19维选择容量及抵消敏感性；单个系数触边或绝对值大小不能单独证明该组件有效。"
+    },
+    {
+      "id": "OF1203",
+      "severity": "medium",
+      "kind": "cross_parent_constraints_are_fit",
+      "finding": "source两个FIT窗十项风险共同最大化，R65/R81两个同窗共二十项风险直接进入非退约束；相同delta施加到三个父预测。返回候选三父同窗均不退，1150 R65 MAPE接近活跃边界。",
+      "implication": "这些legacy同窗表现是训练约束达成，不是另外四个独立验证窗口或事后父模型稳健性确认。仅从六个parent-window报告不能增加独立日期数。"
+    },
+    {
+      "id": "OF1204",
+      "severity": "low",
+      "kind": "strict_Clarabel_rejection",
+      "finding": "原风险表达在两个固定小系数向量、六个parent-window上的最大预检差约4.44e-16；返回权重独立重算violation=0、source最低FIT=0.13653219496359004%。但status=optimal_inaccurate，代码正确使fit_success/eligible=false，accepted_upgrade=false。",
+      "implication": "此处是状态拒绝，不是FIT门槛未达。0.136532%是返回候选的attained FIT收益，不是19维类的已证最优值或官网收益；不能把它与此前不同可行域的低分直接归因于新teacher信息。"
+    },
+    {
+      "id": "OF1205",
+      "severity": "medium",
+      "kind": "post_result_numerical_replication",
+      "finding": "NUMERICAL_REPLICATION_PLAN在看到Clarabel不准确终止及合格attained FIT后，登记同一问题的一次已安装SCS复核，固定容差/max_iters，无basis、数据、目标或regularization变化计划。原Clarabel结果不改写。",
+      "selection_note": "应单列第二个backend solve和这次结果后登记，而不是继续称整轮只有一次数值求解。只要保持同一问题/严格标准、没有从两份候选择优绕过状态过滤，可作为有限数值确认；不能宣称独立泛化验证。",
+      "current_limit": "SCS仍pending；本review未见其实际replication源码和结果，尚不能独立确认问题完全相同或其status/实际约束通过。"
+    },
+    {
+      "id": "OF1206",
+      "severity": "medium",
+      "kind": "selection_exposure",
+      "selection_accounting": {
+        "predefined_directions": 19,
+        "retained_teacher_heads": 15,
+        "additional_fixed_shifts": 4,
+        "shared_real_coefficients": 19,
+        "gain_variable": 1,
+        "new_teacher_fits_in_joint_prepare": 0,
+        "independent_FIT_origins": 0,
+        "reused_FIT_origins": [
+          861,
+          1150
+        ],
+        "distinct_parent_window_reports": 6,
+        "scalar_risk_constraints": 30,
+        "Clarabel_solves_completed": 1,
+        "Clarabel_internal_iterations": 95,
+        "additional_SCS_solves_registered": 1,
+        "SCS_result_known": false,
+        "fixed_numerical_probe_vectors": 2,
+        "numerical_expression_checks": 12,
+        "new_1439_teacher_models": 0,
+        "new_independent_validation_dates": 0
+      },
+      "finding": "联合方向在当前solve前固定，但来自此前多批同窗partial结果的保留/优先化；连续19参数也拟合于相同两窗。新的联合预声明不会清除上游组件选择和多次曝光。",
+      "implication": "当前结果是一个新类的开发FIT候选，不是多个失败组件各自的独立收益相加，更不是对未见数据的证明。"
+    },
+    {
+      "id": "OF1207",
+      "severity": "low",
+      "kind": "late_physical_bound_and_metric_checks",
+      "finding": "FIT中15%*min(三parents)净幅度约束确保三父预测都保持正值和幅度界限，但只对已输入FIT样本直接约束。预声明已要求在每个新origin重新计算并应用物理clip，报告late clip激活。",
+      "implication": "不能把两FIT幅度界限当作1439自动保证。若SCS后来合格，必须先冻结唯一候选/basis，并对实际late裁剪后的预测做全部指标检查；此非线性裁剪可能改变gain，不允许据此再选组合。"
+    }
+  ],
+  "next_directions": [
+    {
+      "priority": "must_wait_for_separate_numerical_result",
+      "action": "只审一次已登记SCS终态与实际问题身份，保持Clarabel原文件和拒绝不变；SCS未出结果前不建1439、不认定eligible。",
+      "rationale": "当前明确阻塞是严格数值状态，没有最终SCS证据。"
+    },
+    {
+      "priority": "must_bound_numerical_followup",
+      "action": "若SCS同样不合格，停止本次数值复核，不再换backend、容差、regularization或basis追逐通过；若通过，冻结SCS唯一合格候选而不在两解之间按FIT收益挑选。",
+      "rationale": "计划仅授权同一问题一次复核，不能演变成成绩驱动重试。"
+    },
+    {
+      "priority": "must_before_late_evaluation",
+      "action": "明确并实现当期三parents共同物理预算的裁剪规则，保存激活记录；冻结后只评价实际裁剪输出，原逐窗0.01%和legacy各窗/pooled非退门槛不变。",
+      "rationale": "FIT净幅度约束不自动覆盖新origin，且clip后的风险必须重新检验。"
+    },
+    {
+      "priority": "must_limit_capacity_claim",
+      "action": "报告19维、硬L1移除、实际L1约4.30及FIT多父约束；不称数值等价、独立稳健性验证或新骨干训练。",
+      "rationale": "本轮收益与basis合并/可行域变化共同发生，不支持单因素信息归因。"
+    }
+  ],
+  "evidence": [
+    {
+      "source": "PREDECLARED.json",
+      "lines": "4-13",
+      "supports": "19源列、统一clip、显式可行域变化、multi-parent FIT约束、严格求解条件、late裁剪与0官网。"
+    },
+    {
+      "source": "prepare.py; basis.json",
+      "lines": "prepare.py:15-30",
+      "supports": "准确19列、两个FIT/三父、所有列clip计数0、无1439。"
+    },
+    {
+      "source": "solve.py",
+      "lines": "15-34",
+      "supports": "box19、pointwise min-parent bound、30风险约束、独立数值预检及软L1/L2。"
+    },
+    {
+      "source": "solve.py; selection.json",
+      "lines": "solve.py:36-51",
+      "supports": "单次Clarabel、原风险/幅度重算、strict optimal、attained FIT0.136532%、L1=4.30048、拒绝及无late。"
+    },
+    {
+      "source": "NUMERICAL_REPLICATION_PLAN.json",
+      "lines": "2-6",
+      "supports": "Clarabel结果后的固定一次SCS同问题复核、原失败保留、无结果先验成功或统计验证。"
+    },
+    {
+      "source": "prior reviewed component/data-boundary evidence",
+      "supports": "复用visible/state/PFN32/E08/E10/E14/clock来源身份、因果训练与legacy继承边界，不读取原始真值或重新训练。"
+    }
+  ],
+  "review_limits": "仅静态审本轮指定文件和数值复核计划，复用旧边界；未读其他审查员、未训练/运行solver/读取Sunday或原始全周CSV，未打开1439或提交官网。SCS结果与replication源码尚未提供，review_finalized=false；后续仅更新该数值复核项。仅写本review_overfitting.json。"
+}

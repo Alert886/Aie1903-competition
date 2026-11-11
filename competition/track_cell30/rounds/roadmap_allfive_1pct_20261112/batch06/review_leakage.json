@@ -1,0 +1,79 @@
+{
+  "role": "independent_development_leakage_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    {
+      "id": "SIGNED_FIT_GATE_FAILED",
+      "blocks": "late1439_branch_and_promotion",
+      "detail": "matched/native21 两个 recipe 的 signed_weights 与 split_weights 全零，最低 FIT 改善约为浮点零，未达登记的 0.1% 门槛。eligible 为空、chosen_before1439=null，1439 分支未执行，不能晋级。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "FROZEN_FIT_HEAD_REUSE",
+      "status": "pass",
+      "detail": "main 只从 batch05/fit_heads.npz 读取861/1150的 matched/native21 五头输出，未重新构建 FIT 老师或改动 batch05 的拒绝结果。import train_risk 仅加载已审查定义，受 __main__ 保护的训练入口不会随导入执行。复用 batch05 已有效的 weekday 完成块、去重、cap 和冻结特征边界证据。"
+    },
+    {
+      "id": "FIT_LABEL_AND_INHERITANCE_SCOPE",
+      "status": "pass_with_limits",
+      "detail": "SignedRisk 仅对 t.FIT=(861,1150) 调用已审查的 truth 和 load_base。标签仍来自已验证 weekday CSV，对当前已登记的混合拟合可见；没有新 Sunday 观测或目标1439评分。旧 Substantial/native21/R65/R81 输入、历史调参及 Sunday 继承继续保留，不能将有符号重组合称为严格外层 OOF、新盲测或全链 Sunday-free。"
+    },
+    {
+      "id": "PREDECLARED_SIGN_AND_SELECTION",
+      "status": "pass",
+      "detail": "五个实际权重由十个非负正负变量相减，每项上限0.5、总质量<=1，沿用原五风险函数和固定小 L2。每个 recipe 只有一个 SLSQP 调用，无重启/按成绩重试分支。选择只用861/1150的 solver 成功、实际约束误差和固定0.1%门槛；native21 还需较 matched 高0.01pp，否则优先合格的简单 matched。当前两臂均不合格。"
+    },
+    {
+      "id": "RETURN_BEFORE_LATE_BRANCH",
+      "status": "pass",
+      "detail": "selection 在 line47 保存，chosen=None 分支于 line49写入明确未构建/评分1439的结果，并在 line50 return。t.OUT 新目录赋值在 line52，t.teachers(1439) 在 line53，truth_cases/三窗评分位于其后，因此本次均不可达。teacher_replay 目录和 predictions.npz 均不存在；results 内嵌 selection 与独立 selection.json 完全一致。"
+    },
+    {
+      "id": "FAILED_ABLATION_LIMIT",
+      "status": "limitation",
+      "detail": "本批只是 batch05 新五头的预声明符号消融，零解不是新模型收益，也不能证明不存在任何更优组合。1439 postfreeze 分支没有本次运行证据，不可宣称通过三窗或跨父门槛。按 PREDECLARED.capacity_limit，这一失败后不应继续对相同冻结五头做纯权重搜索；后续需要有证据的新输入或不同因果机制及新登记。"
+    }
+  ],
+  "next_directions": [
+    "关闭本次符号消融的升级资格，保留零结果与停止记录，不进入其1439训练/评分分支或正式提交。",
+    "遵守已登记的容量限制：不再对同一冻结五头做纯权重搜索；如后续有新机制，先声明新增证据、输入和数据边界。",
+    "继续把861/1150标为已用 FIT 窗口，并保留旧父模型 Sunday/历史选择继承，不将未执行的1439分支当作独立验证。"
+  ],
+  "evidence": {
+    "review_method": "仅静态审查 PREDECLARED.json、signed_teacher.py、selection.json、results.json 及新增分支产物是否存在；JSON/AST 检查不导入训练脚本、不运行优化或训练。复用 batch05 有效边界证据，未读 Sunday 观测、提交或查看其他审查员输出；只写本文件。",
+    "reused_boundary_evidence": "batch05/review_leakage.json 的 weekday 标签来源、latest-first disjoint 完成前缀、冻结特征/cap 和20个已训练模型/四个FIT头数组检查。",
+    "key_locations": [
+      "PREDECLARED.json:5-11",
+      "signed_teacher.py:4-6,12-29,31-53",
+      "selection.json:arms,chosen_before1439,selection_frozen",
+      "results.json:selection,late1439_built_or_scored,accepted_upgrade,official_submission"
+    ],
+    "static_branch_checks": {
+      "optimizer_call_count_per_recipe": 1,
+      "FIT_score_origins_in_both_arms": [861,1150],
+      "stop_return_line": 50,
+      "t_OUT_mutation_line": 52,
+      "late_teacher_call_line": 53,
+      "teacher_replay_directory_exists": false,
+      "predictions_npz_exists": false
+    },
+    "selection_checks": {
+      "embedded_selection_exactly_matches_saved_selection": true,
+      "all_signed_weights_zero": true,
+      "all_split_weights_zero": true,
+      "both_solver_success": true,
+      "both_iterations": 1,
+      "both_violation": 2.220446049250313e-16,
+      "both_min_fit_gain_pct": -2.220446049250313e-14,
+      "required_min_fit_gain_pct": 0.1,
+      "eligible_arms": [],
+      "chosen_before1439": null,
+      "selection_frozen": true,
+      "late1439_built_or_scored": false,
+      "accepted_upgrade": false,
+      "official_submission": false
+    }
+  }
+}

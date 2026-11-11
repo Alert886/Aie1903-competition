@@ -1,0 +1,211 @@
+{
+  "role": "data_integrity",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    {
+      "id": "Q01",
+      "scope": "performance_promotion",
+      "detail": "matched和native21各五个混合权重均为0，最小FIT增益仅浮点零；均未达预声明两FIT窗最小0.1%门槛，native增量为0，不能晋级。"
+    },
+    {
+      "id": "Q02",
+      "scope": "late_window_and_official_target",
+      "detail": "按预声明停止于FIT：1439未构建或评分，无本批官网提交，也无同一CSV官网五项各下降1%的证据。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "D01",
+      "severity": "verified",
+      "detail": "特征维度与定义一致：matched为log base、两个强父差异、实际时钟两阶sin/cos和lead，共8维；native21增加四教师各6维，共32维。336/861/1150三次特征检查均有限，native前8维与matched逐位相同，固定[-30,30]裁剪和float32对两配方一致。lead在0至1上按289个序列位置生成，时间特征来自原时间戳。",
+      "sources": [
+        "PREDECLARED.json:teacher_training.recipes",
+        "train_risk.py:features"
+      ]
+    },
+    {
+      "id": "D02",
+      "severity": "verified",
+      "detail": "latest-first disjoint选择符合预声明：861只用336；1150用336及861，625因与861目标块重叠被排除。最大训练标签分别624和1149，均严格小于当前origin；对应训练点8670/17340。原索引减290映射到weekday标签，当前truth仅进入FIT混合权重选择，不进入当前教师训练。",
+      "sources": [
+        "train_risk.py:past/truth/teachers",
+        "fit_results.json:teacher_training",
+        "../batch01/review_data_integrity.json:window_alignment"
+      ]
+    },
+    {
+      "id": "D03",
+      "severity": "verified",
+      "detail": "五教师标签是未裁剪物理残差(y-base)/1e6；预测乘回1e6后再做幅度限制。L1均匀、L2均匀、L1的1/y及两真值掩码1/y权重与声明一致，正权重归一至均值1且不改变相对样本权重。21Q特征的median/mean差、spread用当前base尺度归一，三个概率质量是0至1的无量纲特征，没有混用百万尺度或log流量。",
+      "sources": [
+        "train_risk.py:features/teachers",
+        "PREDECLARED.json:teacher_training.label/heads",
+        "../batch04/review_data_integrity.json:21Q"
+      ]
+    },
+    {
+      "id": "D04",
+      "severity": "verified",
+      "detail": "四组冻结head形状均289x30x5，C顺序展平保持时间、cell、五head位置一致；每组43350项非零。由完成训练块重算的cap均为0.15，全部head逐点满足abs(delta)<=cap*当前base，无越界。cap在每head输出后、blend前应用；非负权重和<=1进一步保持总改变量的相同逐点上界，不是对当前真值作裁剪。",
+      "sources": [
+        "train_risk.py:teachers/Risk/fit_blend",
+        "fit_heads.npz",
+        "fit_results.json:teacher_training"
+      ]
+    },
+    {
+      "id": "D05",
+      "severity": "verified",
+      "detail": "Risk.evaluate五项按物理MAE、RMSE、百分数MAPE及真值30万/100万掩码的各自原风险归一。误差方向、RMSE导数、绝对值风险的符号导数及指标插入顺序正确；目标与约束使用相对风险fraction，报告才乘100。固定数值探针上，独立物理评分误差<=3.33e-16，独立中心差分梯度误差<=2.54e-10，未发现梯度/单位导致的假零结果。",
+      "sources": [
+        "train_risk.py:Risk/fit_blend",
+        "../batch01/common.py:scores"
+      ]
+    },
+    {
+      "id": "D06",
+      "severity": "verified_with_limits",
+      "detail": "两个保存结果均记录SLSQP成功、1次迭代、五权重全零、约2.22e-16约束误差；源中只有一次minimize调用，未按成绩重试。独立使用冻结head和零权重，预测与base逐位相同，物理五风险增益精确为0；Risk路径中约1e-14%的正负值是舍入。应解释为这次预声明优化没有选出可晋级修正，不据一次求解器结果断言任意方法/任意方向都不可能改善。",
+      "sources": [
+        "train_risk.py:fit_blend/main",
+        "fit_results.json:arms",
+        "fit_heads.npz"
+      ]
+    },
+    {
+      "id": "D07",
+      "severity": "verified_with_limits",
+      "detail": "Unicode保存修复只将原生路径写入替换为model_to_string加pathlib UTF-8写入，未改模型参数、数据或选择规则。目录有20个模型文本；针对首个861 MAE模型，在matched/native21两组从文本加载后的特征数为8/32，预测经同一物理恢复与cap后与保存head逐位相同。EXECUTION_NOTES说明首次失败发生于首教师保存、FIT前；当前控制流与此相符，没有把该I/O修复当作性能选择。",
+      "sources": [
+        "train_risk.py:teachers",
+        "EXECUTION_NOTES.json",
+        "trained/861/matched/mae.txt",
+        "trained/861/native21/mae.txt"
+      ]
+    },
+    {
+      "id": "D08",
+      "severity": "verified",
+      "detail": "fit_heads只有861/1150的matched/native21四个键，trained目录无1439，chosen_before_1439=null，late1439_built_or_scored=false；符合未达FIT门槛就停止的预声明。两组都是实际训练教师，但共同归零的blend不是新模型收益；旧父/量化缓存的Sunday与旧窗选择继承局限仍然存在。",
+      "sources": [
+        "PREDECLARED.json:advance/data_boundary",
+        "fit_heads.npz",
+        "fit_results.json",
+        "train_risk.py:main"
+      ]
+    }
+  ],
+  "next_directions": [
+    "将本批结论保留为两组教师实训完成、冻结混合归零、未晋级；不要把浮点零报告成正收益。",
+    "继续保留1439未使用边界，不为绕过本批FIT失败而在该窗选权重或调教师。",
+    "若后续有具体覆盖缺陷支持新实验，应重新预声明因素；本批不能证明native21信息一般无效，也不能代替官网五指标目标证据。"
+  ],
+  "evidence": {
+    "protocol_pass_scope": "在不重训、不重跑优化器的范围，特征、标签/权重、物理风险梯度、幅度/位置和最终FIT报告通过；不表示性能晋级或全局不可改善证明。",
+    "reused_evidence": "复用此前weekday身份/时序、Cell30五指标、Substantial冻结base和21Q物理单位证据，不重复全链或1439评分。",
+    "review_boundary": {
+      "raw_full_week_csv_read": false,
+      "sunday_labels_read": false,
+      "training_run": false,
+      "optimizer_rerun": false,
+      "weight_search_run": false,
+      "1439_features_built": false,
+      "1439_scored": false,
+      "official_submission": false,
+      "other_reviewer_outputs_read": false,
+      "writes": [
+        "review_data_integrity.json"
+      ]
+    },
+    "targeted_checks": "只读取已保存head与模型；用固定系数数值探针检验风险/梯度，不把探针作为候选或选择结果。只对两个首MAE文本模型做无训练加载/预测，核查Unicode序列化修复。",
+    "feature_shapes": {
+      "matched": [
+        289,
+        30,
+        8
+      ],
+      "native21": [
+        289,
+        30,
+        32
+      ]
+    },
+    "shared_first8_exact_origins": [
+      336,
+      861,
+      1150
+    ],
+    "past_origins": {
+      "861": [
+        336
+      ],
+      "1150": [
+        336,
+        861
+      ]
+    },
+    "max_training_label": {
+      "861": 624,
+      "1150": 1149
+    },
+    "training_points": {
+      "861": 8670,
+      "1150": 17340
+    },
+    "head_shapes": [
+      289,
+      30,
+      5
+    ],
+    "nonzero_entries_each_bank": 43350,
+    "cap_recomputed_all_banks": 0.15,
+    "maximum_abs_head_over_base_all_banks": 0.15,
+    "above_cap_points_all_banks": 0,
+    "independent_risk_max_abs_difference": 3.3306690738754696e-16,
+    "independent_finite_difference_gradient_max_abs_difference": 2.5376251447384313e-10,
+    "reported_blend_weights": {
+      "matched": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native21": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "zero_blend_prediction_exact_base_all_banks": true,
+    "zero_blend_independent_gain_pct_all_five": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "maximum_rounding_relative_risk_at_zero": 3.3306690738754696e-16,
+    "model_text_file_count": 20,
+    "serialized_mae_sample": {
+      "origin": 861,
+      "matched_feature_count": 8,
+      "native21_feature_count": 32,
+      "both_saved_head_max_abs_difference": 0.0
+    },
+    "npz_keys": [
+      "861_matched",
+      "1150_matched",
+      "861_native21",
+      "1150_native21"
+    ],
+    "trained1439_directory_exists": false,
+    "chosen_before_1439": null,
+    "native_increment_pp": 0.0,
+    "accepted_upgrades": 0,
+    "official_submissions": 0
+  }
+}

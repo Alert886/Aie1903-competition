@@ -38,7 +38,7 @@
     {
       "id": "FIXED_DEVELOPMENT_SCOPE",
       "status": "limitation",
-      "detail": "E12 跨父、E13 两种门控及基线比较、E14 原 shift 与概率收缩比较都在 PREDECLARED 中列明；E15 未运行，未增加 Cell 特定自由度。三个窗口仍是旧开发窗，不能称新盲测；已有完整 OOF、旧父选择和非精确历史 Second 限制继续适用。诊断中的真峰值覆盖/非峰误触发只是事后描述，不构成独立验收。"
+      "detail": "E12 跨父、E13 两种门控及基线比较、E14 原 shift 与概率收缩比较都在 PREDECLARED 中列明；E15 未运行，未增加 Cell 特定自由度。三个窗口仍是旧开发窗，不能称新盲测；已有完整 OOF、旧父选择和非精确历史 Second 限制继续适用。最终代码/结果已将 recovers 更名为 gate_covers_underpredicted_peak_points，CLARIFICATIONS 明确仅计覆盖，不能解释为成功修正或误差下降；数值不变。真峰值覆盖/非峰误触发都是事后描述，不构成独立验收。"
     }
   ],
   "next_directions": [
@@ -47,13 +47,14 @@
     "继续将本批 probability gate 称为冻结分位数质量估计，并明确旧 Sunday 继承及三个复用开发窗的证据范围。"
   ],
   "evidence": {
-    "review_method": "只审 batch04 新预声明、gates.py、results.json 和必要的预测/冻结分位数来源一致性；复用 batch01–03 无变化的边界证据。合成午夜权重检查仅 AST 提取纯函数，未运行旧入口。未读 Sunday 观测、训练、提交或其他审查员输出；只写本文件。",
+    "review_method": "只审 batch04 新预声明、gates.py、results.json、最终 CLARIFICATIONS.json 和必要的预测/冻结分位数来源一致性；复用 batch01–03 无变化的边界证据。合成午夜权重检查仅 AST 提取纯函数，未运行旧入口。未读 Sunday 观测、训练、提交或其他审查员输出；只写本文件。",
     "key_locations": [
       "PREDECLARED.json:4-10",
       "gates.py:12-24,30-38,40-66,67-75",
       "batch01/replay_r81.py:20-27,47-65",
       "batch02/predictions.npz:{origin}_E08_mask1m,{origin}_control",
-      "batch03/predictions.npz:{origin}_substantial"
+      "batch03/predictions.npz:{origin}_substantial",
+      "CLARIFICATIONS.json:gate_covers_underpredicted_peak_points definition"
     ],
     "synthetic_midnight_checks": {
       "minute_points_checked": 1440,

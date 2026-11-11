@@ -1,0 +1,198 @@
+{
+  "role": "independent_overfitting_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "verdict_scope": "最终澄清后，E12/E13/E14固定门控的主成对对照协议通过；覆盖指标已正名。所有比较均未过原逐窗五指标0.01%门槛，维持0晋级；现有三窗仍是重复开发曝光。",
+  "blockers": [
+    {
+      "scope": "performance_promotion",
+      "issue": "E12、E13、E14及预声明迁移均未达到逐窗五项各改善0.01%；没有官网同一CSV五项各较当前分项最好下降1%的证据。",
+      "required_action": "保持accepted_upgrades=0和official_submissions=0；不得用相对较差处理的局部改善或覆盖率代替相对原预测的整体表现。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "OF401",
+      "severity": "low",
+      "kind": "matched_gate_contrasts",
+      "finding": "E12仅在23:30–00:30替换dawn/night权重，跨午夜±30分钟、总60分钟，线性过渡且保留权重和为1。E13共享同一Substantial父预测、absolute_mean shift、0.1系数、质量和10%裁剪，仅改变点流/概率门控。E14共享同一E08处理差值与Substantial父预测，仅比较全用和概率衰减。",
+      "implication": "主成对差异可归因于固定门控函数的改变；没有本轮训练/拟合、目标真值门控或父模型选择。E12在缓存父模型上的加性迁移只是敏感性试验，不等于在对应原始模型内部重建了周期head。"
+    },
+    {
+      "id": "OF402",
+      "severity": "medium",
+      "kind": "selection_and_repeated_exposure",
+      "finding": "三个实验的常数、父模型和迁移已明确预声明；E15主动延后，没有基于这三个旧窗口增加Cell特定自由度。E08被用于本批是此前结果引导的组件研究，不能把本批视为其独立确认。",
+      "selection_accounting": {
+        "predeclared_mechanism_tests": 3,
+        "E12_new_night_path": 1,
+        "E12_additive_transfers": 2,
+        "E13_gate_paths": 2,
+        "E14_shift_paths": 2,
+        "newly_scored_full_prediction_paths": 7,
+        "windows_per_path": 3,
+        "prediction_window_score_vectors": 21,
+        "comparison_report_families": 8,
+        "new_independent_windows": 0,
+        "new_fit_or_search_observed": false,
+        "note": "计数是构造/曝光口径；同标签、多父迁移和多个比较分母不构成独立统计试验。"
+      },
+      "implication": "不得按日期、父模型或指标选赢家后追认通过。后续如果根据本批选择门控、阈值或组合，须明确属于新的开发选择。"
+    },
+    {
+      "id": "OF403",
+      "severity": "low",
+      "kind": "E12_periodic_transition",
+      "finding": "E12三个窗口RMSE均微幅改善，但MAE、普通MAPE、300k掩码MAPE均退步；pooled除RMSE外四项均退步。R81/Substantial加性迁移没有改变整体门槛结论。",
+      "pooled_gain_pct": {
+        "MAE": -0.001955323727553804,
+        "RMSE": 0.0017988684517300513,
+        "MAPE": -0.004772296377852925,
+        "MAPE_ge_300000": -0.0052489975962410895,
+        "MAPE_ge_1000000": -0.0012907951685514618
+      },
+      "retention": "可保留跨午夜连续门控实现作研究/工程组件；当前没有性能采用依据，不优先继续扫描过渡宽度。",
+      "implication": "修正时间边界的几何不连续不自动带来真实五指标改善；360个预测变化点也不是新的验证样本。"
+    },
+    {
+      "id": "OF404",
+      "severity": "low",
+      "kind": "E13_probability_gate",
+      "finding": "概率门控相对点流门控在三个相对误差指标上三窗均微幅改善，但RMSE三窗都退步；相对原Substantial也存在RMSE退步，且所有有利幅度均小于原0.01%门槛。",
+      "pooled_probability_vs_point_gain_pct": {
+        "MAE": -0.00033241538752726285,
+        "RMSE": -0.0023529509791231362,
+        "MAPE": 0.0011226753055537664,
+        "MAPE_ge_300000": 0.001401202312745209,
+        "MAPE_ge_1000000": 0.0021315115781406213
+      },
+      "pooled_probability_vs_original_gain_pct": {
+        "MAE": -0.00031904530883863913,
+        "RMSE": -0.0023835183790010817,
+        "MAPE": 0.0011919958060380154,
+        "MAPE_ge_300000": 0.001489560758238806,
+        "MAPE_ge_1000000": 0.0022848233092509496
+      },
+      "retention": "保留概率门控可覆盖点预测未过3m阈值位置的机制证据；不把当前absolute_mean shift或门控记为有效性能升级。",
+      "implication": "当前比较识别整个门控函数替换的效应，不能进一步宣称相同覆盖预算下概率门控更准，或四个冻结分布的平均超阈质量已经校准。"
+    },
+    {
+      "id": "OF405",
+      "severity": "medium",
+      "kind": "coverage_not_recovery",
+      "status": "resolved_by_clarification",
+      "finding": "原gate_recovers_underpredicted_peak_points实际只检查概率门控激活、Substantial<3m且y>=3m；不检查shift方向、处理后误差减少或预测是否跨过阈值。最终代码和results已改为gate_covers_underpredicted_peak_points，并新增CLARIFICATIONS明确只表示覆盖。",
+      "aggregate_diagnostics": {
+        "covered_underpredicted_peaks": 754,
+        "underpredicted_peaks": 1310,
+        "coverage_pct": 57.55725190839695,
+        "gate_active_points": 4966,
+        "active_true_peak_points": 1554,
+        "active_nonpeak_points": 3412,
+        "active_nonpeak_share_pct": 68.70720902134515
+      },
+      "implication": "57.56%是门控覆盖比例，不是修复率。68.71%是激活点中非峰值占比，不是以所有非峰值为分母的传统假阳性率；也不能仅凭该比例判断损失是否改善。",
+      "resolution_evidence": [
+        "CLARIFICATIONS.json",
+        "gates.py:62-65",
+        "results.json:/diagnostics"
+      ]
+    },
+    {
+      "id": "OF406",
+      "severity": "low",
+      "kind": "E14_guarded_component",
+      "finding": "E14概率衰减相对全量E08 shift在三窗都减少普通MAPE/M300k的损伤，同时三窗都牺牲MAE/RMSE/M1m收益。与原Substantial相比，仍保留MAE/RMSE/M1m改善，但普通MAPE/M300k仍三窗退步。",
+      "pooled_guarded_vs_plain_gain_pct": {
+        "MAE": -0.013029981144607738,
+        "RMSE": -0.03911974700097076,
+        "MAPE": 0.07070852853887644,
+        "MAPE_ge_300000": 0.0900937401691504,
+        "MAPE_ge_1000000": -0.09712403646968681
+      },
+      "pooled_guarded_vs_original_gain_pct": {
+        "MAE": 0.023257604753579297,
+        "RMSE": 0.048286693949817217,
+        "MAPE": -0.06755406158398536,
+        "MAPE_ge_300000": -0.08610711771570578,
+        "MAPE_ge_1000000": 0.04360086629090487
+      },
+      "retention": "可保留为E08固定研究组件的一个保守版本；当前未解决五指标权衡，也没有依据升级或替换正式父预测。",
+      "implication": "相对plain的损伤减少不等于相对原预测改善；现有对照也不能区分概率信息本身的价值与单纯降低有效修正幅度的价值。"
+    },
+    {
+      "id": "OF407",
+      "severity": "low",
+      "kind": "diagnostic_scope",
+      "finding": "预声明要求完整changed-point与false-positive诊断，实际diagnostics提供E12变化点和E13概率门控覆盖/非峰值激活数；没有E13点流门控的对应激活/实际变化数，也没有E14门控激活及真实掩码外影响的对应计数。",
+      "implication": "这不改变完整五指标得分或主成对因果结论，但诊断覆盖仍有限。现阶段不能宣称E14准确识别并消除了掩码外损伤；如要提出此类诊断结论，应先补齐针对性计数与误差分解，不能只报告激活点。"
+    }
+  ],
+  "next_directions": [
+    {
+      "priority": "must_maintain",
+      "action": "保持0晋级及全部原始比较分母；E14同时展示guarded-vs-plain和guarded-vs-original。继续把覆盖称作覆盖，不转述为修复率，且不以激活数代替误差结果。",
+      "rationale": "本轮覆盖命名已纠正；E14相对更强修正的改善仍未达到对原父预测的五指标收益。"
+    },
+    {
+      "priority": "must_complete_before_diagnostic_claim",
+      "action": "若汇报E13/E14门控的误报或修复效果，补齐对应门控和实际预测变化的计数、shift符号、真实掩码外损失及实际误差改善；不需为0晋级结论重跑训练或完整链。",
+      "rationale": "目前仅有E13概率门控覆盖计数，预声明的全面诊断尚未全部提供；可继续保持有限的得分结论。"
+    },
+    {
+      "priority": "research",
+      "action": "E12/E13暂不增加阈值或时间宽度搜索；先保留失败/微效证据。E15维持延后，在有清楚有益修正之前不增加Cell特定参数。",
+      "rationale": "当前效应小且有稳定退步方向，扩大自由度更可能追逐三窗残差。"
+    },
+    {
+      "priority": "research",
+      "action": "若继续研究E14并要声称概率路由优于简单缩小修正，预声明一个仅由预测/过去数据确定、有效幅度相近的常数缩放对照；不要从本轮标签搜索缩放系数。",
+      "rationale": "当前full-vs-gated识别固定衰减门控的总效应，不能单独识别概率信息的增量价值。"
+    },
+    {
+      "priority": "research",
+      "action": "下一轮固定候选与曝光预算，并标记沿用E08/门控的选择来自这些开发结果；有真正未见weekday块时再确认，否则继续明确重复开发证据的限制。",
+      "rationale": "三个窗口、相关小区及跨父迁移不提供新的独立日期。"
+    }
+  ],
+  "evidence": [
+    {
+      "source": "PREDECLARED.json",
+      "lines": "4-10",
+      "supports": "E12–E14固定门控、父模型与幅度；E15延后；完整诊断要求、原门槛及继承边界。"
+    },
+    {
+      "source": "gates.py",
+      "lines": "15-23,30-38,49-60",
+      "supports": "圆周过渡只替换dawn/night；复用冻结控制/Substantial/E08差值；E13/E14共享shift而仅改变门控。"
+    },
+    {
+      "source": "gates.py",
+      "lines": "61-74",
+      "supports": "真值仅在预测固定后用于诊断；覆盖定义及完整比较结果；0晋级/0提交/无新拟合。"
+    },
+    {
+      "source": "results.json",
+      "json_pointers": [
+        "/E12_periodic_vs_control",
+        "/E12_transfer",
+        "/E13_probability_vs_point_gate",
+        "/E13_point_vs_original",
+        "/E13_probability_vs_original",
+        "/E14_guarded_vs_plain",
+        "/E14_guarded_vs_original",
+        "/diagnostics"
+      ],
+      "supports": "全部八组comparison gate=false；E12微RMSE效应、E13微相对误差效应、E14损伤减弱但未消除；诊断覆盖范围。"
+    },
+    {
+      "source": "CLARIFICATIONS.json",
+      "supports": "将recovers改为covers，明确只有覆盖、不代表修复或降低误差；数值/预测不变、仍0晋级。"
+    },
+    {
+      "source": "../batch01/common.py; ../batch01/replay_r81.py; ../batch02/predictions.npz; ../batch03/predictions.npz",
+      "supports": "复用已有效的weekday边界、原逐窗0.01%门槛、冻结上游继承、E08差值与历史Substantial身份；本次未重新读取数组或重跑全链。"
+    }
+  ],
+  "review_limits": "仅静态读取本轮预声明、代码、结果及最终覆盖字段澄清；复用既有效证据。未读其他审查员，未训练/运行模型/搜索参数/重跑数值实验，未读Sunday或原始全周CSV，未提交官网，仅写本review_overfitting.json。"
+}

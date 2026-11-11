@@ -1,0 +1,155 @@
+{
+  "role": "data_integrity",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    {
+      "id": "Q01",
+      "scope": "performance_promotion",
+      "detail": "matched/native21两组正负拆分权重及实际signed权重均为0；未达两个FIT窗最小五风险改善0.1%的预声明门槛，不能晋级。"
+    },
+    {
+      "id": "Q02",
+      "scope": "late_window_and_official_target",
+      "detail": "无合格FIT arm，按预声明停止于1439教师/评分之前；无本批官网成绩或同一CSV官网五项各降1%的证据。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "D01",
+      "severity": "verified",
+      "detail": "本批只加载batch05已保存的matched/native21五head，不重新训练或改变特征、标签、父预测及逐点cap。复用batch05已验证的8/32维特征、weekday因果时序、五风险物理单位与基础雅可比证据。signed只是固定五head的受限符号消融，不是新模型或新独立日期。",
+      "sources": [
+        "PREDECLARED.json:reuse/experiment/boundary",
+        "signed_teacher.py:main",
+        "../batch05/fit_heads.npz",
+        "../batch05/review_data_integrity.json"
+      ]
+    },
+    {
+      "id": "D02",
+      "severity": "verified",
+      "detail": "SignedRisk构造[D,-D]，十个非负变量x=(a,b)对应实际五系数beta=a-b；四组设计矩阵均8670x10，负块逐位等于正块的相反数。固定数值探针上，拆分风险与原五方向beta风险完全一致，未发生展平维度、符号或序列/cell位置错配。",
+      "sources": [
+        "signed_teacher.py:SignedRisk/fit.beta",
+        "../batch05/train_risk.py:Risk",
+        "../batch05/fit_heads.npz"
+      ]
+    },
+    {
+      "id": "D03",
+      "severity": "verified",
+      "detail": "每个a/b变量界于[0,.5]且sum(a+b)<=1，因此sum(abs(beta))<=1。结合每个原head满足abs(d_j)<=0.15*base，三角不等式保证abs(sum beta_j*d_j)<=0.15*base，允许反向修正而不破坏物理幅度边界；正值父预测至少保留85%。保存的零拆分系数也直接满足全部边界。",
+      "sources": [
+        "PREDECLARED.json:method",
+        "signed_teacher.py:fit",
+        "../batch05/review_data_integrity.json:cap evidence",
+        "selection.json:arms"
+      ]
+    },
+    {
+      "id": "D04",
+      "severity": "verified",
+      "detail": "split风险雅可比正确等于[J,-J]，最大差1.70e-16。约束方向为-相对风险-tau>=0，包含总拆分权重约束及两个FIT窗的全部五项；链式符号和tau列-1正确。完整约束雅可比中心差分最大误差3.18e-10。L2只罚实际beta，正/负部分梯度符号相反，目标梯度差分误差1.01e-13。",
+      "sources": [
+        "signed_teacher.py:fit.objective/gradient/constraints/jac",
+        "../batch05/train_risk.py:Risk.evaluate"
+      ]
+    },
+    {
+      "id": "D05",
+      "severity": "verified_with_limits",
+      "detail": "两组保存结果均报告一次迭代成功、约2.22e-16违反量且全部权重为0；原权重与a-b逐位相同，独立乘回冻结head后预测精确等于父预测，Risk的最大零偏差3.33e-16，对应约1e-14%的报告误差只是舍入。该结果证明本次固定设置没有找到晋级解；本审查未重跑求解器、未提供最优性证书，不能将局部converged零解称为全局数学无可行方向证明。",
+      "sources": [
+        "selection.json:arms",
+        "results.json:selection",
+        "signed_teacher.py:fit",
+        "../batch05/fit_heads.npz"
+      ]
+    },
+    {
+      "id": "D06",
+      "severity": "verified",
+      "detail": "selection.json与results.json中的selection逐值一致，chosen_before1439=null且selection_frozen=true。代码在未选中arm时先写拒绝结果并return，后续训练和评分不执行；目录无teacher_replay、无predictions.npz，与late1439_built_or_scored=false及accepted_upgrade=false一致。未改变batch05拒绝，也未按1439结果换arm。",
+      "sources": [
+        "signed_teacher.py:main",
+        "selection.json",
+        "results.json"
+      ]
+    }
+  ],
+  "next_directions": [
+    "保留本次受限符号消融失败及0晋级结论，不将机器精度零增益记为正收益。",
+    "遵守预声明capacity_limit，停止在同一冻结五head类上继续纯权重搜索；新试验需有新的输入或不同因果机制证据。",
+    "继续保留1439未构建/评分边界，区分实验停止规则与全局不可改进的数学断言。"
+  ],
+  "evidence": {
+    "protocol_pass_scope": "仅本批正负表示、物理边界、风险链式雅可比和最终拒绝报告通过；不构成性能晋级或全局最优性证明。",
+    "reused_evidence": "复用batch05的冻结教师、特征/单位、过去窗口、head幅度及原五风险梯度验证；不重复训练、整个模型链或1439评分。",
+    "review_boundary": {
+      "raw_full_week_csv_read": false,
+      "sunday_labels_read": false,
+      "training_run": false,
+      "optimizer_rerun": false,
+      "weight_search_run": false,
+      "1439_teacher_built": false,
+      "1439_scored": false,
+      "official_submission": false,
+      "other_reviewer_outputs_read": false,
+      "writes": [
+        "review_data_integrity.json"
+      ]
+    },
+    "targeted_checks": "从固定bank构造拆分矩阵；使用一个预先固定的非性能选择数值探针检查beta等价、边界、目标梯度及约束雅可比；直接复算保存零权重的预测，不运行minimize。",
+    "expanded_design_shape_each_origin": [
+      8670,
+      10
+    ],
+    "negative_block_exact_opposite_all_banks": true,
+    "split_vs_beta_risk_max_abs_difference": 0.0,
+    "split_jacobian_vs_J_minusJ_max_abs_difference": 1.700029006457271e-16,
+    "constraint_jacobian_finite_difference_max_error": {
+      "matched": 2.6502537837924667e-10,
+      "native21": 3.1770509834050387e-10
+    },
+    "objective_gradient_finite_difference_max_error": 1.0042861131603778e-13,
+    "fixed_probe": {
+      "split_sum": 0.135,
+      "beta_l1": 0.085,
+      "actual_correction_max_fraction_all_banks": 0.00825,
+      "triangle_bound_fraction": 0.012750000000000001
+    },
+    "saved_split_weights_both_arms": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "saved_signed_weights_both_arms": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "saved_beta_equals_pos_minus_neg_all_banks": true,
+    "saved_zero_prediction_exact_parent_all_banks": true,
+    "saved_zero_relative_risk_max_absolute": 3.3306690738754696e-16,
+    "reported_iterations_both_arms": 1,
+    "reported_violation_both_arms": 2.220446049250313e-16,
+    "selection_matches_embedded_results": true,
+    "teacher_replay_directory_exists": false,
+    "predictions_file_exists": false,
+    "chosen_before1439": null,
+    "selection_frozen": true,
+    "late1439_built_or_scored": false,
+    "accepted_upgrade": false,
+    "official_submission": false
+  }
+}

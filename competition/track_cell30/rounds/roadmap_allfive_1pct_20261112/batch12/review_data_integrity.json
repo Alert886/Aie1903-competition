@@ -1,0 +1,185 @@
+{
+  "role": "data_integrity",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    {
+      "id": "Q01",
+      "scope": "original_solver_status",
+      "detail": "原Clarabel返回optimal_inaccurate，未满足严格optimal；尽管返回系数的实际FIT风险和物理约束可行、最小收益超过0.1%，原solve仍失败，不得推进。"
+    },
+    {
+      "id": "Q02",
+      "scope": "pending_and_late_validation",
+      "detail": "本轮未审SCS终态，也未构建/评分1439或官网提交；单独FIT可行点不能证明完整升级或同一CSV官网五项各降1%。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "D01",
+      "severity": "verified",
+      "detail": "19方向顺序与预声明一致：visible/state/PFN32各五head，另加E08、E10、E14及weekday-clock/empirical相对旧R81差量。独立从冻结来源拼接再按15%-of-Substantial裁剪，保存矩阵逐位相同；两个FIT窗实际再裁剪计数均0，与basis.json一致。clock差量保留多项clock/empirical变化的标签，未误称纯槽位修复。",
+      "sources": [
+        "PREDECLARED.json:sources/basis",
+        "prepare.py:main",
+        "basis.json",
+        "fit_inputs.npz",
+        "../batch01/wiring_predictions.npz",
+        "../batch02/predictions.npz",
+        "../batch04/predictions.npz",
+        "../batch07/fit_heads.npz",
+        "../batch09/fit_heads.npz",
+        "../batch11/fit_heads.npz"
+      ]
+    },
+    {
+      "id": "D02",
+      "severity": "verified",
+      "detail": "新可行类显式取消global L1<=1，改为组合delta逐点受0.15*min(source,R65,R81)限制，允许方向抵消；19系数仍在[-.5,.5]。因此L1=4.30048本身不违约，也不能称等价重参数化。最小父值构造的共享bound同时保证三个parent各自的15%限制；当前候选均为正流量。",
+      "sources": [
+        "PREDECLARED.json:capacity_change",
+        "solve.py:bounds/constraints",
+        "selection.json:L1_report_only/physical_budget_fraction_used",
+        "fit_inputs.npz"
+      ]
+    },
+    {
+      "id": "D03",
+      "severity": "verified",
+      "detail": "源风险最大化的是两个FIT窗各五项的最小source增益；R65/R81各窗全部五项额外要求不回退，未平均指标或只约束汇总。三个父模型使用同一物理delta、各自原风险归一；条件化gamma仅改善数值尺度，绝对值和RMSE范数均还原原单位。两固定probe在六个parent-window组合上与独立物理五风险最大差4.44e-16。",
+      "sources": [
+        "PREDECLARED.json:objective/solver",
+        "solve.py:main",
+        "selection.json:fit/preflight_max_error"
+      ]
+    },
+    {
+      "id": "D04",
+      "severity": "verified_with_limits",
+      "detail": "返回权重的实际最小source FIT增益独立复算为0.13653219496355673%；R65/R81两窗五项都不回退，最紧的是1150 R65 MAPE约+3.66e-8%。物理budget用量0.5625406191/0.6157324243均<1，系数界也满足。以实际已取得的最小source增益作为可行gain，可独立确认原风险/物理可行。selection未保存内部gain标量，本审查不声称逐项重建求解器内部gain状态，也不把可行性当作最优性证书。",
+      "sources": [
+        "solve.py:postsolve validation",
+        "selection.json",
+        "fit_inputs.npz"
+      ]
+    },
+    {
+      "id": "D05",
+      "severity": "verified",
+      "detail": "独立before/after物理评分与报告最大绝对差2.33e-10；source增益确实超过FIT门槛，但status=optimal_inaccurate导致fit_success=false和eligible_before1439=false，拒绝记录正确。原Clarabel结果、失败状态与原数据未被数值复制覆盖。",
+      "sources": [
+        "selection.json:status/fit_success/eligible_before1439",
+        "solve.py:success criterion",
+        "NUMERICAL_REPLICATION_PLAN.json"
+      ]
+    },
+    {
+      "id": "D06",
+      "severity": "verified_pending_terminal",
+      "detail": "SCS复制有独立预登记和独立目录。其生成源码与原solve.py比较，仅把唯一Clarabel solve调用替换为预定SCS设置；变量、目标、约束、19方向和验证代码未改。两份fit_inputs逐字节相同，源码/输入SHA均匹配REPLICATION_IDENTITY。这个核查只确认同问题数值复核身份，本轮未读/评SCS终态，不推定它通过，也不产生新统计验证。",
+      "sources": [
+        "NUMERICAL_REPLICATION_PLAN.json",
+        "run_scs_replication.py",
+        "scs_replication/solve_scs_exact_problem.py",
+        "scs_replication/REPLICATION_IDENTITY.json",
+        "scs_replication/fit_inputs.npz"
+      ]
+    },
+    {
+      "id": "D07",
+      "severity": "verified_with_limits",
+      "detail": "FIT两窗没有1439数组、候选CSV或官网提交。新类的L1可大于1，不能沿用旧L1类的跨origin自动幅度保证；计划已明确未来每parent按其当前预测重算15% clip，并要求重算实际指标，clip是否激活须报告。该late/deployment规则尚未执行，当前审查不把它当作已通过的后续验证。旧窗暴露及legacy Sunday继承限制保持。",
+      "sources": [
+        "PREDECLARED.json:deployment_rule/advance/scope/official",
+        "fit_inputs.npz",
+        "selection.json:late1439_built_or_scored/accepted_upgrade/official_submission"
+      ]
+    }
+  ],
+  "next_directions": [
+    "原Clarabel拒绝保持不变；实际可行且超过FIT收益门槛也不等于严格optimal。",
+    "SCS按已登记同问题一次复核处理；终态到达后只补该求解器的独立结果、实际风险/物理检查与结论，不重复教师或本轮已有效的basis核查。",
+    "仅在全部数值资格满足后，才按冻结规则推进1439和完整三窗/legacy检查；本批不声称已晋级或完成官网目标。"
+  ],
+  "evidence": {
+    "protocol_pass_scope": "原Clarabel证据的数据/物理风险/拒绝口径及SCS同问题身份通过；不表示原solver成功、SCS通过或完整性能晋级。",
+    "reviewed_result": "Original batch12/selection.json only; SCS terminal not reviewed in this pass.",
+    "reused_evidence": "复用此前所有源head/决策差量、weekday身份/五指标及风险缩放证据，只复算新19方向拼接、三parent物理约束、返回权重得分与复制身份。",
+    "review_boundary": {
+      "raw_full_week_csv_read": false,
+      "sunday_labels_read": false,
+      "training_run": false,
+      "optimizer_rerun": false,
+      "candidate_weight_search_run": false,
+      "1439_built_or_scored": false,
+      "SCS_terminal_reviewed": false,
+      "official_submission": false,
+      "other_reviewer_outputs_read": false,
+      "writes": [
+        "review_data_integrity.json"
+      ]
+    },
+    "names_exact_predeclared_order": true,
+    "direction_shape_each_origin": [
+      289,
+      30,
+      19
+    ],
+    "truth_exact_verified_weekday_proxy": true,
+    "basis_reconstruction_max_abs_difference": 0.0,
+    "per_component_clip_counts_match_metadata": true,
+    "total_reclipped_entries": {
+      "861": 0,
+      "1150": 0
+    },
+    "maximum_component_abs_over_source": 0.15,
+    "conditioned_preflight_max_abs_difference": 4.440892098500626e-16,
+    "maximum_before_after_score_absolute_difference": 2.3283064365386963e-10,
+    "minimum_source_fit_gain_pct_independent": 0.13653219496355673,
+    "minimum_gain_pct_by_parent": {
+      "861": {
+        "source": 0.13653219496355673,
+        "R65": 0.1577323685642784,
+        "R81": 0.13753438382111405
+      },
+      "1150": {
+        "source": 0.13653219496413405,
+        "R65": 3.6602387787354473e-08,
+        "R81": 0.13876707242843622
+      }
+    },
+    "legacy_actual_risk_violation": 0.0,
+    "physical_budget_fraction_used": {
+      "861": 0.5625406190940027,
+      "1150": 0.6157324243367616
+    },
+    "maximum_point_relative_change": {
+      "861": {
+        "source": 0.08438109286410041,
+        "R65": 0.08302817493540492,
+        "R81": 0.08313686629376395
+      },
+      "1150": {
+        "source": 0.09235986365051423,
+        "R65": 0.08343040151812459,
+        "R81": 0.09113733540669115
+      }
+    },
+    "maximum_abs_coefficient": 0.49999999999696354,
+    "L1_report_only": 4.300482305485378,
+    "original_reported_actual_max_violation": 0.0,
+    "original_status": "optimal_inaccurate",
+    "original_fit_success": false,
+    "original_eligible_before1439": false,
+    "SCS_identity": {
+      "original_source_SHA_matches": true,
+      "exact_single_solver_call_replacement": true,
+      "same_input_bytes": true,
+      "input_SHA_matches_identity": true,
+      "terminal_result_reviewed": false
+    },
+    "late1439_built_or_scored": false,
+    "accepted_upgrade": false,
+    "official_submission": false
+  }
+}

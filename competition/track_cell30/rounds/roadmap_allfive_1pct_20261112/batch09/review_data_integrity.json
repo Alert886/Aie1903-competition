@@ -1,0 +1,242 @@
+{
+  "role": "data_integrity",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    {
+      "id": "Q01",
+      "scope": "solver_status",
+      "detail": "optimal_inaccurate未满足固定求解器严格optimal条件，fit_success=false正确。"
+    },
+    {
+      "id": "Q02",
+      "scope": "fit_performance",
+      "detail": "最小FIT收益0.02660675535%未达0.1%；相对batch08增量0.001755215pp也未达0.01pp。该冻结低control下，增量门槛被0.1%主门槛蕴含，属于同一性能拒绝的进一步记录，不是第三个独立通过机会。"
+    },
+    {
+      "id": "Q03",
+      "scope": "late_and_official_target",
+      "detail": "1439未构建或评分，无官网提交或同一CSV官网五项各降1%的证据；synthetic posterior的分数假设不能补足此缺口。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "D01",
+      "severity": "verified",
+      "detail": "336/625/861/1150的特征均289x30x44，前32维逐位等于原native21特征，仅追加12维状态。新块包含同钟lag/median/IQR、cell/network近期动量、覆盖度、已观测旧预测误差四统计、误差可用标记及历史长度；全部为固定前缀统计，没有加入Cell/source/day标签特征。",
+      "sources": [
+        "PREDECLARED.json:new_information/training",
+        "prepare.py:state_features",
+        "../batch05/train_risk.py:features"
+      ]
+    },
+    {
+      "id": "D02",
+      "severity": "verified",
+      "detail": "history仅取frame[:o-290]，新误差块只取最新s<o预测且目标<min(o,s+289)。在四个测试origin，将当前及未来raw值全部置NaN后，全部44维特征逐位不变，说明没有当前/未来raw标签数值依赖。无prior的336四误差统计全零且availability=0；625/861/1150的首lead四误差统计独立重算逐位相同，误差最后目标为624/860/1149，均<当前origin。",
+      "sources": [
+        "PREDECLARED.json:causality",
+        "prepare.py:state_features",
+        "teacher_metadata.json"
+      ]
+    },
+    {
+      "id": "D03",
+      "severity": "verified",
+      "detail": "原索引减290映射仍与weekday时钟一致；lag在短历史时退回历史median，clock neighborhood缺样退回历史median/IQR，并显式保留覆盖信息。cell/network动量、误差均按固定lead衰减；network动量在每个lead跨cell一致。训练仍按batch07的最近forecast可见行去重，525/814唯一目标、15750/24420点及最大标签860/1149保持不变。",
+      "sources": [
+        "prepare.py:state_features/teachers",
+        "../batch07/visible_training.py:visible_rows",
+        "teacher_metadata.json"
+      ]
+    },
+    {
+      "id": "D04",
+      "severity": "verified",
+      "detail": "五个物理风险head、残差百万缩放、样本权重、LGB超参数、cap规则均保持。两窗新head分别有32753/32540个条目不同于batch07，是真实新增状态输入下的冻结输出；cap由同一训练样本重算均0.15，所有head逐点不越界。当前FIT p/y与batch08逐位相同，保存15方向逐位等于新head乘相同三gate。",
+      "sources": [
+        "PREDECLARED.json:control/training",
+        "prepare.py:teachers/gated",
+        "fit_heads.npz",
+        "fit_inputs.npz",
+        "../batch08/fit_inputs.npz"
+      ]
+    },
+    {
+      "id": "D05",
+      "severity": "verified",
+      "detail": "run_conic复用已审查batch08同一solve.main，仅将输入/输出位置指向本批；条件化风险、门控阈值、约束和求解设置未改。独立评分与保存before/after最大差1.16e-10；最小FIT收益0.026606755350688793%、实际违反量2.45683481155e-12均复现。实际修正最大为父值2.78887%/2.58808%，预测为正，没有突破15%物理上限。",
+      "sources": [
+        "run_conic.py",
+        "../batch08/solve.py",
+        "selection.json",
+        "fit_inputs.npz"
+      ]
+    },
+    {
+      "id": "D06",
+      "severity": "corrected_caveat",
+      "detail": "原wrapper未显式记录额外control增量；最终wrapper、selection和CLARIFICATIONS已加increment_pp_vs_batch08、increment_gate_pass及合并eligibility，无solver重算或数值改变。实际增量0.001755215pp失败，且主FIT门槛和严格状态本已失败；本更正不把旧失败追认成功。无1439文件/教师，保持0晋级。",
+      "sources": [
+        "run_conic.py",
+        "selection.json",
+        "CLARIFICATIONS.json",
+        "PREDECLARED.json:selection/postfreeze"
+      ]
+    },
+    {
+      "id": "D07",
+      "severity": "verified_with_limits",
+      "detail": "仅静态核查score_prior_diagnostic.risk：在逐点归一的非负q上，MAE/RMSE按加权绝对/平方误差汇总，MAPE和两个掩码分母为q加权有效质量，零support不进入相对风险分母；阈值和百分数单位正确。这是synthetic support上的风险函数，不是恢复真实逐点标签；七模型的min/max也不是统计置信区间。本审查未读取support/posterior数组或重算七套模型。",
+      "sources": [
+        "../score_prior_diagnostic/diagnose.py:risk",
+        "../score_prior_diagnostic/PREDECLARED.json",
+        "../score_prior_diagnostic/results.json"
+      ]
+    },
+    {
+      "id": "D08",
+      "severity": "verified_with_limits",
+      "detail": "保存诊断明确七套旧假设、没有新校准拟合/CSV/提交。即使旧8分数记录的最大拟合误差仅3.43e-5%，后来已有RelativeV2与Second的MAE/RMSE/M1仍落在七假设范围外，该失败未隐藏。affine其余风险估计只能作为同一不可靠假设族的描述，条件已知RMSE也不能把其他指标变成已知真实分数。旧窗暴露和父模型Sunday继承仍须保留。",
+      "sources": [
+        "../score_prior_diagnostic/results.json",
+        "../score_prior_diagnostic/diagnose.py:main",
+        "../affine_capacity/results.json",
+        "PREDECLARED.json:scope"
+      ]
+    }
+  ],
+  "next_directions": [
+    "保持本批0晋级，不把FIT小幅增益或control增量当作已通过状态信息收益门槛。",
+    "保留1439边界和冻结拒绝，不因本批成绩再改特征、gate或求解阈值。",
+    "synthetic posterior继续仅作误差诊断，不视为隐藏真标签、可靠区间或候选选择器；官网五项目标仍缺实际验证。"
+  ],
+  "evidence": {
+    "protocol_pass_scope": "最终增量记录澄清后，新增状态因果性、张量拼接、固定数据/门控及数值拒绝通过；不表示求解器成功、性能晋级或prior推断可靠。",
+    "reused_evidence": "复用旧native32、可见行/去重、五风险物理尺度、15%cap、batch08门控和条件化求解器证据，仅检查新增状态与冻结结果。",
+    "review_boundary": {
+      "raw_full_week_csv_read": false,
+      "sunday_labels_read": false,
+      "training_run": false,
+      "optimizer_rerun": false,
+      "candidate_weight_search_run": false,
+      "1439_features_built": false,
+      "1439_scored": false,
+      "synthetic_support_or_posterior_arrays_read": false,
+      "official_submission": false,
+      "other_reviewer_outputs_read": false,
+      "writes": [
+        "review_data_integrity.json"
+      ]
+    },
+    "targeted_checks": "四个源origin原32维精确对比、当前/未来NaN哨兵不变性、误差统计首lead独立复算；FIT新head cap和同gate重建；保存w下独立物理评分，不调用训练或solve。",
+    "feature_shape": [
+      289,
+      30,
+      44
+    ],
+    "first32_exact_native_origins": [
+      336,
+      625,
+      861,
+      1150
+    ],
+    "current_future_nan_mutation_all44_unchanged_origins": [
+      336,
+      625,
+      861,
+      1150
+    ],
+    "error_features": {
+      "336": {
+        "four_error_statistics_all_zero": true,
+        "available_flag": 0
+      },
+      "625": {
+        "prior": 336,
+        "last_target": 624,
+        "first_lead_recompute_max_difference": 0.0
+      },
+      "861": {
+        "prior": 625,
+        "last_target": 860,
+        "first_lead_recompute_max_difference": 0.0
+      },
+      "1150": {
+        "prior": 861,
+        "last_target": 1149,
+        "first_lead_recompute_max_difference": 0.0
+      }
+    },
+    "state_max_raw_observation": {
+      "336": 335,
+      "625": 624,
+      "861": 860,
+      "1150": 1149
+    },
+    "fit_p_y_exact_batch08_all_origins": true,
+    "gated_direction_reconstruction_max_abs_difference": 0.0,
+    "changed_head_entries_vs_batch07": {
+      "861": 32753,
+      "1150": 32540
+    },
+    "cap_recomputed_all_origins": 0.15,
+    "head_max_abs_over_base": 0.15,
+    "above_cap_points": 0,
+    "independent_before_after_metric_max_abs_difference": 1.1641532182693481e-10,
+    "minimum_fit_gain_pct_recomputed": 0.026606755350688793,
+    "actual_max_violation_recomputed": 2.4568348115476535e-12,
+    "actual_violation_report_difference": 0.0,
+    "actual_correction_max_fraction": {
+      "861": 0.02788870357657775,
+      "1150": 0.025880751146416782
+    },
+    "candidate_physical_min": {
+      "861": 29297.077925503247,
+      "1150": 26080.71485668446
+    },
+    "increment_pp_vs_batch08_recomputed": 0.0017552150702648817,
+    "increment_gate_pass": false,
+    "model_text_file_count": 10,
+    "trained1439_directory_exists": false,
+    "fit_head_keys": [
+      "861",
+      "1150"
+    ],
+    "score_prior_static_scope": {
+      "saved_posterior_count": 7,
+      "saved_old8_max_fit_error_pct": 3.429749539929361e-05,
+      "RelativeV2_actual_outside_range_metric_flags": [
+        true,
+        true,
+        false,
+        false,
+        true
+      ],
+      "Second_actual_outside_range_metric_flags": [
+        true,
+        true,
+        false,
+        false,
+        true
+      ],
+      "metric_order": [
+        "MAE",
+        "RMSE",
+        "MAPE",
+        "MAPE_ge_300000",
+        "MAPE_ge_1000000"
+      ],
+      "new_calibration_fitted": false,
+      "CSV_created": false,
+      "official_submission": false,
+      "posterior_numeric_recalculation_performed": false
+    },
+    "solver_status": "optimal_inaccurate",
+    "fit_success": false,
+    "eligible_before1439": false,
+    "late1439_built_or_scored": false,
+    "accepted_upgrade": false,
+    "official_submission": false
+  }
+}

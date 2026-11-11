@@ -32,7 +32,7 @@
         "E05 frozen Substantial recovery",
         "E11 actual native tails"
       ],
-      "reviews_status": "writing final files",
+      "reviews_status": "all3 complete, protocol pass/performance fail",
       "performance_qualified": false
     },
     "4": {
@@ -41,8 +41,82 @@
         "E13 probability peak gate",
         "E14 high-mask guard"
       ],
-      "reviews_status": "running; diagnostic naming corrected",
+      "reviews_status": "all3 complete, protocol pass/performance fail",
       "performance_qualified": false
+    },
+    "5": {
+      "experiments": [
+        "E16 matched/native21 forward-risk teachers"
+      ],
+      "models_trained": 20,
+      "both_nonnegative_blends": "zero, min FIT gain numerical zero",
+      "late1439_built_or_scored": false,
+      "reviews_status": "all3 complete, protocol pass/performance fail"
+    },
+    "6": {
+      "experiments": [
+        "E16 signed controlled replication"
+      ],
+      "both_blends": "zero, min FIT gain numerical zero",
+      "late1439_built_or_scored": false,
+      "reviews_status": "all3 complete, protocol pass/performance fail; untriggered branch contracts clarified"
+    },
+    "7": {
+      "experiments": [
+        "E16 visible-label sampling control"
+      ],
+      "new_teacher_models": 10,
+      "three_reviews_complete": true,
+      "performance_qualified": false,
+      "late1439_built_or_scored": false
+    },
+    "8": {
+      "experiments": [
+        "E22 three-flow-gated new-teacher basis"
+      ],
+      "three_reviews_complete": true,
+      "strict_solver_status": "optimal_inaccurate",
+      "minimum_FIT_gain_pct": 0.02485154028042391,
+      "performance_qualified": false
+    },
+    "9": {
+      "experiments": [
+        "E17 prefix day-state/error features"
+      ],
+      "new_teacher_models": 10,
+      "three_reviews_complete": true,
+      "strict_solver_status": "optimal_inaccurate",
+      "minimum_FIT_gain_pct": 0.026606755350688793,
+      "increment_pp": 0.001755215070264883,
+      "performance_qualified": false
+    },
+    "10": {
+      "kind": "protocol diagnosis only",
+      "minimum_pooled_FIT_gain_pct": 0.005150228310590865,
+      "advance_to1439": false,
+      "reviews_status": "pending"
+    },
+    "11": {
+      "experiments": [
+        "E18 distribution estimator: 4fixedPFN fits and matched88tree quantile/mean models"
+      ],
+      "PFN32_minFIT_pct": 0.0074045924319476875,
+      "PFN44_minFIT_pct": 0.0014655362589266474,
+      "performance_qualified": false,
+      "three_reviews_complete": true,
+      "remote_job_terminal": "complete",
+      "late1439_built_or_scored": false
+    },
+    "12": {
+      "experiments": [
+        "S5 joint19 conditional physical-bound fit"
+      ],
+      "Clarabel_strict_status": "optimal_inaccurate",
+      "Clarabel_minFIT_pct": 0.13653219496359004,
+      "reviews_status": "running",
+      "SCS_replication_status": "running",
+      "accepted": false,
+      "late1439_built_or_scored": false
     }
   },
   "retained_components": [
@@ -51,12 +125,40 @@
     "E11:low priority ordinary MAPE partial, other risks regress"
   ],
   "no_changes_to_formal_base": true,
-  "next_work": "E16 small forward-only risk-correction training with native21Q and strong-parent disagreement, matched feature-control; preregister before fit. E15 Cell specialization deferred until stable correction exists.",
+  "next_work": "Finish/inspect single SCS same-problem numerical replication, update only affected review evidence. If stricteligible, freezejoint19 and reconstruct required1439 components BEFORE scoring; otherwise keep original failure and do not retry unchanged bank/settings. No formal CSV or official submission before complete qualification.",
   "data_boundary": "Only weekday train or verified weekday truth and frozen inherited legacy predictions; Sunday observations remain closed. Substantial ZIP raw train/test not extracted.",
   "known_limits": [
     "Repeatedly exposed three historical windows are diagnostics, not new blind data.",
     "No exact historical Second exists.",
     "Cross-parent median diagnostics from batch01 are post-hoc and disallowed for selection."
   ],
-  "sync_branch": "cell30-second-guarded-residual-research-20261111"
+  "sync_branch": "cell30-second-guarded-residual-research-20261111",
+  "affine_capacity": {
+    "rmse_interval": [
+      840086.0595642759,
+      840086.0610839798
+    ],
+    "gain_vs_R65_pct": 1.5927438,
+    "rank": 8,
+    "L1": 14.811917601229966,
+    "CSV_created": false,
+    "other_four_metrics_known": false,
+    "accepted": false
+  },
+  "physical_affine_capacity": {
+    "fixed_weight_RMSE_interval": [
+      854797.4583666633,
+      854797.4595030514
+    ],
+    "point_bound_pct_of_Second": 15,
+    "strict_optimal": true,
+    "meets_RMSE_target": false,
+    "other_four_metrics_known": false
+  },
+  "score_prior_checks": {
+    "seven_saved_hypotheses": "no refit",
+    "RelativeV2_and_Second": "actual MAE/RMSE/M1 outside estimates",
+    "affine_RMSE_reference": "other-risk hypotheses unfavorable, no CSV"
+  },
+  "gpu_inference_completed": "4 new fixed offlinePFN fits/predictions on5090; existing backbone checkpoint, no new LoRA training"
 }

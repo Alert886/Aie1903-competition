@@ -1,0 +1,8 @@
+{
+  "original_source_sha256": "53ff7459ceb29d6b5959269526bfcf9e03ac05bc17357d487f4f882c2cff5a13",
+  "only_replacement": {
+    "old": "problem.solve(solver=cp.CLARABEL,warm_start=False,canon_backend='SCIPY',verbose=False,max_iter=200,tol_gap_abs=1e-9,tol_gap_rel=1e-9,tol_feas=1e-9)",
+    "new": "problem.solve(solver=cp.SCS,warm_start=False,canon_backend='SCIPY',verbose=False,max_iters=100000,eps_abs=1e-9,eps_rel=1e-9,normalize=True)"
+  },
+  "same_input_sha256": "bec0361212004404f5559ab5f5f4c0d346c5d6da64d1b32fdaeb77d4c7e627c0"
+}

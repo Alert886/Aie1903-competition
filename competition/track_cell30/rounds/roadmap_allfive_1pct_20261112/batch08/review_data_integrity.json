@@ -1,0 +1,170 @@
+{
+  "role": "data_integrity",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    {
+      "id": "Q01",
+      "scope": "solver_status",
+      "detail": "Clarabel返回optimal_inaccurate，未满足预声明严格optimal状态；即使实际约束违反量很小，也不能视作通过。"
+    },
+    {
+      "id": "Q02",
+      "scope": "fit_performance",
+      "detail": "最小FIT五风险增益只有0.0248515402804%，低于预声明0.1%；不得改用较低旧门槛追认晋级。"
+    },
+    {
+      "id": "Q03",
+      "scope": "late_and_official_target",
+      "detail": "1439未构建或评分，无官网提交或同一CSV官网五项各降1%的证据。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "D01",
+      "severity": "verified",
+      "detail": "fit_inputs只含861/1150的p/y/d。父预测逐位匹配归档Substantial expected，真值逐位匹配此前验证的weekday proxy；输入有限，15方向均289x30x15。没有新增标签来源、当前真值gate或1439数组。",
+      "sources": [
+        "prepare.py:main",
+        "fit_inputs.npz",
+        "../batch07/fit_heads.npz",
+        "../batch01/review_data_integrity.json:evidence"
+      ]
+    },
+    {
+      "id": "D02",
+      "severity": "verified",
+      "detail": "三gate仅由冻结预测p生成，middle=1-low-high；两窗partition最小值为正，和的最大误差1.11e-16。保存d逐位等于原五head乘三gate再以head-major顺序展开，未增加Cell/时钟专属系数。每方向幅度<=0.15*base；结合总L1<=1可保证总修正仍<=15%，正负系数不会突破继承的物理边界。",
+      "sources": [
+        "PREDECLARED.json:gates/coefficients",
+        "prepare.py:gated",
+        "fit_inputs.npz",
+        "../batch07/review_data_integrity.json:cap evidence"
+      ]
+    },
+    {
+      "id": "D03",
+      "severity": "verified",
+      "detail": "gamma为正，仅作逐点数值条件化。error=gamma*物理误差，L1风险系数除回gamma，RMSE的2范数也除回gamma*sqrt(n)*原RMSE，因此五项仍是各自原风险的相对fraction；百分数MAPE与30万/100万掩码正确。共享absolute是误差绝对值的上图变量，线性风险系数非负，故可行性与精确物理风险约束等价，没有因缩放放松真实风险。",
+      "sources": [
+        "solve.py:scores/main",
+        "../batch01/common.py:scores"
+      ]
+    },
+    {
+      "id": "D04",
+      "severity": "verified",
+      "detail": "源代码在唯一一次solve前，用零系数和固定小向量赋exact absolute进行预检，之后warm_start=false。独立仅用NumPy重建条件化表达，在零、小向量和保存w处与物理五风险最大差4.44e-16，预检与实际风险尺度一致；未为核验重跑优化器或训练。",
+      "sources": [
+        "PREDECLARED.json:preflight/solver",
+        "solve.py:preflight/problem.solve",
+        "selection.json:preflight_errors"
+      ]
+    },
+    {
+      "id": "D05",
+      "severity": "verified",
+      "detail": "保存系数L1=0.99999999903，最大绝对值0.30399982488，符合L1与逐系数边界。独立从原物理风险重算实际最大违反量8.32367e-13，与报告只差2.22e-16；实际修正最大为父值6.93411%，候选物理预测均正。记录没有把条件化空间的数值可行误当成未经核验的真实可行。",
+      "sources": [
+        "solve.py:postsolve validation",
+        "selection.json:weights/L1/actual_max_violation",
+        "fit_inputs.npz"
+      ]
+    },
+    {
+      "id": "D06",
+      "severity": "verified_with_limits",
+      "detail": "两个FIT窗五项均有小幅改善，最小值0.0248515402804%可由保存w复算，但未达0.1%。status=optimal_inaccurate使fit_success=false，eligible_before1439=false也独立由收益门槛成立；没有仅凭小violation追认成功。代码只有一次Clarabel solve，未因成绩重试或调整阈值，44次迭代是该次求解内部迭代。",
+      "sources": [
+        "PREDECLARED.json:solver/advance/class_scope",
+        "solve.py:main",
+        "selection.json"
+      ]
+    },
+    {
+      "id": "D07",
+      "severity": "verified_with_limits",
+      "detail": "本批确实扩展为固定预测流量条件化的15方向，继承的是batch07新教师信息，不是对旧15D/25D bank重新命名。无新FIT教师训练、无1439输入或结果、无候选CSV或官网提交；仍为已暴露历史窗，旧父/教师的Sunday继承限制未改变，FIT局部收益不能当作完整升级。",
+      "sources": [
+        "PREDECLARED.json:control/class_scope/boundary",
+        "prepare.py",
+        "solve.py",
+        "selection.json:late1439_built_or_scored/accepted_upgrade/official_submission"
+      ]
+    }
+  ],
+  "next_directions": [
+    "保留本批双重失败：严格求解状态不合格且FIT收益未达门槛；不追认晋级。",
+    "遵守该固定gate类不做阈值/seed/L1扫参的预声明，不为成绩改阈值或重试。",
+    "继续保持1439及官网边界；只有新的已授权机制或输入证据支持时，再预声明下一实验。"
+  ],
+  "evidence": {
+    "protocol_pass_scope": "数据、条件方向、缩放、实际约束及严格拒绝记录通过本角色范围；不表示求解器成功、性能晋级或官网目标完成。",
+    "reused_evidence": "复用前批weekday/指标、Substantial base、visible教师及15%逐点cap；不重复特征全链、教师训练或求解。",
+    "review_boundary": {
+      "raw_full_week_csv_read": false,
+      "sunday_labels_read": false,
+      "training_run": false,
+      "optimizer_rerun": false,
+      "candidate_weight_search_run": false,
+      "1439_built_or_scored": false,
+      "official_submission": false,
+      "other_reviewer_outputs_read": false,
+      "writes": [
+        "review_data_integrity.json"
+      ]
+    },
+    "targeted_checks": "读取冻结fit_inputs与保存w，以NumPy重建gate/d和条件化风险表达，独立计算before/after、实际违反量及物理改变量；不调用CVXPY solve。",
+    "fit_inputs_keys": [
+      "861_p",
+      "861_y",
+      "861_d",
+      "1150_p",
+      "1150_y",
+      "1150_d"
+    ],
+    "parent_and_truth_exact_to_verified_sources_all_origins": true,
+    "direction_shape_each_origin": [
+      289,
+      30,
+      15
+    ],
+    "partition_min": {
+      "861": 3.8967432460853466e-05,
+      "1150": 2.7950709460423394e-05
+    },
+    "partition_maximum_sum_error": 1.1102230246251565e-16,
+    "direction_reconstruction_max_abs_difference": 0.0,
+    "maximum_direction_abs_over_base": {
+      "861": 0.14981793695599635,
+      "1150": 0.14986936573189572
+    },
+    "gamma_positive_all_points": true,
+    "conditioned_vs_independent_physical_risk_max_abs_difference": 4.440892098500626e-16,
+    "before_after_metric_max_abs_difference": 1.1641532182693481e-10,
+    "gain_pct_max_abs_difference": 2.220446049250313e-14,
+    "weight_L1_recomputed": 0.9999999990304818,
+    "maximum_abs_weight": 0.3039998248829887,
+    "actual_max_violation_recomputed": 8.32367215517632e-13,
+    "actual_max_violation_report_difference": 2.220446049250313e-16,
+    "minimum_fit_gain_pct_recomputed": 0.024851540280401707,
+    "minimum_fit_gain_pct_report_difference": 2.220446049250313e-14,
+    "actual_correction_max_fraction": {
+      "861": 0.06930382537501659,
+      "1150": 0.06934107360621992
+    },
+    "candidate_physical_min": {
+      "861": 30609.248750820552,
+      "1150": 27249.333559909974
+    },
+    "solver_status": "optimal_inaccurate",
+    "strict_status_optimal": false,
+    "reported_iterations": 44,
+    "fit_success": false,
+    "minimum_fit_gain_at_least_point1pct": false,
+    "eligible_before1439": false,
+    "late1439_built_or_scored": false,
+    "accepted_upgrade": false,
+    "official_submission": false
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "role": "independent_development_leakage_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    {
+      "id": "FIT_ADVANCE_GATE_FAILED",
+      "blocks": "1439_teacher_build_or_scoring_and_promotion",
+      "detail": "两个固定 recipe 的五个混合权重全部为零，最低 FIT 改善约为浮点零，未达到登记的逐 FIT 窗口至少 0.1% 门槛；native 增量为 0pp。chosen_before_1439=null，必须保留本次停止状态，不能晋级或宣称1439验证通过。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "NEW_LABELS_WEEKDAY_ONLY",
+      "status": "pass",
+      "detail": "新 residual 标签只由已验证 weekday_train.csv 的 truth(s,frame) 切片产生，索引为原 origin-290；未访问原始全周/Sunday CSV。MAPE/M3/M1 的逆 y 权重和真实掩码只应用于已完成训练标签，没有成为当前目标窗口的预测门控。复用既有 weekday 文件身份和时间边界证据，不重跑旧入口。"
+    },
+    {
+      "id": "LATEST_FIRST_DISJOINT_PREFIX",
+      "status": "pass",
+      "detail": "past() 先要求 s+289<=origin，再按最新优先拒绝任何目标区间重叠，最后转回时间顺序。独立纯函数检查得到：861 仅取336，标签336–624；1150取336/861，标签336–624与861–1149。两者都不重叠且 max_label<origin；对应 weekday 最大标签索引334/859，早于当前窗口起点571/860。结果元数据和8670/17340个训练 Cell 值均一致。"
+    },
+    {
+      "id": "TEACHER_FEATURES_CAP_AND_INHERITANCE",
+      "status": "pass_with_limits",
+      "detail": "matched 的8维和 native21 的32维输入只由冻结 Substantial/R65/R81 预测、旧 native21Q 及已知时钟/lead 构造。当前 frame 只贡献时间索引，不将其当前真值送入 features。残差幅度 cap 也仅由 prior 标签与 prior base 的75分位绝对相对残差计算，两臂各头使用相同规则。旧父预测、LoRA 分位数、历史选择和 Sunday 继承仍存在，已在计划及 teacher_training.legacy_parent_inheritance 标明，不能称完整外层 OOF 或全链 Sunday-free。"
+    },
+    {
+      "id": "FIT_SELECTION_SCOPE",
+      "status": "pass",
+      "detail": "五头非负共享混合权重的 Risk 只遍历 FIT=(861,1150)，因此这两个窗口的当前真值是声明过的混合拟合/选择标签，不是独立测试。两 recipe 均执行一次登记的 SLSQP，门槛与 native 增量条件固定，无基于成绩的 solver 重试分支。本次两臂不合格，选择保持为空；零解不能被解释为 native 信息已获证明有用。"
+    },
+    {
+      "id": "STOP_BEFORE_1439",
+      "status": "pass",
+      "detail": "main 只给两个 FIT origin 构建老师并拟合混合，没有调用 truth(1439)、features(1439)、teachers(1439) 或1439评分。fit_heads.npz 恰有861/1150×matched/native21四个数组；trained 目录恰有这两个 origin 的20个模型文件，无1439产物。读取整个已验证 weekday CSV 不等于未物化其中后续行，但这些后续标签未参与本批训练、拟合或评分；不能据此称1439为新盲测。"
+    },
+    {
+      "id": "FIXED_RECIPES_AND_IO_REPAIR",
+      "status": "pass_with_execution_record",
+      "detail": "固定 seed1903、60轮、depth3/leaves7、min_leaf256、L2=20和4线程与登记一致；新训练确有两个recipe×两个origin×五头的保存产物，环境版本已记录。EXECUTION_NOTES 记录首次在保存首个 MAE 模型时遇到 Windows Unicode 路径问题，修复仅改为 model_to_string 加 pathlib UTF-8 写入，发生在 FIT 混合或性能选择之前；当前源码未见数据、超参数或按分数重试的改变。"
+    }
+  ],
+  "next_directions": [
+    "结束本次固定 E16 试验并保留20个已训练老师和零混合结果；不构建/评分1439，不提交或晋级。",
+    "后续若改变训练 recipe、优化策略、幅度规则或选择门槛，应另行登记；不得把本次成功返回的零解或旧开发集拟合当作新验收证据。",
+    "继续保留旧 Substantial/native21 的 Sunday 与历史调参继承说明，同时将新标签严格限制在当前 origin 前的完整、去重 weekday 目标块。"
+  ],
+  "evidence": {
+    "review_method": "只审新 PREDECLARED.json、train_risk.py、fit_results.json、执行说明和产物元数据；只 AST 提取 past 纯函数做区间检查。未训练、导入训练入口、读取 Sunday 观测、提交或查看其他审查员输出；复用此前已有效的数据/冻结缓存边界证据，只写本文件。",
+    "key_locations": [
+      "PREDECLARED.json:6-22",
+      "train_risk.py:18-23,25-50,52-71,84-118",
+      "fit_results.json:teacher_training,arms,chosen_before_1439,late1439_built_or_scored",
+      "EXECUTION_NOTES.json"
+    ],
+    "prefix_checks": {
+      "861": {
+        "past_origins": [336],
+        "max_original_training_label": 624,
+        "max_weekday_label_index": 334,
+        "current_weekday_start": 571,
+        "training_cell_values": 8670,
+        "disjoint_and_strictly_past": true
+      },
+      "1150": {
+        "past_origins": [336,861],
+        "max_original_training_label": 1149,
+        "max_weekday_label_index": 859,
+        "current_weekday_start": 860,
+        "training_cell_values": 17340,
+        "disjoint_and_strictly_past": true
+      },
+      "all_four_recipe_origin_metadata_records_match": true
+    },
+    "artifact_checks": {
+      "trained_model_files": 20,
+      "trained_origins": [861,1150],
+      "fit_heads_arrays": ["861_matched","1150_matched","861_native21","1150_native21"],
+      "all_head_shapes": [289,30,5],
+      "all_heads_finite": true,
+      "1439_artifacts_present": false
+    },
+    "fit_outcome": {
+      "matched_weights": [0,0,0,0,0],
+      "native21_weights": [0,0,0,0,0],
+      "both_solver_success": true,
+      "both_iterations": 1,
+      "both_constraint_violation": 2.220446049250313e-16,
+      "both_min_fit_gain_pct": -2.220446049250313e-14,
+      "required_min_fit_gain_pct": 0.1,
+      "native_increment_pp": 0.0,
+      "chosen_before_1439": null,
+      "late1439_built_or_scored": false,
+      "accepted_upgrades": 0,
+      "official_submissions": 0
+    },
+    "recorded_environment": {
+      "python": "3.13.5",
+      "numpy": "2.4.1",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "lightgbm": "4.7.0",
+      "seed": 1903
+    }
+  }
+}

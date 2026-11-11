@@ -1,0 +1,102 @@
+{
+  "role": "independent_development_leakage_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    {
+      "id": "STATE_FIT_GATE_FAILED",
+      "blocks": "1439_teacher_or_scoring_and_promotion",
+      "detail": "状态为 optimal_inaccurate，未满足严格 optimal；最低 FIT 改善0.026606755350688793%低于0.1%。相对batch08已达到控制的增量约0.001755215070264883pp，也低于登记的0.01pp。当前eligible=false且未进入1439，不能晋级。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "RAW_STATE_PREFIX",
+      "status": "pass",
+      "detail": "state_features(o) 的新原始观测只来自 frame.iloc[:o-290]，最大原行o-1。同钟中位数/IQR、全局回退、最近12点/日均动量、网络动量、lag和coverage均从该history计算。future/decay仅为已知时钟与lead。对336/625/861/1150四个相关起点做合成数据检验，任意改动当前及未来观测行后，新增12维状态全部逐点不变。"
+    },
+    {
+      "id": "PRIOR_FORECAST_ERROR_PREFIX",
+      "status": "pass",
+      "detail": "误差只取最新s<o的冻结Substantial预测，并用end=min(o,s+289)，观测切片对应原目标[s,end)。实际边界：625起点用336–624；861起点用625–860；1150起点用861–1149。均满足target<o且target<=s+288。首次336没有旧forecast，四项误差统计为0、availability flag为0；后续flag为1，合成检验确认该行为。"
+    },
+    {
+      "id": "TRAINING_ORIGIN_OWN_STATE",
+      "status": "pass",
+      "detail": "teachers(o) 对每组训练forecast s调用state_features(s,frame)[rows]，随后才读取并选择truth(s)[rows]。因此该训练样本的状态固定在原预测起点s，而非使用当前训练截止o的更多观测；不会吸收该forecast自己的未来目标。残差、风险权重和cap仍在batch07可见去重标签上计算，未改变样本协议。"
+    },
+    {
+      "id": "VISIBLE_LABELS_AND_LEGACY_BOUNDARY",
+      "status": "pass_with_limits",
+      "detail": "visible_rows仍复用batch07已验证规则；FIT861/1150分别有525/814个唯一目标时刻、15750/24420个Cell标签，最大训练标签860/1149。新增44维老师只在已验证weekday文件和冻结父输入上训练，无Sunday观测或新日期。旧父预测/LoRA及历史选择继承仍保留，不能声称完整外层OOF或Sunday-free。"
+    },
+    {
+      "id": "FIXED_SOLVER_AND_STOP",
+      "status": "pass",
+      "detail": "run_conic复用batch08同一求解模块并指向本批输入，最终wrapper在其后补充原登记的control增量记录/共同资格，未改求解器、条件基、阈值或进行重试。本批只有861/1150的两个五头数组、六个FIT输入数组和10个老师文件；没有1439老师或后验预测包。selection明确strict status失败、eligible=false、late1439_built_or_scored=false和无升级/提交。"
+    },
+    {
+      "id": "INCREMENTAL_GATE_RECORD_GAP",
+      "status": "resolved_reporting_issue",
+      "detail": "初版wrapper遗漏PREDECLARED:9的+0.01pp增量字段/检查，最终wrapper、selection和CLARIFICATIONS已补入increment_pp_vs_batch08、increment_gate_pass=false及共同eligibility，无solver重跑或成绩变化。实际增量约0.00175521507pp，不合格。由于冻结control仅0.02485%，原0.1%绝对门槛本已蕴含该增量要求，这原先是记录缺口，不构成实际泄露或放行漏洞；严格状态和绝对FIT门槛是两个独立拒绝理由。batch08 inaccurate控制仍只作已达到比较值，不是已证最优。"
+    },
+    {
+      "id": "DEVELOPMENT_INTERPRETATION",
+      "status": "limitation",
+      "detail": "加入真实前缀状态改变了输入信息，但没有新增独立日期。两个窗口仍是FIT/选择数据；小幅池化或最低FIT改善不是1439泛化或官方收益，既有已曝光窗口与旧父调参限制继续适用。"
+    }
+  ],
+  "next_directions": [
+    "保留本次拒绝和未late状态，不构建/评分1439或正式提交。",
+    "沿用已补齐的batch08增量比较和共同资格说明，保持原0.01pp门槛，不重跑已完成数值结果。",
+    "后续新增状态继续在每个训练forecast自己的原始起点生成；不得改为当前训练截止时的观测汇总而污染旧样本特征。"
+  ],
+  "evidence": {
+    "review_method": "只审本批PREDECLARED、prepare.py、run_conic.py、selection、teacher_metadata、最终CLARIFICATIONS及必要产物元数据；用AST提取state_features，冻结特征/预测以stub替代，在seed1903合成weekday数据上做当前未来扰动检验，未访问真实Sunday观测或运行训练/求解。复用batch07/08有效边界，不看他人审查，只写本文件。",
+    "key_locations": [
+      "PREDECLARED.json:5-11",
+      "prepare.py:14-45,47-62,64-79",
+      "run_conic.py:8-18",
+      "teacher_metadata.json",
+      "selection.json:status,minimum_fit_gain_pct,eligible_before1439,increment_pp_vs_batch08,increment_gate_pass",
+      "CLARIFICATIONS.json"
+    ],
+    "synthetic_state_checks": {
+      "origins": [336,625,861,1150],
+      "new_state_dimensions": 12,
+      "all_states_finite": true,
+      "all_new_states_unchanged_after_current_future_value_perturbation": true,
+      "first_origin_error_block_zero": true,
+      "first_origin_availability_flag": 0,
+      "later_origins_availability_flag": 1,
+      "prior_error_target_ranges": {"625":[336,624],"861":[625,860],"1150":[861,1149]}
+    },
+    "saved_teacher_metadata": {
+      "861": {"feature_count":44,"max_training_label":860,"state_max_raw_observation":860,"unique_target_times":525,"training_points":15750},
+      "1150": {"feature_count":44,"max_training_label":1149,"state_max_raw_observation":1149,"unique_target_times":814,"training_points":24420}
+    },
+    "artifact_checks": {
+      "trained_model_count": 10,
+      "trained_origins": [861,1150],
+      "fit_head_keys_exact": true,
+      "fit_head_shape": [289,30,5],
+      "fit_heads_finite": true,
+      "fit_input_keys_exactly_two_origins_p_y_d": true,
+      "1439_artifacts_present": false
+    },
+    "qualification": {
+      "status": "optimal_inaccurate",
+      "fit_success": false,
+      "minimum_fit_gain_pct": 0.026606755350688793,
+      "required_minimum_fit_gain_pct": 0.1,
+      "batch08_attained_minimum_fit_gain_pct": 0.02485154028042391,
+      "attained_increment_pp": 0.0017552150702648817,
+      "required_increment_pp": 0.01,
+      "increment_gate_pass": false,
+      "eligible_before1439": false,
+      "late1439_built_or_scored": false,
+      "accepted_upgrade": false,
+      "official_submission": false
+    }
+  }
+}

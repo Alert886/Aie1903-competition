@@ -1,0 +1,97 @@
+{
+  "role": "independent_development_leakage_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    {
+      "id": "CLARABEL_STRICT_STATUS_FAILED",
+      "blocks": "accepting_original_fit_or_promotion",
+      "detail": "原Clarabel虽实际最低source FIT改善0.13653219496359004%且物理可行检查通过，但状态为optimal_inaccurate；原登记严格optimal条件未满足，fit_success/eligible仍为false，原解必须保持拒绝。"
+    },
+    {
+      "id": "NUMERICAL_REPLICATION_PENDING",
+      "blocks": "claiming_a_qualified_replicated_fit",
+      "detail": "同问题SCS复核已按独立登记生成，审查时尚无scs_replication/selection.json终态。运行中不是成功；完整1439及跨父验收也尚未执行，不具备升级资格。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "EXACT_TWO_WINDOW_JOINT_INPUTS",
+      "status": "pass",
+      "detail": "prepare只遍历FIT861/1150，fit_inputs恰含各窗y/d/source/R65/R81共10键。两窗y与已验证weekday proxy完全一致，三父与各自冻结来源完全一致；无1439数组、额外日期或官方成绩进入拟合。新增代码未训练新老师或读取Sunday观测。"
+    },
+    {
+      "id": "DECLARED_NINETEEN_DIRECTION_LINEAGE",
+      "status": "pass",
+      "detail": "两窗19维方向逐点精确等于登记的batch07五头、batch09五头、batch11 PFN32五头、batch02 E08/E10 delta、batch04 E14 guarded delta及batch01 weekday head减旧R81。各方向按同一Substantial的15%重新裁剪，当前两窗实际裁剪计数均0。没有结果后加入来源、Cell/时钟系数或额外教师。旧组件均未曾单独获准升级，进入共同拟合不追认它们的旧资格。"
+    },
+    {
+      "id": "WEEKDAY_CLOCK_COMPONENT_ATTRIBUTION",
+      "status": "pass_with_limits",
+      "detail": "weekday_clock_empirical分量是batch01 correct-slot weekday-clock/empirical head与原缓存R81的整体差值，包含多个时钟/经验差异，不能叫纯R60/R61单槽修复。PREDECLARED和basis命名已明确这种多因素来源；此前只有batch01配对内部才可作接线归因。"
+    },
+    {
+      "id": "NEW_FIT_CLASS_NOT_NEW_DATA",
+      "status": "pass_with_limits",
+      "detail": "19个共同系数及从全局L1约束改为实际逐点物理预算，是明确登记的可行类变化，允许方向抵消，不是等价数值重参数化或独立新模型。真值只用于861/1150的source优化和R65/R81约束，未进入已冻结方向生成。旧Sunday/历史选择继承和已曝光开发窗限制继续保留；增加自由度不增加独立日期或泛化证据。"
+    },
+    {
+      "id": "SCS_EXACT_PROBLEM_REPLICATION",
+      "status": "pass_identity_terminal_pending",
+      "detail": "NUMERICAL_REPLICATION_PLAN在原严格状态失败后登记一次SCS数值复核。复制输入SHA与原件/identity完全一致，原solve源码哈希匹配identity，生成SCS源码恰只替换一次problem.solve调用及登记的后端参数；目标、变量、19方向、约束、风险与资格判断均未改。结果写入独立目录，不覆盖Clarabel拒绝。该复核不是新算法、额外数据或独立统计验证。"
+    },
+    {
+      "id": "NO_LATE_OR_OFFICIAL_CLAIM",
+      "status": "pass_current_state",
+      "detail": "当前Clarabel selection明确late1439_built_or_scored=false、accepted_upgrade=false、official_submission=false；没有1439命名产物或CSV。计划中的late教师重建、部署clip及三窗/跨父门槛尚无本次运行证据，即使后端取得合格FIT也不能提前宣称完整升级。"
+    }
+  ],
+  "next_directions": [
+    "保留原Clarabel失败；SCS终态只按已登记strict optimal、实际物理/原风险误差和0.1%FIT条件判断，不追加后端或参数扫描。",
+    "SCS若合格也只获得FIT候选资格；之后仍需按冻结基和系数完成必要late教师、实际clip及原三窗/跨父检查，才能讨论升级。",
+    "继续把E02分量标为weekday-clock/empirical整体delta，并保留19维容量变化、旧Sunday继承及重复开发数据的证据限制。"
+  ],
+  "evidence": {
+    "review_method": "只审本批新PREDECLARED、prepare/solve、basis、selection、数值复核计划/脚本/identity及必要输入来源一致性。复用先前各源批的边界；未训练、运行求解、读取Sunday观测、提交或查看他人审查，只写本文件。",
+    "key_locations": [
+      "PREDECLARED.json:5-13",
+      "prepare.py:13-30",
+      "solve.py:16-27,34-51",
+      "NUMERICAL_REPLICATION_PLAN.json",
+      "run_scs_replication.py:12-23",
+      "scs_replication/REPLICATION_IDENTITY.json"
+    ],
+    "input_and_basis_checks": {
+      "input_keys_exactly_861_1150_y_d_source_R65_R81": true,
+      "both_direction_shapes": [289,30,19],
+      "both_truth_arrays_match_verified_weekday_proxy": true,
+      "all_three_parents_match_frozen_sources": true,
+      "all_nineteen_directions_match_declared_sources_exactly": true,
+      "all_directions_finite": true,
+      "component_clip_counts": {"861":0,"1150":0},
+      "1439_named_artifacts": 0,
+      "formal_csv_files": 0
+    },
+    "clarabel_outcome": {
+      "status": "optimal_inaccurate",
+      "fit_success": false,
+      "actual_max_violation": 0.0,
+      "minimum_source_FIT_gain_pct": 0.13653219496359004,
+      "L1_report_only": 4.300482305485378,
+      "physical_budget_fraction_used": {"861":0.5625406190940027,"1150":0.6157324243367616},
+      "iterations": 95,
+      "eligible_before1439": false,
+      "late1439_built_or_scored": false,
+      "accepted_upgrade": false,
+      "official_submission": false
+    },
+    "scs_replication": {
+      "input_bytes_same_hash": true,
+      "original_source_hash_matches_identity": true,
+      "exactly_one_backend_call_replacement": true,
+      "terminal_state": "pending",
+      "terminal_selection_present": false,
+      "result_not_yet_qualified": true
+    }
+  }
+}

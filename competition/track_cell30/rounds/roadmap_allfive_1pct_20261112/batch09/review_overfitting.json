@@ -1,0 +1,154 @@
+{
+  "role": "independent_overfitting_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "verdict_scope": "最终新增信息试验的主协议通过；前缀状态/已观察预测误差的时间边界成立，固定训练和conic选择未扫参。返回optimal_inaccurate且最低FIT收益0.0266068%<0.1%，未打开1439，0晋级。增量检查已显式补齐，仍不合格。",
+  "blockers": [
+    {
+      "scope": "solver_acceptance",
+      "issue": "严格optimal要求未满足，status=optimal_inaccurate、fit_success=false。",
+      "required_action": "不得以约2.46e-12的实际约束误差替代严格状态要求。"
+    },
+    {
+      "scope": "performance_advancement",
+      "issue": "最低FIT收益0.026606755350688793%<0.1%；对batch08 attained control的增量仅0.0017552150702648817pp<0.01pp。",
+      "required_action": "保持eligible_before1439=false、无late和0晋级，不降低资格/增量/原三窗门槛。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "OF901",
+      "severity": "low",
+      "kind": "prefix_and_error_causality",
+      "finding": "state_features(o)只从frame[:o-290]取历史，原始观察最大为o-1。同钟中位数/IQR、最近cell/network动量与lag均来自该前缀；lag的289步末端回绕到已观察日，不引用当前目标。",
+      "prior_error": "选最新s<o，误差目标为[s,min(o,s+289))，末端严格早于o。训练每个历史forecast s时先用state_features(s)构造当时前缀，再取训练目标，未把后来已知的状态倒填到早期特征。",
+      "implication": "新观察信息的可用性成立；误差统计不是当前forecast目标残差的偷看。整个weekday文件仍会读入内存，结论限于被用于特征/拟合的切片时间边界。"
+    },
+    {
+      "id": "OF902",
+      "severity": "low",
+      "kind": "what_is_actually_new",
+      "finding": "原32维native21输入保留，新增12维包括lag/clock统计、cell与network动量、覆盖程度、四种已观察误差统计、误差可用flag与历史长度。没有新增外部观测日期、骨干或LoRA训练。",
+      "capacity_limit": "这是新输入特征包，不是纯系数重扫；但44维相对32维也增加树可选择的切分。availability/history coverage在仅两三个历史forecast起点下还会充当预测起点/历史长度的代理，不能把输入因果可用等同于泛化有效。",
+      "implication": "没有显式Cell/source/day ID不代表不存在时间块代理。无需事后移除这些列挽救本轮；只应限制结论。"
+    },
+    {
+      "id": "OF903",
+      "severity": "low",
+      "kind": "matched_control_and_bundle_attribution",
+      "finding": "相对batch08对照，训练目标/去重、五损失、固定LightGBM参数、cap规则、三个门控及同一conic solver保持一致；teacher_metadata仍为525/814个目标时间点、15750/24420训练行、cap=0.15。",
+      "attribution": "可把当前算法返回差异视为整个12维已知状态特征包的受控试验；没有单独消融，不能归因于其中某个误差统计、动量或日型机制。两者均为不准确求解器返回的attained表现，不是两个已证明最优值之差。",
+      "retention": "可留存因果特征实现与训练模型作研究记录；当前未获得允许采用的新状态信息增量，不应替换正式预测。"
+    },
+    {
+      "id": "OF904",
+      "severity": "medium",
+      "kind": "increment_and_redundancy",
+      "attained_control_min_fit_pct": 0.02485154028042391,
+      "attained_state_min_fit_pct": 0.026606755350688793,
+      "actual_increment_pp": 0.0017552150702648817,
+      "required_increment_pp": 0.01,
+      "finding": "新候选的最小FIT目标小幅高于控制，但增量不足预声明0.01pp；这也不是所有控制指标都改善，例如1150的MAE收益从约0.07338%降为0.04054%。",
+      "logical_relation": "在本轮固定control下，control+0.01pp=0.03485154028%，低于主FIT门槛0.1%。因此任何达到0.1%的候选必然通过增量要求；增量是同时未满足的冗余检查，不是第三个逻辑独立拒绝标准。",
+      "implication": "应报告状态与主FIT门槛两个独立拒绝理由，并补充增量检查未通过；不把小增量包装成有效日型信息或新模型容量上界。"
+    },
+    {
+      "id": "OF905",
+      "severity": "low",
+      "kind": "increment_record_completion",
+      "status": "resolved_metadata_gap",
+      "finding": "原wrapper仅复用batch08 solver的状态/.1%资格，未显式计算附加增量；最终wrapper与selection已加入increment_pp_vs_batch08、increment_gate_pass以及合并eligible，未重跑solver、未改原始分数。",
+      "implication": "在当前control下主资格本来已蕴含增量要求，因此原缺项是显式记录/可读性缺口，不是可放行不合格候选的实际漏洞。补齐仍有助于准确追踪预声明标准。",
+      "wording_limit": "CLARIFICATIONS中如仍写Three independent failure criteria，应删除independent或明确冗余关系；不影响0晋级。"
+    },
+    {
+      "id": "OF906",
+      "severity": "medium",
+      "kind": "selection_and_exposure",
+      "selection_accounting": {
+        "feature_block_recipes": 1,
+        "new_input_features": 12,
+        "total_input_features": 44,
+        "new_FIT_teacher_models": 10,
+        "risk_heads_per_origin": 5,
+        "FIT_origins": [
+          861,
+          1150
+        ],
+        "conic_solver_runs": 1,
+        "solver_iterations": 57,
+        "shared_gated_coefficients": 15,
+        "fixed_numerical_preflight_vectors": 2,
+        "numerical_preflight_risk_checks": 4,
+        "performance_driven_retries": 0,
+        "new_1439_teacher_models": 0,
+        "new_independent_validation_windows": 0
+      },
+      "finding": "44个树输入不等于44个组合系数；组合仍是15个共享条件系数。当前成绩使用相同两FIT标签训练组合，预检两固定向量只用于表达一致性，不构成从多个teacher方案挑选。",
+      "implication": "这是由既有失败引出的新开发假设，不是独立确认。更多特征、相关小区训练行及内部57次迭代不能算新独立日期或57个模型试验。"
+    },
+    {
+      "id": "OF907",
+      "severity": "low",
+      "kind": "strict_rejection_and_boundaries",
+      "finding": "原风险预检误差约2.2e-16至4.4e-16，实际约束误差2.4568e-12，L1约1；这些物理可行性证据没有被用来覆盖optimal_inaccurate。最终eligible=false、late1439_built_or_scored=false、accepted_upgrade=false。",
+      "implication": "同batch08，0.0266068%是返回候选的FIT共同收益，不是该状态特征类的最优上界。旧父模型Sunday/历史选择继承、重复窗口及无官网验证等边界保持有效。"
+    }
+  ],
+  "next_directions": [
+    {
+      "priority": "must_maintain",
+      "action": "保持严格solver状态、0.1%FIT资格、显式增量记录及0晋级；不以本轮小增量降低原门槛或打开1439挑方案。",
+      "rationale": "当前结果已经充分支持拒绝，无需重复训练或求解。"
+    },
+    {
+      "priority": "must_report_threshold_logic",
+      "action": "把状态与主FIT门槛作为两个独立拒绝理由，增量作为额外未满足且当前被主门槛蕴含的检查；不宣传三个逻辑独立标准或原wrapper放行漏洞。",
+      "rationale": "control+0.01pp低于0.1%，依赖关系明确。"
+    },
+    {
+      "priority": "must_limit_information_claim",
+      "action": "仅描述12维因果状态特征包的一次受控研究，不宣称某个输入有效、新骨干训练、盲测改善或可泛化的日型识别。",
+      "rationale": "没有单特征消融或未见日期证据，且增量资格未通过。"
+    },
+    {
+      "priority": "research",
+      "action": "保留实现与失败记录，结束当前固定特征包/参数试验；后续仅在具体机制证据支持时预声明新变化，不对这12列、衰减常数或门控阈值作同窗自由筛选。",
+      "rationale": "当前只有微小attained FIT差异，尚未支持扩大输入选择自由度。"
+    }
+  ],
+  "evidence": [
+    {
+      "source": "PREDECLARED.json",
+      "lines": "4-11",
+      "supports": "新12维前缀状态包、因果边界、matched训练/采样/门控/solver、0.1%与0.01pp增量要求及继承限制。"
+    },
+    {
+      "source": "prepare.py",
+      "lines": "14-45",
+      "supports": "严格前缀、clock/lag/动量、早期预测误差可见范围、12列及44维输出。"
+    },
+    {
+      "source": "prepare.py",
+      "lines": "47-67,75-79",
+      "supports": "历史forecast按当时特征训练、原visible rows及五教师参数/cap、固定15方向、只构建两FIT。"
+    },
+    {
+      "source": "teacher_metadata.json",
+      "supports": "两起点最大raw observation和训练标签为860/1149，44特征、525/814目标时间点、原cap=0.15，无新Sunday访问。"
+    },
+    {
+      "source": "run_conic.py; selection.json",
+      "supports": "复用同一batch08 solver；最终增量字段及combined eligibility，optimal_inaccurate、minFIT0.0266068%、约束误差与0晋级。"
+    },
+    {
+      "source": "CLARIFICATIONS.json",
+      "supports": "仅补增量记录/逻辑，未重新求解或更改分数；其independent措辞应服从已说明的阈值蕴含关系。"
+    },
+    {
+      "source": "../batch08/selection.json and previously reviewed solver",
+      "supports": "复用已有效的control attained minFIT0.02485154028%、同风险/状态接受约束、15%点幅度及旧边界；仅做两已记录标量的差值。"
+    }
+  ],
+  "review_limits": "只静态读取本轮指定文件及通知的增量澄清，复用既有边界；未读其他审查员、未训练/运行solver/读取Sunday或原始全周CSV，未打开1439或提交官网，仅写本review_overfitting.json。"
+}

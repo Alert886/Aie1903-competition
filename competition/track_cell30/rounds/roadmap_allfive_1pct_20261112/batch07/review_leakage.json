@@ -1,0 +1,108 @@
+{
+  "role": "independent_development_leakage_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    {
+      "id": "VISIBLE_FIT_GATE_FAILED",
+      "blocks": "late1439_branch_and_promotion",
+      "detail": "本次新 visible-label recipe 的 signed/split 权重仍全零，最低 FIT 改善约为浮点零，未达原登记 0.1% 门槛。eligible_before1439=false，未构建/评分1439，无升级资格。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "EXPLICIT_FORWARD_PROTOCOL_REVISION",
+      "status": "pass",
+      "detail": "PREDECLARED 明确将新的训练样本可用性规则改为目标时间 s+h<origin，而非要求整个289点预测包结束；这是已授权的训练方法变更。未整包结束不等于目标未观察到。规则仅用于本次新训练，不追改 batch05/06 整包实验的失败结果，未改0.1% FIT、0.01%三窗和跨父不退步门槛。"
+    },
+    {
+      "id": "VISIBLE_ROW_MAPPING",
+      "status": "pass",
+      "detail": "visible_rows 按预测起点递增写入 target->(s,h)，因此重复 target 最终保留最近的 s。独立逐目标 oracle 检查精确一致：861使用336的h0–288及625的h0–235，目标336–860共525时刻；1150再加入861的h0–288，目标336–1149共814时刻。目标无重复且全部<origin；对应 weekday 行46–570和46–859，均早于当前起点571/860。元数据和15750/24420个训练 Cell 值一致。"
+    },
+    {
+      "id": "NO_UNSEEN_TARGET_FEATURE_DEPENDENCY",
+      "status": "pass_with_dataflow_scope",
+      "detail": "新 teachers 对 features(s)、truth(s)、base(s) 应用同一 rows 索引后才拼接训练集。继承的 native21 特征仅用冻结预测/分位数、已知日历与 lead，不使用当前 frame 真值；元素级缩放/裁剪不会把被丢弃目标的数值传播到选中行。residual、逆 y 权重、真实风险掩码和75分位 cap 均只在筛选后的 y/p 上计算。truth(s) 会先物化完整 weekday 目标片段再切行，整份 weekday CSV 也已加载；本结论是未来标签不进入学习或统计，不是声称未来行从未出现在内存。"
+    },
+    {
+      "id": "LEGACY_INHERITANCE_AND_NEW_LABEL_BOUNDARY",
+      "status": "pass_with_limits",
+      "detail": "新增标签仍只来自已验证 weekday_train.csv；最早原目标336映射到weekday行46，没有新 Sunday 观测或全周 CSV 入口。旧 Substantial、native21、R65/R81 的 Sunday 和历史选择继承仍存在，PREDECLARED 已明确保留；不能把这次逐行可见性修正解释为旧父链已严格 OOF 或 Sunday-free。"
+    },
+    {
+      "id": "FIT_ONLY_AND_STOP_BRANCH",
+      "status": "pass",
+      "detail": "新训练只循环 t.FIT=(861,1150)，沿用固定32维native21、五头、超参数和 cap 公式；混合只调用 batch06 同一 signed fit 一次。selection 在任何1439老师或评分之前保存，eligible=false 时 line64 return；line65 以后的1439分支未执行。结果内嵌 selection 与独立文件一致，只有两个FIT头数组和10个模型文件，无1439或预测包产物。"
+    },
+    {
+      "id": "DEVELOPMENT_EVIDENCE_LIMIT",
+      "status": "limitation",
+      "detail": "样本利用率增加不增加独立日期；861/1150 仍是拟合/选择窗口，1439也不是新盲测。当前零解不能证明所有 visible-label 学习都无效，亦不能证明native信息有用；本次固定试验的资格只由原门槛判定。旧实验拒绝和旧父模型完整外层 OOF 限制继续有效。"
+    }
+  ],
+  "next_directions": [
+    "保留本次零解、逐目标覆盖和停止记录，不进入本次1439老师/评分或正式提交。",
+    "未来训练继续按目标实际可见时刻检查边界；如调整样本规则、特征或优化方法，另行预声明并保留已有失败实验。",
+    "报告区分前缀数据流保证与文件整体加载，继续标明旧父模型继承及开发窗口重复暴露，避免新盲测或整链无泄露的扩大声明。"
+  ],
+  "evidence": {
+    "review_method": "只审 PREDECLARED.json、visible_training.py、selection.json、results.json 和必要产物元数据；AST仅提取 visible_rows 做独立逐目标映射检查，不导入或运行训练入口。复用 batch05/06 已有效的特征、标签文件与求解器边界证据；未训练、读取 Sunday 观测、提交或查看其他审查员意见，只写本文件。",
+    "key_locations": [
+      "PREDECLARED.json:5-12",
+      "visible_training.py:14-24,26-46,48-65",
+      "batch05/train_risk.py:25-50",
+      "batch06/signed_teacher.py:12-29",
+      "selection.json:training,fit,eligible_before1439",
+      "results.json:selection,late1439_built_or_scored"
+    ],
+    "independent_row_checks": {
+      "861": {
+        "forecast_rows": {"336": [0,288], "625": [0,235]},
+        "unique_target_times": 525,
+        "max_original_training_label": 860,
+        "weekday_training_index_range": [46,570],
+        "current_weekday_start": 571,
+        "training_cell_values": 15750,
+        "matches_latest_origin_oracle": true,
+        "no_duplicate_or_current_future_target": true,
+        "metadata_exact": true
+      },
+      "1150": {
+        "forecast_rows": {"336": [0,288], "625": [0,235], "861": [0,288]},
+        "unique_target_times": 814,
+        "max_original_training_label": 1149,
+        "weekday_training_index_range": [46,859],
+        "current_weekday_start": 860,
+        "training_cell_values": 24420,
+        "matches_latest_origin_oracle": true,
+        "no_duplicate_or_current_future_target": true,
+        "metadata_exact": true
+      }
+    },
+    "artifact_checks": {
+      "trained_model_files": 10,
+      "trained_origins": [861,1150],
+      "fit_head_keys": ["861","1150"],
+      "all_head_shapes": [289,30,5],
+      "all_heads_finite": true,
+      "1439_trained_origin_present": false,
+      "predictions_npz_present": false,
+      "embedded_selection_matches_saved": true
+    },
+    "fit_outcome": {
+      "signed_weights": [0,0,0,0,0],
+      "split_weights": [0,0,0,0,0,0,0,0,0,0],
+      "solver_success": true,
+      "iterations": 1,
+      "violation": 2.220446049250313e-16,
+      "min_fit_gain_pct": -2.220446049250313e-14,
+      "required_min_fit_gain_pct": 0.1,
+      "eligible_before1439": false,
+      "selection_frozen": true,
+      "late1439_built_or_scored": false,
+      "accepted_upgrade": false,
+      "official_submission": false
+    }
+  }
+}
