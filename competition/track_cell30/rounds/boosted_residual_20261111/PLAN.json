@@ -1,0 +1,17 @@
+{
+  "attempt": 6,
+  "accepted_improvements_before": 0,
+  "hypothesis": "Pooled shallow boosted trees can learn nonlinear interactions that fixed-step pooled neural teachers miss; weighting standardized residuals by physical scale restores the correct MAE/RMSE objectives.",
+  "fixed_official_base": "Second Guarded; same identity and official five-percent targets as second_guarded_residual_20261111/PLAN.json",
+  "inputs": "Reuse only the globally Sunday-protected teacher_inputs with24 visible Sunday points. Cell30 and independent aux187 only; no Grid273 training.",
+  "model": {"library": "installed LightGBM", "trees": 180, "leaves": 15, "depth": 4, "min_leaf": 256, "learning_rate": 0.03, "l2": 20, "seeds": [1903, 42], "checkpoint": "fixed tree count, no development early stopping"},
+  "heads": ["MAE", "RMSE", "MAPE", "MAPE_ge_300000", "MAPE_ge_1000000"],
+  "target": "(y-reference)/known_series_scale; weights scale for L1, scale^2 for L2, scale/y for percentage heads, with true-flow masks used only in training losses",
+  "new_features_or_labels": "none beyond protected causal input package; future_y and protected Sunday truths are never used by training",
+  "residual_directions": "MAE and RMSE full-range; MAPE low predicted flow; masked300000 middle predicted flow; masked1000000 high predicted flow. Two seeds must agree on correction sign.",
+  "fit": "5 nonnegative coefficients only on origins861/1150; sum<=0.5 and each direction capped18% of baseline, total<=9%",
+  "diagnostic": "1439 only after selection freezes; all windows are already reused and not independent tests",
+  "legacy": "Rebuild fixed prediction-only cache without replay.verify or diagnostic scoring. New fit reads weekday proxy only. Frozen/R65/R81/R83 stress after freeze.",
+  "acceptance": "Same previously registered per-window0.01% primary five-metric improvement floor, no legacy metric regression, then all three role reviews; failures not counted",
+  "submission": "No submission until five effective improvements and joint audit; one authorized official attempt remains unused"
+}
