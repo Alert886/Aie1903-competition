@@ -1,0 +1,187 @@
+{
+  "role": "independent_development_leakage_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    "1439 source仅RMSE改善0.15820663300913917%；MAE -0.002433076198427031%、MAPE -0.3914114361821319%、MAPE_ge_300000 -0.07734896950053471%、MAPE_ge_1000000 -0.19712399767972677%，完整逐窗门槛失败。",
+    "Legacy亦在1439回退；pooled五项正不能替代逐窗和legacy门槛。应关闭唯一protected11部署候选，matched不得替补。"
+  ],
+  "findings": [
+    {
+      "id": "L30-01",
+      "status": "pass",
+      "finding": "11方向仅含固定25整体1、29relative5、27PAVA减13direct5。两FIT窗full/off数组均逐项由这些已审来源重构，旧25theta39与原FREEZE/selection完全相同，旧39方向比例未重新拟合。FIT输入只含861/1150及固定group标签，未混入新1439数组或真值；L1<=1和[-.5,.5]约束按预声明执行。旧25完整候选仍保持失败。"
+    },
+    {
+      "id": "L30-02",
+      "status": "pass",
+      "finding": "三组各10Cell，按实际weekday最初288行均值stable排序重构，与保存ranking/group完全一致。数据为Monday 00:00–23:55，最大weekday行287、原行577，早于首次FIT origin861；不是按当前预测窗口真实y或按FIT收益改组。组约束只重复同两个FIT日期的不同Cell人口，不新增日期、fold或独立性证据。"
+    },
+    {
+      "id": "L30-03",
+      "status": "pass",
+      "finding": "唯一部署arm在预声明/FREEZE均为protected，matched只有诊断用途且never fallback。protected在冻结前full minFIT0.3131282453887829%、off0.318918903979859%、组最小增益约1.00004549e-5%，达到该次入口要求。之后FREEZE固定11系数、group/basis和来源；本次所有非修复来源哈希均一致，保存系数与protected逐位相同，未按晚窗成绩切换matched。"
+    },
+    {
+      "id": "L30-04",
+      "status": "pass",
+      "finding": "1439新relative误差包逐项等于source336/625/861/1150最新起点去重的过去asinh(((y-p)/p)/.15)，标签连续336–1438、1103时间点；没有当前forecast target。reference逐位等于已知冻结父p，属于未来时点预测而非真实未来值。新worker精确等于29worker仅将arm循环改为relative一项，core/source_reference/运行时/checkpoint不变，无新NN或backbone训练。"
+    },
+    {
+      "id": "L30-05",
+      "status": "pass",
+      "finding": "晚窗native误差递推三个context长度1103/1231/1359，仅追加自身raw mean；逐段历史sigma和保存mean/quantiles拼接完全吻合。physical支持和proxy mask仍沿用29预测专用decoder，无实际query y路由。"
+    },
+    {
+      "id": "L30-06",
+      "status": "pass",
+      "finding": "新1439 PAVA/scalar各150个估计沿用已审固定实现，visible_rows均为1103时间点、max1438。PAVA的16个预测bin knots与过去p逐项一致，训练正则质量仍为真实行数的0.25且不当作新标签；保存query输出精确重构。scalar实现哈希仍与25原冻结来源一致，保存direct输出也精确等于已保存pooled_beta乘当前已知p。无当前窗口真实标签进入两个校准。"
+    },
+    {
+      "id": "L30-07",
+      "status": "pass_recorded_repair",
+      "finding": "EVALUATION_REPAIR仅修正事后group diagnostic将cases[o]误当数组的索引，并为这次原/新精确源码哈希加入显式例外。独立在内存撤销这两项改动后，完整原late.py字节哈希精确恢复到原FREEZE记录。FREEZE、weights、groups、teachers、constraints和gate未重写；修复记录声明发生在1439评分前，未据分数改候选。"
+    },
+    {
+      "id": "L30-08",
+      "status": "pass_with_inheritance",
+      "finding": "冻结11方向的1439 basis可由固定旧25方向、声明relative解码及PAVA-scalar差精确重构；三父×三窗9份输出全部由同一protected beta与原裁剪规则精确重构，clip数全0。truth_cases只在新basis/预测规则确定后作事后诊断，group真实y不用于部署路由。旧父/25组合的训练调参及Sunday继承保留；新观测只weekday。1439已重复暴露开发窗，不是新盲测；prepare物化weekday整表后才选有效过去行，不声称未来工作日行从未进入内存。"
+    },
+    {
+      "id": "L30-09",
+      "status": "rejected_as_required",
+      "finding": "完整source逐窗/legacy gate=false，accepted_upgrade=false、official_submission=false，无CSV。protected11保持关闭，唯一9份晚窗/历史输出均为protected，没有matched1439评分或替补输出。pooled五正及部分RMSE改善未绕过原门槛，旧25失败未追认。"
+    }
+  ],
+  "next_directions": [
+    "关闭固定protected11候选；不按1439改系数、分组、cap或路由，不评分matched作替补，不生成CSV/官网提交。"
+  ],
+  "evidence": {
+    "scope": "只核batch30新11方向/固定组/冻结与修复、新1439因果输入及实际输出，复用已审旧父/校准/decoder。未训练、GPU推理、求解、读取Sunday数值或其他审查员输出；唯一写入本review。",
+    "static_sources": [
+      "PREDECLARED.json及prepare.py：11方向顺序/固定theta39、Monday288分组、full/off、两旧FIT窗和唯一protected部署arm。",
+      "solve.py：11变量/box/L1约束；protected额外source组风险约束，matched never fallback；无solver retry分支。",
+      "FREEZE.json与late.py::check：唯一protected系数和来源身份，修复只接受指定原/新哈希。",
+      "late.py::prepare：1439调用固定PAVA/scalar、纯过去relative误差包；worker只改为relative一项。",
+      "late.py::evaluate：固定11basis/coefficients和裁剪，完成后才真实风险/group diagnostics；完整gate不改。"
+    ],
+    "group_and_FIT_identity_checks": {
+      "Monday_first": "2024-12-02 00:00",
+      "Monday_last": "2024-12-02 23:55",
+      "group_fit_weekday_rows": 288,
+      "maximum_group_weekday_row": 287,
+      "maximum_group_original_label": 577,
+      "first_FIT_origin": 861,
+      "group_sizes": [
+        10,
+        10,
+        10
+      ],
+      "groups_and_ranking_exact_actual_Monday": true,
+      "all_full_off_11direction_arrays_exact_frozen_sources": true,
+      "old25_theta39_unchanged": true,
+      "FIT_keys_only_groups_8611150": true,
+      "protected_beta_exact_FREEZE": true,
+      "protected_L1": 0.9999999999940455,
+      "matched_never_fallback": true,
+      "protected_full_minFIT_pct": 0.3131282453887829,
+      "protected_fallback_minFIT_pct": 0.318918903979859,
+      "protected_group_minFIT_pct": 1.0000454919723012e-05,
+      "protected_legacy_minFIT_pct": 0.3136742386292024
+    },
+    "source_and_repair_checks": {
+      "all_nonrepair_FREEZE_source_hashes_match": true,
+      "original_late_sha256": "2e8cfbd7845b283bee347bfcb5961ca245ff818a5d4f92b9c9c7d2365998f088",
+      "corrected_late_sha256": "a4fb74f72ea13c4fccaf9d174b8c86637dfab4dda071f907ac0236e7f0f79273",
+      "original_source_reconstructed_exact_hash": true,
+      "repair_original_matches_untouched_FREEZE": true,
+      "repair_record_candidate1439_scored_before_repair": false,
+      "worker_sha256": "8baaba91cdc150674ec529f46ecea97569271b00dfde3fd87881edbbaa6c3487",
+      "worker_exact_one_relative_branch_replacement": true,
+      "core_source_reference_runtime_checkpoint_exact29": true,
+      "scalar13_source_hash_still_matches_original25_FREEZE": true,
+      "new_input_output_worker_hashes_match": true
+    },
+    "new_late_checks": {
+      "origin": 1439,
+      "relative_history_rows": 1103,
+      "label_first": 336,
+      "maximum_label": 1438,
+      "source_origins": [
+        336,
+        625,
+        861,
+        1150
+      ],
+      "actual_relative_history_sources_leads_exact": true,
+      "reference_exact_known_current_parent": true,
+      "native_context_rows": [
+        1103,
+        1231,
+        1359
+      ],
+      "own_mean_sigma_and_raw_output_exact": true,
+      "PAVA_and_scalar_max_training_label": 1438,
+      "PAVA_real_training_rows": 1103,
+      "PAVA_identity_penalty_mass_per_risk": 275.75,
+      "PAVA_prediction_bin_knots_and_query_arrays_exact": true,
+      "scalar_query_exact_saved_parameter": true,
+      "late11basis_exact_fixed_sources": true,
+      "all9_output_max_absolute_reconstruction_error": 0.0,
+      "deployment_clip_counts": {
+        "source": {
+          "861": 0,
+          "1150": 0,
+          "1439": 0
+        },
+        "R65": {
+          "861": 0,
+          "1150": 0,
+          "1439": 0
+        },
+        "R81": {
+          "861": 0,
+          "1150": 0,
+          "1439": 0
+        }
+      },
+      "only_protected_outputs": true,
+      "matched_late_outputs": false,
+      "new_PAVA_curves": 150,
+      "new_scalar_estimates": 150,
+      "new_frozen_error_forecast_paths": 1,
+      "new_trained_neural_models": 0,
+      "verification_data": "仅必要weekday前1149行、旧冻结预测/参数及新保存产物；未读取1439当前真值以构建任何审查重算输入，未读Sunday或原全周CSV。"
+    },
+    "qualification": {
+      "source1439_gain_pct": {
+        "MAE": -0.002433076198427031,
+        "RMSE": 0.15820663300913917,
+        "MAPE": -0.3914114361821319,
+        "MAPE_ge_300000": -0.07734896950053471,
+        "MAPE_ge_1000000": -0.19712399767972677
+      },
+      "source_pooled_gain_pct": {
+        "MAE": 0.36324053937948353,
+        "RMSE": 0.24876798619827278,
+        "MAPE": 0.10910174383883531,
+        "MAPE_ge_300000": 0.4029023819862809,
+        "MAPE_ge_1000000": 0.21453427693601812
+      },
+      "performance_gate_pass": false,
+      "accepted_upgrade": false,
+      "official_submission": false,
+      "CSV_found": false,
+      "old25_still_failed": true
+    },
+    "terminal": {
+      "status": "complete",
+      "origins": [
+        1439
+      ],
+      "new_backbone_training": false,
+      "new_small_head_training": false,
+      "official_submission": false
+    }
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "role": "independent_development_leakage_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    "matched和latent两臂signed FIT均为全零系数，最差增益约-2.22e-14%（浮点零），未达0.1%；latent增量0个百分点，未达0.01个百分点。不得构建1439或晋级。"
+  ],
+  "findings": [
+    {
+      "id": "L28-01",
+      "status": "pass",
+      "finding": "四个编码包仅有history/timestamps，无future target；分别为336的46行、625的335行、861的571行、1150的860行，数值与时间逐项等于实际weekday前缀，最大已观测原行335/624/860/1149。各输入/计划/输出/worker哈希均匹配。336短前缀没有被本地脚本虚构扩成128条观测；固定runtime实际接受后返回有限30×1280 H，prefix_sigma也与原始短前缀统计一致。"
+    },
+    {
+      "id": "L28-02",
+      "status": "pass",
+      "finding": "实际日志编码顺序336、625、861、1150；run仅在s<=当前阶段origin时编码，已编码文件需先核对哈希再复用。所有编码完成后才运行本地tree/PCA阶段，1150文件虽已存在，861的projection读取集合仍严格限定训练336/625及变换query861，不读取1150。冻结backbone不更新，128步native输出被丢弃，只保存H与prefix_sigma，没有native预测标签或NN head训练。"
+    },
+    {
+      "id": "L28-03",
+      "status": "pass",
+      "finding": "两个保存PCA的training_source_origins分别严格为[336,625]、[336,625,861]，排除当前query。每个Cell/context权重精确等于其source的visible_rows去重时间数，861为289/236，1150为289/236/289；共60/90行历史H。独立仅用这些过去H重算weighted center/spread，与保存值完全相同；当前H仅在拟合完成后应用同一transform。"
+    },
+    {
+      "id": "L28-04",
+      "status": "pass",
+      "finding": "没有重跑SVD或重新拟合PCA；对固定保存参数核验四个component正交、正且降序的variance、canonical sign，以及历史加权协方差的特征方程和单位训练score方差，全部通过。历史/当前同一变换后输出30×4，有限并裁剪[-30,30]。PCA没有依据query H、真实query标签或FIT结果选择维数/方向。"
+    },
+    {
+      "id": "L28-05",
+      "status": "pass",
+      "finding": "新树仍使用已审visible_rows标签：861为525时间点、max860；1150为814时间点、max1149。原native32拼接四零或四个固定历史PCA状态，训练标签、五risk权重和cap只从这些过去行产生；当前query只用原预测特征和当前纯前缀H的变换，不读当前真实目标。固定07树recipe未更改。matched两窗保存teacher输出与batch07逐位相同。"
+    },
+    {
+      "id": "L28-06",
+      "status": "inheritance_retained",
+      "finding": "prepare和本地evaluate会物化整个weekday frame，实际隔离在纯前缀包切片及已审features/visible_rows选择；不声称未来工作日行从未进入本地内存。该路径没有新增Sunday观测读取。native32/强父Substantial的历史训练、路由调参及Sunday继承和公共预训练Cisco来源继续保留，不将新编码称为全链净化。"
+    },
+    {
+      "id": "L28-07",
+      "status": "pass",
+      "finding": "本批是四个旧起点的冻结历史编码、两个固定四维PCA transform与20个新本地LGB teacher fit；没有新GPU小NN/backbone fit。四次编码不创造四个新日期，实际FIT仍只有861/1150两个暴露开发窗。旧23–26及25组合失败未追认。"
+    },
+    {
+      "id": "L28-08",
+      "status": "rejected_as_required",
+      "finding": "matched/latent各执行一次预声明signed FIT后均零系数，绝对门槛和latent增量门槛双失败。eligible_before1439=false、selection_frozen=true、late1439_built_or_scored=false、accepted_upgrade=false、official_submission=false。未发现1439数值产物或CSV，实际保持关闭。"
+    }
+  ],
+  "next_directions": [
+    "关闭本固定latent特征recipe；不按已见FIT扫描PCA维数、source集合、tree参数或其他变换，不建1439或生成提交。"
+  ],
+  "evidence": {
+    "scope": "只核batch28新history-only编码、读取顺序、PCA训练/query隔离及matched/拒绝状态；旧native32、可见行、评分/父来源边界复用。未编码、训练、重跑SVD/求解、读取Sunday数值或其他审查员输出；唯一写入本review。",
+    "static_sources": [
+      "PREDECLARED.json：纯历史编码、固定四维weighted PCA及s<o边界、matched位级验收、固定07树和双门槛。",
+      "prepare.py：固定weekday文件身份，frame[:o-290]只保存history/timestamps；四个origin之外无包。",
+      "run_remote.py::encode/run：纯history调用同一冻结predict128，H/scale保存而forecast丢弃，s<=o读取顺序，哈希验证后复用，无梯度。",
+      "evaluate.py::projection：先从visible groups读取历史H和counts拟合center/spread/SVD；完成后才transform ss+[o]，query不进入拟合。",
+      "evaluate.py::teachers/main：native32+四零/四PCA，同07visible标签和固定树recipe；matched位级比较发生在signed FIT前。"
+    ],
+    "identity_checks": {
+      "worker_sha256": "8fd6c02a37875bf175b0b82f9d4f81002a2b763a14e9fa4aaec5d8d1c424db2a",
+      "frozen_core_sha256": "ef3ab4e241f1ee066629af0d50abdada636a7c8ca5fdac3ae39b266e3b323e48",
+      "checkpoint_sha256": "7c10af07f9ee49c9afb22a22967300c82697c5390342e9ec88faf6c396583734",
+      "core_source_reference_exact24": true,
+      "checkpoint_and_seven_runtime_sources_exact24": true,
+      "all_input_plan_output_worker_hashes_match": true,
+      "all_history_packets_exact_weekday_prefix": true,
+      "all_prefix_sigma_exact": true,
+      "encoding_log_order": [
+        336,
+        625,
+        861,
+        1150
+      ],
+      "336": {
+        "history_rows": 46,
+        "maximum_observation_original": 335,
+        "latent_shape": [
+          30,
+          1280
+        ]
+      },
+      "625": {
+        "history_rows": 335,
+        "maximum_observation_original": 624,
+        "latent_shape": [
+          30,
+          1280
+        ]
+      },
+      "861": {
+        "history_rows": 571,
+        "maximum_observation_original": 860,
+        "latent_shape": [
+          30,
+          1280
+        ]
+      },
+      "1150": {
+        "history_rows": 860,
+        "maximum_observation_original": 1149,
+        "latent_shape": [
+          30,
+          1280
+        ]
+      }
+    },
+    "fixed_PCA_parameter_checks": {
+      "861": {
+        "training_source_origins": [
+          336,
+          625
+        ],
+        "visible_time_counts": [
+          289,
+          236
+        ],
+        "training_H_rows": 60,
+        "query_origin_excluded_from_fit": 861,
+        "weighted_center_spread_exact": true,
+        "eigenbasis_max_residual": 1.509903313490213e-13,
+        "orthogonality_max_error": 1.5543122344752192e-15
+      },
+      "1150": {
+        "training_source_origins": [
+          336,
+          625,
+          861
+        ],
+        "visible_time_counts": [
+          289,
+          236,
+          289
+        ],
+        "training_H_rows": 90,
+        "query_origin_excluded_from_fit": 1150,
+        "weighted_center_spread_exact": true,
+        "eigenbasis_max_residual": 7.460698725481052e-14,
+        "orthogonality_max_error": 1.1102230246251565e-15
+      },
+      "weights_exact_unique_visible_time_counts": true,
+      "canonical_component_signs": true,
+      "positive_descending_variance": true,
+      "weighted_score_mean_zero_and_cov_identity": true,
+      "all_train_query_transforms_finite_shape30x4_clip30": true,
+      "method": "只重算已保存参数所依赖的过去加权统计及特征方程，不重跑SVD或训练。核对所需weekday前860行与既有编码产物，无1439真值访问。"
+    },
+    "tree_and_selection_checks": {
+      "matched_teacher_arrays_bitwise07_both_windows": true,
+      "FIT_keys_exact_two_origins_two_arms": true,
+      "861_training_time_rows": 525,
+      "861_maxlabel_original": 860,
+      "1150_training_time_rows": 814,
+      "1150_maxlabel_original": 1149,
+      "new_local_tree_fits": 20,
+      "frozen_history_encodings": 4,
+      "new_NN_head_fits": 0,
+      "new_backbone_fits": 0,
+      "matched_minFIT_pct": -2.220446049250313e-14,
+      "latent_minFIT_pct": -2.220446049250313e-14,
+      "both_signed_coefficients_all_zero": true,
+      "latent_increment_pp": 0.0,
+      "eligible_before1439": false,
+      "selection_frozen": true,
+      "late1439_built_or_scored": false,
+      "accepted_upgrade": false,
+      "official_submission": false,
+      "numeric1439_artifacts_found": false,
+      "CSV_found": false
+    },
+    "GPU_terminal": {
+      "status": "complete",
+      "origins": [
+        861,
+        1150
+      ],
+      "new_backbone_training": false,
+      "new_small_head_training": false,
+      "history_encodings_only": true,
+      "official_submission": false
+    }
+  }
+}

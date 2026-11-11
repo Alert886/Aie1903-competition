@@ -1,0 +1,119 @@
+{
+  "role": "independent_overfitting_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "review_finalized": true,
+  "verdict_scope": "仅审batch32跨Cell source-forecast输入、31维ridge参数化、冻结22own_only比较、一次外FIT与实际关闭。旧来源/visible_rows/loss/Hessian/solver边界复用，不重审全链。",
+  "blockers": [
+    {
+      "kind": "performance",
+      "finding": "唯一新bank外FIT返回五个全零signed系数，minFIT=-2.220446049250313e-14%（浮点零）；冻结own_only亦零，increment=0pp，未达0.1%及额外0.01pp，未获1439资格。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "info",
+      "topic": "新空间信息是预测而非未来实际流量",
+      "finding": "对每个目标Cell，输入按own-first再按原Cell顺序加入其余29个强Substantial点预测；每行来自同source/lead的30维预测向量。历史训练仅取strictly prior source可见标签，当前query也只读既有父预测；其他Cell真实未来y未作为特征。train-only每坐标mean/std floor1，target(y−p_own)/mean(p_own)，epsilon沿用22。",
+      "implication": "这是同强父预测域的跨Cell监督校准，区别于22child Grid、28/31历史latent及raw peer-graph网络；无需新Grid/raw truth或backbone训练。可能利用共享负荷/分配误差的相关性，但没有真实空间交互因果、图结构或流量守恒证明。旧父预测的数据/选择继承仍然存在。",
+      "evidence": [
+        "PREDECLARED.json:3-5",
+        "run.py:14-23,40-44"
+      ]
+    },
+    {
+      "id": "F2",
+      "severity": "info",
+      "topic": "容量和对照边界",
+      "finding": "两origin×30Cell×5risk=300个新回归，每个intercept+30预测变量共31个系数，总9300系数；每origin4650。冻结22own_only为intercept+own两个活跃变量，其余旧12维接口为零padding。新信息与活跃容量同时扩张，原计划已明确披露。旧control完整FIT结果与22own_only逐字段完全相同，未重新选control或调权。",
+      "implication": "同visible labels、相同loss/ridge/scale不构成相等活跃容量的纯信息因果对照。全30预测列也高度相关，不能当30个独立日期或独立来源。比较只能评价本固定dense forecast-vector ridge recipe，不能把失败归因于所有跨Cell信息均无用。",
+      "evidence": [
+        "PREDECLARED.json:3-4,6-7",
+        "run.py:20-29,51-55",
+        "selection.json",
+        "../batch22/run.py:42-46（必要旧own-only参数化）",
+        "../batch22/selection.json:arms.own_only"
+      ]
+    },
+    {
+      "id": "F3",
+      "severity": "info",
+      "topic": "训练期数和真实选择数",
+      "finding": "861/1150分别仍为525/814唯一可见时间行，最大训练标签860/1149，source origins336/625及336/625/861；仅两个实际外FIT日期。所有300回归均实际完成，无skip，最少mask支持89/167；每Cell的五risk共享同输入/时间。只一个dense31维recipe，无graph/rank/penalty/Cell子集选择。",
+      "implication": "300小拟合是固定模型构件，不是300独立候选或独立验证。回归自身监督训练与外层signed FIT角色不同，外层仍在已反复曝光的同两窗口使用labels学习5共享系数；新参数化不重置历轮选择次数，也不提供新盲测。",
+      "evidence": [
+        "PREDECLARED.json:5-7",
+        "run.py:14-18,23-29,43-55",
+        "trained/861.json",
+        "trained/1150.json",
+        "selection.json"
+      ]
+    },
+    {
+      "id": "F4",
+      "severity": "info",
+      "topic": "数值规则事前固定且真实执行",
+      "finding": "严格复用22平滑绝对/half-squared loss与full Hessian，ridge项.05||beta||²对应梯度/Hessian λ=.1；L-BFGS-B最多250步、原成功/梯度阈值不变。300模型全部success、31系数及objectives有限、无ABORT。两模型依事前规则各一步Newton：861零基Cell23/MAPE从1.2385455544e-5降至2.4839582734e-10；1150 Cell2/MAPE从1.0837204017e-5降至3.1912011228e-10。最终各origin最大梯度9.69491e-6/9.99994e-6，均通过1e-5。",
+      "implication": "两Newton是各模型一次拟合内部的已声明收敛处理，不是新增性能候选、FIT后重试或修改objective。校正仍要求objective不增（1e-12浮点容差）；主程序在全部成功后才执行唯一外FIT。未为复核重跑旧数值测试或任何求解。",
+      "evidence": [
+        "PREDECLARED.json:6-7",
+        "run.py:27-39,48-52",
+        "../batch22/run.py:12-22（复用loss/Hessian）",
+        "trained/861.json",
+        "trained/1150.json"
+      ]
+    },
+    {
+      "id": "F5",
+      "severity": "info",
+      "topic": "匹配细节和实际零结果",
+      "finding": "每Cell特征排列均own-first+29other完整无重漏；新旧target_scale和epsilon完全相同，own坐标center/std的差≤2.80e-9（百万流量量纲下求和顺序舍入），不构成实质处理差异。新head输出相对旧own_only最大差约1312843.76/1093363.72，说明跨Cell模型确已改变预测方向；但唯一外SLSQP success、1 iteration、violation2.22e-16，signed/split全部0，eligible=false。",
+      "implication": "正确结论是本固定recipe未取得声明门槛所需收益，而非数值失败、无输入变化或全函数类无解的证明。一次局部signed求解返回零不能证明全部组合均不可能改善；按预案仍须关闭，不追加初始化/权重或特征搜索。保存回归系数/数值实现可作为研究产物，不能称已验证升级组件。",
+      "evidence": [
+        "trained/*json:forecast_column_indices,input_center,input_std,target_scale,epsilon,models",
+        "fit_heads.npz",
+        "../batch22/fit_heads.npz（仅冻结control输出复核）",
+        "selection.json",
+        "run.py:40,52-56"
+      ]
+    }
+  ],
+  "next_directions": [
+    {
+      "priority": "must",
+      "action": "保持当前dense31维ridge recipe关闭；不建1439/候选CSV、不提交，不看分后扫graph/rank/penalty/Cell子集、solver设置或signed权重。实际执行及拒绝分支无新修复阻塞。"
+    },
+    {
+      "priority": "research",
+      "action": "保留明确的forecast-domain输入定义和固定数值规则；后续若另立实质新机制，提前界定信息/活跃容量，并优先增加真实不同日期证据，避免用更多相关peer列或构件数量代替独立验证。"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "PREDECLARED.json; run.py",
+      "supports": "固定31维唯一recipe、预测输入而非truth、数据/数值/选择门槛及停止。"
+    },
+    {
+      "path": "trained/861.json; trained/1150.json",
+      "supports": "300实际拟合、31系数、525/814时刻、mask支持、唯一两Newton和最终梯度。"
+    },
+    {
+      "path": "selection.json; ../batch22/selection.json",
+      "supports": "control完全冻结复用、新外FIT零、无1439/接受/提交。"
+    },
+    {
+      "path": "../batch22/run.py; ../batch22/trained/own_only/*.json",
+      "supports": "仅必要旧loss/Hessian、active own-only构造、相同scale/epsilon及正常浮点归一化差异。"
+    },
+    {
+      "path": "fit_heads.npz; ../batch22/fit_heads.npz",
+      "supports": "新预测方向确有变化，未静默退化为旧control；无重跑预测或拟合。"
+    }
+  ],
+  "review_limits": [
+    "只读本轮代码、保存参数/结果及必要旧control/loss信息，未读其他审查员；未重训、推理、重跑FIT或旧测试。",
+    "未读Sunday/全周原始CSV或1439，未提交，仅写本review；旧sources审计不重复。",
+    "protocol_pass仅认可本轮执行与拒绝，performance_qualified=false；两已曝光FIT日期不构成独立新证据，官网同CSV五项各降1%仍未达成。"
+  ]
+}

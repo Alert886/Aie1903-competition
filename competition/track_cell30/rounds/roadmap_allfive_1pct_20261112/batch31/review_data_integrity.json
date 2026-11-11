@@ -1,0 +1,253 @@
+{
+  "role": "data_integrity",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "review_finalized": true,
+  "blockers": [
+    {
+      "scope": "performance",
+      "detail": "Both control/latent signed5 FIT return all-zero weights; actual predictions equal source and gains0% at both861/1150, below0.1% pilot. Increment0pp below0.01pp for latent; no eligible1439."
+    }
+  ],
+  "findings": [
+    {
+      "id": "D01",
+      "severity": "info",
+      "title": "整来源训练/验证切分和packet精确",
+      "detail": "全部train/validation/query的native32、source p、冻结28H、y、weight、label、source标签逐位重建。861仅train source336的289时刻（30cases），val source625可见236时刻；训练max624、val625..860。1150 train336/625共525时刻（60cases），val861的289时刻；训练max860、val861..1149。去重后source625最后53位置未混入1150训练（weight0、y0、label=-1），861 val亦有53未知位置；actual支持内y均正。query只保存已知forecast/features/H，无query真值；当前H可用observed prefix但未用于训练/归一化/val参考。SHA及28 latent_refs精确匹配，未重编码。"
+    },
+    {
+      "id": "D02",
+      "severity": "info",
+      "title": "风险函数原文复用、train-only统计和单位正确",
+      "detail": "risk_reference.py逐字等于AST提取的26 risks原函数，未改mask/单位/轴。source p重复五头作为native training reference，实际error=p+delta-y即对source residual建模；MAE以1e6、MSE以1e12归一化，MAPE ratio及truth>=300000/1000000 masks与26一致。五个diagonal风险各除自身冻结训练reference后平均。H mean/std按每trajectory实际训练有效时间数加权，native32 mean/std只用train weight>0行，二者std floor.1，无validation/query/未知行参与。CPUfloat64统计vs保存float32最大差3.38e-7，reference相对误差1.23e-7、第一batch loss差<3.76e-8。"
+    },
+    {
+      "id": "D03",
+      "severity": "info",
+      "title": "6469参数前向与实际容量口径一致",
+      "detail": "A4×1280，B32×36+bias32，C5×32+bias5共6469参数；forward先拼normalized native32再4维state，SiLU/tanh输出delta=.15sourceP*tanh，不使用弱Cisco原生action作target或学习递推。control分支实际置零state，A不参与输出，名义同参但有效容量较低；计划/metadata已明示，不能称严格等活跃容量信息因果证明。只使用保存参数CPU推理，无GPU/训练/骨干加载，4个NNfit的complete记录与文件齐全。"
+    },
+    {
+      "id": "D04",
+      "severity": "info",
+      "title": "ownrisk gate和保存残差输出可复核",
+      "detail": "CPU以每arm保存参数重算entire-source val的五matching diagonal risks，最大误差4.65e-9，四组flags均[False,True,True,True,True]，与GPU记录完全一致；MSE gate在RMSE排序上等价。MAE fallback通道的实际保存delta严格0，其余通道保留对应head，不误宣称每个启用head同时保证五风险。CPU query delta与GPU最大.78125流量单位/RMS最大.04592，记录为finiteprecision重建；actual GPU delta转float64后按真实source±15%cap，与四份fit_heads逐位一致。"
+    },
+    {
+      "id": "D05",
+      "severity": "info",
+      "title": "真实零终态和拒绝准确",
+      "detail": "两arm split/signed权重全0，实际合成预测与Substantial parent逐位一致，因此所有五项真实gain恰为0%；reported -2.22e-14%等仅浮点，最大3.33e-14pp。chosen=null、eligible=false、latent increment0、late=false、accepted=false、official=false及无1439/results/predictions一致。该局部组合零结果不表示已证明其他网络或方向全局无可行性，也不增加独立验证日期。"
+    }
+  ],
+  "next_directions": [
+    "关闭固定sourceNN配方，不据FIT改whole-source split/epoch/width/lr/rank/seed或重训，维持无1439/CSV/官网。",
+    "保留控制history branch inactive/有效容量较低与CPU浮点重建限制，不把名义同参写成等活跃容量结论。",
+    "packet/参考函数/统计/保存参数/实际零输出证据有效且充分，无需重复26风险审计或28编码。"
+  ],
+  "evidence": {
+    "scope": "只新增31 whole-origin切分、packet和训练专用normalization/reference、AST复用身份、6469参数CPU前向/ownrisk flags及实际零组合；复用26已验证风险、28H和旧source来源。不训练/调用GPU/读Sunday或原始全周CSV，不看其他审查员结果。",
+    "files": [
+      "batch31/PREDECLARED.json",
+      "batch31/prepare.py",
+      "batch31/risk_reference.py",
+      "batch31/run_remote.py",
+      "batch31/evaluate.py",
+      "batch31/inputs/{861,1150}.npz/json",
+      "batch31/trained/{861,1150}_{control,latent}_head.npz",
+      "batch31/trained/{861,1150}.npz/json",
+      "batch31/fit_heads.npz",
+      "batch31/selection.json",
+      "batch31/trained/environment.json",
+      "batch31/TERMINAL.json",
+      "既有26 risks源码/28H及许可weekday_train/native32/source p"
+    ],
+    "independent_new_data_statistics_parameter_and_gate_replay": {
+      "risk_function_exact_source26_AST_text": true,
+      "records": {
+        "861": {
+          "packet_all_train_validation_query_arrays_exact": true,
+          "train_sources": [
+            336
+          ],
+          "validation_source": 625,
+          "train_cases": 30,
+          "train_time_rows": 289,
+          "train_max_label": 624,
+          "validation_first_label": 625,
+          "validation_last_label": 860,
+          "train_unknown_positions": 0,
+          "validation_unknown_positions": 1590,
+          "all_unknown_target0_weight0_labelMinus1": true,
+          "normalization_and_references_train_only": true,
+          "arm_replay": {
+            "control": {
+              "parameters": 6469,
+              "history_branch_active": false,
+              "normalization_max_abs_errors": {
+                "h_mean": 3.377596535791838e-07,
+                "h_std": 3.979562523959146e-08,
+                "x_mean": 3.2152134110674524e-07,
+                "x_std": 6.455626144763471e-08
+              },
+              "reference_max_relative_error": 7.63529077854746e-08,
+              "first_batch_loss_error": 3.7553294474079735e-08,
+              "validation_own_risk_flags": [
+                false,
+                true,
+                true,
+                true,
+                true
+              ],
+              "max_validation_risk_error": 7.60253304754599e-10,
+              "CPU_query_delta_max_abs_error": 0.203125,
+              "CPU_query_delta_RMS_error": 0.008792048328684451,
+              "failed_MAE_head_actual_zero": true,
+              "saved_source_capped_head_exact": true,
+              "actual_FIT_gains_pct": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "latent": {
+              "parameters": 6469,
+              "history_branch_active": true,
+              "normalization_max_abs_errors": {
+                "h_mean": 3.377596535791838e-07,
+                "h_std": 3.979562523959146e-08,
+                "x_mean": 3.2152134110674524e-07,
+                "x_std": 6.455626144763471e-08
+              },
+              "reference_max_relative_error": 7.63529077854746e-08,
+              "first_batch_loss_error": 3.7553294474079735e-08,
+              "validation_own_risk_flags": [
+                false,
+                true,
+                true,
+                true,
+                true
+              ],
+              "max_validation_risk_error": 4.640014150680827e-09,
+              "CPU_query_delta_max_abs_error": 0.78125,
+              "CPU_query_delta_RMS_error": 0.04591145448810002,
+              "failed_MAE_head_actual_zero": true,
+              "saved_source_capped_head_exact": true,
+              "actual_FIT_gains_pct": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        "1150": {
+          "packet_all_train_validation_query_arrays_exact": true,
+          "train_sources": [
+            336,
+            625
+          ],
+          "validation_source": 861,
+          "train_cases": 60,
+          "train_time_rows": 525,
+          "train_max_label": 860,
+          "validation_first_label": 861,
+          "validation_last_label": 1149,
+          "train_unknown_positions": 1590,
+          "validation_unknown_positions": 0,
+          "all_unknown_target0_weight0_labelMinus1": true,
+          "normalization_and_references_train_only": true,
+          "arm_replay": {
+            "control": {
+              "parameters": 6469,
+              "history_branch_active": false,
+              "normalization_max_abs_errors": {
+                "h_mean": 2.1353978940652496e-07,
+                "h_std": 3.4882788491064076e-08,
+                "x_mean": 1.0046126330820471e-07,
+                "x_std": 4.0154479297171974e-08
+              },
+              "reference_max_relative_error": 1.2203955271898985e-07,
+              "first_batch_loss_error": 1.9067207590595103e-08,
+              "validation_own_risk_flags": [
+                false,
+                true,
+                true,
+                true,
+                true
+              ],
+              "max_validation_risk_error": 2.638202989402316e-10,
+              "CPU_query_delta_max_abs_error": 0.125,
+              "CPU_query_delta_RMS_error": 0.008486126551484069,
+              "failed_MAE_head_actual_zero": true,
+              "saved_source_capped_head_exact": true,
+              "actual_FIT_gains_pct": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "latent": {
+              "parameters": 6469,
+              "history_branch_active": true,
+              "normalization_max_abs_errors": {
+                "h_mean": 2.1353978940652496e-07,
+                "h_std": 3.4882788491064076e-08,
+                "x_mean": 1.0046126330820471e-07,
+                "x_std": 4.0154479297171974e-08
+              },
+              "reference_max_relative_error": 1.2203955271898985e-07,
+              "first_batch_loss_error": 1.9067207590595103e-08,
+              "validation_own_risk_flags": [
+                false,
+                true,
+                true,
+                true,
+                true
+              ],
+              "max_validation_risk_error": 9.9331665115443e-10,
+              "CPU_query_delta_max_abs_error": 0.3671875,
+              "CPU_query_delta_RMS_error": 0.02294463704891522,
+              "failed_MAE_head_actual_zero": true,
+              "saved_source_capped_head_exact": true,
+              "actual_FIT_gains_pct": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        }
+      },
+      "both_actual_minFIT_gain_pct": 0,
+      "max_reported_roundoff_gain_pp": 3.3306690738754696e-14,
+      "control_lower_effective_capacity_declared": true,
+      "terminal": {
+        "status": "complete",
+        "new_small_head_fits": 4,
+        "public_backbone_loaded_or_updated": false,
+        "official_submission": false
+      }
+    },
+    "precision_limit": "CPU NumPy vsGPU delta max.78125raw flow, RMS<=.04592. Actual saved source-capped residuals and zero-weight final combined output exact; no optimizer trajectory replay.",
+    "terminal": {
+      "new_small_head_fits": 4,
+      "public_backbone_loaded_or_updated": false,
+      "chosen_before1439": null,
+      "eligible_before1439": false,
+      "late1439_built_or_scored": false,
+      "accepted_upgrade": false,
+      "official_submission": false
+    },
+    "runtime": "py -3.13 -X utf8; NumPy CPU; sys.dont_write_bytecode=True"
+  }
+}

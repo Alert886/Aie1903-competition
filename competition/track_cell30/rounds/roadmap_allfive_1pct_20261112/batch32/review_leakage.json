@@ -1,0 +1,108 @@
+{
+  "role": "independent_development_leakage_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    "cross-cell外层signed FIT取全零系数，minFIT约-2.22e-14%（浮点零）且相对冻结22 own-only增量0个百分点，分别未达0.1%及0.01个百分点。应保持关闭，无1439晋级资格。"
+  ],
+  "findings": [
+    {
+      "id": "L32-01",
+      "status": "pass",
+      "finding": "每Cell新输入严格为intercept、own预测p及按原Cell顺序排列的29个其他Cell冻结source预测。训练raw来自选定过去source的p，query raw来自当前已知289步forecast p，均不是其他Cell实际未来流量。逐Cell核对全部列索引，恰为own-first加其余29列，没有标签拼入协变量。其他Cell的真实y仅作为它们各自回归的目标，不作为目标Cell输入。"
+    },
+    {
+      "id": "L32-02",
+      "status": "pass",
+      "finding": "沿用visible_rows最新source去重，仅861的525时间点/max860、1150的814点/max1149。30个预测坐标的center/std全部由这些过去p重构，与保存参数精确相同；当前query预测没有参与标准化。target scale只用own过去p均值，epsilon及五risk真值mask只用own过去y；全部保存scale/epsilon逐项匹配。"
+    },
+    {
+      "id": "L32-03",
+      "status": "pass",
+      "finding": "用固定保存系数及22原loss函数独立重算300个过去训练目标/梯度，与记录精确相同，全部optimizer_success且gInf<=1e-5，无ABORTED。每窗各1次预声明单Newton修正，总2次；记录满足原触发条件及不超过1步，无重求解/迭代重试。旧22 loss源码哈希仍与25已冻结来源一致，没有按FIT改损失或数值门槛。"
+    },
+    {
+      "id": "L32-04",
+      "status": "pass",
+      "finding": "两个窗全部300个query残差可仅用当前完整30Cell已知预测向量、保存过去标准化及31维系数精确重构，15%own-source裁剪一致。真实当前y、其他Cell实测future y和Grid数据未进入新预测路径。冻结22 own-only控制选择记录逐项相同，未重新拟合控制。"
+    },
+    {
+      "id": "L32-05",
+      "status": "inheritance_retained",
+      "finding": "旧Substantial source预测的历史训练、调参及Sunday继承继续保留，无新增Sunday观测或Grid/raw来源。程序物化既有weekday整表，旧truth helper可先物化整段再选择有效过去行；保障是有效标签/统计只依赖目标时间<origin，不能称未来工作日行从未进入内存。两个旧暴露FIT日期及300个小回归不构成300个独立试验；信息和有效容量同时增加的限制已在计划明示。"
+    },
+    {
+      "id": "L32-06",
+      "status": "rejected_as_required",
+      "finding": "固定一套31维ridge recipe后外FIT为零组合系数，绝对/增量门槛双失败。eligible_before1439=false、selection_frozen=true、late1439_built_or_scored=false、accepted_upgrade=false、official_submission=false。未发现1439数值产物或CSV，实际拒绝符合预声明。"
+    }
+  ],
+  "next_directions": [
+    "关闭本固定cross-Cell recipe；不根据FIT扫描Cell子集、graph/rank/penalty或迭代参数，不建1439或生成提交。"
+  ],
+  "evidence": {
+    "scope": "仅核batch32新跨Cell预测协变量、过去标准化、保存参数及实际拒绝，复用22损失/数值规则和旧父/visible_rows/评分证据。未训练、重跑优化器/Newton或signed FIT，未读Sunday数值或其他审查员输出；唯一写入本review。",
+    "static_sources": [
+      "PREDECLARED.json：own-first30预测向量、固定31维ridge、只训练mask、原22数值规则与双门槛。",
+      "run.py::teachers：visible_rows先选过去p/y；raw=p[:,indices]、qraw=query[:,indices]，center/std只raw；own y仅target/epsilon/loss weights。",
+      "run.py::teachers：固定L-BFGS-B与至多一次Newton，失败写ABORTED并禁止FIT；query仅(q@beta)*过去scale与固定cap。",
+      "run.py::main：冻结22控制直接复用，单新bank、两旧FIT日期、原0.1%/0.01pp与拒绝字段。"
+    ],
+    "input_and_parameter_checks": {
+      "861": {
+        "source_origins": [
+          336,
+          625
+        ],
+        "unique_past_time_rows": 525,
+        "maximum_label_original": 860,
+        "regression_heads_checked": 150,
+        "feature_coordinates": 31,
+        "max_abs_gradient": 9.694907832846175e-06,
+        "saved_gradient_max_abs_error": 0.0,
+        "saved_objective_max_abs_error": 0.0,
+        "query_reconstruction_max_abs_error": 0.0,
+        "one_Newton_steps": 1
+      },
+      "1150": {
+        "source_origins": [
+          336,
+          625,
+          861
+        ],
+        "unique_past_time_rows": 814,
+        "maximum_label_original": 1149,
+        "regression_heads_checked": 150,
+        "feature_coordinates": 31,
+        "max_abs_gradient": 9.999943516195278e-06,
+        "saved_gradient_max_abs_error": 0.0,
+        "saved_objective_max_abs_error": 0.0,
+        "query_reconstruction_max_abs_error": 0.0,
+        "one_Newton_steps": 1
+      },
+      "all_indices_own_first_other29_original_order": true,
+      "all_centers_std_exact_selected_past_forecasts": true,
+      "all_target_scale_epsilon_exact_own_past_values": true,
+      "all31coefficients_finite_and_optimizer_success": true,
+      "all_300_saved_past_objectives_gradients_match": true,
+      "all_query_heads_exact_forecast_only_reconstruction": true,
+      "old22_loss_source_identity_preserved": true,
+      "frozen22_control_exact": true,
+      "ABORTED_found": false,
+      "method": "仅执行AST提取的纯NumPy loss计算和固定参数前向，不执行minimize/hessian/Newton；只读必要weekday前860行及旧冻结预测重建各origin有效过去目标。"
+    },
+    "qualification": {
+      "cross_cell_minFIT_pct": -2.220446049250313e-14,
+      "frozen22_own_only_minFIT_pct": -2.220446049250313e-14,
+      "cross_cell_increment_pp": 0.0,
+      "signed_coefficients_all_zero": true,
+      "eligible_before1439": false,
+      "selection_frozen": true,
+      "late1439_built_or_scored": false,
+      "accepted_upgrade": false,
+      "official_submission": false,
+      "numeric1439_artifacts_found": false,
+      "CSV_found": false
+    }
+  }
+}

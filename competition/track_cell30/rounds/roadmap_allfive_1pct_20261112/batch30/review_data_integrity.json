@@ -1,0 +1,424 @@
+{
+  "role": "data_integrity",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "review_finalized": true,
+  "blockers": [
+    {
+      "scope": "performance",
+      "detail": "1439 source gains MAE=-0.0024330762%, MAPE=-0.3914114362%, MAPE_ge_300000=-0.0773489695%, MAPE_ge_1000000=-0.1971239977%; only RMSE improves. Frozen per-window five-risk >=0.01% gate fails despite all pooled gains positive."
+    },
+    {
+      "scope": "performance",
+      "detail": "1439 R65/R81 also regress on percentage risks, so actual legacy nonregression fails. Protected candidate must close; matched cannot be substituted."
+    }
+  ],
+  "findings": [
+    {
+      "id": "D01",
+      "severity": "info",
+      "title": "11方向和固定Monday组准确，旧39未重拟合",
+      "detail": "两个FIT full/off bank逐位重建为289×30×11 float64：旧25冻结theta39压成单列、29relative五方向、27PAVA减13direct五方向；各列按source±15%cap，full/off只替换旧25对应已冻结fallback复合。theta39与25 FREEZE/selection逐位相同，未开放39个自由系数。三组按Monday首288点mean稳定排序分10Cell，群组/排序/风险有效样本计数与保存basis一致，mask均非空；原始Monday数据严格早于861，未使用query流量重分组。组和场景仍复用两日期，不构成独立fold。"
+    },
+    {
+      "id": "D02",
+      "severity": "info",
+      "title": "protected实际全局/分组风险与FIT资格真实",
+      "detail": "独立重算matched9及protected18个parent/group/scenario五风险，正确raw flow MAE/RMSE、percent MAPE与truth>=300000/1000000 masks；conditioned exact-risk probes最大误差6.66e-16，gain误差<=5.56e-14pp。protected source full最小.31312824538875%、off .31891890397986%、legacy .31367423862922%、group最小1.00004549197e-5%，达到预设.1%/非退步门槛；L1=.999999999994，physics最大.590713、box/L1/point违约0。status optimal及auxgain记录一致。matched full .44153%虽更高，预登记只诊断，selection/FREEZE始终protected；未按seenFIT切换候选。"
+    },
+    {
+      "id": "D03",
+      "severity": "info",
+      "title": "唯一评分修复范围和冻结保护可独立核对",
+      "detail": "原FREEZE保留旧late.py SHA，EVALUATION_REPAIR记录原/新SHA和评分前诊断dict错误。将当前源码反向撤销哈希例外分支及两处cases[o]['y']数组读取，即逐字命中原FREEZE late.py SHA；因此确实仅修复group diagnostic的truth字典访问和明确的精确hash例外。其余冻结来源、theta39/beta11、groups/teachers/constraints/gates在完整结果后仍匹配，算法和候选输出未改变。修复不是看分改门槛，也未追认旧25成功。"
+    },
+    {
+      "id": "D04",
+      "severity": "info",
+      "title": "新增1439 PAVA/scalar及relative流可重建",
+      "detail": "新PAVA150曲线以1103个past唯一时刻、maxlabel1438训练，独立保存参数KKT最大归一化违约1.79e-16、目标相对差2.21e-16，interp/cap head逐位一致，无审查重拟合。scalar1439逐位等于25已审计entity_direct。relative-error packet336..1438共1103行，原truth/source/lead/latest-source去重及asinh(((y-p)/p)/.15)全部独立逐位一致。worker仅将29的双表示loop替换为relative单表示，其他配方不变；3stage context1103/1231/1359、native rawmean append、sigma和保存289mean/15Q精确，骨干冻结且无新head训练。"
+    },
+    {
+      "id": "D05",
+      "severity": "info",
+      "title": "late组装、group诊断和拒绝准确",
+      "detail": "独立物理inverse支持/质量/五动作，relative动作减source后cap；PAVA-scalar差再cap，与冻结25单列合成late11 float64 basis逐位一致。所有9份保存预测都是唯一protected beta的相同basis结果，各parent最终±15%delta裁剪计数全0。独立新1439/pooled评分最大指标误差1.17e-10、gain误差1.12e-14pp；新group诊断与实际truth数组重算误差2.23e-14pp。source1439只有RMSE+.15820663%，其余四项退步；source pooled五项约+.36324/.24877/.10910/.40290/.21453%，不能替代逐窗/legacy gate。1439部分固定组也退步，说明FIT保护没有泛化保证；该诊断未用于新设门槛或切换matched。performance_gate_pass/accepted/official均false准确，protected关闭。"
+    }
+  ],
+  "next_directions": [
+    "关闭protected11并保留matched仅FIT诊断，不评matched1439、不fallback、不据已见late调整系数、groups、cap或门槛。",
+    "保留group FIT非退步与1439未泛化的完整事实，不将pooled局部收益计作接受或官网五项1%。",
+    "现有冻结/修复/参数/trace/实际评分证据充分，无需重训、重跑solver或重复旧源审计。"
+  ],
+  "evidence": {
+    "scope": "只新增30 11方向/固定Monday组/实际risk、精确源码修复差异、1439local参数/relative packet和trace、protected实际late输出/评分；既有25/27/29数据和解码证据复用。无模型训练/PAVA refit/GPU/solver调用、无Sunday或原始全周CSV、无其他审查员输出访问。",
+    "files": [
+      "batch30/PREDECLARED.json",
+      "batch30/prepare.py",
+      "batch30/solve.py",
+      "batch30/basis.json",
+      "batch30/fit_inputs.npz",
+      "batch30/input_receipt.json",
+      "batch30/matched.json",
+      "batch30/protected.json",
+      "batch30/selection.json",
+      "batch30/FREEZE.json",
+      "batch30/late.py",
+      "batch30/EVALUATION_REPAIR.json",
+      "batch30/inputs/1439.npz/json",
+      "batch30/postfreeze/PAVA/trained/1439.json",
+      "batch30/postfreeze/local_heads.npz",
+      "batch30/postfreeze/local_metadata.json",
+      "batch30/postfreeze/REMOTE_RECIPE.json",
+      "batch30/run_remote.py",
+      "batch30/trained/1439.npz/json",
+      "batch30/trained/1439_trace.npz",
+      "batch30/TERMINAL.json",
+      "batch30/postfreeze/late_basis.npz",
+      "batch30/postfreeze/predictions.npz",
+      "batch30/postfreeze/results.json",
+      "冻结13/25/27/29输入head/25late basis与许可weekday_train"
+    ],
+    "independent_FIT_composition_group_risk_and_exact_repair": {
+      "frozen_weights_groups_sources_unchanged": true,
+      "late_repair_exact_reverse_hash_matches_original": true,
+      "repair_changes_only_hash_exception_and_two_dict_truth_lookups": true,
+      "Monday_groups": [
+        [
+          3,
+          8,
+          12,
+          15,
+          17,
+          18,
+          21,
+          26,
+          27,
+          29
+        ],
+        [
+          2,
+          5,
+          7,
+          11,
+          14,
+          19,
+          23,
+          24,
+          25,
+          28
+        ],
+        [
+          0,
+          1,
+          4,
+          6,
+          9,
+          10,
+          13,
+          16,
+          20,
+          22
+        ]
+      ],
+      "bank_replay": {
+        "861": {
+          "all11_full_off_columns_exact": true,
+          "shape": [
+            289,
+            30,
+            11
+          ],
+          "dtype": "float64",
+          "group_masks_nonempty": true
+        },
+        "1150": {
+          "all11_full_off_columns_exact": true,
+          "shape": [
+            289,
+            30,
+            11
+          ],
+          "dtype": "float64",
+          "group_masks_nonempty": true
+        }
+      },
+      "actual_FIT": {
+        "matched": {
+          "status": "optimal",
+          "populations": 9,
+          "minimum_fullFIT_gain_pct": 0.4415308073193458,
+          "minimum_fallback_gain_pct": 0.44679040095649825,
+          "minimum_legacy_gain_pct": 0.44390786089784084,
+          "minimum_group_gain_pct": null,
+          "L1": 0.9999999999873368,
+          "physical_budget": {
+            "861_full": 0.6943362265825511,
+            "1150_full": 0.5628808888210609,
+            "1150_off": 0.5415129628764174
+          },
+          "aux_gain": 0.0044153080731695535
+        },
+        "protected": {
+          "status": "optimal",
+          "populations": 18,
+          "minimum_fullFIT_gain_pct": 0.3131282453887496,
+          "minimum_fallback_gain_pct": 0.318918903979859,
+          "minimum_legacy_gain_pct": 0.3136742386292246,
+          "minimum_group_gain_pct": 1.0000454919723012e-05,
+          "L1": 0.9999999999940455,
+          "physical_budget": {
+            "861_full": 0.590712032212725,
+            "1150_full": 0.5700458675021014,
+            "1150_off": 0.5309690458476549
+          },
+          "aux_gain": 0.003131282453793611
+        }
+      },
+      "max_abs_metric_error": 2.3283064365386963e-10,
+      "max_abs_gain_pp_error": 5.551115123125783e-14,
+      "conditioned5risk_preflight_error": 6.661338147750939e-16,
+      "chosen_protected_only": true,
+      "full_review_waiting_late": true
+    },
+    "new1439_calibrator_and_error_trace": {
+      "new_PAVA150": {
+        "training_rows": 1103,
+        "max_training_label": 1438,
+        "max_normalized_KKT_violation": 1.78929056726021e-16,
+        "max_objective_relative_error": 2.2065274058564621e-16,
+        "saved_PAVA_heads_exact": true
+      },
+      "scalar_exact_reuse_of_verified25_entity_direct": true,
+      "new_relative_error_packet": {
+        "rows": 1103,
+        "min_label": 336,
+        "max_label": 1438,
+        "all_arrays_independent_exact": true,
+        "only_relative_path_script_exact": true
+      },
+      "new_relative_trace": {
+        "recursive_context_rows": [
+          1103,
+          1231,
+          1359
+        ],
+        "native_rawmean_only_append": true,
+        "all_sigma_exact": true,
+        "all289mean15Q_exact": true,
+        "new_head_training": false,
+        "backbone_frozen": true
+      }
+    },
+    "actual_protected_only_late_outputs_scores": {
+      "frozen_theta39_beta11_groups_and_sources_unchanged": true,
+      "corrected_late_exact_declared_hash": true,
+      "relative_support_and_decoder_exact": true,
+      "late11_shape": [
+        289,
+        30,
+        11
+      ],
+      "late_dtype": "float64",
+      "late_basis_exact": true,
+      "all9_predictions_protected_only_exact_assembly": true,
+      "scores": {
+        "source": {
+          "1439": {
+            "gain_pct": {
+              "MAE": -0.002433076198427031,
+              "RMSE": 0.15820663300915028,
+              "MAPE": -0.3914114361821319,
+              "MAPE_ge_300000": -0.07734896950053471,
+              "MAPE_ge_1000000": -0.19712399767972677
+            },
+            "new": {
+              "MAE": 433967.7604085136,
+              "RMSE": 953238.988850554,
+              "MAPE": 32.2672529863617,
+              "MAPE_ge_300000": 29.72833563214352,
+              "MAPE_ge_1000000": 27.01330199208824
+            }
+          },
+          "pooled": {
+            "gain_pct": {
+              "MAE": 0.36324053937948353,
+              "RMSE": 0.24876798619826168,
+              "MAPE": 0.10910174383883531,
+              "MAPE_ge_300000": 0.4029023819862809,
+              "MAPE_ge_1000000": 0.21453427693601812
+            },
+            "new": {
+              "MAE": 414813.67179580993,
+              "RMSE": 841979.7782224488,
+              "MAPE": 32.535685335616584,
+              "MAPE_ge_300000": 29.652510952993477,
+              "MAPE_ge_1000000": 26.201602121676675
+            }
+          },
+          "late_clip_count": 0,
+          "late_max_physical_fraction": 0.0897971876766788
+        },
+        "R65": {
+          "1439": {
+            "gain_pct": {
+              "MAE": -0.012576865302826867,
+              "RMSE": 0.14751887872015423,
+              "MAPE": -0.5072036173238148,
+              "MAPE_ge_300000": -0.03866743017231222,
+              "MAPE_ge_1000000": -0.21437457483219902
+            },
+            "new": {
+              "MAE": 435010.8616658905,
+              "RMSE": 950898.6226740393,
+              "MAPE": 33.63250690870059,
+              "MAPE_ge_300000": 30.10561474769417,
+              "MAPE_ge_1000000": 27.124015155361754
+            }
+          },
+          "pooled": {
+            "gain_pct": {
+              "MAE": 0.3845550945006271,
+              "RMSE": 0.25884618345670685,
+              "MAPE": 0.08177822999018147,
+              "MAPE_ge_300000": 0.4479581721050008,
+              "MAPE_ge_1000000": 0.23031996612946637
+            },
+            "new": {
+              "MAE": 416139.5599931205,
+              "RMSE": 840149.4162076479,
+              "MAPE": 33.886981464503386,
+              "MAPE_ge_300000": 30.07216223877763,
+              "MAPE_ge_1000000": 26.296730920717877
+            }
+          },
+          "late_clip_count": 0,
+          "late_max_physical_fraction": 0.0812915637292541
+        },
+        "R81": {
+          "1439": {
+            "gain_pct": {
+              "MAE": 0.00930367907554519,
+              "RMSE": 0.16150564250895227,
+              "MAPE": -0.4103211358620351,
+              "MAPE_ge_300000": -0.06316748733641298,
+              "MAPE_ge_1000000": -0.17732968955150863
+            },
+            "new": {
+              "MAE": 434936.12197391386,
+              "RMSE": 954705.0586982672,
+              "MAPE": 32.49577850519103,
+              "MAPE_ge_300000": 29.794246323317218,
+              "MAPE_ge_1000000": 27.089967501568278
+            }
+          },
+          "pooled": {
+            "gain_pct": {
+              "MAE": 0.3782603237181492,
+              "RMSE": 0.2536786852241346,
+              "MAPE": 0.10919228583108342,
+              "MAPE_ge_300000": 0.4143102046506919,
+              "MAPE_ge_1000000": 0.2442998879674474
+            },
+            "new": {
+              "MAE": 415390.2457425927,
+              "RMSE": 842719.5546497358,
+              "MAPE": 32.66953699840728,
+              "MAPE_ge_300000": 29.69596080722689,
+              "MAPE_ge_1000000": 26.251141114311793
+            }
+          },
+          "late_clip_count": 0,
+          "late_max_physical_fraction": 0.08708829763068925
+        }
+      },
+      "max_abs_metric_error": 1.1641532182693481e-10,
+      "max_abs_gain_pp_error": 1.1102230246251565e-14,
+      "group_diagnostic_gain_pct": {
+        "861": {
+          "0": [
+            0.4199864497255512,
+            0.48218616296660244,
+            0.03618767468978046,
+            0.010105166598817217,
+            0.6445124548893011
+          ],
+          "1": [
+            0.20410178768890397,
+            0.27919259839670474,
+            1.0001553241156813e-05,
+            0.01820839288835252,
+            1.0001850747620722e-05
+          ],
+          "2": [
+            0.7574385920714688,
+            0.25549725033712223,
+            0.9571499381323179,
+            1.270799140413803,
+            0.9170274938881007
+          ]
+        },
+        "1150": {
+          "0": [
+            0.4237785965134133,
+            0.28284778417021483,
+            0.05379729961909607,
+            0.7402234379652706,
+            0.12825020204720872
+          ],
+          "1": [
+            0.4078243883735899,
+            0.28134902968913744,
+            0.11468158127619921,
+            0.037662895699763776,
+            0.13927289375994523
+          ],
+          "2": [
+            0.9810727149205278,
+            0.4159475613525254,
+            1.108166539111921,
+            1.8519282172620888,
+            0.600112721050372
+          ]
+        },
+        "1439": {
+          "0": [
+            -0.06948903468746437,
+            0.28894077975814003,
+            -0.64162933094849,
+            -0.41970430458271313,
+            0.03883480711109888
+          ],
+          "1": [
+            0.07608239879337564,
+            0.2522287231538578,
+            -0.8430360849052132,
+            -0.3403802010243151,
+            -0.05144447533576013
+          ],
+          "2": [
+            -0.03757112355171621,
+            -0.1225659401973056,
+            0.46500776065959704,
+            0.5393656023901183,
+            -0.45179586795005555
+          ]
+        }
+      },
+      "group_diagnostic_max_error": 2.220446049250313e-14,
+      "performance_gate_pass": false,
+      "accepted_upgrade": false,
+      "official_submission": false
+    },
+    "replay_scope": "Stored calibrators checked by KKT/objective/forward reconstruction, not fitting; native rollout checked from saved traces and exact frozen source, no encoder rerun.",
+    "terminal": {
+      "FIT_protected_eligible": true,
+      "late_protected_evaluated": true,
+      "matched_late_not_evaluated": true,
+      "performance_gate_pass": false,
+      "accepted_upgrade": false,
+      "official_submission": false
+    },
+    "runtime": "py -3.13 -X utf8; CPU NumPy; sys.dont_write_bytecode=True"
+  }
+}

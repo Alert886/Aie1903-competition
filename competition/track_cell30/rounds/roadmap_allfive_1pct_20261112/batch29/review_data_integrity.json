@@ -1,0 +1,214 @@
+{
+  "role": "data_integrity",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "review_finalized": true,
+  "blockers": [
+    {
+      "scope": "performance",
+      "detail": "absolute actual minimum FIT gain=0%, relative=0.008683602249237588%, both below0.1% pilot. No eligible1439 representation."
+    }
+  ],
+  "findings": [
+    {
+      "id": "D01",
+      "severity": "info",
+      "title": "真实past OOF误差流与latest-source去重精确",
+      "detail": "861/1150输入依次为原index336..860/336..1149共525/814个连续5分钟点，各Cell真值逐位等于许可weekday相应行。source/lead索引与既有visible_rows最近forecast优先规则逐位一致（861来源336/625，1150新增861），无重复目标或当前origin标签。独立重算(y-p)/1e6及asinh(((y-p)/p)/.15)与保存history逐位相同；current reference为冻结source p精确一致。输入/输出/plan/worker SHA和已验证冻结核心/七runtime来源相符。这里是相对于冻结forecast的past error流，祖先parent数据/Sunday继承仍明确，不扩称整个模型链无泄漏。"
+    },
+    {
+      "id": "D02",
+      "severity": "info",
+      "title": "三stage raw递推在误差表示空间一致",
+      "detail": "每path3个base30×128×16和H30×1280均finite。静态源码仅将该表示的native raw预测mean拼回context，未把逆变换traffic、quantiles、真实未来值或学习输出拼入。独立按保存raw mean重建context，长度分别525/653/781和814/942/1070，各stage最后512点sigma精确一致。3个raw base拼接取289后，mean/15Q与保存输出逐位相同。未调用GPU/重新编码；trace验证限定于保存的递推产物和固定源码。无backbone/head训练准确。"
+    },
+    {
+      "id": "D03",
+      "severity": "info",
+      "title": "逆变换量纲与五物理决策正确",
+      "detail": "absolute support=max(p+1e6*q,0)，relative support=max(p*(1+.15*sinh(q)),0)，与输入表示严格反向且符号一致；先将rawQ转float64排序，单调逆变换/零下界保持支持排序。relative最大absrawQ为40.84/64.06<600，所有映射support finite/nonnegative。native raw mean只用于递推，RMSE动作是midpoint probability mass对物理support的积分mean，未错误将native mean直接inverse或将15点等权。其余为.5分位与mass/max(support,1)的正支持/300k/1m mask weighted median，空mask回退center；这些是预测支持代理mask，真实评分mask仍用truth。"
+    },
+    {
+      "id": "D04",
+      "severity": "info",
+      "title": "zero-error身份和保存head精确",
+      "detail": "15点概率质量sum1；以全零误差Q测试两表示，全部五动作都回到source，最大误差861为9.313e-10、1150为1.397e-9，匹配记录且低于1e-8。实际映射动作与实现逐位一致，action-p再按source±15%cap重建四个289×30×5 head均与fit_heads逐位相同。支持裁零数量、宽尾动作及大幅sourcecap均是声明路径的实际结果，未通过改变质量/阈值/单位隐藏。"
+    },
+    {
+      "id": "D05",
+      "severity": "info",
+      "title": "实际微小收益与拒绝准确",
+      "detail": "signed split、weights和box/sum限制核对通过，未重新求解。absolute权重全0，预测与source逐位相同，真实gain全0；relative独立五项评分minFIT=.00868360224924%，gain最大误差4.45e-14pp。两表示不达.1%门槛，chosen=null/eligible=false/late=false/accepted=false/official=false及无1439/results/predictions一致。不得把局部partial gains计为已接受升级或官网五项1%完成。"
+    }
+  ],
+  "next_directions": [
+    "关闭固定absolute/relative error-stream配方，保留partial result，不据FIT改表示尺度、尾部mass、decoder或cap。",
+    "当前history/trace/逆变换/评分证据充分，无需重复GPU或旧bank审查；不进入1439/CSV/官网。",
+    "原生预测支持并未实证校准；四path与两开发日期不形成新增独立周验证。"
+  ],
+  "evidence": {
+    "scope": "只新增29 past error历史构造、source/lead对齐、已存三stage trace、物理inverse/discrete Bayes动作/zero-error身份、sourcecap及真实FIT分数拒绝；复用旧forecast/visible/scoring证据，无训练或GPU重跑，无Sunday/原始全周CSV、无其他审查员结果访问。",
+    "files": [
+      "batch29/PREDECLARED.json",
+      "batch29/prepare.py",
+      "batch29/run_remote.py",
+      "batch29/evaluate.py",
+      "batch29/inputs/{861,1150}.npz/json",
+      "batch29/trained/{861,1150}.npz/json",
+      "batch29/trained/{861,1150}_trace.npz",
+      "batch29/trained/environment.json",
+      "batch29/frozen_core.py",
+      "batch29/selection.json",
+      "batch29/fit_heads.npz",
+      "batch29/TERMINAL.json",
+      "冻结Substantial parent/past forecasts与许可weekday_train"
+    ],
+    "independent_data_trace_inverse_and_scores": {
+      "frozen_core_and_runtime_identities_match": true,
+      "records": {
+        "861": {
+          "OOF_error_histories_exact": true,
+          "context_time_rows": 525,
+          "context_first": 336,
+          "context_last": 860,
+          "latest_source_origins": [
+            336,
+            625
+          ],
+          "source_and_lead_mapping_exact": true,
+          "current_reference_exact": true,
+          "arms": {
+            "absolute": {
+              "all_three_raw_stages_exact_to_saved289": true,
+              "recursive_context_rows": [
+                525,
+                653,
+                781
+              ],
+              "native_mean_only_context_append": true,
+              "every_stage_sigma_exact": true,
+              "raw_quantile_max_abs": 235.68931579589844,
+              "mapped_support_finite_sorted_nonnegative": true,
+              "zero_support_points": 15048,
+              "mass_sum": 1,
+              "zero_error_max_error": 9.313225746154785e-10,
+              "decoded_actions_and_saved_cap_heads_exact": true,
+              "source_cap_count": 24966,
+              "actual_gain_pct": {
+                "MAE": 0,
+                "RMSE": 0,
+                "MAPE": 0,
+                "MAPE_ge_300000": 0,
+                "MAPE_ge_1000000": 0
+              }
+            },
+            "relative": {
+              "all_three_raw_stages_exact_to_saved289": true,
+              "recursive_context_rows": [
+                525,
+                653,
+                781
+              ],
+              "native_mean_only_context_append": true,
+              "every_stage_sigma_exact": true,
+              "raw_quantile_max_abs": 40.83840560913086,
+              "mapped_support_finite_sorted_nonnegative": true,
+              "zero_support_points": 2426,
+              "mass_sum": 1,
+              "zero_error_max_error": 9.313225746154785e-10,
+              "decoded_actions_and_saved_cap_heads_exact": true,
+              "source_cap_count": 16181,
+              "actual_gain_pct": {
+                "MAE": 0.008683602249259792,
+                "RMSE": 0.028959277545514972,
+                "MAPE": 0.008683602249259792,
+                "MAPE_ge_300000": 0.008683602249293099,
+                "MAPE_ge_1000000": 0.008683602249270894
+              }
+            }
+          }
+        },
+        "1150": {
+          "OOF_error_histories_exact": true,
+          "context_time_rows": 814,
+          "context_first": 336,
+          "context_last": 1149,
+          "latest_source_origins": [
+            336,
+            625,
+            861
+          ],
+          "source_and_lead_mapping_exact": true,
+          "current_reference_exact": true,
+          "arms": {
+            "absolute": {
+              "all_three_raw_stages_exact_to_saved289": true,
+              "recursive_context_rows": [
+                814,
+                942,
+                1070
+              ],
+              "native_mean_only_context_append": true,
+              "every_stage_sigma_exact": true,
+              "raw_quantile_max_abs": 424.4335021972656,
+              "mapped_support_finite_sorted_nonnegative": true,
+              "zero_support_points": 13413,
+              "mass_sum": 1,
+              "zero_error_max_error": 1.3969838619232178e-09,
+              "decoded_actions_and_saved_cap_heads_exact": true,
+              "source_cap_count": 27057,
+              "actual_gain_pct": {
+                "MAE": 0,
+                "RMSE": 0,
+                "MAPE": 0,
+                "MAPE_ge_300000": 0,
+                "MAPE_ge_1000000": 0
+              }
+            },
+            "relative": {
+              "all_three_raw_stages_exact_to_saved289": true,
+              "recursive_context_rows": [
+                814,
+                942,
+                1070
+              ],
+              "native_mean_only_context_append": true,
+              "every_stage_sigma_exact": true,
+              "raw_quantile_max_abs": 64.05683898925781,
+              "mapped_support_finite_sorted_nonnegative": true,
+              "zero_support_points": 2438,
+              "mass_sum": 1,
+              "zero_error_max_error": 1.3969838619232178e-09,
+              "decoded_actions_and_saved_cap_heads_exact": true,
+              "source_cap_count": 15281,
+              "actual_gain_pct": {
+                "MAE": 0.07218303080713806,
+                "RMSE": 0.04571402523776413,
+                "MAPE": 0.008683602249237588,
+                "MAPE_ge_300000": 0.05153460331367432,
+                "MAPE_ge_1000000": 0.10005796010718049
+              }
+            }
+          }
+        }
+      },
+      "max_abs_gain_pp_error": 4.440892098500626e-14,
+      "actual_minFIT_gain_pct": {
+        "absolute": 0,
+        "relative": 0.008683602249237588
+      },
+      "late_built": false
+    },
+    "precision_and_replay_scope": "Raw stage outputs to saved289/decoded capped heads exact. No backbone re-encoding. Score agreement within4.45e-14pp; zero-error decoder identity tolerance<1e-8.",
+    "terminal": {
+      "new_backbone_training": false,
+      "new_small_head_training": false,
+      "chosen_before1439": null,
+      "eligible_before1439": false,
+      "late1439_built_or_scored": false,
+      "accepted_upgrade": false,
+      "official_submission": false
+    },
+    "runtime": "py -3.13 -X utf8; NumPy CPU; sys.dont_write_bytecode=True"
+  }
+}

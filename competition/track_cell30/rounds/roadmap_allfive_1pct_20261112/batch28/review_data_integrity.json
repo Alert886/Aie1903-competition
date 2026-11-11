@@ -1,0 +1,462 @@
+{
+  "role": "data_integrity",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "review_finalized": true,
+  "blockers": [
+    {
+      "scope": "performance",
+      "detail": "matched and latent signed5 FIT both have all-zero split/signed weights, actual five-risk gains0% at both FIT windows, below0.1%; latent increment0pp below0.01pp. No1439 recipe qualifies."
+    }
+  ],
+  "findings": [
+    {
+      "id": "D01",
+      "severity": "info",
+      "title": "四个新H编码输入纯past且来源一致",
+      "detail": "336/625/861/1150 packet分别仅46/335/571/860个weekday观测，history/timestamps与许可weekday前缀逐位相同，最大原观测index为origin-1；输入/输出/plan/worker SHA通过。每个保存H=30×1280 finite，prefix sigma由最后最多512个真实观测精确重建，336未伪造延长历史，runtime内部padding是固定模型机制。861/1150 H还与既有control_h_0逐位相同。冻结核心、checkpoint及七runtime source身份与已验证23一致；新native forecast只为捕获H而运行，值不进入新残差训练目标，GPU终态history encodings only准确。"
+    },
+    {
+      "id": "D02",
+      "severity": "info",
+      "title": "weighted PCA只用训练source H，未混入query",
+      "detail": "861 PCA只含336/625共60个Cell-context，权重每Cell分别289/236再总归一化；1150只含336/625/861共90个，新增289，query自身未出现在保存training_source_origins。独立重算visible row计数、training_context_weights、weighted center和std floor.1均逐位一致。未重做SVD拟合，只验保存4方向正交、最大abs loading正号、特征方程及小Gram top4 eigenvalues，最大正交误差1.56e-15、方程误差1.51e-13、特征值相对差3.04e-15。白化训练score mean/cov与0/I误差<2.78e-15，query只按该固定变换投影和clip。PCA不使用标签值或queryH估计参数。"
+    },
+    {
+      "id": "D03",
+      "severity": "info",
+      "title": "native32+4特征及20保存树重建准确",
+      "detail": "native32在两arm完全保留，matched附四零、latent将每source/Cell的4个固定历史score广播到各horizon，再按相同visible rows构造36维训练数据；训练15750/24420点、maxlabel860/1149，target=(y-p)/1e6、mask/权重和prefix cap=.15与07相同。20模型均实际36特征/60树，读取文本参数核lr.04/leaves7/depth3/minleaf256/L2=20/seed1903/4threads/deterministic，MAE/MAPE/M3/M1为L1、RMSE为regression。每模型首树样本数与对应真实支持mask计数一致。只加载已存模型推理，四个head bank与保存NPZ逐位一致。"
+    },
+    {
+      "id": "D04",
+      "severity": "info",
+      "title": "matched逐位等于07，latent信息实际影响teacher",
+      "detail": "两个matched bank与旧07 fit_heads逐位相同，matched全部树未用新增四零坐标；latent各role实际使用62..151次PCA维度split，861/1150与matched分别32134/32767个head条目不同。因而新路径不是空特征或错误control指纹。组件query预测乘1e6后裁±15%Substantial重建准确，raw native Cisco forecast不作残差target。四编码与两FIT窗不增加独立日期；新增树训练确为20模型，GPU未做NN/骨干训练。"
+    },
+    {
+      "id": "D05",
+      "severity": "info",
+      "title": "实际零收益及拒绝终态一致",
+      "detail": "两臂split/signed权重均全0，实际合成预测与Substantial parent逐位一致。独立用raw流量MAE/RMSE、percent MAPE和truth>=300000/1000000 masks评分，真实所有gain0，报告-2.22e-14%等仅浮点噪声，gain最大复核差3.33e-14pp。latent_increment0、eligible=false、late=false、accepted=false、official=false及无1439/results/predictions相符。零组合终态不构成历史latent没有信息或全局无可行模型的证明。"
+    }
+  ],
+  "next_directions": [
+    "关闭固定4PCA+36tree配方，保持0晋级、无1439/CSV/官网；不据FIT改PCA维数、树超参或重训。",
+    "保留matched bitwise控制与latent实际改变teacher但被固定风险组合拒绝的区别，不把零最终权重误称零信息输入。",
+    "有效输入/PCA谱/保存树/实际评分证据已充分，无需重复GPU编码、PCA拟合或旧bank审计。"
+  ],
+  "evidence": {
+    "scope": "仅新增28 history packets/H身份、train-only weighted PCA参数谱检验、36维数据和20保存树CPU推理/07控制/真实零分数；旧数据映射/评分定义复用。无训练/新SVD拟合/GPU调用、无Sunday/原始全周CSV、无其他审查员输出访问。",
+    "files": [
+      "batch28/PREDECLARED.json",
+      "batch28/prepare.py",
+      "batch28/run_remote.py",
+      "batch28/evaluate.py",
+      "batch28/inputs/{336,625,861,1150}.npz/json",
+      "batch28/trained/{336,625,861,1150}_latent.npz/json",
+      "batch28/trained/environment.json",
+      "batch28/TERMINAL.json",
+      "batch28/local_models/{861,1150}_projection.npz",
+      "batch28/local_models/{matched,latent}/{861,1150}/{mae,rmse,mape,m3,m1}.txt",
+      "batch28/fit_heads.npz",
+      "batch28/selection.json",
+      "既有07 head/24 controlH与冻结parent/native32来源，许可weekday_train"
+    ],
+    "independent_H_PCA_feature_tree_and_score_checks": {
+      "four_history_encodings": {
+        "336": {
+          "packet_rows": 46,
+          "packet_history_timestamps_exact": true,
+          "hidden_shape": [
+            30,
+            1280
+          ],
+          "prefix_sigma_exact": true,
+          "hidden_matches_existing_control": null
+        },
+        "625": {
+          "packet_rows": 335,
+          "packet_history_timestamps_exact": true,
+          "hidden_shape": [
+            30,
+            1280
+          ],
+          "prefix_sigma_exact": true,
+          "hidden_matches_existing_control": null
+        },
+        "861": {
+          "packet_rows": 571,
+          "packet_history_timestamps_exact": true,
+          "hidden_shape": [
+            30,
+            1280
+          ],
+          "prefix_sigma_exact": true,
+          "hidden_matches_existing_control": true
+        },
+        "1150": {
+          "packet_rows": 860,
+          "packet_history_timestamps_exact": true,
+          "hidden_shape": [
+            30,
+            1280
+          ],
+          "prefix_sigma_exact": true,
+          "hidden_matches_existing_control": true
+        }
+      },
+      "PCA_and_tree_replay": {
+        "861": {
+          "PCA_training_sources": [
+            336,
+            625
+          ],
+          "unique_target_times": 525,
+          "max_training_label": 860,
+          "fit_hidden_rows": 60,
+          "query_in_PCA_fit": false,
+          "training_weight_sum": 1,
+          "center_spread_exact": true,
+          "components_orthogonality_error": 1.5543122344752192e-15,
+          "eigen_equation_max_abs_error": 1.509903313490213e-13,
+          "top4_eigenvalue_max_relative_error": 2.087577913305737e-15,
+          "whitened_training_mean_error": 9.71445146547012e-17,
+          "whitened_training_covariance_error": 1.7763568394002505e-15,
+          "cap": 0.15,
+          "arm_replay": {
+            "matched": {
+              "saved_heads_exact": true,
+              "same_07_bitwise": true,
+              "models": [
+                {
+                  "risk": "mae",
+                  "feature_count": 36,
+                  "trees": 60,
+                  "first_tree_training_count": 15750,
+                  "latent_split_count": 0
+                },
+                {
+                  "risk": "rmse",
+                  "feature_count": 36,
+                  "trees": 60,
+                  "first_tree_training_count": 15750,
+                  "latent_split_count": 0
+                },
+                {
+                  "risk": "mape",
+                  "feature_count": 36,
+                  "trees": 60,
+                  "first_tree_training_count": 15750,
+                  "latent_split_count": 0
+                },
+                {
+                  "risk": "m3",
+                  "feature_count": 36,
+                  "trees": 60,
+                  "first_tree_training_count": 13685,
+                  "latent_split_count": 0
+                },
+                {
+                  "risk": "m1",
+                  "feature_count": 36,
+                  "trees": 60,
+                  "first_tree_training_count": 8948,
+                  "latent_split_count": 0
+                }
+              ],
+              "actual_FIT_gains_pct": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "latent": {
+              "saved_heads_exact": true,
+              "same_07_bitwise": false,
+              "models": [
+                {
+                  "risk": "mae",
+                  "feature_count": 36,
+                  "trees": 60,
+                  "first_tree_training_count": 15750,
+                  "latent_split_count": 133
+                },
+                {
+                  "risk": "rmse",
+                  "feature_count": 36,
+                  "trees": 60,
+                  "first_tree_training_count": 15750,
+                  "latent_split_count": 117
+                },
+                {
+                  "risk": "mape",
+                  "feature_count": 36,
+                  "trees": 60,
+                  "first_tree_training_count": 15750,
+                  "latent_split_count": 121
+                },
+                {
+                  "risk": "m3",
+                  "feature_count": 36,
+                  "trees": 60,
+                  "first_tree_training_count": 13685,
+                  "latent_split_count": 105
+                },
+                {
+                  "risk": "m1",
+                  "feature_count": 36,
+                  "trees": 60,
+                  "first_tree_training_count": 8948,
+                  "latent_split_count": 73
+                }
+              ],
+              "actual_FIT_gains_pct": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "latent_head_nonzero_difference_vs_matched": 32134,
+          "query_PCA_score_min": -1.3010380268096924,
+          "query_PCA_score_max": 0.9144823551177979
+        },
+        "1150": {
+          "PCA_training_sources": [
+            336,
+            625,
+            861
+          ],
+          "unique_target_times": 814,
+          "max_training_label": 1149,
+          "fit_hidden_rows": 90,
+          "query_in_PCA_fit": false,
+          "training_weight_sum": 1,
+          "center_spread_exact": true,
+          "components_orthogonality_error": 1.1102230246251565e-15,
+          "eigen_equation_max_abs_error": 7.460698725481052e-14,
+          "top4_eigenvalue_max_relative_error": 3.0355584736534115e-15,
+          "whitened_training_mean_error": 7.632783294297951e-17,
+          "whitened_training_covariance_error": 2.7755575615628914e-15,
+          "cap": 0.15,
+          "arm_replay": {
+            "matched": {
+              "saved_heads_exact": true,
+              "same_07_bitwise": true,
+              "models": [
+                {
+                  "risk": "mae",
+                  "feature_count": 36,
+                  "trees": 60,
+                  "first_tree_training_count": 24420,
+                  "latent_split_count": 0
+                },
+                {
+                  "risk": "rmse",
+                  "feature_count": 36,
+                  "trees": 60,
+                  "first_tree_training_count": 24420,
+                  "latent_split_count": 0
+                },
+                {
+                  "risk": "mape",
+                  "feature_count": 36,
+                  "trees": 60,
+                  "first_tree_training_count": 24420,
+                  "latent_split_count": 0
+                },
+                {
+                  "risk": "m3",
+                  "feature_count": 36,
+                  "trees": 60,
+                  "first_tree_training_count": 21136,
+                  "latent_split_count": 0
+                },
+                {
+                  "risk": "m1",
+                  "feature_count": 36,
+                  "trees": 60,
+                  "first_tree_training_count": 13716,
+                  "latent_split_count": 0
+                }
+              ],
+              "actual_FIT_gains_pct": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "latent": {
+              "saved_heads_exact": true,
+              "same_07_bitwise": false,
+              "models": [
+                {
+                  "risk": "mae",
+                  "feature_count": 36,
+                  "trees": 60,
+                  "first_tree_training_count": 24420,
+                  "latent_split_count": 151
+                },
+                {
+                  "risk": "rmse",
+                  "feature_count": 36,
+                  "trees": 60,
+                  "first_tree_training_count": 24420,
+                  "latent_split_count": 118
+                },
+                {
+                  "risk": "mape",
+                  "feature_count": 36,
+                  "trees": 60,
+                  "first_tree_training_count": 24420,
+                  "latent_split_count": 128
+                },
+                {
+                  "risk": "m3",
+                  "feature_count": 36,
+                  "trees": 60,
+                  "first_tree_training_count": 21136,
+                  "latent_split_count": 98
+                },
+                {
+                  "risk": "m1",
+                  "feature_count": 36,
+                  "trees": 60,
+                  "first_tree_training_count": 13716,
+                  "latent_split_count": 62
+                }
+              ],
+              "actual_FIT_gains_pct": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "latent_head_nonzero_difference_vs_matched": 32767,
+          "query_PCA_score_min": -1.9564298391342163,
+          "query_PCA_score_max": 1.6020394563674927
+        }
+      },
+      "max_abs_gain_pp_error": 3.3306690738754696e-14,
+      "both_actual_minFIT_gain_pct": 0,
+      "latent_increment_pp": 0,
+      "late_built": false
+    },
+    "actual_saved_tree_parameters_and_runtime_identity": {
+      "twenty_saved_tree_parameter_sets_match_registered_recipe": true,
+      "parameters": {
+        "learning_rate": ".04",
+        "num_leaves": "7",
+        "max_depth": "3",
+        "min_data_in_leaf": "256",
+        "lambda_l2": "20",
+        "seed": "1903",
+        "num_threads": "4"
+      },
+      "objectives": [
+        {
+          "file": "local_models\\matched\\1150\\m1.txt",
+          "objective": "regression_l1"
+        },
+        {
+          "file": "local_models\\matched\\1150\\m3.txt",
+          "objective": "regression_l1"
+        },
+        {
+          "file": "local_models\\matched\\1150\\mae.txt",
+          "objective": "regression_l1"
+        },
+        {
+          "file": "local_models\\matched\\1150\\mape.txt",
+          "objective": "regression_l1"
+        },
+        {
+          "file": "local_models\\matched\\1150\\rmse.txt",
+          "objective": "regression"
+        },
+        {
+          "file": "local_models\\matched\\861\\m1.txt",
+          "objective": "regression_l1"
+        },
+        {
+          "file": "local_models\\matched\\861\\m3.txt",
+          "objective": "regression_l1"
+        },
+        {
+          "file": "local_models\\matched\\861\\mae.txt",
+          "objective": "regression_l1"
+        },
+        {
+          "file": "local_models\\matched\\861\\mape.txt",
+          "objective": "regression_l1"
+        },
+        {
+          "file": "local_models\\matched\\861\\rmse.txt",
+          "objective": "regression"
+        },
+        {
+          "file": "local_models\\latent\\1150\\m1.txt",
+          "objective": "regression_l1"
+        },
+        {
+          "file": "local_models\\latent\\1150\\m3.txt",
+          "objective": "regression_l1"
+        },
+        {
+          "file": "local_models\\latent\\1150\\mae.txt",
+          "objective": "regression_l1"
+        },
+        {
+          "file": "local_models\\latent\\1150\\mape.txt",
+          "objective": "regression_l1"
+        },
+        {
+          "file": "local_models\\latent\\1150\\rmse.txt",
+          "objective": "regression"
+        },
+        {
+          "file": "local_models\\latent\\861\\m1.txt",
+          "objective": "regression_l1"
+        },
+        {
+          "file": "local_models\\latent\\861\\m3.txt",
+          "objective": "regression_l1"
+        },
+        {
+          "file": "local_models\\latent\\861\\mae.txt",
+          "objective": "regression_l1"
+        },
+        {
+          "file": "local_models\\latent\\861\\mape.txt",
+          "objective": "regression_l1"
+        },
+        {
+          "file": "local_models\\latent\\861\\rmse.txt",
+          "objective": "regression"
+        }
+      ],
+      "checkpoint_runtime_source_identity_matches_audited23": true
+    },
+    "PCA_verification_method": "Weighted center/spread and transformed feature reconstruction, orthogonality/eigenpair/top4 sample-Gram eigenvalue/whitened-covariance checks only; no replacement PCA components or model fitting.",
+    "terminal": {
+      "history_encodings_only": true,
+      "new_GPU_backbone_or_NN_training": false,
+      "new_LGB_models": 20,
+      "eligible_before1439": false,
+      "late1439_built_or_scored": false,
+      "accepted_upgrade": false,
+      "official_submission": false
+    },
+    "runtime": "py -3.13 -X utf8; CPU NumPy/installed LightGBM saved-model inference; sys.dont_write_bytecode=True"
+  }
+}

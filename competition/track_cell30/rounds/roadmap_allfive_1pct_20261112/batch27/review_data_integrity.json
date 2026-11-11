@@ -1,0 +1,161 @@
+{
+  "role": "data_integrity",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "review_finalized": true,
+  "blockers": [
+    {
+      "scope": "performance",
+      "detail": "nonlinear minFIT=0.02770042480794155% <0.1%; vs frozen13 direct0.05231915690124822% gives increment=-0.024618732093306672pp <+0.01pp. No eligible1439 recipe."
+    }
+  ],
+  "findings": [
+    {
+      "id": "D01",
+      "severity": "info",
+      "title": "预测分bin、真实风险权重和identity罚项一致",
+      "detail": "同既有visible_rows，861/1150仅525/814个去重past目标时刻，maxlabel860/1149。每Cell稳定排序past source p并分16个相邻等计数bin，x=该bin median p且16x严格递增；query只按source p插值，不按当前真值routing。actual训练权重为1/1/1/y/true300k/y/true1m/y，正权归一化总质量N；每个bin额外放全部训练p值，各质量.25，总罚质量.25N=131.25/203.5，与meta精确匹配。这是明确identity正则，不是额外观测标签或更多日期。"
+    },
+    {
+      "id": "D02",
+      "severity": "info",
+      "title": "保存PAVA参数满足实际bin目标的最优条件",
+      "detail": "不重跑PAVA或模型优化，只以保存16个knot_y核实际数据和罚项。MSE逐块为所有目标/anchor的weighted mean；四absolute风险用lower weighted median，稳定排序/left半质量口径一致。300个保存模型逐块统计最大raw-flow误差9.32e-10。另独立验凸isotonic KKT：MSE累计梯度及LAD子梯度区间可行，含strict knot间零乘子条件，最大归一化违约2.64e-16。独立重算full penalized bin-constant训练objective，最大相对差2.19e-16；该值对应插值/物理cap之前的bin目标，不假称最终插值动作仍优化同一训练目标。已有toy LAD HiGHS12/12和MSE pooled证据复用，未再求解真实数据。"
+    },
+    {
+      "id": "D03",
+      "severity": "info",
+      "title": "插值与物理cap输出精确且各teacher单调",
+      "detail": "按保存x/y做piecewise-linear interp、端点常数外推，再clip到[.85p,1.15p]，所有保存289×30×5 head逐位重建。每个teacher的knot_y非降，插值/端点外推非降；上下界.85p和1.15p也非降，min/max clamp保持单调。300个已有密集正grid检查全通过，861/1150物理cap计数12600/10560。保证是每个teacher action，residual action-p和后续signed blend不由此获得单调保证。"
+    },
+    {
+      "id": "D04",
+      "severity": "low",
+      "title": "最终signed单调表述已按真实范围澄清",
+      "detail": "独立固定densegrid诊断发现861 Cellindex2/4的signed组合有下降，最大grid downstep约137.19/1447.29流量；单个teacher仍单调。CLARIFICATIONS保留原PREDECLARED，明确单调仅teacher-level、最终signed blend不保证，并给出相同Cellindex2的独立具体反例。仅澄清已发生行为，未改预测/权重/门槛或补跑。不得称最终组合是单调映射。"
+    },
+    {
+      "id": "D05",
+      "severity": "info",
+      "title": "FIT实际评分与拒绝状态准确",
+      "detail": "冻结scalar control字典与13 direct完全一致，未重训/refit对照。新增signed split与实际signed weights一致、box/sum约束通过。按真实flow MAE/RMSE、percent MAPE及truth>=300000/1000000 masks独立重算新FIT实际输出，gain最大误差4.45e-14pp。minFIT=.02770042480794%、vs control=-.02461873209331pp均失败；eligible=false、late=false、accepted=false、official=false及无1439/results/predictions一致。"
+    }
+  ],
+  "next_directions": [
+    "关闭固定16knot/.25identity PAVA配方，不根据FIT改bin/罚项/插值或追加25组合。",
+    "保留已澄清的teacher-level单调范围与最终signed反例，不把组件约束扩展为整体保证。",
+    "有效KKT/重建/评分证据已充分，无需重训或重复HiGHS/旧数据审计；无1439/CSV/官网晋级。"
+  ],
+  "evidence": {
+    "scope": "只新增27目标权重/identity penalty/保存knot KKT、插值cap、教师及signed单调口径、新FIT评分/拒绝；既有visible数据和scalar/评分定义证据复用，不模型训练或真实数据优化，不读Sunday/全周CSV或其他审查员输出。",
+    "files": [
+      "batch27/PREDECLARED.json",
+      "batch27/run.py",
+      "batch27/trained/{861,1150}.json",
+      "batch27/fit_heads.npz",
+      "batch27/selection.json",
+      "batch27/preflight.json",
+      "batch27/CLARIFICATIONS.json",
+      "既有13 direct selection、冻结Substantial forecasts与许可weekday_train"
+    ],
+    "independent_parameter_KKT_replay_and_scores": {
+      "records": {
+        "861": {
+          "training_time_rows": 525,
+          "max_label": 860,
+          "models": 150,
+          "knots_per_model": 16,
+          "actual_weight_mass_per_model": 525,
+          "identity_penalty_mass_per_model": 131.25,
+          "saved_knot_axes_exact": true,
+          "max_objective_relative_error": 2.189569944427287e-16,
+          "max_normalized_KKT_violation": 2.633670147562743e-16,
+          "max_pooled_statistic_abs_error": 9.313225746154785e-10,
+          "saved_head_exact": true,
+          "monotone_capped_models": 150,
+          "physical_cap_count": 12600,
+          "signed_combined_nonmonotone_grid_cells": [
+            {
+              "cell": 2,
+              "max_downstep": 137.1900954272278
+            },
+            {
+              "cell": 4,
+              "max_downstep": 1447.2904964801855
+            }
+          ],
+          "independent_FIT_gain_pct": {
+            "MAE": 0.05530952231419528,
+            "RMSE": 0.027700424807974855,
+            "MAPE": 0.02770042480794155,
+            "MAPE_ge_300000": 0.15734892567381698,
+            "MAPE_ge_1000000": 0.02897434576468738
+          }
+        },
+        "1150": {
+          "training_time_rows": 814,
+          "max_label": 1149,
+          "models": 150,
+          "knots_per_model": 16,
+          "actual_weight_mass_per_model": 814,
+          "identity_penalty_mass_per_model": 203.5,
+          "saved_knot_axes_exact": true,
+          "max_objective_relative_error": 1.9757022193504588e-16,
+          "max_normalized_KKT_violation": 1.6349525994202923e-16,
+          "max_pooled_statistic_abs_error": 9.313225746154785e-10,
+          "saved_head_exact": true,
+          "monotone_capped_models": 150,
+          "physical_cap_count": 10560,
+          "signed_combined_nonmonotone_grid_cells": [],
+          "independent_FIT_gain_pct": {
+            "MAE": 0.06952802426013482,
+            "RMSE": 0.08904190407255097,
+            "MAPE": 0.02770042480795265,
+            "MAPE_ge_300000": 0.02770042480794155,
+            "MAPE_ge_1000000": 0.02770042480800816
+          }
+        }
+      },
+      "models_checked": 300,
+      "max_objective_relative_error": 2.189569944427287e-16,
+      "max_normalized_KKT_violation": 2.633670147562743e-16,
+      "max_abs_gain_pp_error": 4.440892098500626e-14,
+      "minimum_FIT_gain_pct": 0.02770042480794155,
+      "increment_vs_scalar_pp": -0.024618732093306672,
+      "late_built": false,
+      "toy_preflight": {
+        "LAD_PAVA_loss": 12,
+        "independent_HiGHS_loss": 12,
+        "MSE_pooled_toy_pass": true
+      }
+    },
+    "clarification": {
+      "original_plan_unchanged": true,
+      "wording_scope": "PREDECLARED new_mechanism says monotonicity constrains final physical action. Exact implementation and fit paragraph constrain each per-risk PAVA teacher after interpolation/cap. Outer frozen06 signed blend is not constrained to be monotone. Do not describe the final combined prediction as a monotone mapping.",
+      "independent_counterexample": {
+        "origin": 861,
+        "cell_index": 2,
+        "p_pair": [
+          116985.8627,
+          117672.2734
+        ],
+        "combined_action_pair": [
+          117792.7183,
+          117560.1471
+        ],
+        "slope_approx": -0.338822
+      },
+      "effect": "Archive the narrower true property and observed limitation. FIT remains below floor and below matchedscalar, fixed recipe stays rejected; no prediction/weight/gate change or rerun.",
+      "accepted_upgrade": false,
+      "official_submission": false
+    },
+    "inference_scope": "Monotone physical per-risk teacher only; signed5 blend not constrained monotone.",
+    "terminal": {
+      "eligible_before1439": false,
+      "late1439_built_or_scored": false,
+      "accepted_upgrade": false,
+      "official_submission": false
+    },
+    "runtime": "py -3.13 -X utf8; NumPy CPU, sys.dont_write_bytecode=True; no training/PAVA/solver rerun"
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "role": "independent_development_leakage_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    "nonlinear minFIT=0.027700424807930446%，小于预登记0.1%。",
+    "相对冻结13direct标量控制0.05231915690124822%的增量=-0.024618732093317774个百分点，未达0.01个百分点；不得进入1439或晋级。"
+  ],
+  "findings": [
+    {
+      "id": "L27-01",
+      "status": "pass",
+      "finding": "新路径沿用既有visible_rows最新起点去重标签选择，861仅用336/625的525个时间点、最大标签860；1150仅用336/625/861的814个时间点、最大标签1149。各teacher先断言source+row<origin。没有当前窗口标签进入校准，两个origin之外没有新数据或晚窗分支执行。"
+    },
+    {
+      "id": "L27-02",
+      "status": "pass",
+      "finding": "训练16个等计数分箱只按source预测p排序；各knot_x为对应p中位数。对两个origin全部30Cell×5risk记录重构，knot_x与预测分箱逐项一致。当前query只按query预测p执行固定knots的np.interp、常数端点外推和[.85p,1.15p]裁剪；300份校准记录生成的保存head逐位重构一致，没有按当前真实y、真值阈值或未来误差路由。"
+    },
+    {
+      "id": "L27-03",
+      "status": "pass",
+      "finding": "1/y及300k/1m真实y掩码只产生过去训练loss权重；权重归一化为真实可见时间行数。每个训练p另加固定0.25 identity锚点，是显式正则项，不是新观测。实际记录将训练质量525/814与identity penalty质量131.25/203.5分开，未增加真实训练行数、独立日期或最大可见标签。"
+    },
+    {
+      "id": "L27-04",
+      "status": "pass",
+      "finding": "用固定保存knot_y而非重新拟合，独立重算真实训练损失加identity penalty，与全部保存penalized objective一致（最大相对误差4.36e-16）。所有knot_y非降，保存函数经插值及物理裁剪后的固定正数网格检查亦非降。该验证只检查已有参数，不重新运行PAVA或训练。"
+    },
+    {
+      "id": "L27-05",
+      "status": "inheritance_retained",
+      "finding": "数据源仍为已审weekday真值及冻结Substantial预测，没有新增Sunday读取；公共模块/评分调用链沿用既有证据。旧父预测的训练、调参和Sunday继承保留，不将新校准解释为全链净化。300个Cell-risk校准记录来自两个旧暴露FIT窗，不是300个独立样本、独立日期或新盲测。"
+    },
+    {
+      "id": "L27-06",
+      "status": "rejected_as_required",
+      "finding": "固定一套16knot、identity penalty0.25 recipe，无参数/分箱搜索或1439选参。冻结scalar control与batch13/direct选择记录完全相同，未重新拟合；两项入口性能门槛均失败。eligible_before1439=false、selection_frozen=true、late1439_built_or_scored=false、accepted_upgrade=false、official_submission=false，未发现1439数值产物或CSV。"
+    }
+  ],
+  "next_directions": [
+    "按PREDECLARED stop关闭本固定单调校准recipe；不按已见FIT成绩扫描bin数、正则强度或插值方案，不建1439或生成提交。"
+  ],
+  "evidence": {
+    "scope": "仅核batch27新增预测域routing、identity正则及实际拒绝，复用旧prefix/父预测/评分边界。未重新拟合PAVA、训练、运行旧raw入口、读取Sunday数值或其他审查员输出；只写本review。",
+    "static_sources": [
+      "PREDECLARED.json：固定16knots、按预测等计数分组、0.25显式identity penalty、真值mask仅训练loss、原双门槛及关闭规则。",
+      "run.py::teachers：visible_rows过去标签选择，argsort(p)分箱、median(p) knots、过去y的risk权重与显式独立identity锚点。",
+      "run.py::teachers：query[:,j]仅进入np.interp和物理裁剪，未查询当前真实y；模型统计和identity质量分别保存。",
+      "run.py::main：只861/1150，固定signed FIT，原13direct控制直接冻结复用，增量与绝对门槛同判，无晚窗调用。"
+    ],
+    "fixed_parameter_checks": {
+      "861": {
+        "source_origins": [
+          336,
+          625
+        ],
+        "actual_visible_time_rows": 525,
+        "maximum_label_original": 860,
+        "calibration_records_checked": 150,
+        "actual_training_weight_sum_per_risk": 525,
+        "identity_penalty_mass_per_risk": 131.25,
+        "max_saved_objective_relative_error": 2.786504559723981e-16,
+        "max_query_head_reconstruction_error": 0.0,
+        "dense_min_output_difference": 0.0
+      },
+      "1150": {
+        "source_origins": [
+          336,
+          625,
+          861
+        ],
+        "actual_visible_time_rows": 814,
+        "maximum_label_original": 1149,
+        "calibration_records_checked": 150,
+        "actual_training_weight_sum_per_risk": 814,
+        "identity_penalty_mass_per_risk": 203.5,
+        "max_saved_objective_relative_error": 4.3581450478733577e-16,
+        "max_query_head_reconstruction_error": 0.0,
+        "dense_min_output_difference": 0.0
+      },
+      "all_predicted_bin_median_knots_exact": true,
+      "all_knots_strictly_increasing_x": true,
+      "all_saved_y_monotone": true,
+      "training_loss_weights_and_identity_mass_separate": true,
+      "all_recorded_objectives_match_fixed_parameters": true,
+      "all_query_outputs_exact_prediction_only_routing": true,
+      "verification_data": "只读必要weekday前860行以重建本批两个origin的有效过去标签，并读取已审冻结预测；未读取原全周CSV或当前1439真值。",
+      "method": "固定参数的目标值与推理重构；未重跑PAVA、signed FIT或原预检LP。",
+      "saved_preflight": {
+        "LAD_PAVA_loss": 12.0,
+        "independent_HiGHS_loss": 12.0,
+        "MSE_pooled_toy_pass": true
+      }
+    },
+    "qualification": {
+      "nonlinear_minFIT_pct": 0.027700424807930446,
+      "frozen_scalar_minFIT_pct": 0.05231915690124822,
+      "increment_pp": -0.024618732093317774,
+      "scalar_control_exact13": true,
+      "training_origins": [
+        861,
+        1150
+      ],
+      "eligible_before1439": false,
+      "selection_frozen": true,
+      "late1439_built_or_scored": false,
+      "accepted_upgrade": false,
+      "official_submission": false,
+      "numeric1439_artifacts_found": false,
+      "CSV_found": false
+    }
+  }
+}
