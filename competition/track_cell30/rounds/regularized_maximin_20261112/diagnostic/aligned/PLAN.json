@@ -1,0 +1,24 @@
+{
+  "attempt": 16,
+  "accepted_improvements_before": 0,
+  "closest_prior": [
+    "F38/Trial13 nativeCisco1.0 long-horizon inference",
+    "F26/Trial14 signedTrial7+Cisco blend",
+    "F28 old outputtime-shift/smoothing experiments"
+  ],
+  "substantive_difference": "Change only long-horizon inference context reconstruction: invoke the same native128step forecast three times,append only its raw mean predictions to the prefix,and rebuild complete60sample coarse means right-aligned to each new fine-context endpoint. Weights,scale rules,quantiles andphysicalclock stayfixed. This is not a posthoc shift of output timestamps or anotherseed/strength sweep.",
+  "evidence_for_retry": "Fixedmodelcard requires right-end aligned coarse/fine contexts. Actualinstalleddecode appends128fine samples but onlyfloor(buffer/60) fullcoarse samples; inferred input endpointlags at stages0/1/2 are0/8/16fine samples (=0/40/80minutes). This identifies a contract/approximation gap to test,not proof of a scoring benefit or assertion that the upstream algorithm is universally wrong.",
+  "model": "ExactlyTrial13 publicCiscoCTSM1.0 checkpoint/version/config,seed42,FP32,mathSDPA,batch8,15Q,agg60,fine512/coarse512. No fine-tuning or extra data. ExistingverifiedPython3.11env andweights only.",
+  "input": "Copy the samepureweekday571/860 prefixes fromTrial13,validate parentinput identities. First30 originalCellorder. Futuretimestamps only; no targetfuturevalues. Late1439input maycopyTrial14child pureprefix1149 onlyafterbothnewFITgatespass.",
+  "rollout": "At eachstage use full observedprefix plus previously generated rawmean128pointblocks; forecast128,save raw15Q/nativeMean,appendmean if anotherstage remains. Recompute allcomplete60samplemeans at rightedge fromthisprefix. Truncateonlylast outputblock to33. Preserve rawmean feedback even ifnegative,matching nativefeedback semantics. No teacherforcing.",
+  "compatibility_check": "Require first128 native rawquantiles andmean to equal Trial13native reference exactly at FITorigins(and fixedTrial14native reference at1439). This is a model-only numerical compatibilitycheck before any metric scoring. Save perstage fine/coarse arrays and observed/generatedcounts; assert each reconstructedcoarse block is60points and endpoints align.",
+  "heads": "SameTrial13 nonnegative sorted15Q support,q50index7,nativemean forRMSE and approximate inverse-flow discreteweighted medians with300k/1m thresholds. Stillconditionalrolloutquantiles,not asserted calibratedjointmarginals.",
+  "blend": "SameTrial14ten globalsharedsigneddirections: fixedTrial7five+correctedCiscofive. L1<=0.5 and18%perdirectionclip yield9%pointwisebound. Sameobjective/utility/regularizers,SLSQP350/1e-11,zero mainstart. No newparameterdimensions.",
+  "matched_control": "Reuse the alreadyfrozen Trial14main signed coefficients as native-Cisco control: exactlysame10Dclass/objective/budget/FITdata,identity verified. Do not refit the identicalcontrol orreuse its rejected1439/legacy scores in selection. Recompute only frozenFITpredictions; oldcontrol FITminimum0.1376320353%.",
+  "fit_gate": "Main eachpooled861/1150metricgain>=0.1%;eachindividualFITwindowregression<=1%;optimizer success; minimummain gain>=nativecontrolminimum+0.01percentagepoint. Do notinherit oldcontrol gain as neweffect.",
+  "postfreeze": "OnlyafterFIT/controlpass prepare/run corrected1439once; verifyteacheridentities before loading1439truth. Each1439and3windowpooledmetricgain>=0.05%;eachfixedlegacyseparatelypoolednonregressing,everylegacy-windowregression<=1%.",
+  "stop_condition": "Stopif numericalcompatibility/model/FIT/control/diagnosticfails. Do notchoosechunkmask,coarsefactor,batch,seed,quantile orreweight basedonscores. No extraexperimentwithinthistrial.",
+  "sunday": "No newSundayobservations/features/labels. Oldincumbent/legacy inheritanceexception unchanged;legacy remains postfreeze stress. Existing1439 isreused diagnostic,not freshblindtest.",
+  "official": "Current user-revised target: same SecondGuarded official CSV, each five metrics >=1% improvement. Three independent reviews per optimization, five genuine accepted improvements then joint audit. Keep partial candidates for research without counting as accepted. No formal CSV/official at failed gate.",
+  "primary_source": "../cisco_forecast_residual_20261111/runtime_source/cisco_tsm_patched_decoder_multi_resolution.py and modelcard at038831104abace772bd50bffe76da0c77c364c51"
+}
