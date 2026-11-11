@@ -1,0 +1,12 @@
+PRIMARY_START 17340 PHYSICAL_POINTS
+PRIMARY_END True MIN_GAIN 0.0029907055619240452 SECONDS 30.126458199993067
+SECONDARY_START
+SECONDARY_END False SECONDS 62.838110899996536
+Traceback (most recent call last):
+  File "Z:\Allen's document\大二\AIE1903\数据竞赛\track_cell30\rounds\pointwise_output_bound_20261112\study.py", line 158, in <module>
+    {"select":select,"evaluate":evaluate}[parser.parse_args().stage]()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "Z:\Allen's document\大二\AIE1903\数据竞赛\track_cell30\rounds\pointwise_output_bound_20261112\study.py", line 141, in evaluate
+    assert np.max(abs(lock["weights"]))<=.5+1e-8
+                  ~~~^^^^^^^^^^^^^^^^^
+TypeError: bad operand type for abs(): 'list'
