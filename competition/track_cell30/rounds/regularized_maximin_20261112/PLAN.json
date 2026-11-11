@@ -1,0 +1,37 @@
+{
+  "attempt": 23,
+  "accepted_improvements_before": 0,
+  "closest_prior": [
+    "Trials20-22 puremaximin thennear-optimal-face secondary regularization",
+    "F26 prior scalarizedmaximin objectives; same25Dphysicalclass"
+  ],
+  "substantive_difference": "Prospective single-stage regularized maximin estimator: minimize -t+.0001||beta||2^2+.000001||beta||1 with exactsame25D predictors/physicalbounds/metricfloors. Move alreadyfixedsecondary penalties into the mainobjective andremove near-optimal-face secondproblem. No tuningpenaltyconstants/solver tolerance/statusgate. Newtrainingcriterion, notretroactivefallbackorapprovalof20-22.",
+  "evidence": "Repeatedpuremaximin conic precisionfailures plushighcancellationL1~3.55 andtwoFITdaysoverfit risk. Positivequadraticpenalty givesstrictconvexityinbeta, discouragescollinear cancellation andselects a more stable coefficientvector inoneproblem; actualgeneralization stillneedsfrozen1439/legacy. No claimnewinformation/backbone.",
+  "data": "ExactfrozenTrial19target29 25columns at861/1150; no newCSV/graphs/backbonecalls/labels/GPU. Control19target29frozen,notrefit; no use20failedbeta forwarmstarts. Two repeatedlyusedFITdays,notindependentvalidation.",
+  "conic_form": "gamma_j=max_k pooled/windowabs_weights[k,j] andpooled/window1/(sqrtN*refRMSE). errorz=gamma*(p-y+D beta),a>=±errorz. Absratio=(abs_weights/gamma)@a; RMSEratio=norm(errorz/(gamma*sqrtN*refRMSE)). Perpointgamma positive andconstantsfromFITlossnormalizers only,neverusedasforecastfeature. Samebeta25/risks/constraints; changedobjectiveexplicitinsingle_problem.",
+  "constraints": "|beta|<=.5,|D beta/p|<=.09,0<=t<=.05; fivepooledrelative risks<=-t and<=frozen19controlfloor; eachFITwindowrisk<=.01. NoL1sumcap. Predictions allcontextsdeterministic9%delta clipping,as20.",
+  "solver": {
+    "cvxpy": "1.9.3",
+    "clarabel": "0.11.1",
+    "settings": {
+      "max_iter": 300,
+      "tol_gap_abs": 1e-09,
+      "tol_gap_rel": 1e-09,
+      "tol_feas": 1e-09,
+      "max_threads": 1
+    },
+    "warm_start": false,
+    "canonicalization": "SCIPY",
+    "verbose": false
+  },
+  "fit_gate": "Singlefixedproblem success (no secondstage inthis newestimator); eachmainpooledgain>=.1%,eachwindowregression<=1%;everymetricnonregressing vsfrozen19controlwithin1e-8pp, minimumgain>=controlminimum+.01pp. These sameoutputmetrics andstrictsolverstatusgatesare notrelaxed. Priortrialsremainfailed.",
+  "freeze_boundary": "Select andFITeval only,identitylocksource/plan/environment/parents. OnceallFITgatespassnewisolatedpostfreezephase withsamebeta,nevereditfailed15/16/19/20parents orpeeklatebeforequalification.",
+  "postfreeze": "Same20recipe25directionsat1439: Trial7five,alignedCiscofive,pooled217riskteacherfive,target29peerChronos/Ciscofiveeach. Newchildprefix864/1149banks/teacher,selection21activationguardbeforelateinputs;verifyinput/source/checkpoint/forecastbefore1439truth. Deterministic9%clipallproxy/legacy/testcontexts,reportclipcounts. Each1439and3pooledmetricgain>=.05%;eachfixedlegacyseparatelypoolednonregressing/windowregression<=1%.1439reuseddiagnosticnotfreshblind.",
+  "sunday": "No newSundayobservations/DEV/reserve/newlabels; inheritedincumbent/legacyexception remains;legacyonlypostfreezestress.",
+  "stop": "Stopanysingle-solve/numerical/identity/FIT/comparisonfailurebeforelate. No alternatepenalties/statuswaiver/secondsolve/fallback. No oldL1witnessforthisclass.",
+  "official": "Latesthumanrevision sameSecondGuardedfile fiveeach>=1%;threeindependentroles eachoptimization;fivegenuineacceptedimprovements thenjointaudit;oneauthorizedofficialattemptafterqualification.",
+  "preflight": "Afterpreregistration/beforefirstsolve, check riskexpressions atbeta0(frozen19control) andzero against independentRisk.evaluate forpooled+two windows,maxerror<=1e-12. Assertallabs/SOCcoefficients<=1+1e-12. No choosingnormalizerfromperformance/sweepingalternative scales.",
+  "diagnostics": "Sameexactgamma coefficient/equivalence preflight andClarabel.info diagnostics as22. Preservefixeddata/modelclass andreportreducedcoefficientnorm ifobserved;notassumeoverfitissolved.",
+  "single_problem": "OneCLARABELcoldsolve, samegamma representation/preflight from22. Objective -minimum_gain+.0001sumSquaresbeta+.000001norm1beta; samephysical9%/coefbox±.5/fivehard19floors/windowregression<=1%/0<=t<=.05. No weightedaverageutilityterm orsecondsolve. Thiscantrade some maximumminimprovement for smallercoefficients; officialfiveeach1% andallofflineacceptancegatesunchanged.",
+  "solver_acceptance": "CVXPYstatusoptimal AND independentbeta/t/metric/physical/windowmaxviolation<=1e-8. SameCLARABEL300/tolerances1e-9/maxthreads1,warm_startFalse. Notacceptoptimal_inaccurate, norescaling/solverfallback/restart afterresults."
+}
