@@ -825,7 +825,7 @@
         "original dataset matching"
       ],
       "status": "部分仅诊断；不能当可部署方法",
-      "result": "旧全网总量诊断曾使用不可部署的真实未来总量，不是候选或MinT实现。数据源搜索不等于已找到可新增日期；复试需先确认真实可见输入与跨层守恒关系。",
+      "result": "旧全网总量诊断曾使用不可部署的真实未来总量，不是候选或MinT实现。数据源搜索不等于已找到可新增日期；复试需先确认真实可见输入与跨层守恒关系。 新增Trial12/F37已实际补测独立Cell30总量预测＋代理GLS及对角控制，两者均零收益；旧oracle未当作可部署输入。",
       "evidence": [
         {
           "path": "competition/foundation_crosssection_20261022/README.md",
@@ -908,6 +908,25 @@
           "path": "competition/forecast/EVOLUTION_REPORT_20260924.md",
           "ref": "48620fb1fb504d2c54f68042f4ad0ff2680068d2",
           "url": "https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/forecast/EVOLUTION_REPORT_20260924.md"
+        }
+      ]
+    },
+    {
+      "id": "F37",
+      "family": "独立总量预测＋代理协方差GLS",
+      "methods": [
+        "Chronos2 exactCell30 sum forecast",
+        "prefix hindcast covariance",
+        "50%diagonal shrinkage GLS",
+        "matched diagonalW control"
+      ],
+      "status": "Trial12已完成；未通过",
+      "result": "补齐F33此前未运行的可部署总量预测。只预测同30Cell数学总和，前缀内hindcast估计31维W，无真实未来总量或Grid守恒假设。主GLS与diag控制各固定一次5系数拟合，FIT五项均0，1439前停止，3角色审查完成。W来自Chronos误差而bottom为probproxy，且后续限幅破坏coherence，不能宣称SecondGuarded精确MinT最优。",
+      "evidence": [
+        {
+          "path": "competition/track_cell30/rounds/aggregate_gls_residual_20261111/README.md",
+          "ref": "cell30-second-guarded-residual-research-20261111",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/cell30-second-guarded-residual-research-20261111/competition/track_cell30/rounds/aggregate_gls_residual_20261111/README.md"
         }
       ]
     }

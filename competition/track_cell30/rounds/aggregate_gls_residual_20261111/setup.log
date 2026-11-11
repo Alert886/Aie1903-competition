@@ -1,0 +1,146 @@
+REUSE_TORCH 2.14.1+cu130 /opt/aie-train/lib/python3.12/site-packages/torch/__init__.py
+Looking in indexes: https://pypi.doubanio.com/simple/
+Collecting chronos-forecasting==2.3.2
+  Downloading chronos_forecasting-2.3.2-py3-none-any.whl (80 kB)
+Collecting transformers==4.57.6
+  Downloading transformers-4.57.6-py3-none-any.whl (12.0 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.0/12.0 MB 60.5 MB/s  0:00:00
+Collecting accelerate<2,>=1.1.0 (from chronos-forecasting==2.3.2)
+  Downloading accelerate-1.15.0-py3-none-any.whl (394 kB)
+Collecting einops<1,>=0.7.0 (from chronos-forecasting==2.3.2)
+  Using cached einops-0.8.2-py3-none-any.whl (65 kB)
+Requirement already satisfied: numpy<3,>=1.21 in /opt/aie-train/lib/python3.12/site-packages (from chronos-forecasting==2.3.2) (2.5.4)
+Requirement already satisfied: pandas<4,>=2.0 in /opt/aie-train/lib/python3.12/site-packages (from chronos-forecasting==2.3.2) (3.1.1)
+Requirement already satisfied: torch<3,>=2.2 in /opt/aie-train/lib/python3.12/site-packages (from chronos-forecasting==2.3.2) (2.14.1+cu130)
+Requirement already satisfied: filelock in /opt/aie-train/lib/python3.12/site-packages (from transformers==4.57.6) (4.2.4)
+Collecting huggingface-hub<1.0,>=0.34.0 (from transformers==4.57.6)
+  Downloading huggingface_hub-0.36.2-py3-none-any.whl (566 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 566.4/566.4 kB 14.0 MB/s  0:00:00
+Collecting packaging>=20.0 (from transformers==4.57.6)
+  Using cached packaging-26.3-py3-none-any.whl (129 kB)
+Collecting pyyaml>=5.1 (from transformers==4.57.6)
+  Using cached pyyaml-6.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (807 kB)
+Collecting regex!=2019.12.17 (from transformers==4.57.6)
+  Downloading regex-2026.11.9-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (808 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 808.8/808.8 kB 31.8 MB/s  0:00:00
+Collecting requests (from transformers==4.57.6)
+  Using cached requests-2.34.2-py3-none-any.whl (73 kB)
+Collecting tokenizers<=0.23.0,>=0.22.0 (from transformers==4.57.6)
+  Downloading tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.3 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.3/3.3 MB 39.4 MB/s  0:00:00
+Collecting safetensors>=0.4.3 (from transformers==4.57.6)
+  Using cached safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (516 kB)
+Collecting tqdm>=4.27 (from transformers==4.57.6)
+  Using cached tqdm-4.70.1-py3-none-any.whl (80 kB)
+Collecting psutil (from accelerate<2,>=1.1.0->chronos-forecasting==2.3.2)
+  Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl (155 kB)
+Requirement already satisfied: fsspec>=2023.5.0 in /opt/aie-train/lib/python3.12/site-packages (from huggingface-hub<1.0,>=0.34.0->transformers==4.57.6) (2026.9.0)
+Collecting hf-xet<2.0.0,>=1.1.3 (from huggingface-hub<1.0,>=0.34.0->transformers==4.57.6)
+  Using cached hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.3 MB)
+Requirement already satisfied: typing-extensions>=3.7.4.3 in /opt/aie-train/lib/python3.12/site-packages (from huggingface-hub<1.0,>=0.34.0->transformers==4.57.6) (4.16.0)
+Requirement already satisfied: python-dateutil>=2.9.0 in /opt/aie-train/lib/python3.12/site-packages (from pandas<4,>=2.0->chronos-forecasting==2.3.2) (4.0.0)
+Requirement already satisfied: setuptools>=77.0.3 in /opt/aie-train/lib/python3.12/site-packages (from torch<3,>=2.2->chronos-forecasting==2.3.2) (78.1.0)
+Requirement already satisfied: sympy>=1.13.3 in /opt/aie-train/lib/python3.12/site-packages (from torch<3,>=2.2->chronos-forecasting==2.3.2) (1.14.0)
+Requirement already satisfied: networkx>=2.5.1 in /opt/aie-train/lib/python3.12/site-packages (from torch<3,>=2.2->chronos-forecasting==2.3.2) (3.7)
+Requirement already satisfied: jinja2 in /opt/aie-train/lib/python3.12/site-packages (from torch<3,>=2.2->chronos-forecasting==2.3.2) (3.1.6)
+Requirement already satisfied: cuda-toolkit==13.0.3 in /opt/aie-train/lib/python3.12/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch<3,>=2.2->chronos-forecasting==2.3.2) (13.0.3.0)
+Requirement already satisfied: cuda-bindings<14,>=13.0.3 in /opt/aie-train/lib/python3.12/site-packages (from torch<3,>=2.2->chronos-forecasting==2.3.2) (13.4.4)
+Requirement already satisfied: nvidia-cudnn-cu13==9.24.0.43 in /opt/aie-train/lib/python3.12/site-packages (from torch<3,>=2.2->chronos-forecasting==2.3.2) (9.24.0.43)
+Requirement already satisfied: nvidia-cusparselt-cu13==0.8.1 in /opt/aie-train/lib/python3.12/site-packages (from torch<3,>=2.2->chronos-forecasting==2.3.2) (0.8.1)
+Requirement already satisfied: nvidia-nccl-cu13==2.30.7 in /opt/aie-train/lib/python3.12/site-packages (from torch<3,>=2.2->chronos-forecasting==2.3.2) (2.30.7)
+Requirement already satisfied: nvidia-nvshmem-cu13==3.4.5 in /opt/aie-train/lib/python3.12/site-packages (from torch<3,>=2.2->chronos-forecasting==2.3.2) (3.4.5)
+Requirement already satisfied: triton~=3.8.0 in /opt/aie-train/lib/python3.12/site-packages (from torch<3,>=2.2->chronos-forecasting==2.3.2) (3.8.0)
+Requirement already satisfied: nvidia-cublas==13.1.1.3.* in /opt/aie-train/lib/python3.12/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch<3,>=2.2->chronos-forecasting==2.3.2) (13.1.1.3)
+Requirement already satisfied: nvidia-cuda-nvrtc==13.0.88.* in /opt/aie-train/lib/python3.12/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch<3,>=2.2->chronos-forecasting==2.3.2) (13.0.88)
+Requirement already satisfied: nvidia-cuda-runtime==13.0.96.* in /opt/aie-train/lib/python3.12/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch<3,>=2.2->chronos-forecasting==2.3.2) (13.0.96)
+Requirement already satisfied: nvidia-cufft==12.0.0.61.* in /opt/aie-train/lib/python3.12/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch<3,>=2.2->chronos-forecasting==2.3.2) (12.0.0.61)
+Requirement already satisfied: nvidia-nvjitlink<14,>=13.0.88 in /opt/aie-train/lib/python3.12/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch<3,>=2.2->chronos-forecasting==2.3.2) (13.4.92)
+Requirement already satisfied: nvidia-cufile==1.15.1.6.* in /opt/aie-train/lib/python3.12/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch<3,>=2.2->chronos-forecasting==2.3.2) (1.15.1.6)
+Requirement already satisfied: nvidia-cuda-cupti==13.0.85.* in /opt/aie-train/lib/python3.12/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch<3,>=2.2->chronos-forecasting==2.3.2) (13.0.85)
+Requirement already satisfied: nvidia-curand==10.4.0.35.* in /opt/aie-train/lib/python3.12/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch<3,>=2.2->chronos-forecasting==2.3.2) (10.4.0.35)
+Requirement already satisfied: nvidia-cusolver==12.0.4.66.* in /opt/aie-train/lib/python3.12/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch<3,>=2.2->chronos-forecasting==2.3.2) (12.0.4.66)
+Requirement already satisfied: nvidia-cusparse==12.6.3.3.* in /opt/aie-train/lib/python3.12/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch<3,>=2.2->chronos-forecasting==2.3.2) (12.6.3.3)
+Requirement already satisfied: nvidia-nvtx==13.0.85.* in /opt/aie-train/lib/python3.12/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch<3,>=2.2->chronos-forecasting==2.3.2) (13.0.85)
+Requirement already satisfied: cuda-pathfinder>=1.4.2 in /opt/aie-train/lib/python3.12/site-packages (from cuda-bindings<14,>=13.0.3->torch<3,>=2.2->chronos-forecasting==2.3.2) (1.8.4)
+Requirement already satisfied: tzdata in /opt/aie-train/lib/python3.12/site-packages (from python-dateutil>=2.9.0->pandas<4,>=2.0->chronos-forecasting==2.3.2) (2026.6)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in /opt/aie-train/lib/python3.12/site-packages (from sympy>=1.13.3->torch<3,>=2.2->chronos-forecasting==2.3.2) (1.3.0)
+Requirement already satisfied: MarkupSafe>=2.0 in /opt/aie-train/lib/python3.12/site-packages (from jinja2->torch<3,>=2.2->chronos-forecasting==2.3.2) (3.0.3)
+Collecting charset_normalizer<4,>=2 (from requests->transformers==4.57.6)
+  Using cached charset_normalizer-3.5.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (257 kB)
+Collecting idna<4,>=2.5 (from requests->transformers==4.57.6)
+  Using cached idna-3.20-py3-none-any.whl (69 kB)
+Collecting urllib3<3,>=1.26 (from requests->transformers==4.57.6)
+  Using cached urllib3-2.8.0-py3-none-any.whl (135 kB)
+Collecting certifi>=2023.5.7 (from requests->transformers==4.57.6)
+  Using cached certifi-2026.10.23-py3-none-any.whl (135 kB)
+Installing collected packages: urllib3, tqdm, safetensors, regex, pyyaml, psutil, packaging, idna, hf-xet, einops, charset_normalizer, certifi, requests, huggingface-hub, tokenizers, transformers, accelerate, chronos-forecasting
+
+Successfully installed accelerate-1.15.0 certifi-2026.10.23 charset_normalizer-3.5.2 chronos-forecasting-2.3.2 einops-0.8.2 hf-xet-1.8.0 huggingface-hub-0.36.2 idna-3.20 packaging-26.3 psutil-7.2.2 pyyaml-6.0.3 regex-2026.11.9 requests-2.34.2 safetensors-0.8.0 tokenizers-0.22.2 tqdm-4.70.1 transformers-4.57.6 urllib3-2.8.0
+IMPORT_OK 4.57.6
+Traceback (most recent call last):
+  File "/root/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 1357, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+  File "/root/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/http/client.py", line 1386, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+  File "/root/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/http/client.py", line 1432, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+  File "/root/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/http/client.py", line 1381, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "/root/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/http/client.py", line 1141, in _send_output
+    self.send(msg)
+  File "/root/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/http/client.py", line 1085, in send
+    self.connect()
+  File "/root/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/http/client.py", line 1520, in connect
+    super().connect()
+  File "/root/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/http/client.py", line 1051, in connect
+    self.sock = self._create_connection(
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/socket.py", line 841, in create_connection
+    for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/socket.py", line 978, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/root/aie1903/aggregate_gls_20261111/bootstrap.py", line 50, in <module>
+    main()
+  File "/root/aie1903/aggregate_gls_20261111/bootstrap.py", line 36, in main
+    with urllib.request.urlopen(f"https://huggingface.co/amazon/chronos-2/resolve/{revision}/{name}", timeout=120) as response, temp.open("wb") as output:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 521, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/root/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 630, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "/root/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 553, in error
+    result = self._call_chain(*args)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/root/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 745, in http_error_302
+    return self.parent.open(new, timeout=req.timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 515, in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 532, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/root/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 1405, in https_open
+    return self.do_open(http.client.HTTPSConnection, req,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 1360, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
