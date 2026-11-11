@@ -1,7 +1,7 @@
 {
   "goal_status": "active",
   "official_five_percent_goal_achieved": false,
-  "attempted_optimizations": 16,
+  "attempted_optimizations": 18,
   "accepted_improvements": 0,
   "three_role_reviews_completed_for_trials": [
     1,
@@ -19,7 +19,9 @@
     13,
     14,
     15,
-    16
+    16,
+    17,
+    18
   ],
   "attempt6_path": "../boosted_residual_20261111",
   "attempt7_path": "../foundation_exact_risk_residual_20261111",
@@ -44,15 +46,17 @@
     "13": "nativepublicCiscoCTSM1.0 haszerofive-metriccommon-improvement direction;FIT0,stoppedbefore1439",
     "14": "signedjointcached10D passesFIT0.137632% vsunsigned0.062545%,but1439MAE/RMSE/MAPE regress0.024928/0.062836/0.098553% andFrozenpooledMAPE/M3 regress0.216598/0.083060%;rejectafterfrozenvalidation",
     "15": "Cross-series foundation-risk calibration weakestFIT0.1369806% vs matched target30control0.1376477%; difference -0.000667pp fails required +0.01pp; stopped before1439, all3 reviews complete.",
-    "16": "Right-aligned Cisco rollout FIT weakest0.145630510% vs frozen native-control0.137632035%; incremental +0.007998475pp below predeclared+0.01pp, stopped before1439. Retain as partial research candidate; all3 reviews complete, protocol passed/performance rejected."
+    "16": "Right-aligned Cisco rollout FIT weakest0.145630510% vs frozen native-control0.137632035%; incremental +0.007998475pp below predeclared+0.01pp, stopped before1439. Retain as partial research candidate; all3 reviews complete, protocol passed/performance rejected.",
+    "17": "AlignedCisco+cross217teachers raisesFITMAE0.217074%/MAPE0.432086% but weakest0.141976%belowmatched/retained16; bothcomparison gates fail, stopbeforelate. All3reviewscomplete; retainpartial.",
+    "18": "Lexicographic maximin hard16floors yieldsFITMAE0.193124%,weakest0.146997%,MAPE0.180450%equal16; minimumincrement0.001366pp<0.01. All3reviewscomplete; retainpartial, stopbeforelate. Fixed15D numerical supportingupper0.147655%<required0.155631% onFITonly; stopweight-onlysweeps."
   },
   "next_work": [
-    "Official target revised to same-file five metrics each1% vsSecondGuarded; 0accepted,0submissions. Keep partial candidates14/15/16 without counting them as accepted.",
-    "Trial16 complete with all3 independent reviews: protocol pass/performance rejected at frozen native matched margin. Keep as partial research, do not open1439 or silently weaken0.01pp gate.",
-    "Consult F01-F38 and actual frozen reports before proposing further work. Cached teacher forecasts may be reused in a prospectively registered changed combination; label as controlled reuse and state nearest prior, concrete difference and stop condition.",
-    "Candidate future controlled combination: use Trial16 aligned native directions with Trial15 frozen cross-series risk heads, compare against matched target30 heads in the same15D class. This exact combination is not yet run; must preregister and require gains beyond both matched control and retained16, not count inherited gains or call anotherbackbone.",
-    "Weekday additions only, legacy remains postfreeze stress, inherited incumbent Sunday exception and reused1439 caveat unchanged.",
-    "Five genuine accepted improvements then joint3reviewer audit. No formal testCSV or official submission until qualifying. TabPFN3.5 institutional-license response remains pending, no download/use; TimeGPT excluded."
+    "Official target remains latestsame-file fiveeach1% vsSecondGuarded; 0accepted/0submissions/noformalCSV. Keep partial14-18 asresearch only.",
+    "Trials17/18 complete all3reviews: protocolpass/performancefail. Do not openlate orrelaxfrozen0.01pp gates. Fixed15D supportingbound below0.155631%FITrequired: stop furthercoefficient/strength/seed rearrangements ofsamebank.",
+    "Next work needs substantive new visible information/directions, not more weighting. Consult38familycatalog andactualclosestsource beforepreregistering. No newbackbone download just to change names.",
+    "Specific untested gap to examine next: F19/R60 peer-graph neural uses raw30Cellprefixes (scripts/round60_gpu_worker.py::run_peer_neural), while Trial15 shared56feature trees condition on ownseries forecasts only. Additional187 unique peers already have frozen Chronos/Cisco native forecasts at288/571/576/860. Test forecast-covariate transfer fromauxiliary peer predictions rather than only rawpooling/neuralpeers: samefixed8prefix-selected peers and constrainedridge recipe vs matched other29targetCellpeers, no exactGridconservation assumed. This is only prospective, no fitting/scoring/newtrial yet; verify oldF19/F30 source first.",
+    "Any peer selection/scaling/mapping must use eachsample originalprefix only, excludeexactduplicates/self, nofuturetruth, record families as forecasting sources not independentseeds or calibrated jointquantiles. Additionalseries are sameweek, notnewdays/weekends.",
+    "No newSundayobservations/DEV/reserve, oldbaseinheritanceexception explicit, legacy postfreeze stress only;1439 remainsreuseddiagnostic. Fivegenuineacceptedimprovements thenjoint3review. TabPFN3.5 institutionallicense unanswered/no use; TimeGPTexcluded."
   ],
   "notify_user_only": "official five-metric target reached, material failure, or required user action",
   "attempt8_path": "../foundation_pooled_residual_20261111",
@@ -111,8 +115,44 @@
       "formal_accepted": false,
       "benefit": "FIT MAE0.186049%,RMSE/M3/M1=0.145631%,MAPE0.180450%; all pooled gains beat native control",
       "limitation": "Incremental minimum margin0.007998475pp<0.01pp; late validation not opened; all3 reviews complete; protocol passed/performance rejected"
+    },
+    {
+      "trial": 17,
+      "path": "../aligned_crossseries_combo_20261112",
+      "retain_for_research": true,
+      "formal_accepted": false,
+      "benefit": "FIT MAE0.217074%/MAPE0.432086%",
+      "limitation": "RMSE andmasked weaker than16,comparison gatesfail; all3reviewscomplete, no late"
+    },
+    {
+      "trial": 18,
+      "path": "../lexicographic_capacity_20261112",
+      "retain_for_research": true,
+      "formal_accepted": false,
+      "benefit": "FIT vs16 MAE/RMSE/masks slightlybetter,MAPEequal; pooledgains[.193123938,.146996777,.180450464,.146996777,.146996777]%",
+      "limitation": "Minimumincrement0.001366pp<0.01,all3reviewscomplete; no1439/legacy orofficial"
     }
   ],
   "attempt16_path": "../cisco_aligned_rollout_20261111",
-  "pending_three_reviews_for_trials": []
+  "pending_three_reviews_for_trials": [],
+  "attempt17_path": "../aligned_crossseries_combo_20261112",
+  "attempt18_path": "../lexicographic_capacity_20261112",
+  "fixed_bank_capacity": {
+    "trial": 18,
+    "class": "Trial17/18 exact15D signed directions,L1<=.5",
+    "window_origins": [
+      861,
+      1150
+    ],
+    "main_numerical_upper_common_gain_pct": 0.14765455099979186,
+    "matched30_numerical_upper_common_gain_pct": 0.14707764040479487,
+    "minimum_required_by_retained_gate_pct": 0.15563051016392992,
+    "weight_only_sweeps_stopped": true,
+    "not_applicable_to": [
+      "official scores",
+      "1439",
+      "other directions or larger model classes"
+    ],
+    "exact_arithmetic_proof": false
+  }
 }

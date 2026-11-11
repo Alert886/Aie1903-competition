@@ -647,10 +647,12 @@
         "minimax",
         "Pareto",
         "ridge",
-        "consensus"
+        "consensus",
+        "lexicographic weakest-first",
+        "convex supporting-bound witness"
       ],
       "status": "已完成；Second Guarded为当前固定底座",
-      "result": "旧R49/R51/R59已有约束融合与容量诊断，Second Guarded是九路和为1有符号融合。仅重配旧专家是已有方向；需明确新误差来源。 Trial14在本家族内复用纯工作日7/Cisco13，检验10列有符号有界残差与同特征非负对照；FIT最弱0.137632%通过但1439三项退、Frozen两项退，拒绝，不计新骨干/有效提升。旧9CSV仿射RMSE上界不直接适用于这些非线性有界方向。",
+      "result": "旧R49/R51/R59已有约束融合与容量诊断，Second Guarded是九路和为1有符号融合。仅重配旧专家是已有方向；需明确新误差来源。 Trial14在本家族内复用纯工作日7/Cisco13，检验10列有符号有界残差与同特征非负对照；FIT最弱0.137632%通过但1439三项退、Frozen两项退，拒绝，不计新骨干/有效提升。旧9CSV仿射RMSE上界不直接适用于这些非线性有界方向。 Trial17对齐十列+跨Cell五列组合仅MAE/MAPE部分收益；Trial18同15D改最弱项优先并硬保留16，FIT最弱0.146997%，增量不足0.01pp。三审均通过协议、拒绝晋级。该固定15D/L1<=0.5在861/1150的数值支持上界0.147655%低于本轮必须0.155631%，停止同银行纯调权；非官网/所有模型上界。部分候选保留。",
       "evidence": [
         {
           "path": "competition/round54_cell30_ultra_high_gate_bayes_20261104/README.md",
@@ -675,6 +677,16 @@
           "path": "competition/track_cell30/rounds/signed_cached_residual_20261111/README.md",
           "ref": "cell30-second-guarded-residual-research-20261111",
           "url": "https://github.com/Alert886/Aie1903-competition/blob/cell30-second-guarded-residual-research-20261111/competition/track_cell30/rounds/signed_cached_residual_20261111/README.md"
+        },
+        {
+          "path": "competition/track_cell30/rounds/aligned_crossseries_combo_20261112/evaluation.json",
+          "ref": "cell30-second-guarded-residual-research-20261111",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/cell30-second-guarded-residual-research-20261111/competition/track_cell30/rounds/aligned_crossseries_combo_20261112/evaluation.json"
+        },
+        {
+          "path": "competition/track_cell30/rounds/lexicographic_capacity_20261112/evaluation.json",
+          "ref": "cell30-second-guarded-residual-research-20261111",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/cell30-second-guarded-residual-research-20261111/competition/track_cell30/rounds/lexicographic_capacity_20261112/evaluation.json"
         }
       ]
     },
