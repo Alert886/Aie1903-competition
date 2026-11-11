@@ -44,7 +44,7 @@ def main():
         j=read(scs);g=[min(v['gain_pct'][i] for k,v in j['fit'].items() if k.endswith('_source')) for i in range(5)]
         add(12,'joint19 SCS replication','sameproblem, minimum per metric over twoFIT','Substantial; R65/R81 constrained',g,
             'requires_postfreeze' if j['eligible_before1439'] else 'numerical_or_performance_rejection','not a new algorithm or accepted upgrade')
-    for batch in (13,14,15,16,18,22,23,26,28,29,31,33,34):
+    for batch in (13,14,15,16,18,22,23,26,28,29,31,33,34,35,36):
         path=HERE/f'batch{batch:02}/selection.json'
         if path.exists():
             selection=read(path)
@@ -124,7 +124,7 @@ def main():
     state['completed_batches']['12']={'experiments':['S5 joint19 conditional physical-bound fit'],'Clarabel_strict_status':'optimal_inaccurate',
         'Clarabel_minFIT_pct':read(HERE/'batch12/selection.json')['minimum_source_FIT_gain_pct'],'reviews_status':'running',
         'SCS_replication_status':read(scs)['status'] if scs.exists() else 'running','accepted':False,'late1439_built_or_scored':False}
-    for batch in (13,14,15,16,18,22,23,26,28,29,31,33,34):
+    for batch in (13,14,15,16,18,22,23,26,28,29,31,33,34,35,36):
         folder=HERE/f'batch{batch:02}'
         if (folder/'selection.json').exists():
             j=read(folder/'selection.json')
@@ -301,6 +301,23 @@ def main():
             'recipe_closed':not j['eligible_before1439'],'three_reviews_complete':len(list((HERE/'batch34').glob('review_*.json')))==3,'late1439_built_or_scored':False})
         state['gpu_inference_completed']='7 PFN contextual fits,13 small externalheads,4 final300step Chronos attention-LoRA fits; pretrainedbase tensors frozen but effectiveattention adapted.2 unscored LoRA interface smokes andno-training diagnostics separately recorded.'
         state['next_work']='Freeze qualified34choice before1439; no official1% claim.' if j['eligible_before1439'] else 'Both34fixedLoRAarms failed .1%FIT; close without loss/epoch/population/group-size retry, retainpartialcomponents. Complete3reviews andsync. Any continuation needs substantive newinformation/representation, notsamebank retuning; goal active andunmet.'
+    if (HERE/'batch35/selection.json').exists():
+        j=read(HERE/'batch35/selection.json');state['completed_batches']['35'].update({'new_frozen_predict_paths':4,
+            'future_prior_increment_pp':j['future_prior_increment_pp'],'chosen_before1439':j['chosen_before1439'],
+            'recipe_closed':not j['eligible_before1439'],'no_new_training':True})
+        state['next_work']='35frozen future-prior conditioning failed; both arms closed, no1439. New36trains conditional input representation on aligned priorforecast episodes, not34loss/epoch retry.'
+    if (HERE/'batch36/native_job.json').exists():
+        state['current_gpu_job']={'batch':36,'registered':read(HERE/'batch36/native_job.json'),
+            'terminal':read(HERE/'batch36/TERMINAL.json') if (HERE/'batch36/TERMINAL.json').exists() else 'running'}
+        state['next_work']='Finish36fixed prior-conditioned training: 63variables,causal32/48fixedcut episodes,old300step loss unchanged,4fresh fits plusunscored2stepsmoke. SameFITselection/3reviews; no1439unlesseligible. Goal active,0accepted/0official.'
+    if (HERE/'batch36/selection.json').exists():
+        j=read(HERE/'batch36/selection.json');state['completed_batches']['36'].update({'new_attention_LoRA_fits':4,
+            'matched_episode_draw_sequences_equal':j['matched_episode_draw_sequences_equal'],
+            'trained_control_increment_pp':j['trained_control_increment_over_frozen34_35_pp'],
+            'future_prior_increment_pp':j['future_prior_increment_over_trained_control_pp'],
+            'chosen_before1439':j['chosen_before1439'],'recipe_closed':not j['eligible_before1439']})
+        state['gpu_inference_completed']='8final300step attention-LoRA fits through36,13small externalheads,7PFNcontextualfits. 3unscored2stepLoRAinterfacechecks; original34failure/diagnostics preserved. Frozen35added4conditional paths.'
+        state['next_work']='Freeze qualified36choice before1439 andfullgates/3reviews.' if j['eligible_before1439'] else '36fixedconditional recipe failedFIT; close without cut/horizon/covariate/loss/step retries. Finish3reviewsandsync.0accepted/0official; goalactiveandunmet.'
     (HERE/'RUN_STATE.json').write_text(json.dumps(state,ensure_ascii=False,indent=2),encoding='utf-8')
     print(json.dumps({'experiment_rows':len(rows),'distinct_reference_scopes_explicit':True,'accepted_upgrades':0,'official_submissions':0,'SCS_completed':scs.exists()}))
 

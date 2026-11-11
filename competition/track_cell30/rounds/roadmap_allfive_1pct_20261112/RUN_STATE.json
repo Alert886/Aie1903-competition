@@ -449,6 +449,21 @@
       "recipe_closed": true,
       "three_reviews_complete": true,
       "late1439_built_or_scored": false
+    },
+    "35": {
+      "arms_minFIT_gain_pct": {
+        "unknown_future": 0.0057833735989110124,
+        "future_prior": -2.220446049250313e-14
+      },
+      "performance_qualified": false,
+      "three_reviews_complete": true,
+      "recipe_closed": true,
+      "late1439_built_or_scored": false,
+      "accepted": false,
+      "new_frozen_predict_paths": 4,
+      "future_prior_increment_pp": -0.005783373598933217,
+      "chosen_before1439": null,
+      "no_new_training": true
     }
   },
   "retained_components": [
@@ -457,7 +472,7 @@
     "E11:low priority ordinary MAPE partial, other risks regress"
   ],
   "no_changes_to_formal_base": true,
-  "next_work": "Both34fixedLoRAarms failed .1%FIT; close without loss/epoch/population/group-size retry, retainpartialcomponents. Complete3reviews andsync. Any continuation needs substantive newinformation/representation, notsamebank retuning; goal active andunmet.",
+  "next_work": "Finish36fixed prior-conditioned training: 63variables,causal32/48fixedcut episodes,old300step loss unchanged,4fresh fits plusunscored2stepsmoke. SameFITselection/3reviews; no1439unlesseligible. Goal active,0accepted/0official.",
   "data_boundary": "Only weekday train or verified weekday truth and frozen inherited legacy predictions; Sunday observations remain closed. Substantial ZIP raw train/test not extracted.",
   "known_limits": [
     "Repeatedly exposed three historical windows are diagnostics, not new blind data.",
@@ -494,22 +509,15 @@
   },
   "gpu_inference_completed": "7 PFN contextual fits,13 small externalheads,4 final300step Chronos attention-LoRA fits; pretrainedbase tensors frozen but effectiveattention adapted.2 unscored LoRA interface smokes andno-training diagnostics separately recorded.",
   "current_gpu_job": {
-    "batch": 34,
-    "actual_run": "repair01 canonicalFP32merged",
+    "batch": 36,
     "registered": {
-      "pid": 29376,
-      "directory": "/root/aie1903/roadmap_cell30_batch34_20261112/repair01",
+      "pid": 29602,
+      "directory": "/root/aie1903/roadmap_cell30_batch36_20261112",
       "interpreter": "/root/aie1903/roadmap_cell30_batch34_20261112/env/bin/python",
       "script": "run_remote.py",
       "prelaunch_gpu": "2, 0"
     },
-    "terminal": {
-      "status": "complete",
-      "final300_step_LoRA_fits": 4,
-      "unscored2step_interface_smoke": 1,
-      "new_base_weight_training": false,
-      "official_submission": false
-    }
+    "terminal": "running"
   },
   "active_precision_diagnostic": {
     "registered": {
