@@ -1,0 +1,15 @@
+{
+  "trial": 5,
+  "accepted_improvements_before_trial": 0,
+  "hypothesis": "A jointly fitted low-dimensional bias and slight curve smoothing may transfer more reliably than weak new teachers or isolated single-base calibration.",
+  "new_training_labels": "weekday truth at origins861/1150 only",
+  "inherited_artifacts": ["weekday_probability", "Frozen", "R65", "R81", "R83"],
+  "inherited_sunday_exception": "Legacy fixed predictions may contain Sunday information. Frozen reconstruction reads its old train and frozen parameters; no new Sunday labels are used to fit this correction.",
+  "basis": "9 shared clock/flow basis functions plus forecast-only advances/delays of5minutes and Gaussian smoothing sigma10minutes",
+  "parameters": "9 signed linear calibration coefficients and3 nonnegative shape coefficients",
+  "bounds": "Calibration L1<=0.035, shape coefficients sum<=0.25 with each shape direction capped18%: total absolute perturbation<=8% of base.",
+  "fit": "One minimax fit using all five fixed proxies at861/1150. No 1439 risk in objective/constraints.",
+  "evaluation": "Apply identical coefficients to all five proxies at1439 and other windows. Unchanged0.01% primary-window floor and no legacy regressions.",
+  "quantiles": "No quantile-index features. Trial04 index2 was q30, despite being named q25; this semantic error is recorded and Trial04 cannot be accepted.",
+  "counter": "This is the fifth attempted optimization, not the fifth effective improvement. Do not trigger the five-improvement audit unless five candidates actually pass."
+}

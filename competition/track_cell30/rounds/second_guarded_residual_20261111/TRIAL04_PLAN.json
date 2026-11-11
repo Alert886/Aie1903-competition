@@ -1,0 +1,21 @@
+{
+  "trial": 4,
+  "accepted_improvements_before_trial": 0,
+  "hypothesis": "Protected pooled neural teachers provide no common improving direction. Reuse stronger weekday foundation quantiles to correct peak level and timing, guarded by cross-family agreement.",
+  "data": "Existing weekday-only seven-family bank; no Sunday labels or new external services.",
+  "directions": [
+    "consensus_peak_q80_up",
+    "consensus_peak_q90_up",
+    "consensus_peak_q50_down",
+    "night_peak_advance_15min",
+    "night_peak_delay_15min",
+    "low_flow_q25_down",
+    "middle_flow_q50_adjustment",
+    "low_flow_profile_adjustment"
+  ],
+  "gates": "Smooth prediction-based flow gates and clock-only 22:00-01:00 gate. No true-flow gating.",
+  "parameters": "8 nonnegative coefficients, sum <=0.5; per-direction cap18%, total9%; one minimax fit on861/1150",
+  "diagnostic_after_freeze": 1439,
+  "stress_after_freeze": ["Frozen", "R65", "R81", "R83"],
+  "acceptance": "Unchanged PLAN.json per-metric gate plus three independent role reviews. All windows remain reused diagnostics."
+}
