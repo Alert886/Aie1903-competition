@@ -1,6 +1,8 @@
 # Cell30 概率分档底座的夜峰与尖峰修正
 
-发布 `guarded_joint`。861、1150、1439 三窗的 RMSE 均下降，其余四项逐项改善。比较基线分别为[概率分档收缩版](https://github.com/Alert886/Aie1903-competition/tree/3278661db155661d12dc919d063ab49f7fab47d0/competition/track_cell30/rounds/flow_band_training_weekday_20261109)和已发布的 `stress_joint`。周日开发集全程封闭，官网成绩待测。
+发布 `guarded_joint`。861、1150、1439 三窗的 RMSE 均下降，其余四项逐项改善。比较基线分别为[概率分档收缩版](https://github.com/Alert886/Aie1903-competition/tree/3278661db155661d12dc919d063ab49f7fab47d0/competition/track_cell30/rounds/flow_band_training_weekday_20261109)和已发布的 `stress_joint`。本轮历史训练时周日开发集全程封闭。
+
+2026-11-11 已从官网核验该文件的同名评分记录，成绩为 `431210.3036 / 866207.4744 / 37.3601 / 31.6919 / 25.9507`。五项均落后于队伍逐项最好纪录，历史收益未延续到正式测试。详情见 [`official_feedback_20261111.json`](official_feedback_20261111.json)，官网未公开上传文件摘要。
 
 ## 1439 误差分解
 
