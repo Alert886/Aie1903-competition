@@ -1,0 +1,164 @@
+{
+  "role": "independent_overfitting_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "review_finalized": true,
+  "verdict_scope": "两个固定forecast-domain per-Cell ridge方案与已登记数值修复边界成立。原执行在FIT前准确中止，修复未松目标/阈值或看分重试；最终own为数值0、children最低FIT0.00222645%，均不合格，无1439/CSV/官网，关闭本recipe。",
+  "blockers": [
+    {
+      "scope": "performance_advancement",
+      "issue": "own_only最低FIT约0，own_plus_children=0.002226445137953892%<0.1%；children增量0.0022264451379760963pp<0.01pp。",
+      "required_action": "保持chosen_before1439=null与0晋级，不以MAPE单项收益或数值修复成功替代完整资格，不扫penalty/children/solver/系数。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "OF2201",
+      "severity": "medium",
+      "kind": "entity_specific_capacity",
+      "finding": "每Cell每risk分别学习一组ridge系数。控制只有intercept+own forecast两个有效输入；处理为intercept+own+该Cell的1或10个child预测，有效维数3或12，12列接口补零不构成容量等价。",
+      "representation_counts": {
+        "cells": 30,
+        "risk_heads": 5,
+        "FIT_origins": 2,
+        "outer_arms": 2,
+        "final_fitted_ridge_models": 600,
+        "skipped_models_observed": 0,
+        "coefficient_slots_per_model": 12,
+        "active_coefficient_slots_per_origin": {
+          "own_only": 300,
+          "own_plus_children": 1665
+        },
+        "note": "活跃槽位为基于既有273-child映射的结构上界，不是独立统计自由度；collinearity和ridge会影响有效容量。"
+      },
+      "implication": "这是有监督的实体特定映射，不是无参数协变量或仅五个全局参数。600个内层模型也不是600个外层候选；真正预声明外层方案仍为2。"
+    },
+    {
+      "id": "OF2202",
+      "severity": "low",
+      "kind": "new_information_and_matched_recipe",
+      "finding": "新输入是已知membership下的各child既有R70预测，不是16/17的五个pooled汇总，也不是Trial19按raw history选任意邻居。两arm共享训练样本、标准化/target scale、损失/正则/solver和cap。",
+      "causal_preprocessing": "中心、std floor1、目标均值尺度、epsilon都来自该Cell过去visible行；使用525/814个时间行，最大标签860/1149。当前query只有冻结own/child预测，没有当前Cell标签或Grid raw。",
+      "implication": "可比较这个固定individual-child映射信息包，不主张真实测量总量相等、新骨干或旧Grid来源已freshly purged；legacy继承维持。"
+    },
+    {
+      "id": "OF2203",
+      "severity": "low",
+      "kind": "initial_abort_and_registered_repair",
+      "finding": "最初children1150 Cellindex28 MAPE的L-BFGS成功消息未覆盖独立gradient=1.2142612361209192e-5>1e-5，执行在两arm FIT计算前正确中止。NUMERICAL_REPAIR保留原abort，明确只修数值达标。",
+      "repair": "同一强凸smooth objective、同ridge .05/gradient .1、同标准化与阈值下，仅在success但gradient超标时做1次解析full-Hessian Newton；要求objective不增、finite及原gradient<=1e-5，否则再abort。",
+      "actual": "唯一polish的gradient降为3.2873477155475825e-10；最终该bank最大gradient6.812143971228306e-6，所有bank均过原1e-5。未放松性能或数值容差。",
+      "implication": "这是具体数值实现修复，不是以FIT结果挑solver/penalty；不能将原attempt改写成第一次就成功。"
+    },
+    {
+      "id": "OF2204",
+      "severity": "medium",
+      "kind": "real_execution_and_selection_counts",
+      "execution_accounting": {
+        "final_teacher_banks": 4,
+        "final_retained_ridge_models": 600,
+        "completed_banks_replayed": 3,
+        "completed_models_replayed_without_optimization": 450,
+        "incomplete_banks_rebuilt": 1,
+        "models_in_rebuilt_bank": 150,
+        "extra_analytic_Newton_steps_observed": 1,
+        "final_signed_FIT_runs": 2,
+        "final_FIT_iterations": {
+          "own_only": 1,
+          "own_plus_children": 17
+        },
+        "actual_shared_signed_FIT_coefficients_per_arm": 5,
+        "new_1439_models": 0,
+        "new_independent_validation_dates": 0,
+        "parameter_or_child_subset_sweeps": 0
+      },
+      "execution_note": "保留600模型不等于只有600次总优化调用：首轮未序列化bank在中止前已有部分计算，恢复时必须重建。按唯一记载Cellindex28/head2中止、代码顺序及无skip推算可有143次被丢弃的内层调用（总743次L-BFGS调用）；该数为流程推导，未用完整调用日志独立认证，不能当作743候选。",
+      "date_limit": "两FIT仍是旧窗口，source历史仍2/3个相关真实forecast块；每Cell525/814行和五risk重复权重不增加独立日期。"
+    },
+    {
+      "id": "OF2205",
+      "severity": "low",
+      "kind": "finite_difference_and_replay_scope",
+      "finding": "数值预检对固定合成31×12设计矩阵检查两loss的12维gradient及full Hessian，报告误差分别在约1e-10与1e-9量级。三已完成teacher只回放参数，并核对中心/std/scale/epsilon与当前梯度，避免无谓重训。",
+      "implication": "导数/回放检查支持修复同一目标，不是新日期或性能验证，也不构成官网或全模型最优容量证书。数值合格仍不能代替最终FIT门槛。"
+    },
+    {
+      "id": "OF2206",
+      "severity": "medium",
+      "kind": "head_training_vs_FIT_and_stop",
+      "finding": "内层600个head参数只使用过去标签；之后两arm各自用861/1150标签拟合5个shared signed系数。own为数值零，children小正FIT仍不足主/增量资格，chosen=null后停止。",
+      "implication": "子Grid有些MAPE收益不表示五风险升级；不能用因果内层学习宣称组合FIT独立验证。原0.1%、+0.01pp、三窗0.01%/legacy/官网要求未改。",
+      "family_scope": "关闭这个固定perCell ridge/child输入recipe，不泛称所有个体化、Grid信息或层级模型失败。"
+    }
+  ],
+  "next_directions": [
+    {
+      "priority": "must_close_recipe",
+      "action": "保持两arm拒绝、无late/CSV/官网，停止penalty/solver/child subset/权重扫描，不把数值修复当作继续搜索入口。",
+      "rationale": "原阈值已达但性能仍失败，预案关闭条件成立。"
+    },
+    {
+      "priority": "must_preserve_abort_and_repair",
+      "action": "保留原FIT前abort、3个bank回放、1个bank重建及唯一Newton记录，不简写为无重算或首次全部收敛。",
+      "rationale": "执行次数和候选选择次数需要分开，修复没有成绩驱动。"
+    },
+    {
+      "priority": "must_report_capacity_and_roles",
+      "action": "明确每Cell/risk系数、2vs2+childcount有效输入、两外层arm与当前FIT五系数的角色；不计内层模型/伪接口列为新增日期。",
+      "rationale": "零填充不消除信息容量差异，因果训练也不等于独立验证。"
+    },
+    {
+      "priority": "research",
+      "action": "仅保存个体参数、输入链与失败证据，后续不同机制须新实质证据，不以当前两个旧FIT窗口继续修补该recipe。",
+      "rationale": "没有完整五风险接受依据，当前审查无需重训或重跑。"
+    }
+  ],
+  "evidence": [
+    {
+      "source": "PREDECLARED.json",
+      "lines": "2-10",
+      "supports": "prior区别、个体有效维数、固定目标/正则/solver、因果输入、原资格与停止。"
+    },
+    {
+      "source": "run.py",
+      "lines": "12-39",
+      "supports": "同一ridge损失/full Hessian及固定scalar有限差分预检。"
+    },
+    {
+      "source": "run.py",
+      "lines": "42-98",
+      "supports": "individual-child矩阵、过去标准化、mask条件、缓存回放、唯一Newton规则/原阈值、15%cap。"
+    },
+    {
+      "source": "run.py",
+      "lines": "114-124",
+      "supports": "四bank、两signed FIT、主/增量资格及无eligible即止。"
+    },
+    {
+      "source": "NUMERICAL_REPAIR.json",
+      "lines": "2-7",
+      "supports": "原FIT前abort、同目标阈值修复、3完整bank复用及未完成bank重建，不是看分重试。"
+    },
+    {
+      "source": "preflight.json; trained/own_only/{861,1150}.json; trained/own_plus_children/{861,1150}.json",
+      "supports": "600实际拟合/无skip、3bank旧参数回放、唯一Newton及前后梯度；仅汇总模型诊断未重执行。"
+    },
+    {
+      "source": "selection.json",
+      "json_pointers": [
+        "/arms",
+        "/children_increment_pp",
+        "/chosen_before1439",
+        "/training",
+        "/late1439_built_or_scored",
+        "/accepted_upgrade"
+      ],
+      "supports": "own数值0、child微FIT与增量未过门槛、原时间边界、无late/接受。"
+    },
+    {
+      "source": "previously valid batch16 membership/visible/signed evidence",
+      "supports": "复用273→30映射、旧Grid/Cell继承和风险边界，不读raw或重审旧完整链。"
+    }
+  ],
+  "review_limits": "仅读本轮方案/run/repair/preflight/selection及四bank的参数诊断汇总，复用既有input证据；未读其他review、未训练/运行solver或评分/读取Sunday或raw Grid/全周CSV、未构建1439/导出CSV/提交官网。仅写batch22/review_overfitting.json。"
+}

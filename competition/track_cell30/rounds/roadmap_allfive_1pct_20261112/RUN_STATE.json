@@ -4,7 +4,7 @@
   "official_goal": "same CSV, five metric best records each -1%",
   "accepted_upgrades": 0,
   "official_submissions": 0,
-  "new_gpu_training": false,
+  "new_gpu_training": true,
   "server_available": "RTX5090 32GB verified; existing environment retained",
   "completed_batches": {
     "1": {
@@ -190,10 +190,100 @@
       "global_control_increment_pp": -0.001249467864750109,
       "new_multiclass_models": 8,
       "performance_qualified": false,
-      "three_reviews_complete": false,
+      "three_reviews_complete": true,
       "recipe_closed": true,
       "late1439_built_or_scored": false,
       "accepted": false
+    },
+    "22": {
+      "arms_minFIT_gain_pct": {
+        "own_only": -2.220446049250313e-14,
+        "own_plus_children": 0.002226445137953892
+      },
+      "performance_qualified": false,
+      "three_reviews_complete": true,
+      "recipe_closed": true,
+      "late1439_built_or_scored": false,
+      "accepted": false
+    },
+    "23": {
+      "arms_minFIT_gain_pct": {
+        "control": 0.059139297528221224,
+        "fitted": 0.018271836407524056
+      },
+      "performance_qualified": false,
+      "three_reviews_complete": true,
+      "recipe_closed": true,
+      "late1439_built_or_scored": false,
+      "accepted": false,
+      "new_head_parameters_each": 15360,
+      "new_GPU_head_fits": 2,
+      "backbone_trained": false,
+      "validation_use_head": {
+        "861": false,
+        "1150": true
+      },
+      "head_increment_pp": -0.04086746112069717
+    },
+    "20": {
+      "prospective_output_numerical_revision": true,
+      "original12_not_reclassified": true,
+      "new_late_teacher_fits": 11,
+      "source1439_gain_pct": {
+        "MAE": -0.04215748848304113,
+        "RMSE": 0.2196587904216396,
+        "MAPE": -0.3897671336175357,
+        "MAPE_ge_300000": -1.0470261437492523,
+        "MAPE_ge_1000000": -0.4245658666461871
+      },
+      "source_pooled_gain_pct": {
+        "MAE": 0.13098784579577138,
+        "RMSE": 0.1719749183190955,
+        "MAPE": -0.03071710596398436,
+        "MAPE_ge_300000": -0.2583499291180624,
+        "MAPE_ge_1000000": 0.006149823777823471
+      },
+      "performance_qualified": false,
+      "three_reviews_complete": true,
+      "fixed_candidate_closed": true,
+      "accepted": false
+    },
+    "21": {
+      "arms_minFIT_gain_pct": {
+        "mixture": -0.12302629170650725,
+        "all_four": -0.030067434368352686
+      },
+      "new_fits": 0,
+      "performance_qualified": false,
+      "three_reviews_complete": true,
+      "late1439_built_or_scored": false,
+      "recipe_closed": true,
+      "accepted": false
+    },
+    "24": {
+      "pooled_minFIT_gain_pct": 0.033227972324267885,
+      "new_GPU_head_fits": 2,
+      "performance_qualified": false,
+      "recipe_closed": true,
+      "three_reviews_complete": true,
+      "late1439_built_or_scored": false,
+      "accepted": false
+    },
+    "25": {
+      "minimum_fullFIT_gain_pct": 0.4892499117493676,
+      "minimum_head_off_FIT_gain_pct": 0.36783024375538487,
+      "weights_frozen_before_late_work": true,
+      "late1439_built_or_scored": true,
+      "performance_qualified": false,
+      "three_reviews_complete": true,
+      "accepted": false,
+      "source1439_gain_pct": {
+        "MAE": 0.0359241220205031,
+        "RMSE": 0.3101458845957472,
+        "MAPE": -0.29990494456877403,
+        "MAPE_ge_300000": -0.5451869550900712,
+        "MAPE_ge_1000000": -0.29827253072858273
+      }
     }
   },
   "retained_components": [
@@ -202,7 +292,7 @@
     "E11:low priority ordinary MAPE partial, other risks regress"
   ],
   "no_changes_to_formal_base": true,
-  "next_work": "Finish19 reviews. Three reviewers are consulting on whether a prospective fixed-retained-parameter output-validation protocol is scientifically appropriate after strictoptimizer-status rejection. No protocol revision, late1439 reconstruction or newfit yet. Keep batch12 original/SCS failures and all performance thresholds; do not silently relabel or retry.",
+  "next_work": "Finish registered full289 direct-point-risk job: joint/role matched4smallhead fits with zero learned feedback. Score frozen paired5 FIT once,3reviews; no1439 unless qualified. Closed25 not retuned; partial pooled gains not accepted.",
   "data_boundary": "Only weekday train or verified weekday truth and frozen inherited legacy predictions; Sunday observations remain closed. Substantial ZIP raw train/test not extracted.",
   "known_limits": [
     "Repeatedly exposed three historical windows are diagnostics, not new blind data.",
@@ -237,20 +327,15 @@
     "RelativeV2_and_Second": "actual MAE/RMSE/M1 outside estimates",
     "affine_RMSE_reference": "other-risk hypotheses unfavorable, no CSV"
   },
-  "gpu_inference_completed": "6 fixed offlinePFN fits/predictions completed on5090; public frozen backbone, no new LoRA training; both remote jobs terminal complete",
+  "gpu_inference_completed": "7 PFN contextual fits and4 small frozen-Cisco head fits completed through24; no backbone updated",
   "current_gpu_job": {
-    "batch": 17,
-    "kind": "same offlinePFN recipe, membership37 vs frozen32 control",
+    "batch": 26,
     "registered": {
-      "pid": 27192,
-      "directory": "/root/aie1903/roadmap_cell30_batch17_20261112",
-      "interpreter": "/root/aie1903/tabpfn2_20261111/env/bin/python",
+      "pid": 27968,
+      "directory": "/root/aie1903/roadmap_cell30_batch26_20261112",
+      "interpreter": "/root/aie1903/cisco_forecast_20261111/env311/bin/python",
       "prelaunch_gpu": "2, 0"
     },
-    "terminal": {
-      "status": "complete",
-      "two_membership_fits": true,
-      "official_submission": false
-    }
+    "terminal": "running"
   }
 }

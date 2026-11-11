@@ -1,0 +1,191 @@
+{
+  "role": "independent_development_leakage_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    "1439的source三项比例风险退步：MAPE -0.29990494456877403%、MAPE_ge_300000 -0.5451869550900712%、MAPE_ge_1000000 -0.29827253072858273%；未达原三窗每风险0.01%门槛。",
+    "R65/R81在1439亦有退步，未满足legacy逐窗不回退要求。Pooled五项为正不能替代逐窗门槛；该39方向候选不得晋级。"
+  ],
+  "findings": [
+    {
+      "id": "L25-01",
+      "status": "pass",
+      "finding": "39方向FIT只读取861/1150既有冻结预测及已暴露真值；没有1439数组或标签进入组合求解。原19方向与新增四组各5方向按预声明顺序组合，39方向不是39个独立模型。selection的实际full minFIT=0.4892499117493676%、head-off fallback minFIT=0.36783024375538487%、legacy最小增益=0.42370116949579373%，达到该次预登记的晚窗重建入口门槛；这不等于最终晋级。"
+    },
+    {
+      "id": "L25-02",
+      "status": "pass",
+      "finding": "FREEZE固定唯一39系数、basis、FIT输入、计划和全部指定源码身份；本次晚窗前后实际哈希均一致，theta与selection逐位相同。新worker精确等于batch24已审worker的两处声明替换：目标latent缓存改为对1439前缀新编码，native control/trace改为同一冻结backbone新推理；其余训练、采样、归一化、验证和rollout规则无变化。frozen_core/source_reference逐字节延续batch24，七项运行时源码和checkpoint身份一致。"
+    },
+    {
+      "id": "L25-03",
+      "status": "pass",
+      "finding": "1439包只含history、timestamps、future_timestamps、columns四键，逐项等于封存regularized_maximin diagnostic/crossseries输入1149。history为1149×217，最大已观测原行1438，工作日5分钟时间严格连续，前30值和历史时间逐项等于实际weekday前1149行；future仅289个时间戳，无当前forecast真值。源包/元数据及preflight/preparer/helper/plan哈希均核对；封存mapping仅用最初288工作日行（截至weekday287），本批没有运行旧raw reader或新增raw217/Sunday读取。"
+    },
+    {
+      "id": "L25-04",
+      "status": "pass",
+      "finding": "新增1439目标与辅助训练共6944例：960目标、5984辅助；逐项核对所有cell、32个cut、标签行、标签值及逆时间重复次数权重，均等于当前可见217前缀。实际训练最大原行1310；目标30列验证128点为1311–1438，严格不重叠。辅助实体同时间验证区间的标签没有进入训练，当前1439窗口标签也不在训练/验证缓存。"
+    },
+    {
+      "id": "L25-05",
+      "status": "pass",
+      "finding": "保存head的H均值/标准差与独立重算的目标/辅助各50%训练H统计一致。仍为15360参数、seed1903、100次固定更新和每次32+32采样。先完成训练，再仅用目标30列已观测最后128标签选择serve与否，无挑选epoch、修改阈值或验证后refit。1439验证control loss=0.5906678198413005、head loss=0.5868864681799243，实际serve=true，符合原规则。"
+    },
+    {
+      "id": "L25-06",
+      "status": "pass",
+      "finding": "native control均值/quantiles逐位等于既有aligned1439对照。新头rollout只处理目标30列，三阶段context长度1149/1277/1405；第一阶段与control H/base/scale相同，后续仅追加预测均值。内层选择与晚窗预测发生在真实1439真值评分前。"
+    },
+    {
+      "id": "L25-07",
+      "status": "pass_with_inheritance",
+      "finding": "新增perCell direct和150个child ridge晚窗头调用已审固定实现，visible_rows只选336/625/861/1150去重可见标签，共1103时间点、max1438；Grid仅用旧冻结预测及无流量membership，未新增Grid raw读取。late.prepare会物化整个weekday frame，因果保障在这些已审函数的行选择，不声称未来工作日行从未进入内存。旧Grid、Substantial、native21、公共Cisco和其他父预测的训练/选型/Sunday继承保留；1439是旧暴露开发窗，不是新盲测。"
+    },
+    {
+      "id": "L25-08",
+      "status": "pass",
+      "finding": "late evaluate先构建唯一39方向晚窗basis，再取FREEZE系数与固定裁剪规则生成各父预测，之后才调用truth_cases作事后比较；没有late标签参与当前预测或新组合选权。三父×三窗9份保存预测均由冻结theta精确重构（最大绝对误差0），裁剪计数亦逐项一致；R65/1439一个点触发既定15%部署裁剪，没有改候选或按成绩回调。"
+    },
+    {
+      "id": "L25-09",
+      "status": "rejected_as_required",
+      "finding": "最终performance_gate_pass=false、accepted_upgrade=false、official_submission=false，无CSV。三个比例风险晚窗退步和legacy回退均被真实拒绝，pooled五正未绕过原门槛。原batch24单独recipe失败状态仍保留，原12/20旧失败不追认；本次是预登记新增信息39方向组合及新因果晚窗教师构建，不是修改旧失败gate或旧weights。"
+    }
+  ],
+  "next_directions": [
+    "关闭此固定39方向bank；按PREDECLARED stop不按1439成绩改系数、删组、改裁剪或阈值，不生成CSV或官网提交。",
+    "可保留独立组件及因果前缀缓存作为后续证据，但不得将pooled正收益或内层验证通过称为三窗/最终各项1%完成。"
+  ],
+  "evidence": {
+    "scope": "只审batch25新增组合/冻结/晚窗重建边界；复用旧父来源、decoder和各固定教师实现的有效证据。未训练、求解、修改脚本、读取Sunday或原raw217/Grid CSV，未读取其他审查员输出。唯一写入本review。",
+    "static_sources": [
+      "PREDECLARED.json：39方向固定bank、head-off scenario、入口及全窗门槛、冻结后只重建、失败关闭。",
+      "prepare.py：只861/1150组成39维，原19数组逐位保留，paired差先相减后裁剪，失败head-off列为零。",
+      "FREEZE.json与late.py::freeze/check：固定theta及11个来源身份。",
+      "late.py::prepare：调用固定perCell/child教师；选择封存1149包四项并校验目标前缀；只作两处精确源码替换。",
+      "run_remote.py及frozen_core.py::cache_training/main：前缀训练cut、目标128验证、原50/50 recipe、冻结backbone；命令只运行origin1439。",
+      "late.py::evaluate：固定basis/weights/裁剪先输出，truth_cases仅事后比较，原完整gate与legacy门槛。"
+    ],
+    "source_and_freeze_checks": {
+      "all_FREEZE_source_hashes_match": true,
+      "theta39_exact_selection": true,
+      "FIT_keys_only8611150": true,
+      "FIT_direction_shape_each": [
+        289,
+        30,
+        39
+      ],
+      "newworker_exact_two_declared_replacements": true,
+      "worker_sha256": "f29c9435805915caeb2e39e595c6b84be9f75c5f715db2128195f3029dfae580",
+      "frozen_core_sha256": "ef3ab4e241f1ee066629af0d50abdada636a7c8ca5fdac3ae39b266e3b323e48",
+      "checkpoint_sha256": "7c10af07f9ee49c9afb22a22967300c82697c5390342e9ec88faf6c396583734",
+      "runtime_seven_sources_match24": true,
+      "sealed_source_packet_sha256": "3d5e6cce9f0a826b42a8723526e0d45a02826006fc3126f11495a1c495d08022",
+      "current_packet_sha256": "64853f7c5aed87c0d21a223ab1b3028361302bda0fd278e43a0c89a54a65e4e7",
+      "trained_output_sha256": "4cbbe6e4b60b62dadc75e55c46b3c2c80acfe020094212dd81a6393939bad296",
+      "source_preflight_preparer_helper_plan_hashes_match": true,
+      "original24_eligible_and_accepted_still_false": true
+    },
+    "late_prefix": {
+      "origin": 1439,
+      "packet_keys": [
+        "history",
+        "timestamps",
+        "future_timestamps",
+        "columns"
+      ],
+      "shape": [
+        1149,
+        217
+      ],
+      "history_first": "2024-12-02 00:00",
+      "history_last": "2024-12-05 23:40",
+      "future_timestamps_first": "2024-12-05 23:45",
+      "future_timestamps_last": "2024-12-06 23:45",
+      "first30_actual_weekday_values_and_times_exact": true,
+      "source_mapping_fit_weekday_rows": 288,
+      "local_entity_and_child_visible_time_rows": 1103,
+      "local_entity_and_child_maxlabel_original": 1438,
+      "target_train_cases": 960,
+      "aux_train_cases": 5984,
+      "training_max_original": 1310,
+      "validation_first_original": 1311,
+      "validation_last_original": 1438,
+      "all_train_targets_weights_exact_prefix": true,
+      "all_train_labels_before_target_validation": true,
+      "H_mean_max_abs_error": 6.08885708963669e-07,
+      "H_std_max_abs_error": 7.120023965967448e-07,
+      "normalization_tolerance": {
+        "absolute": 2e-05,
+        "relative": 1e-05
+      },
+      "nativecontrol_bitwise_existing_aligned": true,
+      "context_rows": [
+        1149,
+        1277,
+        1405
+      ],
+      "serve_head_by_prefix_validation": true,
+      "backbone_frozen": true
+    },
+    "terminal": {
+      "status": "complete",
+      "origins": [
+        1439
+      ],
+      "new_child_ridge_heads": 150,
+      "new_Cisco_small_head": 1,
+      "new_backbone_training": false,
+      "steps": 100,
+      "head_parameters": 15360
+    },
+    "fixed_output_checks": {
+      "all9_candidates_exact_fixed_theta": true,
+      "max_absolute_reconstruction_error": 0.0,
+      "deployment_clip_counts": {
+        "source": {
+          "861": 0,
+          "1150": 0,
+          "1439": 0
+        },
+        "R65": {
+          "861": 0,
+          "1150": 0,
+          "1439": 1
+        },
+        "R81": {
+          "861": 0,
+          "1150": 0,
+          "1439": 0
+        }
+      },
+      "no_late_weight_refit": true
+    },
+    "qualification": {
+      "FIT_entry_eligible": true,
+      "full_minFIT_pct": 0.4892499117493676,
+      "fallback_minFIT_pct": 0.36783024375538487,
+      "minimum_legacy_FIT_pct": 0.42370116949579373,
+      "required_full_minFIT_pct": 0.14653219496359005,
+      "source1439_gain_pct": {
+        "MAE": 0.0359241220205031,
+        "RMSE": 0.3101458845957472,
+        "MAPE": -0.29990494456877403,
+        "MAPE_ge_300000": -0.5451869550900712,
+        "MAPE_ge_1000000": -0.29827253072858273
+      },
+      "source_pooled_gain_pct": {
+        "MAE": 0.45673498964546866,
+        "RMSE": 0.4128276156752486,
+        "MAPE": 0.2296692298762837,
+        "MAPE_ge_300000": 0.14412063767846872,
+        "MAPE_ge_1000000": 0.4674205957667765
+      },
+      "performance_gate_pass": false,
+      "accepted_upgrade": false,
+      "official_submission": false,
+      "CSV_found": false
+    }
+  }
+}

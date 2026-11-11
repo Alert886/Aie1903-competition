@@ -1,0 +1,116 @@
+{
+  "role": "independent_development_leakage_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    {
+      "id": "LATENT_HEAD_OUTER_FIT_GATE_FAILED",
+      "blocks": "1439_reconstruction_or_scoring_and_promotion",
+      "detail": "control最低外层FIT改善0.059139297528221224%，fitted为0.018271836407524056%，均低于0.1%；learned head增量-0.04086746112069717pp，未达+0.01pp。chosen_before1439=null、eligible=false，无晋级资格。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "PER_ORIGIN_PREFIX_PACKET",
+      "status": "pass",
+      "detail": "两个packet恰含history/timestamps/future_timestamps/columns，无外层目标；history分别为571×30、860×30，与已验证weekday前缀一致。列序、5分钟时间和下一步future metadata正确，packet/plan/prepare源码哈希匹配。每个origin只加载自己的packet，未把其外层当前窗口标签发给GPU；有历史标签供内层监督属于声明的数据用途。"
+    },
+    {
+      "id": "TRAIN_VALIDATION_CACHE_TIME_SPLIT",
+      "status": "pass",
+      "detail": "实际cache的32个cuts、960个cut/Cell案例、labels和targets与固定recipe完全一致。cut>=128且<=n-256，encoder上下文为history[:cut]；训练target末行<=n-129，最后128行另作验证。861原训练最大标签732、验证733–860；1150训练最大1021、验证1022–1149，均不触外层861/1150目标。验证预测的encoder context也截在验证起点前。"
+    },
+    {
+      "id": "NORMALIZATION_AND_REPEATED_TARGETS",
+      "status": "pass",
+      "detail": "保存head的h_mean/h_std匹配训练H的均值/总体std及0.1下限，没有用val_h/val_target或当前查询拟合归一化。每case physical scale匹配该case已观测context的last512 std。cache逆timestamp multiplicity权重逐点正确，每个重复target/Cell的总权重为1；重叠128 targets不被解释为新增独立样本日期。"
+    },
+    {
+      "id": "FROZEN_BACKBONE_AND_FIXED_HEAD_TRAINING",
+      "status": "pass",
+      "detail": "checkpoint和7份运行源码与既有固定身份一致，运行脚本哈希匹配记录。backbone eval、requires_grad=false，latent/base以inference_mode/detach进入cache；optimizer只接收15360参数的rank4 head。每origin固定100次更新，曲线只记录training batch loss，不按验证/FIT挑epoch。源码在每次输出后断言backbone无梯度，TERMINAL明确只训练小head。"
+    },
+    {
+      "id": "PREFIX_VALIDATION_ONLY_SELECTS_SERVING",
+      "status": "pass",
+      "detail": "内层val仅在100步结束后以float64同loss比较最终head与零head，未用于梯度或最终重拟合。serve flag与保存loss比较一致：861为false，实际fitted输出逐点等于control；1150为true，实际输出不同。外层rollout可使用已观察到的整段prefix（含内val行）作query history，但head/归一化不再拟合；这不使用外层未来标签。数值错误走assert/failed terminal，不作为零head回退理由。"
+    },
+    {
+      "id": "ROLLOUT_AND_LEGACY_BOUNDARY",
+      "status": "pass_with_limits",
+      "detail": "三段rollout只追加自身预测mean，trace两臂context长度均为n/n+128/n+256，首段latent相同。控制输出与既有aligned Cisco mean/raw quantiles fingerprint均为0，未换model变体。新adaptation只用weekday prefix，无新Sunday/Grid raw观测；既有公共backbone资产和Substantial anchor的历史/旧选择继承不因冻结而被净化。内层验证仍是已观测prefix内选择，不是独立性能证明。"
+    },
+    {
+      "id": "OUTER_FIT_AND_NO_LATE",
+      "status": "pass",
+      "detail": "GPU完成后，local才用861/1150真实窗口做共同decoder/15%anchor clip与每臂一次signed FIT；当前真值不进入cache、训练或serve gate。两臂均未过原0.1%门槛且增量为负，1439 prepare还受eligible guard限制。无1439命名产物或CSV，未升级/提交；本batch23与既有官方Trial23明确区分。"
+    }
+  ],
+  "next_directions": [
+    "关闭本固定latent rank4 head recipe，保留两臂结果及861回退/1150服务记录，不提高steps/rank或改loss救回。",
+    "不构建/评分1439或提交；内层验证loss改善和冻结backbone均不能替代外层五风险资格。",
+    "后续有实质新机制再登记，继续保存每origin的训练/验证时间边界、重复权重及无最终重拟合的实际状态。"
+  ],
+  "evidence": {
+    "review_method": "仅审新PREDECLARED/prepare/run_remote/evaluate和实际packet/cache/head/trace/运行元数据；复用既有Cisco/anchor来源证据。独立核对prefix值、cut/target、重复权重与训练latent归一化，不运行GPU/训练/模型推理/FIT优化，不读Sunday或他人审查，只写本文件。",
+    "key_locations": [
+      "PREDECLARED.json:5-13",
+      "prepare.py:14-27",
+      "run_remote.py:33-98,100-133,140-156",
+      "evaluate.py:29-51",
+      "trained/{861,1150}_training_cache.npz",
+      "trained/{861,1150}_head.npz",
+      "selection.json:prefix_training,control_fingerprints,arms"
+    ],
+    "cache_and_prefix_checks": {
+      "861": {"history_rows":571,"train_max_original_label":732,"validation_original_range":[733,860],"serve_head":false,"fitted_exactly_equals_control":true},
+      "1150": {"history_rows":860,"train_max_original_label":1021,"validation_original_range":[1022,1149],"serve_head":true,"fitted_exactly_equals_control":false},
+      "both_packets_history_metadata_only": true,
+      "both_history_arrays_match_verified_weekday_prefix": true,
+      "both_packet_plan_prepare_hashes_match": true,
+      "both_cut_cell_target_arrays_match_fixed_recipe": true,
+      "both_training_validation_target_times_disjoint": true,
+      "both_validation_targets_match_last128_prefix_rows": true,
+      "both_inverse_multiplicity_weights_exact": true,
+      "each_target_cell_total_weight_one": true,
+      "train_latent_shapes": [960,1280],
+      "both_context_scales_match_own_past": true,
+      "both_head_norms_match_training_H_only": true,
+      "head_norm_check_atol": 2e-5,
+      "head_norm_check_rtol": 1e-5,
+      "both_serve_flags_match_prefix_val_loss_comparison": true,
+      "both_heads_updates": 100,
+      "both_heads_parameters": 15360
+    },
+    "execution_checks": {
+      "pinned_runtime_sources": 7,
+      "runtime_source_hashes_match": true,
+      "checkpoint_sha256": "7c10af07f9ee49c9afb22a22967300c82697c5390342e9ec88faf6c396583734",
+      "environment_and_per_origin_script_hashes_match": true,
+      "per_origin_input_output_hashes_match": true,
+      "both_backbones_frozen_metadata": true,
+      "both_rollout_context_lengths_match_predicted_extensions": true,
+      "both_initial_control_fitted_latents_exactly_equal": true,
+      "both_control_mean_and_raw_quantile_fingerprints_zero": true,
+      "terminal_status": "complete",
+      "new_backbone_training": false,
+      "new_small_head_training": true,
+      "1439_named_artifacts": 0,
+      "csv_files": 0
+    },
+    "qualification": {
+      "both_FIT_optimizer_success": true,
+      "control_minimum_fit_gain_pct": 0.059139297528221224,
+      "fitted_minimum_fit_gain_pct": 0.018271836407524056,
+      "required_minimum_fit_gain_pct": 0.1,
+      "head_increment_pp": -0.04086746112069717,
+      "required_increment_pp": 0.01,
+      "chosen_before1439": null,
+      "eligible_before1439": false,
+      "selection_frozen": true,
+      "late1439_built_or_scored": false,
+      "accepted_upgrade": false,
+      "official_submission": false
+    }
+  }
+}

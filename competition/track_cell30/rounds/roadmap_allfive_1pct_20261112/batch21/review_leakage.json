@@ -1,0 +1,89 @@
+{
+  "role": "independent_development_leakage_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    {
+      "id": "PROJECTION_ACTUAL_FIT_GATE_FAILED",
+      "blocks": "new1439_projection_or_promotion",
+      "detail": "mixture最低source FIT改善-0.12302629170650725%，all_four为-0.030067434368352686%，均未达到登记的原full-performance 0.01%逐项门槛。模型分布上的expected-risk约束通过不能覆盖真实指标失败；chosen_before1439=null，保持拒绝。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "OPERATOR_HAS_NO_NEW_TRUTH_INPUT",
+      "status": "pass",
+      "detail": "Projection构造参数仅self/p/delta/q/mass，类中不引用y、truth、cases、frame或scores；differences/feasible和40步bisection仅访问这些预测输入。build只加载冻结parent、batch20 deployed source delta及四个native21支持，未调用truth或训练/组合拟合。alpha为固定预测风险规则的数值解，不是用真实标签做的line search。"
+    },
+    {
+      "id": "PREDICTED_SUPPORT_MASKS",
+      "status": "pass",
+      "detail": "MAPE及masked约束使用q>0、q>=300k、q>=1m，均为预测支持掩码；没有实际未来流量门控。mixture/all_four各用登记的native中点质量和等权/同时约束假设，未读取batch14或19的拟合质量，也未新增支持值。predicted_risk_constraints_pass只描述旧预测分布模型，不能解释为真实五风险保证。"
+    },
+    {
+      "id": "FIXED_RETAINED_COMPONENT",
+      "status": "pass",
+      "detail": "input_receipt记录的batch20 predictions、原CONTRACT和本计划哈希均匹配。原20 gate/accepted/official仍为false，原固定候选没有被重标通过。新stage使用相同已部署source delta，对每个parent先做登记15%物理bound，再计算其自身alpha；12个保存输出均处在对应固定delta线段上，无反向、外推、额外权重或候选切换。"
+    },
+    {
+      "id": "FIT_TRUTH_SEPARATE_FROM_ROOT",
+      "status": "pass_with_limits",
+      "detail": "main虽预先物化861/1150的FIT真值，但只将其用于build后的fit_report及臂选择，没有传入root/operator。算子在模块级定义，不捕获main局部cases。旧delta/父模型本身已经使用旧FIT训练或选择信息，这一继承保留；新算子无新增真值访问不等于本次FIT为外样本或独立验证。"
+    },
+    {
+      "id": "NO_NEW_RAW_DATA_OR_MODELS",
+      "status": "pass_with_limits",
+      "detail": "新运行仅使用已验证weekday文件评分两窗及既有冻结预测/quantiles，没有新Grid raw、Sunday观测、模型或组合拟合。旧Cell/LoRA/parent的Sunday与历史选择继承仍有效。batch20的1439已暴露，且本试验明确是由其失败触发的posthoc开发假设，不能宣称新盲测。"
+    },
+    {
+      "id": "ADMISSION_AND_LATE_STATE",
+      "status": "pass",
+      "detail": "本次没有新teacher/blend pilot，事前明确使用原full-performance 0.01%规则作为pre-late门槛；既有0.1% pilot失败不被追认。两个固定臂均不合格，selection先冻结并于line114返回；build(1439)位于其后。fit_predictions恰有两臂×两窗×三parent共12数组，无新1439 projection、晚期results/predictions、CSV或提交。"
+    }
+  ],
+  "next_directions": [
+    "关闭该固定expected-risk projection operator，不改变expert约束、质量、迭代次数或阈值来救回结果。",
+    "保留batch20拒绝和本次真实FIT失败；预测分布约束通过及局部RMSE信号均不能计为升级。",
+    "若未来有实质新机制，另行登记，并继续区分无新增标签访问、旧FIT继承与真正独立验证。"
+  ],
+  "evidence": {
+    "review_method": "只审新PREDECLARED/run/selection/receipt和必要输出数据流；复用旧source/decoder/评分边界。静态核对operator无真值入口，并验证12个输出处于冻结component线段及原20拒绝状态；不重跑实际40步求根、训练或1439评分，不读Sunday/他人审查，只写本文件。",
+    "key_locations": [
+      "PREDECLARED.json:3-11",
+      "run.py:15-37,57-80,89-115",
+      "input_receipt.json",
+      "selection.json:arms,chosen_before1439,late1439_built_or_scored"
+    ],
+    "operator_and_source_checks": {
+      "constructor_arguments": ["self","p","delta","q","mass"],
+      "truth_names_in_operator": [],
+      "bisection_iterations": 40,
+      "source_predictions_contract_plan_hashes_match": true,
+      "source20_performance_gate_still_false": true,
+      "source20_accepted_upgrade_still_false": true,
+      "source20_official_submission_still_false": true,
+      "all_12_outputs_on_registered_component_segment": true,
+      "all_12_predicted_risk_constraint_reports_pass": true
+    },
+    "artifact_checks": {
+      "FIT_arrays": 12,
+      "keys_exactly_two_arms_two_FIT_origins_three_parents": true,
+      "all_output_shapes": [289,30],
+      "all_outputs_finite_nonnegative": true,
+      "new1439_projection_output": false,
+      "late_results_or_predictions_present": false,
+      "csv_files": 0
+    },
+    "qualification": {
+      "mixture_minimum_source_FIT_gain_pct": -0.12302629170650725,
+      "all_four_minimum_source_FIT_gain_pct": -0.030067434368352686,
+      "required_full_per_window_gain_pct": 0.01,
+      "both_eligible_before1439": false,
+      "chosen_before1439": null,
+      "selection_frozen": true,
+      "late1439_built_or_scored": false,
+      "accepted_upgrade": false,
+      "official_submission": false
+    }
+  }
+}

@@ -44,7 +44,7 @@ def main():
         j=read(scs);g=[min(v['gain_pct'][i] for k,v in j['fit'].items() if k.endswith('_source')) for i in range(5)]
         add(12,'joint19 SCS replication','sameproblem, minimum per metric over twoFIT','Substantial; R65/R81 constrained',g,
             'requires_postfreeze' if j['eligible_before1439'] else 'numerical_or_performance_rejection','not a new algorithm or accepted upgrade')
-    for batch in (13,14,15,16,18):
+    for batch in (13,14,15,16,18,22,23,26):
         path=HERE/f'batch{batch:02}/selection.json'
         if path.exists():
             for arm,v in read(path)['arms'].items():
@@ -61,6 +61,34 @@ def main():
         add(19,'conditional rank mass','minimum per metric over twoFIT windows','Substantial; frozen14global mass control',
             {m:min(r[m] for r in v['fit_gains_pct'].values()) for m in METRICS},'rejected',
             'minimumFIT and globalincrement below thresholds; no1439')
+    if (HERE/'batch20/postfreeze/results.json').exists():
+        j=read(HERE/'batch20/postfreeze/results.json');r=j['comparisons']['source']
+        add(20,'fixed retained joint19 output','three-window pooled','Substantial; prospective numericalrevision',r['pooled']['gain_pct'],
+            'rejected','1439 four risks regress; fixedcandidate closed, original12 failures unchanged')
+    if (HERE/'batch21/selection.json').exists():
+        j=read(HERE/'batch21/selection.json')
+        for arm,v in j['arms'].items():
+            add(21,arm,'minimum per metric over twoFIT windows','Substantial; predictive expected-risk projection',
+                {m:min(row['gain_pct'][m] for row in v['reports']['source'].values()) for m in METRICS},'rejected',
+                'true risk regression despite posterior constraints; no1439')
+    if (HERE/'batch24/selection.json').exists():
+        j=read(HERE/'batch24/selection.json');v=j['pooled']
+        add(24,'balanced auxiliary latent head','minimum per metric over twoFIT windows','Substantial; frozen23 controls',
+            {m:min(r[m] for r in v['fit_gains_pct'].values()) for m in METRICS},'rejected',
+            'below minimumFIT and stronger frozen control; no1439')
+    if (HERE/'batch25/selection.json').exists():
+        j=read(HERE/'batch25/selection.json');late=HERE/'batch25/postfreeze/results.json'
+        if late.exists():
+            r=read(late)
+            add(25,'joint39 paired residual','three-window pooled','Substantial; frozen39 coefficients',
+                r['comparisons']['source']['pooled']['gain_pct'],
+                'awaiting_reviews' if r['performance_gate_pass'] else 'rejected',
+                'full per-window/source/legacy gates passed; reviews required' if r['performance_gate_pass'] else 'late full gate failed; bank closed')
+        else:
+            gains=[min(v['gain_pct'][i] for k,v in j['fit'].items() if k.endswith('_full_source')) for i in range(5)]
+            add(25,'joint39 paired residual','minimum per metric over twoFIT windows','Substantial; head-off stress',gains,
+                'awaiting_late_validation' if j['candidate_output_eligible'] else 'rejected','FIT is not full or official qualification')
+    rows.sort(key=lambda row:int(row['batch']))
     path=HERE/'EXPERIMENTS.csv'
     with path.open('w',encoding='utf-8-sig',newline='') as f:
         writer=csv.DictWriter(f,fieldnames=list(rows[0]));writer.writeheader();writer.writerows(rows)
@@ -74,7 +102,7 @@ def main():
     state['completed_batches']['12']={'experiments':['S5 joint19 conditional physical-bound fit'],'Clarabel_strict_status':'optimal_inaccurate',
         'Clarabel_minFIT_pct':read(HERE/'batch12/selection.json')['minimum_source_FIT_gain_pct'],'reviews_status':'running',
         'SCS_replication_status':read(scs)['status'] if scs.exists() else 'running','accepted':False,'late1439_built_or_scored':False}
-    for batch in (13,14,15,16,18):
+    for batch in (13,14,15,16,18,22,23,26):
         folder=HERE/f'batch{batch:02}'
         if (folder/'selection.json').exists():
             j=read(folder/'selection.json')
@@ -110,6 +138,68 @@ def main():
             'performance_qualified':False,'three_reviews_complete':len(list((HERE/'batch19').glob('review_*.json')))==3,
             'recipe_closed':True,'late1439_built_or_scored':False,'accepted':False}
         state['next_work']='Finish19 reviews. Three reviewers are consulting on whether a prospective fixed-retained-parameter output-validation protocol is scientifically appropriate after strictoptimizer-status rejection. No protocol revision, late1439 reconstruction or newfit yet. Keep batch12 original/SCS failures and all performance thresholds; do not silently relabel or retry.'
+    if (HERE/'batch20/postfreeze/results.json').exists():
+        j=read(HERE/'batch20/postfreeze/results.json')
+        state['completed_batches']['20']={'prospective_output_numerical_revision':True,'original12_not_reclassified':True,
+            'new_late_teacher_fits':11,'source1439_gain_pct':j['comparisons']['source']['windows']['1439']['gain_pct'],
+            'source_pooled_gain_pct':j['comparisons']['source']['pooled']['gain_pct'],'performance_qualified':False,
+            'three_reviews_complete':len(list((HERE/'batch20').glob('review_*.json')))==3,'fixed_candidate_closed':True,'accepted':False}
+    if (HERE/'batch21/selection.json').exists():
+        j=read(HERE/'batch21/selection.json')
+        state['completed_batches']['21']={'arms_minFIT_gain_pct':{k:v['minimum_source_FIT_gain_pct'] for k,v in j['arms'].items()},
+            'new_fits':0,'performance_qualified':False,'three_reviews_complete':len(list((HERE/'batch21').glob('review_*.json')))==3,
+            'late1439_built_or_scored':False,'recipe_closed':True,'accepted':False}
+        import numpy as np
+        changed={}
+        with np.load(HERE/'batch12/fit_inputs.npz',allow_pickle=False) as before,np.load(HERE/'batch21/fit_predictions.npz',allow_pickle=False) as after:
+            for arm in j['arms']:
+                changed[arm]={str(o):{n:int(np.count_nonzero(after[f'{arm}_{o}_{n}']!=before[f'{o}_{n}'])) for n in ('source','R65','R81')} for o in (861,1150)}
+        (HERE/'batch21/CLARIFICATIONS.json').write_text(json.dumps({'original_selection_counters':'internal alpha-space; tinypositive alpha can round to unchanged saved prediction',
+            'actual_saved_output_changed_points':changed,'score_or_rejection_changed':False,
+            'untriggered_tie_break_difference':'Plan mentions RMSE tie-break; archived selector implements onlyminimumFIT. Botharms ineligible, no choice or numerical output affected; recipeclosed, no rerun.'},ensure_ascii=False,indent=2),encoding='utf-8')
+    if (HERE/'batch23/selection.json').exists():
+        j=read(HERE/'batch23/selection.json')
+        state['completed_batches']['23'].update({'new_head_parameters_each':15360,'new_GPU_head_fits':2,'backbone_trained':False,
+            'validation_use_head':{k:v['use_head_by_prefix_validation'] for k,v in j['prefix_training'].items()},
+            'head_increment_pp':j['head_increment_pp']})
+        state['new_gpu_training']=True
+        state['gpu_inference_completed']='7 PFN contextual fits plus2 trained15360parameter frozen-Cisco heads completed; no publicbackbone parameters updated'
+    if (HERE/'batch24/native_job.json').exists():
+        state['current_gpu_job']={'batch':24,'kind':'same frozenCisco head,187additional weekday entities, onlyaux encoding new',
+            'registered':read(HERE/'batch24/native_job.json'),'terminal':read(HERE/'batch24/TERMINAL.json') if (HERE/'batch24/TERMINAL.json').exists() else 'terminal not yet fetched'}
+        state['next_work']='Fetch existing registered24job, fixed outerFIT vs frozen23controls, then3reviews. No new1439/CSV/official unless allgates. Stages20-23 are closed failures; preserve partial evidence, no threshold/seed/loss/rank sweeps. Goal remains active and unachieved.'
+    if (HERE/'batch24/selection.json').exists():
+        j=read(HERE/'batch24/selection.json')
+        state['completed_batches']['24']={'pooled_minFIT_gain_pct':j['pooled']['min_fit_gain_pct'],
+            'new_GPU_head_fits':2,'performance_qualified':False,'recipe_closed':True,
+            'three_reviews_complete':len(list((HERE/'batch24').glob('review_*.json')))==3,
+            'late1439_built_or_scored':False,'accepted':False}
+        state['gpu_inference_completed']='7 PFN contextual fits and4 small frozen-Cisco head fits completed through24; no backbone updated'
+    if (HERE/'batch25/selection.json').exists():
+        j=read(HERE/'batch25/selection.json');late=HERE/'batch25/postfreeze/results.json'
+        r=read(late) if late.exists() else None
+        state['completed_batches']['25']={'minimum_fullFIT_gain_pct':j['actual_minimum_source_fullFIT_gain_pct'],
+            'minimum_head_off_FIT_gain_pct':j['actual_minimum_source_fallback_gain_pct'],
+            'weights_frozen_before_late_work':(HERE/'batch25/FREEZE.json').exists(),
+            'late1439_built_or_scored':r is not None,'performance_qualified':r['performance_gate_pass'] if r else False,
+            'three_reviews_complete':len(list((HERE/'batch25').glob('review_*.json')))==3,'accepted':False}
+        state['current_gpu_job']={'batch':25,'registered':read(HERE/'batch25/native_job.json') if (HERE/'batch25/native_job.json').exists() else None,
+            'terminal':read(HERE/'batch25/TERMINAL.json') if (HERE/'batch25/TERMINAL.json').exists() else 'running'}
+        state['next_work']='Frozen39 joint candidate: finish once-only1439 reconstruction and fullscore, then affected3reviews. No1439-driven refit. FIT .48925% is not official1% success.' if r is None else (
+            'Complete affected3reviews and evaluate next prospective qualification step; no official1% claim from development windows.' if r['performance_gate_pass'] else
+            'Joint39 fixed candidate failed late gate; close bank without weight/group/clip retry. Preserve partial evidence, complete3reviews and sync. Goal active and unachieved.')
+        if r is not None:state['completed_batches']['25']['source1439_gain_pct']=r['comparisons']['source']['windows']['1439']['gain_pct']
+    if (HERE/'batch26/native_job.json').exists():
+        state['current_gpu_job']={'batch':26,'registered':read(HERE/'batch26/native_job.json'),
+            'terminal':read(HERE/'batch26/TERMINAL.json') if (HERE/'batch26/TERMINAL.json').exists() else 'running'}
+        state['next_work']='Finish registered full289 direct-point-risk job: joint/role matched4smallhead fits with zero learned feedback. Score frozen paired5 FIT once,3reviews; no1439 unless qualified. Closed25 not retuned; partial pooled gains not accepted.'
+    if (HERE/'batch26/selection.json').exists():
+        j=read(HERE/'batch26/selection.json')
+        state['completed_batches']['26'].update({'new_head_parameters_each':5925,'new_GPU_head_fits':4,
+            'chosen_before1439':j['chosen_before1439'],'role_increment_pp':j['role_increment_pp'],
+            'recipe_closed':not j['eligible_before1439']})
+        state['gpu_inference_completed']='7 PFN contextual fits plus9 small frozen-Cisco head fits completed through26; no backbone parameters updated'
+        state['next_work']='Freeze qualified26choice before any1439 reconstruction; three independent reviews required.' if j['eligible_before1439'] else 'Direct-point26recipe failed FIT; no1439, close both fixed arms, finish3reviews and sync. Goal active, no accepted upgrade or official submission.'
     (HERE/'RUN_STATE.json').write_text(json.dumps(state,ensure_ascii=False,indent=2),encoding='utf-8')
     print(json.dumps({'experiment_rows':len(rows),'distinct_reference_scopes_explicit':True,'accepted_upgrades':0,'official_submissions':0,'SCS_completed':scs.exists()}))
 

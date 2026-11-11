@@ -1,0 +1,234 @@
+{
+  "role": "data_integrity",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "review_finalized": true,
+  "blockers": [
+    {
+      "scope": "performance",
+      "detail": "source 1439 only RMSE improves; MAE/MAPE/MAPE_ge_300000/MAPE_ge_1000000 regress, violating frozen each-window five-risk >=0.01% gate."
+    },
+    {
+      "scope": "performance",
+      "detail": "source pooled MAPE and MAPE_ge_300000 regress; R65/R81 also fail 1439 and pooled nonregression. RMSE partial gains do not qualify."
+    }
+  ],
+  "findings": [
+    {
+      "id": "D01",
+      "severity": "info",
+      "title": "固定候选身份与旧失败状态保留",
+      "detail": "CONTRACT、FREEZE、batch12 原selection的19维权重逐位一致，方向顺序一致。source selection/fit_inputs/basis、revision和新旧pipeline SHA均匹配冻结记录。原Clarabel仍optimal_inaccurate、fit_success=false、eligible_before1439=false、late1439_built_or_scored=false。新轮是透明的输出数值准则修订，不追认旧轮成功、不声明最优。文件时间顺序支持先注册/冻结、后新增输出，但时间戳本身不构成独立不可篡改的时序证明。"
+    },
+    {
+      "id": "D02",
+      "severity": "info",
+      "title": "新增1439训练数据与PFN context因果对齐",
+      "detail": "复用既有32/44维特征及visible去重证据，针对新增1439核得1103个唯一目标时刻、33090点，最近forecast优先，maxlabel=1438、无重复目标；四组行数289/236/289/289。以seed1903重建2040行PFN packet，每Cell68点，context indices/features/physical residual target÷1e6/label rows/source origins/cells/reference/query全部逐位一致。新增query首32维等于native32；将1439及以后标签置NaN后44维特征不变。仅读取许可weekday_train，未读取Sunday或原始全周/Grid CSV。"
+    },
+    {
+      "id": "D03",
+      "severity": "info",
+      "title": "保存教师与物理head精确重建",
+      "detail": "仅加载10个已保存LGB模型做推理，无重训；visible五个32维、state五个44维，各60树。物理残差乘1e6后按固定cap=.15裁剪，重建结果与lgb_heads.npz逐位一致。PFN输入/输出SHA、原11脚本的四项登记替换、复制plan及complete终态匹配；一个1439/32 contextual fit记录3.771667763秒。独立重建21点概率mass（sum1）、physical support、逆权重/阈值中位数和五个15%动作，与原physical decoder逐位一致。"
+    },
+    {
+      "id": "D04",
+      "severity": "info",
+      "title": "新增19方向组装和裁剪符合冻结顺序",
+      "detail": "按visible5、state5、pfn32五动作、E08、E10、E14、weekday_clock_empirical组装为289×30×19。每方向先按source的15%范围裁剪，再乘唯一原权重；对每parent分别裁最终delta后输出。19个component新增裁剪计数均0，各parent的1439最终部署裁剪均0。source组合幅度最大12.1876511%，R65为12.7653880%，R81为12.1647165%，均在15%物理界内。保存三个parent的1439预测精确相等；861/1150只核装配身份，复用原已验证FIT评分，未重复拟合/求解。"
+    },
+    {
+      "id": "D05",
+      "severity": "info",
+      "title": "实际五项评分和拒绝终态准确",
+      "detail": "独立按raw流量单位MAE/RMSE、百分比MAPE以及truth>=300000/1000000掩码重算新1439与三窗点池化；pooled是拼接样本后评分，非窗口分数平均。与results最大原始指标误差1.1641532182693481e-10，gain误差2.220446049250313e-14个百分点。1439 source gains约-0.0421575/+0.2196588/-0.3897671/-1.0470261/-0.4245659%；pooled约+0.1309878/+0.1719749/-0.0307171/-0.2583499/+0.0061498%。performance_gate_pass=false、accepted_upgrade=false、official_submission=false准确，候选应关闭。"
+    }
+  ],
+  "next_directions": [
+    "保留batch12原Clarabel及SCS严格状态失败；batch20保存实际后验开发结果，不用RMSE局部收益改写完整五指标结论。",
+    "关闭本固定候选，不据已见1439重新选择权重、教师配方、裁剪或门槛；本次无CSV/官网晋级。",
+    "未来若有独立新假设，应前瞻登记，避免把已暴露的861/1150/1439开发窗称为盲验证。"
+  ],
+  "evidence": {
+    "scope": "仅新late1439数据包/教师推理/19方向组装/冻结身份与1439、pooled评分；旧有效评分和FIT可行性证据复用。无模型训练、无新solver、无Sunday/全周/Grid raw CSV访问，无其他审查员输出访问。",
+    "inputs": [
+      "batch20/CONTRACT.json",
+      "batch20/PROTOCOL_REVISION.json",
+      "batch20/CONSULTATION.json",
+      "batch20/register.py",
+      "batch20/late_pipeline.py",
+      "batch20/postfreeze/FREEZE.json",
+      "batch20/postfreeze/teacher_metadata.json",
+      "batch20/postfreeze/lgb_heads.npz",
+      "batch20/postfreeze/inputs/1439.npz",
+      "batch20/postfreeze/inputs/1439.json",
+      "batch20/postfreeze/REMOTE_RECIPE.json",
+      "batch20/postfreeze/trained_pfn/1439_32.npz",
+      "batch20/postfreeze/trained_pfn/1439_32.json",
+      "batch20/postfreeze/TERMINAL.json",
+      "batch20/postfreeze/results.json",
+      "batch20/postfreeze/predictions.npz",
+      "batch12/selection.json",
+      "batch12/basis.json",
+      "batch12/fit_inputs.npz",
+      "batch20/postfreeze/visible/trained/1439/{mae,rmse,mape,m3,m1}.txt",
+      "batch20/postfreeze/state/trained/1439/{mae,rmse,mape,m3,m1}.txt",
+      "许可weekday_train.csv及既有冻结Substantial/R65/R81/02/04/01预测（沿用既有来源映射）"
+    ],
+    "source_identity": {
+      "selection_sha256": "356c546669d5d7e45631b229616fac5b20b524ac1a074bc52f27079f4a0d45ee",
+      "fit_inputs_sha256": "bec0361212004404f5559ab5f5f4c0d346c5d6da64d1b32fdaeb77d4c7e627c0",
+      "basis_sha256": "143da6742f15dd6b9d006d345906fa80b95592acfc4a8075f6fdc940a74237c2",
+      "revision_sha256": "5a9c10f5de9f4c2453313db6eafe39cda0ceba0398127b4b3a2e1f92b900a474",
+      "new_pipeline_sha256": "6c0ddaf4e996db984ce41ea6ef5bb77349c49b0250a170f6626fc74197019993",
+      "late_packet_sha256": "97f5870842cd426cd42d802ca0007396ce784962891fb52c4fd86e0424e05ad5",
+      "late_PFN_output_sha256": "3b12e0a23db59cf45c83cf1adeccc360939c03d7b1f1bbd8b3f6bc652bae3b95",
+      "all_checked": true
+    },
+    "new_data": {
+      "groups": {
+        "336": {
+          "first_h": 0,
+          "last_h": 288,
+          "count": 289
+        },
+        "625": {
+          "first_h": 0,
+          "last_h": 235,
+          "count": 236
+        },
+        "861": {
+          "first_h": 0,
+          "last_h": 288,
+          "count": 289
+        },
+        "1150": {
+          "first_h": 0,
+          "last_h": 288,
+          "count": 289
+        }
+      },
+      "unique_target_times": 1103,
+      "training_points": 33090,
+      "max_training_label": 1438,
+      "context_rows": 2040,
+      "per_cell_context": 68,
+      "context_min_label": 337,
+      "context_max_label": 1438,
+      "all_packet_arrays_exact": true,
+      "native32_exact": true,
+      "query_future_truth_nan_invariance": true,
+      "cap_fraction": 0.15
+    },
+    "late_output": {
+      "heads_shape": [
+        289,
+        30,
+        19
+      ],
+      "LGB_saved_model_rebuild_exact": true,
+      "PFN_independent_decoder_exact": true,
+      "probability_mass_sum": 1,
+      "component_clip_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "deployment_clip_counts": {
+        "source": 0,
+        "R65": 0,
+        "R81": 0
+      },
+      "max_delta_fraction": {
+        "source": 0.12187651102953542,
+        "R65": 0.12765387991693442,
+        "R81": 0.12164716466736365
+      }
+    },
+    "independent_scoring": {
+      "metric_order": [
+        "MAE",
+        "RMSE",
+        "MAPE",
+        "MAPE_ge_300000",
+        "MAPE_ge_1000000"
+      ],
+      "late_truth_mask_counts": {
+        "ge_300000": 7465,
+        "ge_1000000": 4947
+      },
+      "pooled_truth_mask_counts": {
+        "ge_300000": 22324,
+        "ge_1000000": 14588
+      },
+      "max_abs_metric_error": 1.1641532182693481e-10,
+      "max_abs_gain_pp_error": 2.220446049250313e-14,
+      "source_1439_gain_pct": [
+        -0.04215748848304113,
+        0.2196587904216618,
+        -0.3897671336175357,
+        -1.0470261437492523,
+        -0.4245658666461871
+      ],
+      "source_pooled_gain_pct": [
+        0.13098784579577138,
+        0.1719749183190955,
+        -0.03071710596398436,
+        -0.2583499291180624,
+        0.006149823777823471
+      ],
+      "R65_1439_gain_pct": [
+        -0.0995515890445331,
+        0.19304226628495957,
+        -0.5333719699869732,
+        -1.0472529657316487,
+        -0.5234612543180583
+      ],
+      "R65_pooled_gain_pct": [
+        0.1233241298258192,
+        0.16544437384172772,
+        -0.11223332612524395,
+        -0.22988028681039108,
+        -0.004225866689133717
+      ],
+      "R81_1439_gain_pct": [
+        -0.04535185629188643,
+        0.22020285547798002,
+        -0.40486860591402163,
+        -1.0364639625464411,
+        -0.43142761702767984
+      ],
+      "R81_pooled_gain_pct": [
+        0.14088393954724276,
+        0.17318578450754574,
+        -0.023662086889530975,
+        -0.24035196447949048,
+        0.02912565478987439
+      ]
+    },
+    "terminal": {
+      "performance_gate_pass": false,
+      "late1439_built_or_scored": true,
+      "accepted_upgrade": false,
+      "official_submission": false
+    },
+    "runtime": "py -3.13 -X utf8; inference only from installed LightGBM; sys.dont_write_bytecode=True"
+  }
+}

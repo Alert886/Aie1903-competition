@@ -1,0 +1,187 @@
+{
+  "role": "data_integrity",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "review_finalized": true,
+  "blockers": [
+    {
+      "scope": "performance",
+      "detail": "New minimum FIT gain=0.03322797232425678% <0.1%; increment over best frozen23 control=-0.02591132520396444pp <+0.01pp. Improvement over23 fitted alone does not satisfy declared matched gate."
+    }
+  ],
+  "findings": [
+    {
+      "id": "D01",
+      "severity": "info",
+      "title": "新增217缓存身份及target30重用一致",
+      "detail": "核对source217 packet/meta、source_preflight/preparer/PLAN和本轮plan的SHA；mapping_fitted_through=287严格早于val起点，metadata无Sunday/futuretruth。新packet所有history/columns/timestamps/future timestamps与已封存source217逐位一致，首30又与23逐位一致；无raw217CSV访问。frozen_core与23完整核心脚本SHA相同。target training/val cache、raw output和trace复制文件SHA与23一致；23原拒绝/两个控制结果字典保留。前288步217列hash均不同仅证明该前缀值列区分，不构成新增独立日期/周数。"
+    },
+    {
+      "id": "D02",
+      "severity": "info",
+      "title": "187辅助序列顺序、标签及逆重复权重准确",
+      "detail": "固定32cuts按cut-major、aux cell30..216排序，32×187=5984 cases；拼在960个target cases后，共6944×1280 H、6944×128×16 base、6944×128 target/weight。新增cuts/cells/label rows/target与canonical217历史逐位一致，target960及val数据全部逐位重用。权重逐位等于1/时间重复次数，全部217实体每个训练目标时间累计权重与1误差<=5.22e-8。全部训练时间在target val前，最大原index732/1021，val733..860/1022..1149；aux也未包含target val期间标签。数据扩充增加实体与编码计算量，不增加日期或optimizer更新数。"
+    },
+    {
+      "id": "D03",
+      "severity": "info",
+      "title": "归一化和32+32采样符合登记配方",
+      "detail": "latent mean=.5 mean(target H)+.5 mean(aux H)，variance=.5 E_target[(H-mean)²]+.5 E_aux[(H-mean)²]含组间差，std floor.1。独立float64统计与保存float32参数mean最大差3.08e-7/std差1.04e-7。新增aux物理scale=max(std(context最近512),1)精确重建。seed1903第一步确为32target+32aux无放回case，零初始输出loss误差<3.91e-9。50/50是case采样及latent总体混合口径；loss仍按每target倒数重复权重统一除sumw，单batch两组加权损失占比可不同，不声称每一步risk贡献严格各半。核心loss/15360参数/100updates/AdamW及梯度裁剪复用23有效证据。"
+    },
+    {
+      "id": "D04",
+      "severity": "info",
+      "title": "保存head、target-only val及rollout可CPU重建",
+      "detail": "只做NumPy已存参数前向，无训练/GPU调用。15360参数形状与23一致；val_h/base/target完全重用30target的128步。CPU val head loss与GPU记录最大差7.81e-10，861 .53281218>.53026221回退，1150 .52710345<.53027301使用head，门控准确。第一stage H/base/scale与23control逐位相同，三stage context长n/n+128/n+256、按实际保存mean递推重算scale逐位一致。861 fallback/control精确重建；1150 learned NumPy float32 vs GPU最大2流量单位、RMS=.03752588，非bitwise重放，实际保存输出用于评分。原23 control完整289mean/15Q指纹0。"
+    },
+    {
+      "id": "D05",
+      "severity": "info",
+      "title": "实际head/五风险和失败终态一致",
+      "detail": "用已验证同23 physical decoder（非负排序15Q/midpoint mass/逆support masks）从本轮实际保存forecast重建两个289×30×5 head，均与fit_heads逐位一致，点帽15%。既有signed weights正负拆分、box与sum限制一致。实际预测独立评分gain误差<=2.22e-14pp，minFIT=.03322797232426%，vs23 fitted +.01495613591673pp但vs最佳zero-head control -.02591132520396pp；仍不达绝对.1%与最佳对照+.01pp。eligible=false/late=false/accepted=false/official=false准确，未生成1439/results/predictions。861 fallback head与control相同但共同FIT weights不同，可导致其最终分数不同，不是数据失真。"
+    }
+  ],
+  "next_directions": [
+    "关闭本固定balanced aux latent-head配方；保留比23 fitted略好但低于最佳zero-head及绝对门槛的完整结论。",
+    "复用现有数据/CPU重建/实际保存分数证据，不为逐位CPU/GPU一致重训，不追加ratio/entitysubset/rank/step sweep。",
+    "保持0晋级、无1439/CSV/官网；增加实体不能表述为新增独立时间验证。"
+  ],
+  "evidence": {
+    "scope": "仅新增canonical217 packet身份、187aux训练cache、case顺序/权重/latent统计/采样、target-only val/CPU已存head与trace输出及实际score；23核心loss/decoder/来源证据复用，无raw217CSV/Sunday/全周CSV、无训练/安装/GPU调用、无其他审查员输出访问。",
+    "files": [
+      "batch24/PREDECLARED.json",
+      "batch24/CORE_REUSE.json",
+      "batch24/prepare.py",
+      "batch24/run_remote.py",
+      "batch24/frozen_core.py",
+      "batch24/evaluate.py",
+      "batch24/inputs/{861,1150}.npz/json及target_cache/target_trace/target_raw.npz",
+      "batch24/trained/{861,1150}_training_cache.npz",
+      "batch24/trained/{861,1150}_head.npz",
+      "batch24/trained/{861,1150}_rollout_trace.npz",
+      "batch24/trained/{861,1150}.npz/json",
+      "batch24/fit_heads.npz",
+      "batch24/selection.json",
+      "batch24/TERMINAL.json",
+      "crossseries_forecast_risk_20261111/inputs/{571,860}.npz/json及对应source_preflight/prepare/PLAN身份",
+      "已验证batch23对应cache/control/selection与许可weekday_train.csv（仅实际FIT评分）"
+    ],
+    "frozen_core_exact": true,
+    "frozen23_controls_exact": true,
+    "new_data_and_cpu_replay": {
+      "861": {
+        "source217_packet_and_metadata_SHA_verified": true,
+        "source_preflight_preparer_plan_SHA_verified": true,
+        "first30_history_timestamps_exact": true,
+        "first288_unique_valuecolumns": 217,
+        "target_cache_exact_reuse": true,
+        "full_shape": [
+          6944,
+          1280
+        ],
+        "target_cases": 960,
+        "aux_cases": 5984,
+        "aux_cells_minmax": [
+          30,
+          216
+        ],
+        "aux_order_labels_targets_weights_exact": true,
+        "max_training_original_label": 732,
+        "val_first_original_label": 733,
+        "val_last_original_label": 860,
+        "duplicate_label_weight_mass_error": 5.21540641784668e-08,
+        "aux_scale_exact": true,
+        "half_target_half_aux_normalization_max_error": {
+          "mean": 3.0749988777500903e-07,
+          "std": 4.441669898547218e-08
+        },
+        "first32plus32_step1_loss_error": 2.4590388059131385e-09,
+        "CPU_val_control_loss": 0.5302622093672746,
+        "CPU_val_head_loss": 0.5328121807912226,
+        "reported_val_head_loss": 0.5328121810413812,
+        "serve_head": false,
+        "CPU_rollout_max_abs_error": 0,
+        "CPU_rollout_RMS_error": 0,
+        "control_arrays_exact_23": true
+      },
+      "1150": {
+        "source217_packet_and_metadata_SHA_verified": true,
+        "source_preflight_preparer_plan_SHA_verified": true,
+        "first30_history_timestamps_exact": true,
+        "first288_unique_valuecolumns": 217,
+        "target_cache_exact_reuse": true,
+        "full_shape": [
+          6944,
+          1280
+        ],
+        "target_cases": 960,
+        "aux_cases": 5984,
+        "aux_cells_minmax": [
+          30,
+          216
+        ],
+        "aux_order_labels_targets_weights_exact": true,
+        "max_training_original_label": 1021,
+        "val_first_original_label": 1022,
+        "val_last_original_label": 1149,
+        "duplicate_label_weight_mass_error": 4.470348358154297e-08,
+        "aux_scale_exact": true,
+        "half_target_half_aux_normalization_max_error": {
+          "mean": 2.040172493167347e-07,
+          "std": 1.0303487751883722e-07
+        },
+        "first32plus32_step1_loss_error": 3.900896994313285e-09,
+        "CPU_val_control_loss": 0.5302730060851475,
+        "CPU_val_head_loss": 0.5271034486431,
+        "reported_val_head_loss": 0.5271034494235517,
+        "serve_head": true,
+        "CPU_rollout_max_abs_error": 2,
+        "CPU_rollout_RMS_error": 0.037525884791830756,
+        "control_arrays_exact_23": true
+      }
+    },
+    "independent_scoring": {
+      "scores": {
+        "861": {
+          "gain_pct": {
+            "MAE": 0.09099616919415743,
+            "RMSE": 0.03322797232429009,
+            "MAPE": 0.033227972324312294,
+            "MAPE_ge_300000": 0.033227972324312294,
+            "MAPE_ge_1000000": 0.03322797232430119
+          },
+          "decode_saved_head_exact": true,
+          "max_head_fraction": 0.15,
+          "max_combined_delta_fraction": 0.04604556510126499
+        },
+        "1150": {
+          "gain_pct": {
+            "MAE": 0.21795198292678952,
+            "RMSE": 0.03322797232425678,
+            "MAPE": 0.27774326943682537,
+            "MAPE_ge_300000": 0.3591746199220869,
+            "MAPE_ge_1000000": 0.14467649083124146
+          },
+          "decode_saved_head_exact": true,
+          "max_head_fraction": 0.15,
+          "max_combined_delta_fraction": 0.07485191548356963
+        }
+      },
+      "minimum_FIT_gain_pct": 0.03322797232425678,
+      "best_control_minimum_FIT_gain_pct": 0.059139297528221224,
+      "increment_over_best_control_pp": -0.02591132520396444,
+      "increment_over_23fitted_pp": 0.014956135916732727,
+      "max_abs_gain_pp_error": 2.220446049250313e-14,
+      "late_built": false
+    },
+    "float_precision_limit": "NumPy CPU cached-head replay does not re-encode the frozen GPU backbone or replay optimizer trajectory.1150 fitted max raw-flow discrepancy2, RMS .03753; actual saved GPU forecasts decode exactly to saved heads.",
+    "terminal": {
+      "complete": true,
+      "eligible_before1439": false,
+      "late1439_built_or_scored": false,
+      "accepted_upgrade": false,
+      "official_submission": false
+    },
+    "runtime": "py -3.13 -X utf8; NumPy CPU; sys.dont_write_bytecode=True"
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "role": "data_integrity",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "review_finalized": true,
+  "blockers": [
+    {
+      "scope": "performance",
+      "detail": "own_only actual minimum FIT gain=0%; own_plus_children=0.0022264451379427896%, below fixed 0.1% pilot; children increment≈0.00222644513798pp below0.01pp. No arm eligible for1439."
+    }
+  ],
+  "findings": [
+    {
+      "id": "D01",
+      "severity": "info",
+      "title": "Cell尺度、权重、smooth-abs/MSE导数一致",
+      "detail": "每Cell target=(y-p)/mean(past p)，epsilon=.01*median(past y)/scale，预测残差乘回相同scale后裁±15%当前parent。own/child列用本Cell past输入均值/std（std floor1原流量单位）标准化，截距保留1，ridge包括所有12个系数。MSE loss=.5e²、gradient=Xᵀ(w e)/N+.1β、H=Xᵀdiag(w)X/N+.1I；其余loss=sqrt(e²+eps²)、gradient=Xᵀ(w e/r)/N+.1β、H=Xᵀdiag(w eps²/r³)X/N+.1I正确。四种absolute风险分别使用1、1/y及truth>=300k/1m的1/y权重，每个有效子集归一化mean1；掩码不足20行才零head。tiny独立scalar finite difference gradient最大1.84e-10、完整Hessian最大1.06e-9。"
+    },
+    {
+      "id": "D02",
+      "severity": "info",
+      "title": "新individual-child矩阵和past归一化可重放",
+      "detail": "复用已验证Grid membership/timestamp及visible去重映射；新矩阵为intercept+own forecast+固定最多10个child slots，own_only全child0，singleton组剩余slot0。核对每Cell query child值与许可冻结Grid预测对应列逐位一致，273索引正好分割。针对两个origin×两arm，重新按当前525/814个past唯一目标行计算全部input center/std、target scale、epsilon，与保存元数据逐位一致；maxlabel分别860/1149，均严格过去。两arm容量有效维数不同已在计划声明，不称等容量对照。"
+    },
+    {
+      "id": "D03",
+      "severity": "info",
+      "title": "600个保存参数/梯度与FIT heads精确重建",
+      "detail": "仅做已保存参数推理及必要梯度/Hessian验算，无L-BFGS/Newton/模型训练调用。4份参数共600个Cell-risk模型，均finite/success且g∞<=1e-5，最大9.405883697820739e-6；梯度大小元数据误差0。全部实际Hessian最小特征值>=.1，ridge使目标严格凸。按保存参数和同一past normalization重建四个289×30×5 head数组，与fit_heads.npz逐位一致，各点帽最大15%，未使用该origin当前或未来真值构造head。"
+    },
+    {
+      "id": "D04",
+      "severity": "info",
+      "title": "修复为同目标数值补正且终态充分可验",
+      "detail": "NUMERICAL_REPAIR保留首attempt在首次FIT前aborted，未把成功status当足够。仅children1150/Cellindex28/head2(MAPE)记录一步Newton：原g∞1.2142612361209192e-5超原阈值，最终独立重算3.2873477155475825e-10；最终Hessian最小特征值.1067283451。代码只在L-BFGS success但超阈值时允许一次同loss/full-Hessian correction，检查objective不增(+1e-12)、finite和原g∞<=1e-5，失败仍abort，无放宽门槛。三个完整参数文件在repair前保存、incomplete children1150在repair后，selection在其后；mtime只支持记录顺序，非不可篡改审计。修复前完整beta及前后objective未序列化，故不能独立逐值重放该Newton步或下降量；本次仅确认最终参数、导数、梯度和预测。无须为补记录重训。"
+    },
+    {
+      "id": "D05",
+      "severity": "info",
+      "title": "实际小收益及拒绝结论准确",
+      "detail": "沿用已验证signed split combiner，只核保存weights的正负拆分一致、box/sum限制与实际预测五风险，不重新求解。own_only权重全0，真实收益全0，报告-2.22e-14%仅浮点；children实际最小FIT=.00222644513794%，gain最大复核误差3.33e-14个百分点，children增量也不足.01pp。两个arm均不达.1%pilot，chosen=null、late=false、accepted=false、official=false准确，无1439参数/results/predictions。局部组合求解结果不构成更广模型不可行证明。"
+    }
+  ],
+  "next_directions": [
+    "关闭本固定individual-child ridge配方，保留真实小收益与0晋级；不据分数重选child、正则、权重、solver门槛或重训。",
+    "复用当前最终参数/梯度/预测审查证据。修复前beta/objective未保存的限制如实保留，不为补审计记录重跑。",
+    "后续独立新假设须前瞻登记；相同开发窗不算新增独立验证。"
+  ],
+  "evidence": {
+    "scope": "只新增batch22 loss/gradient/full Hessian、past normalization/individual-child矩阵、保存参数推理、repair记录及实际FIT scoring；不复查旧bank、不训练、不读Sunday/全周/Grid rawCSV、不读其他审查员输出。",
+    "files": [
+      "batch22/PREDECLARED.json",
+      "batch22/NUMERICAL_REPAIR.json",
+      "batch22/run.py",
+      "batch22/preflight.json",
+      "batch22/input_receipt.json",
+      "batch22/selection.json",
+      "batch22/fit_heads.npz",
+      "batch22/trained/{own_only,own_plus_children}/{861,1150}.json",
+      "许可weekday_train.csv",
+      "既有冻结Substantial及R70 Grid预测；沿用已验证273→30 membership/时间映射"
+    ],
+    "loss_derivative_checks": {
+      "rmse": {
+        "finite_difference_gradient_max_error": 1.595209520033336e-10,
+        "finite_difference_full_Hessian_max_error": 1.1539520033965189e-10,
+        "min_Hessian_eigenvalue": 0.32415688677794874
+      },
+      "absolute": {
+        "finite_difference_gradient_max_error": 1.8406468016429756e-10,
+        "finite_difference_full_Hessian_max_error": 1.0630952784751457e-09,
+        "min_Hessian_eigenvalue": 0.10014478513674441
+      }
+    },
+    "parameters_replay": {
+      "own_only_861": {
+        "training_rows": 525,
+        "max_label": 860,
+        "models": 150,
+        "skipped": 0,
+        "max_gradient": 2.2144075937063478e-07,
+        "min_Hessian_eigenvalue": 0.1,
+        "all_normalization_exact": true,
+        "saved_heads_exact": true,
+        "max_physical_fraction": 0.15
+      },
+      "own_only_1150": {
+        "training_rows": 814,
+        "max_label": 1149,
+        "models": 150,
+        "skipped": 0,
+        "max_gradient": 1.289468235228606e-07,
+        "min_Hessian_eigenvalue": 0.1,
+        "all_normalization_exact": true,
+        "saved_heads_exact": true,
+        "max_physical_fraction": 0.15
+      },
+      "own_plus_children_861": {
+        "training_rows": 525,
+        "max_label": 860,
+        "models": 150,
+        "skipped": 0,
+        "max_gradient": 9.405883697820739e-06,
+        "min_Hessian_eigenvalue": 0.1,
+        "all_normalization_exact": true,
+        "saved_heads_exact": true,
+        "max_physical_fraction": 0.15
+      },
+      "own_plus_children_1150": {
+        "training_rows": 814,
+        "max_label": 1149,
+        "models": 150,
+        "skipped": 0,
+        "max_gradient": 6.812143971228306e-06,
+        "min_Hessian_eigenvalue": 0.1,
+        "all_normalization_exact": true,
+        "saved_heads_exact": true,
+        "max_physical_fraction": 0.15
+      }
+    },
+    "max_recomputed_gradient": 9.405883697820739e-06,
+    "max_gradient_metadata_error": 0,
+    "minimum_actual_Hessian_eigenvalue": 0.1,
+    "polished_model": [
+      {
+        "origin": 1150,
+        "arm": "own_plus_children",
+        "cell_index": 28,
+        "head": 2,
+        "before_gradient": 1.2142612361209192e-05,
+        "saved_after_gradient": 3.2873477155475825e-10,
+        "recomputed_after_gradient": 3.2873477155475825e-10,
+        "polish_steps": 1,
+        "final_Hessian_min_eigenvalue": 0.10672834512254303
+      }
+    ],
+    "repair_replay_limit": "No pre-Newton full coefficients or objective-before/after serialized. Checked exact final parameters/gradient/Hessian/heads; no optimizer rerun.",
+    "record_file_mtimes_ns": {
+      "PREDECLARED.json": 1794430279453539600,
+      "trained/own_only/861.json": 1794430280952201700,
+      "trained/own_only/1150.json": 1794430281072592000,
+      "trained/own_plus_children/861.json": 1794430281692580000,
+      "NUMERICAL_REPAIR.json": 1794430397483228400,
+      "trained/own_plus_children/1150.json": 1794430399560775400,
+      "selection.json": 1794430399585822700
+    },
+    "independent_scoring": {
+      "metric_order": [
+        "MAE",
+        "RMSE",
+        "MAPE",
+        "MAPE_ge_300000",
+        "MAPE_ge_1000000"
+      ],
+      "gains_pct": {
+        "own_only": {
+          "861": {
+            "MAE": 0,
+            "RMSE": 0,
+            "MAPE": 0,
+            "MAPE_ge_300000": 0,
+            "MAPE_ge_1000000": 0
+          },
+          "1150": {
+            "MAE": 0,
+            "RMSE": 0,
+            "MAPE": 0,
+            "MAPE_ge_300000": 0,
+            "MAPE_ge_1000000": 0
+          }
+        },
+        "own_plus_children": {
+          "861": {
+            "MAE": 0.03000910212476171,
+            "RMSE": 0.0022264451379427896,
+            "MAPE": 0.24077120774099736,
+            "MAPE_ge_300000": 0.0022264456062903726,
+            "MAPE_ge_1000000": 0.005296770545482055
+          },
+          "1150": {
+            "MAE": 0.04295257861508528,
+            "RMSE": 0.0022264452843367977,
+            "MAPE": 0.3682678304580578,
+            "MAPE_ge_300000": 0.03285316602853472,
+            "MAPE_ge_1000000": 0.002226445606312577
+          }
+        }
+      },
+      "max_abs_gain_pp_error": 3.3306690738754696e-14,
+      "minimum_FIT_gain_pct": {
+        "own_only": 0,
+        "own_plus_children": 0.0022264451379427896
+      },
+      "source_masks": "true y>=300000/1000000, raw-unit MAE/RMSE and percent MAPE"
+    },
+    "terminal": {
+      "chosen_before1439": null,
+      "late1439_built_or_scored": false,
+      "accepted_upgrade": false,
+      "official_submission": false
+    },
+    "runtime": "py -3.13 -X utf8; sys.dont_write_bytecode=True; no optimizer/model training call"
+  }
+}

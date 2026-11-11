@@ -1,0 +1,174 @@
+{
+  "role": "independent_overfitting_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "review_finalized": true,
+  "verdict_scope": "新增辅助实体的固定平衡训练recipe执行与缓存复用一致，模型参数/优化预算不变，内外选择界限明确。新最低FIT0.033228%仍<0.1%，且落后冻结best control，未eligible/1439/CSV/官网，关闭本recipe。",
+  "blockers": [
+    {
+      "scope": "outer_performance_advancement",
+      "issue": "pooled最低FIT=0.033227972324267885%<0.1%；比旧fitted高约0.0149561pp，但比best零头控制0.059139297528221224%低0.02591132520395334pp，未达best+0.01pp。",
+      "required_action": "保持eligible=false与0晋级，不只挑较弱target-only fitted基线，不降低门槛或扫population ratio/steps/rank/entities。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "OF2401",
+      "severity": "low",
+      "kind": "declared_data_population_factor",
+      "finding": "保留15360参数rank4头、100更新/batch64、AdamW/loss/gradientclip和inner规则；改变的是每步32target+32aux的训练人口及对应50/50 latent mean/variance。",
+      "attribution_limit": "目标抽样份额从100%变50%，归一化统计也随人口变；这是已声明的平衡人口recipe，不是目标训练暴露保持不变时仅叠加辅助数据。same capacity只适用于架构/参数，不证明数据复杂度或有效正则完全相同。",
+      "compute_limit": "optimizer更新预算匹配，但新增encoder工作与条件rollout使总FLOPs不相等，计划对此已明确。"
+    },
+    {
+      "id": "OF2402",
+      "severity": "low",
+      "kind": "sealed_prefix_and_causal_split",
+      "finding": "prepare读取既有canonical217 prefix packet并检查source/meta/preflight/preparer/plan身份、无Sunday/未来truth及mapping拟合早于inner验证。first30数值/时间与23逐点相同，不读raw217 CSV。",
+      "splits": [
+        {
+          "origin": 861,
+          "train_unique_time_rows": 315,
+          "max_train_label": 732,
+          "inner_validation_range": [
+            733,
+            860
+          ],
+          "outer_prefix_max": 860
+        },
+        {
+          "origin": 1150,
+          "train_unique_time_rows": 604,
+          "max_train_label": 1021,
+          "inner_validation_range": [
+            1022,
+            1149
+          ],
+          "outer_prefix_max": 1149
+        }
+      ],
+      "implication": "辅助实体也采用同32cuts，因此训练target时间均早于target inner验证；内验证仍只评价30目标实体。新实体不提供新日期或独立周。"
+    },
+    {
+      "id": "OF2403",
+      "severity": "medium",
+      "kind": "entity_and_overlap_semantics",
+      "finding": "每origin6944context cases=960target+5984aux；5984=187×32。输入metadata在首288行观察到217个不同value-prefix，未见exact重复列，但这不证明217序列统计独立。",
+      "dependency_limit": "315/604个真实训练目标时间没有增加；相同时间在多个entity、cut及输出通道的标签相关/重复。逆时间重数权重和50/50 case采样不创造独立日期，也不保证每个人口有相等梯度贡献。",
+      "implication": "可称新增可用辅助测量/实体训练信息，不能把6944cases、217prefix或32/32采样解释成相应数量独立验证样本。"
+    },
+    {
+      "id": "OF2404",
+      "severity": "low",
+      "kind": "exact_reuse_and_fresh_initialization",
+      "finding": "target H/训练target/inner验证缓存、zero当前raw输出和trace从23复用并校验；仅新编码每origin5984个auxcontext。CORE_REUSE记录copied core与23 source同SHA，物理loss/Head/公共主体配方未变。",
+      "initialization": "新头重新随机初始化a、零初始化最终输出，未warmstart被选择的23头。只有served新头的后两rollout阶段因预测mean改变才重算。",
+      "control_evidence": "两个origin零头mean/quantile对旧control最大差均0；861新head inner失败回退、1150通过inner gate而使用，原23仍拒绝。"
+    },
+    {
+      "id": "OF2405",
+      "severity": "medium",
+      "kind": "inner_outer_selection_counts",
+      "selection_accounting": {
+        "new_training_recipes": 1,
+        "new_external_heads": 2,
+        "parameters_per_head": 15360,
+        "updates_per_head": 100,
+        "batch_target_cases": 32,
+        "batch_aux_cases": 32,
+        "new_aux_encoder_contexts_per_origin": 5984,
+        "new_aux_encoder_contexts_two_origins": 11968,
+        "reused_target_encoder_contexts_per_origin": 960,
+        "inner_final_head_vs_zero_decisions": 2,
+        "served_heads": 1,
+        "new_outer_signed_FIT_runs": 1,
+        "actual_shared_signed_coefficients": 5,
+        "outer_solver_iterations": 11,
+        "frozen_control_recipes": 2,
+        "control_refit_runs": 0,
+        "new_backbone_updates": 0,
+        "new_1439_heads": 0,
+        "new_independent_blind_dates": 0
+      },
+      "finding": "训练和latent归一化只用prefix train，target inner验证选择final100步头/零头；当前两FIT标签再拟合shared五系数。冻结旧fitted和零头control都仅读，没有重拟合。",
+      "implication": "固定更新步数不是100个可选checkpoint；因果训练/inner选择也不使外层FIT独立。"
+    },
+    {
+      "id": "OF2406",
+      "severity": "low",
+      "kind": "best_control_and_actual_rejection",
+      "returned_values": {
+        "pooled_min_fit_pct": 0.033227972324267885,
+        "frozen_target_only_fitted_min_fit_pct": 0.018271836407524056,
+        "frozen_zero_control_min_fit_pct": 0.059139297528221224,
+        "increment_over_best_control_pp": -0.02591132520395334
+      },
+      "finding": "新solver成功、实际约束误差约6.96e-16；失败来自主性能/对照增量，不是数值执行。代码用max(frozen controls)比较，避免只选弱control。",
+      "implication": "outer改善相对旧fitted是局部attained差异，不能宣称辅助数据regularization已有效泛化；inner loss也只是target混合loss，非官网各项1%。原资格/三窗/legacy/官网门槛保持。"
+    },
+    {
+      "id": "OF2407",
+      "severity": "low",
+      "kind": "limited_retention_and_stop",
+      "finding": "可保留sealed输入、可复用latent缓存、固定人口方案和局部结果。861仍inner失败，1150inner改善不等于超过原target-only方案或零头的整体风险。",
+      "implication": "当前不接受新头或任何升级，不泛称所有跨实体训练无用。按计划关闭固定50/50/187实体recipe，不扫ratio、entity subset、rank或steps追分。"
+    }
+  ],
+  "next_directions": [
+    {
+      "priority": "must_close_recipe",
+      "action": "保持未eligible、无1439/CSV/官网，关闭当前平衡辅助实体训练，不扫描population ratio/steps/rank/entity subsets。",
+      "rationale": "主FIT和best-control增量未过门槛。"
+    },
+    {
+      "priority": "must_keep_both_controls",
+      "action": "同时报告旧fitted与零头基线，继续以best frozen control为增量标准，不只宣传弱基线改善。",
+      "rationale": "新结果仍低于零头control，选择弱分母会夸大进展。"
+    },
+    {
+      "priority": "must_report_factor_and_reuse",
+      "action": "明确人口/采样/归一化一起变化，参数与更新预算相同但总编码算力增加；保留target caches复用与fresh init身份。",
+      "rationale": "这准确界定了可归因处理及实际训练资源。"
+    },
+    {
+      "priority": "research",
+      "action": "只保留数据/缓存和失败证据，区分新增实体与独立日期、inner gate与outer FIT，不追认23或本轮成功。",
+      "rationale": "因果和实现正确不替代五风险性能资格。"
+    }
+  ],
+  "evidence": [
+    {
+      "source": "PREDECLARED.json",
+      "lines": "2-10",
+      "supports": "固定人口变化/50-50norm、缓存复用、不warmstart、目标inner选择及best-control资格与停止。"
+    },
+    {
+      "source": "prepare.py",
+      "lines": "12-40",
+      "supports": "封存217来源身份、first30值/时间一致、无新raw读取、缓存复制及prefix distinct统计。"
+    },
+    {
+      "source": "run_remote.py",
+      "lines": "9-30,33-67",
+      "supports": "仅新增auxcontext、同目标split、balanced Hnorm/32+32采样、15360参/100步、target-only inner gate。"
+    },
+    {
+      "source": "run_remote.py",
+      "lines": "69-101",
+      "supports": "首阶段/零头复用、served后续stage重算、backbone无grad和输出metadata。"
+    },
+    {
+      "source": "CORE_REUSE.json; inputs/861.json; inputs/1150.json",
+      "supports": "core源身份、217不同prefix列、旧cache引用、weekday prefix860/1149且无future。"
+    },
+    {
+      "source": "evaluate.py; selection.json",
+      "supports": "control指纹0、单新signed FIT、两个frozen控制max比较、负best增量、未late/接受。"
+    },
+    {
+      "source": "previously valid batch23 public body/input/decoder evidence",
+      "supports": "直接复用主体/损失/右对齐/原门槛证据，不重审旧完整链或运行模型。"
+    }
+  ],
+  "review_limits": "仅静态读本轮方案/prepare/run_remote/evaluate/selection/core-reuse和输入metadata，复用23有效证据；未读其他review、未训练/运行solver/读取raw217或Sunday/全周CSV、未构建1439/导出CSV/提交官网。仅写batch24/review_overfitting.json。"
+}
