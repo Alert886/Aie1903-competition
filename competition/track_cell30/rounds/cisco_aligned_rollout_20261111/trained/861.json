@@ -1,0 +1,65 @@
+{
+  "origin": 861,
+  "heads": [
+    "MAE",
+    "RMSE",
+    "MAPE",
+    "MAPE_ge_300000",
+    "MAPE_ge_1000000"
+  ],
+  "input_sha256": "837d10588555860a8ee28def431120047fdbb224440cccb049a224009ea84542",
+  "forecast_sha256": "6a9a3b86ef9ed492620b64888a5c64d3977ec10158d82341c0d87c54a44ced65",
+  "script_sha256": "9425d3699274c266adb9227c9ce0ee25f75912791f9f48a030ae09fdfdc44291",
+  "rollout_sha256": "0e38d3ed2ae75c4a540c7e1d7a33f2ed4a27abcb4bb85daeffb29439da52ce0c",
+  "plan_sha256": "fdec556de998734f6504b3fcac7c8f6f51b9b9f5ca341f4ffa301b79b88a4048",
+  "checkpoint_sha256": "e262d00805bb43ac716a5f7db9c68c2017247a9fe4f571e25f3310ca02393f9c",
+  "max_label_weekday": 570,
+  "independent_teachers": 1,
+  "context_rows": 571,
+  "autoregressive_chunks": 3,
+  "stage_contexts": [
+    {
+      "stage": 0,
+      "observed_rows": 571,
+      "generated_rows": 0,
+      "context_rows": 571,
+      "coarse_rows": 9,
+      "fine_rows": 512,
+      "coarse_start_index": 31,
+      "coarse_end_exclusive": 571,
+      "fine_end_exclusive": 571,
+      "native_inferred_endpoint_lag": 0
+    },
+    {
+      "stage": 1,
+      "observed_rows": 571,
+      "generated_rows": 128,
+      "context_rows": 699,
+      "coarse_rows": 11,
+      "fine_rows": 512,
+      "coarse_start_index": 39,
+      "coarse_end_exclusive": 699,
+      "fine_end_exclusive": 699,
+      "native_inferred_endpoint_lag": 8
+    },
+    {
+      "stage": 2,
+      "observed_rows": 571,
+      "generated_rows": 256,
+      "context_rows": 827,
+      "coarse_rows": 13,
+      "fine_rows": 512,
+      "coarse_start_index": 47,
+      "coarse_end_exclusive": 827,
+      "fine_end_exclusive": 827,
+      "native_inferred_endpoint_lag": 16
+    }
+  ],
+  "first128_exactly_equal_native": true,
+  "native_reference_sha256": "fe327cbedec270d4ba574e04cf87e57f5ea6a6e516e0a1e5397f56739ce1bf16",
+  "nonnegative_quantile_projection_count": 1458,
+  "quantile_reorder_count": 23,
+  "negative_native_mean_count": 0,
+  "scored": false,
+  "seconds": 0.5793115280102938
+}

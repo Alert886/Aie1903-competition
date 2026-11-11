@@ -7,7 +7,9 @@
     "supplemental_result_files": 11,
     "main_commit": "48620fb1fb504d2c54f68042f4ad0ff2680068d2",
     "research_branch": "cell30-second-guarded-residual-research-20261111",
-    "official_target_unchanged": true
+    "official_target_unchanged": false,
+    "official_each_metric_improvement_target_pct": 1,
+    "target_revision": "User changed same-file official completion target5% to1%; old frozen experiment targets are historical."
   },
   "rules": [
     "新实验先定位最近的已试条目，并读其实际结果记录，不只看计划/README标题。",
@@ -15,7 +17,7 @@
     "允许有证据的受控复验，但计划必须写明旧实验、具体缺口、实质改变及停止条件。",
     "只有计划/环境受阻/实际跑完但失败分别记录；旧217面板的失败不能直接推断当前Cell30方案必败。",
     "不得以放宽验收、改变池化口径或继承旧版本收益，制造五次有效提升。",
-    "每轮三角色审查与五次有效提升后的联合复核保持不变，Sunday保护边界及同一份官网文件五项各下降5%的目标保持不变。"
+    "每轮三角色审查与五次有效提升后的联合复核保持不变，Sunday保护边界及同一份官网文件五项各下降1%的最新目标保持不变，旧冻结实验5%目标不追改。"
   ],
   "entries": [
     {
@@ -864,7 +866,7 @@
         "forward validation"
       ],
       "status": "统计协议；不是新增模型方向",
-      "result": "旧R54/R59/Guarded已用池化评价。改用pooled不能被计成算法创新或追认旧失败；必须先冻结新协议，官网五项各降5%的目标不变。",
+      "result": "旧R54/R59/Guarded已用池化评价。改用pooled不能被计成算法创新或追认旧失败；必须先冻结新协议，官网目标现按用户修订为同一文件五项各降1%，旧冻结目标不追改。",
       "evidence": [
         {
           "path": "competition/round54_cell30_ultra_high_gate_bayes_20261104/README.md",
@@ -955,12 +957,17 @@
         "three128stepautoregressivepatches"
       ],
       "status": "Trial13已实际完成；未通过",
-      "result": "此前未找到Cisco/CTSM执行。固定publicApache2 1.0（非500Mpreview）在纯工作日前缀571/860实际运行，coarse9/14、fine512，289步。全部FIT收益0，1439前停止，三角色审查完成。只支持本配方不升级，不能推广为所有Cisco模型无效，也不能将官方O11y基准优势当本题收益。 后续Trial14用其作有符号对比方向，FIT出现微小共同收益但诊断未通过；独立失败不等于所有组合无用。",
+      "result": "此前未找到Cisco/CTSM执行。固定publicApache2 1.0（非500Mpreview）在纯工作日前缀571/860实际运行，coarse9/14、fine512，289步。全部FIT收益0，1439前停止，三角色审查完成。只支持本配方不升级，不能推广为所有Cisco模型无效，也不能将官方O11y基准优势当本题收益。 后续Trial14用其作有符号对比方向，FIT出现微小共同收益但诊断未通过；独立失败不等于所有组合无用。 Trial16同权重128步块间重建右端对齐上下文，首128与native精确一致；FIT五项收益[0.186049,0.145631,0.180450,0.145631,0.145631]%，最弱相对原生对照+0.007998pp未达+0.01pp门槛，早停未1439。三审协议通过、性能未升级，按新授权保留部分收益；不是新增骨干。",
       "evidence": [
         {
           "path": "competition/track_cell30/rounds/cisco_forecast_residual_20261111/README.md",
           "ref": "cell30-second-guarded-residual-research-20261111",
           "url": "https://github.com/Alert886/Aie1903-competition/blob/cell30-second-guarded-residual-research-20261111/competition/track_cell30/rounds/cisco_forecast_residual_20261111/README.md"
+        },
+        {
+          "path": "competition/track_cell30/rounds/cisco_aligned_rollout_20261111/evaluation.json",
+          "ref": "cell30-second-guarded-residual-research-20261111",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/cell30-second-guarded-residual-research-20261111/competition/track_cell30/rounds/cisco_aligned_rollout_20261111/evaluation.json"
         }
       ]
     }
