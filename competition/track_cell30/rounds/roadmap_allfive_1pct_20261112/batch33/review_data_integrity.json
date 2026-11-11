@@ -1,0 +1,269 @@
+{
+  "role": "data_integrity",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "review_finalized": true,
+  "blockers": [
+    {
+      "scope": "performance",
+      "detail": "joint217 actual minFIT=0% <0.1%; increment versus joint30 control≈-0.00324572619373pp <+0.01pp. joint30 itself minFIT≈0.00324572619373% and is diagnostic, never fallback. No1439 qualifies."
+    }
+  ],
+  "findings": [
+    {
+      "id": "D01",
+      "severity": "info",
+      "title": "prepared联合输入顺序和未来target掩码准确",
+      "detail": "两个输入packet SHA逐位等于已审计24 canonical217，无新raw观测。首30history/列名与weekday Cell30完全一致。prepared context为32×571/32×860或219×571/219×860，前30或217行逐位等于原history转置float32，最后两行按preprocess字母序为cos/sin。future_covariates为32或219×289，所有30/217 target行全NaN，只有两个真实已知时钟行finite且值/timestamps精确。辅助未来真实流量没有输入，未由query truth构造路由。"
+    },
+    {
+      "id": "D02",
+      "severity": "info",
+      "title": "实际forward确为32/219单group而非截断独立序列",
+      "detail": "核四份相同SHA的Chronos runtime：from_list_of_dicts一个matrix task保留target顺序；dataset将完整task的variates统一group_id，不在batch32内拆分；cross_learningFalse只保留已有group边界，model group-mask按id相等允许同组跨变量attention。四次捕获均仅1个forward：group_id[0]、counts[32]/[219]，raw输出全保存为21×289×30或217，证明219未被截成32变量。pipeline按target_idx_ranges保留输入target次序，故切first30对应目标Cell。旧15 run_bank multi-id/cross_learningFalse来源明确是每序列任务，不能误称早已执行相同joint217实验。"
+    },
+    {
+      "id": "D03",
+      "severity": "info",
+      "title": "冻结运行身份及raw counter无隐改",
+      "detail": "四local source snapshot SHA与source_reference/environment逐项一致；记录Chronos2.3.2、transformers4.57.6、固定checkpoint ddcda3...4f42和worker SHA一致，runtime在模型加载前验证。源码local_files_only/offline、FP32/eval/mathSDPA/noTF32/seed42、inference_mode/frozen parameters，无新训练或下载。实际raw21Q finite，negative/reorder计数与全保存数组逐项吻合：861/30为1215/26，861/217为19411/168，1150/30为870/5，1150/217为15335/121；raw未被预先隐藏裁剪或只保存first30。审查未重跑GPU/权重模型。"
+    },
+    {
+      "id": "D04",
+      "severity": "info",
+      "title": "first30物理21Q解码和sourcecap精确",
+      "detail": "独立取first30 raw21Q，clip>=0后排序，native midpoint mass总和1，.5分位index10作median，物理support积分作MSE mean，mass/max(support,1)乘正支持/300k/1m proxy mask取lower weighted median，空mask回退center。排序/非负动作与实现完全一致；四个289×30×5 action-source±15%cap head与fit_heads逐位重建，sourcecap计数17083/19639/16190/19057。threshold只用于预测支持决策，真实评分mask使用truth300k/1m，未混为预测gate。"
+    },
+    {
+      "id": "D05",
+      "severity": "info",
+      "title": "实际控制小收益与main零收益及拒绝准确",
+      "detail": "signed split与weights、box/sum限制通过；独立raw-unit MAE/RMSE、percent MAPE和truth masks重算gain，最大误差6.67e-14pp。joint30 minFIT=.00324572619373%，joint217全0权重所以实际gain0，负增量失败；reported main-2.22e-14%只是浮点。eligible=false/chosen=null、joint30_not_fallback=true、late=false/accepted=false/official=false及无1439/results/predictions一致。实际joint机制存在，不意味着多187实体带来可接受收益或新增独立日期。"
+    }
+  ],
+  "next_directions": [
+    "关闭固定joint217配方，保持native30仅对照、不做1439fallback，无CSV/官网晋级。",
+    "保留真实group机制、完整raw counter和失败成绩，不据FIT改group/scale/quantile/seed/batch设置重试。",
+    "prepared/source/group/decoder/实际分数证据充分，复用既有217映射，无需GPU重跑、下载或重复旧bank审计。"
+  ],
+  "evidence": {
+    "scope": "仅新增33 prepared tensors/未来mask、runtime单task group与target order语义、实际forward counter/raw21Q、first30 decoder/cap和FIT评分拒绝；既有24 canonical217/23物理解码与06评分定义证据复用。不训练/下载/调用GPU、不读Sunday或原始全周217CSV、不读其他审查员输出。",
+    "files": [
+      "batch33/PREDECLARED.json",
+      "batch33/prepare.py",
+      "batch33/run_remote.py",
+      "batch33/evaluate.py",
+      "batch33/source_reference.json",
+      "batch33/inputs/{861,1150}.npz/json",
+      "batch33/trained/{861,1150}_{30,217}_prepared.npz",
+      "batch33/trained/{861,1150}_{30,217}.npz/json",
+      "batch33/trained/environment.json",
+      "batch33/fit_heads.npz",
+      "batch33/selection.json",
+      "batch33/TERMINAL.json",
+      "固定四Chronos runtime source snapshot及旧run_bank.py（仅joint语义核对）",
+      "许可weekday_train与既有24/parent预测来源"
+    ],
+    "independent_prepared_group_counter_decode_and_score_checks": {
+      "four_local_runtime_source_hashes_exact": true,
+      "environment_versions_and_script_checkpoint_identity_match": true,
+      "runtime_group_semantics_checked": "one prepared task gives one group; dataset preserves whole task even if exceeds batch_size; cross_learningFalse preserves within-task joint attention; model group-mask equality; output slices original target order",
+      "records": {
+        "861_30": {
+          "prepared_context_shape": [
+            32,
+            571
+          ],
+          "prepared_future_shape": [
+            32,
+            289
+          ],
+          "future_target_rows_all_NaN": true,
+          "only_cos_sin_known_future": true,
+          "all_past_targets_first30_order_exact": true,
+          "actual_forward_calls": [
+            {
+              "variates": 32,
+              "group_ids": [
+                0
+              ],
+              "group_counts": [
+                32
+              ]
+            }
+          ],
+          "raw_output_shape": [
+            21,
+            289,
+            30
+          ],
+          "all_outputs_saved": true,
+          "raw_negative_values": 1215,
+          "raw_out_of_order_pairs": 26,
+          "first30_decode_and_saved_cap_head_exact": true,
+          "mass_sum": 1,
+          "source_cap_count": 17083,
+          "actual_gain_pct": {
+            "MAE": 0.01346207012747902,
+            "RMSE": 0.0032457261981977403,
+            "MAPE": 0.0032457261962881567,
+            "MAPE_ge_300000": 0.0032457261957108408,
+            "MAPE_ge_1000000": 0.0032457261937346438
+          }
+        },
+        "861_217": {
+          "prepared_context_shape": [
+            219,
+            571
+          ],
+          "prepared_future_shape": [
+            219,
+            289
+          ],
+          "future_target_rows_all_NaN": true,
+          "only_cos_sin_known_future": true,
+          "all_past_targets_first30_order_exact": true,
+          "actual_forward_calls": [
+            {
+              "variates": 219,
+              "group_ids": [
+                0
+              ],
+              "group_counts": [
+                219
+              ]
+            }
+          ],
+          "raw_output_shape": [
+            21,
+            289,
+            217
+          ],
+          "all_outputs_saved": true,
+          "raw_negative_values": 19411,
+          "raw_out_of_order_pairs": 168,
+          "first30_decode_and_saved_cap_head_exact": true,
+          "mass_sum": 1,
+          "source_cap_count": 19639,
+          "actual_gain_pct": {
+            "MAE": 0,
+            "RMSE": 0,
+            "MAPE": 0,
+            "MAPE_ge_300000": 0,
+            "MAPE_ge_1000000": 0
+          }
+        },
+        "1150_30": {
+          "prepared_context_shape": [
+            32,
+            860
+          ],
+          "prepared_future_shape": [
+            32,
+            289
+          ],
+          "future_target_rows_all_NaN": true,
+          "only_cos_sin_known_future": true,
+          "all_past_targets_first30_order_exact": true,
+          "actual_forward_calls": [
+            {
+              "variates": 32,
+              "group_ids": [
+                0
+              ],
+              "group_counts": [
+                32
+              ]
+            }
+          ],
+          "raw_output_shape": [
+            21,
+            289,
+            30
+          ],
+          "all_outputs_saved": true,
+          "raw_negative_values": 870,
+          "raw_out_of_order_pairs": 5,
+          "first30_decode_and_saved_cap_head_exact": true,
+          "mass_sum": 1,
+          "source_cap_count": 16190,
+          "actual_gain_pct": {
+            "MAE": 0.021165543600398795,
+            "RMSE": 0.0033455190121989276,
+            "MAPE": 0.05304748725717401,
+            "MAPE_ge_300000": 0.0032457261981977403,
+            "MAPE_ge_1000000": 0.047064912017857896
+          }
+        },
+        "1150_217": {
+          "prepared_context_shape": [
+            219,
+            860
+          ],
+          "prepared_future_shape": [
+            219,
+            289
+          ],
+          "future_target_rows_all_NaN": true,
+          "only_cos_sin_known_future": true,
+          "all_past_targets_first30_order_exact": true,
+          "actual_forward_calls": [
+            {
+              "variates": 219,
+              "group_ids": [
+                0
+              ],
+              "group_counts": [
+                219
+              ]
+            }
+          ],
+          "raw_output_shape": [
+            21,
+            289,
+            217
+          ],
+          "all_outputs_saved": true,
+          "raw_negative_values": 15335,
+          "raw_out_of_order_pairs": 121,
+          "first30_decode_and_saved_cap_head_exact": true,
+          "mass_sum": 1,
+          "source_cap_count": 19057,
+          "actual_gain_pct": {
+            "MAE": 0,
+            "RMSE": 0,
+            "MAPE": 0,
+            "MAPE_ge_300000": 0,
+            "MAPE_ge_1000000": 0
+          }
+        }
+      },
+      "total_native_forward_calls": 4,
+      "max_abs_gain_pp_error": 6.661338147750939e-14,
+      "actual_minFIT_gain_pct": {
+        "joint30": 0.0032457261937346438,
+        "joint217": 0
+      },
+      "main_increment_pp": -0.0032457261937346438,
+      "late_built": false,
+      "terminal": {
+        "status": "complete",
+        "new_model_training": false,
+        "true_joint_paths": 4,
+        "official_submission": false
+      }
+    },
+    "replay_scope": "Prepared matrices and raw counters/decoder exact; true-joint semantics verified from matching runtime sources and actualcapturedgroupcounts. No model forward rerun.",
+    "terminal": {
+      "true_joint_paths": 4,
+      "new_model_training": false,
+      "chosen_before1439": null,
+      "eligible_before1439": false,
+      "joint30_not_fallback": true,
+      "late1439_built_or_scored": false,
+      "accepted_upgrade": false,
+      "official_submission": false
+    },
+    "runtime": "py -3.13 -X utf8; NumPy CPU; sys.dont_write_bytecode=True"
+  }
+}

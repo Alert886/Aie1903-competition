@@ -44,7 +44,7 @@ def main():
         j=read(scs);g=[min(v['gain_pct'][i] for k,v in j['fit'].items() if k.endswith('_source')) for i in range(5)]
         add(12,'joint19 SCS replication','sameproblem, minimum per metric over twoFIT','Substantial; R65/R81 constrained',g,
             'requires_postfreeze' if j['eligible_before1439'] else 'numerical_or_performance_rejection','not a new algorithm or accepted upgrade')
-    for batch in (13,14,15,16,18,22,23,26,28,29,31,33):
+    for batch in (13,14,15,16,18,22,23,26,28,29,31,33,34):
         path=HERE/f'batch{batch:02}/selection.json'
         if path.exists():
             selection=read(path)
@@ -124,7 +124,7 @@ def main():
     state['completed_batches']['12']={'experiments':['S5 joint19 conditional physical-bound fit'],'Clarabel_strict_status':'optimal_inaccurate',
         'Clarabel_minFIT_pct':read(HERE/'batch12/selection.json')['minimum_source_FIT_gain_pct'],'reviews_status':'running',
         'SCS_replication_status':read(scs)['status'] if scs.exists() else 'running','accepted':False,'late1439_built_or_scored':False}
-    for batch in (13,14,15,16,18,22,23,26,28,29,31,33):
+    for batch in (13,14,15,16,18,22,23,26,28,29,31,33,34):
         folder=HERE/f'batch{batch:02}'
         if (folder/'selection.json').exists():
             j=read(folder/'selection.json')
@@ -275,6 +275,32 @@ def main():
         j=read(HERE/'batch33/selection.json');state['completed_batches']['33'].update({'new_frozen_joint_predict_calls':4,
             'main_increment_pp':j['joint217_increment_pp'],'recipe_closed':not j['eligible_before1439'],'chosen_before1439':j['chosen_before1439']})
         state['next_work']='Freeze qualified33joint217 choice before1439; originalgates and3reviews, no official1% claim yet.' if j['eligible_before1439'] else '33truejoint217failed main FIT/controlgate; close without group-size/transform sweeps. Complete3reviews and sync; goal active and unmet.'
+    if (HERE/'batch34/native_job.json').exists():
+        terminal=read(HERE/'batch34/TERMINAL.json') if (HERE/'batch34/TERMINAL.json').exists() else None
+        state['current_gpu_job']={'batch':34,'registered':read(HERE/'batch34/native_job.json'),'terminal':terminal if terminal else 'running'}
+        state['completed_batches']['34']={'kind':'realChronosattentionLoRA, notexternalhead','isolated_dependency_install_only':['peft0.21.2'],
+            'original2step_interface_smoke_status':terminal['status'] if terminal else 'running','final300step_models_completed':0,
+            'external_FIT_scored':False,'performance_qualified':False,'performance_evaluated':False,'accepted':False,
+            'original_failure_preserved':terminal is not None and terminal['status']=='failed'}
+        if (HERE/'batch34/diagnostic02_job.json').exists():
+            state['active_precision_diagnostic']={'registered':read(HERE/'batch34/diagnostic02_job.json'),
+                'terminal':read(HERE/'batch34/diagnostic02/TERMINAL.json') if (HERE/'batch34/diagnostic02/TERMINAL.json').exists() else 'running',
+                'new_training':False,'external_truth_used':False}
+        state['next_work']='34original2step smoke failed in-memory vsmergedreload,0final300models/0FIT. Diagnose actualAccelerate precision wrapper using unchangedadapter, no tolerance relaxation. Preserve original failure, require evidence-based implementation repair before anynewtraining.'
+    if (HERE/'batch34/repair01/native_job.json').exists():
+        folder=HERE/'batch34/repair01';terminal=read(folder/'TERMINAL.json') if (folder/'TERMINAL.json').exists() else None
+        state['current_gpu_job']={'batch':34,'actual_run':'repair01 canonicalFP32merged','registered':read(folder/'native_job.json'),'terminal':terminal if terminal else 'running'}
+        state['completed_batches']['34'].update({'prospective_canonical_reference_revision':True,'original_unmerged_failures_not_reclassified':True,
+            'engineering_smoke_total':2,'corrected_smoke':read(folder/'smoke/SMOKE.json') if (folder/'smoke/SMOKE.json').exists() else 'running',
+            'same_smoke_adapter_tensors':read(folder/'smoke/LEARNING_IDENTITY.json') if (folder/'smoke/LEARNING_IDENTITY.json').exists() else 'notyetverified',
+            'final300step_models_completed':terminal.get('final300_step_LoRA_fits',0) if terminal else 'running'})
+        state['next_work']='Finish four predeclared300step attention-LoRA fits after canonical replay numericalcheck; originalfailurepreserved, no performance claim before fixedFIT.'
+    if (HERE/'batch34/selection.json').exists():
+        j=read(HERE/'batch34/selection.json');state['completed_batches']['34'].update({'arms_minFIT_gain_pct':{a:v['min_fit_gain_pct'] for a,v in j['arms'].items()},
+            'external_FIT_scored':True,'performance_evaluated':True,'performance_qualified':False,'chosen_before1439':j['chosen_before1439'],
+            'recipe_closed':not j['eligible_before1439'],'three_reviews_complete':len(list((HERE/'batch34').glob('review_*.json')))==3,'late1439_built_or_scored':False})
+        state['gpu_inference_completed']='7 PFN contextual fits,13 small externalheads,4 final300step Chronos attention-LoRA fits; pretrainedbase tensors frozen but effectiveattention adapted.2 unscored LoRA interface smokes andno-training diagnostics separately recorded.'
+        state['next_work']='Freeze qualified34choice before1439; no official1% claim.' if j['eligible_before1439'] else 'Both34fixedLoRAarms failed .1%FIT; close without loss/epoch/population/group-size retry, retainpartialcomponents. Complete3reviews andsync. Any continuation needs substantive newinformation/representation, notsamebank retuning; goal active andunmet.'
     (HERE/'RUN_STATE.json').write_text(json.dumps(state,ensure_ascii=False,indent=2),encoding='utf-8')
     print(json.dumps({'experiment_rows':len(rows),'distinct_reference_scopes_explicit':True,'accepted_upgrades':0,'official_submissions':0,'SCS_completed':scs.exists()}))
 

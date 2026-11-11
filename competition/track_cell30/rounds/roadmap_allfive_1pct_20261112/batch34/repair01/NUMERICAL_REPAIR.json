@@ -1,0 +1,24 @@
+{
+  "kind": "prospective canonical-deployment numerical reference revision; implementation repair only",
+  "original_worker_sha256": "b58912a1cde25cea8fbade89b0447348b9bf5d3a513da4148eee3aeac596a31a",
+  "corrected_worker_sha256": "8c0ef03c8ce695f5c32824dd99cb3b41e2287a99911b0ebed858ca63f72cad24",
+  "original_plan_sha256": "86004ba887e30494d95763c1e5abab8e512e40ad668b99abaf30c007080f19ca",
+  "input_sha256": {
+    "861": "b8fda0590aa9a028dcd6be98c657fe588319794c8b294f3ef85c215225c8ce4d",
+    "1150": "10fc85ae6725c1413561399d184abb1265d3f39ae108739250c4edefd663c946"
+  },
+  "original_failed_terminal_sha256": "dfdf6d4478160bd95caa4cf7d87158679ecff6ebf9aa69f670453bbfd34910a0",
+  "diagnostic02_terminal_sha256": "e0ba208988e787724c2e7ed8ca3ad9f24c6760a0892c8ead2fd1377d2d7e36b1",
+  "diagnostic03_terminal_sha256": "9dc3b93a971095ede6ce38edd3a017adb0c0589e3efc9984cb96d9408820141d",
+  "old_failures_not_reclassified": true,
+  "original_unmerged_allclose_still_failed_619_points": true,
+  "new_runtime_reference": "Same standard FP32 merged representation already specified for final export; remove persistentAccelerateautocast and standardmerge beforeallpredictions. Canonical model state/forecasts were bitwise identical to fresh mergedreload in no-trainingdiag03.",
+  "original_rtol_unchanged": 1e-05,
+  "original_atol_unchanged": 1,
+  "twofreshreloads_still_bitwise": true,
+  "data_loss_seed_rank_steps_learning_rate_performance_thresholds_unchanged": true,
+  "no_FIT_or_hidden_metrics_scored_before_revision": true,
+  "engineering_smoke_count_after_replay": 2,
+  "final300_fits_intended": 4,
+  "changes": "Two standard normalization imports+LoRAclass, normalize forecast tocanonical FP32 merged, verify preregistrationandidentical2stepsmoketensors. No fit function/loss/sampler/300-step recipe change."
+}

@@ -389,6 +389,66 @@
       "recipe_closed": true,
       "late1439_built_or_scored": false,
       "accepted": false
+    },
+    "33": {
+      "arms_minFIT_gain_pct": {
+        "joint30": 0.003245726193745746,
+        "joint217": -2.220446049250313e-14
+      },
+      "performance_qualified": false,
+      "three_reviews_complete": true,
+      "recipe_closed": true,
+      "late1439_built_or_scored": false,
+      "accepted": false,
+      "new_frozen_joint_predict_calls": 4,
+      "main_increment_pp": -0.0032457261937679505,
+      "chosen_before1439": null
+    },
+    "34": {
+      "kind": "realChronosattentionLoRA, notexternalhead",
+      "isolated_dependency_install_only": [
+        "peft0.21.2"
+      ],
+      "original2step_interface_smoke_status": "failed",
+      "final300step_models_completed": 4,
+      "external_FIT_scored": true,
+      "performance_qualified": false,
+      "performance_evaluated": true,
+      "accepted": false,
+      "original_failure_preserved": true,
+      "prospective_canonical_reference_revision": true,
+      "original_unmerged_failures_not_reclassified": true,
+      "engineering_smoke_total": 2,
+      "corrected_smoke": {
+        "status": "passed",
+        "steps": 2,
+        "two_independent_reloads_bitwise_equal": true,
+        "in_memory_vs_merged_reload_max_abs": 0.0,
+        "in_memory_vs_merged_tolerance": {
+          "rtol": 1e-05,
+          "atol": 1
+        },
+        "FIT_or_hidden_metrics_scored": false,
+        "fresh_restart_for_final_models": true,
+        "raw_prediction_shape": [
+          21,
+          289,
+          217
+        ]
+      },
+      "same_smoke_adapter_tensors": {
+        "adapter_tensors_bitwise_identical_to_original_smoke": true,
+        "original_sha256": "0376f3bc10e745237f96c8a99656a730acea5d9f8745b4c1488d9a445822e82e",
+        "new_sha256": "0376f3bc10e745237f96c8a99656a730acea5d9f8745b4c1488d9a445822e82e"
+      },
+      "arms_minFIT_gain_pct": {
+        "target30": 0.05135939104735643,
+        "pooled217": 0.03261963562299908
+      },
+      "chosen_before1439": null,
+      "recipe_closed": true,
+      "three_reviews_complete": true,
+      "late1439_built_or_scored": false
     }
   },
   "retained_components": [
@@ -397,7 +457,7 @@
     "E11:low priority ordinary MAPE partial, other risks regress"
   ],
   "no_changes_to_formal_base": true,
-  "next_work": "Finish33true joint217 vsjoint30 frozenChronos, a verified untested inputgroup gap in prior univariate217. NoPEFT/model/dependency download. Fixed4calls then FIT/3reviews; no1439 unlessmain eligible.",
+  "next_work": "Both34fixedLoRAarms failed .1%FIT; close without loss/epoch/population/group-size retry, retainpartialcomponents. Complete3reviews andsync. Any continuation needs substantive newinformation/representation, notsamebank retuning; goal active andunmet.",
   "data_boundary": "Only weekday train or verified weekday truth and frozen inherited legacy predictions; Sunday observations remain closed. Substantial ZIP raw train/test not extracted.",
   "known_limits": [
     "Repeatedly exposed three historical windows are diagnostics, not new blind data.",
@@ -432,15 +492,76 @@
     "RelativeV2_and_Second": "actual MAE/RMSE/M1 outside estimates",
     "affine_RMSE_reference": "other-risk hypotheses unfavorable, no CSV"
   },
-  "gpu_inference_completed": "7 PFN contextual fits and13small frozen-feature heads through31; no publicbackbone weights updated.28used4history encodings;29used4error forecast paths and30oneadditional1439path.",
+  "gpu_inference_completed": "7 PFN contextual fits,13 small externalheads,4 final300step Chronos attention-LoRA fits; pretrainedbase tensors frozen but effectiveattention adapted.2 unscored LoRA interface smokes andno-training diagnostics separately recorded.",
   "current_gpu_job": {
-    "batch": 33,
+    "batch": 34,
+    "actual_run": "repair01 canonicalFP32merged",
     "registered": {
-      "pid": 28672,
-      "directory": "/root/aie1903/roadmap_cell30_batch33_20261112",
-      "interpreter": "/root/aie1903/aggregate_gls_20261111/env/bin/python",
+      "pid": 29376,
+      "directory": "/root/aie1903/roadmap_cell30_batch34_20261112/repair01",
+      "interpreter": "/root/aie1903/roadmap_cell30_batch34_20261112/env/bin/python",
+      "script": "run_remote.py",
       "prelaunch_gpu": "2, 0"
     },
-    "terminal": "running"
+    "terminal": {
+      "status": "complete",
+      "final300_step_LoRA_fits": 4,
+      "unscored2step_interface_smoke": 1,
+      "new_base_weight_training": false,
+      "official_submission": false
+    }
+  },
+  "active_precision_diagnostic": {
+    "registered": {
+      "pid": 29144,
+      "purpose": "no-training reload diagnostic; explicittrustedPEFT import",
+      "gpu_before": "2"
+    },
+    "terminal": {
+      "status": "complete",
+      "no_training": true,
+      "FIT_or_official_truth_used": false,
+      "adapter_unchanged_sha256": "0376f3bc10e745237f96c8a99656a730acea5d9f8745b4c1488d9a445822e82e",
+      "wrapper_state": {
+        "native_amp": true,
+        "parameter_dtype": "torch.float32",
+        "has_original_forward": true,
+        "wrapped_forward_type": "<class 'method'>",
+        "wrapped_forward_qualname": "convert_outputs_to_fp32.<locals>.forward"
+      },
+      "unmerged_vs_unwrapped_bitwise": true,
+      "two_merged_reload_bitwise": true,
+      "unmerged_vs_merged_original_allclose": false,
+      "FP32_unmerged_vs_merged": {
+        "max_abs": 376.0,
+        "mean_abs": 0.21401183307170868,
+        "field_RMS_difference": 0.7903370682946004,
+        "outside_original_allclose_count": 619
+      },
+      "BF16_wrapped_vs_merged_FP32": {
+        "max_abs": 2616864.0,
+        "mean_abs": 2438.470703125,
+        "field_RMS_difference": 8394.069264740134,
+        "outside_original_allclose_count": 1310419
+      },
+      "original_failed_first5_match_wrapped_BF16": true,
+      "wrapped_BF16_first5": [
+        1786451.625,
+        1709170.0,
+        708314.3125,
+        211544.1875,
+        1669299.375
+      ],
+      "merged_FP32_first5": [
+        1788475.5,
+        1710177.5,
+        708530.5,
+        212619.4375,
+        1672308.125
+      ],
+      "wrapper_root_cause_supported": false
+    },
+    "new_training": false,
+    "external_truth_used": false
   }
 }
