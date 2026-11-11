@@ -648,7 +648,7 @@
         "consensus"
       ],
       "status": "已完成；Second Guarded为当前固定底座",
-      "result": "旧R49/R51/R59已有约束融合与容量诊断，Second Guarded是九路和为1有符号融合。仅重配旧专家是已有方向；需明确新误差来源。",
+      "result": "旧R49/R51/R59已有约束融合与容量诊断，Second Guarded是九路和为1有符号融合。仅重配旧专家是已有方向；需明确新误差来源。 Trial14在本家族内复用纯工作日7/Cisco13，检验10列有符号有界残差与同特征非负对照；FIT最弱0.137632%通过但1439三项退、Frozen两项退，拒绝，不计新骨干/有效提升。旧9CSV仿射RMSE上界不直接适用于这些非线性有界方向。",
       "evidence": [
         {
           "path": "competition/round54_cell30_ultra_high_gate_bayes_20261104/README.md",
@@ -668,6 +668,11 @@
           "path": "competition/track_cell30/rounds/guarded_affine_weekday_20261109/README.md",
           "ref": "cell30-second-guarded-residual-research-20261111",
           "url": "https://github.com/Alert886/Aie1903-competition/blob/cell30-second-guarded-residual-research-20261111/competition/track_cell30/rounds/guarded_affine_weekday_20261109/README.md"
+        },
+        {
+          "path": "competition/track_cell30/rounds/signed_cached_residual_20261111/README.md",
+          "ref": "cell30-second-guarded-residual-research-20261111",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/cell30-second-guarded-residual-research-20261111/competition/track_cell30/rounds/signed_cached_residual_20261111/README.md"
         }
       ]
     },
@@ -940,7 +945,7 @@
         "three128stepautoregressivepatches"
       ],
       "status": "Trial13已实际完成；未通过",
-      "result": "此前未找到Cisco/CTSM执行。固定publicApache2 1.0（非500Mpreview）在纯工作日前缀571/860实际运行，coarse9/14、fine512，289步。全部FIT收益0，1439前停止，三角色审查完成。只支持本配方不升级，不能推广为所有Cisco模型无效，也不能将官方O11y基准优势当本题收益。",
+      "result": "此前未找到Cisco/CTSM执行。固定publicApache2 1.0（非500Mpreview）在纯工作日前缀571/860实际运行，coarse9/14、fine512，289步。全部FIT收益0，1439前停止，三角色审查完成。只支持本配方不升级，不能推广为所有Cisco模型无效，也不能将官方O11y基准优势当本题收益。 后续Trial14用其作有符号对比方向，FIT出现微小共同收益但诊断未通过；独立失败不等于所有组合无用。",
       "evidence": [
         {
           "path": "competition/track_cell30/rounds/cisco_forecast_residual_20261111/README.md",

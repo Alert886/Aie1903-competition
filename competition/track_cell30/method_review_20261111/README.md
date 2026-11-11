@@ -2,7 +2,7 @@
 
 已检索 GitHub 的 **16 个相关分支、250 个去重文档版本**，建立 **62 个 Release 摘要**索引，并补查 11 份实际结果文件。这里做方向级查重，重点核对 Cell30 和可复用的旧 217 序列实验；不同面板、窗口、阈值及基准的成绩不能直接比较。旧文档中的结果以其记录口径为准，本次没有重跑所有旧模型。
 
-新增记录：Trial08池化复验、Trial09本地表格PFN、Trial10原生TabPFN-TS、Trial11连续周期GP、Trial12独立总量GLS及Trial13原生Cisco均未过FIT门槛，未评分1439。F15与F35分开记录，当前共38类方向。
+新增记录：Trial08池化复验、Trial09本地表格PFN、Trial10原生TabPFN-TS、Trial11连续周期GP、Trial12独立总量GLS及Trial13原生Cisco均未过FIT门槛，未评分1439。F15与F35分开记录，当前共38类方向。Trial14在F26内复用缓存做signed/unsigned受控检验，FIT达标但1439与Frozen压力测试失败，不新增骨干类别、不计有效进步。
 
 **先查实际结果，再看下一轮计划。** README 中的早期“待运行”可能已经被后续结果覆盖；只有计划或权重受阻也不能写成“实测失败”。完整可搜索记录见 [method_catalog.json](method_catalog.json)。
 
