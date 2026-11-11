@@ -1,0 +1,92 @@
+{
+  "role": "independent_development_leakage_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    {
+      "id": "PERFORMANCE_GATE_FAILED",
+      "blocks": "promotion_or_formal_export",
+      "detail": "结果中 E12/E13/E14 的八个配对、父模型和跨父比较全部未通过原逐窗五指标至少改善 0.01% 门槛，accepted_upgrades=0。数据隔离通过不构成性能资格。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "NO_NEW_SUNDAY_OBSERVATIONS_OR_FIT",
+      "status": "pass",
+      "detail": "新增代码只复用已审查的 weekday-clock R81 replay、冻结 Substantial 预测/native21Q 和 batch02 E08 预测包；未引入原始全周数据、原归档 CSV、verify_manifest、训练、校准或权重搜索。旧父预测/LoRA 分位数的 Sunday 继承在 PREDECLARED 中明确保留。results.sunday_loaded=false 只表示本批无新增 Sunday 观测读取，不能解释为整链 Sunday-free。"
+    },
+    {
+      "id": "MIDNIGHT_WEIGHTS",
+      "status": "pass",
+      "detail": "circular 只根据时间戳修改 23:30–00:30 内的 dawn/night 两项权重，线性交叉淡化不访问 truth。合成的 1440 个逐分钟时间点验证：全部权重非负、和为 1；其他六项权重与窗口外所有权重逐点不变；23:30、00:00、00:30 的 dawn/night 分别为 [0,1]、[0.5,0.5]、[1,0]。E12 的冻结头系数和其他输入没有变化。"
+    },
+    {
+      "id": "NATIVE_PROBABILITY_GATE_SOURCE",
+      "status": "pass",
+      "detail": "p3/p1 由四个冻结原生 21Q 教师用固定中点质量计算后等权平均，质量和为 1。E13 的 shift 是 raw_risk_absolute 与 raw_reference 的固定 0.1 质量加权均值差，裁剪到 Substantial 的正负 10%；point/probability 两臂共用该 shift，只替换门控。三个窗口的保存输出均可仅从这些冻结输入逐点精确复算。该概率是分位数离散质量估计，未利用本批 truth 做概率校准。"
+    },
+    {
+      "id": "E08_SHIFT_LINEAGE",
+      "status": "pass",
+      "detail": "E14 的 delta8 直接来自 batch02 预登记的 E08_mask1m 减 control，无重拟合或按窗口换处理。plain_m1 等于固定 Substantial 加原 delta8；guarded_m1 仅再乘 clip((p1-0.6)/0.3,0,1)。三个 origin 的保存预测均与对应冻结输入精确一致，未以实际高流量标签决定门控。"
+    },
+    {
+      "id": "TRUTH_AFTER_PREDICTION_DATAFLOW",
+      "status": "pass",
+      "detail": "truth_cases 在 main 开始时加载，但标签数值不进入 circular、R81 args、p3/p1、shift、g_point/g_prob/g_mask 或预测公式。每个窗口 night/point_peak/prob_peak/plain_m1/guarded_m1 均在 line 49–60 固定之后，line 62 才取 y 描述真实峰值/误触发；diagnostics 不再被预测或下一窗口读取。所有 comparison 在循环后评分。故诊断标签没有回流到本批门控、系数或预测选择。"
+    },
+    {
+      "id": "FIXED_DEVELOPMENT_SCOPE",
+      "status": "limitation",
+      "detail": "E12 跨父、E13 两种门控及基线比较、E14 原 shift 与概率收缩比较都在 PREDECLARED 中列明；E15 未运行，未增加 Cell 特定自由度。三个窗口仍是旧开发窗，不能称新盲测；已有完整 OOF、旧父选择和非精确历史 Second 限制继续适用。诊断中的真峰值覆盖/非峰误触发只是事后描述，不构成独立验收。"
+    }
+  ],
+  "next_directions": [
+    "保留所有失败门槛与误触发诊断，维持 0 晋级，不根据这些窗口挑选父模型、夜间宽度或概率阈值。",
+    "若下一步调整 native21Q 概率或门控常量，应作为新开发假设预声明；新增观测/校准仍遵守既有 weekday 与完成前缀边界。",
+    "继续将本批 probability gate 称为冻结分位数质量估计，并明确旧 Sunday 继承及三个复用开发窗的证据范围。"
+  ],
+  "evidence": {
+    "review_method": "只审 batch04 新预声明、gates.py、results.json 和必要的预测/冻结分位数来源一致性；复用 batch01–03 无变化的边界证据。合成午夜权重检查仅 AST 提取纯函数，未运行旧入口。未读 Sunday 观测、训练、提交或其他审查员输出；只写本文件。",
+    "key_locations": [
+      "PREDECLARED.json:4-10",
+      "gates.py:12-24,30-38,40-66,67-75",
+      "batch01/replay_r81.py:20-27,47-65",
+      "batch02/predictions.npz:{origin}_E08_mask1m,{origin}_control",
+      "batch03/predictions.npz:{origin}_substantial"
+    ],
+    "synthetic_midnight_checks": {
+      "minute_points_checked": 1440,
+      "nonnegative": true,
+      "partition_unity": true,
+      "outside_2330_0030_exactly_unchanged": true,
+      "only_dawn_night_modified": true,
+      "dawn_night_at_2330": [0,1],
+      "dawn_night_at_0000": [0.5,0.5],
+      "dawn_night_at_0030": [1,0]
+    },
+    "native_and_shift_checks": {
+      "origins": [861,1150,1439],
+      "teachers_per_origin": 4,
+      "teacher_shape": [21,289,30],
+      "quadrature_mass_sum": 1.0,
+      "probability_estimates_within_unit_interval": true,
+      "all_E13_saved_arrays_exactly_match_frozen_inputs": true,
+      "all_E14_plain_saved_arrays_match_exact_batch02_delta": true,
+      "all_E14_guarded_saved_arrays_match_frozen_probability_gate": true
+    },
+    "prediction_inventory": {
+      "arrays": 15,
+      "exactly_three_origins_times_five_registered_outputs": true,
+      "all_arrays_shape": [289,30],
+      "all_arrays_finite_and_ge_1": true
+    },
+    "gate_summary": {
+      "comparisons_reported": 8,
+      "original_per_window_001pct_gate_passes": 0,
+      "accepted_upgrades": 0,
+      "official_submissions": 0,
+      "new_fit_or_training": false
+    }
+  }
+}

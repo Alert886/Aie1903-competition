@@ -1,0 +1,21 @@
+{
+  "status_at_registration": "not_run",
+  "experiments": {
+    "E02": {
+      "hypothesis": "Incorrect R60/R61 slots can change night and peak behavior independently of clock features.",
+      "control": "Replay R81 head with correct historical R60/R61 slots, existing frozen quantiles/upstream predictions, and weekday-only clock/empirical features.",
+      "treatment": "Change only R60/R61 to the R65_br/R64_g61 substitutions used in the legacy formal caller. This simulates the mismatch, not an improvement candidate.",
+      "frozen_candidate": "The correct-slot weekday-clock replay is the candidate; original cached R81 remains a separate reference. No new coefficients selected.",
+      "sunday_boundary": "No full-week labels loaded. New clock statistics and empirical decisions use only already-observed weekday rows; original clock offsets retained. Legacy foundation/upstream outputs are frozen inherited inputs.",
+      "limitation": "Does not reconstruct original Sunday-informed clock summaries or prove which source revision produced scored CSVs. Comparing to original cached R81 also changes clock/empirical features, so only within-pair slot effects are attributed to wiring."
+    },
+    "E06": {
+      "hypothesis": "Replacing probability-head mass-center interpolation by discrete weighted medians improves actual errors using identical predicted distributions.",
+      "control": "Recompute original conditional distributions with unchanged deterministic parameters; verify frozen probability_shrunk predictions against the released weekday proxy before interpreting any treatment.",
+      "treatment": "Use the same support/masses/means and frozen blend weights; replace only the four median decisions. No tuning or blend optimization.",
+      "fit_boundary": "Each conditional model trains only on completed earlier weekday forecasts via existing completed_rows. No Sunday and no current target labels in model fitting.",
+      "selection": "One fixed treatment across861/1150/1439, plus per-risk-head diagnostics. No choosing among the three windows or trust modes; probability_shrunk remains the frozen selected mode."
+    }
+  },
+  "report": "Five metrics pooled and per window, vs original replay and applicable strong cached parents; original0.01% per-window gate retained. Partial benefits are components only. No official submission or formal export unless whole roadmap gates later pass."
+}

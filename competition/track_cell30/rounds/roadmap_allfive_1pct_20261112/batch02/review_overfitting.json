@@ -1,0 +1,243 @@
+{
+  "role": "independent_overfitting_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "verdict_scope": "E07–E10为四个固定风险决策对照，控制组重现batch01正确接线head；本批0晋级。协议通过仅表示诊断成立，不表示通过独立泛化验证或官网五指标目标。",
+  "blockers": [
+    {
+      "scope": "performance_promotion",
+      "issue": "四个paired处理及八个预声明跨父移植均未通过原逐窗口五指标各改善0.01%的门槛；无同一CSV官网五项各较当前分项最好下降1%的证据。",
+      "required_action": "保持accepted_upgrades=0与official_submissions=0，不用E08的三个有利指标或E10的MAPE单项收益替代整体门槛。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "OF201",
+      "severity": "low",
+      "kind": "single_factor_and_control",
+      "finding": "E07只改300k风险阈值，E08只改百万风险阈值，E09只移除逆权重分母10000下限，E10只替换风险决定采用的分布混合方式；量化缓存、模型权重、接线、clock/empirical及最终ULTRA模式固定。E10继续返回原q33供全部下游门控使用，未把混合分布特征偷渡到门控。",
+      "evidence_note": "原函数按q33原序累积，新函数会排序。对三窗冻结支持做了最小只读复核：q33严格单调，无处理factory与原函数的四个输出逐点完全相等，排除了排序作为额外处理。",
+      "implication": "成对差异可归因于相应固定决策改变，未发现本批新权重拟合或目标标签驱动的参数选择。此结论复用batch01的边界，不代表冻结上游不存在历史Sunday继承。"
+    },
+    {
+      "id": "OF202",
+      "severity": "medium",
+      "kind": "selection_and_repeated_exposure",
+      "finding": "四项主对照及各自两个R65/R81加性移植已在PREDECLARED明确登记，较batch01额外诊断范围问题有所修正。三窗仍全部为重复曝光的开发证据；跨父移植使用同一处理差值和同一真值，是敏感性检查。",
+      "selection_accounting": {
+        "primary_treatments": 4,
+        "predeclared_additive_transports": 8,
+        "treatment_full_prediction_constructions": 12,
+        "windows_per_construction": 3,
+        "treatment_window_score_vectors": 36,
+        "new_independent_windows": 0,
+        "new_weight_search_observed": false,
+        "mode_selection_on_labels_observed": false,
+        "note": "计数为构造/曝光口径，不是36个独立试验。对E08/E10的后续优先级是看过本批结果后的研究选择。"
+      },
+      "implication": "不能把跨父结果当作三倍独立样本，也不能将1439重新称为未见留出集。不得按有利日期、指标或风险头择优认定达标。"
+    },
+    {
+      "id": "OF203",
+      "severity": "low",
+      "kind": "E08_component",
+      "finding": "E08在三个窗口的MAE、RMSE、百万掩码MAPE均改善，普通MAPE与300k掩码MAPE均退步；两父模型移植保持同样的五项符号模式。",
+      "pooled_gain_pct": {
+        "MAE": 0.038997258567041726,
+        "RMSE": 0.08748359014258966,
+        "MAPE": -0.135020120829088,
+        "MAPE_ge_300000": -0.17252872569506472,
+        "MAPE_ge_1000000": 0.1467089204415184
+      },
+      "per_window_favorable_gain_ranges_pct": {
+        "MAE": [
+          0.034387143450997915,
+          0.045829622100845846
+        ],
+        "RMSE": [
+          0.07086637493061154,
+          0.10861980699666818
+        ],
+        "MAPE_ge_1000000": [
+          0.1243147484578655,
+          0.16443018709413337
+        ]
+      },
+      "retention": "值得保留为优先研究的固定百万风险组件，不能替换正式基线或记作接受升级。",
+      "implication": "把880k阈值对齐到目标百万阈值有语义依据，但真实五指标表现存在明确权衡；本轮数据不足以证明该权衡能泛化。"
+    },
+    {
+      "id": "OF204",
+      "severity": "low",
+      "kind": "E10_component",
+      "finding": "E10三个窗口的普通MAPE均改善，范围0.039827%至0.076399%；其余指标方向混合，pooled中除MAPE外四项均退步。两个父模型的普通MAPE也改善，但共享标签与差值，不能视作独立确认。",
+      "pooled_gain_pct": {
+        "MAE": -0.0010327682887112388,
+        "RMSE": -0.0003704238910273716,
+        "MAPE": 0.06111422083082685,
+        "MAPE_ge_300000": -0.001297457086302245,
+        "MAPE_ge_1000000": -0.006065324700554875
+      },
+      "retention": "可保留为次优先级的普通MAPE研究组件及概率混合实现；不具备五指标升级资格。",
+      "implication": "只是14个模型在0.10–0.90网格上的离散混合，未恢复缺失原生尾部，也未证明是真实完整条件分布。E08与E10不能仅凭单项收益被宣称互补；尤其目前没有300k掩码补偿证据。"
+    },
+    {
+      "id": "OF205",
+      "severity": "low",
+      "kind": "E07_E09_negative_evidence",
+      "finding": "E07的pooled MAE、普通MAPE、300k掩码MAPE退步，且300k掩码MAPE在三窗均退步，暂不优先保留为性能组件。E09三个窗口及跨父移植的五指标变化均为0。",
+      "E07_pooled_gain_pct": {
+        "MAE": -0.003474525794522343,
+        "RMSE": 0.004572701302352211,
+        "MAPE": -0.07560934070833802,
+        "MAPE_ge_300000": -0.020821096940593087,
+        "MAPE_ge_1000000": 0.010375230474468644
+      },
+      "E09_mechanism": "最小支持审计发现三窗q33最小值均高于10000，分母下限在本轮从未触发，因此E09并未有效区分有上限和无上限的风险决定。",
+      "implication": "保留失败/未激活证据即可。不能由E09零效应断言逆权重上限在其他支持分布上无用，也不值得在当前支持上继续扫描分母阈值。"
+    },
+    {
+      "id": "OF206",
+      "severity": "low",
+      "kind": "preperformance_correction",
+      "finding": "CLARIFICATIONS记载E10在任何处理成绩保存/选择前，barycenter一致性断言发现逐模型裁剪与混合后裁剪的差异；最终代码用原始插值加权后再裁剪，断言其与原q33一致，同时给混合支持做正值裁剪。",
+      "interpretation": "最终实现与原函数的q33构造顺序一致，按已有说明可视为前性能实现纠错，不计作看分后改设置或额外已评分候选。",
+      "evidence_limit": "没有重建完整执行历史；此处依据授权提供的CLARIFICATIONS及最终静态代码。无需重跑实验。"
+    }
+  ],
+  "next_directions": [
+    {
+      "priority": "must_maintain",
+      "action": "继续保留完整五指标、逐窗原门槛和0晋级结论；未来官网验收仍须同一CSV五项各较当前分项最好下降1%，不能将0.01%开发筛选阈值当作官网目标。",
+      "rationale": "本批没有门槛实现缺陷需返工，阻塞晋级的是实际性能权衡及缺乏官网达标证据。"
+    },
+    {
+      "priority": "must_predeclare_before_new_selection",
+      "action": "若采用E08或E10作为后续组件，在下一批标明它们是经本轮开发结果优先化的研究选择；固定组合、父模型及候选数，不按三窗赢家反向挑日期、真实值区间或门控。",
+      "rationale": "重复曝光下后续适应性选择无法通过重新命名窗口消除；真值掩码也不能直接充当预测时门控。"
+    },
+    {
+      "priority": "research",
+      "action": "优先保留固定E08百万阈值组件，后续沿既有路线寻找普通MAPE和300k掩码MAPE的补偿机制；E10可作为次级普通MAPE组件。若组合二者，必须直接评估冻结组合，不相加已有收益百分比。",
+      "rationale": "E08的三个收益方向跨窗一致且幅度较E07/E10其他收益清晰，但两项相对误差退步也同样一致；误差与门控相互作用不满足收益线性相加。"
+    },
+    {
+      "priority": "research",
+      "action": "E07暂不扩展阈值搜索；E09在新支持确实出现低于10000且影响风险动作的数值证据前暂停。E11继续等待真实缺失尾部证据与允许的前缀校准方案。",
+      "rationale": "当前E07目标掩码项反而退步，E09处理不激活，继续扫描会增加同窗选择次数而缺少新的机制区分。"
+    },
+    {
+      "priority": "research",
+      "action": "如果授权范围内出现真正未见weekday时间块，再用冻结的最终组件做确认；现有跨窗/跨父一致性保留为开发敏感性证据，避免独立显著性或泛化保证。",
+      "rationale": "同一批时序与相关小区误差不能被当作大量独立重复样本。"
+    }
+  ],
+  "evidence": [
+    {
+      "source": "PREDECLARED.json",
+      "lines": "4-14",
+      "supports": "四个固定风险对照、固定ULTRA模式、两父加性移植已明确登记；E11延后；三窗及weekday边界。"
+    },
+    {
+      "source": "risk_experiment.py",
+      "lines": "11-42,54-80",
+      "supports": "原14模型权重和33点网格；阈值/分母的单因素分支；E10保留原q33；控制组逐点重现与12种处理构造。"
+    },
+    {
+      "source": "results.json",
+      "json_pointers": [
+        "/control_reproduced",
+        "/accepted_upgrades",
+        "/official_submissions",
+        "/experiments/E07_mask300/paired",
+        "/experiments/E08_mask1m/paired",
+        "/experiments/E09_inverse/paired",
+        "/experiments/E10_mixture/paired"
+      ],
+      "supports": "控制重现、0晋级/0提交及四个主处理完整结果；四个paired gate全false。"
+    },
+    {
+      "source": "results.json",
+      "json_pointers": [
+        "/experiments/E07_mask300/cross_parent_additive_delta",
+        "/experiments/E08_mask1m/cross_parent_additive_delta",
+        "/experiments/E09_inverse/cross_parent_additive_delta",
+        "/experiments/E10_mixture/cross_parent_additive_delta"
+      ],
+      "supports": "八个预声明父模型移植全部gate=false；这些行使用相同真值和处理差值。"
+    },
+    {
+      "source": "../../../scripts/round81_cell30_eight_phase.py",
+      "lines": "84-136,202-204",
+      "supports": "原14模型权重、原q33先加权后裁剪、原median累积顺序、原阈值/分母及下游q33门控。"
+    },
+    {
+      "source": "../../../scripts/round41_fit.py",
+      "lines": "34-38",
+      "supports": "原at_quantile为邻点线性插值，没有额外排序；因此对新函数排序差异做了最小只读核实。"
+    },
+    {
+      "source": "../batch01/CLARIFICATIONS.json",
+      "json_pointers": [
+        "/batch02_preperformance_failure"
+      ],
+      "supports": "E10裁剪顺序纠正在处理成绩保存/选择之前，原始声明和失败说明保留。"
+    },
+    {
+      "source": "reviewer_read_only_support_audit",
+      "command": "py -3.13 -X utf8 -；仅导入risk模块、调用冻结分位点函数和无处理factory，不调用main",
+      "records": [
+        {
+          "origin": 861,
+          "q33_decreasing_pairs": 0,
+          "min_quantile_step": 1886.4612210249106,
+          "q33_min": 12223.491699039674,
+          "q33_below_10000": 0,
+          "no_change_factory_exact_all_four_outputs": true,
+          "per_output_max_abs_difference": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "origin": 1150,
+          "q33_decreasing_pairs": 0,
+          "min_quantile_step": 1833.5649411036065,
+          "q33_min": 10329.595295600126,
+          "q33_below_10000": 0,
+          "no_change_factory_exact_all_four_outputs": true,
+          "per_output_max_abs_difference": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "origin": 1439,
+          "q33_decreasing_pairs": 0,
+          "min_quantile_step": 1541.8925768583504,
+          "q33_min": 11419.016393757869,
+          "q33_below_10000": 0,
+          "no_change_factory_exact_all_four_outputs": true,
+          "per_output_max_abs_difference": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "training": false,
+      "labels_loaded": false,
+      "supports": "排除排序引入隐藏处理；E09的逆权重分母下限在三窗全部未激活。"
+    },
+    {
+      "source": "../batch01/common.py; ../batch01/replay_r81.py",
+      "supports": "复用本角色batch01已确认的weekday真值、原逐窗0.01%门槛、weekday新特征与冻结上游继承边界；未重复全链检查。"
+    }
+  ],
+  "review_limits": "未读其他审查员输出；未训练、未搜索参数、未读Sunday或全周原始CSV、未提交官网。除静态读取指定文件及必要旧代码/澄清外，仅针对排序疑点执行冻结支持和无处理factory的最小只读审计；未重跑完整预测/打分链。"
+}

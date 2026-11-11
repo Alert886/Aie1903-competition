@@ -1,0 +1,222 @@
+{
+  "role": "data_integrity",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    {
+      "id": "Q01",
+      "scope": "performance_promotion",
+      "detail": "E05是既有Substantial模型/缓存的恢复，不是新训练或新方法升级；其对R65/R81比较也均未通过逐窗门槛。E11及预声明跨父迁移均未通过原五指标逐窗至少下降0.01%的门槛，本批0晋级。"
+    },
+    {
+      "id": "Q02",
+      "scope": "official_target_evidence",
+      "detail": "未进行本批官网提交，无同一最终CSV官网五项各下降1%的证据。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "D01",
+      "severity": "verified",
+      "detail": "复用前批已验证的weekday真值身份、Cell30原单位、五项定义、30万/100万掩码和三窗时间映射。本批保存数组均289x30、有限且非负；独立评分与E05汇总及E11各窗/pool的最大绝对差分别1.16e-10和3.49e-10。",
+      "sources": [
+        "predictions.npz",
+        "results.json",
+        "../batch01/common.py:scores/comparison",
+        "../batch01/review_data_integrity.json:evidence"
+      ]
+    },
+    {
+      "id": "D02",
+      "severity": "verified_with_limits",
+      "detail": "Substantial预测按归档predict函数读取冻结reference、四组LoRA/参考分位数及24个meta系数重算；median使用21点levels的索引10，即0.5，mean使用同一levels的中点分箱质量。函数检查teacher顺序、系数形状/范围、历史prior成熟边界，没有拟合入口或当前标签读取。三窗结果与归档expected预测最大差9.31e-10，在预设atol=1e-7/rtol=1e-12内，但不是逐位相同；应称容差内确切数值重放。",
+      "sources": [
+        "cache_and_tails.py:substantial",
+        "extracted/research_sources/substantial_model.py:predict",
+        "extracted/origins/*/meta_parameters.json",
+        "predictions.npz:*_substantial"
+      ]
+    },
+    {
+      "id": "D03",
+      "severity": "verified_with_limits",
+      "detail": "批脚本实际数值重放检查861/1150/1439/1728四个origin；本审查针对“六origin”覆盖疑点，仅额外用predict检查336和625，最大差分别0和9.31e-10。1728归档expected与既有正式Substantial参考CSV最大差4.66e-10。读取的是归档预测与正式预测CSV，不是原始训练/测试数值；不能把恢复旧预测称为新日期推理或新增性能。",
+      "sources": [
+        "cache_and_tails.py:substantial",
+        "substantial_cache_receipt.json",
+        "extracted/origins/*/expected_prediction.npy",
+        "guarded_affine_weekday_20261109/references/inputs/CELL30_SUBSTANTIAL_RESEARCH.csv"
+      ]
+    },
+    {
+      "id": "D04",
+      "severity": "verified_with_limits",
+      "detail": "提取目录有113个文件，其中112个是manifest中的已选成员，另一个为manifest本身；与结果和提取receipt一致。已针对性核实predict源码的manifest长度与SHA，批脚本会校验全部已提取manifest成员的长度/SHA；raw train/test两个已知路径未提取，批脚本只AST执行predict，不执行归档main。此处确认本地来源一致性，不将manifest内部哈希等同于独立远端签名认证。冻结历史预测仍可继承Sunday信息。",
+      "sources": [
+        "substantial_cache_receipt.json",
+        "cache_and_tails.py:substantial",
+        "extracted/manifest.json",
+        "extracted/research_sources/substantial_model.py"
+      ]
+    },
+    {
+      "id": "D05",
+      "severity": "verified",
+      "detail": "E11每模型固定37个位置(.01,.05,中央33个.1至.9位置,.95,.99)，midpoint-bin质量全部正且和为1；14模型权重仍和为1，联合质量为1(浮点和1.0000000000000002)。control与treatment使用相同质量、模型权重、逆流量截断、风险掩码和fallback，只替换允许位置的尾部值；没有凭空增加概率质量。",
+      "sources": [
+        "PREDECLARED.json:E11",
+        "cache_and_tails.py:factory",
+        "../batch02/risk_experiment.py:SPECS/weighted_median"
+      ]
+    },
+    {
+      "id": "D06",
+      "severity": "verified",
+      "detail": "三个origin的level元数据一致：t0beta(asinh/log)、timestral(raw)、t0gamma(log)四组为21点且覆盖.01至.99，其余10组为9点且仅覆盖.1至.9。对origin861的14组实际数组抽查，中央33点control/treatment逐位不变，9点组全支持不变，21点组只在四个尾部位置变化；所有查表位置均处于模型真实levels范围内，无外推，所有原生分位数组单调。",
+      "sources": [
+        "cache_and_tails.py:factory",
+        "frozen gpu/foundation/*/*/861,1150,1439/complete.json",
+        "frozen gpu/foundation/*/*/861/quantiles.npy",
+        "track_cell30/scripts/round41_fit.py:at_quantile"
+      ]
+    },
+    {
+      "id": "D07",
+      "severity": "verified_with_limits",
+      "detail": "E11返回未修改的原q33供下游门控使用，配对中只改变原生可用尾部支持值；分位数混合和37点积分规则在两侧相同。与旧33点头比较则还改变支持/积分质量，不能把差异全部归因于尾部。E11 pool仅MAPE下降约0.0203%，另外四项恶化；预声明跨父加法也未全赢。结果保持accepted_upgrades=0，解释恰当。",
+      "sources": [
+        "PREDECLARED.json:E11.interpretation/selection",
+        "cache_and_tails.py:factory/main",
+        "results.json:E11_native_vs_clamped/E11_cross_parent_additive_delta"
+      ]
+    }
+  ],
+  "next_directions": [
+    "将E05恢复的Substantial列为具名历史基线，保持其旧模型身份、容差说明和Sunday继承限制，不计作本轮升级。",
+    "保留E11失败结果；后续若更改尾部权重或位置，应另行预声明且继续同一配对口径，不能按本批局部MAPE收益挑尾部。",
+    "继续要求完整五项与逐窗门槛；官网各降1%只能由同一最终CSV的官网证据确认。"
+  ],
+  "evidence": {
+    "protocol_pass_scope": "本角色范围内的数据读取、冻结重放、概率质量、尾部配对和数值报告通过；不表示官方成绩或性能晋级。",
+    "reused_evidence": "前批的truth文件身份、30万/100万掩码、原单位及861/1150/1439对571/860/1149的5分钟对齐保持有效，不重复全链、完整训练或完整实验。",
+    "review_boundary": {
+      "raw_full_week_csv_read": false,
+      "archive_raw_train_test_csv_extracted": false,
+      "sunday_labels_read": false,
+      "training_run": false,
+      "weight_search_run": false,
+      "official_submission": false,
+      "other_reviewer_outputs_read": false,
+      "full_experiment_rerun": false,
+      "targeted_tail_array_sample_origins": [
+        861
+      ],
+      "targeted_additional_substantial_replay_origins": [
+        336,
+        625
+      ],
+      "writes": [
+        "review_data_integrity.json"
+      ]
+    },
+    "metric_order": [
+      "MAE",
+      "RMSE",
+      "MAPE",
+      "MAPE_ge_300000",
+      "MAPE_ge_1000000"
+    ],
+    "independent_max_metric_absolute_difference": {
+      "E05_pool": 1.1641532182693481e-10,
+      "E11_windows_and_pool": 3.4924596548080444e-10
+    },
+    "E05_pooled_scores": [
+      416325.9363726667,
+      844079.5779905267,
+      32.57122110583265,
+      29.772464923345666,
+      26.257934391361516
+    ],
+    "E05_vs_R81_pooled_gain_pct": [
+      0.15385657490087912,
+      0.09270303870255736,
+      0.4098042571883287,
+      0.15775291642792233,
+      0.21848508223388796
+    ],
+    "E05_replay_max_abs_difference": {
+      "861": 9.313225746154785e-10,
+      "1150": 9.313225746154785e-10,
+      "1439": 9.313225746154785e-10,
+      "additional_source_replay_336": 0.0,
+      "additional_source_replay_625": 9.313225746154785e-10,
+      "1728_expected_vs_formal_csv": 4.656612873077393e-10
+    },
+    "cache_inventory": {
+      "extracted_files": 113,
+      "extracted_manifest_members": 112,
+      "known_raw_train_test_paths_absent": true,
+      "predict_source_manifest_verified": true
+    },
+    "E11_mass": {
+      "positions_per_model": 37,
+      "midpoint_mass_sum": 1.0,
+      "minimum_midpoint_mass": 0.02499999999999991,
+      "model_weight_sum": 1.0,
+      "joint_mass_sum": 1.0000000000000002,
+      "native_tail_model_weight": 0.18,
+      "joint_mass_with_tail_values_eligible_to_change": 0.027
+    },
+    "E11_native_models_21levels": [
+      "t0beta/asinh",
+      "t0beta/log",
+      "timestral/raw",
+      "t0gamma/log"
+    ],
+    "E11_clamped_models_9levels": [
+      "toto1b/asinh_joint",
+      "toto1b/raw_joint",
+      "toto1b/log_joint",
+      "toto1b/asinh_uni",
+      "toto22m/asinh_joint",
+      "toto22m/log_joint",
+      "timesfm/raw",
+      "timesfm/log",
+      "timesfm/asinh",
+      "chronos/raw"
+    ],
+    "E11_level_metadata_consistent_origins": [
+      861,
+      1150,
+      1439
+    ],
+    "E11_origin861_tail_sample": {
+      "all_native_arrays_monotonic": true,
+      "central33_equal_all_models": true,
+      "all_9level_models_unchanged": true,
+      "all_lookups_inside_native_levels": true,
+      "changed_tail_values_per_21level_model": 34680
+    },
+    "E11_changed_final_prediction_points": {
+      "861": 3680,
+      "1150": 3651,
+      "1439": 3708
+    },
+    "E11_pooled_gain_pct": [
+      -0.0030425242172560374,
+      -0.0010059230714842826,
+      0.020302717723830188,
+      -0.00895527435937904,
+      -0.0009294670398674043
+    ],
+    "original_per_window_001pct_gate": {
+      "E05_vs_R65": false,
+      "E05_vs_R81": false,
+      "E11_paired": false,
+      "E11_transfer_R65": false,
+      "E11_transfer_R81": false
+    },
+    "accepted_upgrades": 0,
+    "official_submissions": 0
+  }
+}

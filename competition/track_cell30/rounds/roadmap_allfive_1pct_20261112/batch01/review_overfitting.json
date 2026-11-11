@@ -1,0 +1,219 @@
+{
+  "role": "independent_overfitting_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "verdict_scope": "补充澄清后的最终状态：预声明E02/E06成对机制检查通过；历史来源误称已改正，两项额外跨父模型评分保留为post-hoc探索性曝光且禁止用于选择。此通过仅适用于诊断，不是独立泛化验证或官网晋级；本批接受升级数维持0。",
+  "blockers": [
+    {
+      "scope": "performance_promotion",
+      "issue": "E02与E06均未通过原0.01%逐窗口五指标门槛，且没有同一CSV相对当前官网各分项最好值全部下降1%的证据。",
+      "required_action": "维持0晋级、0官网提交；不得把相对较弱缓存父模型的单项收益或pooled改善称为达标。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "OF01",
+      "severity": "medium",
+      "kind": "repeated_exposure",
+      "finding": "三窗861/1150/1439均为已有缓存/代理评估窗口。本批再次报告10个历史变体、2个接线版本、1个离散中位数处理、2个跨父模型加性处理，以及4个风险头的逐窗诊断。没有看到本轮搜索新混合权重或按结果选择窗口/信任模式，但这不是新的独立验证。",
+      "selection_accounting": {
+        "frozen_cached_variants": 10,
+        "cached_pairwise_report_families": 18,
+        "newly_scored_full_prediction_constructions": 5,
+        "predeclared_primary_mechanism_tests": 2,
+        "additional_cross_parent_additive_constructions": 2,
+        "diagnostic_risk_heads_per_window": 4,
+        "new_blend_weight_search_in_reviewed_code": false,
+        "independent_new_validation_windows": 0,
+        "counts_note": "5种新完整预测为E02 correct/substituted、E06 discrete、discrete delta加R65/R81；数量是构造/报告口径，不是独立统计试验次数。"
+      },
+      "implication": "不能把1439继续称为未见留出集，也不能从单窗/单头改善倒推下一轮开关后仍视作同一固定实验。"
+    },
+    {
+      "id": "OF02",
+      "severity": "low",
+      "kind": "matched_treatment_control",
+      "finding": "E02的a/b共享同一weekday前缀、clock/empirical特征、冻结量化分布和其他上游预测，仅替换r60/r61入参。故within_pair可归因于接线；correct与原缓存R81之差同时包含clock/empirical变化，报告已明确不可全部归因于接线。",
+      "pooled_within_pair_gain_pct": {
+        "MAE": 0.006505090072672637,
+        "RMSE": 0.008468282210538636,
+        "MAPE": -0.007886644123433761,
+        "MAPE_ge_300000": -0.010129335131869865,
+        "MAPE_ge_1000000": -0.0022783536056891762
+      },
+      "implication": "修正接线有代码契约价值，但本轮不是五指标性能修复；861五项均变差。继承的上游可能含Sunday信息，不能据此宣称端到端weekday-only因果模型。"
+    },
+    {
+      "id": "OF03",
+      "severity": "low",
+      "kind": "frozen_distribution_test",
+      "finding": "E06在同一次conditional.predict中捕获同一support/mass，原路径返回old决定，处理仅替换四种中位数；原预测逐点重现weekday_proxies，混合权重不变。旧completed_rows拒绝未完成窗口，旧LightGBM参数含seed=1903及deterministic=True，未发现当前目标进入拟合的路径。",
+      "pooled_single_factor_gain_pct": {
+        "MAE": -0.03176975161098827,
+        "RMSE": 0.003551100893828263,
+        "MAPE": -0.11108786698208473,
+        "MAPE_ge_300000": -0.057109894031448505,
+        "MAPE_ge_1000000": -0.07054503160837111
+      },
+      "implication": "分布内离散加权中位数的数学最优性不保证真实目标风险或冻结组合改善。三个窗口的MAPE及两项掩码MAPE均变差；两个跨父模型处理pooled五项全部变差。"
+    },
+    {
+      "id": "OF04",
+      "severity": "medium",
+      "kind": "baseline_identity",
+      "finding": "probability_shrunk确实是weekday_proxies.json标注的代理基线，并已被本批预先固定；但旧conditional selection.json的chosen_before_1439为probability，evaluation.json的release为incumbent，两个probability arm均未通过。因此本批的selected_mode_unchanged只能解释为当前代理基线未换，不能解释为历史已选择并发布了probability_shrunk。",
+      "implication": "原始HEAD_PLAN保留；CLARIFICATIONS、median代码及结果现已明确这是冻结研究proxy、旧release为incumbent。来源区别已纠正，不破坏E06成对差值，也不再构成当前报告缺陷。",
+      "status": "resolved_by_clarification",
+      "resolution_evidence": [
+        "CLARIFICATIONS.json:/proxy_source",
+        "median_results.json:/source_clarification",
+        "median_experiment.py:56-57"
+      ]
+    },
+    {
+      "id": "OF05",
+      "severity": "medium",
+      "kind": "diagnostic_scope_extension",
+      "finding": "HEAD_PLAN明确一固定中位数处理及per-head诊断；median_experiment.py额外把整个处理差值加到R65/R81后评分。报告强缓存父模型是已声明的，但这种加性移植构造没有单独明确预声明。",
+      "implication": "CLARIFICATIONS与median结果现已承认未明确预声明，并标为post-hoc exploratory extra exposure、selection_allowed=false；原始数值保留。本批无选择/晋级，主成对检查可通过；不得把这些结果升级成确认性证据。",
+      "status": "recorded_exploratory_only",
+      "resolution_evidence": [
+        "CLARIFICATIONS.json:/cross_parent_diagnostics",
+        "median_results.json:/cross_parent_scope",
+        "median_experiment.py:58"
+      ]
+    },
+    {
+      "id": "OF06",
+      "severity": "low",
+      "kind": "retained_components",
+      "finding": "可留存的是接线契约、weekday clock/empirical实现、评分与中位数反例，以及失败的机制证据。correct weekday head相对原缓存R81的pooled MAE/MAPE/M300k改善约0.02377%/0.09932%/0.09416%，但RMSE/M1m变差；这些只是固定组件线索。",
+      "implication": "不得择优只保留1439的离散中位数MAE/RMSE收益或E02有利指标并追认晋级。机制修复可进入下一轮预先固定的候选，不应替换当前正式基线。"
+    }
+  ],
+  "next_directions": [
+    {
+      "priority": "required_protocol_for_next_batch",
+      "action": "沿用已纠正的research proxy命名；下一批预声明明确全部候选、父模型移植和诊断计数。本批跨父诊断继续仅作post-hoc探索，不用于选父或晋级。",
+      "rationale": "本批两项文档问题已在最终状态纠正；下一批须避免重新引入隐性选择和历史已发布模型的误称。"
+    },
+    {
+      "priority": "must_fix_before_promotion",
+      "action": "晋级评估同时保留原逐窗0.01%门槛及原始官网目标：同一CSV五项各相对当前分项最好下降1%；不得混用两种阈值或以pooled替代逐窗门槛。",
+      "rationale": "本批已正确0晋级，下一轮继续维持明确标准。"
+    },
+    {
+      "priority": "research",
+      "action": "下一轮先固定正确接线作为实现契约，再预声明单一因素的clock/empirical对照；所有非clock输入保持相同。不要把correct-vs-original缓存的差全部归因于修复接线。",
+      "rationale": "E02已表明纯接线效应很小且方向不一致；clock变化与接线变化目前只能在现有pair中分开解释。"
+    },
+    {
+      "priority": "research",
+      "action": "离散中位数路线先研究预测分布校准及冻结组合的作用：区分分布内期望风险、真实风险和包含负权重/裁剪的组合风险；如研究单头消融，预先固定单一方案，避免扫新系数。",
+      "rationale": "旧probability_shrunk组合含负的mid_mask1/high_mask2/night_mae等权重，替换风险最优动作不等于优化最终组合；当前实际证据不支持直接采用离散中位数。"
+    },
+    {
+      "priority": "research",
+      "action": "将现有三窗定位为重复使用的开发证据；在授权范围内获得真正未见的weekday时间块时再做冻结确认。没有新数据时继续有限的预声明研究，但明确无法提供独立确认。",
+      "rationale": "三个窗口及历史选择已多次曝光，重新划分或再算同窗不能消除适应性偏差。"
+    }
+  ],
+  "evidence": [
+    {
+      "source": "PREDECLARED.json",
+      "lines": "5-11",
+      "supports": "无搜索/选择、保留原门槛、冻结缓存及Sunday继承限制。"
+    },
+    {
+      "source": "HEAD_PLAN.json",
+      "lines": "4-20",
+      "supports": "E02单因素pair；E06固定probability_shrunk、固定权重、completed_rows边界；部分收益非晋级。"
+    },
+    {
+      "source": "common.py",
+      "lines": "32-59",
+      "supports": "只读已验证weekday truth；每窗与pooled五指标分别报告；gate阈值为0.01%。"
+    },
+    {
+      "source": "preflight.py; preflight_results.json",
+      "lines": "preflight.py:25-50",
+      "supports": "AST调用契约、离散中位数反例、来源不等同实得分文件的明确限制。"
+    },
+    {
+      "source": "cache_benchmark.py; cache_benchmark_results.json",
+      "lines": "cache_benchmark.py:8-18,34-52",
+      "supports": "10个缓存变体、两参考各9个比较；同一冻结formal delta；无Saturday真值及无官网收益归因。"
+    },
+    {
+      "source": "replay_r81.py; wiring_results.json",
+      "lines": "replay_r81.py:72-100",
+      "json_pointers": [
+        "/within_pair_effect_correct_vs_substituted",
+        "/correct_weekday_head_vs_original_cached_head",
+        "/vs_R65_selected"
+      ],
+      "supports": "共享输入只替换r60/r61；三组gate全false、accepted_upgrade=false。"
+    },
+    {
+      "source": "median_experiment.py; median_results.json",
+      "lines": "median_experiment.py:19-59",
+      "json_pointers": [
+        "/single_factor",
+        "/cross_parent_additive_delta",
+        "/diagnostics",
+        "/frozen_research_proxy_reproduced",
+        "/proxy_mode_unchanged",
+        "/source_clarification",
+        "/cross_parent_scope"
+      ],
+      "supports": "同分布old/new捕获、原预测重现、冻结权重、额外两父模型移植；全部gate=false。"
+    },
+    {
+      "source": "../../flow_band_training_weekday_20261109/flow_heads.py",
+      "lines": "34-47",
+      "supports": "completed_rows仅接收更早且已完成预测窗口。"
+    },
+    {
+      "source": "../../flow_band_training_weekday_20261109/conditional.py",
+      "lines": "9-11,34-76",
+      "supports": "固定种子/参数及相同条件分布；四个中位数决定的数学范围。"
+    },
+    {
+      "source": "../../flow_band_training_weekday_20261109/experiment.py",
+      "lines": "42-56,94-100,198-202",
+      "supports": "固定裁剪与混合过程；旧发布逻辑取chosen_before_1439且要求全部窗口通过。"
+    },
+    {
+      "source": "../../flow_band_training_weekday_20261109/results/conditional/selection.json; ../../flow_band_training_weekday_20261109/results/conditional/evaluation.json",
+      "json_pointers": [
+        "selection:/chosen_before_1439",
+        "selection:/original_fitting_origins",
+        "selection:/arms/probability_shrunk/weights",
+        "evaluation:/release",
+        "evaluation:/arms/probability/passes_every_window",
+        "evaluation:/arms/probability_shrunk/passes_every_window"
+      ],
+      "supports": "旧选择是probability；实际release=incumbent；旧拟合窗861/1150，probability_shrunk有负混合权重。"
+    },
+    {
+      "source": "../../second_guarded_residual_20261111/weekday_proxies.json",
+      "json_pointers": [
+        "/baseline",
+        "/origins",
+        "/sunday_labels"
+      ],
+      "supports": "当前proxy明确标作weekday_only_probability_shrunk，三窗861/1150/1439，非Sunday真值。"
+    },
+    {
+      "source": "CLARIFICATIONS.json",
+      "json_pointers": [
+        "/original_plan_preserved",
+        "/proxy_source",
+        "/cross_parent_diagnostics"
+      ],
+      "supports": "保留原始预声明，区分旧选择/旧发布与当前research proxy；额外跨父移植承认为post-hoc探索且禁止选择。未审查同文件中范围外batch02条目。"
+    }
+  ],
+  "review_limits": "仅静态阅读指定脚本和结果、必要旧代码及选择元数据；未读取其他审查员输出，未读Sunday或全周原始CSV，未训练/重新搜索系数，未重跑实验，未提交官网。 经主代理通知后仅复核CLARIFICATIONS的本批条目及median相应元数据变更；不重跑数值实验。",
+  "protocol_pass_reason": "主成对实验的冻结与因果边界未发现破坏；原计划保留，新增CLARIFICATIONS显式承认并纠正来源和额外曝光，未追认额外诊断为预声明试验。"
+}

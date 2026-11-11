@@ -1,0 +1,15 @@
+{
+  "batch": 2,
+  "status_at_registration": "not_run",
+  "scope": "E07/E08/E09/E10 frozen single-factor decisions on the safe weekday-clock R81 head from batch01. No new training, coefficients or official scores used for fitting.",
+  "experiments": {
+    "E07_mask300": "Only change Bayes-head low threshold260000 to300000; retain all gating, fallback, other weights and33-point distribution.",
+    "E08_mask1m": "Only change Bayes-head high threshold880000 to1000000; retain all other components.",
+    "E09_inverse": "Only remove10000 inverse-weight cap; support remains clipped to1, no zero division.",
+    "E10_mixture": "Replace inverse-risk decisions from14-model quantile barycenter by a probability mixture of the identical14x33 supports and original model weights. Retain barycenter q33 for all original downstream gates, to isolate the decision-head change."
+  },
+  "mode": "c30_r81_eight_phase_ultra_mae_rmse fixed, no variant selection on labels",
+  "validation": "Same861/1150/1439 weekday truth; paired control must reproduce batch01 correct-slot head first. Also apply frozen treatment-minus-control to existing R65 and R81 parents without fitting, and report all five metrics/per-window original gate.",
+  "E11": "Native cached levels inspected are0.10 to0.90; do not invent new tail mass and claim recovered native tails. Defer broader tail experiment until actual missing-tail evidence and an allowed prefix calibration/inference recipe are predeclared.",
+  "boundary": "Only already-observed weekday clock/empirical features plus unchanged inherited quantile/upstream predictions. No Sunday observations or fake independent dates; no mixing official scores into weekday fitting."
+}

@@ -1,0 +1,62 @@
+{
+  "status": "active",
+  "authorization": "User approved execution and goal creation after proposed PLAN.json; original proposed plan remains historical, its planning-only scope no longer applies to this authorized run.",
+  "official_goal": "same CSV, five metric best records each -1%",
+  "accepted_upgrades": 0,
+  "official_submissions": 0,
+  "new_gpu_training": false,
+  "server_available": "RTX5090 32GB verified; existing environment retained",
+  "completed_batches": {
+    "1": {
+      "experiments": [
+        "E02 frozen-slot pair",
+        "E06 discrete median"
+      ],
+      "three_reviews_complete": true,
+      "protocol_pass": true,
+      "performance_qualified": false
+    },
+    "2": {
+      "experiments": [
+        "E07 low mask",
+        "E08 high mask",
+        "E09 inverse cap",
+        "E10 probability mixture"
+      ],
+      "three_reviews_complete": true,
+      "protocol_pass": true,
+      "performance_qualified": false
+    },
+    "3": {
+      "experiments": [
+        "E05 frozen Substantial recovery",
+        "E11 actual native tails"
+      ],
+      "reviews_status": "writing final files",
+      "performance_qualified": false
+    },
+    "4": {
+      "experiments": [
+        "E12 midnight gate",
+        "E13 probability peak gate",
+        "E14 high-mask guard"
+      ],
+      "reviews_status": "running; diagnostic naming corrected",
+      "performance_qualified": false
+    }
+  },
+  "retained_components": [
+    "E08:MAE/RMSE/high mask partial, MAPE/M3 regress",
+    "E10:ordinary MAPE partial, other risks mixed",
+    "E11:low priority ordinary MAPE partial, other risks regress"
+  ],
+  "no_changes_to_formal_base": true,
+  "next_work": "E16 small forward-only risk-correction training with native21Q and strong-parent disagreement, matched feature-control; preregister before fit. E15 Cell specialization deferred until stable correction exists.",
+  "data_boundary": "Only weekday train or verified weekday truth and frozen inherited legacy predictions; Sunday observations remain closed. Substantial ZIP raw train/test not extracted.",
+  "known_limits": [
+    "Repeatedly exposed three historical windows are diagnostics, not new blind data.",
+    "No exact historical Second exists.",
+    "Cross-parent median diagnostics from batch01 are post-hoc and disallowed for selection."
+  ],
+  "sync_branch": "cell30-second-guarded-residual-research-20261111"
+}
