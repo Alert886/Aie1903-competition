@@ -337,8 +337,8 @@
       "methods": [
         "local/cloud table foundation regression"
       ],
-      "status": "执行证据未确认；不能标成失败",
-      "result": "已规划，但所核对TabPFN轨道结果主要是matched_lgb_calendar，不能将匹配LGBM预测冒充TabPFN已完整运行。复试前先查真实TabPFN输出/依赖记录。",
+      "status": "标准TabPFN-TS仍无完整执行；另有本地PFN校准已完成",
+      "result": "旧云端流程缺token，本地流程socket失败。新F35本地PFN校准已真实完成但未达门槛；它不等于官方TabPFN-TS时间特征流水线，不得混同。",
       "evidence": [
         {
           "path": "competition/model_round_20261021/runs/round_conclusion.json",
@@ -860,6 +860,26 @@
           "path": "competition/track_cell30/rounds/foundation_exact_risk_residual_20261111/PROTOCOL_REASSESSMENT_PLAN.json",
           "ref": "cell30-second-guarded-residual-research-20261111",
           "url": "https://github.com/Alert886/Aie1903-competition/blob/cell30-second-guarded-residual-research-20261111/competition/track_cell30/rounds/foundation_exact_risk_residual_20261111/PROTOCOL_REASSESSMENT_PLAN.json"
+        }
+      ]
+    },
+    {
+      "id": "F35",
+      "family": "本地TabPFN-v2基础预测特征校准",
+      "methods": [
+        "TabPFN9.2.0",
+        "public v2 checkpoint",
+        "2040 pooled context rows",
+        "68 rows perCell",
+        "21 quantile actions"
+      ],
+      "status": "已完成；FIT未过门槛",
+      "result": "Trial09实际跑通4组本地上下文预测；五项最弱FIT收益0.007056%<0.1%，在1439之前停止。不是参数微调或完整TabPFN-TS。",
+      "evidence": [
+        {
+          "path": "competition/track_cell30/rounds/tabpfn_local_residual_20261111/README.md",
+          "ref": "cell30-second-guarded-residual-research-20261111",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/cell30-second-guarded-residual-research-20261111/competition/track_cell30/rounds/tabpfn_local_residual_20261111/README.md"
         }
       ]
     }

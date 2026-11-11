@@ -1,0 +1,27 @@
+{
+  "attempt": 8,
+  "accepted_improvements_before": 0,
+  "closest_prior": ["F31: foundation_exact_risk_residual_20261111", "F34: pooled evaluation", "F23: bounded residuals"],
+  "substantive_difference": "Reuse the frozen exact-risk teachers. Fit one five-metric pooled risk over861/1150 instead of the intersection of ten window-specific risks, with explicit per-window regression limits. No neural/tree retraining; this is a controlled objective refit, not a new model family.",
+  "evidence_for_retry": "Prior frozen fitting-only capacity diagnostic: the pooled five-direction common tangent bound is positive0.003335945, while the ten-risk intersection has no nonzero common-improvement direction. This only motivates a test; it is not actual gain.",
+  "prior_results_unchanged": "Attempts1-7 remain rejected. Changing aggregation alone never counts as an effective improvement.",
+  "fit": {
+    "origins": [861, 1150],
+    "pooled_statistics": "Concatenate pointwise errors; RMSE from pooled squared error, percentage masks from their own counts.",
+    "parameters": "Same5 nonnegative teacher coefficients, sum<=0.5, each direction cap18%base, total<=9%",
+    "objective": "Maximize weakest pooled relative improvement plus0.2 weighted mean improvement, with0.0001 squared-coefficient penalty",
+    "per_window_max_regression_fraction": 0.01,
+    "fit_pooled_min_each_gain_fraction": 0.001
+  },
+  "postfreeze_acceptance": {
+    "1439_min_each_gain_fraction": 0.0005,
+    "three_window_pooled_min_each_gain_fraction": 0.0005,
+    "each_legacy_separately_pooled": "All5 metrics nonregressing; never average different legacy models into a single benchmark",
+    "each_legacy_window_max_regression_fraction": 0.01,
+    "three_independent_reviews": ["overfitting", "data_distortion", "development_leakage"]
+  },
+  "stop_condition": "One frozen diagnostic evaluation. If any declared gate fails, reject and do not tune these coefficients or thresholds using1439.",
+  "sunday": "No new labels or changed visibility; same physically weekday-only teachers and old fixed legacy exception.",
+  "validation_limit": "All historical windows are reused; a prospective aggregation rule does not restore independent-test status.",
+  "official": "Second Guarded and its same-file five-percent targets remain fixed. No formal CSV or submission before the five-effective-improvement cycle and joint review."
+}

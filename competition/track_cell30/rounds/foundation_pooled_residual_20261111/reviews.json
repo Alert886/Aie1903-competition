@@ -1,0 +1,26 @@
+{
+  "attempt": 8,
+  "reviewers": {
+    "overfitting": {
+      "agent": "/root/review_model_strategy",
+      "protocol_passed": true,
+      "performance_accepted": false,
+      "finding": "Plan and source thresholds match and identities freeze correctly. Independent FIT gains confirm0.046867% weakest gain<0.1%;1150 still regresses inMAE/RMSE. finish_fit stops before diagnostic. Adaptive protocol change is disclosed and does not retroactively approve old trials."
+    },
+    "data_distortion": {
+      "agent": "/root/review_official_validation",
+      "protocol_passed": true,
+      "performance_accepted": false,
+      "finding": "Independent SAE/SSE/APE-count aggregation, merged teacher axis, derivatives, identities and predictions match. Actual maximumFIT perturbation4.08395%; coefficient sum0.2646864. Nonzero coefficients are not an effective improvement. Dormant evaluate entry lacks a prediagnostic fit gate; actual finish_fit path correctly stops first."
+    },
+    "development_leakage": {
+      "agent": "/root/review_data_protocol",
+      "protocol_passed": true,
+      "performance_accepted": false,
+      "finding": "Intercepted select and actualfinish_fit execution access only861/1150. Forbidden1439 keys, legacy functions, rawCSV and full evaluate are not invoked. All reports andFIT predictions reproduce with writes captured in memory. Sunday and1439 remain unscored."
+    }
+  },
+  "decision": "reject_at_fit_gate_before_diagnostic",
+  "accepted_improvement_count": 0,
+  "official_submission": false
+}
