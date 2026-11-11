@@ -1,0 +1,180 @@
+{
+  "origin_weekday": 860,
+  "arm": "pooled217",
+  "seed": 42,
+  "heads": [
+    "MAE",
+    "MSE",
+    "MAPE",
+    "MAPE_ge_300000",
+    "MAPE_ge_1000000"
+  ],
+  "train_rows": 124124,
+  "max_training_label_weekday": 859,
+  "training_blocks": [
+    {
+      "anchor": 288,
+      "label_first": 288,
+      "label_last": 575,
+      "series": 217
+    },
+    {
+      "anchor": 576,
+      "label_first": 576,
+      "label_last": 859,
+      "series": 217
+    }
+  ],
+  "input_sha256": "e9238a27339724aae5bb8fa9c51a40ee9b1cc021c6aef64a1613cf1fca15efed",
+  "forecast_sha256": "8a9cc32e1701fa0a67033f291e36b018bf8d717371b25766146390ee4866098d",
+  "trainer_sha256": "613eaaa9d074c54e2700f706f8b5437ea1062f2634cf67c58fff4518e85f4ff0",
+  "helper_sha256": "40f5fd4beff388f089954a7fb08fa4914ffb5737474ca5fbceabda01cc9b10a1",
+  "plan_sha256": "0ecec91498de685e99c9408b29f2e0bb4f3ff544e3f9a2460ac55a1cb76d83d3",
+  "bank_sources": {
+    "288_chronos": "1b8f5796c2a4dfe9c66b3af2f61d497ad11a3dc337b308bb5c4d3812e0df1f1d",
+    "288_cisco": "5d70665d03d795d69b4f2bd6dd24e2cc40af33dbeb1d92290e9e17065d0572db",
+    "576_chronos": "2e7c702f632905e62daa595cebdc12525460337cf0cd568a8e7cada8b0f3ac8b",
+    "576_cisco": "f8a3f977d61f27229bffae51335e2a6bb518fe44430c9474522ac1bcf3f4a1d8",
+    "860_chronos": "35c0212a90c6a9bb586202a80db7cbeded76a38068ab8a3c2737a3f18b45fd33",
+    "860_cisco": "854d8d6ceb8ce0c712d8189466cff42b0cd454c07878cb15dc7a89f7f4ec75d6"
+  },
+  "negative_output_projection_count": 16,
+  "sunday_used": false,
+  "models": [
+    {
+      "head": "MAE",
+      "active_rows": 124124,
+      "actual_trees": 90,
+      "model_file": "860_pooled217_s42_h0.txt",
+      "model_sha256": "8e9d03ac616645c933f642ba4ae04b1e3bd0ad99701c857a94c7023fe305fe5f",
+      "params": {
+        "objective": "regression_l1",
+        "num_leaves": 7,
+        "max_depth": 3,
+        "min_data_in_leaf": 200,
+        "learning_rate": 0.04,
+        "lambda_l2": 20.0,
+        "max_bin": 63,
+        "feature_fraction": 0.9,
+        "bagging_fraction": 0.85,
+        "bagging_freq": 1,
+        "seed": 42,
+        "feature_fraction_seed": 42,
+        "bagging_seed": 42,
+        "data_random_seed": 42,
+        "num_threads": 4,
+        "deterministic": true,
+        "force_col_wise": true,
+        "verbosity": -1
+      }
+    },
+    {
+      "head": "MSE",
+      "active_rows": 124124,
+      "actual_trees": 90,
+      "model_file": "860_pooled217_s42_h1.txt",
+      "model_sha256": "7750cfaa984d836ec75d6a83ccfa511a8d6e5f258b0a14075b2eb0bedd85289e",
+      "params": {
+        "objective": "regression",
+        "num_leaves": 7,
+        "max_depth": 3,
+        "min_data_in_leaf": 200,
+        "learning_rate": 0.04,
+        "lambda_l2": 20.0,
+        "max_bin": 63,
+        "feature_fraction": 0.9,
+        "bagging_fraction": 0.85,
+        "bagging_freq": 1,
+        "seed": 42,
+        "feature_fraction_seed": 42,
+        "bagging_seed": 42,
+        "data_random_seed": 42,
+        "num_threads": 4,
+        "deterministic": true,
+        "force_col_wise": true,
+        "verbosity": -1
+      }
+    },
+    {
+      "head": "MAPE",
+      "active_rows": 124124,
+      "actual_trees": 90,
+      "model_file": "860_pooled217_s42_h2.txt",
+      "model_sha256": "ae1affb707bdb5b220a79d21b1bd37469d13218a9b411b6d8b1907342b712a49",
+      "params": {
+        "objective": "regression_l1",
+        "num_leaves": 7,
+        "max_depth": 3,
+        "min_data_in_leaf": 200,
+        "learning_rate": 0.04,
+        "lambda_l2": 20.0,
+        "max_bin": 63,
+        "feature_fraction": 0.9,
+        "bagging_fraction": 0.85,
+        "bagging_freq": 1,
+        "seed": 42,
+        "feature_fraction_seed": 42,
+        "bagging_seed": 42,
+        "data_random_seed": 42,
+        "num_threads": 4,
+        "deterministic": true,
+        "force_col_wise": true,
+        "verbosity": -1
+      }
+    },
+    {
+      "head": "MAPE_ge_300000",
+      "active_rows": 77341,
+      "actual_trees": 90,
+      "model_file": "860_pooled217_s42_h3.txt",
+      "model_sha256": "b82f920d5170333d2f629ce00203c768be1c29d4f04f78024cd62f8bbd24edb1",
+      "params": {
+        "objective": "regression_l1",
+        "num_leaves": 7,
+        "max_depth": 3,
+        "min_data_in_leaf": 200,
+        "learning_rate": 0.04,
+        "lambda_l2": 20.0,
+        "max_bin": 63,
+        "feature_fraction": 0.9,
+        "bagging_fraction": 0.85,
+        "bagging_freq": 1,
+        "seed": 42,
+        "feature_fraction_seed": 42,
+        "bagging_seed": 42,
+        "data_random_seed": 42,
+        "num_threads": 4,
+        "deterministic": true,
+        "force_col_wise": true,
+        "verbosity": -1
+      }
+    },
+    {
+      "head": "MAPE_ge_1000000",
+      "active_rows": 33169,
+      "actual_trees": 90,
+      "model_file": "860_pooled217_s42_h4.txt",
+      "model_sha256": "de4ac9511074d5f1f4266c1eb12a3a1beda093c94ae51a829e1343ac75f5eec1",
+      "params": {
+        "objective": "regression_l1",
+        "num_leaves": 7,
+        "max_depth": 3,
+        "min_data_in_leaf": 200,
+        "learning_rate": 0.04,
+        "lambda_l2": 20.0,
+        "max_bin": 63,
+        "feature_fraction": 0.9,
+        "bagging_fraction": 0.85,
+        "bagging_freq": 1,
+        "seed": 42,
+        "feature_fraction_seed": 42,
+        "bagging_seed": 42,
+        "data_random_seed": 42,
+        "num_threads": 4,
+        "deterministic": true,
+        "force_col_wise": true,
+        "verbosity": -1
+      }
+    }
+  ]
+}

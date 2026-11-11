@@ -1,3 +1,5 @@
+> 最新目标修订：官网同一文件五项各改善 **1%**，以 `GOAL_REVISION.json` 为准。旧冻结实验中的5%为当时目标，保留原始记录。有部分收益的Trial14/15保留研究，不计正式有效提升。
+
 # Second Guarded 有界残差实验（2026-11-11）
 
 固定正式底座为 `CELL30_20261108_SECOND_GUARDED.csv`，SHA256 为 `22c197a4ec2404bfd94e8bd6fd55cdebe80af8bf792f45ffcb9daa3debb08862`。官网原分及全部可见历史记录见 `competition/official_history_20261111/`。本目录尚未产出合格正式候选，也未消耗本轮授权的官网提交次数。

@@ -767,7 +767,7 @@
         "shallow LightGBM"
       ],
       "status": "已完成；当前无有效提升",
-      "result": "已去除30个重复Cell，新增187序列只有同一周数据；神经/浅树教师和受保护输入均已跑。不能把同日多系列说成额外周末样本。",
+      "result": "已去除30个重复Cell，新增187序列只有同一周数据；神经/浅树教师和受保护输入均已跑。不能把同日多系列说成额外周末样本。 Trial15已补测两者组合：217条基础预测误差校正与仅30条匹配配方，最弱FIT0.136981%低于对照0.137648%，未达预定+0.01pp门槛，1439未读取；三审完成，未升级。MAE和MAPE部分收益保留研究。",
       "evidence": [
         {
           "path": "competition/track_cell30/rounds/weekend_transfer_20261111/README.md",
@@ -778,6 +778,11 @@
           "path": "competition/track_cell30/rounds/boosted_residual_20261111/README.md",
           "ref": "cell30-second-guarded-residual-research-20261111",
           "url": "https://github.com/Alert886/Aie1903-competition/blob/cell30-second-guarded-residual-research-20261111/competition/track_cell30/rounds/boosted_residual_20261111/README.md"
+        },
+        {
+          "path": "competition/track_cell30/rounds/crossseries_forecast_risk_20261111/evaluation.json",
+          "ref": "cell30-second-guarded-residual-research-20261111",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/cell30-second-guarded-residual-research-20261111/competition/track_cell30/rounds/crossseries_forecast_risk_20261111/evaluation.json"
         }
       ]
     },
@@ -791,12 +796,17 @@
         "exact scale losses"
       ],
       "status": "新近受控复验；零新增收益",
-      "result": "Trial07为40个90树风险模型；新增无裁剪残差/精确权重的具体差异仍未得到非零合格融合。三角色审查完成，0次有效提升。此家族不是未试方向。",
+      "result": "Trial07为40个90树风险模型；新增无裁剪残差/精确权重的具体差异仍未得到非零合格融合。三角色审查完成，0次有效提升。此家族不是未试方向。 Trial15已补测两者组合：217条基础预测误差校正与仅30条匹配配方，最弱FIT0.136981%低于对照0.137648%，未达预定+0.01pp门槛，1439未读取；三审完成，未升级。MAE和MAPE部分收益保留研究。",
       "evidence": [
         {
           "path": "competition/track_cell30/rounds/foundation_exact_risk_residual_20261111/README.md",
           "ref": "cell30-second-guarded-residual-research-20261111",
           "url": "https://github.com/Alert886/Aie1903-competition/blob/cell30-second-guarded-residual-research-20261111/competition/track_cell30/rounds/foundation_exact_risk_residual_20261111/README.md"
+        },
+        {
+          "path": "competition/track_cell30/rounds/crossseries_forecast_risk_20261111/evaluation.json",
+          "ref": "cell30-second-guarded-residual-research-20261111",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/cell30-second-guarded-residual-research-20261111/competition/track_cell30/rounds/crossseries_forecast_risk_20261111/evaluation.json"
         }
       ]
     },

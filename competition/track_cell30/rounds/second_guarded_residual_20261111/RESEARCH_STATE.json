@@ -1,7 +1,7 @@
 {
   "goal_status": "active",
   "official_five_percent_goal_achieved": false,
-  "attempted_optimizations": 14,
+  "attempted_optimizations": 15,
   "accepted_improvements": 0,
   "three_role_reviews_completed_for_trials": [
     1,
@@ -17,7 +17,8 @@
     11,
     12,
     13,
-    14
+    14,
+    15
   ],
   "attempt6_path": "../boosted_residual_20261111",
   "attempt7_path": "../foundation_exact_risk_residual_20261111",
@@ -40,16 +41,15 @@
     "11": "continuous periodic logGP weakestFIT0.000169034%<0.1%; stopped before1439, all3 reviews complete",
     "12": "deployable aggregate proxyGLS and diagonal matchedcontrol both zero; FIT andmatchedgate failed before1439",
     "13": "nativepublicCiscoCTSM1.0 haszerofive-metriccommon-improvement direction;FIT0,stoppedbefore1439",
-    "14": "signedjointcached10D passesFIT0.137632% vsunsigned0.062545%,but1439MAE/RMSE/MAPE regress0.024928/0.062836/0.098553% andFrozenpooledMAPE/M3 regress0.216598/0.083060%;rejectafterfrozenvalidation"
+    "14": "signedjointcached10D passesFIT0.137632% vsunsigned0.062545%,but1439MAE/RMSE/MAPE regress0.024928/0.062836/0.098553% andFrozenpooledMAPE/M3 regress0.216598/0.083060%;rejectafterfrozenvalidation",
+    "15": "Cross-series foundation-risk calibration weakestFIT0.1369806% vs matched target30control0.1376477%; difference -0.000667pp fails required +0.01pp; stopped before1439, all3 reviews complete."
   },
   "next_work": [
-    "ConsultcatalogF01-F38 andactualrecords; do notrepeatcompletedTrials1-14 orretunefailed14using1439groups. Sameofficialsame-file5%targets,0accepted,0submissions.",
-    "Nextinformationgap toinspect: F30rawcross-seriespooling andF31foundation-conditionedCell30riskmodel were tested separately; a sharedfoundation-error calibrationteacher overadditional187series hasnotbeenestablished. ReuseexistingChronos2/Cisco1.0runtimes/weights,not anotherbackbonedownload. PreregistermatchedCell30-onlyvs30+187samefeature/objective/control andsamegates beforeanytraining.",
-    "Sourceavailable: ../weekend_transfer_20261111/inputs/cell_217_train.csv. ItsclocklagsCell30by50minutes; rowsmatchwithoriginalMATCHindices butnewmappingmustbeverifiedusingfirst288weekdaypoints only. Exclude290initialrawrowswhileparsing(beforeloadingSundayvalues),thenalign+50min andverifyweekdaytimesteps/30duplicates. Additional187series are sameweek,notnewweekends/independentdates.",
-    "ForprospectiveFIT workonlycanonical288/576andtarget571/860predictorcachesneed preparing; cutoff-specificteachertraining/normalizationmustnotsee latercontexts. Onlyprepare1439relatednewbanks afterlockedFITpasses. Inspectprefixschemas/sourcehashes andregisterPLAN beforeGPUwork.",
-    "LegacyFITtrainingwouldchangeinformationuse: datareviewallowsconditionalfixedartifactinheritance,butoverfitreviewwarns oldhyperparams mayhaveused1439 andcurrentstress-only exception mustnotbeassumedpureweekday. Keeplegacyaspostfreeze stressuntilcausalprovenance isestablished; nevernewSundayraw/labels.",
-    "TabPFN3.5school/institutionlicenseauthorizationquestionremainspending; no weightsdownloadorassumedeligibility. TimeGPTexcluded. PathFM forecastingcheckpointunestablished.",
-    "Fivegenuineacceptedimprovements then3reviewerjointaudit; noformalCSV/officialuntilqualification. Historical/reused1439andweekdayproxyresults are notofficialverification."
+    "Consult F01-F38 and actual results; do not repeat Trials1-15 or select using reused1439 groups. Same official same-file five1% targets, 0accepted, 0submissions.",
+    "Trial16 preregister Cisco long-horizon input-context alignment: same checkpoint and native128patch calls, append raw model means only, reconstruct coarse60-point means right-aligned per patch. Source-derived lag8/16 fine points is a hypothesis, not scoring evidence.",
+    "Reuse frozen Trial14 native-control FIT coefficients without reoptimizing. Main 10D signed class/budget unchanged; FIT each>=0.1%, matched minimum margin>=0.01pp; first128 raw outputs must equal native reference before scoring. Late1439 inputs only after locked FIT/control pass.",
+    "Keep legacy postfreeze stress only; new modules weekday only. Old incumbent/Sunday inheritance exception and reused1439 diagnostic caveat remain.",
+    "TabPFN3.5 institutional-license question pending, do not download. TimeGPT excluded. Five genuine accepted improvements then joint3reviewer audit; no formal CSV or official submission until qualifying."
   ],
   "notify_user_only": "official five-metric target reached, material failure, or required user action",
   "attempt8_path": "../foundation_pooled_residual_20261111",
@@ -58,5 +58,48 @@
   "attempt11_path": "../periodic_gp_residual_20261111",
   "attempt12_path": "../aggregate_gls_residual_20261111",
   "attempt13_path": "../cisco_forecast_residual_20261111",
-  "attempt14_path": "../signed_cached_residual_20261111"
+  "attempt14_path": "../signed_cached_residual_20261111",
+  "attempt15_path": "../crossseries_forecast_risk_20261111",
+  "official_each_metric_improvement_target_pct": 1,
+  "official_metric_names": [
+    "MAE",
+    "RMSE",
+    "MAPE",
+    "MAPE_ge_300000",
+    "MAPE_ge_1000000"
+  ],
+  "official_baseline_metrics": [
+    419470.4158,
+    863985.5115,
+    33.3211,
+    29.9891,
+    25.5537
+  ],
+  "official_target_metrics": [
+    415275.711642,
+    855345.656385,
+    32.987889,
+    29.689209,
+    25.298163
+  ],
+  "official_one_percent_goal_achieved": false,
+  "goal_revision": "User changed official same-file each-metric improvement target from5% to1%. Historical frozen plans/results remain unchanged; this supersedes old five-percent completion criterion.",
+  "partial_candidates": [
+    {
+      "trial": 14,
+      "path": "../signed_cached_residual_20261111",
+      "retain_for_research": true,
+      "formal_accepted": false,
+      "benefit": "FIT five gains>=0.137632%",
+      "limitation": "1439 and Frozen legacy regressions"
+    },
+    {
+      "trial": 15,
+      "path": "../crossseries_forecast_risk_20261111",
+      "retain_for_research": true,
+      "formal_accepted": false,
+      "benefit": "FIT MAE0.179344%,MAPE0.221176%",
+      "limitation": "weaker RMSE/masked gains than matched control, late validation not opened"
+    }
+  ]
 }
