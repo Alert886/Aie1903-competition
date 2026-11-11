@@ -1,0 +1,103 @@
+{
+  "role": "independent_development_leakage_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    {
+      "id": "PFN_MEMBERSHIP_FIT_GATE_FAILED",
+      "blocks": "1439_reconstruction_or_scoring_and_promotion",
+      "detail": "新PFN37最低FIT改善0.00789507080476426%，低于0.1%；相对冻结PFN32控制增量0.0004904783728165718pp，低于0.01pp。eligible_before1439=false，无晋级资格。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "EXACT_CONTROL_CONTEXT_AND_PAST_LABELS",
+      "status": "pass",
+      "detail": "两个输入包的context_target、label_rows、source_origins、cells、reference、indices六组数组与batch11逐点完全相同；每Cell仍68点，共2040点，最大标签860/1149，严格早于对应origin。context37/future37前32维与原context32/future32逐位一致，没有重采样、重新选择标签或重拟合冻结控制。"
+    },
+    {
+      "id": "ONLY_DECLARED_GRID_FEATURES_ADDED",
+      "status": "pass",
+      "detail": "新context/query最后5维与batch16固定membership公式及对应冻结Grid预测逐点精确一致；input_receipt与已审batch16完全相同，复用其映射、空模板和完整时钟对齐证据。动态导入batch16模块只调用mapping/features，受__main__保护的树训练不执行；未重开已失败浅层树recipe或读取Grid raw训练观测。"
+    },
+    {
+      "id": "PACKET_HAS_NO_CURRENT_FUTURE_TRUTH",
+      "status": "pass",
+      "detail": "每包恰为登记的8个键：过去context_target及来源、reference/indices和context37/future37；future仅有289×30×37预测特征，没有目标值。只有过去标签进入PFN model.fit，query预测过程无当前/未来真值。两包的自身、plan、control packet哈希均匹配，旧batch11标签来源证据继续有效。"
+    },
+    {
+      "id": "REMOTE_RECIPE_AND_TWO_FITS",
+      "status": "pass",
+      "detail": "run_remote恰为batch11源码的三项预登记替换：维度循环37和两处完成标识；其他checkpoint、seed1903、2内部estimators、FP32/MATH SDPA、256查询块与离线设置保留。REMOTE_RECIPE的原/新源码哈希、环境记录的实际源码与固定checkpoint哈希、两个PFN输出input/output哈希均匹配，TERMINAL为complete/two_membership_fits=true。没有新下载、API或额外数据入口。"
+    },
+    {
+      "id": "FIT_ONLY_AND_FIXED_REJECTION",
+      "status": "pass",
+      "detail": "evaluate复用已审共同physical decoder/15% head cap，只在861/1150上做一次新signed FIT；冻结PFN32控制selection与batch11原记录完全一致，未重新拟合或选择控制。当前FIT真值仅用于声明过的权重拟合，不进入包或远程预测。门槛保持0.1%及+0.01pp；两个FIT头数组无1439键，无1439命名产物或CSV，selection明确未late、未升级/提交。"
+    },
+    {
+      "id": "LEGACY_AND_STATISTICAL_SCOPE",
+      "status": "limitation",
+      "detail": "旧Grid/Cell父预测及native21特征的Sunday/历史选择继承继续存在，计划已明确保留；无新Sunday观测并不净化旧父链。32变37维会改变信息与统计容量，两个内部estimators也不是新独立日期。两个旧FIT窗口及微小正增量不能当作1439泛化或官方目标达成；失败后关闭本固定PFN37 membership recipe。"
+    }
+  ],
+  "next_directions": [
+    "保留新PFN37及冻结PFN32比较的失败结果，关闭本固定recipe，不重构/评分1439或提交CSV。",
+    "任何后续不同机制先另行登记，继续固定context行来源并隔离未来真值，保持Grid raw观测封闭。",
+    "报告保留旧Grid/Cell继承、容量变化及重复开发数据限制，不把内部estimators或小幅FIT增量解释为独立验证。"
+  ],
+  "evidence": {
+    "review_method": "仅审新PREDECLARED、prepare/run_remote/evaluate、selection、packet、recipe和运行元数据；复用batch11 context/decoder与batch16映射/时钟/依赖封闭证据。独立从冻结Grid/Cell预测复算新增5维并核对包，不读Grid raw/Sunday观测、不训练、连接服务器重训、提交或查看他人审查，只写本文件。",
+    "key_locations": [
+      "PREDECLARED.json:4-9",
+      "prepare.py:15-44",
+      "run_remote.py:21-55",
+      "evaluate.py:18-32",
+      "REMOTE_RECIPE.json",
+      "inputs/{861,1150}.json",
+      "trained_pfn/environment.json",
+      "TERMINAL.json"
+    ],
+    "packet_checks": {
+      "both_packets_allowed_keys_exact": true,
+      "both_context_shapes": [2040,37],
+      "both_future_shapes": [289,30,37],
+      "all_six_control_arrays_exact": true,
+      "native32_context_and_query_exact": true,
+      "context_and_query_last5_match_fixed_membership": true,
+      "each_cell_context_points": 68,
+      "maximum_label_rows": {"861":860,"1150":1149},
+      "all_labels_before_origin": true,
+      "packet_plan_control_hashes_match": true,
+      "receipt_exactly_matches_reviewed_batch16": true
+    },
+    "run_and_artifact_checks": {
+      "only_three_declared_remote_source_substitutions": true,
+      "recipe_source_hashes_match": true,
+      "executed_source_hash_matches_environment": true,
+      "checkpoint_sha256": "2ab5a07d5c41dfe6db9aa7ae106fc6de898326c2765be66505a07e2868c10736",
+      "two_PFN_input_output_hashes_match": true,
+      "terminal_status": "complete",
+      "two_membership_fits": true,
+      "saved_control_selection_exactly_matches_batch11": true,
+      "FIT_head_keys": ["861","1150"],
+      "all_FIT_heads_finite_shape": [289,30,5],
+      "1439_named_artifacts": 0,
+      "csv_files": 0
+    },
+    "qualification": {
+      "optimizer_success": true,
+      "iterations": 19,
+      "actual_violation": 3.7155608451078237e-16,
+      "min_fit_gain_pct": 0.00789507080476426,
+      "required_min_fit_gain_pct": 0.1,
+      "minimum_FIT_increment_pp": 0.0004904783728165718,
+      "required_increment_pp": 0.01,
+      "eligible_before1439": false,
+      "selection_frozen": true,
+      "late1439_built_or_scored": false,
+      "accepted_upgrade": false,
+      "official_submission": false
+    }
+  }
+}

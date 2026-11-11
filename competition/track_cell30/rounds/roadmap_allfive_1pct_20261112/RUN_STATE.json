@@ -113,10 +113,87 @@
       ],
       "Clarabel_strict_status": "optimal_inaccurate",
       "Clarabel_minFIT_pct": 0.13653219496359004,
-      "reviews_status": "running",
-      "SCS_replication_status": "running",
+      "reviews_status": "finalized",
+      "SCS_replication_status": "optimal_inaccurate",
       "accepted": false,
-      "late1439_built_or_scored": false
+      "late1439_built_or_scored": false,
+      "SCS_actual_max_violation": 2.7390240180573747e-06,
+      "SCS_eligible": false
+    },
+    "13": {
+      "arms_minFIT_gain_pct": {
+        "direct": 0.05231915690124822,
+        "reliable": 0.02567014027065051
+      },
+      "performance_qualified": false,
+      "three_reviews_complete": true,
+      "recipe_closed": true,
+      "late1439_built_or_scored": false,
+      "accepted": false
+    },
+    "14": {
+      "arms_minFIT_gain_pct": {
+        "native_mass": 0.0031610694769867997,
+        "prefix_calibrated": 0.0012494678647279045
+      },
+      "performance_qualified": false,
+      "three_reviews_complete": true,
+      "recipe_closed": true,
+      "late1439_built_or_scored": false,
+      "accepted": false
+    },
+    "15": {
+      "arms_minFIT_gain_pct": {
+        "level_only": -2.220446049250313e-14,
+        "level_plus_slope": -2.220446049250313e-14
+      },
+      "performance_qualified": false,
+      "three_reviews_complete": true,
+      "recipe_closed": true,
+      "late1439_built_or_scored": false,
+      "accepted": false
+    },
+    "16": {
+      "arms_minFIT_gain_pct": {
+        "matched": -2.220446049250313e-14,
+        "membership": -2.220446049250313e-14
+      },
+      "performance_qualified": false,
+      "three_reviews_complete": true,
+      "recipe_closed": true,
+      "late1439_built_or_scored": false,
+      "accepted": false
+    },
+    "18": {
+      "arms_minFIT_gain_pct": {
+        "average": -2.220446049250313e-14,
+        "worst": -2.220446049250313e-14
+      },
+      "performance_qualified": false,
+      "three_reviews_complete": true,
+      "recipe_closed": true,
+      "late1439_built_or_scored": false,
+      "accepted": false
+    },
+    "17": {
+      "PFN37_minFIT_gain_pct": 0.00789507080476426,
+      "matched_PFN32_increment_pp": 0.0004904783728165718,
+      "new_GPU_fits": 2,
+      "performance_qualified": false,
+      "three_reviews_complete": true,
+      "recipe_closed": true,
+      "late1439_built_or_scored": false,
+      "accepted": false
+    },
+    "19": {
+      "conditional_minFIT_gain_pct": -2.220446049250313e-14,
+      "global_control_increment_pp": -0.001249467864750109,
+      "new_multiclass_models": 8,
+      "performance_qualified": false,
+      "three_reviews_complete": false,
+      "recipe_closed": true,
+      "late1439_built_or_scored": false,
+      "accepted": false
     }
   },
   "retained_components": [
@@ -125,7 +202,7 @@
     "E11:low priority ordinary MAPE partial, other risks regress"
   ],
   "no_changes_to_formal_base": true,
-  "next_work": "Finish/inspect single SCS same-problem numerical replication, update only affected review evidence. If stricteligible, freezejoint19 and reconstruct required1439 components BEFORE scoring; otherwise keep original failure and do not retry unchanged bank/settings. No formal CSV or official submission before complete qualification.",
+  "next_work": "Finish19 reviews. Three reviewers are consulting on whether a prospective fixed-retained-parameter output-validation protocol is scientifically appropriate after strictoptimizer-status rejection. No protocol revision, late1439 reconstruction or newfit yet. Keep batch12 original/SCS failures and all performance thresholds; do not silently relabel or retry.",
   "data_boundary": "Only weekday train or verified weekday truth and frozen inherited legacy predictions; Sunday observations remain closed. Substantial ZIP raw train/test not extracted.",
   "known_limits": [
     "Repeatedly exposed three historical windows are diagnostics, not new blind data.",
@@ -160,5 +237,20 @@
     "RelativeV2_and_Second": "actual MAE/RMSE/M1 outside estimates",
     "affine_RMSE_reference": "other-risk hypotheses unfavorable, no CSV"
   },
-  "gpu_inference_completed": "4 new fixed offlinePFN fits/predictions on5090; existing backbone checkpoint, no new LoRA training"
+  "gpu_inference_completed": "6 fixed offlinePFN fits/predictions completed on5090; public frozen backbone, no new LoRA training; both remote jobs terminal complete",
+  "current_gpu_job": {
+    "batch": 17,
+    "kind": "same offlinePFN recipe, membership37 vs frozen32 control",
+    "registered": {
+      "pid": 27192,
+      "directory": "/root/aie1903/roadmap_cell30_batch17_20261112",
+      "interpreter": "/root/aie1903/tabpfn2_20261111/env/bin/python",
+      "prelaunch_gpu": "2, 0"
+    },
+    "terminal": {
+      "status": "complete",
+      "two_membership_fits": true,
+      "official_submission": false
+    }
+  }
 }

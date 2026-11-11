@@ -1,0 +1,94 @@
+{
+  "role": "independent_development_leakage_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    {
+      "id": "JOINT_LOSS_FIT_GATE_FAILED",
+      "blocks": "1439_teacher_or_scoring_and_promotion",
+      "detail": "average与worst两臂最低FIT改善均约浮点零，未达登记0.1%；worst增量0pp也未达+0.01pp。chosen_before1439=null，保持拒绝。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "OBJECTIVE_CAPTURES_PAST_LABELS_ONLY",
+      "status": "pass",
+      "detail": "teachers先按已验证visible_rows选择s+rows<o的历史y/p，再拼接并传入JointLoss。bound method loss.objective只读取该对象的target、epsilon、parent risk归一化和过去标签掩码，未捕获frame、当前origin真值或查询目标。LightGBM Dataset的label也为同一past residual target；objective的data参数不被读取。"
+    },
+    {
+      "id": "PREFIX_DEPENDENCY_CHECK",
+      "status": "pass",
+      "detail": "用新类与合成数据检查两个origin和两个loss：改变当前及未来行后，训练target、epsilon、parent风险归一化、梯度和Hessian逐点不变；禁止访问Dataset属性的sentinel也未触发。最大原训练标签为860/1149，训练点数15750/24420，与保存metadata一致。动态smoothworst权重只依赖这些过去样本上的模型预测风险，不使用当前窗口指标。"
+    },
+    {
+      "id": "FIXED_INPUT_AND_GRID_BOUNDARY",
+      "status": "pass_with_limits",
+      "detail": "输入继续使用batch16固定membership37特征和同一visible训练行；input_receipt与已审batch16完全一致。动态导入Grid helper不执行其训练main，新代码没有Grid raw/Sunday观测入口。旧Grid/Cell预测与历史训练/选型继承仍明确保留，不能因此宣称旧父链重新净化、严格外层OOF或全链Sunday-free。"
+    },
+    {
+      "id": "TEACHER_AND_FIT_LABEL_SEPARATION",
+      "status": "pass",
+      "detail": "每个origin的树先以past pool训练，随后才对当前37维查询预测并裁剪15%parent；当前真值不进入teacher loss或输出cap。main完成四个树后再调用原signed FIT，861/1150真值只用于已登记的单head缩放选择。合成有限差分preflight同样不读取实测当前目标。训练surrogate改善不替代精确物理FIT门槛。"
+    },
+    {
+      "id": "ONE_SCALAR_HEAD_AND_FIXED_ARMS",
+      "status": "pass",
+      "detail": "只有average/worst两个固定objective，各两个FIT origin，共4个树模型；epsilon为past median的固定1%，worst温度0.02，训练参数未扫描。每模型只输出一列scalar residual，四个填充列实际全零，未伪装为五个独立专家或增加输出自由度。保存数组恰为两窗×两臂，有限且形状正确。"
+    },
+    {
+      "id": "NO_LATE_AND_FIXED_REJECTION",
+      "status": "pass",
+      "detail": "两臂各调用一次原signed FIT，门槛与增量要求保留；selection先保存，chosen=None于line94返回，1439训练/评分位于其后。无1439命名产物、晚期results/predictions、CSV或提交。本次失败关闭该direct shared-loss shallow booster recipe，不追加温度、梯度尺度或旧bank来追求通过。"
+    }
+  ],
+  "next_directions": [
+    "保留两臂零FIT结果，关闭本固定共享损失浅层booster recipe，不构建/评分1439或提交。",
+    "若后续出现不同机制和实质证据，另行登记；继续让objective只捕获各origin的past y/p，当前FIT标签留在后续选择阶段。",
+    "报告保留已曝光开发窗和旧Grid/Cell继承，不将合成导数preflight或训练surrogate改善称为独立性能验证。"
+  ],
+  "evidence": {
+    "review_method": "只审新PREDECLARED、run.py、selection和必要产物；AST提取纯scores/visible_rows/JointLoss，以seed1903合成数据和拒绝Dataset读取的sentinel验证新闭包依赖，不运行LightGBM或FIT优化。复用已有效Grid/weekday/父来源边界，不读Sunday或他人意见，只写本文件。",
+    "key_locations": [
+      "PREDECLARED.json:4-9",
+      "run.py:12-39,41-52,54-71,76-95",
+      "selection.json:training,arms,worst_increment_pp,chosen_before1439"
+    ],
+    "objective_boundary_checks": {
+      "origins": [861,1150],
+      "objectives": ["average","worst"],
+      "past_maximum_labels": {"861":860,"1150":1149},
+      "training_points": {"861":15750,"1150":24420},
+      "all_targets_epsilon_and_parent_risks_invariant_to_current_future_changes": true,
+      "all_gradients_hessians_invariant_to_current_future_changes": true,
+      "objective_does_not_read_dataset_labels": true,
+      "synthetic_gradients_hessians_finite": true,
+      "saved_metadata_matches_prefix_counts": true
+    },
+    "input_and_artifact_checks": {
+      "receipt_exactly_matches_reviewed_batch16": true,
+      "trained_model_files": 4,
+      "FIT_head_arrays": 4,
+      "keys_exactly_two_origins_times_two_arms": true,
+      "all_head_shapes": [289,30,5],
+      "all_heads_finite": true,
+      "all_four_padding_columns_zero": true,
+      "1439_named_artifacts": 0,
+      "late_results_or_predictions_present": false,
+      "csv_files": 0
+    },
+    "qualification": {
+      "both_solver_success": true,
+      "both_iterations": 1,
+      "both_actual_violation": 2.220446049250313e-16,
+      "both_min_fit_gain_pct": -2.220446049250313e-14,
+      "required_min_fit_gain_pct": 0.1,
+      "worst_increment_pp": 0.0,
+      "required_increment_pp": 0.01,
+      "chosen_before1439": null,
+      "selection_frozen": true,
+      "late1439_built_or_scored": false,
+      "accepted_upgrade": false,
+      "official_submission": false
+    }
+  }
+}

@@ -2,6 +2,7 @@
   "role": "independent_development_leakage_reviewer",
   "protocol_pass": true,
   "performance_qualified": false,
+  "review_finalized": true,
   "blockers": [
     {
       "id": "CLARABEL_STRICT_STATUS_FAILED",
@@ -9,9 +10,9 @@
       "detail": "原Clarabel虽实际最低source FIT改善0.13653219496359004%且物理可行检查通过，但状态为optimal_inaccurate；原登记严格optimal条件未满足，fit_success/eligible仍为false，原解必须保持拒绝。"
     },
     {
-      "id": "NUMERICAL_REPLICATION_PENDING",
-      "blocks": "claiming_a_qualified_replicated_fit",
-      "detail": "同问题SCS复核已按独立登记生成，审查时尚无scs_replication/selection.json终态。运行中不是成功；完整1439及跨父验收也尚未执行，不具备升级资格。"
+      "id": "SCS_REPLICATION_FAILED",
+      "blocks": "accepting_the_replicated_fit_or_promotion",
+      "detail": "SCS同问题复核已结束：100000次迭代后仍为optimal_inaccurate，实际最大误差2.7390240180573747e-6超过1e-8；虽最低source FIT改善0.13628198928304913%，strict status与实际可行门槛均失败。fit_success/eligible=false，无1439或升级资格。"
     }
   ],
   "findings": [
@@ -37,29 +38,30 @@
     },
     {
       "id": "SCS_EXACT_PROBLEM_REPLICATION",
-      "status": "pass_identity_terminal_pending",
-      "detail": "NUMERICAL_REPLICATION_PLAN在原严格状态失败后登记一次SCS数值复核。复制输入SHA与原件/identity完全一致，原solve源码哈希匹配identity，生成SCS源码恰只替换一次problem.solve调用及登记的后端参数；目标、变量、19方向、约束、风险与资格判断均未改。结果写入独立目录，不覆盖Clarabel拒绝。该复核不是新算法、额外数据或独立统计验证。"
+      "status": "pass_identity_terminal_rejected",
+      "detail": "NUMERICAL_REPLICATION_PLAN在原严格状态失败后登记一次SCS数值复核。先前已验证复制输入SHA、原源码identity及单次backend调用替换；这些边界证据保持有效，不重审全链。最终SCS selection为optimal_inaccurate/100000次迭代、实际最大误差约2.739e-6、fit_success/eligible=false，结果保存在独立目录，Clarabel原拒绝保持不变。该复核没有新增标签、数据或统计验证，且同样未获准推进。"
     },
     {
       "id": "NO_LATE_OR_OFFICIAL_CLAIM",
       "status": "pass_current_state",
-      "detail": "当前Clarabel selection明确late1439_built_or_scored=false、accepted_upgrade=false、official_submission=false；没有1439命名产物或CSV。计划中的late教师重建、部署clip及三窗/跨父门槛尚无本次运行证据，即使后端取得合格FIT也不能提前宣称完整升级。"
+      "detail": "Clarabel及SCS selection均明确late1439_built_or_scored=false、accepted_upgrade=false、official_submission=false；没有1439或正式CSV。两次严格数值资格均失败，计划中的late教师、部署clip及三窗/跨父验收未执行，不能宣称完整升级。"
     }
   ],
   "next_directions": [
-    "保留原Clarabel失败；SCS终态只按已登记strict optimal、实际物理/原风险误差和0.1%FIT条件判断，不追加后端或参数扫描。",
-    "SCS若合格也只获得FIT候选资格；之后仍需按冻结基和系数完成必要late教师、实际clip及原三窗/跨父检查，才能讨论升级。",
+    "保留Clarabel与SCS各自失败，不再重试该19维类或追加后端/参数扫描。",
+    "关闭本次late教师、1439评分、CSV与提交路径；0.1%以上的已达到FIT数值不能替代严格数值资格。",
     "继续把E02分量标为weekday-clock/empirical整体delta，并保留19维容量变化、旧Sunday继承及重复开发数据的证据限制。"
   ],
   "evidence": {
-    "review_method": "只审本批新PREDECLARED、prepare/solve、basis、selection、数值复核计划/脚本/identity及必要输入来源一致性。复用先前各源批的边界；未训练、运行求解、读取Sunday观测、提交或查看他人审查，只写本文件。",
+    "review_method": "初审本批新PREDECLARED、prepare/solve、basis、selection、数值复核计划/脚本/identity及必要输入来源一致性；终态只追加读取SCS selection并更新受影响字段，复用原输入/标签/identity边界，不重审全链。未训练、运行求解、读取Sunday观测、提交或查看他人审查，只写本文件。",
     "key_locations": [
       "PREDECLARED.json:5-13",
       "prepare.py:13-30",
       "solve.py:16-27,34-51",
       "NUMERICAL_REPLICATION_PLAN.json",
       "run_scs_replication.py:12-23",
-      "scs_replication/REPLICATION_IDENTITY.json"
+      "scs_replication/REPLICATION_IDENTITY.json",
+      "scs_replication/selection.json"
     ],
     "input_and_basis_checks": {
       "input_keys_exactly_861_1150_y_d_source_R65_R81": true,
@@ -89,9 +91,19 @@
       "input_bytes_same_hash": true,
       "original_source_hash_matches_identity": true,
       "exactly_one_backend_call_replacement": true,
-      "terminal_state": "pending",
-      "terminal_selection_present": false,
-      "result_not_yet_qualified": true
+      "terminal_state": "complete_rejected",
+      "terminal_selection_present": true,
+      "status": "optimal_inaccurate",
+      "fit_success": false,
+      "actual_max_violation": 2.7390240180573747e-6,
+      "minimum_source_FIT_gain_pct": 0.13628198928304913,
+      "iterations": 100000,
+      "seconds": 1614.3187705000018,
+      "eligible_before1439": false,
+      "late1439_built_or_scored": false,
+      "accepted_upgrade": false,
+      "official_submission": false,
+      "result_qualified": false
     }
   }
 }

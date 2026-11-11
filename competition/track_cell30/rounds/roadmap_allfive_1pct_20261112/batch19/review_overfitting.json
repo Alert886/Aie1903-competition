@@ -1,0 +1,165 @@
+{
+  "role": "independent_overfitting_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "review_finalized": true,
+  "verdict_scope": "固定conditional-bin概率recipe按预声明完成，global质量控制从batch14冻结复用。新增8个多分类booster和1次signed FIT，最低FIT为数值0、增量负，未eligible/late/CSV/官网，保持0晋级并关闭该recipe。",
+  "blockers": [
+    {
+      "scope": "performance_advancement",
+      "issue": "conditional minFIT约-2.22e-14%即数值0，低于0.1%；相对global控制增量=-0.001249467864750109pp，未达+0.01pp。",
+      "required_action": "保持eligible_before1439=false和0晋级，不fallback导出旧未合格global控制，不扫描分组/round/seed/support或先验强度挽救本轮。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "OF1901",
+      "severity": "low",
+      "kind": "matched_global_control",
+      "finding": "本轮保留四teacher native21支持、bin中点规则、等权四teacher混合、8670名义质量先验、五物理动作和15%cap。只把全局empirical bin proportions替换成native37输入预测的conditional proportions。",
+      "control_role": "evaluate读取batch14 prefix_calibrated的既有FIT权重和结果，不重拟合控制；旧marginal recipe的失败不改写。",
+      "implication": "对照支持这一固定条件质量生成recipe的开发比较，不是支持点调整、基础模型训练或旧bank系数改名。"
+    },
+    {
+      "id": "OF1902",
+      "severity": "medium",
+      "kind": "new_learning_capacity",
+      "finding": "四teacher×两origin共8个21类LightGBM模型，固定60round/leaves7/depth3等参数。质量变成随query变化的概率函数，相比每teacher一组全局simplex有实质新增条件容量。",
+      "capacity_limit": "21类不是21个独立试验，84个query质量条目也不是逐query独立拟合的84个参数；函数由共享树模型产生。同37输入、同先验/支持和输出cap不意味着与global质量有相同统计容量。",
+      "implication": "可称新的条件bin学习类，不能以归一化或浅树设置宣称无容量增加、已校准置信度或普遍概率优势。"
+    },
+    {
+      "id": "OF1903",
+      "severity": "medium",
+      "kind": "real_rows_and_prior_semantics",
+      "recorded_history": [
+        {
+          "origin": 861,
+          "actual_source_origins": [
+            336,
+            625
+          ],
+          "source_block_count": 2,
+          "training_Cell_time_points": 15750,
+          "unique_target_timestamps": 525,
+          "max_label": 860
+        },
+        {
+          "origin": 1150,
+          "actual_source_origins": [
+            336,
+            625,
+            861
+          ],
+          "source_block_count": 3,
+          "training_Cell_time_points": 24420,
+          "unique_target_timestamps": 814,
+          "max_label": 1149
+        }
+      ],
+      "finding": "四teacher用同一批过去y各自产生bin标签，不能四倍计样本或新日期。8670仍是固定先验总质量，不是新观测；N*predicted_probability是混合公式中的plug-in量，不表示每个query有N次局部真实观测。",
+      "implication": "本轮新增验证日期为0；相关Cell/时间、历史source块与先验质量不能被当作额外独立样本。metadata已明确conditional probabilities不是验证过的confidence。"
+    },
+    {
+      "id": "OF1904",
+      "severity": "low",
+      "kind": "causal_training_and_FIT_roles",
+      "finding": "每个训练source的features/quantile-bin标签只取visible过去行，s+max(rows)<o；当前query仅由37特征和固定支持生成质量，没有当前目标truth或真实未来flow mask。概率归一化和共同质量和均有断言。",
+      "role_limit": "多分类目标学习过去bin rank；后续当前861/1150标签才拟合五共享物理head系数。概率训练/归一化不自动优化所有五项物理风险，也不能把head因果性当成FIT组合的独立验证。",
+      "inheritance": "旧Grid/Cell预测的训练/选择继承直接复用，不因本轮未读rawGrid/Sunday而成为全链freshly purged证据。"
+    },
+    {
+      "id": "OF1905",
+      "severity": "medium",
+      "kind": "selection_and_stopping",
+      "selection_accounting": {
+        "compared_recipes": 2,
+        "new_recipes": 1,
+        "frozen_global_controls": 1,
+        "new_multiclass_model_fits": 8,
+        "classes_per_model": 21,
+        "boosting_rounds_per_model": 60,
+        "input_features": 37,
+        "new_signed_solver_runs": 1,
+        "actual_shared_signed_coefficients": 5,
+        "split_variables": 10,
+        "solver_iterations": 1,
+        "control_refit_runs": 0,
+        "new_1439_model_fits": 0,
+        "new_independent_validation_dates": 0,
+        "seed_prior_strength_support_or_grouping_sweeps": 0
+      },
+      "finding": "当前signed solver成功、约束误差约2.22e-16，但所有系数零，eligible=false后返回；没有数值故障可用来重试，也没有新模型/Cell/clock子集选择。",
+      "implication": "固定超参数不等于没有学习或选择容量；本轮应停止这8模型的固定recipe，而不是把零结果当作需要继续扫条件分组的信号。"
+    },
+    {
+      "id": "OF1906",
+      "severity": "low",
+      "kind": "limited_failure_and_unchanged_thresholds",
+      "finding": "global控制最低FIT0.0012494678647279045%本来也未合格；conditional更低，不能因此认定global已获接受。主0.1%、控制增量0.01pp、原三窗0.01%和legacy各窗/pooled非退保持不变。",
+      "implication": "保留新条件模型和失败证据即可；结论限该固定21-bin/浅树/先验/37输入recipe，不泛称所有条件概率、校准或原生尾部无用。无1439/CSV/官网，原官方同文件五项1%目标未获得证据。"
+    }
+  ],
+  "next_directions": [
+    {
+      "priority": "must_close_recipe",
+      "action": "保持conditional拒绝和0晋级，关闭此固定conditional-bin recipe，不改groups/rounds/seed/support/温度/先验来追逐旧FIT窗口。",
+      "rationale": "主FIT及增量都失败，且求解器正常。"
+    },
+    {
+      "priority": "must_report_capacity_and_counts",
+      "action": "准确记录8个21类模型、1次新signed FIT、冻结global控制和真实2/3历史块；不计21类、四teacher或8670先验为新验证日期。",
+      "rationale": "模型/概率输出容量与独立样本数是不同概念。"
+    },
+    {
+      "priority": "must_keep_training_roles",
+      "action": "区分过去bin训练、预测概率和当前FIT五风险选择，不宣传confidence或未见日期效果。",
+      "rationale": "归一化与因果可用性不是统计校准/性能验证。"
+    },
+    {
+      "priority": "research",
+      "action": "仅留存实现和失败证据，保留batch14原失败；没有具体新机制证据时不重开global或conditional子族。",
+      "rationale": "当前结果不足以支持继续扩大同窗自由度。"
+    }
+  ],
+  "evidence": [
+    {
+      "source": "PREDECLARED.json",
+      "lines": "2-9",
+      "supports": "固定global对照、新conditional学习容量、8模型、相同先验/decoder、原门槛及失败后停止。"
+    },
+    {
+      "source": "run.py",
+      "lines": "15-38",
+      "supports": "同37visible特征、相同bin标签、固定21类树、概率归一化、8670先验混合和模型metadata。"
+    },
+    {
+      "source": "run.py",
+      "lines": "39-47",
+      "supports": "共同支持/四等权混合/五物理动作/cap，以及真实来源与概率非confidence声明。"
+    },
+    {
+      "source": "run.py",
+      "lines": "59-68",
+      "supports": "1次新signed拟合、旧控制仅读、资格/增量及无合格者即止。"
+    },
+    {
+      "source": "selection.json",
+      "json_pointers": [
+        "/conditional",
+        "/frozen_global_control",
+        "/minimum_FIT_increment_pp",
+        "/eligible_before1439",
+        "/training",
+        "/late1439_built_or_scored",
+        "/accepted_upgrade"
+      ],
+      "supports": "零新FIT、负控制增量、2/3实际来源、8模型及概率范围、无late/晋级。"
+    },
+    {
+      "source": "batch14/batch16 previously valid support, input and decoder evidence",
+      "supports": "直接复用固定支持/bin/先验/物理动作、native37/legacy边界，不重读raw数据或训练。"
+    }
+  ],
+  "review_limits": "只静态读取本轮方案/run/selection并复用既有输入/decoder证据；未读其他review、未训练/执行solver/读取Sunday或raw Grid/全周CSV、未构建1439/导出CSV/提交官网。仅写batch19/review_overfitting.json。"
+}

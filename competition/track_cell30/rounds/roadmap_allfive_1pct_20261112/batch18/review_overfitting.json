@@ -1,0 +1,157 @@
+{
+  "role": "independent_overfitting_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "review_finalized": true,
+  "verdict_scope": "两个固定联合损失arm及4个浅树booster按预声明完成；导数预检通过，但两路精确FIT均选择零系数、最低收益实质0，未达0.1%，无1439/CSV/官网。关闭当前direct shared-loss浅树recipe。",
+  "blockers": [
+    {
+      "scope": "performance_advancement",
+      "issue": "average与worst minFIT均约-2.22e-14%，即数值0；worst增量0pp，未达0.1%/+0.01pp资格。",
+      "required_action": "保持chosen_before1439=null与0晋级，按计划停止，不改epsilon/temperature/梯度缩放/round数或追加旧bank挽救本轮。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "OF1801",
+      "severity": "low",
+      "kind": "genuinely_changed_teacher_training_objective",
+      "finding": "本轮直接对一个共享标量残差booster训练五风险聚合损失，不是把旧五head银行换名再拟合。四种abs风险使用smoothabs，RMSE为精确范数，均以过去训练标签上的父预测物理风险归一化。",
+      "matched_change": "average等权0.2；worst只改为temperature0.02的smoothmax。同37输入、visible行、架构/60round、cap与训练起始零残差，其余设置固定。",
+      "implication": "比较的是两个联合surrogate目标的训练recipe，不是新架构、新数据或官网精确目标已被优化到最优。"
+    },
+    {
+      "id": "OF1802",
+      "severity": "low",
+      "kind": "prefix_normalization_and_causal_roles",
+      "finding": "训练reference风险、掩码权重和epsilon都来自strictly earlier visible标签；metadata最大标签860/1149、训练行15750/24420。epsilon=.01*median(过去y)/1e6是固定规则，实际0.011429445/0.01130906不同不构成参数搜索。",
+      "implication": "没有当前FIT窗口标签进入各origin教师损失。后续signed FIT仍明确使用861/1150标签，因此整体组合FIT不是独立前向验证；旧Grid/Cell父预测的legacy继承继续保留。"
+    },
+    {
+      "id": "OF1803",
+      "severity": "low",
+      "kind": "derivative_check_is_numerical_not_statistical",
+      "finding": "preflight用31点固定合成向量，对每arm的5个坐标做scalar central finite differences，验证梯度与对角Hessian；两项误差都低于预声明阈值。",
+      "recorded_errors": {
+        "average": {
+          "gradient_abs": 0.0000026130040620131467,
+          "hessian_relative": 0.00003394234506249987
+        },
+        "worst": {
+          "gradient_abs": 3.351594450862194e-7,
+          "hessian_relative": 0.0000034634892836747496
+        }
+      },
+      "implication": "这些是实现一致性检查，不是新真实日期/候选选择/性能验证。对角Hessian不等于完整跨样本Hessian；全局RMSE和smoothmax存在耦合，树更新使用对角曲率不能被宣传成完整Newton或全局最优保证。该限制不构成本轮已声明实现的缺陷。"
+    },
+    {
+      "id": "OF1804",
+      "severity": "medium",
+      "kind": "capacity_and_selection_count",
+      "selection_accounting": {
+        "fixed_objective_arms": 2,
+        "new_booster_models": 4,
+        "boosting_rounds_per_model": 60,
+        "input_features": 37,
+        "FIT_origins": [
+          861,
+          1150
+        ],
+        "signed_solver_runs": 2,
+        "signed_solver_iterations_each": 1,
+        "actual_shared_FIT_coefficients_per_arm_at_most": 1,
+        "zero_padded_columns_per_arm": 4,
+        "interface_coefficients": 5,
+        "interface_split_variables": 10,
+        "epsilon_formulas": 1,
+        "smoothmax_temperatures_tried": 1,
+        "finite_difference_coordinate_probes": 10,
+        "new_1439_model_fits": 0,
+        "new_independent_validation_dates": 0
+      },
+      "finding": "每arm/每origin仅一个标量残差booster，存column0；四零列不添输出自由度。1个FIT系数不代表整条管线只有1参数，之前还有60轮浅树的非线性学习容量。",
+      "implication": "没有seed/temperature扫参，但存在4次新模型训练与2次连续FIT拟合。60轮和数值检查不能被计成独立日期，零填充也不能被算作五个风险专家。"
+    },
+    {
+      "id": "OF1805",
+      "severity": "medium",
+      "kind": "surrogate_training_vs_exact_FIT",
+      "finding": "metadata记录各过去训练池的surrogate ratios下降，worst动态风险权重也按训练损失自动变化；它们属于训练过程，不是额外自由超参数或独立验证结果。",
+      "actual_FIT": "最终资格继续用原始精确五风险。两solver success=true、各1迭代、约束误差约2.22e-16，signed与split权重全0，worst_increment_pp=0。",
+      "implication": "不能用训练loss下降覆盖精确FIT失败。数值-2.22e-14%是浮点零，不是实质退步或微收益；当前没有导数/求解器失败理由来触发重试。"
+    },
+    {
+      "id": "OF1806",
+      "severity": "low",
+      "kind": "unchanged_gates_and_limited_stop",
+      "finding": "代码保持0.1%FIT与worst+0.01pp资格，chosen=null后立即停止；未触发1439。原每窗五风险0.01%、legacy各窗/pooled非退和官网同文件五项1%仍属后续完整门槛。",
+      "implication": "应关闭当前固定37输入、浅树、smoothabs/temperature的shared-loss recipe，保留实现与失败证据；不能泛称所有多目标学习无效，也不应在这组已曝光日期上追加温度、梯度规模或旧bank组合选择。"
+    }
+  ],
+  "next_directions": [
+    {
+      "priority": "must_close_recipe",
+      "action": "保持两个arm拒绝、无late/CSV/官网，停止epsilon/temperature/梯度缩放/round数或旧bank追加。",
+      "rationale": "固定试验已满足预声明关闭条件。"
+    },
+    {
+      "priority": "must_report_training_and_capacity_precisely",
+      "action": "报告4个booster、每个60轮及每arm最多1个FIT输出系数；区分过去surrogate训练、数值导数检查和精确FIT资格。",
+      "rationale": "三类证据角色不同，零接口列和训练loss改善都不能变成额外验证。"
+    },
+    {
+      "priority": "must_preserve_thresholds",
+      "action": "继续保留0.1%资格与原三窗/legacy/官网要求，不因导数正确或训练loss变好而追改。",
+      "rationale": "当前精确FIT为零，没有进入1439的依据。"
+    },
+    {
+      "priority": "research",
+      "action": "仅保存joint-loss实现与负结果供不同机制研究；没有新实质证据时结束当前类，不再扩同窗自由度或重审旧有效链。",
+      "rationale": "数值预检及现有结果已充分，当前无范围内待修阻塞。"
+    }
+  ],
+  "evidence": [
+    {
+      "source": "PREDECLARED.json",
+      "lines": "2-9",
+      "supports": "新joint训练而非旧bank、固定两聚合/surrogate、导数检查、4模型/一列FIT、原门槛及停止。"
+    },
+    {
+      "source": "run.py",
+      "lines": "12-39",
+      "supports": "过去标签归一化、smoothabs及精确RMSE、average/smoothmax、全梯度与对角Hessian、N缩放。"
+    },
+    {
+      "source": "run.py",
+      "lines": "41-52;54-71",
+      "supports": "固定合成coordinate预检、同37visible样本、4个浅树booster、column0及训练metadata。"
+    },
+    {
+      "source": "run.py",
+      "lines": "83-94",
+      "supports": "两arm两FIT、固定signed一次/arm、0.1%和增量资格、无候选即止。"
+    },
+    {
+      "source": "loss_preflight.json",
+      "supports": "gradient/diagonal Hessian central-difference误差通过；未重跑预检。"
+    },
+    {
+      "source": "selection.json",
+      "json_pointers": [
+        "/arms",
+        "/worst_increment_pp",
+        "/chosen_before1439",
+        "/training",
+        "/late1439_built_or_scored",
+        "/accepted_upgrade",
+        "/official_submission"
+      ],
+      "supports": "过去边界、不同prefix epsilon、训练surrogate信息、两成功solver但零系数、无late/晋级。"
+    },
+    {
+      "source": "batch16 and prior valid visible/signed/legacy evidence",
+      "supports": "直接复用37维membership输入链、历史采样和风险/幅度约束，不读取raw数据或重训。"
+    }
+  ],
+  "review_limits": "仅读本轮方案/run/selection/loss_preflight并复用全部旧有效证据；未读其他review、未训练/运行solver或预检、未读Sunday/Grid raw/全周CSV，未构建1439/导出CSV/提交官网。仅写batch18/review_overfitting.json。"
+}

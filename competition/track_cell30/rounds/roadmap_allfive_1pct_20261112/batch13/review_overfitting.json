@@ -1,0 +1,178 @@
+{
+  "role": "independent_overfitting_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "review_finalized": true,
+  "verdict_scope": "两个固定per-Cell尺度recipe按预声明完成，因果head与FIT权重角色清楚；direct最低FIT0.0523192%、reliable0.0256701%均低于0.1%，可靠度增量为负，保持拒绝、无1439/CSV/官网。",
+  "blockers": [
+    {
+      "scope": "performance_advancement",
+      "issue": "direct minimumFIT=0.05231915690124822%、reliable=0.02567014027065051%，均<0.1%；reliable-control增量=-0.02664901663059771pp，亦未达+0.01pp。",
+      "required_action": "维持chosen_before1439=null与0晋级，按计划关闭perCell-scale reliability族，不因两个FIT已高于较低0.01%门槛而追改0.1%advance标准。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "OF1301",
+      "severity": "low",
+      "kind": "causal_empirical_heads",
+      "finding": "heads通过既有visible_rows取去重过去目标，每个source block均检查s+max(h)<o；861最大标签860，1150最大1149。当前fixed parent只作尺度应用，不提供当前目标残差。",
+      "risk_match": "MAE尺度使用p加权的y/p中位数，RMSE使用sum(p*y)/sum(p^2)，相对风险用p/y加权并限定真实过去mask，最后clip beta至[-.15,.15]；这些是对应物理风险的过去样本尺度估计。",
+      "implication": "没有当前窗口真值进入head构造。也不能称完全无拟合：每个origin含30×5个过去标签驱动的Cell/head pooled尺度槽位，再有block尺度与固定规则可靠度统计。它们是经验学习，不是新骨干或新架构。"
+    },
+    {
+      "id": "OF1302",
+      "severity": "medium",
+      "kind": "real_blocks_not_independent_dates",
+      "recorded_history": [
+        {
+          "origin": 861,
+          "source_forecast_blocks": [
+            336,
+            625
+          ],
+          "real_source_block_count": 2,
+          "unique_target_time_rows": 525,
+          "max_visible_label": 860
+        },
+        {
+          "origin": 1150,
+          "source_forecast_blocks": [
+            336,
+            625,
+            861
+          ],
+          "real_source_block_count": 3,
+          "unique_target_time_rows": 814,
+          "max_visible_label": 1149
+        }
+      ],
+      "finding": "使用真实已观察目标块，没有pseudo-weekend或合成日期，重叠目标已去重。但actual_blocks记录的是早期forecast起点，不能直接解释成新的独立日历样本。",
+      "implication": "本轮只有既有861/1150两个FIT时间窗，新验证日期为0；两窗共享较早历史，Cell与相邻时间也相关。更多Cell/head槽位不能扩大独立日期数。"
+    },
+    {
+      "id": "OF1303",
+      "severity": "low",
+      "kind": "matched_reliability_treatment",
+      "finding": "direct与reliable共享同一按Cell跨过去块pool的beta；reliable仅再乘固定sign-agreement/variance shrink因子。pooled指同Cell的历史时间块合并，不是跨30Cell共用一个尺度。两个arm都已具有per-Cell能力。",
+      "reliability_limits": "可靠度基于仅2/3个长度不等且可能相关的真实预测包，ddof=1方差除块数、严格同号、最少2支持块和1e-4均预先固定。它是启发式收缩因子，不是经校准的可靠概率或置信水平。",
+      "observed_activation": [
+        {
+          "origin": 861,
+          "positive_cell_head_factors": 104,
+          "total_factors": 150
+        },
+        {
+          "origin": 1150,
+          "positive_cell_head_factors": 78,
+          "total_factors": 150
+        }
+      ],
+      "implication": "确定性激活不是看当前FIT标签挑Cell子集；但比较不能被写成首次证明per-Cell化有效，也不能只把差异归因于方差估计，因为支持/同号/固定收缩规则同时属于该预定recipe。"
+    },
+    {
+      "id": "OF1304",
+      "severity": "medium",
+      "kind": "head_training_vs_FIT_selection",
+      "finding": "每个head对当前forecast的参数只用过去标签；之后两个recipe各用861/1150真值拟合五个共享signed权重，并在同样FIT分数上选择。组合成绩是选择成绩，不是整条管线的独立前向验证。",
+      "selection_accounting": {
+        "fixed_arms": 2,
+        "FIT_origins": [
+          861,
+          1150
+        ],
+        "signed_solver_runs": 2,
+        "actual_shared_coefficients_per_arm": 5,
+        "nonnegative_split_variables_per_arm": 10,
+        "solver_iterations": {
+          "direct": 47,
+          "reliable": 30
+        },
+        "past_label_Cell_head_scale_slots_per_origin": 150,
+        "numeric_LightGBM_or_backbone_training_jobs": 0,
+        "new_1439_head_rebuilds": 0,
+        "new_independent_validation_dates": 0,
+        "performance_driven_retries_or_Cell_subset_search_observed": false
+      },
+      "implication": "固定两候选不等于没有学习容量。每Cell历史估计与当前FIT组合拟合应分开报告，不能把前者的因果性用于宣称后者已通过盲测。"
+    },
+    {
+      "id": "OF1305",
+      "severity": "low",
+      "kind": "strict_rejection_and_partial_tradeoff",
+      "finding": "两solver均success=true且实际约束误差在1e-8容差内；没有数值状态失败。direct与reliable均未达0.1%advance，reliable增量为负，chosen=null直接返回，未重建1439。",
+      "partial_pattern": "reliable相对direct的RMSE收益在两个FIT窗稍高，但其他四项收益均较低，最弱目标明显下降。不能只保留RMSE改善称可靠度有效，也不能挑direct绕过既定advance标准。",
+      "implication": "可留存因果尺度代码及这项风险权衡证据；当前没有接受任一recipe的性能依据。两FIT分数都超过原后续0.01%不等于已满足三窗门槛或官网同文件五项各1%的目标。"
+    },
+    {
+      "id": "OF1306",
+      "severity": "low",
+      "kind": "thresholds_and_family_stop",
+      "finding": "代码保持0.1%FIT及reliable+0.01pp控制增量，postfreeze仍为own逐窗0.01%、pooled正收益、legacy各窗/pooled非退；官方1%目标明确另列。旧F23/StableCell尝试被承认，没有新family宣传。",
+      "implication": "当前失败后关闭该族符合预声明；不应扫描sign门槛、1e-4收缩项、最少样本/块数或Cell子集来反复使用旧FIT日期。"
+    }
+  ],
+  "next_directions": [
+    {
+      "priority": "must_close_this_family",
+      "action": "保持两个arm拒绝、chosen=null、无late/CSV/官网，并按预声明停止perCell-scale可靠度族的常数/子集扫描。",
+      "rationale": "两FIT主资格均不满足，且可靠度相对控制的最弱增量为负。"
+    },
+    {
+      "priority": "must_maintain_roles_and_dates",
+      "action": "分别记录过去标签估计150个Cell/head尺度槽位、固定可靠度规则、当前FIT五权重拟合；真实forecast块不称新独立日期。",
+      "rationale": "避免将无神经网络训练误写成无拟合，或将因果head误写成独立验证。"
+    },
+    {
+      "priority": "must_preserve_original_gates",
+      "action": "保留0.1%advance及后续原三窗0.01%/legacy/官网1%门槛，不因当前两窗都过较低门槛而放行。",
+      "rationale": "评估阶段与标准已事前区分，当前未触及1439。"
+    },
+    {
+      "priority": "research",
+      "action": "只保存实现与失败/权衡记录供不同机制研究；当前不追加该族消融或统计校准以挽救分数。batch12 SCS继续单独待终态，不复审整轮或预判其结果。",
+      "rationale": "本轮证据充分，可独立结束；另一批数值复核不是本族的晋级证据。"
+    }
+  ],
+  "evidence": [
+    {
+      "source": "PREDECLARED.json",
+      "lines": "2-11",
+      "supports": "旧family承认、两个固定arm、真实过去尺度与reliability、FIT/后续门槛、无独立日期及失败后关闭。"
+    },
+    {
+      "source": "run.py",
+      "lines": "18-49",
+      "supports": "五种物理尺度、严格过去块、同一pooled beta的direct/reliable、固定同号方差收缩和cap。"
+    },
+    {
+      "source": "run.py",
+      "lines": "56-70",
+      "supports": "weekday source身份、两个FIT、两次signed选择、0.1%/+0.01pp资格和无候选即止。"
+    },
+    {
+      "source": "run.py",
+      "lines": "71-82",
+      "supports": "未触发的冻结后1439与原own/legacy门槛、独立官方资格。"
+    },
+    {
+      "source": "selection.json",
+      "json_pointers": [
+        "/arms",
+        "/reliable_increment_pp",
+        "/chosen_before1439",
+        "/selection_frozen",
+        "/causal_heads",
+        "/late1439_built_or_scored",
+        "/accepted_upgrade",
+        "/official_submission"
+      ],
+      "supports": "两组成功solver但低于资格、-0.026649pp增量、2/3真实source块、525/814去重行、104/78正可靠度因子及无late/晋级。"
+    },
+    {
+      "source": "previously reviewed visible_rows/signed fit/weekday-parent identity",
+      "supports": "复用既有去重因果边界、signed约束/梯度与legacy继承证据，不读取原始标签或重新执行。"
+    }
+  ],
+  "review_limits": "仅静态读取当前方案/run/selection及当前元数据汇总，复用旧有效输入链；未读其他审查员、未训练/执行solver/读取Sunday或原始全周CSV、未构建1439/导出CSV/提交官网。只写本review_overfitting.json；batch12仍待SCS终态，未重复审计。"
+}

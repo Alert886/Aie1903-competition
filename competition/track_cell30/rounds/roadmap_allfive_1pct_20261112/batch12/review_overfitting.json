@@ -1,24 +1,38 @@
 {
   "role": "independent_overfitting_reviewer",
   "protocol_pass": true,
-  "protocol_pass_scope": "仅已完成Clarabel拒绝阶段与已登记SCS数值复核计划；SCS结果/实际replication代码尚未审查。",
+  "protocol_pass_scope": "已完成Clarabel拒绝和一次已登记SCS数值补充复核；按两次不合格终态拒绝并停止，无接受结果。",
   "performance_qualified": false,
-  "review_finalized": false,
-  "verdict_scope": "Clarabel候选实际source最弱FIT为0.136532%，已过0.1%，但optimal_inaccurate未满足严格状态要求，因此原结果仍拒绝、无1439/晋级。单次SCS同问题数值复核正在运行，当前不预判成功或完整批次资格。",
+  "review_finalized": true,
+  "verdict_scope": "Clarabel候选最低sourceFIT0.136532%超过0.1%，但optimal_inaccurate而拒绝；已登记SCS复核也以optimal_inaccurate/100000迭代结束，最低FIT0.136282%虽过门槛，实际violation2.739024e-6又超过1e-8。两次均未eligible，无1439/CSV/官网，0晋级，停止同银行数值重试。",
   "numerical_replication": {
-    "status": "registered_running_result_pending",
+    "status": "completed_rejected",
     "backend": "SCS",
     "planned_runs": 1,
-    "result_reviewed": false,
+    "result_reviewed": true,
     "exact_problem_identity_verified_from_replication_source": false,
     "original_Clarabel_result_preserved": true,
-    "interpretation": "原Clarabel结果后的数值补充登记，不是原始单次solve计划的一部分，也不是独立统计验证。"
+    "interpretation": "原Clarabel结果后的单次已登记数值补充，现已结束并拒绝；不改写原失败，不是独立统计验证。",
+    "completed_runs": 1,
+    "result": {
+      "status": "optimal_inaccurate",
+      "fit_success": false,
+      "actual_max_violation": 0.0000027390240180573747,
+      "minimum_source_FIT_gain_pct": 0.13628198928304913,
+      "eligible_before1439": false,
+      "iterations": 100000,
+      "seconds": 1614.3187705000018,
+      "late1439_built_or_scored": false,
+      "accepted_upgrade": false,
+      "official_submission": false
+    },
+    "identity_review_limit": "本次按要求仅核对SCS新终态，未重审replication源码/原问题构造；没有任何接受结论依赖同一问题身份的新认证。"
   },
   "blockers": [
     {
-      "scope": "current_numerical_qualification",
-      "issue": "Clarabel status=optimal_inaccurate，fit_success=false，即使独立物理violation=0且FIT门槛通过也不能放行。",
-      "required_action": "等待单独保存的SCS结果，按同一strict optimal/原风险及物理约束<=1e-8/最低FIT>=0.1%判断，不能提前宣布成功或覆盖原失败。"
+      "scope": "strict_numerical_qualification",
+      "issue": "Clarabel和SCS都不是strict optimal；SCS actual_max_violation=2.7390240180573747e-6还超过1e-8，fit_success/eligible均false。",
+      "required_action": "保留两solver独立结果和拒绝，不挑较好FIT分数，不再换backend/容差/regularization或同银行basis重试；不建1439。"
     },
     {
       "scope": "full_performance_qualification",
@@ -65,9 +79,9 @@
       "id": "OF1205",
       "severity": "medium",
       "kind": "post_result_numerical_replication",
-      "finding": "NUMERICAL_REPLICATION_PLAN在看到Clarabel不准确终止及合格attained FIT后，登记同一问题的一次已安装SCS复核，固定容差/max_iters，无basis、数据、目标或regularization变化计划。原Clarabel结果不改写。",
-      "selection_note": "应单列第二个backend solve和这次结果后登记，而不是继续称整轮只有一次数值求解。只要保持同一问题/严格标准、没有从两份候选择优绕过状态过滤，可作为有限数值确认；不能宣称独立泛化验证。",
-      "current_limit": "SCS仍pending；本review未见其实际replication源码和结果，尚不能独立确认问题完全相同或其status/实际约束通过。"
+      "finding": "NUMERICAL_REPLICATION_PLAN在Clarabel不准确终止后登记的一次SCS数值复核已完成。SCS返回optimal_inaccurate、达到100000迭代，实际violation=2.739024e-6>1e-8，最低sourceFIT=0.136281989283%。原Clarabel失败保留。",
+      "selection_note": "本轮累计2个backend solve：原Clarabel一次、后登记SCS一次，均拒绝。数值复核不是独立泛化验证，也没有产生被接受的新候选；按登记停止，不继续solver/容差搜索。",
+      "current_limit": "已仅读取SCS solver-specific selection核对终态；未重复整轮、模型或replication源码身份审查。SCS同时未过严格status及实际可行性，不能接受其权重。"
     },
     {
       "id": "OF1206",
@@ -90,11 +104,15 @@
         "Clarabel_solves_completed": 1,
         "Clarabel_internal_iterations": 95,
         "additional_SCS_solves_registered": 1,
-        "SCS_result_known": false,
+        "SCS_result_known": true,
         "fixed_numerical_probe_vectors": 2,
         "numerical_expression_checks": 12,
         "new_1439_teacher_models": 0,
-        "new_independent_validation_dates": 0
+        "new_independent_validation_dates": 0,
+        "SCS_solves_completed": 1,
+        "total_backend_solves_completed": 2,
+        "SCS_internal_iterations": 100000,
+        "SCS_seconds": 1614.3187705000018
       },
       "finding": "联合方向在当前solve前固定，但来自此前多批同窗partial结果的保留/优先化；连续19参数也拟合于相同两窗。新的联合预声明不会清除上游组件选择和多次曝光。",
       "implication": "当前结果是一个新类的开发FIT候选，不是多个失败组件各自的独立收益相加，更不是对未见数据的证明。"
@@ -109,24 +127,19 @@
   ],
   "next_directions": [
     {
-      "priority": "must_wait_for_separate_numerical_result",
-      "action": "只审一次已登记SCS终态与实际问题身份，保持Clarabel原文件和拒绝不变；SCS未出结果前不建1439、不认定eligible。",
-      "rationale": "当前明确阻塞是严格数值状态，没有最终SCS证据。"
+      "priority": "must_stop_same_bank_retries",
+      "action": "关闭当前19方向银行的数值重试，保留Clarabel/SCS两份原结果；不再换backend、容差、regularization、权重类或basis追逐通过。",
+      "rationale": "已登记的单次数值复核结束且不合格，两解均不得接受。"
     },
     {
-      "priority": "must_bound_numerical_followup",
-      "action": "若SCS同样不合格，停止本次数值复核，不再换backend、容差、regularization或basis追逐通过；若通过，冻结SCS唯一合格候选而不在两解之间按FIT收益挑选。",
-      "rationale": "计划仅授权同一问题一次复核，不能演变成成绩驱动重试。"
+      "priority": "must_keep_no_late_or_submission",
+      "action": "保持无合格权重、未建1439、无CSV/官网及0晋级；最低FIT超过0.1%不能覆盖strict status或actual feasibility失败。",
+      "rationale": "SCS误差超过1e-8且status不合格，原Clarabel也未通过状态要求。"
     },
     {
-      "priority": "must_before_late_evaluation",
-      "action": "明确并实现当期三parents共同物理预算的裁剪规则，保存激活记录；冻结后只评价实际裁剪输出，原逐窗0.01%和legacy各窗/pooled非退门槛不变。",
-      "rationale": "FIT净幅度约束不自动覆盖新origin，且clip后的风险必须重新检验。"
-    },
-    {
-      "priority": "must_limit_capacity_claim",
-      "action": "报告19维、硬L1移除、实际L1约4.30及FIT多父约束；不称数值等价、独立稳健性验证或新骨干训练。",
-      "rationale": "本轮收益与basis合并/可行域变化共同发生，不支持单因素信息归因。"
+      "priority": "must_preserve_capacity_and_validation_limits",
+      "action": "继续报告硬L1移除、19维和同窗多父拟合约束；不把两个数值解视作独立验证，也不把较高FIT当作容量或官网证书。",
+      "rationale": "两个backend解决同一登记开发问题，不增加数据/日期。"
     }
   ],
   "evidence": [
@@ -158,7 +171,23 @@
     {
       "source": "prior reviewed component/data-boundary evidence",
       "supports": "复用visible/state/PFN32/E08/E10/E14/clock来源身份、因果训练与legacy继承边界，不读取原始真值或重新训练。"
+    },
+    {
+      "source": "scs_replication/selection.json",
+      "json_pointers": [
+        "/status",
+        "/fit_success",
+        "/actual_max_violation",
+        "/minimum_source_FIT_gain_pct",
+        "/eligible_before1439",
+        "/iterations",
+        "/seconds",
+        "/late1439_built_or_scored",
+        "/accepted_upgrade",
+        "/official_submission"
+      ],
+      "supports": "SCS已结束，optimal_inaccurate/100000iter、violation2.739024e-6>1e-8、minFIT0.136282%、无eligible/late/晋级。"
     }
   ],
-  "review_limits": "仅静态审本轮指定文件和数值复核计划，复用旧边界；未读其他审查员、未训练/运行solver/读取Sunday或原始全周CSV，未打开1439或提交官网。SCS结果与replication源码尚未提供，review_finalized=false；后续仅更新该数值复核项。仅写本review_overfitting.json。"
+  "review_limits": "旧完整审查保持有效；本次仅静态读取scs_replication/selection.json，更新SCS终态、两次solver计数、严格拒绝和停止。未重审原链、未读其他审查员、未运行训练/solver、未读Sunday/原始全周CSV，未建1439或提交官网。review_finalized=true；仅更新本review_overfitting.json。"
 }
