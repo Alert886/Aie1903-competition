@@ -337,8 +337,8 @@
       "methods": [
         "local/cloud table foundation regression"
       ],
-      "status": "标准TabPFN-TS仍无完整执行；另有本地PFN校准已完成",
-      "result": "旧云端流程缺token，本地流程socket失败。新F35本地PFN校准已真实完成但未达门槛；它不等于官方TabPFN-TS时间特征流水线，不得混同。",
+      "status": "原生v2已实测；未通过",
+      "result": "Trial10实际运行上游TabPFN-TS1.4.0，每Cell最多576条原生时间上下文，本地公开v2、2种子、4组预测。五项共同改善方向为零，FIT收益均0%，1439前停止，三角色审查完成。旧环境阻塞状态已由此补测覆盖；与F35池化表格残差PFN不同。",
       "evidence": [
         {
           "path": "competition/model_round_20261021/runs/round_conclusion.json",
@@ -349,6 +349,11 @@
           "path": "competition/model_round_20261026/README.md",
           "ref": "48620fb1fb504d2c54f68042f4ad0ff2680068d2",
           "url": "https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/model_round_20261026/README.md"
+        },
+        {
+          "path": "competition/track_cell30/rounds/tabpfn_native_ts_20261111/README.md",
+          "ref": "cell30-second-guarded-residual-research-20261111",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/cell30-second-guarded-residual-research-20261111/competition/track_cell30/rounds/tabpfn_native_ts_20261111/README.md"
         }
       ]
     },
@@ -880,6 +885,29 @@
           "path": "competition/track_cell30/rounds/tabpfn_local_residual_20261111/README.md",
           "ref": "cell30-second-guarded-residual-research-20261111",
           "url": "https://github.com/Alert886/Aie1903-competition/blob/cell30-second-guarded-residual-research-20261111/competition/track_cell30/rounds/tabpfn_local_residual_20261111/README.md"
+        }
+      ]
+    },
+    {
+      "id": "F36",
+      "family": "连续周期高斯过程",
+      "methods": [
+        "periodic-times-decay plus shortterm kernel",
+        "prefix marginal likelihood",
+        "analytic lognormal risk decisions"
+      ],
+      "status": "Trial11已实际补测；未通过",
+      "result": "旧记录中只找到周期GP建议/引用，未找到实际执行。Trial11现已完成每Cell4参数、80步prefix-only logGP及连续解析五风险头；最弱FIT收益0.000169034%<0.1%，两个窗仍有相反退步。1439前停止，三角色审查通过协议但性能拒绝，0有效提升。不是傅里叶平滑或21Q权重重扫；不据此泛称所有GP必败。",
+      "evidence": [
+        {
+          "path": "competition/track_cell30/rounds/periodic_gp_residual_20261111/README.md",
+          "ref": "cell30-second-guarded-residual-research-20261111",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/cell30-second-guarded-residual-research-20261111/competition/track_cell30/rounds/periodic_gp_residual_20261111/README.md"
+        },
+        {
+          "path": "competition/forecast/EVOLUTION_REPORT_20260924.md",
+          "ref": "48620fb1fb504d2c54f68042f4ad0ff2680068d2",
+          "url": "https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/forecast/EVOLUTION_REPORT_20260924.md"
         }
       ]
     }

@@ -1,0 +1,26 @@
+{
+  "attempt": 11,
+  "reviewers": {
+    "overfitting": {
+      "agent": "/root/review_model_strategy",
+      "protocol_passed": true,
+      "performance_accepted": false,
+      "finding": "Actual continuous GP capability verified:30Cells times4 bounded parameters,80 fixed prefix-only marginal-likelihood steps,one teacher. No best-step/DEV/kernel search. Five analytical heads and frozen identity reproduce. WeakestFIT0.000169034% is roughly592times below0.1%, with opposing per-window regressions; numerical tiny gain is not stable generalization or accepted progress. Short reused weekday contexts cannot prove weekend transfer."
+    },
+    "data_distortion": {
+      "agent": "/root/review_official_validation",
+      "protocol_passed": true,
+      "performance_accepted": false,
+      "finding": "Raw prefixes/times/columns exact and no observed zeros. Independently rebuilt60 positive-definiteGP covariances and posteriors; mu maximum error9.44e-13,variance8.17e-15. All analytical lognormal heads,tail medians,gradients,FIT scores and identities reproduce. Actual maximum perturbation0.109929%. Lognormal-optimal decisions are not claims about true hidden distribution."
+    },
+    "development_leakage": {
+      "agent": "/root/review_data_protocol",
+      "protocol_passed": true,
+      "performance_accepted": false,
+      "finding": "Inputs exactly weekday[0:571]/[0:860],prefix-only center/std and80loss values verified. Isolated worker reachesGPU using onlyallowed arrays. Diagnostic preparation rejects failedFIT before data reads; isolated select and directevaluate reproduce frozen predictions/reports with1439 keys,legacy and rawCSV reads forbidden. No1439 inputs/teacher, no newSunday access, no fake seed. Old inherited-baseSunday exception remains explicit."
+    }
+  },
+  "decision": "reject_at_fit_gate_before_diagnostic",
+  "accepted_improvement_count": 0,
+  "official_submission": false
+}

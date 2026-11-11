@@ -2,7 +2,7 @@
 
 已检索 GitHub 的 **16 个相关分支、250 个去重文档版本**，建立 **62 个 Release 摘要**索引，并补查 11 份实际结果文件。这里做方向级查重，重点核对 Cell30 和可复用的旧 217 序列实验；不同面板、窗口、阈值及基准的成绩不能直接比较。旧文档中的结果以其记录口径为准，本次没有重跑所有旧模型。
 
-新增记录：Trial08池化复验及Trial09本地PFN均未过FIT门槛，未评分1439。F15原生TabPFN-TS与F35本地表格残差PFN分开记录，当前共35类方向。
+新增记录：Trial08池化复验、Trial09本地表格PFN、Trial10原生TabPFN-TS及Trial11连续周期GP均未过FIT门槛，未评分1439。F15与F35分开记录，当前共36类方向。
 
 **先查实际结果，再看下一轮计划。** README 中的早期“待运行”可能已经被后续结果覆盖；只有计划或权重受阻也不能写成“实测失败”。完整可搜索记录见 [method_catalog.json](method_catalog.json)。
 
@@ -12,7 +12,7 @@
 - **Moirai 2.0 不需要重新做同款零样本试验。** 11月9日已有 Cell30 三窗口 raw/log1p 及高流融合，五项均落后 Frozen；10月还有另一个面板的实验。
 - **状态树、风险头、有界残差不是新方向。** R47–R51、Guarded Joint/Substantial 及本月11日多轮均有相关实现。最新 Trial07 是检查无裁剪残差和精确风险权重的受控复验，40 个模型各 90 棵树，仍没有合格非零融合。
 - **八时段、100万–300万软分段、夜峰错峰和超300万修正均已试。** 工作日夜峰版本还存在官网反例，不能只引用其历史五项改善。
-- **不要误判执行状态。** FlowState、Timer 后续已实际跑过；TabPFN-TS 的实际输出证据尚待确认，PathFM 在旧记录中是权重未公开，两者不能标成“已测失败”。
+- **不要误判执行状态。** FlowState、Timer 后续已实际跑过；原生TabPFN-TS现已由Trial10补测，五项FIT收益均为0%；PathFM仍未建立公开可用预测权重，不能标成“已测失败”。
 
 ## 方向表
 
@@ -32,7 +32,7 @@
 | F12 | TimeXer、TFT、MOMENT-small：scratch training、zero-shot、frozen-encoder forecast head | 已完成；旧面板未通过三阶段。2026-10-26实际experts包含timexer/tft/moment_zeroshot/moment_head，无最终winner。 | [1](https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/model_round_20261026/README.md) [2](https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/model_round_20261026/runs/round_conclusion.json) |
 | F13 | N-BEATS、TimesNet、Lag-Llama：trend/seasonal blocks、period folding、rolling zero-shot | 已完成；旧面板未通过三阶段。2026-10-27实际结果有三类专家，无最终winner。 | [1](https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/model_round_20261027/runs/round_conclusion.json) |
 | F14 | TimeBraid 与 MOMENT-large：zero-shot、forecast-head tuning | 已完成；旧面板未通过三阶段。2026-10-29实际experts为timebraid/moment_large_zeroshot/moment_large_head，无最终winner。 | [1](https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/model_round_20261029/runs/round_conclusion.json) |
-| F15 | 原生TabPFN-TS时间特征流水线 | 旧云端/本地流程受阻，完整原生流程仍未核实；不能把F35校准结果当作同一实验 | [F35记录](https://github.com/Alert886/Aie1903-competition/blob/cell30-second-guarded-residual-research-20261111/competition/track_cell30/rounds/tabpfn_local_residual_20261111/README.md) |
+| F15 | 原生TabPFN-TS | Trial10上游原生流水线已实际完成，2种子、每Cell最多576条上下文，FIT五项收益0%；1439前停止。 | [记录](https://github.com/Alert886/Aie1903-competition/blob/cell30-second-guarded-residual-research-20261111/competition/track_cell30/rounds/tabpfn_native_ts_20261111/README.md) |
 | F16 | PathFM-300M：public checkpoint availability | 旧记录受阻；不是已测失败。2026-10-29 README明确当时预测模型权重尚未公开，实际experts没有PathFM。若重启，先验证当前权重是否已发布；不能直接重装后声称新成绩。 | [1](https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/model_round_20261029/README.md) [2](https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/model_round_20261029/runs/round_conclusion.json) |
 | F17 | 自训 LSTM 系列：scratch、low-rank、shape/level、mixup、noembed、skip、phase gates、multiseed | 大量已试；收益依版本而异。已有纯模型冠军与多轮消融。小权重并入预训练融合的历史收益不稳定，部分MAE/MAPE退步；不能把自训LSTM当作完全未试方向。 | [1](https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/lstm_scratch/README.md) [2](https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/lstm_research/README.md) |
 | F18 | 输入与输出表示变换：raw、log1p、asinh、seasonaldiff、totalshare、downsample、damping、difference | 已有大量完成记录。R60及旧foundation/temporal分支已覆盖多种表示；单纯换变换、上下文或平滑强度属于已有家族复验，须先复用预测缓存。 | [1](https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/round65_cell30_seven_family_grand_pareto_20261104/README.md) [2](https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/foundation_difference_20261018/README.md) |
@@ -53,6 +53,7 @@
 | F33 | 全网总量/份额及数据源寻找：aggregate reconciliation、total/share、original dataset matching | 部分仅诊断；不能当可部署方法。旧全网总量诊断曾使用不可部署的真实未来总量，不是候选或MinT实现。数据源搜索不等于已找到可新增日期；复试需先确认真实可见输入与跨层守恒关系。 | [1](https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/foundation_crosssection_20261022/README.md) [2](https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/foundation_composition_20261022/README.md) |
 | F34 | 池化验收与逐窗验收：pooled、per-window、masked-count aggregation、forward validation | 统计协议；不是新增模型方向。旧R54/R59/Guarded已用池化评价。改用pooled不能被计成算法创新或追认旧失败；必须先冻结新协议，官网五项各降5%的目标不变。 | [1](https://github.com/Alert886/Aie1903-competition/blob/48620fb1fb504d2c54f68042f4ad0ff2680068d2/competition/round54_cell30_ultra_high_gate_bayes_20261104/README.md) [2](https://github.com/Alert886/Aie1903-competition/blob/2307c9c827c449ff8af2b2b1e2a691325f9050b8/competition/cell30_guarded_joint_ridge_20261106/README.md) |
 | F35 | 本地TabPFN-v2基础预测特征校准 | Trial09实际跑通4组本地上下文预测；五项最弱FIT收益0.007056%<0.1%，在1439之前停止。不是参数微调或完整TabPFN-TS。 | [记录](https://github.com/Alert886/Aie1903-competition/blob/cell30-second-guarded-residual-research-20261111/competition/track_cell30/rounds/tabpfn_local_residual_20261111/README.md) |
+| F36 | 连续周期高斯过程 | Trial11实际补齐旧建议，每Cell4参数、80步前缀边缘似然；最弱FIT收益0.000169034%<0.1%，1439前停止。 | [记录](https://github.com/Alert886/Aie1903-competition/blob/cell30-second-guarded-residual-research-20261111/competition/track_cell30/rounds/periodic_gp_residual_20261111/README.md) |
 
 ## 下一次开跑前
 
@@ -64,3 +65,5 @@
 4. **停止条件**：哪个已登记结果出现就停止本方向，保持固定窗口、Sunday保护和原官网目标。
 
 新方法仍须每次三角色审查；累计五次**有效提升**才联合复核。不能用放宽验收、改统计口径或继承旧基座收益制造进步。TimeGPT 按用户要求排除。本次索引整理和补归档均不计作优化提升。
+
+最新远端分支复查：17个可见分支中，16个相关分支的队友提交均未再变化，只有本研究分支继续推进；原扫描快照和本次核对分别保存在review_scope.json。
