@@ -2,7 +2,7 @@
 
 已检索 GitHub 的 **16 个相关分支、250 个去重文档版本**，建立 **62 个 Release 摘要**索引，并补查 11 份实际结果文件。这里做方向级查重，重点核对 Cell30 和可复用的旧 217 序列实验；不同面板、窗口、阈值及基准的成绩不能直接比较。旧文档中的结果以其记录口径为准，本次没有重跑所有旧模型。
 
-新增记录：Trial08池化复验、Trial09本地表格PFN、Trial10原生TabPFN-TS、Trial11连续周期GP及Trial12独立总量GLS均未过FIT门槛，未评分1439。F15与F35分开记录，当前共37类方向。
+新增记录：Trial08池化复验、Trial09本地表格PFN、Trial10原生TabPFN-TS、Trial11连续周期GP、Trial12独立总量GLS及Trial13原生Cisco均未过FIT门槛，未评分1439。F15与F35分开记录，当前共38类方向。
 
 **先查实际结果，再看下一轮计划。** README 中的早期“待运行”可能已经被后续结果覆盖；只有计划或权重受阻也不能写成“实测失败”。完整可搜索记录见 [method_catalog.json](method_catalog.json)。
 
@@ -55,6 +55,7 @@
 | F35 | 本地TabPFN-v2基础预测特征校准 | Trial09实际跑通4组本地上下文预测；五项最弱FIT收益0.007056%<0.1%，在1439之前停止。不是参数微调或完整TabPFN-TS。 | [记录](https://github.com/Alert886/Aie1903-competition/blob/cell30-second-guarded-residual-research-20261111/competition/track_cell30/rounds/tabpfn_local_residual_20261111/README.md) |
 | F36 | 连续周期高斯过程 | Trial11实际补齐旧建议，每Cell4参数、80步前缀边缘似然；最弱FIT收益0.000169034%<0.1%，1439前停止。 | [记录](https://github.com/Alert886/Aie1903-competition/blob/cell30-second-guarded-residual-research-20261111/competition/track_cell30/rounds/periodic_gp_residual_20261111/README.md) |
 | F37 | 独立总量预测＋代理协方差GLS | Trial12补齐可部署预测；主方法/对角控制均0收益，1439前停止。不使用真实未来总量，也不宣称精确MinT最优。 | [记录](https://github.com/Alert886/Aie1903-competition/blob/cell30-second-guarded-residual-research-20261111/competition/track_cell30/rounds/aggregate_gls_residual_20261111/README.md) |
+| F38 | CiscoCTSM1.0监控序列预训练 | Trial13固定250M从零训练版，原生粗细上下文、15Q、289步实际完成；FIT五项0，1439前停止。 | [记录](https://github.com/Alert886/Aie1903-competition/blob/cell30-second-guarded-residual-research-20261111/competition/track_cell30/rounds/cisco_forecast_residual_20261111/README.md) |
 
 ## 下一次开跑前
 

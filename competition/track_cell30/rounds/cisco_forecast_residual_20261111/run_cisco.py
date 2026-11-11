@@ -134,6 +134,8 @@ def main():
     write(HERE/"trained/environment.json",{"python":platform.python_version(),"torch":torch.__version__,
         "numpy":np.__version__,"cisco_tsm":importlib.metadata.version("cisco-tsm"),
         "timesfm":importlib.metadata.version("timesfm"),"gpu":torch.cuda.get_device_name(0),
+        "resolved_packages":{name:importlib.metadata.version(name) for name in sorted(
+            {d.metadata["Name"] for d in importlib.metadata.distributions() if d.metadata["Name"]})},
         "precision":"float32","config":dataclasses.asdict(model._model_config),
         "script_sha256":sha(Path(__file__))})
     for origin in args.origins:run(model,origin)
