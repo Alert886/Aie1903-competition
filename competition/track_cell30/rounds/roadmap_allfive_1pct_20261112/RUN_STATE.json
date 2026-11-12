@@ -480,6 +480,42 @@
       "trained_control_increment_pp": -0.04031015915738623,
       "future_prior_increment_pp": -0.011049231889992406,
       "chosen_before1439": null
+    },
+    "37": {
+      "arms_minFIT_gain_pct": {
+        "pathfm300m": -2.220446049250313e-14
+      },
+      "performance_qualified": false,
+      "three_reviews_complete": true,
+      "recipe_closed": true,
+      "late1439_built_or_scored": false,
+      "accepted": false,
+      "native_path_count": 128,
+      "new_public_weight_bytes": 1179989948,
+      "existing_dependencies_unchanged": true,
+      "new_training": false,
+      "increment_pp": -0.05135939104737863,
+      "chosen_before1439": null
+    },
+    "38": {
+      "arms_minFIT_gain_pct": {
+        "public_domain": 0.005146204411432542
+      },
+      "performance_qualified": false,
+      "three_reviews_complete": false,
+      "recipe_closed": true,
+      "late1439_built_or_scored": false,
+      "accepted": false,
+      "new_public_domain300step_fits": 1,
+      "public_screen_passed": true,
+      "public_pooled_gain_pct_mae_rmse": [
+        3.3708991826067236,
+        0.7708677678491038
+      ],
+      "public_raw_block_overlap_failure_preserved": true,
+      "frozen_scored_targets_disjoint": true,
+      "privateFIT_evaluated": true,
+      "chosen_before1439": null
     }
   },
   "retained_components": [
@@ -488,7 +524,7 @@
     "E11:low priority ordinary MAPE partial, other risks regress"
   ],
   "no_changes_to_formal_base": true,
-  "next_work": "Finish onefixed frozenPathFM300M native128trajectory recipe,2FITcalls+unscoredsame-streamreplay. Originalprefixes/gates,3reviews, no1439unlessqualified; runtimeunchangedandpublicweightSHAverified.",
+  "next_work": "38public-only family closed: publicMAE/RMSE gains are component evidence, privateFITfailed. Complete3reviews; prepare39newsequentialinitialization+unchanged34localtraining,not38data/step/lossretry.0accepted/0official.",
   "data_boundary": "Only weekday train or verified weekday truth and frozen inherited legacy predictions; Sunday observations remain closed. Substantial ZIP raw train/test not extracted.",
   "known_limits": [
     "Repeatedly exposed three historical windows are diagnostics, not new blind data.",
@@ -523,17 +559,25 @@
     "RelativeV2_and_Second": "actual MAE/RMSE/M1 outside estimates",
     "affine_RMSE_reference": "other-risk hypotheses unfavorable, no CSV"
   },
-  "gpu_inference_completed": "8final300step attention-LoRA fits through36,13small externalheads,7PFNcontextualfits. 3unscored2stepLoRAinterfacechecks; original34failure/diagnostics preserved. Frozen35added4conditional paths.",
+  "gpu_inference_completed": "9finalattention-LoRA fits through38(4in34,4in36,1publicdomain38),13smallheads,7PFNcontextualfits.4unscoredLoRAsmokesincludingoriginal34failedinterface. Allfailures/limitsretained.",
   "current_gpu_job": {
-    "batch": 37,
+    "batch": 38,
     "registered": {
-      "pid": 29878,
-      "directory": "/root/aie1903/roadmap_cell30_batch37_20261112",
-      "interpreter": "/root/aie1903/aggregate_gls_20261111/env/bin/python",
+      "pid": 30231,
+      "directory": "/root/aie1903/roadmap_cell30_batch38_20261112",
+      "interpreter": "/root/aie1903/roadmap_cell30_batch34_20261112/env/bin/python",
       "script": "run_remote.py",
       "prelaunch_gpu": "2, 0"
     },
-    "terminal": "running"
+    "terminal": {
+      "status": "complete",
+      "public_gate_pass": true,
+      "public_domain300step_fits": 1,
+      "unscored2step_smoke": 1,
+      "privateFIT_forecasts_built": true,
+      "privateFIT_scored": false,
+      "official_submission": false
+    }
   },
   "active_precision_diagnostic": {
     "registered": {

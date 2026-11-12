@@ -1,0 +1,159 @@
+{
+  "role": "independent_overfitting_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "review_finalized": true,
+  "public_fixed_screen_pass": true,
+  "public_entire_raw_holdout_disjoint": false,
+  "public_fixed_score_targets_exact144vector_disjoint": true,
+  "public_foundation_pretraining_exposure": "unknown",
+  "verdict_scope": "仅审batch38公共语料适配/固定公开screen到private FIT的选择链与实际拒绝；原跨分区重复失败保留，公开通过只针对原定六个score target块，非整三周/基础模型盲测。",
+  "blockers": [
+    {
+      "kind": "performance",
+      "finding": "private public_domain minFIT=.005146204411432542% <.1%，较固定参考.05135939104735643%下降.046213186635923886pp，未达额外+.01pp。公开screen通过不能替代此门槛；chosen=None，无1439/CSV/官网资格。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "info",
+      "topic": "真实新语料适配与训练边界",
+      "finding": "使用原提供方2004 Abilene X06..X20，按固定规则仅取每5列的measured列0,5,..715共144OD、原单位乘100为bytes/5min，保留零值/文件/OD顺序。X06..17的24192行只进入一个fresh300步Chronos attention-LoRA；无private observations/labels参与NN训练，native QL-only，未调用34任务physical辅助loss。相同public adapter之后用于两个private origin。",
+      "implication": "这是新公共数据域的完整适配recipe，不是34/36同任务参数扫描；同时改变数据域、scale、144变量/native loss分母与loss组成，不能作纯“更多周末覆盖”归因。private prefix仍用于推理，private truth仍用于外层signed FIT，因此不能把整个candidate称完全未用private数据/labels。",
+      "evidence": [
+        "PREDECLARED.json:3-7,9-10",
+        "acquire_public.py:17-22,39-46",
+        "prepare.py:14-17",
+        "run_remote.py:24-57,108-141",
+        "CORE_REUSE.json"
+      ]
+    },
+    {
+      "id": "F2",
+      "severity": "resolved_scope_difference",
+      "topic": "原跨train/held重复失败没有被抹除",
+      "finding": "DUPLICATE_CHECK保留original_partition_eligible=false：train23904..24191与nominal heldout24192..24479的288个144维float32快照相等；train内7776..8063与8064..8351另有288组重复。未删除、重排、补值或去重这些源行，训练内重复作为原始值权重保留。",
+      "implication": "不得称整后3周为全新/disjoint holdout，12/3周只是来源文件分区，行ID不同不代表新测量。VALIDATION_TARGET_CHECK改述的是更窄事实：六个原已冻结score target块均无完整144vector训练匹配，并未把原whole-block失败改成通过。该范围澄清支持原计划screen的有限评价，不证明没有近重复、单OD相似或其他统计依赖。",
+      "evidence": [
+        "DUPLICATE_CHECK.json:original_partition_eligible,cross_train_range,cross_heldout_range,within_train_ranges",
+        "VALIDATION_TARGET_CHECK.json",
+        "PUBLIC_DATA_QUALITY.json",
+        "check_public_overlap.py"
+      ]
+    },
+    {
+      "id": "F3",
+      "severity": "info",
+      "topic": "六固定目标块没有被按分挑选",
+      "finding": "六origins严格等于24192+w*2016+{576,1440}，即24768/25632/26784/27648/28800/29664，彼此289步target块不重叠。该公式在原PREDECLARED和采集脚本已固定，VALIDATION_TARGET_CHECK对应同六块且记录每块训练相等144vector为0；前288个跨界重复行不在其target内。原窗口、corpus、值与分区未因检查或分数改变。",
+      "implication": "target-disjoint与whole raw-block disjoint是不同结论；重复的已知过去可作forecast context，但六窗口不因此成为独立fold。后续窗口可用先前已发生的heldout observations作已知prefix，仍是滚动比较。public corpus是否在foundation预训练出现未知，不能称新盲测或无污染的独立科学复验。",
+      "evidence": [
+        "PREDECLARED.json:8",
+        "acquire_public.py:44-46",
+        "VALIDATION_TARGET_CHECK.json",
+        "run_remote.py:90-94,114-126",
+        "trained/PUBLIC_SCREEN.json:origins"
+      ]
+    },
+    {
+      "id": "F4",
+      "severity": "info",
+      "topic": "容量、采样与没有checkpoint搜索",
+      "finding": "一个public模型，1206912个LoRA-only trainable，seed1903/lr1e-5/rank8alpha16/300steps固定，只有step_300；300draw含298个不同cut，context576且所有actual监督标签<24192，max24047。一个未评分两步接口smoke后fresh restart，canonical memory/reload max0、两reload bitwise。ADAPTER_FREEZE在public评分循环前记录step300，最终adapter与freeze/fit/private输出metadata SHA一致。",
+      "implication": "无public验证earlystop、checkpoint/seed/loss搜索或private NN回调证据。约120.7万参数及高度重叠public切片仍可能拟合相关数据，298cut、144OD和300更新不能当独立样本日期。public real数据增加了训练信息，但没有增加本地Cell30独立评估日期；public3周亦仅finetune holdout，foundation暴露未知。",
+      "evidence": [
+        "PREDECLARED.json:7-9",
+        "run_remote.py:24-57,99-117",
+        "models/public_domain/fit.json",
+        "models/public_domain/trainable_parameters.json",
+        "models/public_domain/training_log.json",
+        "trained/ADAPTER_FREEZE.json",
+        "smoke/SMOKE.json"
+      ]
+    },
+    {
+      "id": "F5",
+      "severity": "info",
+      "topic": "公开gate真实通过但结论有限",
+      "finding": "固定base与adapter在同六prefix/144joint目标比较，future target均NaN。按保存六组MAE/MSE重算pooled值完全一致：MAE gain+3.3708991826067236%、RMSE gain+.7708677678491038%，12个window/metric项均正，最弱+.4681982674173524%，满足原pooled非退/每窗退步不超过1%的gate。",
+      "implication": "MAE用median、RMSE用支持均值，是两种action，不是同一提交同时达标；未检验公开五风险或官方指标。无精确TZ/daystart，不造weekday clock，也不能把收益解释为纯周末效应。public gate是预定资格screen，在已披露重复/未知预训练背景下只能保留有限公开域比较证据，不保证跨域Cell30获益。",
+      "evidence": [
+        "PREDECLARED.json:5,8",
+        "trained/PUBLIC_SCREEN.json",
+        "evaluate.py:13-39",
+        "run_remote.py:58-81,119-130",
+        "PUBLIC_DATA_QUALITY.json:timezone_and_exact_midnight_not_documented"
+      ]
+    },
+    {
+      "id": "F6",
+      "severity": "info",
+      "topic": "网络恢复不是数据/性能选择",
+      "finding": "首次local README获取在任何raw数据前因SSL证书失败，TLS验证未关闭；后续remote acquisition因DNS失败，均保留失败记录且未训练。resume只恢复同一预定X06..X20集合的缺失文件，保留已有文件与质量/SHA，未替换日期、数据源、单位或按指标筛行。",
+      "implication": "这些属于可追溯的传输恢复，不是新增数据集候选或看分重试。不得把网络恢复、重复行检查、target范围澄清误算为多个独立性能实验；同样不能把旧失败记录隐藏后宣传一次无故障采集。",
+      "evidence": [
+        "LOCAL_ACQUISITION_FAILURE.json",
+        "acquisition01_TERMINAL.json",
+        "acquire_public.py",
+        "acquire_public_resume01.py",
+        "SETUP_TERMINAL.json"
+      ]
+    },
+    {
+      "id": "F7",
+      "severity": "info",
+      "topic": "public通过后private失败，正确关线",
+      "finding": "worker在public gate通过后才读取同33两private prefix并构建预测，同一冻结adapter未接受private训练。随后仅一次06 signed5 FIT，23次SLSQP迭代、success/violation2.65e-14，十项private FIT gain虽正，最弱仅.0051462044%，增量为负。eligible=false、chosen=null、selection_frozen=true，未建1439/accepted/官网。",
+      "implication": "不能以公开跨周收益、private单项正值或成功优化替代原private .1%与控制增量门槛。public adapter和外部域局部收益可留为研究产物，不是已验证升级组件；不得再换公共子集/时间窗/scale/loss/steps/seed或weight追本地分。新parent-specific cap函数虽事前声明，未触发后续，不能称legacy或同CSV全五项已验证。",
+      "evidence": [
+        "run_remote.py:127-145",
+        "evaluate.py:38-70",
+        "selection.json",
+        "TERMINAL.json",
+        "PREDECLARED.json:9-12"
+      ]
+    }
+  ],
+  "next_directions": [
+    {
+      "priority": "must",
+      "action": "保持当前public-corpus-only300步recipe关闭，不建1439/候选CSV、不提交，不以public成功重开corpus日期/子集、周末mask、scale、loss、seed、steps或signed权重选择。保留原重复失败与六目标块的窄范围检查。"
+    },
+    {
+      "priority": "research",
+      "action": "保留公开域adapter及fixed-screen正收益为有限外部数据证据；任何未来新机制应预先定义验证目标和重复处理，优先获得真实不同本地日期。不能追认整3周完全未见、基础模型盲测或纯周末收益。"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "PREDECLARED.json; acquire_public.py; acquire_public_resume01.py; PUBLIC_DATA_QUALITY.json",
+      "supports": "固定来源/单位/列/分区/六窗口、无虚构clock、恢复不改数据、训练前质量边界。"
+    },
+    {
+      "path": "DUPLICATE_CHECK.json; VALIDATION_TARGET_CHECK.json; check_public_overlap.py",
+      "supports": "whole-block原失败保留，六原定评分target的完整144vector精确匹配为0；复用已有实际检查，不重扫整语料。"
+    },
+    {
+      "path": "models/public_domain/fit.json; models/public_domain/trainable_parameters.json; trained/ADAPTER_FREEZE.json",
+      "supports": "唯一public-only300步LoRA、样本边界与评分前冻结，没有private NN训练。"
+    },
+    {
+      "path": "smoke/SMOKE.json; trained/PUBLIC_SCREEN.json",
+      "supports": "接口重放、固定public base/domain两action比较及12项正收益；本审查只重算保存risk的聚合。"
+    },
+    {
+      "path": "trained/861.json; trained/1150.json; inputs/*.json; selection.json; evaluate.py",
+      "supports": "public过gate后同adapter两个private推理、唯一private FIT失败与无1439/CSV/官网。"
+    },
+    {
+      "path": "LOCAL_ACQUISITION_FAILURE.json; acquisition01_TERMINAL.json; SETUP_TERMINAL.json",
+      "supports": "两次网络失败及原文件集合恢复记录，未以指标挑源。"
+    }
+  ],
+  "review_limits": [
+    "只审本轮新域数据/选择协议与具体重复疑点，旧runtime/decoder/solver有效证据复用，未读其他审查报告。",
+    "未训练、推理、重跑solver/FIT或整语料duplicate检查，未下载/安装，未读任务Sunday/全周原始CSV或1439，未提交；只写本review。",
+    "protocol_pass仅认可透明的窄范围public screen与private拒绝分支；public整块disjoint失败、预训练暴露unknown仍保留。性能不合格，官网同CSV五项各降1%未达成。"
+  ]
+}

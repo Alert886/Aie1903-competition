@@ -44,7 +44,7 @@ def main():
         j=read(scs);g=[min(v['gain_pct'][i] for k,v in j['fit'].items() if k.endswith('_source')) for i in range(5)]
         add(12,'joint19 SCS replication','sameproblem, minimum per metric over twoFIT','Substantial; R65/R81 constrained',g,
             'requires_postfreeze' if j['eligible_before1439'] else 'numerical_or_performance_rejection','not a new algorithm or accepted upgrade')
-    for batch in (13,14,15,16,18,22,23,26,28,29,31,33,34,35,36,37):
+    for batch in (13,14,15,16,18,22,23,26,28,29,31,33,34,35,36,37,38,39):
         path=HERE/f'batch{batch:02}/selection.json'
         if path.exists():
             selection=read(path)
@@ -110,6 +110,11 @@ def main():
         j=read(HERE/'batch32/selection.json');v=j['cross_cell']
         add(32,'crossCell forecast ridge','minimum per metric over twoFIT windows','Substantial; frozen22own_only',
             {m:min(r[m] for r in v['fit_gains_pct'].values()) for m in METRICS},'rejected','zero joint gain; one fixed recipe closed')
+    if (HERE/'batch38/selection.json').exists():
+        j=read(HERE/'batch38/selection.json')
+        add(38,'external public-domain component','six public scoreblocks; MAE/RMSE differentactions','publicAbilene frozenChronos,NOTCell30',
+            [*j['public_pooled_gain_pct_mae_rmse'],None,None,None],'external_component_only',
+            'public gains not official/local gains; raw3week holdout overlaps knowntrain day, sixfixedscoretargetsdisjoint')
     rows.sort(key=lambda row:int(row['batch']))
     path=HERE/'EXPERIMENTS.csv'
     with path.open('w',encoding='utf-8-sig',newline='') as f:
@@ -124,7 +129,7 @@ def main():
     state['completed_batches']['12']={'experiments':['S5 joint19 conditional physical-bound fit'],'Clarabel_strict_status':'optimal_inaccurate',
         'Clarabel_minFIT_pct':read(HERE/'batch12/selection.json')['minimum_source_FIT_gain_pct'],'reviews_status':'running',
         'SCS_replication_status':read(scs)['status'] if scs.exists() else 'running','accepted':False,'late1439_built_or_scored':False}
-    for batch in (13,14,15,16,18,22,23,26,28,29,31,33,34,35,36,37):
+    for batch in (13,14,15,16,18,22,23,26,28,29,31,33,34,35,36,37,38,39):
         folder=HERE/f'batch{batch:02}'
         if (folder/'selection.json').exists():
             j=read(folder/'selection.json')
@@ -332,6 +337,26 @@ def main():
             'increment_pp':j['increment_over_frozen_control_pp'],'chosen_before1439':j['chosen_before1439'],
             'recipe_closed':not j['eligible_before1439']})
         state['next_work']='Freeze eligible37choice beforeonce-only1439;fullgatesand3reviewsneeded, noofficial1%claim.' if j['eligible_before1439'] else '37newpublicasset fixedrecipe failedFIT; closewithout modelsize/sample/step/seed/context retries. Finish3reviewsandsync; goalactiveandunmet.'
+    if (HERE/'batch38/native_job.json').exists():
+        state['current_gpu_job']={'batch':38,'registered':read(HERE/'batch38/native_job.json'),
+            'terminal':read(HERE/'batch38/TERMINAL.json') if (HERE/'batch38/TERMINAL.json').exists() else 'running'}
+    if (HERE/'batch38/selection.json').exists():
+        j=read(HERE/'batch38/selection.json');state['completed_batches']['38'].update({'new_public_domain300step_fits':1,
+            'public_screen_passed':j['public_screen_passed'],'public_pooled_gain_pct_mae_rmse':j['public_pooled_gain_pct_mae_rmse'],
+            'public_raw_block_overlap_failure_preserved':True,'frozen_scored_targets_disjoint':True,
+            'privateFIT_evaluated':j['private_FIT_evaluated'],'chosen_before1439':j['chosen_before1439'],
+            'recipe_closed':not j['eligible_before1439']})
+        state['next_work']='38public-only family closed: publicMAE/RMSE gains are component evidence, privateFITfailed. Complete3reviews; prepare39newsequentialinitialization+unchanged34localtraining,not38data/step/lossretry.0accepted/0official.'
+        state['gpu_inference_completed']='9finalattention-LoRA fits through38(4in34,4in36,1publicdomain38),13smallheads,7PFNcontextualfits.4unscoredLoRAsmokesincludingoriginal34failedinterface. Allfailures/limitsretained.'
+    if (HERE/'batch39/native_job.json').exists():
+        state['current_gpu_job']={'batch':39,'registered':read(HERE/'batch39/native_job.json'),
+            'terminal':read(HERE/'batch39/TERMINAL.json') if (HERE/'batch39/TERMINAL.json').exists() else 'running'}
+        state['next_work']='Finish39sequentialtransfer: fixedpublic38adaptermergedasinit,exact34localrecipe2originfits;publictrainingnotrepeated,allcorefunctionsbyte-identical. FixedFIT/3reviews; no1439unlesseligible.'
+    if (HERE/'batch39/selection.json').exists():
+        j=read(HERE/'batch39/selection.json');state['completed_batches']['39'].update({'new_local300step_fits':2,
+            'minimum_increment_pp':j['minimum_increment_pp'],'chosen_before1439':j['chosen_before1439'],
+            'public_training_repeated':False,'recipe_closed':not j['eligible_before1439']})
+        state['next_work']='Freeze qualified39choice before1439/fullgates/3reviews; noofficial1%claim.' if j['eligible_before1439'] else '39sequentialdomainrecipe failedFIT; closewithout newpublic/localsteps/loss/seed/corpus tuning. Finish3reviewsandsync. Goalactiveandunmet.'
     (HERE/'RUN_STATE.json').write_text(json.dumps(state,ensure_ascii=False,indent=2),encoding='utf-8')
     print(json.dumps({'experiment_rows':len(rows),'distinct_reference_scopes_explicit':True,'accepted_upgrades':0,'official_submissions':0,'SCS_completed':scs.exists()}))
 
