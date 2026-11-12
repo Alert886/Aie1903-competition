@@ -1,0 +1,94 @@
+{
+  "role": "independent_overfitting_reviewer",
+  "trial": "trial02",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "review_finalized": true,
+  "recommend_research_csv": true,
+  "recommendation_scope": "可作为相对真实GPU1的小幅RMSE研究机会交付；不是五项达标、各项历史纪录最优、全局最优或官网必然改善。最终CSV精确SHA/格式复核由data角色负责，本审不追加CSV审查循环。",
+  "blockers": [],
+  "qualification_failures": [
+    "1439的MAPE_ge_10000退步0.23387922098330183%，不满足五项不退。",
+    "pooled的MAPE_ge_10000退步0.0056864714290449925%；其余pooled改善包含两个拟合窗，不能替代独立泛化或五项纪录验收。",
+    "GPU1官方锚点的历史比例迁移情景中，仅RMSE较分项纪录约好0.09155%，其余四项仍落后分项纪录；没有五项各改善1%的证据。"
+  ],
+  "findings": [
+    {
+      "id": "OT02-1",
+      "topic": "预注册与实际底座",
+      "finding": "trial02_plan为Trial01之后、Trial02拟合之前的明确扩展，覆盖原plan的R70/六参数设置；run.py的trial02分支实际center为原始GPU1而非裁剪GPU1方向或R70。扩展方向顺序、两计划哈希及7个系数box bounds与冻结记录一致。此为既有预测空间的小型再组合，不是新增骨干/教师训练。"
+    },
+    {
+      "id": "OT02-2",
+      "topic": "实际选择次数与容量",
+      "finding": "Trial02单次SLSQP、零起点、原固定正则.003及权重.30/.30/.10/.15/.15，24迭代成功；objective/constraints仅861/1150。当前路线至少含已拒Trial01的一次融合及Trial02一次融合，不能把整个研究说成仅一次尝试。7个共享系数虽较小，仍拟合两个日期；两个旧因果head系数实际为.031241095959419634/.08243052746009324，不能沿用Trial01的零head结论。全部旧教师/源选择暴露继承，不是总模型仅7参数。"
+    },
+    {
+      "id": "OT02-3",
+      "topic": "拟合边界与数值持平",
+      "finding": "两个FIT窗五项非退约束的最大记录相对违反为2.30415686530705e-12，仅数值量级。861 MAE/RMSE和1150 RMSE应表述为持平，不应宣传三个窗口都有实质绝对误差改善。SLSQP成功是本次局部求解/可行记录，不证明全局最优或其他配方均无收益。"
+    },
+    {
+      "id": "OT02-4",
+      "topic": "1439曝光与冻结措辞纠正",
+      "finding": "候选1439指标确在冻结系数后计算，未发现其进入objective/constraints或评分后改权。但1439标签及GPU1 baseline指标在FIT前已读取/计算，且该窗已经历Trial01和旧研究，不能称新盲测。冻结记录现已收窄为frozen_before_candidate_audit_metric_calculation，并明确audit_truth_and_parent_baseline_accessed_before_fit=true，原过宽措辞的纠正不改变系数/预测。"
+    },
+    {
+      "id": "OT02-5",
+      "topic": "日期与pooled归因",
+      "finding": "861/1150/1439为连续不重叠的三段289行，pooled共867行；不存在本三窗间重叠的重复计数。连续时间、273个相关Grid和大量点并不等于大量独立日期；两个窗参与拟合，1439又已曝光。因此pooled小正收益不能抵消逐窗mask退步，亦不能沿用Cell30曾失败的pooled收益即泛化推断。"
+    },
+    {
+      "id": "OT02-6",
+      "topic": "有界含义及新信息",
+      "finding": "7方向为预测流量门控的R8低流量下调、两档经验mask、两个现成因果head和两个固定3%偏置基；没有未来真值mask路由。当前系数L1约.80033，但代码没有一般L1约束或统一2%输出cap；正式最大相对GPU1变动记录为10.46235%，不能把统计微收益说成每点变化都极小。所有方向/模型解释限于完整recipe，非单一组件纯因果证明。"
+    },
+    {
+      "id": "OT02-7",
+      "topic": "研究推荐与估计方法",
+      "finding": "DELIVERY正确采用真实GPU1官网锚点×候选/GPU1 pooled历史比值，未换用较有利R70锚点。该数字是含FIT与重复选择窗口的描述性迁移情景，可能乐观；正式目标时段与weekday不同，未建立校准误差模型，三窗range不是置信/预测区间。可说‘尝试小幅RMSE改善’，不可说五项会超纪录或把点估当官方成绩。"
+    },
+    {
+      "id": "OT02-8",
+      "topic": "权限和停止",
+      "finding": "run仅读取weekday标签及指定fwd预测成员，未运行旧Sunday main；旧源Sunday/选择继承仍公开。用户授权是研究CSV与估计，不是自动官网提交或恢复暂停总目标。1439 low-mask失败保留；不应据此继续调mask/偏置/系数后沿用本次一次检查标签。"
+    }
+  ],
+  "actual_results": {
+    "fit_origins": [
+      861,
+      1150
+    ],
+    "reused_audit_origin": 1439,
+    "optimizer_iterations": 24,
+    "fit_guard_max_relative_numerical_regression": 2.30415686530705e-12,
+    "audit_gain_pct": {
+      "MAE": 0.1758378732965138,
+      "RMSE": 0.2440304238852442,
+      "MAPE": 3.55769030680142,
+      "MAPE_ge_10000": -0.23387922098330183,
+      "MAPE_ge_100000": 0.7468967894645573
+    },
+    "pooled_gain_pct": {
+      "MAE": 0.08147495368453495,
+      "RMSE": 0.09154844501175763,
+      "MAPE": 4.738823652650892,
+      "MAPE_ge_10000": -0.0056864714290449925,
+      "MAPE_ge_100000": 0.3400101761337315
+    },
+    "official_new_candidate_score_available": false,
+    "automatic_submission_authorized": false,
+    "goal_resumed": false
+  },
+  "recommendation_wording": "这是一份冻结在两个历史拟合窗上的GPU1小幅修正研究候选。已曝光1439的MAE/RMSE改善，但>=1万掩码退步约.234%；按GPU1历史比例迁移，RMSE约552821，仅为粗略情景值，未证明官网改善，更未达到五项超纪录。",
+  "next_directions": "交付时保留上述失败与估计限定，复用data角色的最终CSV精确检查；保持系数冻结，审查在此结束，不追加拟合、搜索或审查循环。",
+  "evidence": [
+    "trial02_plan.json、plan.json：先登记扩展、GPU1基座、7方向/box、两FIT/已曝光1439、固定目标与研究交付范围。",
+    "run.py：trial02实际center、方向和系数拟合调用链；freeze后计算候选audit，基线提前计算；只访问指定fwd成员。",
+    "trial02/frozen_coefficients.json：两计划哈希/方向顺序/bounds独立只读核对，24迭代、两head非零、冻结措辞修正。",
+    "trial02/validation.json：两个FIT数值边界、1439 mask失败、连续不重叠867行pooled及正式幅度。",
+    "trial02/frozen_predictions.npz：仅核对四个输出缓存均289×273；未读取Sunday成员、重训或重解优化。",
+    "DELIVERY.json：GPU1官方锚点的迁移情景与分项纪录比较、未达标/未提交状态；官网记录沿用已核证据，不额外联网或独立复核最终CSV。"
+  ],
+  "review_limits": "仅本轮Trial02过拟合/模型选择及推荐措辞；不重新评价既有其他候选，不读其他review/Sunday标签，不修改模型/系数，不进行新训练、求解或评分。"
+}

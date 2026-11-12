@@ -1,0 +1,166 @@
+{
+  "role": "independent_development_leakage_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    "trial02在已曝光1439窗口的MAPE_ge_10000退步0.23387922098330183%，pooled该项退步0.0056864714290449925%；不能称五项性能验收通过。",
+    "1439包含历史与trial01/本轮选择曝光，不是独立盲测；本候选无实际官网成绩，DELIVERY的外推值只是描述性估计。用户已授权未合格研究导出，以上不阻止该范围内交付CSV。"
+  ],
+  "findings": [
+    {
+      "id": "G273-01",
+      "status": "pass",
+      "finding": "新run的标签解析源只有封存round66 weekday_train.csv（1438行），核对完整索引唯一、全weekday。空grid_test为289×273且流量全NaN，只提供未来索引/列。未执行会读取Sunday或原始全周train的旧main；缓存SHA校验只读取封存字节，不解压/索引Sunday标签成员。"
+    },
+    {
+      "id": "G273-02",
+      "status": "pass",
+      "finding": "三历史窗口由正式模板反推原时间零点，861/1150/1439各289行，依次为2024-12-03 23:35..12-04 23:35、12-04 23:40..12-05 23:40、12-05 23:45..12-06 23:45，互不重叠且都在weekday索引内。1728为12-06 23:50..12-07 23:50，精确匹配空模板且不与已知标签重合；没有用1439预测改时间戳冒充正式预测。"
+    },
+    {
+      "id": "G273-03",
+      "status": "pass_with_materialization_disclosure",
+      "finding": "新run先物化整段weekday与三个窗口真值，并在solver前计算所有窗口父基线，包含1439。normalized/objective/constraint仅枚举fit_origins=[861,1150]；未发现1439真值进入七系数目标或约束。候选1439指标在保存系数之后计算。因此因果/选择依赖应按实际函数限定，不能声称1439真值或所有指标在冻结前未读。"
+    },
+    {
+      "id": "G273-04",
+      "status": "pass_with_inheritance",
+      "finding": "本轮只取R70/GPU1/R8、empirical masked及fwd_median/mean head的旧冻结预测成员。它们保留历史Sunday、上游训练及开发选型曝光，不能洗白为新Sunday封闭训练或严格全链OOF；本轮没有新增Sunday观测用于特征、loss或评分。旧head生产main曾包含Sunday分支，但本轮未调用，只静态核对fwd训练边界。"
+    },
+    {
+      "id": "G273-05",
+      "status": "pass",
+      "finding": "旧head的training_rows只取同fwd tag、较早source，按current起点和下一source截断。训练记录中的最大标签分别为861前23:30、1150前23:35、1439前23:40、1728前23:45，均严格早于相应query起点。forward head只在旧训练时使用过去标签；新候选未重新训练它们。"
+    },
+    {
+      "id": "G273-06",
+      "status": "pass",
+      "finding": "七方向的low/mid/high gate与cap均由缓存R70/GPU1等预测计算，无query真实Y参与路由。固定七系数、既定bounds及所有源/计划hash通过；纯NumPy只用已冻结预测重构861/1150/1439/1728候选，与保存数组逐位相同。审查未重求解、改系数或再次用原标签计算风险。"
+    },
+    {
+      "id": "G273-07",
+      "status": "pass_with_selection_exposure",
+      "finding": "trial02计划在本trial系数产物之前，但在trial01的1439报告之后；最终选择理由也引用已曝光1439表现。因此这里是两次顺序研究配方（trial01六系数、trial02七系数），不是一个全程未接触1439的独立候选检验。每个固定trial的候选1439评分在其系数冻结后发生，仍不能据此排除机制/导出选择层面的1439曝光。"
+    },
+    {
+      "id": "G273-08",
+      "status": "corrected_metadata_preserves_exposure",
+      "finding": "原frozen_before_audit_metric_calculation字段过宽，最终源码及两份系数metadata已改为frozen_before_candidate_audit_metric_calculation，并显式audit_truth_and_parent_baseline_accessed_before_fit=true和trial02已有trial01/历史1439曝光。七系数与缓存预测未变；该修正保留原实际访问，不追认盲测或物理隔离。"
+    },
+    {
+      "id": "G273-09",
+      "status": "pass_research_only",
+      "finding": "正式1728仅使用已有预测缓存及冻结七系数，没有正式真值/官网评分进入计算，也未自动提交。DELIVERY明确research_export_not_all_five_qualified、five_record_improvements_proven=false；从GPU1官网锚点乘pooled weekday风险比所得rough_estimate不是本CSV真实官网结果。pooled包含拟合窗且经历候选选择，窗口范围只是敏感性范围，不能当置信区间。原Cell30长期目标保持暂停。"
+    }
+  ],
+  "next_directions": [
+    "可按用户授权交付标明未五项合格的研究CSV，供用户手工测试；不将本审查当作性能晋级或自动提交授权。",
+    "如用户以后提供真实官网结果，绑定该CSV SHA记录，保持本次旧窗/选择曝光和估计性质不变。"
+  ],
+  "evidence": {
+    "scope": "本轮单次定向leakage审查；只写本review。读取当前plan/run/frozen metadata/validation/DELIVERY，静态核旧head函数及仅fwd训练metadata；缓存访问仅指定历史/正式预测成员。未读取Sunday标签成员、原始全周train、其他审查输出；未训练、重solver或改系数。CSV值/序列化由data角色覆盖，本审查不重复该项。",
+    "files": [
+      "plan.json",
+      "trial02_plan.json",
+      "run.py",
+      "frozen_coefficients.json",
+      "validation.json",
+      "trial02/frozen_coefficients.json",
+      "trial02/validation.json",
+      "trial02/frozen_predictions.npz",
+      "DELIVERY.json",
+      "../absolute_targets_r70_20261109/peak_experts.py",
+      "../absolute_targets_r70_20261109/results/training.json"
+    ],
+    "plan_sha256": "5d43cd67c932d0bcd76e8ec6d899d9991fb0fef34757f4f38216e4ae36a6dad5",
+    "trial02_plan_sha256": "37858c8d43c53a1f25d5a5a079e49ad3aebaee855dccc9aed99cd1605c6c1016",
+    "run_sha256": "b07eeef1b4e889044fba8d3b87f197fb6296c124b3a87dde3473b4a8706b3e4d",
+    "trial02_frozen_coefficients_sha256": "eeb8e84c75a6e45ed82455fd69f1d188dc9ad2f811cf324885bf0d7b5b0250a8",
+    "source_hashes_verified_against_frozen_metadata": true,
+    "weekday_source_sha256": "3741d4054b84a8f69bb9353ab89464fa80eaa0cba35564c0f1ca3a4bf2e40306",
+    "weekday_index_rows": 1438,
+    "empty_template_shape": [
+      289,
+      273
+    ],
+    "fit_origins": [
+      861,
+      1150
+    ],
+    "audit_origin": 1439,
+    "formal_origin": 1728,
+    "audit_truth_and_parent_baseline_accessed_before_fit": true,
+    "candidate_audit_metrics_after_coefficients_saved": true,
+    "metadata_times": {
+      "plan.json": {
+        "created_utc": "2026-11-12T03:02:09.019564+00:00",
+        "modified_utc": "2026-11-12T03:02:09.020565+00:00"
+      },
+      "trial02_plan.json": {
+        "created_utc": "2026-11-12T03:04:44.344369+00:00",
+        "modified_utc": "2026-11-12T03:04:44.345370+00:00"
+      },
+      "frozen_coefficients.json": {
+        "created_utc": "2026-11-12T03:02:15.205030+00:00",
+        "modified_utc": "2026-11-12T03:06:56.729686+00:00"
+      },
+      "validation.json": {
+        "created_utc": "2026-11-12T03:02:15.330889+00:00",
+        "modified_utc": "2026-11-12T03:03:13.227668+00:00"
+      },
+      "trial02/frozen_coefficients.json": {
+        "created_utc": "2026-11-12T03:04:47.272818+00:00",
+        "modified_utc": "2026-11-12T03:06:56.729686+00:00"
+      },
+      "trial02/validation.json": {
+        "created_utc": "2026-11-12T03:04:47.396846+00:00",
+        "modified_utc": "2026-11-12T03:04:47.396846+00:00"
+      }
+    },
+    "actual_old_forward_head_maximum_training_label": {
+      "861": "2024-12-03 23:30:00",
+      "1150": "2024-12-04 23:35:00",
+      "1439": "2024-12-05 23:40:00",
+      "1728": "2024-12-06 23:45:00"
+    },
+    "CPU_cache_only_formula_checks": {
+      "all_four_origins": [
+        861,
+        1150,
+        1439,
+        1728
+      ],
+      "prediction_shape_each": [
+        289,
+        273
+      ],
+      "fixed_seven_coefficients_unchanged": true,
+      "coefficients_within_predeclared_bounds": true,
+      "all_saved_predictions_bitwise_exact": true,
+      "formal_GPU1_parent_matches_old_official_export_atol": 1e-07,
+      "historical_windows_disjoint": true,
+      "formal_times_match_template_and_outside_known_labels": true,
+      "new_raw_truth_scoring_by_reviewer": false
+    },
+    "performance_limits": {
+      "1439_MAPE_ge_10000_gain_pct": -0.23387922098330183,
+      "pooled_MAPE_ge_10000_gain_pct": -0.0056864714290449925,
+      "all_five_non_degrading_on1439": false,
+      "pooled_includes_fit_windows": true,
+      "newCSV_official_score_available": false,
+      "rough_estimate_arithmetic_verified_from_saved_report": true,
+      "live_official_records_independently_refreshed_by_this_reviewer": false
+    },
+    "delivery": {
+      "selected": "trial02",
+      "status": "research_export_not_all_five_qualified",
+      "CSV": "grid273_GPU_GUARDED_BOUNDED_RESEARCH_20261112.csv",
+      "CSV_sha256_from_delivery": "fc8c0405838e0a2be056eb7aaa749ccad2ac1a69f324b8a6e99ebdcf726e824f",
+      "five_record_improvements_proven": false,
+      "automatic_submissions": 0,
+      "sunday_labels_read_this_run": false,
+      "legacy_exposure": true,
+      "Cell30_goal_resumed": false
+    }
+  }
+}
