@@ -1,0 +1,136 @@
+{
+  "role": "independent_overfitting_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "review_finalized": true,
+  "verdict_scope": "仅审42新aux-only→target-only阶段结构、累计容量/预算、局部匹配和实际选择；旧公共语料、已关闭家族及来源边界复用，不重审或重跑。",
+  "blockers": [
+    {
+      "kind": "performance",
+      "finding": "auxiliary_then_target minFIT=.02762517915050333% <.1%，比固定max(34target30,34pooled217)=.05135939104735643%下降.023734211896853097pp，额外+.01pp也未达。chosen=None，无1439/CSV/官网资格。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "info",
+      "topic": "新两阶段训练而非新增日期或纯顺序证明",
+      "finding": "每origin先以同weekday prefix的187非target序列+2clock做nativeQL-only300步，再merge为warmbase，以原34target30 recipe另做300步。对34pooled217而言，population分离、loss调度、最终query group32而非219及总预算均变化；对34target30，最终目标阶段算法相同但初始化经aux训练改变。",
+      "implication": "是新same-domain curriculum recipe，不是38公共数据重试或仅调34epochs；但不能把结果纯归因于“避免同时梯度稀释”或顺序本身，也不是等成本比较。它重组已用过的217缓存，不引入新数据集/独立日期。旧joint/public/state家族失败不被重新命名为通过。",
+      "evidence": [
+        "PREDECLARED.json:3-7",
+        "run_remote.py:23-55,77-100",
+        "CORE_REUSE.json",
+        "selection.json:total_budget_larger_than34"
+      ]
+    },
+    {
+      "id": "F2",
+      "severity": "info",
+      "topic": "aux与target输入隔离及因果边界",
+      "finding": "aux prepared实际189×571/860，187target行逐点等于history[:,30:217].T，不含前30真实target序列；aux clock与目标阶段两clock一致。aux loss仅nativeQL，无前30风险辅助；target阶段才使用原34QL+五平滑median风险。两阶段actual label最大859/1148，严格早于861/1150，future targets仅作训练期已知prefix监督，query无实际future y。",
+      "implication": "数据列隔离真实落实；这些已知prefix辅助标签可合法增加训练信息，但来自同一时段的相关series不是独立验证日期。旧父模型Sunday/开发选择继承仍在，aux信息与更多计算同时进入warmbase，不能据排除前30列宣称新的盲测或全链Sunday-free。",
+      "evidence": [
+        "PREDECLARED.json:4-6",
+        "run_remote.py:18-41",
+        "models/*/auxiliary/prepared.npz",
+        "models/*/target/prepared.npz",
+        "models/*/*/fit.json",
+        "evaluate.py:25-36"
+      ]
+    },
+    {
+      "id": "F3",
+      "severity": "info",
+      "topic": "目标阶段实际匹配和origin隔离",
+      "finding": "core与34repair worker逐字节相同，两个target packet/normalizer/prepared全部keys及300draw序列均与34target30一致；本轮aux/target draw序列也相同。每次aux从GENERAL原始checkpoint重置，未把前一origin的warm/target状态带入下一origin。每origin warmbase有独立身份且state_dict重载相等，target adapter_config正确指向own warm_base/{origin}。",
+      "implication": "支持固定目标阶段下的aux-learned初始化比较，没有额外目标特征、改变抽样或错挂PEFT基座证据。匹配当前阶段不匹配整个训练历史：aux学习与merge本身仍是额外因子和预算。1150可用已发生的861日期label，合法在线边界也使两FIT不是独立复验。",
+      "evidence": [
+        "CORE_REUSE.json",
+        "prepare.py:8-16",
+        "run_remote.py:25-30,56-64,85-99",
+        "trained/*_WARM_BASE.json",
+        "models/*/target/step_300/adapter_config.json",
+        "本次只读prepared/draw对照"
+      ]
+    },
+    {
+      "id": "F4",
+      "severity": "info",
+      "topic": "累计容量和真实训练次数",
+      "finding": "正式2origin×(aux300+target300)=4fit/1200更新；每阶段1206912个LoRA-only trainable、rank8alpha16/seed1903，均只保存step_300。aux更新merge并冻结后另加fresh rank8 target更新，名义组合为rank8+8，而非整个预测器只学习一套1.2M参数。另一个未评分复合smoke包括aux2步+target2步两个短fit，最终fresh restart，memory/reload max0、两reload bitwise。",
+      "implication": "每origin总600更新和累计两套LoRA学习能力大于34target30，不能宣传“同300步/同总自由度”。300cuts高度重叠，aux多实体不提供更多本地测试日期；同draw有利比较但不产生独立数据。没有epoch/seed/phase-weight或checkpoint搜索；无需为追因果解释再跑34到600来补当前失败。",
+      "evidence": [
+        "PREDECLARED.json:5-8",
+        "models/*/*/trainable_parameters.json",
+        "models/*/*/fit.json",
+        "models/*/*/step_300/adapter_config.json",
+        "smoke/SMOKE.json",
+        "TERMINAL.json"
+      ]
+    },
+    {
+      "id": "F5",
+      "severity": "info",
+      "topic": "选择次数、原门槛和失败关闭",
+      "finding": "只有一个curriculum候选，一次23decoder/15%source component cap后的冻结06 signed5外FIT；19次SLSQP迭代属于同一求解，success、violation1.05e-13。参考固定为34两个已失败arm的最大minFIT .0513593910%，没有换更弱对照。当前十项FIT gain虽正，最弱.0276251792%，增量负。",
+      "implication": "数值成功、部分MAE/M3较高或高于原完整source .01%不替代本新训练pilot .1%及best control+.01pp。额外训练加一次FIT也继续增加同两曝光日期上的研究选择总量；不是新的盲测，不能据public/domain/state旧失败为其降低门槛。",
+      "evidence": [
+        "PREDECLARED.json:9,11",
+        "evaluate.py:39-54",
+        "selection.json",
+        "复用34历史控制结果"
+      ]
+    },
+    {
+      "id": "F6",
+      "severity": "info",
+      "topic": "部分研究产物与未触发后续",
+      "finding": "adapter/warmbase/output身份吻合，原生21Q完整保存；eligible=false、chosen=null、selection_frozen=true、late1439_built_or_scored=false、accepted_upgrade=false、official_submission=false。parent-specific A−P及cap规则已声明，但当前未触发。",
+      "implication": "正确关闭当前两阶段recipe，可留存aux/target adapter与匹配、导出实现作研究证据，不能称已验证升级组件或已过legacy/官网。失败只覆盖该固定curriculum，不证明全部辅助学习无效；不得改aux子集、阶段顺序/步数、loss、rank、seed或旧bank混合补救后追认本轮。",
+      "evidence": [
+        "selection.json",
+        "trained/*.json",
+        "PREDECLARED.json:10-11",
+        "TERMINAL.json"
+      ]
+    }
+  ],
+  "next_directions": [
+    {
+      "priority": "must",
+      "action": "保持42固定aux-first curriculum关闭；不建1439/候选CSV、不提交，不追加aux子集、phase order/steps、loss/rank/seed、阶段权重或oldbank/coefficients扫描。旧34/38–41失败保持。"
+    },
+    {
+      "priority": "research",
+      "action": "保留明确的两阶段容量/预算和目标阶段匹配证据。未来若另立新机制，应先定义完整比较因素，优先增加真实独立日期；不把更多相邻实体、两阶段训练或相同采样视为独立验证。"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "PREDECLARED.json; prepare.py; CORE_REUSE.json; run_remote.py",
+      "supports": "固定两阶段数据/目标、复用34目标算法、每origin从原始基座重置及关闭规则。"
+    },
+    {
+      "path": "models/*/auxiliary/prepared.npz; models/*/target/prepared.npz",
+      "supports": "aux严格排除前30列、时钟一致、目标Prepared逐位同34；仅最小只读核实。"
+    },
+    {
+      "path": "models/*/*/fit.json; models/*/*/trainable_parameters.json; models/*/*/step_300/adapter_config.json",
+      "supports": "四300步fit、LoRA-only/r8+8累计容量、相同draw/严格past label及正确base路径。"
+    },
+    {
+      "path": "trained/*_WARM_BASE.json; smoke/SMOKE.json; trained/*.json",
+      "supports": "状态精确重载、复合smoke、adapter/output身份和数值门禁未放宽。"
+    },
+    {
+      "path": "selection.json; evaluate.py; TERMINAL.json",
+      "supports": "一个candidate/一次FIT、低于pilot和固定对照、无1439/CSV/官网。"
+    }
+  ],
+  "review_limits": [
+    "只审新阶段/容量/预算/当前选择，旧来源/runtime/decoder/solver及公共数据证据复用，未读其他审查。",
+    "未重训、GPU forward、solver/FIT或旧数据检查，未下载、未读Sunday/全周原始CSV或1439，未提交；只写本review。",
+    "protocol_pass认可实际训练与正确拒绝，performance_qualified=false；两曝光FIT日期及继承选择污染不变，同CSV官网五项各降1%未达成。"
+  ]
+}

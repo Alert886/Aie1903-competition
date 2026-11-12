@@ -44,7 +44,7 @@ def main():
         j=read(scs);g=[min(v['gain_pct'][i] for k,v in j['fit'].items() if k.endswith('_source')) for i in range(5)]
         add(12,'joint19 SCS replication','sameproblem, minimum per metric over twoFIT','Substantial; R65/R81 constrained',g,
             'requires_postfreeze' if j['eligible_before1439'] else 'numerical_or_performance_rejection','not a new algorithm or accepted upgrade')
-    for batch in (13,14,15,16,18,22,23,26,28,29,31,33,34,35,36,37,38,39,40,41):
+    for batch in (13,14,15,16,18,22,23,26,28,29,31,33,34,35,36,37,38,39,40,41,42,43,44):
         path=HERE/f'batch{batch:02}/selection.json'
         if path.exists():
             selection=read(path)
@@ -129,7 +129,7 @@ def main():
     state['completed_batches']['12']={'experiments':['S5 joint19 conditional physical-bound fit'],'Clarabel_strict_status':'optimal_inaccurate',
         'Clarabel_minFIT_pct':read(HERE/'batch12/selection.json')['minimum_source_FIT_gain_pct'],'reviews_status':'running',
         'SCS_replication_status':read(scs)['status'] if scs.exists() else 'running','accepted':False,'late1439_built_or_scored':False}
-    for batch in (13,14,15,16,18,22,23,26,28,29,31,33,34,35,36,37,38,39,40,41):
+    for batch in (13,14,15,16,18,22,23,26,28,29,31,33,34,35,36,37,38,39,40,41,42,43,44):
         folder=HERE/f'batch{batch:02}'
         if (folder/'selection.json').exists():
             j=read(folder/'selection.json')
@@ -370,7 +370,34 @@ def main():
             'chosen_before1439':j['chosen_before1439'],'recipe_closed':not j['eligible_before1439']})
         state['gpu_inference_completed']='11finalattention-LoRA fits through39(4in34,4in36,1public38,2sequential39),13smallheads,7PFNcontextualfits.5unscoredLoRAinterfacesmokesincludingoriginal34failedcheck.40and41useCPUonly; no active registeredGPU job after39complete.'
         state['next_work']='Finish41affected3reviewsandsync, preserveall41failed/partialfamilies and0accepted/0official. Goal remainsactiveandunmet. No furtherpubliccorpus/step/seed/state-decay tuning. OptionalqueryforadditionalhistoricalCell30weeks remainspending; noinputassumed. Newcontinuationmustpredeclarematerialnewmechanism, notclaimpublicorFITgainasofficial1%.'
-    state['pending_current_reviews']=[{'batch':b,'present':len(list((HERE/f'batch{b:02}').glob('review_*.json')))} for b in range(35,42) if len(list((HERE/f'batch{b:02}').glob('review_*.json')))!=3]
+    for batch in (42,43):
+        if (HERE/f'batch{batch}/selection.json').exists():
+            j=read(HERE/f'batch{batch}/selection.json')
+            state['completed_batches'][str(batch)].update({'new_final_attention_LoRA_fits':4 if batch==42 else 2,
+                'minimum_increment_pp':j['minimum_increment_pp'],'chosen_before1439':j['chosen_before1439']})
+    if (HERE/'batch43/selection.json').exists():
+        j=read(HERE/'batch43/selection.json')
+        state['completed_batches']['43'].update({'new_decision_head_parameters_each':61520,
+            'new_head_and_LoRA_trainables_each':1268432,'actual_learned_points_scored':True,
+            'real_head_increment_pp':j['minimum_increment_pp'],'smoke_point_max_abs':.25})
+        retained='43 learned5action: matched34 increment +.00745436pp; minFIT .05881375%, below both gates, no1439; component only'
+        if retained not in state['retained_components']:state['retained_components'].append(retained)
+    if (HERE/'batch44/selection.json').exists():
+        j=read(HERE/'batch44/selection.json')
+        state['completed_batches']['44'].update({'new_input':'measured weekday Grid273 spatial histories',
+            'new_inference_calls':2,'unscored_bitwise_repeat':1,'actual_group_size':305,
+            'new_training':False,'minimum_increment_pp':j['spatial_increment_pp'],'chosen_before1439':j['chosen_before1439']})
+        state['current_gpu_job']={'batch':44,'registered':read(HERE/'batch44/native_job.json'),
+            'terminal':read(HERE/'batch44/TERMINAL.json')}
+        state['gpu_inference_completed']='17finalattention-LoRA fits through43:34four,36four,38one,39two,42four,43two.13smallCiscoheads,7PFNfits.8unscored2stepLoRA training fits across7smokeattempts, including42compoundtwofits andoriginal34failedcheck.44twofrozen303seriespaths+onebitwiserepeat. All own GPU processes terminal; none running.'
+        state['next_work']='Finalize44affected3reviews and sync through44. No currently qualified new direction or accepted CSV. Apply PLAN.batch_loop.stopping: do not spend more training/official quota on closed families without concrete new information. Optional extra-week Cell30 labels question remains unanswered. Need materially new input/mechanism and prospectively fixed validation before renewed work; do not treat more exposed-window searches as evidence of1%.'
+        state['execution_checkpoint']={'goal_unmet':True,'no_background_training_running':True,
+            'accepted_upgrade_count':0,'new_qualified_test_csv':None,
+            'why_no_official_submission':'No new candidate passed original three-window/source/legacy gates and three-role review; FIT-only small gains insufficient.',
+            'main_remaining_evidence_gap':'Only same-week exposed diagnostic windows; no additional same-schema labeled weeks found. Additional history would support new temporal validation, not guarantee improvement.',
+            'closed_family_policy':'Preserve all failures; no bank/loss/step/seed/group-size retry solely to reach a score.',
+            'goal_status_note':'Active and unmet, not marked complete, paused or blocked; no automatic background job implied.'}
+    state['pending_current_reviews']=[{'batch':b,'present':len(list((HERE/f'batch{b:02}').glob('review_*.json')))} for b in range(35,45) if len(list((HERE/f'batch{b:02}').glob('review_*.json')))!=3]
     state['goal_completion_evidence']={'sameCSVofficialfive1pct':False,'new_qualified_test_CSV':None,
         'accepted_upgrades':0,'official_submissions':0,'goal_not_marked_complete':True}
     (HERE/'RUN_STATE.json').write_text(json.dumps(state,ensure_ascii=False,indent=2),encoding='utf-8')

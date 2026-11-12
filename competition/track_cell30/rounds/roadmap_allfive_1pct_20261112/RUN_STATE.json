@@ -565,15 +565,64 @@
         "1150": 16.92931196221701
       },
       "chosen_before1439": null
+    },
+    "42": {
+      "arms_minFIT_gain_pct": {
+        "auxiliary_then_target": 0.02762517915050333
+      },
+      "performance_qualified": false,
+      "three_reviews_complete": true,
+      "recipe_closed": true,
+      "late1439_built_or_scored": false,
+      "accepted": false,
+      "new_final_attention_LoRA_fits": 4,
+      "minimum_increment_pp": -0.023734211896853097,
+      "chosen_before1439": null
+    },
+    "43": {
+      "arms_minFIT_gain_pct": {
+        "learned_five_actions": 0.058813748669228616
+      },
+      "performance_qualified": false,
+      "three_reviews_complete": true,
+      "recipe_closed": true,
+      "late1439_built_or_scored": false,
+      "accepted": false,
+      "new_final_attention_LoRA_fits": 2,
+      "minimum_increment_pp": 0.007454357621872187,
+      "chosen_before1439": null,
+      "new_decision_head_parameters_each": 61520,
+      "new_head_and_LoRA_trainables_each": 1268432,
+      "actual_learned_points_scored": true,
+      "real_head_increment_pp": 0.007454357621872187,
+      "smoke_point_max_abs": 0.25
+    },
+    "44": {
+      "arms_minFIT_gain_pct": {
+        "spatial_grid_history": 0.0021279330937873375
+      },
+      "performance_qualified": false,
+      "three_reviews_complete": true,
+      "recipe_closed": true,
+      "late1439_built_or_scored": false,
+      "accepted": false,
+      "new_input": "measured weekday Grid273 spatial histories",
+      "new_inference_calls": 2,
+      "unscored_bitwise_repeat": 1,
+      "actual_group_size": 305,
+      "new_training": false,
+      "minimum_increment_pp": -0.0011177930999584085,
+      "chosen_before1439": null
     }
   },
   "retained_components": [
     "E08:MAE/RMSE/high mask partial, MAPE/M3 regress",
     "E10:ordinary MAPE partial, other risks mixed",
-    "E11:low priority ordinary MAPE partial, other risks regress"
+    "E11:low priority ordinary MAPE partial, other risks regress",
+    "43 learned5action: matched34 increment +.00745436pp; minFIT .05881375%, below both gates, no1439; component only"
   ],
   "no_changes_to_formal_base": true,
-  "next_work": "Finish41affected3reviewsandsync, preserveall41failed/partialfamilies and0accepted/0official. Goal remainsactiveandunmet. No furtherpubliccorpus/step/seed/state-decay tuning. OptionalqueryforadditionalhistoricalCell30weeks remainspending; noinputassumed. Newcontinuationmustpredeclarematerialnewmechanism, notclaimpublicorFITgainasofficial1%.",
+  "next_work": "Finalize44affected3reviews and sync through44. No currently qualified new direction or accepted CSV. Apply PLAN.batch_loop.stopping: do not spend more training/official quota on closed families without concrete new information. Optional extra-week Cell30 labels question remains unanswered. Need materially new input/mechanism and prospectively fixed validation before renewed work; do not treat more exposed-window searches as evidence of1%.",
   "data_boundary": "Only weekday train or verified weekday truth and frozen inherited legacy predictions; Sunday observations remain closed. Substantial ZIP raw train/test not extracted.",
   "known_limits": [
     "Repeatedly exposed three historical windows are diagnostics, not new blind data.",
@@ -608,21 +657,21 @@
     "RelativeV2_and_Second": "actual MAE/RMSE/M1 outside estimates",
     "affine_RMSE_reference": "other-risk hypotheses unfavorable, no CSV"
   },
-  "gpu_inference_completed": "11finalattention-LoRA fits through39(4in34,4in36,1public38,2sequential39),13smallheads,7PFNcontextualfits.5unscoredLoRAinterfacesmokesincludingoriginal34failedcheck.40and41useCPUonly; no active registeredGPU job after39complete.",
+  "gpu_inference_completed": "17finalattention-LoRA fits through43:34four,36four,38one,39two,42four,43two.13smallCiscoheads,7PFNfits.8unscored2stepLoRA training fits across7smokeattempts, including42compoundtwofits andoriginal34failedcheck.44twofrozen303seriespaths+onebitwiserepeat. All own GPU processes terminal; none running.",
   "current_gpu_job": {
-    "batch": 39,
+    "batch": 44,
     "registered": {
-      "pid": 30360,
-      "directory": "/root/aie1903/roadmap_cell30_batch39_20261112",
+      "pid": 30813,
+      "directory": "/root/aie1903/roadmap_cell30_batch44_20261112",
       "interpreter": "/root/aie1903/roadmap_cell30_batch34_20261112/env/bin/python",
       "script": "run_remote.py",
       "prelaunch_gpu": "2, 0"
     },
     "terminal": {
       "status": "complete",
-      "new_local300step_fits": 2,
-      "unscored2step_smoke": 1,
-      "public_training_repeated": false,
+      "new_training": false,
+      "new_input_inferences": 2,
+      "unscored_bitwise_repeat": 1,
       "official_submission": false
     }
   },
@@ -705,5 +754,15 @@
     "accepted_upgrades": 0,
     "official_submissions": 0,
     "goal_not_marked_complete": true
+  },
+  "execution_checkpoint": {
+    "goal_unmet": true,
+    "no_background_training_running": true,
+    "accepted_upgrade_count": 0,
+    "new_qualified_test_csv": null,
+    "why_no_official_submission": "No new candidate passed original three-window/source/legacy gates and three-role review; FIT-only small gains insufficient.",
+    "main_remaining_evidence_gap": "Only same-week exposed diagnostic windows; no additional same-schema labeled weeks found. Additional history would support new temporal validation, not guarantee improvement.",
+    "closed_family_policy": "Preserve all failures; no bank/loss/step/seed/group-size retry solely to reach a score.",
+    "goal_status_note": "Active and unmet, not marked complete, paused or blocked; no automatic background job implied."
   }
 }

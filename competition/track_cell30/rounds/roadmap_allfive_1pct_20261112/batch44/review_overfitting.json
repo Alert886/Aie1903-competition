@@ -1,0 +1,58 @@
+{
+  "role": "independent_overfitting_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "review_finalized": true,
+  "protocol_pass_scope": "仅认可本轮固定执行与正确拒绝，不表示性能提升、新盲测或无继承污染。",
+  "blockers": [
+    {
+      "kind": "performance",
+      "finding": "minFIT=.0021279330937873375% <.1%，比冻结33joint30低.0011177930999584085pp，未达+.01pp。chosen=None，无1439/CSV/官网资格。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "finding": "实测Grid273 weekday历史确为新输入，区别16/22的Grid预测及33的Cell217。303是30Cell+273Grid的混合target矩阵，加两clock为305变量；不是303Cell或新增日期。Grid prefix有限非负、273列各异，与旧217无精确相等列；不强制Grid/Cell总量守恒。"
+    },
+    {
+      "id": "F2",
+      "finding": "时间索引逐ns对齐，packet仅571/860行，max原始观察860/1149。Cell30及两clock Prepared与33逐位相同，未来303target covariates全NaN；Grid未来仅由模型预测。core字节同33、原General冻权重，实际单组305，未调43head或旧bank。"
+    },
+    {
+      "id": "F3",
+      "finding": "仅两新forward+一次861未评分bitwise重复、一个候选和一次06 FIT（19次SLSQP迭代）。原始21×289×303输出有限且身份吻合，只评分first30；repeat不是独立验证。solver成功、局部gain为正仍双门槛失败，controls不替补，按预案关闭。"
+    },
+    {
+      "id": "F4",
+      "finding": "累计44批频繁复用861/1150两FIT及已曝光1439开发late；新空间历史不增加独立评估日期，也不重置旧SourceS Sunday/选择继承。不能据协议通过宣称任何性能提升。按既定停止规则收尾，目标active/unmet，不标完成或自动后台继续。"
+    }
+  ],
+  "next_directions": [
+    {
+      "priority": "must",
+      "action": "关闭当前raw-Grid-joint recipe并停止本轮循环，不追加算法、实体/group/transform/seed/step/head/旧bank变体，不建1439/CSV或提交。等待已询问的同口径历史周答复；原失败和累计曝光限制保留。"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "PREDECLARED.json; prepare.py; input_receipt.json; inputs/*.npz",
+      "supports": "实测新源、混合维度、时间/值/前缀边界。"
+    },
+    {
+      "path": "frozen_core33.py; CORE_REUSE.json; trained/*_303_prepared.npz",
+      "supports": "同33核心、目标/clock匹配、未来target全NaN、实际305组。"
+    },
+    {
+      "path": "trained/*_303.npz; repeat/trained/861_303.npz",
+      "supports": "完整raw字段和未评分bitwise重复，Grid输出未评分。"
+    },
+    {
+      "path": "evaluate.py; selection.json; TERMINAL.json",
+      "supports": "唯一FIT失败、固定门槛及无1439/接受/官网。"
+    }
+  ],
+  "review_limits": [
+    "仅复用已完成检查；未训练/GPU/solver/FIT/下载或读其他review、Sunday/全周原始CSV/1439。只写本review；官方同CSV五项各降1%仍未达成。"
+  ]
+}
