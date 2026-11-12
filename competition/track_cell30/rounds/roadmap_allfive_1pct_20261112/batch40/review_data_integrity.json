@@ -1,0 +1,155 @@
+{
+  "role": "data_integrity",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "review_finalized": true,
+  "blockers": [],
+  "scope": "仅审40新增预登记/执行条件、39与34未clip五动作差分、再cap及保存权重实际评分。39训练/来源/边界证据直接复用本次独立核验，不重复父源或公开数据审计。",
+  "findings": [
+    {
+      "id": "D40-01",
+      "severity": "info",
+      "conclusion": "登记的条件分支与当前来源身份相符，39失败未被改写。",
+      "detail": "PREREGISTRATION保存2026-11-12T00:37:00.629529+00:00、当时39selection不存在/新raw未下载或评分的记录；plan SHA与当前PREDECLARED吻合。evaluate明确要求这些登记状态以及39实际失败chosenNone、未1439；当前39确实失败。当前两源21Q SHA逐字节验证，39与34输入SHA相同、同core/300步/seed、prepared和300draws实际完全匹配（复用本次39最小核验）。没有新训练、public数据获取或旧39/34权重重拟合。",
+      "evidence": [
+        "PREDECLARED.json",
+        "PREREGISTRATION.json",
+        "evaluate.py",
+        "selection.json",
+        "../batch39/selection.json"
+      ],
+      "limitation": "预登记先后依据保存的当时状态记录及plan身份，不能从当前文件内容独立证明所有人此前从未查看原始输出；没有把该记录当作新增盲验证。"
+    },
+    {
+      "id": "D40-02",
+      "severity": "info",
+      "conclusion": "40确为未裁剪五动作先求差，再施加parent cap；保存raw和clipped矩阵正确。",
+      "detail": "分别从39和34target30原21Q按同23五动作解码为FP64 A39/A34，独立计算D=A39-A34，之后clip(D,±0.15S)。两个origin的raw_difference与paired头均和保存fit_heads逐位相等，来源SHA及各头clip计数一致。861各头裁剪计数[86,395,280,749,1461]；1150为[0,84,129,504,1167]。若先各自相对S裁剪再相减，则原差分会有16931/15199个分量不同，已排除此顺序误用。没有把旧34已裁delta或39绝对delta直接替代未clip动作。",
+      "evidence": [
+        "evaluate.py:action",
+        "evaluate.py:main",
+        "fit_heads.npz",
+        "selection.json:source_sha256",
+        "../batch39/trained/*.npz",
+        "../batch34/repair01/trained/*_target30.npz"
+      ]
+    },
+    {
+      "id": "D40-03",
+      "severity": "info",
+      "conclusion": "实际五风险和极小收益记录准确，未达标拒绝正确。",
+      "detail": "保存signed/split系数关系正确、split sum=0.018581750465397097且各权重在[0,.5]，signed L1=0.01856683380567004；结合component cap，实际source比值范围861约[.997444901,1.002528283]、1150约[.998472089,1.001729560]。独立按weekday真值评分，原记录误差<=3.34e-14pp，minFIT=0.000005046523787743951%，相对最佳冻结控制增量=-0.051354344523568685pp；明确不是0.005%或0.5%。不满足>=0.1%及增量>=0.01pp，chosenNone/eligiblefalse，无1439/CSV/官网；原38与39失败仍保留。",
+      "evidence": [
+        "selection.json",
+        "fit_heads.npz",
+        "evaluate.py"
+      ],
+      "limitation": "极小正FIT收益来自同两个已暴露窗口，不是新数据证据，且未达到完整性能/官网要求。"
+    }
+  ],
+  "next_directions": [
+    "保持40关闭、0晋级；不追加差分缩放/混合/旧bank方向或1439/CSV。"
+  ],
+  "evidence": {
+    "method": "仅用现有新旧raw21Q进行CPU独立解码/差分/cap/评分，未训练、求解、GPU推理、新数据获取或public raw解析；未读taskSunday/其他审查报告。",
+    "independently_recomputed": {
+      "preregistration": {
+        "plan_sha256": "0e9d650613ac51b6392b13723f8f2fab06e55ec50e596f942bf67b7015879764",
+        "recorded_at_utc": "2026-11-12T00:37:00.629529+00:00",
+        "39FIT_selection_absent": true,
+        "39_new_raw_outputs_not_downloaded_or_scored": true,
+        "39own_plan_unchanged": true
+      },
+      "origins": {
+        "861": {
+          "source_sha256": {
+            "new_output_sha256": "de4f8e8bd5dc96e6e0d06bf7dccdc0bfd5f4f30358eb9c8e88fd93585e2cb235",
+            "matched_old_output_sha256": "a3a7f538605779c8c632720b3d01c29148f1e030379b3ee972b81f08e17f16a7",
+            "points_component_clipped": [
+              86,
+              395,
+              280,
+              749,
+              1461
+            ]
+          },
+          "raw_action_difference_dtype": "float64",
+          "raw_difference_max_reconstruction_error": 0,
+          "cap_after_raw_difference_exact": true,
+          "head_max_reconstruction_error": 0,
+          "incorrect_preclipped_difference_changed_components": 16931,
+          "actual_metrics": [
+            406057.5997838442,
+            777258.1004381059,
+            32.998643287095234,
+            30.10854040341002,
+            26.30275141017427
+          ],
+          "actual_gain_pct": [
+            0.0003838973934966461,
+            5.046523787743951e-06,
+            0.0006288662005804468,
+            0.0014339705490362675,
+            5.046524065299707e-06
+          ],
+          "record_gain_max_error_pp": 3.3306690738754696e-14,
+          "actual_source_ratio_min_max": [
+            0.9974449009956741,
+            1.0025282825974653
+          ],
+          "signed_beta_L1": 0.01856683380567004,
+          "split_sum": 0.018581750465397097
+        },
+        "1150": {
+          "source_sha256": {
+            "new_output_sha256": "17eaa935fdadbd5a41bcd0d2ffa37b218939541cbced6f567facd77cade4b4ad",
+            "matched_old_output_sha256": "601bb49454583c7d01dae592b156544eb511725b0ed66c74794cd9ed3e6ff942",
+            "points_component_clipped": [
+              0,
+              84,
+              129,
+              504,
+              1167
+            ]
+          },
+          "raw_action_difference_dtype": "float64",
+          "raw_difference_max_reconstruction_error": 0,
+          "cap_after_raw_difference_exact": true,
+          "head_max_reconstruction_error": 0,
+          "incorrect_preclipped_difference_changed_components": 15199,
+          "actual_metrics": [
+            408961.42794616916,
+            788501.0748506056,
+            32.57336318359011,
+            29.501625352583545,
+            25.50108591615915
+          ],
+          "actual_gain_pct": [
+            5.046524087504167e-06,
+            2.4023055722466324e-05,
+            5.0465240986063975e-06,
+            5.046524043095246e-06,
+            0.0004291065841655062
+          ],
+          "record_gain_max_error_pp": 3.3306690738754696e-14,
+          "actual_source_ratio_min_max": [
+            0.9984720889881298,
+            1.0017295599721265
+          ],
+          "signed_beta_L1": 0.01856683380567004,
+          "split_sum": 0.018581750465397097
+        }
+      },
+      "selection": {
+        "recorded_minFIT_pct": 5.046523787743951e-06,
+        "actual_minFIT_pct": 5.046523787743951e-06,
+        "increment_pp": -0.051354344523568685,
+        "eligible": false,
+        "chosen": null,
+        "no1439": true,
+        "noCSV": true
+      }
+    },
+    "reused": "同次39核实的matched34输入/normalizers/300draws与adapter边界；旧21Q物理五动作和真实阈值300000/1000000、weekday源评分证据；38public质量限定保持原样。"
+  }
+}

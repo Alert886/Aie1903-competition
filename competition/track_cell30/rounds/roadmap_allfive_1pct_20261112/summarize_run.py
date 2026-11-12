@@ -44,7 +44,7 @@ def main():
         j=read(scs);g=[min(v['gain_pct'][i] for k,v in j['fit'].items() if k.endswith('_source')) for i in range(5)]
         add(12,'joint19 SCS replication','sameproblem, minimum per metric over twoFIT','Substantial; R65/R81 constrained',g,
             'requires_postfreeze' if j['eligible_before1439'] else 'numerical_or_performance_rejection','not a new algorithm or accepted upgrade')
-    for batch in (13,14,15,16,18,22,23,26,28,29,31,33,34,35,36,37,38,39):
+    for batch in (13,14,15,16,18,22,23,26,28,29,31,33,34,35,36,37,38,39,40,41):
         path=HERE/f'batch{batch:02}/selection.json'
         if path.exists():
             selection=read(path)
@@ -129,7 +129,7 @@ def main():
     state['completed_batches']['12']={'experiments':['S5 joint19 conditional physical-bound fit'],'Clarabel_strict_status':'optimal_inaccurate',
         'Clarabel_minFIT_pct':read(HERE/'batch12/selection.json')['minimum_source_FIT_gain_pct'],'reviews_status':'running',
         'SCS_replication_status':read(scs)['status'] if scs.exists() else 'running','accepted':False,'late1439_built_or_scored':False}
-    for batch in (13,14,15,16,18,22,23,26,28,29,31,33,34,35,36,37,38,39):
+    for batch in (13,14,15,16,18,22,23,26,28,29,31,33,34,35,36,37,38,39,40,41):
         folder=HERE/f'batch{batch:02}'
         if (folder/'selection.json').exists():
             j=read(folder/'selection.json')
@@ -357,6 +357,22 @@ def main():
             'minimum_increment_pp':j['minimum_increment_pp'],'chosen_before1439':j['chosen_before1439'],
             'public_training_repeated':False,'recipe_closed':not j['eligible_before1439']})
         state['next_work']='Freeze qualified39choice before1439/fullgates/3reviews; noofficial1%claim.' if j['eligible_before1439'] else '39sequentialdomainrecipe failedFIT; closewithout newpublic/localsteps/loss/seed/corpus tuning. Finish3reviewsandsync. Goalactiveandunmet.'
+    if (HERE/'batch40/selection.json').exists():
+        j=read(HERE/'batch40/selection.json');state['completed_batches']['40'].update({'preregistered_before39FIT':True,
+            'new_training':False,'minimum_increment_pp':j['minimum_increment_pp'],
+            '39failure_preserved':True,'chosen_before1439':j['chosen_before1439'],'recipe_closed':not j['eligible_before1439']})
+    if (HERE/'batch41/selection.json').exists():
+        import math
+        j=read(HERE/'batch41/selection.json');state['completed_batches']['41'].update({'new_prefix_state_likelihood_fits':2,
+            'optimized_dynamic_parameters_each':2,'additional_plugin_moment_estimates_each':61,
+            'dynamic_increment_pp':j['dynamic_increment_over_static_and_old_scalar_pp'],
+            'state_transient_half_life_minutes':{o:5*math.log(.5)/math.log(m['phi']) for o,m in j['models'].items()},
+            'chosen_before1439':j['chosen_before1439'],'recipe_closed':not j['eligible_before1439']})
+        state['gpu_inference_completed']='11finalattention-LoRA fits through39(4in34,4in36,1public38,2sequential39),13smallheads,7PFNcontextualfits.5unscoredLoRAinterfacesmokesincludingoriginal34failedcheck.40and41useCPUonly; no active registeredGPU job after39complete.'
+        state['next_work']='Finish41affected3reviewsandsync, preserveall41failed/partialfamilies and0accepted/0official. Goal remainsactiveandunmet. No furtherpubliccorpus/step/seed/state-decay tuning. OptionalqueryforadditionalhistoricalCell30weeks remainspending; noinputassumed. Newcontinuationmustpredeclarematerialnewmechanism, notclaimpublicorFITgainasofficial1%.'
+    state['pending_current_reviews']=[{'batch':b,'present':len(list((HERE/f'batch{b:02}').glob('review_*.json')))} for b in range(35,42) if len(list((HERE/f'batch{b:02}').glob('review_*.json')))!=3]
+    state['goal_completion_evidence']={'sameCSVofficialfive1pct':False,'new_qualified_test_CSV':None,
+        'accepted_upgrades':0,'official_submissions':0,'goal_not_marked_complete':True}
     (HERE/'RUN_STATE.json').write_text(json.dumps(state,ensure_ascii=False,indent=2),encoding='utf-8')
     print(json.dumps({'experiment_rows':len(rows),'distinct_reference_scopes_explicit':True,'accepted_upgrades':0,'official_submissions':0,'SCS_completed':scs.exists()}))
 

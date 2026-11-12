@@ -502,7 +502,7 @@
         "public_domain": 0.005146204411432542
       },
       "performance_qualified": false,
-      "three_reviews_complete": false,
+      "three_reviews_complete": true,
       "recipe_closed": true,
       "late1439_built_or_scored": false,
       "accepted": false,
@@ -516,6 +516,55 @@
       "frozen_scored_targets_disjoint": true,
       "privateFIT_evaluated": true,
       "chosen_before1439": null
+    },
+    "39": {
+      "arms_minFIT_gain_pct": {
+        "sequential_domain": 0.0423007941563025
+      },
+      "performance_qualified": false,
+      "three_reviews_complete": true,
+      "recipe_closed": true,
+      "late1439_built_or_scored": false,
+      "accepted": false,
+      "new_local300step_fits": 2,
+      "minimum_increment_pp": -0.009058596891053927,
+      "chosen_before1439": null,
+      "public_training_repeated": false
+    },
+    "40": {
+      "arms_minFIT_gain_pct": {
+        "paired_public_transfer": 5.046523787743951e-06
+      },
+      "performance_qualified": false,
+      "three_reviews_complete": true,
+      "recipe_closed": true,
+      "late1439_built_or_scored": false,
+      "accepted": false,
+      "preregistered_before39FIT": true,
+      "new_training": false,
+      "minimum_increment_pp": -0.051354344523568685,
+      "39failure_preserved": true,
+      "chosen_before1439": null
+    },
+    "41": {
+      "arms_minFIT_gain_pct": {
+        "static": 0.00037380955828503204,
+        "dynamic": 0.0026552243280630883
+      },
+      "performance_qualified": false,
+      "three_reviews_complete": true,
+      "recipe_closed": true,
+      "late1439_built_or_scored": false,
+      "accepted": false,
+      "new_prefix_state_likelihood_fits": 2,
+      "optimized_dynamic_parameters_each": 2,
+      "additional_plugin_moment_estimates_each": 61,
+      "dynamic_increment_pp": -0.04966393257318513,
+      "state_transient_half_life_minutes": {
+        "861": 18.98079681160955,
+        "1150": 16.92931196221701
+      },
+      "chosen_before1439": null
     }
   },
   "retained_components": [
@@ -524,7 +573,7 @@
     "E11:low priority ordinary MAPE partial, other risks regress"
   ],
   "no_changes_to_formal_base": true,
-  "next_work": "38public-only family closed: publicMAE/RMSE gains are component evidence, privateFITfailed. Complete3reviews; prepare39newsequentialinitialization+unchanged34localtraining,not38data/step/lossretry.0accepted/0official.",
+  "next_work": "Finish41affected3reviewsandsync, preserveall41failed/partialfamilies and0accepted/0official. Goal remainsactiveandunmet. No furtherpubliccorpus/step/seed/state-decay tuning. OptionalqueryforadditionalhistoricalCell30weeks remainspending; noinputassumed. Newcontinuationmustpredeclarematerialnewmechanism, notclaimpublicorFITgainasofficial1%.",
   "data_boundary": "Only weekday train or verified weekday truth and frozen inherited legacy predictions; Sunday observations remain closed. Substantial ZIP raw train/test not extracted.",
   "known_limits": [
     "Repeatedly exposed three historical windows are diagnostics, not new blind data.",
@@ -559,23 +608,21 @@
     "RelativeV2_and_Second": "actual MAE/RMSE/M1 outside estimates",
     "affine_RMSE_reference": "other-risk hypotheses unfavorable, no CSV"
   },
-  "gpu_inference_completed": "9finalattention-LoRA fits through38(4in34,4in36,1publicdomain38),13smallheads,7PFNcontextualfits.4unscoredLoRAsmokesincludingoriginal34failedinterface. Allfailures/limitsretained.",
+  "gpu_inference_completed": "11finalattention-LoRA fits through39(4in34,4in36,1public38,2sequential39),13smallheads,7PFNcontextualfits.5unscoredLoRAinterfacesmokesincludingoriginal34failedcheck.40and41useCPUonly; no active registeredGPU job after39complete.",
   "current_gpu_job": {
-    "batch": 38,
+    "batch": 39,
     "registered": {
-      "pid": 30231,
-      "directory": "/root/aie1903/roadmap_cell30_batch38_20261112",
+      "pid": 30360,
+      "directory": "/root/aie1903/roadmap_cell30_batch39_20261112",
       "interpreter": "/root/aie1903/roadmap_cell30_batch34_20261112/env/bin/python",
       "script": "run_remote.py",
       "prelaunch_gpu": "2, 0"
     },
     "terminal": {
       "status": "complete",
-      "public_gate_pass": true,
-      "public_domain300step_fits": 1,
+      "new_local300step_fits": 2,
       "unscored2step_smoke": 1,
-      "privateFIT_forecasts_built": true,
-      "privateFIT_scored": false,
+      "public_training_repeated": false,
       "official_submission": false
     }
   },
@@ -650,5 +697,13 @@
       "new_packages_installed": [],
       "existing_runtime_unchanged": true
     }
+  },
+  "pending_current_reviews": [],
+  "goal_completion_evidence": {
+    "sameCSVofficialfive1pct": false,
+    "new_qualified_test_CSV": null,
+    "accepted_upgrades": 0,
+    "official_submissions": 0,
+    "goal_not_marked_complete": true
   }
 }
