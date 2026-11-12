@@ -44,7 +44,7 @@ def main():
         j=read(scs);g=[min(v['gain_pct'][i] for k,v in j['fit'].items() if k.endswith('_source')) for i in range(5)]
         add(12,'joint19 SCS replication','sameproblem, minimum per metric over twoFIT','Substantial; R65/R81 constrained',g,
             'requires_postfreeze' if j['eligible_before1439'] else 'numerical_or_performance_rejection','not a new algorithm or accepted upgrade')
-    for batch in (13,14,15,16,18,22,23,26,28,29,31,33,34,35,36,37,38,39,40,41,42,43,44):
+    for batch in (13,14,15,16,18,22,23,26,28,29,31,33,34,35,36,37,38,39,40,41,42,43,44,45,46):
         path=HERE/f'batch{batch:02}/selection.json'
         if path.exists():
             selection=read(path)
@@ -115,6 +115,12 @@ def main():
         add(38,'external public-domain component','six public scoreblocks; MAE/RMSE differentactions','publicAbilene frozenChronos,NOTCell30',
             [*j['public_pooled_gain_pct_mae_rmse'],None,None,None],'external_component_only',
             'public gains not official/local gains; raw3week holdout overlaps knowntrain day, sixfixedscoretargetsdisjoint')
+    if (HERE/'batch46/selection.json').exists():
+        j=read(HERE/'batch46/selection.json')
+        if not j['performance_evaluated']:
+            add(46,'persistent cross-Cell error factors','causal prefix activation only; no outer risk scoring',
+                'fixed preregistered variance/persistence prerequisites',[None]*5,'mechanism_rejection_before_scoring',
+                'Both prefix top3variance<.30 and leading-factorphi<.95; no new forecast or06FIT')
     rows.sort(key=lambda row:int(row['batch']))
     path=HERE/'EXPERIMENTS.csv'
     with path.open('w',encoding='utf-8-sig',newline='') as f:
@@ -129,7 +135,7 @@ def main():
     state['completed_batches']['12']={'experiments':['S5 joint19 conditional physical-bound fit'],'Clarabel_strict_status':'optimal_inaccurate',
         'Clarabel_minFIT_pct':read(HERE/'batch12/selection.json')['minimum_source_FIT_gain_pct'],'reviews_status':'running',
         'SCS_replication_status':read(scs)['status'] if scs.exists() else 'running','accepted':False,'late1439_built_or_scored':False}
-    for batch in (13,14,15,16,18,22,23,26,28,29,31,33,34,35,36,37,38,39,40,41,42,43,44):
+    for batch in (13,14,15,16,18,22,23,26,28,29,31,33,34,35,36,37,38,39,40,41,42,43,44,45,46):
         folder=HERE/f'batch{batch:02}'
         if (folder/'selection.json').exists():
             j=read(folder/'selection.json')
@@ -397,7 +403,35 @@ def main():
             'main_remaining_evidence_gap':'Only same-week exposed diagnostic windows; no additional same-schema labeled weeks found. Additional history would support new temporal validation, not guarantee improvement.',
             'closed_family_policy':'Preserve all failures; no bank/loss/step/seed/group-size retry solely to reach a score.',
             'goal_status_note':'Active and unmet, not marked complete, paused or blocked; no automatic background job implied.'}
-    state['pending_current_reviews']=[{'batch':b,'present':len(list((HERE/f'batch{b:02}').glob('review_*.json')))} for b in range(35,45) if len(list((HERE/f'batch{b:02}').glob('review_*.json')))!=3]
+    if (HERE/'batch45/selection.json').exists():
+        j=read(HERE/'batch45/selection.json');state['completed_batches']['45'].update({
+            'minimum_increment_pp':j['minimum_increment_over_control_and13_pp'],'chosen_before1439':j['chosen_before1439'],
+            'new_information_representation':'exact positive OOF forecast-ratio empirical law; paired historical-mask/query-mask decisions',
+            'two_new06FIT_solves':True,'new_neural_training':False})
+    if (HERE/'batch46/selection.json').exists():
+        j=read(HERE/'batch46/selection.json');state['completed_batches']['46'].update({
+            'activation_passed':j['activation_passed'],'performance_evaluated':j['performance_evaluated'],
+            'leading3_variance_fraction':{o:m['leading3_variance_fraction'] for o,m in j['models'].items()},
+            'leading_PC1_phi_raw':{o:m['factor_phi_raw'][0] for o,m in j['models'].items()},
+            'new_outer_risk_fit':j['performance_evaluated'],'chosen_before1439':j['chosen_before1439']})
+        state['execution_checkpoint'].update({'latest_completed_batch':46,
+            'additional_history_not_mathematically_necessary':'Extra labeled weeks improve validation evidence, but are not a proven prerequisite for any possible improvement.45/46continued distinct, preregistered mechanisms without new data.',
+            'physical_read_vs_causality':'45/46shared weekday860rows physically include861outertruth. Origin861teacher/diagnostic effective dependencies only336..860; no newSunday.46declared no currenttruthaccess was overbroad if interpreted as physicalread; seeCLARIFICATIONS, no retrospectively purified run.'})
+        state['next_work']='Finish affected45/46three-role reviews andsync. Empirical query-mask45failed FIT/controlgate; coupled-factor46failed preregistered persistence/variance prerequisites before any newforecast or outer score. Both closed without threshold/kernel/K/representation retries. Goal active andunmet,0accepted/0official, noGPUjob. Extra-week question optional/unanswered; any continuation needs a materially distinct predictive mechanism or input, not a claim that more data is mathematically the only possible route.'
+    for batch in (45,46):
+        if str(batch) in state['completed_batches']:
+            reviews=list((HERE/f'batch{batch}').glob('review_*.json'))
+            verdicts={p.stem:read(p).get('protocol_pass',False) for p in reviews}
+            state['completed_batches'][str(batch)].update({'review_protocol_pass_by_role':verdicts,
+                'all_three_protocol_pass':len(reviews)==3 and all(verdicts.values())})
+    if (HERE/'batch46/review_leakage.json').exists():
+        state['completed_batches']['46']['physical_read_promise_deviation_preserved']=True
+        state['completed_batches']['46']['effective_prefix_dependency_pass']=True
+        state['completed_batches']['46']['not_reclassified_as_protocol_pass']=True
+    state['pending_current_reviews']=[{'batch':b,'present':len(list((HERE/f'batch{b:02}').glob('review_*.json')))} for b in range(35,47) if len(list((HERE/f'batch{b:02}').glob('review_*.json')))!=3]
+    if (HERE/'batch46/selection.json').exists() and not state['pending_current_reviews']:
+        state['next_work']='45/46three-role reviewscomplete; bothclosed, no qualifiedCSV or official submission.46literal physicalread protocol deviation remains unpassed, effectivepastdependency verified. Before further optimization, distinguish untested forecast-error conditional variance from oldvolatility_subsets rawtraffic-shrinkage and41conditionalmean/state models; no ARCH/GARCH equivalent found in scopedCell30script/review search. Any new recipe requires preregistered mechanism evidence and physical per-origin prefix loading, not a scalar/persistence/K/kernel/oldbank retry. Extra-week input remains optional and unanswered. Goalactiveandunmet.'
+        state['execution_checkpoint']['unexecuted_next_hypothesis']='Forecast-error conditional variance, distinct from rawtraffic volatility shrinkage; no new variance model or fit yet. Mechanism evidence/precise preregistration needed before any outer risk search.'
     state['goal_completion_evidence']={'sameCSVofficialfive1pct':False,'new_qualified_test_CSV':None,
         'accepted_upgrades':0,'official_submissions':0,'goal_not_marked_complete':True}
     (HERE/'RUN_STATE.json').write_text(json.dumps(state,ensure_ascii=False,indent=2),encoding='utf-8')

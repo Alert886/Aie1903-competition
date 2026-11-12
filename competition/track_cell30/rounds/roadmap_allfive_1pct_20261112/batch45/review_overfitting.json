@@ -1,0 +1,66 @@
+{
+  "role": "independent_overfitting_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "review_finalized": true,
+  "verdict_scope": "仅45新等质量Y/P经验支持及尾mask配对；旧来源/06 solver证据复用，不重优化。",
+  "blockers": [
+    {
+      "kind": "performance",
+      "finding": "main minFIT=.0003213176839933496% <.1%，比max(control .02452169817750427%,13direct .05231915690124822%)低.05199783921725487pp，未达+.01pp；control不fallback，无1439/CSV/官网。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "finding": "是新直接经验law，不是41 Gaussian AR/旧变换重试或旧round27 CDF专家路由。每Cell对525/814个past Y/P等质量，直接算MAE median、RMSE mean及inverse-ratio median。13固定scale的MAE最优解按P加权、MSE按P²加权，故整体方法不同；ordinary MAPE及部分旧cohort权重可相同，不应夸称所有动作全新。"
+    },
+    {
+      "id": "F2",
+      "finding": "配对只改两尾mask：control按past Y≥T，main按R≥T/queryP；前三action实际bitwise同。query P是已知预测，不使用query真实Y。min20沿用13支持数门槛，但本轮不足20回退MAE median，不等于13原不足支持时identity/skip的完整行为。"
+    },
+    {
+      "id": "F3",
+      "finding": "独立CPU从保存NPZ重放，两origin全部actions、mask counts、15%cap delta均bitwise一致。main尾动作改变16992/16803项，support范围0..525/814，1800/1520项不足20且精确回退MAE；control最少89/167，无回退。合成风险枚举/constant-P检查只证数值规则，不证明真实预测校准。"
+    },
+    {
+      "id": "F4",
+      "finding": "经验支持本身是数据自适应的有限样本模型，不因无NN/带宽优化就只有少量自由度。比值最高约66.4，equal-mass mean受大ratio影响，尾支持可能稀疏，fallback与阈值可不连续。假设同Cell R-law跨flow/time/forecast发行保持适用未经证明；empirical CDF无coverage/conformal保证，预测支持mask不是实际future mask。"
+    },
+    {
+      "id": "F5",
+      "finding": "一个固定配对机制、两次06 signed5 FIT（28/69迭代），均success；没有重挑support数量、weighting、fallback或representation。两臂依赖同两已曝光FIT及历史已曝光late，525/814时间和30Cell相关，不是新独立日期；SourceS旧Sunday/选择继承保留。main虽小正值仍失败，control及13不是替补。"
+    },
+    {
+      "id": "F6",
+      "finding": "额外历史周尚未答复不阻塞本轮新机制。更多同口径日期有助检验泛化/假设，却不是任何可能模型改进的数学必要条件；现有结果不能证明未来优化不可能。本轮已按原门槛关线，不能用此请求是否获答来代替模型结论。"
+    }
+  ],
+  "next_directions": [
+    {
+      "priority": "must",
+      "action": "关闭45固定ratio-law/mask配对，不追加权重、recency/bin/kernel/ratio prior、fallback或旧bank扫描，不建1439/CSV/提交；保留小正值为研究记录，不称升级。额外周仅为可选新增证据，不设数学必需前提。"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "PREDECLARED.json; run.py",
+      "supports": "新law/13差异、两mask、固定min20/门槛与停止。"
+    },
+    {
+      "path": "fit_heads.npz; causal_history.json",
+      "supports": "独立只读重放Y/P、严格past时间、全部action/count/cap及fallback。"
+    },
+    {
+      "path": "preflight.json",
+      "supports": "固定合成检查通过，非训练/性能证据。"
+    },
+    {
+      "path": "selection.json",
+      "supports": "两FIT数值成功但双门槛失败、None/不接受/未late/未官网。"
+    }
+  ],
+  "review_limits": [
+    "未训练/求解/搜索新系数，未看Sunday或其他审查；只读新NPZ及必要缓存预测复算，写本review。协议通过不表示校准或泛化，官方同CSV五项各降1%仍未达成。"
+  ]
+}

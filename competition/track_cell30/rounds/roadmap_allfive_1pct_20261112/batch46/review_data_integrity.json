@@ -1,0 +1,173 @@
+{
+  "role": "data_integrity",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "review_finalized": true,
+  "performance_evaluated": false,
+  "blockers": [],
+  "scope": "46仅执行past-history PCA/lag1机制激活诊断；本审只核新增标准化、特征值/载荷/因子/AR系数与停止条件，复用41历史边界和moments证据，不评价未执行的conditional forecast或外层性能。",
+  "findings": [
+    {
+      "id": "D46-01",
+      "severity": "info",
+      "conclusion": "输入历史与41逐位相同，标准化归一化和矩阵轴正确。",
+      "detail": "history_diagnostic的z/age/time/issued全部逐位等于41已审字段；525/814个唯一目标时间恰336..860/1149，source均<=target<origin。两model的mu/sigma/beta与41逐位相同。u=(z-mu-beta*age/288)/sigma为[N,30]无量纲标准化误差，均值约0，C=u.T@u/N为[30,30]，使用population分母525/814而非时间/Cell轴混淆。独立diag(C)对1最大差2.67e-15、trace约30，C有限且正定，最小特征值约.35091448/.49342107。",
+      "evidence": [
+        "PREDECLARED.json",
+        "run.py:model",
+        "history_diagnostic.npz",
+        "models.json",
+        "../batch41/fit_heads.npz",
+        "../batch41/models.json"
+      ],
+      "limitation": "prefix plug-in moments与旧source继承暴露保持原样，不是新增独立或校准历史；本审未再读取原始weekday/Sunday数据。"
+    },
+    {
+      "id": "D46-02",
+      "severity": "info",
+      "conclusion": "降序K3方差解释率、因子归一化及raw lag1 OLS系数准确。",
+      "detail": "独立eigvalsh降序核对30个eigenvalues，最大误差2.23e-15；保存V为30×3，V.T V近I且C V≈V diag(lambda)，残差均约1e-15。F=u@V为525/814×3，其population covariance等top3 lambda，last_factor/idiosyncraticvariance重建正确。phi_raw=sum(F[1:]*F[:-1],axis=0)/sum(F[:-1]^2,axis=0)逐位复现，没有错用inverse denominator、时间序列方向或最高非PC1因子；activation使用raw PC1系数，clip不改变本次值。861 top3 fraction=.2577257246268102，PC1 phi=.8890554282952104；1150 fraction=.21566108323098487，PC1 phi=.8672037545020341，与保存模型一致。",
+      "evidence": [
+        "run.py:phi",
+        "run.py:model",
+        "models.json",
+        "history_diagnostic.npz"
+      ],
+      "limitation": "PCA因子/载荷是同prefix数据自适应统计，不是额外标签或日期；正交不等于真实独立，OLS持久性不是条件高斯分布已校准的证据。"
+    },
+    {
+      "id": "D46-03",
+      "severity": "info",
+      "conclusion": "两个prefix均未过两个激活门槛，实际在forecast/FIT前正确停止。",
+      "detail": "预登记每prefix必须fraction>=.30且raw PC1phi>=.95，并且两个prefix都通过。两prefix这两项均false，activation_pass/activation_passed=false。当前selection arms={}、performance_evaluated=false、chosenNone、eligiblefalse；目录无fit_heads、FREEZE、predictions、1439或CSV。源码失败return位于conditional distribution/decode/06fit及其1149行risk-label读取之前；本轮只有历史诊断，无新的conditional forecasts、外层risk selection/模型训练/GPU或官网。",
+      "evidence": [
+        "run.py:main",
+        "selection.json",
+        "models.json",
+        "当前实际目录产物"
+      ],
+      "limitation": "这是预先固定机制条件失败，没有任何本批新模型性能分数；不得写成minFIT=0、全局数学不可改进证明或已评估conditional模型失败。未执行分支的phi0/预测方差/五头性能也没有冒称已经通过。"
+    }
+  ],
+  "next_directions": [
+    "保持46诊断分支关闭、0晋级；不更换K/旋转/阈值/AR参数化后重试，不构建conditional预测、FIT、1439或CSV。"
+  ],
+  "evidence": {
+    "method": "只读本地新源码/JSON/NPZ和41既有冻结数组，CPU复算C/eigen残差/F/phi/解释率及激活布尔。未运行原main、conditional distribution、旧MLE、06solver、训练/GPU、新下载、risk labels、taskSunday或其他审查报告。",
+    "independently_recomputed": {
+      "origins": {
+        "861": {
+          "history_shape": [
+            525,
+            30
+          ],
+          "history_all_fields_bitwise41": true,
+          "history_target_first_last": [
+            336,
+            860
+          ],
+          "source_origins": [
+            336,
+            625
+          ],
+          "mu_sigma_beta_bitwise41": true,
+          "u_mean_max_abs": 6.898185726337639e-16,
+          "covariance_shape": [
+            30,
+            30
+          ],
+          "covariance_denominator": 525,
+          "diagonal_error_max_abs": 1.9984014443252818e-15,
+          "trace_C": 30.000000000000004,
+          "min_eigenvalue": 0.35091447814000837,
+          "descending_eigenvalues_max_saved_error": 2.220446049250313e-15,
+          "orthonormality_max_error": 1.033706100975375e-15,
+          "eigenvector_residual_max_abs": 1.4432899320127035e-15,
+          "factor_shape": [
+            525,
+            3
+          ],
+          "factor_population_cov_error": 2.3913146595164324e-15,
+          "factor_phi_raw": [
+            0.8890554282952104,
+            0.8995886848556527,
+            0.8403365081208322
+          ],
+          "factor_phi_saved_max_error": 0,
+          "leading3_fraction": 0.25772572462681015,
+          "leading3_fraction_recorded": 0.2577257246268102,
+          "fraction_gate_pass": false,
+          "PC1_raw_phi_gate_pass": false,
+          "activation_pass": false,
+          "idiosyncratic_variance_min_max": [
+            0.4533961460844117,
+            0.9405115482126286
+          ]
+        },
+        "1150": {
+          "history_shape": [
+            814,
+            30
+          ],
+          "history_all_fields_bitwise41": true,
+          "history_target_first_last": [
+            336,
+            1149
+          ],
+          "source_origins": [
+            336,
+            625,
+            861
+          ],
+          "mu_sigma_beta_bitwise41": true,
+          "u_mean_max_abs": 5.53202037823051e-16,
+          "covariance_shape": [
+            30,
+            30
+          ],
+          "covariance_denominator": 814,
+          "diagonal_error_max_abs": 2.6645352591003757e-15,
+          "trace_C": 29.999999999999996,
+          "min_eigenvalue": 0.4934210737925179,
+          "descending_eigenvalues_max_saved_error": 1.3322676295501878e-15,
+          "orthonormality_max_error": 1.9984014443252818e-15,
+          "eigenvector_residual_max_abs": 8.916478666520788e-16,
+          "factor_shape": [
+            814,
+            3
+          ],
+          "factor_population_cov_error": 3.9968028886505635e-15,
+          "factor_phi_raw": [
+            0.8672037545020341,
+            0.8580958937000384,
+            0.8025769498720744
+          ],
+          "factor_phi_saved_max_error": 0,
+          "leading3_fraction": 0.21566108323098485,
+          "leading3_fraction_recorded": 0.21566108323098487,
+          "fraction_gate_pass": false,
+          "PC1_raw_phi_gate_pass": false,
+          "activation_pass": false,
+          "idiosyncratic_variance_min_max": [
+            0.5511460995764245,
+            0.9685983984672822
+          ]
+        }
+      },
+      "selection": {
+        "activation_passed": false,
+        "performance_evaluated": false,
+        "arms": {},
+        "chosen": null,
+        "eligible": false,
+        "no_fit_heads": true,
+        "noFREEZE": true,
+        "no_predictions": true,
+        "no1439": true,
+        "noCSV": true,
+        "conditional_forecast_and_outer_risk_branch_not_executed": true
+      }
+    },
+    "distinction": "protocol_pass=true表示实际限定诊断/停止程序准确；performance_qualified=false与performance_evaluated=false表示没有候选通过或被评分，非0收益测量。"
+  }
+}
