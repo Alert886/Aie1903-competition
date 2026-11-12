@@ -1,0 +1,191 @@
+{
+  "role": "independent_development_leakage_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    "trained control minFIT=0.011049231889970201%，future_prior主臂约-2.22e-14%（浮点零），均未达0.1%。",
+    "control相对冻结34/35较优者增量=-0.04031015915738623个百分点；main相对新trained control增量=-0.011049231889992406个百分点，均未达0.01个百分点。应关闭，不进入1439。"
+  ],
+  "findings": [
+    {
+      "id": "L36-01",
+      "status": "pass",
+      "finding": "新input的history、historical_source_reference、时间和query_prior逐项延续已审35包；historical_age精确等于过去已发行预测的lead，首46行随reference保持缺失。每个source的16个均匀cut、active end=min(next source,source+289,o)及32/48个case元数据均精确重构，没有按真实y大小选cut/长度。"
+    },
+    {
+      "id": "L36-02",
+      "status": "pass",
+      "finding": "逐case核对case_y只取该outer prefix中cut至end-1的真实标签；case_prior只取已经issue的source S(s)[cut-s:end-s]，s<=cut且s<o，未改用更晚source或query S(o)。source forecast实际SHA一致，context内历史source均早于cut。target/prior/age在active/visible end之后全部NaN，label行号为-1，没有真值填尾。"
+    },
+    {
+      "id": "L36-03",
+      "status": "pass",
+      "finding": "保存的episode full context是历史加最后289监督位置的训练容器，包含case_y本身。真正模型输入由FixedCutDataset在TRAIN时临时使用VALIDATION-style规则切到full_length-289，即固定ncut；try/finally恢复原TRAIN，外层也恢复原Dataset类。已审冻结Dataset实现与逐slice runtime断言确保实际context仅cut之前，target精确为case_y，future target rows在cov中全NaN，其余cov仅取该case的已知prior/age/clock。这不是独立验证集或随机切点回测。"
+    },
+    {
+      "id": "L36-04",
+      "status": "pass",
+      "finding": "全部保存prepared矩阵逐项匹配独立重构，模型context截到min(576,ncut)且target历史只含cut前真实值。control/main的已见context、case标签、age和clock相同，只改变future prior可见性。四个正式fit各300draw，所有draw均与保存case lookup、context_last=cut-1、最大实际标签860/1149精确相符；每origin两arm采样case序列完全相同，覆盖全部32/48case。"
+    },
+    {
+      "id": "L36-05",
+      "status": "pass_with_declared_training_statistics",
+      "finding": "loss normalizers精确复用34各outer origin完整可见prefix的lag288 target尺度，未使用o之后标签。它们可以含mini-cut之后但outer o之前的已见训练数据，不是每个mini-cut单独仅按context计算的在线尺度，计划已明确。实际model instance normalization只看固定cut前的context。重复标签未做逆重复加权，与预声明一致；427/716是唯一监督target时间数，不是独立日期或全部模型观测数量。"
+    },
+    {
+      "id": "L36-06",
+      "status": "pass",
+      "finding": "core与34登记repair01逐字节一致，复用同一rank8 LoRA、loss和canonical FP32 merge/reload规则，无新依赖/下载。实际四个300步adapter仅含有限lora_*张量，每个1,206,912可训练参数，base冻结；只导出固定最终步，无early stop或checkpoint选择。1次未评分2step smoke通过、随后四模型从公共base fresh restart；native loss的63-variate分母及与34差异已声明，不称纯容量归因。"
+    },
+    {
+      "id": "L36-07",
+      "status": "pass_with_inheritance",
+      "finding": "raw21Q/time/hash及四份预测支持decoder/cap后的FIT方向均精确重构，query阶段只用已见history/ref/age、已知S(o)预测和clock，没有当前真实y。新观测/LoRA监督均为weekday；历史及当前SourceS仍继承旧Sunday训练/开发选型，公共base来源同样保留，不能称全链纯净OOF。32/48重叠episode仅来自两个暴露FIT日期。"
+    },
+    {
+      "id": "L36-08",
+      "status": "rejected_as_required",
+      "finding": "control及main绝对/增量门槛均失败，chosen_before1439=null、eligible_before1439=false、future_prior_benefit_claimed=false、selection_frozen=true、late1439_built_or_scored=false、accepted_upgrade=false、official_submission=false。未发现1439、CSV或后续legacy父条件化输出，没有从失败旧35控制替补晋级；固定recipe正确关闭。"
+    }
+  ],
+  "next_directions": [
+    "关闭本固定episode/covariate LoRA recipe；不按已见FIT扫描cut、episode数、有效horizon、age、rank、loss或epoch，不建1439或生成提交。"
+  ],
+  "evidence": {
+    "scope": "只审36新case/support、FixedCutDataset、实际prepared/draw及失败关线；复用34/35公共模型、canonical数值参考、原始weekday/父来源证据。未训练、推理、重求解、读取Sunday数值或其他审查员输出；唯一写入本review。",
+    "static_sources": [
+      "PREDECLARED.json及prepare.py：每source16固定cut、latest-source active end、只取已issue source预测及NaN未知尾。",
+      "run_remote.py::episodes：full context由cut前历史和最后289监督容器组成，future references只case_prior或NaN，age/clock已知。",
+      "run_remote.py::FixedCutDataset：临时VALIDATION选固定full_length-289切点，finally恢复TRAIN；实际context/target/cov逐slice精确断言。",
+      "固定Chronos2Dataset公共实现：VALIDATION slice_idx=full_length-prediction_length，context只slice_idx前，futurecov target行NaN。",
+      "run_remote.py::fit/forecast及evaluate.py：固定63group、300步、canonical导出；query目标未来仅预测prior/age/clock，固定双门槛只两FIT窗。"
+    ],
+    "case_boundary_checks": {
+      "861": {
+        "outer_visible_max_original": 860,
+        "episode_count": 32,
+        "sources": [
+          336,
+          625
+        ],
+        "unique_training_target_times": 427,
+        "rolling_target_references": 5464,
+        "maximum_time_multiplicity": 16,
+        "unknown_case_tail_time_slots": 3784,
+        "cuts_by_source": {
+          "336": [
+            434,
+            497
+          ],
+          "625": [
+            625,
+            733
+          ]
+        }
+      },
+      "1150": {
+        "outer_visible_max_original": 1149,
+        "episode_count": 48,
+        "sources": [
+          336,
+          625,
+          861
+        ],
+        "unique_training_target_times": 716,
+        "rolling_target_references": 8800,
+        "maximum_time_multiplicity": 16,
+        "unknown_case_tail_time_slots": 5072,
+        "cuts_by_source": {
+          "336": [
+            434,
+            497
+          ],
+          "625": [
+            625,
+            733
+          ],
+          "861": [
+            861,
+            1022
+          ]
+        }
+      },
+      "all16_uniformcuts_each_source_exact": true,
+      "all_case_y_prior_age_labels_exact_source_and_prefix": true,
+      "case_futureprior_never_uses_later_source_or_queryprior": true,
+      "all_unknown_target_prior_age_tails_NaN": true,
+      "history_refs_times_queryprior_exact35": true,
+      "historical_age_exact_issued_source_lead": true,
+      "source_forecast_field_hashes_match": true,
+      "loss_normalizers_exact_outer_prefix34": true,
+      "normalizers_not_mini_cut_only": true
+    },
+    "fixed_cut_actual_output_checks": {
+      "input_schema": {
+        "n_targets": 30,
+        "n_covariates": 33,
+        "n_future_covariates": 33,
+        "variates": 63
+      },
+      "all_prepared_context_arrays_exact": true,
+      "actual_model_context_before_cut_and_max576": true,
+      "all_cov_target_rows_NaN": true,
+      "future_cov_rows_after30_exact_case_prior_age_clock": true,
+      "TRAIN_mode_restored_in_finally": true,
+      "original_Dataset_class_restored_after_fit": true,
+      "all_four_draw_counts": 300,
+      "all_four_max_log_steps": 300,
+      "all_draws_exact_case_lookup": true,
+      "actual_maximum_training_labels": {
+        "861_unknown_future": 860,
+        "861_future_prior": 860,
+        "1150_unknown_future": 1149,
+        "1150_future_prior": 1149
+      },
+      "sampled_unique_cases": {
+        "861_each_arm": 32,
+        "1150_each_arm": 48
+      },
+      "matched_arm_draw_sequences_exact": true,
+      "adapter_files_only_finite_LoRA": true,
+      "trainable_parameters_each": 1206912,
+      "core_exact_registered34_repair01": true,
+      "source_reference_exact35": true,
+      "input_plan_core_and_environment_hashes_match": true,
+      "smoke_canonical_memory_vs_reload_max_abs": 0.0,
+      "smoke_two_reloads_bitwise": true,
+      "smoke_external_FIT_truth_scored": false,
+      "all_adapter_raw_hashes_and_raw_counts_match": true,
+      "all_raw_shapes": [
+        21,
+        289,
+        30
+      ],
+      "all_four_FIT_direction_arrays_exact_raw_decode": true,
+      "verification_method": "NumPy重构所有case/prepared/实际draw映射、保存adapter头与raw decoder；不执行FixedCutDataset训练或任何优化器。"
+    },
+    "qualification": {
+      "control_minFIT_pct": 0.011049231889970201,
+      "main_minFIT_pct": -2.220446049250313e-14,
+      "previous_control_minFIT_pct": 0.05135939104735643,
+      "control_increment_pp": -0.04031015915738623,
+      "main_increment_pp": -0.011049231889992406,
+      "previous_comparator_exact": true,
+      "chosen_before1439": null,
+      "eligible_before1439": false,
+      "future_prior_benefit_claimed": false,
+      "selection_frozen": true,
+      "late1439_built_or_scored": false,
+      "accepted_upgrade": false,
+      "official_submission": false,
+      "numeric1439_artifacts_found": false,
+      "CSV_found": false
+    },
+    "terminal": {
+      "status": "complete",
+      "final300_step_LoRA_fits": 4,
+      "unscored2step_smoke": 1,
+      "official_submission": false
+    }
+  }
+}

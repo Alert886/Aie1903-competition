@@ -464,6 +464,22 @@
       "future_prior_increment_pp": -0.005783373598933217,
       "chosen_before1439": null,
       "no_new_training": true
+    },
+    "36": {
+      "arms_minFIT_gain_pct": {
+        "unknown_future": 0.011049231889970201,
+        "future_prior": -2.220446049250313e-14
+      },
+      "performance_qualified": false,
+      "three_reviews_complete": true,
+      "recipe_closed": true,
+      "late1439_built_or_scored": false,
+      "accepted": false,
+      "new_attention_LoRA_fits": 4,
+      "matched_episode_draw_sequences_equal": true,
+      "trained_control_increment_pp": -0.04031015915738623,
+      "future_prior_increment_pp": -0.011049231889992406,
+      "chosen_before1439": null
     }
   },
   "retained_components": [
@@ -472,7 +488,7 @@
     "E11:low priority ordinary MAPE partial, other risks regress"
   ],
   "no_changes_to_formal_base": true,
-  "next_work": "Finish36fixed prior-conditioned training: 63variables,causal32/48fixedcut episodes,old300step loss unchanged,4fresh fits plusunscored2stepsmoke. SameFITselection/3reviews; no1439unlesseligible. Goal active,0accepted/0official.",
+  "next_work": "Finish onefixed frozenPathFM300M native128trajectory recipe,2FITcalls+unscoredsame-streamreplay. Originalprefixes/gates,3reviews, no1439unlessqualified; runtimeunchangedandpublicweightSHAverified.",
   "data_boundary": "Only weekday train or verified weekday truth and frozen inherited legacy predictions; Sunday observations remain closed. Substantial ZIP raw train/test not extracted.",
   "known_limits": [
     "Repeatedly exposed three historical windows are diagnostics, not new blind data.",
@@ -507,13 +523,13 @@
     "RelativeV2_and_Second": "actual MAE/RMSE/M1 outside estimates",
     "affine_RMSE_reference": "other-risk hypotheses unfavorable, no CSV"
   },
-  "gpu_inference_completed": "7 PFN contextual fits,13 small externalheads,4 final300step Chronos attention-LoRA fits; pretrainedbase tensors frozen but effectiveattention adapted.2 unscored LoRA interface smokes andno-training diagnostics separately recorded.",
+  "gpu_inference_completed": "8final300step attention-LoRA fits through36,13small externalheads,7PFNcontextualfits. 3unscored2stepLoRAinterfacechecks; original34failure/diagnostics preserved. Frozen35added4conditional paths.",
   "current_gpu_job": {
-    "batch": 36,
+    "batch": 37,
     "registered": {
-      "pid": 29602,
-      "directory": "/root/aie1903/roadmap_cell30_batch36_20261112",
-      "interpreter": "/root/aie1903/roadmap_cell30_batch34_20261112/env/bin/python",
+      "pid": 29878,
+      "directory": "/root/aie1903/roadmap_cell30_batch37_20261112",
+      "interpreter": "/root/aie1903/aggregate_gls_20261111/env/bin/python",
       "script": "run_remote.py",
       "prelaunch_gpu": "2, 0"
     },
@@ -571,5 +587,24 @@
     },
     "new_training": false,
     "external_truth_used": false
+  },
+  "current_asset_setup": {
+    "batch": 37,
+    "registered": {
+      "pid": 29763,
+      "directory": "/root/aie1903/roadmap_cell30_batch37_20261112",
+      "interpreter": "/root/aie1903/aggregate_gls_20261111/env/bin/python",
+      "script": "bootstrap.py",
+      "prelaunch_gpu": "CPU API probe/public download only"
+    },
+    "terminal": {
+      "status": "complete",
+      "download_seconds": 87.81029875698732,
+      "bytes": 1179989948,
+      "sha256": "6d0cef666247b6209ff896a6465559f3997ec898e2e0ef78496b80b613d38855",
+      "model_revision": "7a365c501033584acae524dc5fb7331306cf7156",
+      "new_packages_installed": [],
+      "existing_runtime_unchanged": true
+    }
   }
 }

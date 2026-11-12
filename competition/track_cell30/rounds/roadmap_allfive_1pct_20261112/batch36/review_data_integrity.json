@@ -1,0 +1,488 @@
+{
+  "role": "data_integrity",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "review_finalized": true,
+  "blockers": [],
+  "scope": "仅审batch36新增63行输入、固定episode训练边界、真实保存adapter/日志/21Q、五头和实际评分；复用batch34已验证同源损失/原生模型物理输出与canonical合并语义，以及batch35已验证父预测/时钟。未重训、运行GPU或求解器。",
+  "findings": [
+    {
+      "id": "D36-01",
+      "severity": "info",
+      "conclusion": "新episode、age与预测先验来源准确，监督目标未进入该episode模型context或已知未来协变量。",
+      "detail": "逐点对照batch35输入，真实过去30Cell、历史S reference、当前query S先验及时间戳均不变。新historical_age等于reference_source_leads，单位为5分钟预测步，最初46行同reference保持NaN；query age为0..288，sin/cos仍来自真实分钟。独立重建每source16个uniform cuts：336为434..497、625为625..733、861为861..1022（仅1150）。861共32例、唯一标签时间434..860计427；1150共48例、434..1149计716。每例未来prior只取已在source<=cut发出的固定缓存相应lead，合法目标/先验/age后均NaN，case_label_rows后缀为-1；没有真值填充。",
+      "evidence": [
+        "PREDECLARED.json",
+        "prepare.py",
+        "inputs/861.npz",
+        "inputs/1150.npz",
+        "inputs/*.json"
+      ]
+    },
+    {
+      "id": "D36-02",
+      "severity": "info",
+      "conclusion": "固定cut与matched episode序列成立；重复标签和原生损失尺度已如实登记。",
+      "detail": "全部四份prepared.npz的每个case_context均与独立构造逐位相同。fullcontext最后289位置保存监督未来供Dataset取label，FixedCutDataset将TRAIN构造临时按VALIDATION分支执行，使cut=full_length-289；按固定源快照独立模拟切片，context严格到cut-1且最多576步，target[30:]与future_covariates[:30]全NaN。主臂future reference来自该episode已发出的S预测，对照全NaN；两臂age/clock相同。四个模型draws各300条，与case逐条一致，两臂300个case_index序列相同。861/1150的rolling目标引用数为5464/8800（时间行），唯一427/716，时间重复次数1..16；按计划未做逆重复权重，不得解释为更多独立观测/日期。原生quantile均值以63行计，和34的32/219行不同；两新臂一致，计划已明确不能据此主张与34纯因果归因。",
+      "evidence": [
+        "run_remote.py:episodes",
+        "run_remote.py:FixedCutDataset",
+        "models/*/*/prepared.npz",
+        "models/*/*/fit.json",
+        "原固定Chronos dataset TRAIN/VALIDATION源码"
+      ],
+      "limitation": "没有另存最终query PreparedInput或forward group_id trace。query可由已验packet和固定forecast代码确定性重建为63行；单item及batchthreshold32按已验证同源dataset产生单组。训练实际target形状63×289由运行断言及日志支撑，而非本次额外GPU重放。"
+    },
+    {
+      "id": "D36-03",
+      "severity": "info",
+      "conclusion": "四个300步LoRA产物完整，loss/core/config与已审修复路径一致。",
+      "detail": "lora_core34.py与34/repair01完整快照SHA逐字节相同：8c0ef03c8ce695f5c32824dd99cb3b41e2287a99911b0ebed858ca63f72cad24；复用相同risk_terms/auxiliary、LoRA rank8 alpha16 qkvo+output、seed1903、lr1e-5和canonical unwrap+merge FP32路径。新worker调用auxiliary(...,n=30)，仅30target，target有限掩码自动排除partial horizon NaN；五风险物理单位/阈值及固定prefix normalizer原样，normalizer与34逐值一致。四个实际300步日志有限且最后step300，risk_log辅助loss与五个target normalized risk均值最大差1.44e-7（FP32舍入）。每个adapter含194个有限FP32 LoRA张量、合计1206912参数，rank/config正确，step300与trainer final adapter/config字节相同；四个adapter各异且均不同于2步smoke。无checkpoint选择或复用smoke作为正式模型。smoke记录canonical merged-memory vs fresh reload max0、两reload bitwise，使用原rtol1e-5/atol1。",
+      "evidence": [
+        "CORE_REUSE.json",
+        "lora_core34.py",
+        "run_remote.py:fit",
+        "run_remote.py:forecast",
+        "models/*/*/step_300/*",
+        "models/*/*/trainable_parameters.json",
+        "models/*/*/training_log.json",
+        "smoke/SMOKE.json",
+        "trained/environment.json",
+        "TERMINAL.json"
+      ],
+      "limitation": "smoke的a/b/c预测数组未持久化，因此max0与bitwise为既有源码运行断言/SMOKE记录证据，无法仅用保存数组再次逐点比较；本审未执行新模型推理或训练。训练中逐步pred/target未另存，未宣称从adapter离线重算全部训练loss。"
+    },
+    {
+      "id": "D36-04",
+      "severity": "info",
+      "conclusion": "四份21Q与保存五头、实际五项分数一致，拒绝正确且0晋级。",
+      "detail": "逐份核验原生输出SHA、输入/adapter关联、level、未来时间戳、有限21×289×30 FP32、负值/乱序计数；独立按固定21Q中点mass、非负排序、物理均值及三逆支持阈值中位数解码，先减S再±15%S裁剪，与fit_heads四份逐位一致。使用既有weekday真值独立算五项，记录收益最大差3.34e-14pp。unknown_future实际minFIT=0.01104923188998%，相对冻结34/35最优控制0.05135939104736%的增量=-0.04031015915739pp；future_prior全部signed权重0，实际输出逐位等于S，五项实际收益0，记录-2.220446049250313e-14%为浮点差；相对本批控制增量=-0.01104923188999pp。两臂都不满足>=0.1%及增量>=0.01pp。chosen=None、eligible=false、future_prior_benefit_claimed=false，未构建1439/CSV或官网提交。",
+      "evidence": [
+        "evaluate.py",
+        "fit_heads.npz",
+        "selection.json",
+        "trained/*.npz",
+        "trained/*.json"
+      ],
+      "limitation": "主臂的一步局部SLSQP零解只描述本次拟合，不能表述为全局不可改进证明；两个FIT日期与历史开发选择继承均非新增盲验证。"
+    }
+  ],
+  "next_directions": [
+    "保持batch36关闭且0晋级；不回退失败控制、不追加本批episode/age/LoRA变体，不构建1439或CSV。"
+  ],
+  "evidence": {
+    "verification_method": "只读现有源码/JSON/NPZ/safetensors：NumPy独立复原全部新episode、模拟固定切片、检查LoRA张量与日志、重建五头并用保存权重评分。未调用fit/solver/GPU、未重训，未读取Sunday或原始全周CSV，未读取其他审查员报告。",
+    "data_and_training": {
+      "core_copy_exact": true,
+      "core_sha256": "8c0ef03c8ce695f5c32824dd99cb3b41e2287a99911b0ebed858ca63f72cad24",
+      "input": {
+        "861": {
+          "input_sha256": "881ccc0ed8f04e8c9ebcc481280eacf16e81648cbe73a7dfd592b3c933bde2de",
+          "episodes": 32,
+          "cut_bounds_by_source": {
+            "336": [
+              434,
+              497
+            ],
+            "625": [
+              625,
+              733
+            ]
+          },
+          "unique_label_times": 427,
+          "unique_label_first": 434,
+          "unique_label_last": 860,
+          "rolling_label_time_references_with_repeats": 5464,
+          "target_multiplicity_min_max": [
+            1,
+            16
+          ],
+          "historical_age_first46_missing": true,
+          "source_reference_and_age_exact": true,
+          "case_targets_priors_ages_labels_exact": true,
+          "partial_unknown_y_prior_age_all_nan": true,
+          "target_normalizers_exact_frozen34": true,
+          "all_300_draw_sequences_equal": true,
+          "arm_adapters_differ": true
+        },
+        "1150": {
+          "input_sha256": "f98395f59b88ed1292c9d7cebf1851cb963dd6a9090b32d1d480bd5f4bf43ebe",
+          "episodes": 48,
+          "cut_bounds_by_source": {
+            "336": [
+              434,
+              497
+            ],
+            "625": [
+              625,
+              733
+            ],
+            "861": [
+              861,
+              1022
+            ]
+          },
+          "unique_label_times": 716,
+          "unique_label_first": 434,
+          "unique_label_last": 1149,
+          "rolling_label_time_references_with_repeats": 8800,
+          "target_multiplicity_min_max": [
+            1,
+            16
+          ],
+          "historical_age_first46_missing": true,
+          "source_reference_and_age_exact": true,
+          "case_targets_priors_ages_labels_exact": true,
+          "partial_unknown_y_prior_age_all_nan": true,
+          "target_normalizers_exact_frozen34": true,
+          "all_300_draw_sequences_equal": true,
+          "arm_adapters_differ": true
+        }
+      },
+      "training": {
+        "861_unknown_future": {
+          "steps": 300,
+          "draw_count": 300,
+          "sampled_distinct_cases": 32,
+          "max_training_label": 860,
+          "saved_prepared_all_cases_exact": true,
+          "fixed_validation_slice_emulation_pass": true,
+          "max_context_length": 443,
+          "max_missing_horizon_steps": 161,
+          "adapter_sha256": "e7ae191cf4812fc33299aaa140c258508b5dc3e70265c5d985f27b043a5cb280",
+          "adapter_tensors": 194,
+          "adapter_trainable_parameters": 1206912,
+          "all_adapter_f32_finite": true,
+          "callback_and_final_adapter_config_bitwise": true,
+          "risklog_aux_vs_mean5_max_error": 1.4305114737211966e-07,
+          "last_logged_step": 300,
+          "train_seconds": 28.603510908025783
+        },
+        "861_future_prior": {
+          "steps": 300,
+          "draw_count": 300,
+          "sampled_distinct_cases": 32,
+          "max_training_label": 860,
+          "saved_prepared_all_cases_exact": true,
+          "fixed_validation_slice_emulation_pass": true,
+          "max_context_length": 443,
+          "max_missing_horizon_steps": 161,
+          "adapter_sha256": "94c0e0eb9a5a5bea66e08bc5108c471ede65ee071a162d147e752b99bc4f4f5c",
+          "adapter_tensors": 194,
+          "adapter_trainable_parameters": 1206912,
+          "all_adapter_f32_finite": true,
+          "callback_and_final_adapter_config_bitwise": true,
+          "risklog_aux_vs_mean5_max_error": 9.536743161842054e-08,
+          "last_logged_step": 300,
+          "train_seconds": 29.996656626986805
+        },
+        "1150_unknown_future": {
+          "steps": 300,
+          "draw_count": 300,
+          "sampled_distinct_cases": 48,
+          "max_training_label": 1149,
+          "saved_prepared_all_cases_exact": true,
+          "fixed_validation_slice_emulation_pass": true,
+          "max_context_length": 576,
+          "max_missing_horizon_steps": 161,
+          "adapter_sha256": "0096a3872b23309794bf7b82f95f13b6dc8f9ec89895e3457c32a5f36732572b",
+          "adapter_tensors": 194,
+          "adapter_trainable_parameters": 1206912,
+          "all_adapter_f32_finite": true,
+          "callback_and_final_adapter_config_bitwise": true,
+          "risklog_aux_vs_mean5_max_error": 8.344650270775134e-08,
+          "last_logged_step": 300,
+          "train_seconds": 30.01700690202415
+        },
+        "1150_future_prior": {
+          "steps": 300,
+          "draw_count": 300,
+          "sampled_distinct_cases": 48,
+          "max_training_label": 1149,
+          "saved_prepared_all_cases_exact": true,
+          "fixed_validation_slice_emulation_pass": true,
+          "max_context_length": 576,
+          "max_missing_horizon_steps": 161,
+          "adapter_sha256": "2e96fccfcbd8f50dda599754d9cfe78c69f987d9793a57f5fb8b5e5247dd686c",
+          "adapter_tensors": 194,
+          "adapter_trainable_parameters": 1206912,
+          "all_adapter_f32_finite": true,
+          "callback_and_final_adapter_config_bitwise": true,
+          "risklog_aux_vs_mean5_max_error": 1.0728836064011205e-07,
+          "last_logged_step": 300,
+          "train_seconds": 30.092807101027574
+        }
+      },
+      "query_schema": {
+        "861": {
+          "context_shape": [
+            63,
+            571
+          ],
+          "context_dtype": "float32",
+          "unknown_future_finite_covariate_rows": 3,
+          "future_prior_finite_covariate_rows": 33,
+          "query_age_leads_first_last": [
+            0,
+            288
+          ],
+          "future_targets_all_nan": true,
+          "query_raw_predict_length": 289,
+          "saved_query_tensor_or_group_hook_absent": true
+        },
+        "1150": {
+          "context_shape": [
+            63,
+            860
+          ],
+          "context_dtype": "float32",
+          "unknown_future_finite_covariate_rows": 3,
+          "future_prior_finite_covariate_rows": 33,
+          "query_age_leads_first_last": [
+            0,
+            288
+          ],
+          "future_targets_all_nan": true,
+          "query_raw_predict_length": 289,
+          "saved_query_tensor_or_group_hook_absent": true
+        }
+      },
+      "smoke": {
+        "status": "passed",
+        "two_reloads_bitwise": true,
+        "canonical_memory_vs_reload_max_abs": 0,
+        "external_FIT_truth_scored": false,
+        "final_models_fresh_restart": true,
+        "adapter_sha256": "ad3d736779c69161efa2f4a387bc5832a1bd90e53b13563aedc21da18df34877",
+        "saved_a_b_c_predictions_absent": true
+      },
+      "environment": {
+        "python": "3.12.16",
+        "torch": "2.14.1+cu130",
+        "numpy": "2.5.4",
+        "chronos": "2.3.2",
+        "transformers": "4.57.6",
+        "peft": "0.21.2",
+        "core_source_sha256": "8c0ef03c8ce695f5c32824dd99cb3b41e2287a99911b0ebed858ca63f72cad24",
+        "script_sha256": "6b3cc68b8ea3cb63688bb6ef5feff948908cffacaaf5f711c1e65c2807dee152"
+      },
+      "terminal": {
+        "status": "complete",
+        "final300_step_LoRA_fits": 4,
+        "unscored2step_smoke": 1,
+        "official_submission": false
+      }
+    },
+    "decoded_heads_and_actual_scores": {
+      "heads_and_scores": {
+        "861_unknown_future": {
+          "native_q_sha256": "1882ad0eb018afdc46ef1c84d1b8bcbb52685cd178c134de5b5f6046d47dd3fe",
+          "raw_shape": [
+            21,
+            289,
+            30
+          ],
+          "raw_dtype": "float32",
+          "raw_negative_values": 1050,
+          "raw_out_of_order_pairs": 92,
+          "positive_support_min": 45.3125,
+          "decoded_head_max_abs_error": 0,
+          "cap_counts_by_head": [
+            1842,
+            4247,
+            3088,
+            3242,
+            4407
+          ],
+          "score_order": [
+            "MAE",
+            "RMSE",
+            "MAPE",
+            "MAPE_ge_300000",
+            "MAPE_ge_1000000"
+          ],
+          "actual_metrics": [
+            405774.84521823307,
+            777172.2586083866,
+            32.995204686167654,
+            30.098431606614724,
+            26.29984648540548
+          ],
+          "actual_gain_pct": [
+            0.07001773266076539,
+            0.011049231890125633,
+            0.011049231890969402,
+            0.03500800536668791,
+            0.011049231890425393
+          ],
+          "recorded_gain_max_error_pp": 2.220446049250313e-14,
+          "output_exact_source": false,
+          "signed_weight_l1": 0.1675770374098868,
+          "split_weight_sum": 0.19241196347331163,
+          "actual_min_ratio_to_source": 0.9748634443885169,
+          "actual_max_ratio_to_source": 1.0150145689482224
+        },
+        "861_future_prior": {
+          "native_q_sha256": "ad735fa51eb390a33392cc18cabfcb305980cd4a71b57a1cdf8bb34c3af7ae35",
+          "raw_shape": [
+            21,
+            289,
+            30
+          ],
+          "raw_dtype": "float32",
+          "raw_negative_values": 1036,
+          "raw_out_of_order_pairs": 29,
+          "positive_support_min": 169.5,
+          "decoded_head_max_abs_error": 0,
+          "cap_counts_by_head": [
+            1653,
+            3796,
+            2859,
+            3073,
+            4207
+          ],
+          "score_order": [
+            "MAE",
+            "RMSE",
+            "MAPE",
+            "MAPE_ge_300000",
+            "MAPE_ge_1000000"
+          ],
+          "actual_metrics": [
+            406059.15863437025,
+            777258.1396626228,
+            32.99885080571453,
+            30.10897215720337,
+            26.302752737549017
+          ],
+          "actual_gain_pct": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "recorded_gain_max_error_pp": 3.3306690738754696e-14,
+          "output_exact_source": true,
+          "signed_weight_l1": 0,
+          "split_weight_sum": 0,
+          "actual_min_ratio_to_source": 1,
+          "actual_max_ratio_to_source": 1
+        },
+        "1150_unknown_future": {
+          "native_q_sha256": "52c3ea06369501407e89b9f79fcec4ae1f9eccd07e20c7bb2b73fc66c5c33d64",
+          "raw_shape": [
+            21,
+            289,
+            30
+          ],
+          "raw_dtype": "float32",
+          "raw_negative_values": 769,
+          "raw_out_of_order_pairs": 63,
+          "positive_support_min": 53.4375,
+          "decoded_head_max_abs_error": 0,
+          "cap_counts_by_head": [
+            955,
+            3638,
+            3014,
+            3004,
+            4066
+          ],
+          "score_order": [
+            "MAE",
+            "RMSE",
+            "MAPE",
+            "MAPE_ge_300000",
+            "MAPE_ge_1000000"
+          ],
+          "actual_metrics": [
+            408733.93493836717,
+            788414.1409395587,
+            32.48415610019957,
+            29.498367138228794,
+            25.491297447263605
+          ],
+          "actual_gain_pct": [
+            0.055632052098664175,
+            0.011049231889981304,
+            0.2738701625880857,
+            0.011049231891413491,
+            0.03881345980253359
+          ],
+          "recorded_gain_max_error_pp": 2.220446049250313e-14,
+          "output_exact_source": false,
+          "signed_weight_l1": 0.1675770374098868,
+          "split_weight_sum": 0.19241196347331163,
+          "actual_min_ratio_to_source": 0.974863444388517,
+          "actual_max_ratio_to_source": 1.0150145689482224
+        },
+        "1150_future_prior": {
+          "native_q_sha256": "dbbba15d65113b825b089e14ea8235e9afc288b2dee079af91fe7c7e947a8ce9",
+          "raw_shape": [
+            21,
+            289,
+            30
+          ],
+          "raw_dtype": "float32",
+          "raw_negative_values": 843,
+          "raw_out_of_order_pairs": 8,
+          "positive_support_min": 96.125,
+          "decoded_head_max_abs_error": 0,
+          "cap_counts_by_head": [
+            1004,
+            3809,
+            2814,
+            2654,
+            4143
+          ],
+          "score_order": [
+            "MAE",
+            "RMSE",
+            "MAPE",
+            "MAPE_ge_300000",
+            "MAPE_ge_1000000"
+          ],
+          "actual_metrics": [
+            408961.44858450716,
+            788501.2642727037,
+            32.57336482741282,
+            29.501626841390237,
+            25.50119534346741
+          ],
+          "actual_gain_pct": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "recorded_gain_max_error_pp": 2.220446049250313e-14,
+          "output_exact_source": true,
+          "signed_weight_l1": 0,
+          "split_weight_sum": 0,
+          "actual_min_ratio_to_source": 1,
+          "actual_max_ratio_to_source": 1
+        }
+      },
+      "selection": {
+        "actual_min_gain_pct": {
+          "unknown_future": 0.011049231889981304,
+          "future_prior": 0
+        },
+        "recorded_control_minFIT_pct": 0.011049231889970201,
+        "recorded_main_minFIT_pct": -2.220446049250313e-14,
+        "previous_control_minFIT_pct": 0.05135939104735643,
+        "control_increment_pp": -0.04031015915738623,
+        "main_increment_pp": -0.011049231889992406,
+        "control_gate_pass": false,
+        "main_gate_pass": false,
+        "chosen": null,
+        "eligible": false,
+        "no_1439_artifact": true,
+        "no_csv_artifact": true
+      }
+    },
+    "score_contract": "MAE/RMSE原物理流量；MAPE三项为百分比，真实流量y>=300000与y>=1000000掩码。复用既有已审weekday数据、30Cell顺序及缓存expected_prediction字段。",
+    "reused_evidence": "batch34 repair01同源风险/量纲/Canonical FP32标准合并路径与公共权重/版本，batch35已验证过去冻结SourceS references与历史/未来真实timestamp；未重复父源完整审计。"
+  }
+}

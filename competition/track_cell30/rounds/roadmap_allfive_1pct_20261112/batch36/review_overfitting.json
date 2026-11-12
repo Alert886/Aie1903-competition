@@ -1,0 +1,141 @@
+{
+  "role": "independent_overfitting_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "review_finalized": true,
+  "verdict_scope": "仅审batch36新conditional prior/age/固定episode训练、选择容量和实际拒绝。复用34修复后的core与35来源边界；旧Sunday/父模型选择继承仍在，不是新盲测。",
+  "blockers": [
+    {
+      "kind": "performance",
+      "finding": "unknown_future minFIT=.011049231889970201% <.1%，且较max(34target30,35unknown_future)下降.04031015915738623pp；future_prior返回浮点零，较新control下降.011049231889992406pp。两个arm均未达事前资格，chosen=None，无1439/CSV/官网资格。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "info",
+      "topic": "实质新训练表示而非旧参数扫描",
+      "finding": "新增63维native输入：30真实target history、30过去SourceS预测reference、forecast age、两clock。训练case在固定历史cut接入同一已issued source的未来prior/age，学习以预测曲线为条件的流量输出；y仍是实际流量标签，不是显式y−p残差。unknown_future与future_prior同episodes/age/clock，唯一输入消融为未来30prior是否可见。",
+      "implication": "与34裸序列LoRA及35仅frozen future-prior推理相比，conditional episode/age训练是实质新机制，不是rank/loss/seed/steps扫参。与34同时改变训练分布、缺失mask和native quantile平均分母（本轮63变量），不能将差异纯归因于prior信息；两新arm同63分母，内部消融更明确。",
+      "evidence": [
+        "PREDECLARED.json:3-8",
+        "prepare.py:21-36",
+        "run_remote.py:22-33,42-73,81-93",
+        "CORE_REUSE.json"
+      ]
+    },
+    {
+      "id": "F2",
+      "severity": "info",
+      "topic": "固定cut确实隔离未来监督target",
+      "finding": "episode存储的完整context包含末289位置的训练target，仅为构造监督样本；FixedCutDataset在训练时强制validation-style切分，并逐draw断言实际模型context为cut前历史、target等于case_y、cov前30行全NaN、其余cov等于已知prior/age/clock。所有actual draws context_last=cut−1，最大训练标签860/1149，均<当前861/1150。",
+      "implication": "把完整episode载入数据结构不等于向模型输入未来y；实际分割和cov断言阻断该泄漏。这里DatasetMode.VALIDATION只是固定切片实现，不是独立验证集；32/48 episodes全部用于训练，不能以此声称额外holdout或新日期。loss normalizers是当前允许prefix的34 lag288尺度，不是每个历史cut独立的过去验证统计。",
+      "evidence": [
+        "PREDECLARED.json:5-8",
+        "run_remote.py:52-67",
+        "run_remote.py:95-99",
+        "models/*/*/fit.json:draws",
+        "inputs/*.json"
+      ]
+    },
+    {
+      "id": "F3",
+      "severity": "info",
+      "topic": "已issued prior与缺失/部分horizon",
+      "finding": "861有32episodes：source336的16cuts434..497、source625的16cuts625..733；1150增加source861的16cuts861..1022，共48。case prior逐点等于对应source缓存prediction的lead段，不换后发source；past reference所用source均<episodecut。y有效段匹配既有history，未知尾部y/prior/age全NaN、label−1，age等于issued forecast lead。",
+      "implication": "没有用实际未来y填prior或越界补齐训练horizon。861有效horizon仅128–236，没有完整289监督episode；1150范围128–289。当前query推289步不等于每个训练case已有289标签，这一监督覆盖限制应保留。旧cached SourceS本身的Sunday/开发选择污染仍继承，不能改称纯未见OOF。",
+      "evidence": [
+        "PREDECLARED.json:4-6",
+        "prepare.py:21-44",
+        "inputs/861.npz",
+        "inputs/1150.npz",
+        "冻结SourceS expected_prediction字段（仅本轮prior映射核实）"
+      ]
+    },
+    {
+      "id": "F4",
+      "severity": "info",
+      "topic": "重复训练权重与真实日期",
+      "finding": "唯一训练目标时刻861为427（434..860）、1150为716（434..1149）；固定episode集合分别有5464/8800个rolling时间引用，单时刻重复1–16次，未inverse multiplicity加权。300更新再有放回采样固定32/48episodes，实际全部episode均被采到；两arm的300 case-index序列逐项相同。",
+      "implication": "训练目标是episode采样和有效mask隐含加权的风险，不是每个唯一时刻等权；该变化已事前披露，当前不需按结果补权。更多episode、Cell、289lead或多次引用不增加独立日期。1150训练可合法包含已发生的861窗标签，也使两个外FIT窗口并非独立复验；仍只有两已反复曝光的开发日期。",
+      "evidence": [
+        "PREDECLARED.json:4,6-7",
+        "inputs/*.json:unique_training_target_times,rolling_target_references_with_repeats",
+        "inputs/*.npz:case_label_rows",
+        "models/*/*/fit.json:draws",
+        "selection.json:matched_episode_draw_sequences_equal"
+      ]
+    },
+    {
+      "id": "F5",
+      "severity": "info",
+      "topic": "训练容量、工程smoke与固定选择次数",
+      "finding": "lora_core34.py与34/repair01 worker逐字节相同SHA8c0ef03c8ce695f5c32824dd99cb3b41e2287a99911b0ebed858ca63f72cad24；复用loss/auxiliary/Capture/LoRA配置及canonical策略。四fresh模型各1206912个LoRA-only trainable、seed1903、300更新，只存step_300，无best checkpoint/earlystop。一个不读外FIT truth的两步63维接口smoke通过canonical max0和两reload bitwise；旧batch34 TERMINAL仍failed。",
+      "implication": "约120.7万监督参数仍是高容量模型，<2%参数比例和重叠episodes不能提供泛化保证。一个新recipe的4个模型+1工程smoke不等于额外独立日期或性能候选扫描；但确是真实训练，应完整计数。旧34原失败没有因复用修复core而追认。外层只有两次冻结signed5拟合，18/1次SLSQP迭代不另算候选。",
+      "evidence": [
+        "CORE_REUSE.json",
+        "lora_core34.py",
+        "models/*/*/trainable_parameters.json",
+        "models/*/*/fit.json",
+        "models/*/*/training_log.json",
+        "smoke/SMOKE.json",
+        "../batch34/TERMINAL.json（仅状态复用）",
+        "selection.json"
+      ]
+    },
+    {
+      "id": "F6",
+      "severity": "info",
+      "topic": "正确关线与不可宣称的收益",
+      "finding": "control success、minFIT .0110492%，比较阈值固定为max旧34target30 .0513594%、旧35control .00578337%再加.01pp，实际增量负；main success但全零signed/split、增量亦负。eligible=false、chosen=null、selection_frozen=true、future_prior_benefit_claimed=false、late1439_built_or_scored=false、accepted_upgrade=false、official_submission=false。",
+      "implication": "control虽两窗口十项FIT为正且最弱略高于原完整source门槛.01%，仍不得绕过本pilot .1%、控制增量及尚未做的第三窗/legacy验证。main零不能宣传未来prior带来收益；parent-specific后续未触发，也无官网证据。可保留条件训练实现/少量FIT正值为研究产物，不构成升级组件。一次固定局部求解和固定训练失败不证明所有conditional LoRA无效，但必须关闭当前recipe。",
+      "evidence": [
+        "PREDECLARED.json:9-10",
+        "evaluate.py:59-76",
+        "selection.json",
+        "TERMINAL.json"
+      ]
+    }
+  ],
+  "next_directions": [
+    {
+      "priority": "must",
+      "action": "保持当前63维固定episode LoRA recipe关闭；不建1439/候选CSV、不提交，不追加cut、有效horizon、episode数量、age/covariate、rank/loss/seed/steps或signed权重搜索。原34失败与所有继承边界保留。"
+    },
+    {
+      "priority": "research",
+      "action": "保留固定cut与known-prior监督隔离实现。若另立新机制，先定义样本权重与有效horizon，不把未来调整追认成本次计划；优先增加真实不同日期证据，避免用更多rolling重复或实体数量替代独立验证。"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "PREDECLARED.json; prepare.py; run_remote.py",
+      "supports": "固定新机制、已issued prior、63schema、强制cut、部分horizon/缺失、未变超参和停止。"
+    },
+    {
+      "path": "CORE_REUSE.json; lora_core34.py",
+      "supports": "34已审计core字节相同，未重写loss/LoRA参数；新增的是训练表示/切片。"
+    },
+    {
+      "path": "inputs/*.npz; inputs/*.json",
+      "supports": "最小只读核实32/48episode、427/716unique时间、5464/8800重复引用、issued-prior映射与NaN尾部。"
+    },
+    {
+      "path": "models/*/*/fit.json; models/*/*/trainable_parameters.json; models/*/*/training_log.json",
+      "supports": "四个300步LoRA模型、两arm实际draw序列相同、模型context/标签界限和仅最终checkpoint。"
+    },
+    {
+      "path": "smoke/SMOKE.json; trained/*.json; trained/environment.json",
+      "supports": "接口重放通过、输入/输出/adapter/worker身份；没有新增安装或数值阈值放宽。"
+    },
+    {
+      "path": "selection.json; evaluate.py; TERMINAL.json",
+      "supports": "两次FIT、固定控制门槛、全部未晋级/未late/未提交。"
+    }
+  ],
+  "review_limits": [
+    "仅过拟合/选择协议及本轮实际新信息，旧sources/runtime/decoder/求解器和数据边界有效证据复用，未读其他审查报告。",
+    "未训练、forward、重跑求解/FIT或旧检查，未读Sunday/全周原始CSV或1439，未提交；只写本review。",
+    "protocol_pass仅认可已执行训练/拒绝路径，不认可新独立盲测或全链无污染；performance_qualified=false，官网同CSV五项各降1%未达成。"
+  ]
+}
