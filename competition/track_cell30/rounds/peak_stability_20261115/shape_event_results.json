@@ -1,0 +1,261 @@
+{
+  "plan": {
+    "closest_old": "F18 time bands and phase shifts are old methods. This is a controlled feature addition to the current causal event classifier, not a new family claim.",
+    "reason": "The14-candidate convex hull cannot improve all five by more than0.002995% even using outer labels, and its each-window-RMSE first-order feasible ceiling is zero. Stop weight tuning and add missing conditional inputs.",
+    "difference": "Original event model has past summary levels and clock but no aligned previous-day trajectory or forecast local slope. Add only prediction-time available daily lags and centered statistics of the already-issued future forecast curve; never center over actual future observations.",
+    "arms": [
+      "daily_clock_event",
+      "daily_forecast_shape_event"
+    ],
+    "causal_lags": "For each future target t, lag=t-288*k. If lag>=origin, step back additional288 until strict lag<origin. If lag<available first row290, fall back to the known prefix per-Cell mean. Use1day and2day features plus known coverage flags.",
+    "shape": "Parent and q90 prediction means over+/-6 and+/-18 steps, differences between+6 and-6 predicted points, parent ratio to maximum of its own issued horizon. Full forecast curve is already known at issue time.",
+    "fixed": "Replace only the event classifier probabilities. Same original conditional means,60round depth2 capacity, existing calibration, gates and bounds; no phase/lag/strength search.",
+    "stop": "Two arms then freeze; if no accepted improvement preserve previous CSV and document failures."
+  },
+  "fits": {
+    "daily_clock_event_625": {
+      "training_max_target": 624,
+      "training_points": 8670,
+      "features": 30
+    },
+    "daily_clock_event_861": {
+      "training_max_target": 860,
+      "training_points": 15750,
+      "features": 30
+    },
+    "daily_clock_event_1150": {
+      "training_max_target": 1149,
+      "training_points": 24420,
+      "features": 30
+    },
+    "daily_clock_event_1439": {
+      "training_max_target": 1438,
+      "training_points": 33090,
+      "features": 30
+    },
+    "daily_clock_event_1728": {
+      "training_max_target": 1727,
+      "training_points": 41760,
+      "features": 30
+    },
+    "daily_forecast_shape_event_625": {
+      "training_max_target": 624,
+      "training_points": 8670,
+      "features": 37
+    },
+    "daily_forecast_shape_event_861": {
+      "training_max_target": 860,
+      "training_points": 15750,
+      "features": 37
+    },
+    "daily_forecast_shape_event_1150": {
+      "training_max_target": 1149,
+      "training_points": 24420,
+      "features": 37
+    },
+    "daily_forecast_shape_event_1439": {
+      "training_max_target": 1438,
+      "training_points": 33090,
+      "features": 37
+    },
+    "daily_forecast_shape_event_1728": {
+      "training_max_target": 1727,
+      "training_points": 41760,
+      "features": 37
+    }
+  },
+  "candidates": {
+    "daily_clock_event": {
+      "861": {
+        "metrics": [
+          404931.04348364734,
+          775346.8368161098,
+          32.981341663674975,
+          30.08806658077478,
+          26.25451952565771
+        ],
+        "gain_parent_pct": [
+          0.2778203930966394,
+          0.24590322686652843,
+          0.05305985394050694,
+          0.06943304580256937,
+          0.1833770494388265
+        ],
+        "gain_previous_pct": [
+          -0.0018296602495748715,
+          0.0015971580220486281,
+          -0.003744150806483937,
+          -0.004709765487831419,
+          0.0003190360393534597
+        ]
+      },
+      "1150": {
+        "metrics": [
+          409078.99542908947,
+          788888.2782637127,
+          32.537869735243,
+          29.459525981044898,
+          25.430483135345717
+        ],
+        "gain_parent_pct": [
+          -0.02874276902851136,
+          -0.04908222834187903,
+          0.10896968230910131,
+          0.14270691094998567,
+          0.27728977865268956
+        ],
+        "gain_previous_pct": [
+          0.013566883558913112,
+          0.04366041099926887,
+          -0.054987265358952264,
+          -0.07193137270682382,
+          -0.013699908036035602
+        ]
+      },
+      "1439": {
+        "metrics": [
+          433392.86937842896,
+          954950.0693460732,
+          32.109605193408754,
+          29.66810316074851,
+          26.838882442756557
+        ],
+        "gain_parent_pct": [
+          0.13004335870545614,
+          -0.021011115389857338,
+          0.09906987163277314,
+          0.12541737886428983,
+          0.4498290189164922
+        ],
+        "gain_previous_pct": [
+          0.0331466267701086,
+          0.034012076566825034,
+          -0.020408745046918142,
+          -0.025828473317579537,
+          0.025871713217395786
+        ]
+      },
+      "pooled": {
+        "metrics": [
+          415800.9694303886,
+          843689.7273063327,
+          32.54293886410891,
+          29.739058531442442,
+          26.177422872305478
+        ],
+        "gain_parent_pct": [
+          0.12609518082201676,
+          0.04618648458740715,
+          0.08683199697008259,
+          0.1122056638213631,
+          0.3066178696924715
+        ],
+        "gain_previous_pct": [
+          0.015373648413585794,
+          0.027702837702892058,
+          -0.026298851814710034,
+          -0.033844185183684594,
+          0.004656702014893543
+        ],
+        "all_five_better_than_previous": false,
+        "all_five_better_than_parent": true
+      }
+    },
+    "daily_forecast_shape_event": {
+      "861": {
+        "metrics": [
+          404888.467916537,
+          775683.8817388568,
+          32.959547566906615,
+          30.062707573444847,
+          26.224573161373186
+        ],
+        "gain_parent_pct": [
+          0.28830545819245046,
+          0.2025399083565027,
+          0.11910487137665182,
+          0.15365713421557903,
+          0.2972296358328519
+        ],
+        "gain_previous_pct": [
+          0.008684808024406188,
+          -0.04187236085688717,
+          0.06233840276110847,
+          0.07957681242047876,
+          0.11438042160598627
+        ]
+      },
+      "1150": {
+        "metrics": [
+          409138.39742251777,
+          789240.8936029291,
+          32.52083226652394,
+          29.439378174232107,
+          25.414583514895682
+        ],
+        "gain_parent_pct": [
+          -0.04326785290473811,
+          -0.09380192064849524,
+          0.16127459096478836,
+          0.21100079494869028,
+          0.33963830873485756
+        ],
+        "gain_previous_pct": [
+          -0.0009520565706688799,
+          -0.0010178274308714208,
+          -0.0025965056199117598,
+          -0.0034906944020418607,
+          0.04883055431806893
+        ]
+      },
+      "1439": {
+        "metrics": [
+          433602.31110932963,
+          955358.3192569994,
+          32.10596647527537,
+          29.663754139532166,
+          26.846690736060953
+        ],
+        "gain_parent_pct": [
+          0.08178013597656131,
+          -0.06377101477030855,
+          0.11039082446947512,
+          0.14005790631693715,
+          0.4208666753769963
+        ],
+        "gain_previous_pct": [
+          -0.015163422338937416,
+          -0.00872429989455803,
+          -0.009074252678775707,
+          -0.011165774868149292,
+          -0.003213973125149039
+        ]
+      },
+      "pooled": {
+        "metrics": [
+          415876.3921494615,
+          844056.9077769913,
+          32.52878210290197,
+          29.722454412115063,
+          26.164971851714252
+        ],
+        "gain_parent_pct": [
+          0.10797891361800094,
+          0.002685791023326889,
+          0.13029601436428395,
+          0.1679757163518869,
+          0.35403599636476546
+        ],
+        "gain_previous_pct": [
+          -0.002762702723968502,
+          -0.015805900091114822,
+          0.017214379524732593,
+          0.022007410920854564,
+          0.052218453395203035
+        ],
+        "all_five_better_than_previous": false,
+        "all_five_better_than_parent": true
+      }
+    }
+  }
+}

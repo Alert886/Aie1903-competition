@@ -1,0 +1,130 @@
+{
+  "plan": {
+    "reason": "Daily-clock inputs produce the largest positive incremental RMSE seen this round(+0.02770%) but lose MAPE and masked300k. Gap-weighted learning retains positive directions for those metrics. Test their causal training integration once; do not tune a score-fitted output blend.",
+    "arm": "daily_clock_gap_weighted",
+    "inputs": "Exactly daily_clock_event features, no new lags, future observations or forecast-shape feature search.",
+    "training": "Same classifier as gap_weighted_event with known forecast-time(body-tail)^2 sample weights and original capacity. Conditional means, calibration and output bounds unchanged.",
+    "scope": "Combination was motivated after exploratory results on reused dates. Results remain exploratory and require uncertainty and causal replay; no claim of independent acceptance.",
+    "stop": "One combined-training arm. No cap/weight/depth sweep."
+  },
+  "fits": {
+    "625": {
+      "training_max_target": 624,
+      "training_points": 8670
+    },
+    "861": {
+      "training_max_target": 860,
+      "training_points": 15750
+    },
+    "1150": {
+      "training_max_target": 1149,
+      "training_points": 24420
+    },
+    "1439": {
+      "training_max_target": 1438,
+      "training_points": 33090
+    },
+    "1728": {
+      "training_max_target": 1727,
+      "training_points": 41760
+    }
+  },
+  "candidates": {
+    "daily_clock_gap_weighted": {
+      "861": {
+        "metrics": [
+          404732.6581926031,
+          775299.1316539709,
+          32.976827788759906,
+          30.082605486792207,
+          26.225042920399787
+        ],
+        "gain_parent_pct": [
+          0.32667664638530436,
+          0.25204084829556495,
+          0.06673873912849126,
+          0.08757080870612777,
+          0.295443666769879
+        ],
+        "gain_previous_pct": [
+          0.04716360021135291,
+          0.0077498109957718775,
+          0.00994250866110935,
+          0.013441454606788472,
+          0.11259117717726808
+        ]
+      },
+      "1150": {
+        "metrics": [
+          409299.5176270796,
+          789413.9861351921,
+          32.52233323869226,
+          29.440811036477633,
+          25.451074268030478
+        ],
+        "gain_parent_pct": [
+          -0.08266525946212244,
+          -0.11575401382903916,
+          0.1566666170073061,
+          0.2061439026382117,
+          0.19654402376777513
+        ],
+        "gain_previous_pct": [
+          -0.040332799011943976,
+          -0.022949571648545053,
+          -0.007212042912585481,
+          -0.008358026360921755,
+          -0.094681278076858
+        ]
+      },
+      "1439": {
+        "metrics": [
+          433433.16294920736,
+          955108.4290655795,
+          32.093746405539356,
+          29.64953149788792,
+          26.85335822932531
+        ],
+        "gain_parent_pct": [
+          0.12075821016959143,
+          -0.03759763627027013,
+          0.14841048635906295,
+          0.1879369496886163,
+          0.39613576134220896
+        ],
+        "gain_previous_pct": [
+          0.023852469513518937,
+          0.01743468020246608,
+          0.028990879624390953,
+          0.03678577450582088,
+          -0.028050209446983665
+        ]
+      },
+      "pooled": {
+        "metrics": [
+          415821.77958962996,
+          843898.749124438,
+          32.53096914433051,
+          29.724815188678033,
+          26.179575864618247
+        ],
+        "gain_parent_pct": [
+          0.12109665504611566,
+          0.02142320117720642,
+          0.12358137071787345,
+          0.16004632061978885,
+          0.2984184725857486
+        ],
+        "gain_previous_pct": [
+          0.010369581205860179,
+          0.0029349750198304214,
+          0.010492132943185073,
+          0.014066421309277821,
+          -0.0035675302360482775
+        ],
+        "all_five_better_than_previous": false,
+        "all_five_better_than_parent": true
+      }
+    }
+  }
+}

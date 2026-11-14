@@ -1,0 +1,302 @@
+{
+  "plan": {
+    "reason": "Daily-clock input and gap-weighted fitting have complementary empirical error directions but no individual arm retains all5. Test variance reduction of fixed equal means, without solving mixture weights on validation outcomes.",
+    "arms": {
+      "factorial_equal4": [
+        "previous",
+        "gap_weighted_event",
+        "daily_clock_event",
+        "daily_clock_gap_weighted"
+      ],
+      "expanded_equal5": [
+        "previous",
+        "gap_weighted_event",
+        "daily_clock_event",
+        "daily_clock_gap_weighted",
+        "daily_forecast_shape_event"
+      ]
+    },
+    "interpretation": "The first is the complete2x2 ablation grid: original/daily-clock features x unweighted/gap-weighted loss. The second adds the already tested forecast-shape representation once. Weights exactly1/n, no weight/strength sweep.",
+    "math": "MSE(mean(p_k)) = mean(MSE(p_k)) - mean((p_k-mean(p_k))^2). Absolute and masked absolute losses are convex, so cancellation may preserve losses, but there is no guarantee relative to the reference.",
+    "selection_caveat": "This integration follows observed exploratory results and has adaptive selection exposure. It is not an untouched validation, regardless of fixed weights.",
+    "stop": "Exactly two ensembles; freeze outputs before paired block uncertainty and causal model replay. Do not call subpercent pooled changes proof of official success."
+  },
+  "candidates": {
+    "factorial_equal4": {
+      "861": {
+        "metrics": [
+          404844.5081959582,
+          775315.9226924691,
+          32.979671552615706,
+          30.08603228851584,
+          26.242428317993877
+        ],
+        "gain_parent_pct": [
+          0.2991313981187016,
+          0.24988055718488944,
+          0.05812097279310757,
+          0.07618947789966857,
+          0.22934641159829683
+        ],
+        "gain_previous_pct": [
+          0.01954110704117662,
+          0.005584229152721942,
+          0.0013198444905437867,
+          0.002051679498582537,
+          0.046372703396346804
+        ]
+      },
+      "1150": {
+        "metrics": [
+          409193.0115092516,
+          789222.5414857279,
+          32.52515738105864,
+          29.44432212407419,
+          25.438961445255178
+        ],
+        "gain_parent_pct": [
+          -0.056622189095301145,
+          -0.09147445231929563,
+          0.147996519885496,
+          0.1942425671104031,
+          0.2440430629781165
+        ],
+        "gain_previous_pct": [
+          -0.014300744211537264,
+          0.001307483401713494,
+          -0.01589637076817585,
+          -0.020284943217352414,
+          -0.04704363723295746
+        ]
+      },
+      "1439": {
+        "metrics": [
+          433451.9132051317,
+          955116.8923838142,
+          32.09971491224665,
+          29.656526785418542,
+          26.847716921828713
+        ],
+        "gain_parent_pct": [
+          0.11643744861931093,
+          -0.03848408015294513,
+          0.12984098455597337,
+          0.16438804200651358,
+          0.4170603705184961
+        ],
+        "gain_previous_pct": [
+          0.019527515834905085,
+          0.016548723967058088,
+          0.010399169235397743,
+          0.013201205351931478,
+          -0.0070364880085938
+        ]
+      },
+      "pooled": {
+        "metrics": [
+          415829.8109701139,
+          843847.3949884896,
+          32.534847948640326,
+          29.729463238219967,
+          26.179298941267476
+        ],
+        "gain_parent_pct": [
+          0.11916754619598624,
+          0.027507240797108867,
+          0.11167268514169493,
+          0.14443441359798248,
+          0.29947309990960846
+        ],
+        "gain_previous_pct": [
+          0.008438333720139912,
+          0.009020139711768405,
+          -0.0014300367385811086,
+          -0.001568312492095103,
+          -0.0025097085527336915
+        ],
+        "all_five_better_than_previous": false,
+        "all_five_better_than_parent": true
+      }
+    },
+    "expanded_equal5": {
+      "861": {
+        "metrics": [
+          404850.5929044834,
+          775385.868788529,
+          32.97556885097916,
+          30.081276695660115,
+          26.23871562728021
+        ],
+        "gain_parent_pct": [
+          0.2976329197822869,
+          0.24088147534957471,
+          0.07055383495762069,
+          0.09198408168387129,
+          0.24346162893205125
+        ],
+        "gain_previous_pct": [
+          0.018038426534816576,
+          -0.0034368921814964537,
+          0.013759772767940603,
+          0.017858001982706817,
+          0.060513807236450834
+        ]
+      },
+      "1150": {
+        "metrics": [
+          409179.2003432,
+          789220.6004438653,
+          32.524203053263875,
+          29.4432288155613,
+          25.433927503811628
+        ],
+        "gain_parent_pct": [
+          -0.053245057558970466,
+          -0.09122828380307979,
+          0.1509262994763394,
+          0.19794849329124453,
+          0.2637830844780864
+        ],
+        "gain_previous_pct": [
+          -0.010925041117260115,
+          0.0015534237267411655,
+          -0.012961782359988128,
+          -0.016571051332570086,
+          -0.027246014584192402
+        ]
+      },
+      "1439": {
+        "metrics": [
+          433480.526435368,
+          955163.812192164,
+          32.10091622135053,
+          29.6579153425961,
+          26.84742580224922
+        ],
+        "gain_parent_pct": [
+          0.1098438882149555,
+          -0.043398438320063626,
+          0.12610341456322782,
+          0.15971360873374696,
+          0.4181401846268584
+        ],
+        "gain_previous_pct": [
+          0.01292755816678648,
+          0.011637069268632949,
+          0.006657129217280122,
+          0.008519693314734678,
+          -0.005952075263415679
+        ]
+      },
+      "pooled": {
+        "metrics": [
+          415836.7732276838,
+          843885.9144464541,
+          32.533562708531186,
+          29.727977502128716,
+          26.17630520158164
+        ],
+        "gain_parent_pct": [
+          0.1174952368437121,
+          0.022943754252835458,
+          0.11561862289135583,
+          0.14942471619830977,
+          0.31087437634367276
+        ],
+        "gain_previous_pct": [
+          0.006764170423589899,
+          0.004455809278991474,
+          0.0025203689635655557,
+          0.0034292866247342957,
+          0.008926101194084435
+        ],
+        "all_five_better_than_previous": true,
+        "all_five_better_than_parent": true
+      }
+    }
+  },
+  "uncertainty": {
+    "factorial_equal4": {
+      "parent": {
+        "gain_pct_interval95": [
+          [
+            -0.03868870222367815,
+            -0.0807502077352168,
+            0.009268728936169536,
+            0.013817448229517528,
+            0.08955440498107259
+          ],
+          [
+            0.2707915729008047,
+            0.14021375882468778,
+            0.2161320498540381,
+            0.2759594275973809,
+            0.5111604415312639
+          ]
+        ],
+        "all_positive_resample_fraction": 0.6848
+      },
+      "previous": {
+        "gain_pct_interval95": [
+          [
+            -0.011084952560533878,
+            -0.004802331360128641,
+            -0.010570054562497044,
+            -0.013123273024309157,
+            -0.021728777375707442
+          ],
+          [
+            0.029946119219619864,
+            0.027228938621423882,
+            0.00757759976020594,
+            0.009762981910165216,
+            0.016607642636835004
+          ]
+        ],
+        "all_positive_resample_fraction": 0.3402
+      },
+      "scope": "Descriptive paired60min circular blocks within each of3 reused dates,30Cells together,5000samples seed1903. No multiple-selection correction or official-success probability."
+    },
+    "expanded_equal5": {
+      "parent": {
+        "gain_pct_interval95": [
+          [
+            -0.042175698666264694,
+            -0.08685900603258523,
+            0.013295342116673993,
+            0.01938947922751955,
+            0.10135604622333871
+          ],
+          [
+            0.2698364809868144,
+            0.1354607618237724,
+            0.21986484462419315,
+            0.27966877705677184,
+            0.5203332789037011
+          ]
+        ],
+        "all_positive_resample_fraction": 0.656
+      },
+      "previous": {
+        "gain_pct_interval95": [
+          [
+            -0.00817788326752833,
+            -0.0061660257652501604,
+            -0.004621989226481493,
+            -0.005657277454065857,
+            -0.006151281428223854
+          ],
+          [
+            0.023148903222873482,
+            0.01778319391736752,
+            0.009694558299653539,
+            0.012479218904693496,
+            0.02420637434751181
+          ]
+        ],
+        "all_positive_resample_fraction": 0.6304
+      },
+      "scope": "Descriptive paired60min circular blocks within each of3 reused dates,30Cells together,5000samples seed1903. No multiple-selection correction or official-success probability."
+    }
+  }
+}

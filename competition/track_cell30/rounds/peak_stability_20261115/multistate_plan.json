@@ -1,0 +1,9 @@
+{
+  "closest_old": "F24 binary hurdle and original native quantile probability shrinkage. This round gap-weighted binary classifier improves four losses but loses masked1m by0.01415% relative to previous candidate.",
+  "difference": "A supervised coherent four-state classifier learns [0,300k),[300k,1m),[1m,3m),[3m,infinity). This refines the heterogeneous binary non-event class instead of changing outer weights. Native per-state means and the existing learned tail mean remain fixed.",
+  "arms": ["multistate_raw", "multistate_prior_calibrated"],
+  "training": "Multiclass LightGBM,60rounds,depth2,4leaves,minleaf300,seed1903; earlier resolved causal features only. No Cell-ID overrides or extra data.",
+  "calibration": "From prior issued learned-state probabilities only, target<origin, cold336 excluded. Class ratio=(observed_count+predicted_mass)/(2*predicted_mass), apply normalized ratio to current class vector. This is a fixed50% prior shrink, not a calibration-weight sweep.",
+  "prediction": "middle+.25*same_flow_gate*clip(sum(class_probability*conditional_state_mean)-native_mean,+/- .2parent).",
+  "stop": "Two arms only. Require all five pooled metrics strictly better than previous candidate before export; report date regressions."
+}
