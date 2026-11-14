@@ -1,0 +1,38 @@
+{
+  "recipes": {
+    "balanced": [
+      0.35,
+      0.35,
+      0.15,
+      0.15
+    ],
+    "mask_priority": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ]
+  },
+  "params": {
+    "seed": 1903,
+    "num_leaves": 7,
+    "max_depth": 3,
+    "learning_rate": 0.035,
+    "min_data_in_leaf": 600,
+    "lambda_l2": 15,
+    "lambda_l1": 0.1,
+    "feature_fraction": 1.0,
+    "bagging_fraction": 1.0,
+    "num_threads": 8,
+    "verbosity": -1,
+    "deterministic": true,
+    "force_col_wise": true
+  },
+  "rounds": 180,
+  "primary_blend": 0.25,
+  "residual_bound": ".6*GPU1+10000",
+  "truth_min": 625,
+  "no_blind_window": true,
+  "legacy_prediction_sunday_exposure": true,
+  "new_sunday_labels_read": false
+}
