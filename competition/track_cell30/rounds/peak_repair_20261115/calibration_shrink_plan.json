@@ -1,0 +1,8 @@
+{
+  "arm": "one_day_calibration_shrink",
+  "calibrated_weight": "n_unique_resolved_rows_from_trained_event_forecasts/(n+288)",
+  "prior": "One observed day, reused from earlier context/ridge shrinkage; counts timestamps, not Cell observations as independent dates",
+  "construction": "Convex blend of already bounded raw-flow and calibrated-flow forecasts; same function at each origin and formal1728",
+  "reason": "Full past-only calibration yields five positive pooled gains, but loses some prior MAPE/300k gain; stabilize a short calibration history without selecting a constant blend on outer scores.",
+  "restriction": "Single fixed prior; no retry or sweep of pseudo-days/mixture weights after the result; windows remain reused, not blind."
+}

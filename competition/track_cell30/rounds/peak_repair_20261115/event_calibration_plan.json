@@ -1,0 +1,11 @@
+{
+  "arms": [
+    "event_flow_protected",
+    "event_calibrated_flow"
+  ],
+  "reason": "Event probability+size repaired RMSE and improved high-mask MAPE, but ordinary MAPE regressed; separate probability-floor miscalibration from unsafe low-flow activation.",
+  "low_flow_gate": "expit(log(parent/1m)/.35)^2, uses the existing 1m threshold and width, no tuning",
+  "probability_calibration": "Fixed eight probability bins, Jeffreys event rates, monotone interpolation; fit only earlier issued learned-event forecasts whose targets are already observed, exclude cold336 fallback",
+  "correction": "middle+.25*flow_gate*clip((1-p_cal)*native_body_mean+p_cal*learned_tail_mean-native_mean,-.2parent,.2parent)",
+  "selection": "Two fixed paired arms. No test-label gates, no outer calibration, no threshold sweep."
+}

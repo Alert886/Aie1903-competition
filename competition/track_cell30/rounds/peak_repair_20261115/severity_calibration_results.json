@@ -1,0 +1,357 @@
+{
+  "plan": {
+    "arm": "severity_mean_calibration",
+    "same_fixed_bins": [
+      0.0,
+      0.01,
+      0.03,
+      0.05,
+      0.1,
+      0.2,
+      0.4,
+      0.7,
+      1.000001
+    ],
+    "derivation": "Given known past forecast body m0 and tail m1, squared-loss calibration solves sum_i[m0_i+a(p_i)*(m1_i-m0_i)-y_i]^2. Per-bin unconstrained a=sum(gap*(y-m0))/sum(gap^2); use weighted isotonic regression and clip a to[0,1].",
+    "interpretation": "a is a conditional-mean mixture coefficient, NOT a calibrated probability. Larger event magnitudes affect squared loss via gap^2.",
+    "causality": "Only earlier issued event-model outputs with target<origin, cold336 excluded; same independent temporal replay as probability calibration.",
+    "inference": "unchanged flow protection, .25 blend, .2parent cap, and middle anchor",
+    "reason": "Frequency-calibrated positive pooled RMSE hides regressions on two later windows; compare loss-aligned tail severity calibration, not another mixture-prior sweep."
+  },
+  "fits": {
+    "625": {
+      "fitted": false
+    },
+    "861": {
+      "fitted": true,
+      "max_target": 860,
+      "bins": [
+        {
+          "bin": 1,
+          "n": 2934,
+          "unconstrained_mean_mixture_weight": 0.022853952247478913,
+          "squared_scale_weight": 3.349941063215003e+16
+        },
+        {
+          "bin": 2,
+          "n": 1766,
+          "unconstrained_mean_mixture_weight": 0.004260056799143549,
+          "squared_scale_weight": 1.2296445992054404e+16
+        },
+        {
+          "bin": 3,
+          "n": 1365,
+          "unconstrained_mean_mixture_weight": 0.04899677798266404,
+          "squared_scale_weight": 6350468668034780.0
+        },
+        {
+          "bin": 4,
+          "n": 380,
+          "unconstrained_mean_mixture_weight": 0.16464062525071166,
+          "squared_scale_weight": 1329405669370049.5
+        },
+        {
+          "bin": 5,
+          "n": 461,
+          "unconstrained_mean_mixture_weight": 0.46083458179067344,
+          "squared_scale_weight": 1366081792082837.2
+        },
+        {
+          "bin": 6,
+          "n": 174,
+          "unconstrained_mean_mixture_weight": 0.9965786568552234,
+          "squared_scale_weight": 466258150488562.5
+        }
+      ],
+      "x_thresholds": [
+        0.02325735760880631,
+        0.034780724996825996,
+        0.07394205284675623,
+        0.12775669981686352,
+        0.2968693627581243,
+        0.4506759069783088
+      ],
+      "mixture_weight_thresholds": [
+        0.01786138636889854,
+        0.01786138636889854,
+        0.04899677798266404,
+        0.16464062525071166,
+        0.46083458179067344,
+        0.9965786568552234
+      ]
+    },
+    "1150": {
+      "fitted": true,
+      "max_target": 1149,
+      "bins": [
+        {
+          "bin": 1,
+          "n": 5152,
+          "unconstrained_mean_mixture_weight": 0.010303545200865204,
+          "squared_scale_weight": 6.601337307727302e+16
+        },
+        {
+          "bin": 2,
+          "n": 5849,
+          "unconstrained_mean_mixture_weight": 0.01331241875701035,
+          "squared_scale_weight": 4.563023308715814e+16
+        },
+        {
+          "bin": 3,
+          "n": 2337,
+          "unconstrained_mean_mixture_weight": 0.028610634188292246,
+          "squared_scale_weight": 1.0993911060679132e+16
+        },
+        {
+          "bin": 4,
+          "n": 803,
+          "unconstrained_mean_mixture_weight": 0.12723369688395708,
+          "squared_scale_weight": 2977578751348619.0
+        },
+        {
+          "bin": 5,
+          "n": 856,
+          "unconstrained_mean_mixture_weight": 0.37327188185471394,
+          "squared_scale_weight": 2472841942181203.5
+        },
+        {
+          "bin": 6,
+          "n": 753,
+          "unconstrained_mean_mixture_weight": 0.6778441055463236,
+          "squared_scale_weight": 1901401641186055.5
+        }
+      ],
+      "x_thresholds": [
+        0.024335647161476733,
+        0.032893034252819406,
+        0.06816066022581649,
+        0.13695082585321655,
+        0.31691951439807975,
+        0.4900948271901811
+      ],
+      "mixture_weight_thresholds": [
+        0.010303545200865204,
+        0.01331241875701035,
+        0.028610634188292246,
+        0.12723369688395708,
+        0.37327188185471394,
+        0.6778441055463236
+      ]
+    },
+    "1439": {
+      "fitted": true,
+      "max_target": 1438,
+      "bins": [
+        {
+          "bin": 1,
+          "n": 8729,
+          "unconstrained_mean_mixture_weight": 0.004930526261731331,
+          "squared_scale_weight": 1.1640931038046904e+17
+        },
+        {
+          "bin": 2,
+          "n": 8680,
+          "unconstrained_mean_mixture_weight": 0.023726304672064803,
+          "squared_scale_weight": 6.82490768009591e+16
+        },
+        {
+          "bin": 3,
+          "n": 3255,
+          "unconstrained_mean_mixture_weight": 0.03345094123172153,
+          "squared_scale_weight": 1.5957500452534254e+16
+        },
+        {
+          "bin": 4,
+          "n": 1243,
+          "unconstrained_mean_mixture_weight": 0.14313334627267169,
+          "squared_scale_weight": 4862778941106715.0
+        },
+        {
+          "bin": 5,
+          "n": 1286,
+          "unconstrained_mean_mixture_weight": 0.3177531962733917,
+          "squared_scale_weight": 3715372846486054.0
+        },
+        {
+          "bin": 6,
+          "n": 1227,
+          "unconstrained_mean_mixture_weight": 0.6516413338420828,
+          "squared_scale_weight": 3110217453207868.0
+        }
+      ],
+      "x_thresholds": [
+        0.024943009003261293,
+        0.034021702547824405,
+        0.06627224733824984,
+        0.13933621640795457,
+        0.3105122034959776,
+        0.509199725324119
+      ],
+      "mixture_weight_thresholds": [
+        0.004930526261731331,
+        0.023726304672064803,
+        0.03345094123172153,
+        0.14313334627267169,
+        0.3177531962733917,
+        0.6516413338420828
+      ]
+    },
+    "1728": {
+      "fitted": true,
+      "max_target": 1727,
+      "bins": [
+        {
+          "bin": 1,
+          "n": 12336,
+          "unconstrained_mean_mixture_weight": 0.006497618905773406,
+          "squared_scale_weight": 1.6855243108369968e+17
+        },
+        {
+          "bin": 2,
+          "n": 11227,
+          "unconstrained_mean_mixture_weight": 0.033324557236608765,
+          "squared_scale_weight": 8.823812186177883e+16
+        },
+        {
+          "bin": 3,
+          "n": 4417,
+          "unconstrained_mean_mixture_weight": 0.031931881512535516,
+          "squared_scale_weight": 2.160089101653527e+16
+        },
+        {
+          "bin": 4,
+          "n": 1706,
+          "unconstrained_mean_mixture_weight": 0.14615190413762055,
+          "squared_scale_weight": 6358875663492646.0
+        },
+        {
+          "bin": 5,
+          "n": 1843,
+          "unconstrained_mean_mixture_weight": 0.28657918241780905,
+          "squared_scale_weight": 4957313809855925.0
+        },
+        {
+          "bin": 6,
+          "n": 1561,
+          "unconstrained_mean_mixture_weight": 0.6822595674027092,
+          "squared_scale_weight": 3792864404205855.0
+        }
+      ],
+      "x_thresholds": [
+        0.025004761124516484,
+        0.03496733512166963,
+        0.06538854703272332,
+        0.14211939719327496,
+        0.301923247199923,
+        0.5249533655702345
+      ],
+      "mixture_weight_thresholds": [
+        0.006497618905773406,
+        0.033050674253242845,
+        0.033050674253242845,
+        0.14615190413762055,
+        0.28657918241780905,
+        0.6822595674027092
+      ]
+    }
+  },
+  "candidates": {
+    "severity_mean_calibration": {
+      "861": {
+        "metrics": [
+          404911.99590894306,
+          775380.6915782063,
+          32.972107927124874,
+          30.077489830708387,
+          26.267198627174587
+        ],
+        "gain_pct": [
+          0.28251123045351934,
+          0.24154756169315617,
+          0.08104184823620741,
+          0.10456127937749082,
+          0.13517258337631954
+        ]
+      },
+      "1150": {
+        "metrics": [
+          409261.63862882677,
+          789685.231600216,
+          32.49467686995336,
+          29.408965016767763,
+          25.433540788759544
+        ],
+        "gain_pct": [
+          -0.07340301765816903,
+          -0.15015414447108189,
+          0.24157147373745635,
+          0.31409055887207105,
+          0.2652995430082683
+        ]
+      },
+      "1439": {
+        "metrics": [
+          433552.5663166899,
+          955568.9074654131,
+          32.07489517513226,
+          29.627971461695786,
+          26.83505936424743
+        ],
+        "gain_pct": [
+          0.09324320017322085,
+          -0.08582792246700777,
+          0.2070613305656277,
+          0.26051656842321913,
+          0.4640094945778439
+        ]
+      },
+      "pooled": {
+        "metrics": [
+          415908.7336181532,
+          844182.0338438915,
+          32.51389332407017,
+          29.705330430674735,
+          26.181291883255124
+        ],
+        "gain_pct": [
+          0.10021060857953179,
+          -0.012138174650400124,
+          0.17600746860613192,
+          0.22549188602213333,
+          0.29188323408868566
+        ],
+        "increment_vs_middle_pct": [
+          0.09654319308670667,
+          0.023025363225792628,
+          0.10721627056623495,
+          0.13783474085762304,
+          0.054931155249737795
+        ],
+        "all_five_positive": false,
+        "preserves_four_middle_gains": true
+      },
+      "true_bands_diagnostic_only": {
+        "0": {
+          "count": 3686,
+          "MSE_change": 168747.03566782232,
+          "MAE_change": 0.630619136334254
+        },
+        "300000": {
+          "count": 7736,
+          "MSE_change": -310705204.365221,
+          "MAE_change": -140.92278386881603
+        },
+        "1000000": {
+          "count": 12478,
+          "MSE_change": 567482212.250805,
+          "MAE_change": 443.792329752574
+        },
+        "3000000": {
+          "count": 2110,
+          "MSE_change": -83973470.77761228,
+          "MAE_change": -720.7029195335534
+        }
+      }
+    }
+  }
+}

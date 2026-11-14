@@ -1,0 +1,335 @@
+{
+  "plan": {
+    "arms": [
+      "mse_veto",
+      "joint_veto"
+    ],
+    "prediction_rule": "Keep original middle action unless a learned risk veto cancels a negative correction; positive corrections are always retained.",
+    "learning_task": "Five conditional expected loss differences between retaining and cancelling the negative action, from already resolved forecasts. MSE target divided by2*reference RMSE^2; absolute-risk targets use their reference risks.",
+    "veto": {
+      "mse_veto": "predicted MSE difference>0",
+      "joint_veto": "all five predicted risk differences>0"
+    },
+    "capacity": "5 fixed depth2 four-leaf LightGBM regressors, 60 rounds, minleaf300, L2=20, seed1903",
+    "features": "Forecast quantiles, alternative forecasts, causal history levels, past relative-error summaries, correction size, known clock/horizon; no future actuals or fixed troublesome Cell IDs",
+    "validation": "Same three historical windows; no depth/threshold/round tuning. Training risk accuracy is not acceptance."
+  },
+  "fits": {
+    "861": {
+      "max_training_target": 860,
+      "unique_resolved_rows": 525,
+      "negative_training_points": 3919,
+      "params": {
+        "objective": "regression",
+        "num_leaves": 4,
+        "max_depth": 2,
+        "min_data_in_leaf": 300,
+        "learning_rate": 0.03,
+        "lambda_l2": 20,
+        "num_threads": 4,
+        "seed": 1903,
+        "verbosity": -1,
+        "deterministic": true,
+        "force_col_wise": true
+      },
+      "rounds": 60,
+      "training_risk_prediction_mse": [
+        0.0011865241872273742,
+        0.0006385150146569006,
+        0.0005546611943076365,
+        0.0008504925310103851,
+        0.0022950960898533604
+      ],
+      "veto_fraction": {
+        "mse_veto": 0.22606689734717417,
+        "joint_veto": 0.000461361014994233
+      }
+    },
+    "1150": {
+      "max_training_target": 1149,
+      "unique_resolved_rows": 814,
+      "negative_training_points": 5879,
+      "params": {
+        "objective": "regression",
+        "num_leaves": 4,
+        "max_depth": 2,
+        "min_data_in_leaf": 300,
+        "learning_rate": 0.03,
+        "lambda_l2": 20,
+        "num_threads": 4,
+        "seed": 1903,
+        "verbosity": -1,
+        "deterministic": true,
+        "force_col_wise": true
+      },
+      "rounds": 60,
+      "training_risk_prediction_mse": [
+        0.0013624547220271214,
+        0.0006007381175089223,
+        0.0006479879545456083,
+        0.00101319673269916,
+        0.002778984658174424
+      ],
+      "veto_fraction": {
+        "mse_veto": 0.2664359861591695,
+        "joint_veto": 0.0
+      }
+    },
+    "1439": {
+      "max_training_target": 1438,
+      "unique_resolved_rows": 1103,
+      "negative_training_points": 8189,
+      "params": {
+        "objective": "regression",
+        "num_leaves": 4,
+        "max_depth": 2,
+        "min_data_in_leaf": 300,
+        "learning_rate": 0.03,
+        "lambda_l2": 20,
+        "num_threads": 4,
+        "seed": 1903,
+        "verbosity": -1,
+        "deterministic": true,
+        "force_col_wise": true
+      },
+      "rounds": 60,
+      "training_risk_prediction_mse": [
+        0.0014177465635151487,
+        0.0005244769338205659,
+        0.0006806506625519816,
+        0.001081577584050497,
+        0.002997013615738822
+      ],
+      "veto_fraction": {
+        "mse_veto": 0.28685121107266437,
+        "joint_veto": 0.0
+      }
+    },
+    "1728": {
+      "max_training_target": 1727,
+      "unique_resolved_rows": 1392,
+      "negative_training_points": 10676,
+      "params": {
+        "objective": "regression",
+        "num_leaves": 4,
+        "max_depth": 2,
+        "min_data_in_leaf": 300,
+        "learning_rate": 0.03,
+        "lambda_l2": 20,
+        "num_threads": 4,
+        "seed": 1903,
+        "verbosity": -1,
+        "deterministic": true,
+        "force_col_wise": true
+      },
+      "rounds": 60,
+      "training_risk_prediction_mse": [
+        0.0013743174093736842,
+        0.00046217982171204797,
+        0.0006937783152001286,
+        0.0011010904657198178,
+        0.002987662321548077
+      ],
+      "veto_fraction": {
+        "mse_veto": 0.2910034602076125,
+        "joint_veto": 0.0
+      }
+    }
+  },
+  "candidates": {
+    "mse_veto": {
+      "861": {
+        "metrics": [
+          405954.10017348063,
+          776861.1644118181,
+          33.02093136394889,
+          30.134665143365208,
+          26.287040669152155
+        ],
+        "gain_pct": [
+          0.02587269826469507,
+          0.051073797821798994,
+          -0.06691311271522782,
+          -0.08533332200013621,
+          0.05973545261075408
+        ]
+      },
+      "1150": {
+        "metrics": [
+          408860.7275414567,
+          788109.681387808,
+          32.59483616871646,
+          29.5267559624894,
+          25.478681623263437
+        ],
+        "gain_pct": [
+          0.024628493321088296,
+          0.049661668615941235,
+          -0.06591686618011572,
+          -0.08517876398568269,
+          0.08828496037437406
+        ]
+      },
+      "1439": {
+        "metrics": [
+          433935.8516938798,
+          954597.4429289096,
+          32.15629424593335,
+          29.722601936125475,
+          26.954912498257283
+        ],
+        "gain_pct": [
+          0.004919887295229408,
+          0.015922805998169753,
+          -0.046191328121159,
+          -0.058047078389544815,
+          0.01945298188595901
+        ]
+      },
+      "pooled": {
+        "metrics": [
+          416250.22646960575,
+          843778.48924049,
+          32.5906872595329,
+          29.795145207243873,
+          26.243499971864477
+        ],
+        "gain_pct": [
+          0.01818524777018604,
+          0.03567065924677815,
+          -0.05976488765035981,
+          -0.07617872405458748,
+          0.05497164888106365
+        ],
+        "increment_vs_middle_pct": [
+          0.014514821049005366,
+          0.07081738788587977,
+          -0.12871856228973133,
+          -0.16410090269267652,
+          -0.18254344021659819
+        ],
+        "all_five_positive": false,
+        "preserves_four_middle_gains": false
+      },
+      "true_bands_diagnostic_only": {
+        "0": {
+          "count": 3686,
+          "MSE_change": 0.0,
+          "MAE_change": 0.0
+        },
+        "300000": {
+          "count": 7736,
+          "MSE_change": 183096557.24845725,
+          "MAE_change": 220.93617200136168
+        },
+        "1000000": {
+          "count": 12478,
+          "MSE_change": -416056072.4315379,
+          "MAE_change": -254.72631076042964
+        },
+        "3000000": {
+          "count": 2110,
+          "MSE_change": -275235560.5186258,
+          "MAE_change": -41.91976430194104
+        }
+      }
+    },
+    "joint_veto": {
+      "861": {
+        "metrics": [
+          405707.60390646046,
+          777181.4581936644,
+          32.96541575356863,
+          30.070067056934274,
+          26.217094445223886
+        ],
+        "gain_pct": [
+          0.08657721921410122,
+          0.009865637301886832,
+          0.10132186827582768,
+          0.12921430883116036,
+          0.3256628428964681
+        ]
+      },
+      "1150": {
+        "metrics": [
+          409177.0983438052,
+          788877.7458646719,
+          32.567502495441204,
+          29.49476582381546,
+          25.451558220731663
+        ],
+        "gain_pct": [
+          -0.05273107282959266,
+          -0.04774647917851205,
+          0.017997317755391595,
+          0.023256404169391676,
+          0.19464625899766608
+        ]
+      },
+      "1439": {
+        "metrics": [
+          434057.8483262984,
+          955299.0940571974,
+          32.114224134943214,
+          29.673740869509995,
+          26.909384344973564
+        ],
+        "gain_pct": [
+          -0.023192708113883853,
+          -0.0575677958190246,
+          0.08469920115203866,
+          0.10643861886598938,
+          0.18832497026006756
+        ]
+      },
+      "pooled": {
+        "metrics": [
+          416314.1835255213,
+          844380.5374330262,
+          32.549047461317684,
+          29.74663010459301,
+          26.196138872980335
+        ],
+        "gain_pct": [
+          0.0028229918240918472,
+          -0.035655339892959326,
+          0.06807741239702736,
+          0.0867742016630868,
+          0.23534036402159675
+        ],
+        "increment_vs_middle_pct": [
+          -0.0008479988599985333,
+          -0.00048353355310837287,
+          -0.000788162931164571,
+          -0.0010048142720764375,
+          -0.0017460865319174346
+        ],
+        "all_five_positive": false,
+        "preserves_four_middle_gains": false
+      },
+      "true_bands_diagnostic_only": {
+        "0": {
+          "count": 3686,
+          "MSE_change": 0.0,
+          "MAE_change": 0.0
+        },
+        "300000": {
+          "count": 7736,
+          "MSE_change": -18610632.753324706,
+          "MAE_change": 87.5317435560792
+        },
+        "1000000": {
+          "count": 12478,
+          "MSE_change": -432902560.6732324,
+          "MAE_change": -398.89954114860194
+        },
+        "3000000": {
+          "count": 2110,
+          "MSE_change": 959671208.4472681,
+          "MAE_change": 299.61495044713433
+        }
+      }
+    }
+  }
+}

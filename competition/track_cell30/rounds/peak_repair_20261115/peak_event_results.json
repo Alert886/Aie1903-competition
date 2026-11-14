@@ -1,0 +1,288 @@
+{
+  "plan": {
+    "arms": [
+      "event_probability",
+      "event_probability_size"
+    ],
+    "threshold": 3000000.0,
+    "event_classifier": "LightGBM binary, no class reweighting, natural event probability, depth2 leaves4 minleaf300 60rounds lr.03 L2=20 seed1903",
+    "tail_regressor": "Same fixed capacity, trained only on earlier actual >=3m rows; conditional mean targets in millions; zero prior-event cases use unchanged native distribution",
+    "probability_control": "Replace native event probability only, retain native conditional means; missing native tail support uses the earlier observed tail mean",
+    "size_arm": "Replace event probability and tail conditional mean, retain native body mean",
+    "correction": "middle + .25*clip(new distribution mean-native distribution mean,-.2parent,.2parent)",
+    "reason": "99.9847% of the original peak-cohort added MSE occurs where parent forecast<3m, so predicted-high-only routing misses the relevant cases.",
+    "validation": "Same historical windows; assess event Brier/logloss and all five forecast metrics separately. No probability threshold/round/cap search; no official hidden-label access."
+  },
+  "fits": {
+    "625": {
+      "max_training_target": 624,
+      "training_event_count": 630,
+      "training_rows": 8670,
+      "min_training_target": 336
+    },
+    "861": {
+      "max_training_target": 860,
+      "training_event_count": 1267,
+      "training_rows": 15750,
+      "min_training_target": 336
+    },
+    "1150": {
+      "max_training_target": 1149,
+      "training_event_count": 1955,
+      "training_rows": 24420,
+      "min_training_target": 336
+    },
+    "1439": {
+      "max_training_target": 1438,
+      "training_event_count": 2677,
+      "training_rows": 33090,
+      "min_training_target": 336
+    },
+    "1728": {
+      "max_training_target": 1727,
+      "training_event_count": 3377,
+      "training_rows": 41760,
+      "min_training_target": 336
+    }
+  },
+  "event_validation": {
+    "861": {
+      "native": {
+        "brier": 0.0493984916623725,
+        "logloss": 0.21674375137455212,
+        "average_probability": 0.08358860270572356,
+        "actual_fraction": 0.07935409457900808
+      },
+      "learned": {
+        "brier": 0.05065795314600057,
+        "logloss": 0.18615155014002024,
+        "average_probability": 0.0845378797170604,
+        "actual_fraction": 0.07935409457900808
+      }
+    },
+    "1150": {
+      "native": {
+        "brier": 0.05243278859927589,
+        "logloss": 0.24413295355183354,
+        "average_probability": 0.08530320471713687,
+        "actual_fraction": 0.08327566320645906
+      },
+      "learned": {
+        "brier": 0.05339469866139572,
+        "logloss": 0.19635409364204054,
+        "average_probability": 0.08058796374010357,
+        "actual_fraction": 0.08327566320645906
+      }
+    },
+    "1439": {
+      "native": {
+        "brier": 0.04919075415383408,
+        "logloss": 0.24072276257466452,
+        "average_probability": 0.076264723921238,
+        "actual_fraction": 0.08073817762399077
+      },
+      "learned": {
+        "brier": 0.050058463947666096,
+        "logloss": 0.18653940388800055,
+        "average_probability": 0.07868015159039042,
+        "actual_fraction": 0.08073817762399077
+      }
+    }
+  },
+  "candidates": {
+    "event_probability": {
+      "861": {
+        "metrics": [
+          405353.18537556805,
+          777094.0494822176,
+          33.403012426503246,
+          30.046268244506884,
+          25.89245491132086
+        ],
+        "gain_pct": [
+          0.17385970585578336,
+          0.021111413574459448,
+          -1.2247748358519273,
+          0.208256570065235,
+          1.5599045100797682
+        ]
+      },
+      "1150": {
+        "metrics": [
+          409245.90442828514,
+          788945.732460849,
+          33.140995172605834,
+          29.511332878727597,
+          25.186502315831266
+        ],
+        "gain_pct": [
+          -0.06955566221769072,
+          -0.05636873500201034,
+          -1.7426211513626555,
+          -0.03290000714042396,
+          1.2340324576853856
+        ]
+      },
+      "1439": {
+        "metrics": [
+          433738.5853529564,
+          955312.7896248471,
+          32.67754788568471,
+          29.749717772488093,
+          26.640938731432186
+        ],
+        "gain_pct": [
+          0.05037744395293142,
+          -0.05900226298971578,
+          -1.667940431864312,
+          -0.14932972037260406,
+          1.1840373209573762
+        ]
+      },
+      "pooled": {
+        "metrics": [
+          416112.5583856032,
+          844380.059872264,
+          33.07385182826461,
+          29.769590657008532,
+          25.910458918742705
+        ],
+        "gain_pct": [
+          0.05125262887116788,
+          -0.035598762198785217,
+          -1.543174328032637,
+          0.009654109407919442,
+          1.3233160972979108
+        ],
+        "increment_vs_middle_pct": [
+          0.04758341608473993,
+          -0.0004269757512442851,
+          -1.6131502570419176,
+          -0.07819266057835783,
+          1.0888151745839347
+        ],
+        "all_five_positive": false,
+        "preserves_four_middle_gains": false
+      },
+      "true_bands_diagnostic_only": {
+        "0": {
+          "count": 3686,
+          "MSE_change": 184249778.53707618,
+          "MAE_change": 709.2716256815982
+        },
+        "300000": {
+          "count": 7736,
+          "MSE_change": 71533410.47722514,
+          "MAE_change": 834.5742801038191
+        },
+        "1000000": {
+          "count": 12478,
+          "MSE_change": -4322689843.495595,
+          "MAE_change": -3197.5775145613056
+        },
+        "3000000": {
+          "count": 2110,
+          "MSE_change": 4574258183.703947,
+          "MAE_change": 1440.3536217123424
+        }
+      }
+    },
+    "event_probability_size": {
+      "861": {
+        "metrics": [
+          405192.57427266537,
+          776749.0819924284,
+          33.43449382496307,
+          30.076513844595258,
+          25.895180180063633
+        ],
+        "gain_pct": [
+          0.21341332741251495,
+          0.06549402884549194,
+          -1.320176335271328,
+          0.10780279193406406,
+          1.5495433559832184
+        ]
+      },
+      "1150": {
+        "metrics": [
+          409411.19497577386,
+          788365.603478028,
+          33.220271362900164,
+          29.595773080637088,
+          25.209625379583965
+        ],
+        "gain_pct": [
+          -0.1099728086408458,
+          0.01720489247418744,
+          -1.985998495749297,
+          -0.3191221953725121,
+          1.14335802677632
+        ]
+      },
+      "1439": {
+        "metrics": [
+          433734.2933094706,
+          954814.3412481094,
+          32.75146360687055,
+          29.816564229467673,
+          26.64427894839549
+        ],
+        "gain_pct": [
+          0.05136649159794837,
+          -0.006795019668315305,
+          -1.8979105374790306,
+          -0.3743613630888154,
+          1.171647864335268
+        ]
+      },
+      "pooled": {
+        "metrics": [
+          416112.6875193033,
+          843905.5806934044,
+          33.1354095982446,
+          29.830059290916278,
+          25.920206438920246
+        ],
+        "gain_pct": [
+          0.051221611418539315,
+          0.020613849885631197,
+          -1.7321686852904694,
+          -0.19344843538786627,
+          1.286193907744615
+        ],
+        "increment_vs_middle_pct": [
+          0.047552397493422216,
+          0.055765872389024196,
+          -1.8022748550157175,
+          -0.2814736416259178,
+          1.0516047657334493
+        ],
+        "all_five_positive": false,
+        "preserves_four_middle_gains": false
+      },
+      "true_bands_diagnostic_only": {
+        "0": {
+          "count": 3686,
+          "MSE_change": 190421795.43686572,
+          "MAE_change": 728.1562844026214
+        },
+        "300000": {
+          "count": 7736,
+          "MSE_change": 302266300.44743425,
+          "MAE_change": 1129.022635309175
+        },
+        "1000000": {
+          "count": 12478,
+          "MSE_change": -4489950545.909372,
+          "MAE_change": -3130.0692234862336
+        },
+        "3000000": {
+          "count": 2110,
+          "MSE_change": 3703557594.831638,
+          "MAE_change": 1059.6414504110132
+        }
+      }
+    }
+  }
+}

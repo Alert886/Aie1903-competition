@@ -1,0 +1,155 @@
+{
+  "plan": {
+    "candidate": "balanced_event_calibration",
+    "formula": ".5*event_calibrated_flow+.5*severity_mean_calibration",
+    "weights": [
+      0.5,
+      0.5
+    ],
+    "weight_search": false,
+    "reason": "Frequency and squared-loss severity calibration optimize different estimates; take the fixed equal prediction average, preserving the bounded forecasting rule.",
+    "selection_exposure": "This integration follows exploratory component results on reused dates. Equal averaging removes a fitted mixture coefficient but does not eliminate selection bias.",
+    "evaluation": "Freeze recipe before computing paired block uncertainty; report per-window results and preserve both positive and negative evidence."
+  },
+  "candidates": {
+    "balanced_event_calibration": {
+      "861": {
+        "metrics": [
+          404923.6347568611,
+          775359.2205281002,
+          32.98010683873879,
+          30.08664957013688,
+          26.254603287304185
+        ],
+        "gain_pct": [
+          0.27964493679395463,
+          0.24430997086077877,
+          0.05680187799902425,
+          0.07413931950230879,
+          0.18305859742236974
+        ]
+      },
+      "1150": {
+        "metrics": [
+          409134.50223060645,
+          789232.8605743807,
+          32.51998788321096,
+          29.43835057137666,
+          25.426999659776005
+        ],
+        "gain_pct": [
+          -0.04231539346759572,
+          -0.09278314884528793,
+          0.16386684177294164,
+          0.2144840023696637,
+          0.2909498268300226
+        ]
+      },
+      "1439": {
+        "metrics": [
+          433536.5721279041,
+          955274.9782030834,
+          32.103053363095604,
+          29.66044232131767,
+          26.84582791836643
+        ],
+        "gain_pct": [
+          0.09692886058300099,
+          -0.05504191285421456,
+          0.1194542375688945,
+          0.15120679777446133,
+          0.42406701910212563
+        ]
+      },
+      "pooled": {
+        "metrics": [
+          415864.9030384572,
+          843923.5180688798,
+          32.53438269501512,
+          29.728996994646323,
+          26.178641933651875
+        ],
+        "gain_pct": [
+          0.11073855696484003,
+          0.018488768798119448,
+          0.11310110449292976,
+          0.14600043634700466,
+          0.3019752297641842
+        ],
+        "increment_vs_middle_pct": [
+          0.10707152796294306,
+          0.053641538464510585,
+          0.04426655611167174,
+          0.058273453769353,
+          0.0650471341217096
+        ],
+        "all_five_positive": true,
+        "preserves_four_middle_gains": true
+      },
+      "true_bands_diagnostic_only": {
+        "0": {
+          "count": 3686,
+          "MSE_change": 368930.0305074552,
+          "MAE_change": 1.0409169263156022
+        },
+        "300000": {
+          "count": 7736,
+          "MSE_change": -158461884.73325193,
+          "MAE_change": 27.506140977867968
+        },
+        "1000000": {
+          "count": 12478,
+          "MSE_change": 42215415.01014326,
+          "MAE_change": 184.77279647723645
+        },
+        "3000000": {
+          "count": 2110,
+          "MSE_change": -147552091.21808544,
+          "MAE_change": -674.3531885909692
+        }
+      }
+    }
+  },
+  "uncertainty": {
+    "parent": {
+      "gain_pct_95pct_interval": [
+        [
+          -0.055610783104326766,
+          -0.09617962861958096,
+          0.00948205704445787,
+          0.014555998179958675,
+          0.08874800539956401
+        ],
+        [
+          0.2670774752043485,
+          0.13302473189993905,
+          0.217972085642564,
+          0.2749734271152982,
+          0.5123280217015597
+        ]
+      ],
+      "fraction_all_five_positive_in_resamples": 0.6254
+    },
+    "middle": {
+      "gain_pct_95pct_interval": [
+        [
+          -0.05692185461014576,
+          -0.05748137001494291,
+          -0.060842860402736676,
+          -0.07672998802739639,
+          -0.1451270546937472
+        ],
+        [
+          0.26632114154742137,
+          0.17424925198616759,
+          0.1417691536337206,
+          0.18141365389670383,
+          0.2641698966053312
+        ]
+      ],
+      "fraction_all_five_positive_in_resamples": 0.659
+    },
+    "method": "Paired circular moving blocks of12 timestamps, all30 Cells kept together, each of3 dates resampled separately; 5000 replicates seed1903",
+    "scope": "Conditional descriptive uncertainty on these reused dates; does not correct adaptive candidate selection, create new dates, or estimate an official-success probability."
+  }
+}
