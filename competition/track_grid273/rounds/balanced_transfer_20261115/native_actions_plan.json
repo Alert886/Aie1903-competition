@@ -1,0 +1,7 @@
+{
+  "closest_old": "Old native mixture used global flow-region convex weights; Cell30 tried posterior Pareto projection with weak outcomes. Grid273 has different thresholds, zero handling and source mixtures; this is a finite transfer check, not a new method claim.",
+  "arms": ["native_pareto_interval", "confident_mask100k", "confident_mask10k"],
+  "actions": "Native interval uses median,mean,positive inverse-weighted median and both conditional inverse-weighted medians. Move only when balanced forecast is outside their min/max range. Conditional specialists use max(2*p_threshold-1,0)^2 confidence gate.",
+  "bound": "Each final change clipped to +/-2.5% of balanced forecast, same bound as relative_joint. No raw true-flow routing, no strength or threshold sweep.",
+  "qualification": "All5 actual historical metrics, not model-implied risk, determine results. These fixed source actions may also become inputs to a strictly chronological constrained blend."
+}

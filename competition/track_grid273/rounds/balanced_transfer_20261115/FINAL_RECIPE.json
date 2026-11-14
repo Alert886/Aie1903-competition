@@ -1,0 +1,11 @@
+{
+  "name": "expanded_protected_mask100k",
+  "parent": "exact grid273_BALANCED_NATIVE_20261114 official file, frozen native_predictions at every historical origin",
+  "learned_head": "expanded_capacity_pooled:21leaf depth5 LightGBM,180rounds,five-risk normalized relative residual from R70,training target<origin",
+  "first_correction": ".25*clip(nonnegative(R70+max(R70,1)*head_output)-balanced,+/- .10balanced)",
+  "second_correction": "clip(max(2*p100k-1,0)^2*max(1-(balanced/1m)^2,0)^2*(b100k-balanced),+/- .025balanced)",
+  "inference": "balanced+first_correction+second_correction; exactly the same recipe at861,1150,1439,1728",
+  "frozen_before": "paired block uncertainty and final model/CSV replay checks",
+  "acceptance_scope": "All5 improve pooled and individually on each reused historical window over both balanced and GPU1. This does not guarantee official improvement or establish an independent blind evaluation.",
+  "no_search_after_freeze": true
+}

@@ -1,0 +1,9 @@
+{
+  "reason": "Five-risk correction improved RMSE/MAPE but lost MAE/mask100k. Original trees pool radically different scales: >1m dominates MSE, small positive flows dominate ordinaryMAPE. Native specialist and chronological blending did not preserve absolute losses.",
+  "closest_old": "Old native mixture has forecast-flow gates but no separate training of these new five-risk relative heads. Earlier Cell flow-band training is a related family, not proof of benefit here.",
+  "arms": ["segmented_three", "expanded_capacity_pooled", "segmented_half_pool"],
+  "groups": "Fixed R70 forecast bands<1e4,1e4..1e6,>=1e6. No true-flow group assignment at prediction. Three7leaf depth3 heads vs one21leaf depth5 capacity control,180rounds. Half-pool averages segmented and original7leaf five-risk heads with fixed0.5.",
+  "loss": "All group gradients use the SAME full-training metric denominators and weights. Do not silently reweight metrics by recalculating denominators inside groups.",
+  "bounds": "Same final .25*clip(head-balanced,+/- .1balanced). No cap search or new lower-flow floor.",
+  "causality": "Prefix resolved labels before origin, fixed thresholds and capacity before outer evaluation; disclose reused dates and legacy base selection."
+}
