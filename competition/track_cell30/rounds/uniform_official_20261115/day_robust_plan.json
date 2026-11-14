@@ -1,0 +1,22 @@
+{
+  "hypothesis": "Reduce capacity and disallow average gains bought by date-specific regressions.",
+  "arms": [
+    "pooled",
+    "worst_day"
+  ],
+  "parameters": 6,
+  "prediction_bound": "0.98*parent <= prediction <= 1.02*parent",
+  "basis": "3 smooth forecast-flow bands times 2 sinusoidal clock phases, partition of unity",
+  "fixed": {
+    "flow_thresholds": [
+      300000,
+      1000000
+    ],
+    "logistic_width": 0.35,
+    "peak_hour": 23,
+    "quadratic_penalty": 0.05,
+    "min_day_rows": 72
+  },
+  "selection": "No outer-window sweep; each coefficient is refit on strictly prior resolved observations.",
+  "prior_difference": "Compared with pooled MGDA network, only six physical coefficients; matched worst-date constraints. Not a new backbone or more independent data."
+}

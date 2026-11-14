@@ -1,0 +1,50 @@
+{
+  "status": "passed_new_layer_checks",
+  "origins": {
+    "861": {
+      "future_mutation_invariant_new_features": true,
+      "future_mutation_invariant_cdf_calibration": true,
+      "future_mutation_invariant_six_coefficient_fit": true,
+      "max_training_target": 860,
+      "unique_target_rows": 525,
+      "has_actual_future_values_to_mutate": true
+    },
+    "1150": {
+      "future_mutation_invariant_new_features": true,
+      "future_mutation_invariant_cdf_calibration": true,
+      "future_mutation_invariant_six_coefficient_fit": true,
+      "max_training_target": 1149,
+      "unique_target_rows": 814,
+      "has_actual_future_values_to_mutate": true
+    },
+    "1439": {
+      "future_mutation_invariant_new_features": true,
+      "future_mutation_invariant_cdf_calibration": true,
+      "future_mutation_invariant_six_coefficient_fit": true,
+      "max_training_target": 1438,
+      "unique_target_rows": 1103,
+      "has_actual_future_values_to_mutate": true
+    },
+    "1728": {
+      "future_mutation_invariant_new_features": true,
+      "future_mutation_invariant_cdf_calibration": true,
+      "future_mutation_invariant_six_coefficient_fit": true,
+      "max_training_target": 1727,
+      "unique_target_rows": 1392,
+      "has_actual_future_values_to_mutate": false
+    }
+  },
+  "saved_model_replay_max_abs_error": {
+    "mgda_861": 0.0,
+    "weighted_861": 0.0,
+    "mgda_1150": 0.0,
+    "weighted_1150": 0.0,
+    "mgda_1439": 0.0,
+    "weighted_1439": 0.0,
+    "mgda_1728": 0.0,
+    "weighted_1728": 0.0
+  },
+  "guarded_fallback_exact": true,
+  "analytic_gradient_max_abs_error": 4.171201467562113e-09,
+  "limitations": "Fixed legacy forecast caches remain trusted inputs with historical selection/Sunday exposure. These checks do not verify or erase upstream leakage, prove generalization, or make reused windows blind. Formal 1728 has no available future labels; historical mutation checks provide the nontrivial boundary tests."
+}
