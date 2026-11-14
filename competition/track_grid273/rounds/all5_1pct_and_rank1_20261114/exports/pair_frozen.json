@@ -1,0 +1,45 @@
+{
+  "specialist_alpha": 0.5,
+  "specialist_target": "masked MAPE >=100000",
+  "formula": "(1-alpha)*min(native_balanced,2.2*V12)+alpha*min(native_conditional_inverse_weighted_median_100000,2.2*V12)",
+  "selection_windows": [
+    861,
+    1150
+  ],
+  "selection_trials": [
+    {
+      "alpha": 0.25,
+      "fit_window_heuristic_mask100k": [
+        39.33433934795936,
+        39.57696747945618
+      ]
+    },
+    {
+      "alpha": 0.5,
+      "fit_window_heuristic_mask100k": [
+        37.612010459862276,
+        37.85915978259649
+      ]
+    },
+    {
+      "alpha": 0.75,
+      "fit_window_heuristic_mask100k": [
+        36.35799624855598,
+        36.47076752128907
+      ]
+    },
+    {
+      "alpha": 1.0,
+      "fit_window_heuristic_mask100k": [
+        35.63274147728832,
+        35.491109978656716
+      ]
+    }
+  ],
+  "selection_rule": "smallest strength with both fit-window ratio estimates <= current leader * 0.98",
+  "leaderboard_reference_mask100k": 39.5217,
+  "estimate_is_not_official_score": true,
+  "audit_window_previously_exposed": true,
+  "balanced": "unchanged native_predictions p_1728; not a fresh refit",
+  "specialist_tradeoff_authorized_by_user_request": true
+}
