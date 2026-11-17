@@ -1,0 +1,11 @@
+{
+  "observation": "bounded_affine had positive pooled fit gains in all five but masked losses worsened1439 by0.14175% and0.21003%. Reject it as balanced final output; do not retune its coefficients against1439.",
+  "replacement": "Scored forecast convex blending. Use same four newly scored native q50 models plus Second/Clean7/Substantial/R65_weekend. No negative weights, no row-dependent weights, no original model training.",
+  "budgets": [0.01,0.02,0.03],
+  "constraints": "No artificial50%Second floor; retain Second+Clean7>=0.5 and four extra native experts<=0.5; each candidate weight<=0.75, original Second/Clean7<=1. Four convex weighted-endpoint loss upper bounds within budget of Second. Minimize exact scalar-feedback MSE plus0.001 ridge around50%Second+50%Clean7.",
+  "selection": "Choose2% budget as the predeclared middle aggressive risk level, rather than select using unavailable true MAPE/MAE or repeated historical holdout tuning. Report1/2/3% frontier and selected actual full weights. Bound is maximum allowed possible regression, not a predicted actual score.",
+  "historical_status": "No exact matched historical Second/Clean7 replay available. Prior affine controls remain diagnostic only. Do not use Substantial history as if it were Second validation and do not promise official all-five improvement.",
+  "exposure": "Uses public aggregate scores for selection, not independent blind validation. Finite global recipes and no further official query this turn. No hidden target inference.",
+  "data_cutoff": "All new base inputs have origin1728 and max observation/training target1727; features include predictions only. No future label gate or perCell coefficient. No Sunday label values used for this fit.",
+  "automatic_submission": false
+}
