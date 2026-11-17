@@ -1,0 +1,15 @@
+{
+  "reason":"Fixed expert combinations improved pooled five metrics but had1150RMSE regression. Past MSE-sign gating either removed necessary MAE/masked compensation or returned zero. Introduce a learned conditional residual, not another raw foundation weight transfer.",
+  "baseline":"Exact current6origin final forecast at every source and target origin.",
+  "training":"At1150 use only closed861 forecasts and labels;1439 use861/1150;1728 use861/1150/1439. At861 preserve baseline as explicit cold-start. Strict label index<origin. All feature statistics computed from the appropriate source origin prefix.",
+  "model":"LightGBM shallow residual head:7leaves,depth3,50rounds,lr.025,minleaf2000,L2=50,L1=.1,seed1903,threads4. No Grid ID. All features from forecasts, prefix level/zero statistics, and known horizon/calendar.",
+  "loss_profiles":{"equal5":[0.2,0.2,0.2,0.2,0.2],"absolute_priority":[0.3,0.3,0.1,0.15,0.15]},
+  "output_scales":[0.25,0.5],
+  "amplitude":"prediction = parent + scale*clip(max(parent,1)*head,-.05parent,.05parent), so maximum correction1.25%or2.5%. No true-label routing.",
+  "loss":"Smooth absolute normalized MAE/MAPE/masked risks plus past-parent normalized MSE local proxy for RMSE. Denominators/masks for training computed only from already observed labels. Exact five metrics used for evaluation.",
+  "acceptance":"Same pooled five strict improvement and individual-window non-regression gate,1439five positive. Report cold-start ties. Select among four finite recipes only after all are frozen; reused history is development evidence, not blind validation.",
+  "verification":"Future-label and later-forecast mutation with actual1439refit, max target cutoff, source parent identity and final CSV roundtrip.",
+  "no_new_sunday_labels":true,
+  "no_official_feedback_fit":true,
+  "automatic_submission":false
+}

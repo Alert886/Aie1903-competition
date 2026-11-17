@@ -1,0 +1,13 @@
+{
+  "reason":"Fixed3x step improved forward1439 but violated one resolved-day RMSE for formal weights. Do not deploy an extrapolated step that fails its past guard. Instead enlarge coefficient budget and refit the same8shared directions subject to the original individual-day five-risk constraints.",
+  "arms":[
+    {"id":"budget4_guarded","dimensions":8,"ridge":0.0003,"deployment_scale":0.75,"coefficient_max":2.0,"sum_max":4.0},
+    {"id":"budget4_shrunk","dimensions":8,"ridge":0.0003,"deployment_scale":0.5,"coefficient_max":2.0,"sum_max":4.0}
+  ],
+  "warmup":"At least2complete exact-current-parent residual days before adapting.861/1150preserve parent.1439fit861/1150.1728fitall3. Different times use the same training/eligibility rule.",
+  "safety":"Post-fit reject entire arm if any historical/formal output correction exceeds8%parent; no after-evaluation clipping. Every past training day must remain five-risk non-regressive before deployment and after shrinkage.",
+  "acceptance":"Same historical all5pooled strictly positive, each window non-regression and active1439all5positive. Compare original safe warmup_extended and these2arms, select greatest minimum pooled gain. No broader search follows.",
+  "limitation":"Rule and budget developed on reused windows, only1439actively tests an added layer. No claim of independent blind validation or official five-way success.",
+  "no_official_feedback_fit":true,
+  "no_new_sunday_labels":true
+}
