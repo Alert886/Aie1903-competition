@@ -1,0 +1,10 @@
+{
+  "reason": "All three historical all-five non-degradation optimizations returned exactly the old parent; do not relabel an unchanged forecast as a new candidate.",
+  "extension": "One convex output-level blend of Second, Clean7, Substantial, R65_weekend and the four newly scored standalone q50 experts.",
+  "finite_frontier": "Compute three conservative loss-bound budgets versus the scored Second baseline: 0%, 0.1%, 0.5%. No per-cell, per-time, target-conditioned or negative weights.",
+  "selection": "Select the smallest predeclared budget yielding a distinct forecast and identifiable RMSE improvement; within a budget minimize official aggregate MSE plus 0.001 squared-weight shrinkage toward Second. If the strict 0% budget returns Second only, report that five-way improvement is not established.",
+  "constraints": "Convex weights sum to one, Second weight at least 0.5, four standalone weights total at most 0.15. Four convexity upper bounds on MAE, MAPE and two masked MAPEs must satisfy the budget. The MSE norm identity uses only reported scalar official RMSE and known predictions on the same submitted rows.",
+  "exposure": "This is public-test-feedback-informed stacking. Aggregate feedback cannot supply independent generalization evidence. No claim of guaranteed five-metric improvement or absence of all historic source exposure.",
+  "no_new_labels": true,
+  "automatic_submission": false
+}
