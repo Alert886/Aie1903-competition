@@ -1,3 +1,5 @@
+> Official update, 2026-11-17 18:33: the user submitted this file. Versus the officially scored Native Causal parent, MAPE improves 15.8438%; four other metrics worsen. The custom equal-weight average relative gain is 2.9428%, not an official overall score. See [official result](results/OFFICIAL_RESULT_20261117.md) and [feedback JSON](results/OFFICIAL_FEEDBACK_20261117.json). The training-time archive below remains frozen.
+
 # Grid273：GPU 联合训练与低流量平均误差尝试版（2026-11-17）
 
 GPU 公钥连接已恢复。本轮在用户提供的 RTX 5090 上完成 17 种配置、72 个成功的小网络拟合，包含两个随机种子、不同时间窗口和最终训练。复用了队友的基础模型预测；其中 16 个拟合属于直接从原始工作日流量训练的多步网络，其余属于新训练的修正网络。此前 GPU 不可用时的 16 个 LightGBM 拟合是 CPU 训练，另行记录。
