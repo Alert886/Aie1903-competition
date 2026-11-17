@@ -1,0 +1,47 @@
+{
+  "reference_commit": "1eb461aa07936cbb241ebf4685ba91358c00d4c3",
+  "parent": "NATIVE_CAUSAL_REFINED_20261117",
+  "methods": [
+    "pointwise_equal",
+    "temporal_equal",
+    "cell_temporal_equal",
+    "cell_temporal_minimax"
+  ],
+  "training_origins": [
+    336,
+    625,
+    861,
+    1150,
+    1439
+  ],
+  "development_origins": [
+    861,
+    1150
+  ],
+  "retrospective_confirmation_origin": 1439,
+  "formal_origin": 1728,
+  "seeds": [
+    1903,
+    2026
+  ],
+  "epochs": 192,
+  "strengths": [
+    0.25,
+    0.5,
+    1.0
+  ],
+  "development_gate": {
+    "minimum_mean_gain_each_window_pct": 0.15,
+    "maximum_individual_metric_cost_each_window_pct": 0.25
+  },
+  "confirmation_gate": {
+    "minimum_pooled_mean_gain_pct": 0.25,
+    "minimum_gain_each_pooled_metric_pct": 0.0,
+    "maximum_individual_day_metric_cost_pct": 0.25
+  },
+  "selection": "Select highest worst-day mean gain among passing development configurations. Freeze before checking 1439. Formal training only for a confirmed candidate.",
+  "new_training": "GPU neural heads; untruncated raw targets and exact five-risk gradients; matched temporal and Cell-group pooling architecture and calendar-day minimax loss. Frozen inherited foundation forecasts reused.",
+  "historical_limits": "Dates and inherited source choices previously explored. Retrospective confirmation is not an independent hidden test. Official score remains unknown.",
+  "source_sha256": "6286010c723408849a41ab057db8279dc2dde71137f22c8338dd9d7fb4752e29",
+  "implementation_fix": "Cell pooling uses fixed matrix reduction for repeatable checkpoint replay; first atomic-index-add run stopped at replay assertion and did not finish this variant."
+}

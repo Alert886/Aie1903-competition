@@ -1,0 +1,35 @@
+{
+  "purpose": "Separate explicit average-risk research probe; does not qualify as an all-five improvement or overwrite the failed strict selections.",
+  "new_methods": [
+    "cell_temporal_microflow",
+    "cell_temporal_tinyflow"
+  ],
+  "source_sha256": "e366ed1d5a0746d88e79a9acb44c43f45d973e20279e6ae699da1b76595d7daa",
+  "methods_to_compare": [
+    "cell_temporal_lowflow",
+    "cell_temporal_microflow",
+    "cell_temporal_tinyflow"
+  ],
+  "strengths": [
+    0.25,
+    0.5,
+    1.0
+  ],
+  "development_origins": [
+    861,
+    1150
+  ],
+  "confirmation_origin": 1439,
+  "development_gate": {
+    "min_mean_relative_gain_each_day_pct": 0.5,
+    "max_individual_metric_cost_pct": 1.5
+  },
+  "confirmation_gate": {
+    "min_mean_relative_gain_each_day_pct": 0.5,
+    "min_pooled_mean_gain_pct": 0.5,
+    "max_individual_day_and_pooled_metric_cost_pct": 1.5
+  },
+  "selection": "Highest minimum day mean relative gain. Frozen before viewing 1439. Conditional research export only, not replacing the strict baseline.",
+  "why_separate": "Original strict all-five adoption gate failed for all 15 methods. User objective permits improving the average; a candidate with explicit bounded tradeoffs is assessed separately. 1439 remains unchecked by new training trials at plan creation.",
+  "official_score": "unknown"
+}
