@@ -1,0 +1,38 @@
+{
+  "attempt": 22,
+  "accepted_improvements_before": 0,
+  "closest_prior": [
+    "Trial20SLSQPsecondaryiterationlimit",
+    "Trial21equivalentconic primaryoptimal_inaccurate despite numericalfeasibility",
+    "SameF26physical25Dclass,notnewmodel"
+  ],
+  "substantive_difference": "Deterministic diagonal numerical preconditioning of exactly21/20 problem. Original absolute/SOCnormalizers vary greatly; for eachFITpoint choose gamma=max(all relevant absolute-risk coefficients, all relevant RMSE coordinate normalizers), acrosspooled anditswindow. Expresserrorz=gamma*physicalerror. Abscoefficients w/gamma andSOCdiag1/(gamma*sqrtN*refRMSE) all<=1; theycancel algebraically. Nochangeclass/lossweights/gates/tolerances/solver/settings.",
+  "evidence": "21statusoptimal_inaccurate after44iterations; notpromoted though actualfeasibility1.27e-10. Rescaling is a newprospective equivalent numericalform, notacceptingoldstatus orrerunning21. Keepstrictoptimalrequirement.",
+  "data": "ExactfrozenTrial19target29 25columns at861/1150; no newCSV/graphs/backbonecalls/labels/GPU. Control19target29frozen,notrefit; no use20failedbeta forwarmstarts. Two repeatedlyusedFITdays,notindependentvalidation.",
+  "conic_form": "gamma_j=max_k pooled/windowabs_weights[k,j] andpooled/window1/(sqrtN*refRMSE). errorz=gamma*(p-y+D beta),a>=±errorz. Absratio=(abs_weights/gamma)@a; RMSEratio=norm(errorz/(gamma*sqrtN*refRMSE)). Perpointgamma positive andconstantsfromFITlossnormalizers only,neverusedasforecastfeature. Samebeta25andallconstraints/objectives as21.",
+  "constraints": "|beta|<=.5,|D beta/p|<=.09,0<=t<=.05; fivepooledrelative risks<=-t and<=frozen19controlfloor; eachFITwindowrisk<=.01. NoL1sumcap. Predictions allcontextsdeterministic9%delta clipping,as20.",
+  "primary": "Maximize t exactly; coldsolve,warm_start=False. RequireCVXPYstatusoptimal andindependentnumericbeta/t/physical/coefficient/floor/windowviolation<=1e-8. Solvererrorsorvaluelesssolutionspersistfailureandstop,nostatuspromotion/fallback.",
+  "secondary": "Onlyprimarysuccess: requiret>=actualprimaryminimum-1e-8fraction, minimizeutility[.3,.3,.1,.15,.15] dot pooledrisk+.0001sumSquaresbeta+.000001norm1beta, sameconstraints. Equivalent to20abs-epigraph normpenalty. Sameoptimalstatus/feasibilitycriteria; onecall,noalternatesolver/restart.",
+  "solver": {
+    "cvxpy": "1.9.3",
+    "clarabel": "0.11.1",
+    "settings": {
+      "max_iter": 300,
+      "tol_gap_abs": 1e-09,
+      "tol_gap_rel": 1e-09,
+      "tol_feas": 1e-09,
+      "max_threads": 1
+    },
+    "warm_start": false,
+    "canonicalization": "SCIPY",
+    "verbose": false
+  },
+  "fit_gate": "Same20: eachmain pooledgain>=.1%,eachwindowregression<=1%; bothstagesuccess; everymainmetricnonregressing vs19target29within1e-8pp andminimum>=controlminimum+.01pp. No changinggates/tolerancesafterresults.",
+  "freeze_boundary": "Select andFITeval only,identitylocksource/plan/environment/parents. OnceallFITgatespassnewisolatedpostfreezephase withsamebeta,nevereditfailed15/16/19/20parents orpeeklatebeforequalification.",
+  "postfreeze": "Same20recipe25directionsat1439: Trial7five,alignedCiscofive,pooled217riskteacherfive,target29peerChronos/Ciscofiveeach. Newchildprefix864/1149banks/teacher,selection21activationguardbeforelateinputs;verifyinput/source/checkpoint/forecastbefore1439truth. Deterministic9%clipallproxy/legacy/testcontexts,reportclipcounts. Each1439and3pooledmetricgain>=.05%;eachfixedlegacyseparatelypoolednonregressing/windowregression<=1%.1439reuseddiagnosticnotfreshblind.",
+  "sunday": "No newSundayobservations/DEV/reserve/newlabels; inheritedincumbent/legacyexception remains;legacyonlypostfreezestress.",
+  "stop": "Stopanysolver/identity/FIT/comparisonfailurebeforelate; retainhonestpartialoutputwithoutacceptedcount/CSV/official. Do notreuseoldL1witnessasthisclassupperbound. Greatercancellationcapacityrisk persistsafterbackendrepair.",
+  "official": "Latesthumanrevision sameSecondGuardedfile fiveeach>=1%;threeindependentroles eachoptimization;fivegenuineacceptedimprovements thenjointaudit;oneauthorizedofficialattemptafterqualification.",
+  "preflight": "Afterpreregistration/beforefirstsolve, check riskexpressions atbeta0(frozen19control) andzero against independentRisk.evaluate forpooled+two windows,maxerror<=1e-12. Assertallabs/SOCcoefficients<=1+1e-12. No choosingnormalizerfromperformance/sweepingalternative scales.",
+  "diagnostics": "RecordCLARABEL.get_info status/costs/primaldualresiduals/gaps via installedCVXPY1.9.3 pinnedsolver_cache interface; diagnostic only, no extraacceptancewaiver. Singleprimary/secondarycoldsolves,strictoptimalandoriginalfeasibility. NeverreuseoldL1capacitywitness."
+}

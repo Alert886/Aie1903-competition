@@ -1,0 +1,27 @@
+{
+  "attempt": 11,
+  "accepted_improvements_before": 0,
+  "closest_prior": ["F28: R56/R57 Fourier curves and recent smoothing/shift trials", "F22: discrete harmonic/Bayes risk heads", "forecast/EVOLUTION_REPORT_20260924.md: periodic GP recommendation only"],
+  "substantive_difference": "A continuous log-Gaussian-process posterior learned from eachCell's visible raw weekday prefix, with exact GP covariance and analytic lognormal loss decisions. This is not a shifted foundation curve or another21Q weight sweep.",
+  "evidence_for_retry": "Catalog/source search found GP recommendations and citations but no actual GP forecasting execution. This closes that specific execution gap, using existing Torch/SciPy and no new weights or external inference. It does not establish universal absence of oldGP trials.",
+  "input": "Full visible weekday prefix571/860 rows for origins861/1150,30 independentCells. NoSunday observations, no future truth or future totals. Fixed known5-minute timestamps only.",
+  "model": {
+    "target": "log(max(y,1)); perCell prefix mean/std normalization, std floor0.1",
+    "kernel": "a^2*exp(-2*sin(pi*d_day)^2/ell^2)*exp(-0.5*(d_day/7)^2)+b^2*exp(-0.5*(d_day/2)^2)",
+    "fixed_daily_period_samples": 288,
+    "learned_parameters_perCell": 4,
+    "bounds": {"a": [0.05,2.5], "b": [0.01,0.75], "ell": [0.35,2.5], "noise_std": [0.15,2.0]},
+    "initial": [0.9,0.25,0.65,0.75],
+    "training": "80 Adam steps,lr0.035; normalized Gaussian negative log marginal likelihood plus0.002 mean squared unconstrained-parameter displacement from initialization; gradient norm clip2; no early stopping or hyperparameter search",
+    "precision": "float64", "seed": 1903, "jitter": 0.000001,
+    "prediction": "Gaussian posterior for future observations including learned white-noise variance; invert log normalization to get physical lognormal distribution"
+  },
+  "heads": "MAE median exp(m); RMSE mean exp(m+s2/2); MAPE exp(m-s2); maskedMAPE weighted median of inverse-flow tilted lognormal conditionalY>=L, forL300000/1000000. Stable log-tail inverse normal. Exact only under this model's lognormal assumption.",
+  "blend": "Five single-GP directions with same prediction-only low/mid/high gates and18%per-direction clip,nonnegative coefficient sum<=0.5,total<=9%. No duplicated seed or fake seed agreement; this deterministic GP is one teacher.",
+  "fit": "One pooled fit of5coefficients on861/1150. Each pooled metric gain>=0.1%; each individualFIT window regression<=1%.",
+  "postfreeze": "Only ifFIT passes, prepare1439 history,train same fixedGP once and score1439 once. Each1439 and3-window pooled metric gain>=0.05%; each fixedlegacy separately pooled nonregressing,everylegacy-window regression<=1%.",
+  "stop_condition": "Stop on numerical/model failure or failedFIT/diagnostic gate. No kernel,noise,loss,weight or threshold sweep after seeing results.",
+  "sunday": "No new protectedSunday features/labels; inherited-base exception unchanged. Reused1439 is diagnostic,not fresh independent confirmation.",
+  "official": "Same SecondGuarded CSV and five separate5%targets. Three role reviews after this optimization. NoCSV/official submission before five accepted improvements and joint audit.",
+  "primary_sources": ["https://arxiv.org/abs/1902.04763", "https://gaussianprocess.org/gpml/chapters/RW2.pdf"]
+}

@@ -1,0 +1,244 @@
+{
+  "role": "data_integrity",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "review_finalized": true,
+  "blockers": [],
+  "scope": "仅审44新增measured Grid273 weekday历史信息路径、305行冻结输入、实际全raw21Q/重放、前30Cell五头与保存权重评分；旧父源/33 runtime语义和评分定义复用，未GPU、训练、solver或读taskSunday/其他审查报告。",
+  "findings": [
+    {
+      "id": "D44-01",
+      "severity": "info",
+      "conclusion": "Grid历史来源/时间/列顺序准确，未输入任何query Grid或Cell真值。",
+      "detail": "按预登记只parse round66 Grid weekday_train.csv前860行，得到860×273有限非负矩阵，18349个零原样保留；日期均weekday、唯一连续5分钟。full源SHA与receipt一致。两input分别571/860×303，前30列逐点等已审33 Cell前30、后273列逐点等Grid对应prefix；timestamps及未来timestamp逐位等33，grid实际timestamp精确相同。303列名唯一/顺序正确；按整段列向量独立去重，273Grid各异且没有任何一列等于旧217Cell列。仅拼接原物理值，没有childtotal强制等Cell或重标定。每个input最大观测original860/1149均为o-1。",
+      "evidence": [
+        "prepare.py",
+        "input_receipt.json",
+        "inputs/*.npz",
+        "inputs/*.json",
+        "round66_grid273_sunday_protocol_20261104/weekday_train.csv前860行"
+      ],
+      "limitation": "新增同两日期的空间序列，不是独立weekend/Saturday验证标签；源S既有Sunday/开发选择继承没有被清除。源文件全bytes仅用于预登记provenance SHA，数值解析严格限前860行，未读取混合Sunday源。"
+    },
+    {
+      "id": "D44-02",
+      "severity": "info",
+      "conclusion": "冻结infer字节复用与305单组/未来掩码成立；实际没有训练或新adapter。",
+      "detail": "frozen_core33.py与原33/run_remote.py完整字节SHA相同，只由44 wrapper重绑HERE并调用infer(n=303)。Prepared context305×571/860，前303行逐点等当前history.T的FP32表示；最后2clock为实际分钟cos/sin，Cell前30与两个known clock（历史/未来）逐位等33 control。未来前303行全部NaN，仅clock已知。实际每窗forward记录group_ids=[0]、group_counts=[305]。两个完整有限FP32 raw21×289×303输出SHA/input SHA及负值/乱序计数一致，861独立repeat的raw/levels/future timestamp全部逐位相同。terminal为2不同输入推理+1无评分repeat、zero training，实际无models/adapter/safetensors产物。",
+      "evidence": [
+        "run_remote.py",
+        "frozen_core33.py",
+        "CORE_REUSE.json",
+        "trained/*_303_prepared.npz",
+        "trained/*_303.npz",
+        "trained/*_303.json",
+        "repeat/trained/861_303.npz",
+        "trained/environment.json",
+        "TERMINAL.json"
+      ],
+      "limitation": "helper继承43的onlyLoRA日志末句不是本轮事实，以当前代码/目录/terminal为准：本轮仅冻结模型新输入推理，无新LoRA或head训练。本审未重新GPU执行。"
+    },
+    {
+      "id": "D44-03",
+      "severity": "info",
+      "conclusion": "前30Cell五头与实际评分准确，两个晋级门槛均失败，拒绝正确。",
+      "detail": "仅取raw[..., :30]解码，273Grid预测和2clock均未混入评分。独立按固定原生21支持/中点mass/非负排序的5动作、减S后±15%S cap重建，两份fit_heads逐位一致。保存signed/split关系及L1约束正确。用既有weekday真值独立计算五项，记录误差<=4.45e-14pp，minFIT记录=.0021279330937873375%（独立=.002127933093809542%），对冻结33joint30 .003245726193745746%增量=-.0011177930999584085pp，未过>=.1%及增量>=.01pp。chosenNone/eligiblefalse，无1439/CSV/官网；实际预测/源比值约[.98714,1.00990]，物理边界有效。",
+      "evidence": [
+        "evaluate.py",
+        "fit_heads.npz",
+        "selection.json",
+        "trained/*_303.npz"
+      ],
+      "limitation": "同两个已暴露FIT日期的局部微小正收益不代表官网五项达标，control不是fallback。"
+    },
+    {
+      "id": "D44-04",
+      "severity": "low",
+      "conclusion": "列名元数据为object dtype，存在局部读取兼容性问题，但本批数值路径不受影响。",
+      "detail": "inputs/861.npz与1150.npz的columns为包含303个字符串的object数组，直接用np.load(...,allow_pickle=False)读取该字段会抛ValueError。生成原因是拼接pandas Index字符串数组仍保留object dtype。已在验证input SHA后，仅对可信本地产物的列名字段使用allow_pickle=True核对，标签及顺序均正确；history/timestamps/future数值仍以allow_pickle=False读取。当前run_remote/evaluate不访问columns，因此没有吞掉评分错误、input混列或变更预测。",
+      "evidence": [
+        "prepare.py:np.savez_compressed(columns=...)",
+        "inputs/861.npz:columns",
+        "inputs/1150.npz:columns"
+      ],
+      "impact": "非阻塞元数据可移植性限制；保留本轮冻结input及SHA，不为此重建输入、推理或改分数。"
+    }
+  ],
+  "next_directions": [
+    "保持44关闭、0晋级，无rawGrid实体/变换/种子/头部/混合变体或1439/CSV；保留冻结NPZ与本报告中的object列名兼容性说明。"
+  ],
+  "evidence": {
+    "method": "只读实际源码/JSON/NPZ，Grid源仅解析860weekday行并校验全file SHA；CPU复原数值输入/clock、prefix列向量关系、repeat、21Q前30五头与保存系数实际评分。一次审查读取因object列名失败，仅调整审查reader读取元数据，未改项目代码/产物或模型。未调用GPU/训练/solver、新下载、Sunday或其他审查报告。",
+    "independently_recomputed": {
+      "source": {
+        "grid_file_sha256": "3741d4054b84a8f69bb9353ab89464fa80eaa0cba35564c0f1ca3a4bf2e40306",
+        "grid_parsed_shape": [
+          860,
+          273
+        ],
+        "grid_rows_parsed": 860,
+        "grid_zero_values_preserved": 18349,
+        "weekday_timestamp_continuous_unique": true,
+        "core_infer_byteidentical33": true,
+        "environment": {
+          "python": "3.12.16",
+          "torch": "2.14.1+cu130",
+          "chronos": "2.3.2",
+          "transformers": "4.57.6",
+          "new_training": false,
+          "new_packages": false,
+          "source_core_sha256": "a8fabbe99b5a72c6a5eb98c3d307eeed6e7c18d545079f97982e8ad72b6299f0"
+        }
+      },
+      "origins": {
+        "861": {
+          "input_sha256": "12d72c121516e53d7e8ce5465cac2c740c391c692972431814183fba565d79a6",
+          "input_shape": [
+            571,
+            303
+          ],
+          "columns303_unique": true,
+          "columns_metadata_object_dtype": true,
+          "cell30_exact_parent33": true,
+          "grid273_exact_weekday_prefix": true,
+          "timestamps_exact_source": true,
+          "grid273_distinct_and_none_equal_217": true,
+          "prepared_shape": [
+            305,
+            571
+          ],
+          "target_and_clock_prepared_bitwise33": true,
+          "future303_targets_all_NaN": true,
+          "actual_group_ids": [
+            0
+          ],
+          "actual_group_counts": [
+            305
+          ],
+          "output_sha256": "174381356cb6b507404a08bb1d8d9c005ee8bad85bb882aeb8141492aa3ab05a",
+          "full_raw_shape": [
+            21,
+            289,
+            303
+          ],
+          "raw_dtype": "float32",
+          "full_raw_negative": 70842,
+          "full_raw_out_of_order": 9951,
+          "861_repeat_arrays_bitwise": true,
+          "first30_only_scored": true,
+          "head_reconstruction_max_abs_error": 0,
+          "cap_counts_by_head": [
+            2345,
+            5096,
+            3884,
+            3722,
+            4547
+          ],
+          "actual_metrics": [
+            405905.89861833514,
+            777102.3904620724,
+            32.998148612247,
+            30.108331458420167,
+            26.302193032568933
+          ],
+          "actual_gain_pct": [
+            0.037743272815360385,
+            0.020038284914969395,
+            0.0021279330958079434,
+            0.002127933095352752,
+            0.002127933093809542
+          ],
+          "record_gain_error_pp": 4.440892098500626e-14,
+          "actual_source_ratio_min_max": [
+            0.987140618513191,
+            1.009893751949081
+          ]
+        },
+        "1150": {
+          "input_sha256": "5613460ecf424b51761754bc3349394651b01dec2ac5cf131b0f851bfe5d4137",
+          "input_shape": [
+            860,
+            303
+          ],
+          "columns303_unique": true,
+          "columns_metadata_object_dtype": true,
+          "cell30_exact_parent33": true,
+          "grid273_exact_weekday_prefix": true,
+          "timestamps_exact_source": true,
+          "grid273_distinct_and_none_equal_217": true,
+          "prepared_shape": [
+            305,
+            860
+          ],
+          "target_and_clock_prepared_bitwise33": true,
+          "future303_targets_all_NaN": true,
+          "actual_group_ids": [
+            0
+          ],
+          "actual_group_counts": [
+            305
+          ],
+          "output_sha256": "ccc7ff833009312503e7b3862f3f64d28135a82fa8be2624985d399656fed580",
+          "full_raw_shape": [
+            21,
+            289,
+            303
+          ],
+          "raw_dtype": "float32",
+          "full_raw_negative": 54599,
+          "full_raw_out_of_order": 10645,
+          "861_repeat_arrays_bitwise": null,
+          "first30_only_scored": true,
+          "head_reconstruction_max_abs_error": 0,
+          "cap_counts_by_head": [
+            1794,
+            5401,
+            3093,
+            3225,
+            4399
+          ],
+          "actual_metrics": [
+            408900.5188911708,
+            788484.4854933278,
+            32.564472946691694,
+            29.500999066508406,
+            25.494062074332092
+          ],
+          "actual_gain_pct": [
+            0.01489863984668327,
+            0.0021279330973955624,
+            0.02729801102292484,
+            0.0021279330974066646,
+            0.027972293217004562
+          ],
+          "record_gain_error_pp": 3.3306690738754696e-14,
+          "actual_source_ratio_min_max": [
+            0.9871406185131909,
+            1.009893751949081
+          ]
+        }
+      },
+      "selection": {
+        "actual_minFIT_pct": 0.002127933093809542,
+        "record_minFIT_pct": 0.0021279330937873375,
+        "frozen33_control_minFIT_pct": 0.003245726193745746,
+        "increment_pp": -0.0011177930999584085,
+        "split_sum": 0.15457480538164522,
+        "beta_L1": 0.15430398917946297,
+        "chosen": null,
+        "eligible": false,
+        "no1439": true,
+        "noCSV": true,
+        "no_adapter_or_model_training_output": true
+      },
+      "terminal": {
+        "status": "complete",
+        "new_training": false,
+        "new_input_inferences": 2,
+        "unscored_bitwise_repeat": 1,
+        "official_submission": false
+      }
+    },
+    "metric_contract": "前30Cell顺序固定，MAE/RMSE原物理量，MAPE三项百分比，实际mask按真实y>=300000/1000000。"
+  }
+}

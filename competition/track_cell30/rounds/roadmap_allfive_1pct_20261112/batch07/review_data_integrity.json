@@ -1,0 +1,237 @@
+{
+  "role": "data_integrity",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    {
+      "id": "Q01",
+      "scope": "performance_promotion",
+      "detail": "新增visible训练教师仍得到全零signed/split权重，未达FIT最小五风险改善0.1%门槛；1439未构建或评分，0晋级。"
+    },
+    {
+      "id": "Q02",
+      "scope": "affine_and_official_target",
+      "detail": "约840086只是已知分数几何下的条件RMSE估计，其他四项未知且未提交官网；不能据此认定同一CSV官网五项各下降1%。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "D01",
+      "severity": "verified",
+      "detail": "新增visible_rows规则正确：只考虑s<当前origin，取h<min(289,origin-s)，因此s+h严格早于当前origin。字典按预测origin递增覆盖重叠目标，实际保留每个目标的最近forecast；独立逐目标构造的最晚origin结果与代码完全一致。",
+      "sources": [
+        "PREDECLARED.json:training_rule",
+        "visible_training.py:visible_rows",
+        "selection.json:training"
+      ]
+    },
+    {
+      "id": "D02",
+      "severity": "verified",
+      "detail": "861选336的0..288及625的0..235，共525个唯一目标/15750点，最大860；1150再加861的0..288，共814目标/24420点，最大1149。1150的原候选有53个重复时刻，已由861预测替换625预测，最终无重复；选中目标连续覆盖336至当前origin-1。",
+      "sources": [
+        "visible_training.py:visible_rows/teachers",
+        "selection.json:training",
+        "fit_heads.npz"
+      ]
+    },
+    {
+      "id": "D03",
+      "severity": "verified",
+      "detail": "按各forecast的行索引取出的标签与weekday_train直接按(target-290)取行逐位相同，特征与残差基线仍对应选中的同一forecast/lead。将当前及之后weekday数值改为正值哨兵，选中训练标签逐位不变，未发现当前/未来标签进入拟合数组。这个修订放宽的是整包完成要求，未放宽逐标签实际可见边界，也未使这些旧窗变成独立日期。",
+      "sources": [
+        "visible_training.py:teachers",
+        "../batch05/train_risk.py:features/truth/load_base",
+        "PREDECLARED.json:reason/boundary"
+      ]
+    },
+    {
+      "id": "D04",
+      "severity": "verified",
+      "detail": "保持native21的32维特征、五种风险标签/权重、60轮LightGBM参数及batch06 signed solver，只有训练样本集合改变。新增两组head均289x30x5、有限且43350项非零，使用新可见训练样本重算cap均0.15，无逐点越界。保存零系数精确保持base，约1e-14%的报告增益仍是浮点零；selection与results嵌入逐值一致。",
+      "sources": [
+        "visible_training.py:teachers/main",
+        "../batch05/train_risk.py",
+        "../batch06/signed_teacher.py:fit",
+        "fit_heads.npz",
+        "selection.json",
+        "results.json"
+      ]
+    },
+    {
+      "id": "D05",
+      "severity": "verified_with_limits",
+      "detail": "后验LP源码已保留：在两个FIT窗零系数处使用SignedRisk雅可比J及基线舍入v0，约束J*x+tau<=-v0、sum(x)<=1、x在[0,.5]、tau在[0,.1]。对凸的固定经验风险，这是实际共同下降解必须满足的一阶必要条件；三项数值LP均复现上界0。它是事后诊断，未生成/接受新候选，不是所有模型、官网或任意新输入无改进空间的证明，也未提供精确数学最优性证书。",
+      "sources": [
+        "POSTHOC_SOLVER_DIAGNOSTIC.json",
+        "solver_diagnostic.py",
+        "../batch06/signed_teacher.py:SignedRisk",
+        "../batch05/train_risk.py:Risk"
+      ]
+    },
+    {
+      "id": "D06",
+      "severity": "verified",
+      "detail": "eligible_before1439=false且selection_frozen=true，代码在不合格时return。目录无trained/1439、无predictions.npz，只有861/1150两份head键和10个已训练模型文本，与late1439_built_or_scored=false、accepted_upgrade=false一致；没有重标前批失败。",
+      "sources": [
+        "PREDECLARED.json:control/fit/postfreeze",
+        "visible_training.py:main",
+        "selection.json",
+        "results.json"
+      ]
+    },
+    {
+      "id": "D07",
+      "severity": "verified_with_limits",
+      "detail": "只读核查affine capacity：9份原预测的哈希、289x30布局/时间列一致。以R65为原点，Gram=mean(d_i*d_j)，cross=(RMSE_i^2-RMSE_0^2-Gram_ii)/2，名义解满足G*beta+cross约为0；sum(w)=1时MSE=sum(w_i*RMSE_i^2)-0.5*w^T*distance*w恒等式正确。复用保存权重重算舍入区间与报告完全一致，没有读隐藏真值、生成CSV或上传。",
+      "sources": [
+        "../affine_capacity/PREDECLARED.json",
+        "../affine_capacity/diagnose.py",
+        "../affine_capacity/results.json",
+        "guarded_affine_weekday_20261109/references/plan.json"
+      ]
+    },
+    {
+      "id": "D08",
+      "severity": "caveat",
+      "detail": "affine区间为名义最优权重固定后、在同一隐藏目标/评分器及已提供分数与文件身份对应条件下传播四位小数舍入的结果；不是对每种可能真实RMSE重新最优化所得的全局最小值区间。权重L1约14.81，虽名义合成预测无负点，也不能由RMSE几何推出MAE/MAPE/两个掩码风险或独立泛化成绩；报告other_metrics_known=false及未提交边界正确。",
+      "sources": [
+        "../affine_capacity/diagnose.py",
+        "../affine_capacity/results.json:conditions/other_metrics_known",
+        "../affine_capacity/PREDECLARED.json:limits"
+      ]
+    }
+  ],
+  "next_directions": [
+    "本批保持0晋级；记录visible样本边界修订有效，但没有带来可晋级的冻结修正。",
+    "后验LP仅用于解释本次固定方向类，不能代替新输入/新机制的证据或全局不可能证明。",
+    "affine诊断保持条件RMSE容量结论，其他四项未知；不得将其视为五项达标或已批准提交候选。"
+  ],
+  "evidence": {
+    "protocol_pass_scope": "仅新增可见行映射/去重、冻结结果及LP/affine数值口径通过；不表示性能晋级或官网目标完成。",
+    "reused_evidence": "复用batch05的32维特征、五风险/物理尺度、旧父边界，以及batch06正负表示和雅可比；不重训、不重跑SLSQP、不构建1439。",
+    "review_boundary": {
+      "raw_full_week_csv_read": false,
+      "sunday_labels_read": false,
+      "training_run": false,
+      "slsqp_rerun": false,
+      "candidate_weight_search_run": false,
+      "posthoc_diagnostic_lp_recomputed": true,
+      "1439_teacher_built": false,
+      "1439_scored": false,
+      "official_submission": false,
+      "other_reviewer_outputs_read": false,
+      "writes": [
+        "review_data_integrity.json"
+      ]
+    },
+    "visible_rows": {
+      "861": {
+        "groups": {
+          "336": [
+            0,
+            288,
+            289
+          ],
+          "625": [
+            0,
+            235,
+            236
+          ]
+        },
+        "unique_times": 525,
+        "points": 15750,
+        "min_target": 336,
+        "max_target": 860,
+        "duplicates": 0,
+        "raw_overlaps_removed": 0
+      },
+      "1150": {
+        "groups": {
+          "336": [
+            0,
+            288,
+            289
+          ],
+          "625": [
+            0,
+            235,
+            236
+          ],
+          "861": [
+            0,
+            288,
+            289
+          ]
+        },
+        "unique_times": 814,
+        "points": 24420,
+        "min_target": 336,
+        "max_target": 1149,
+        "duplicates": 0,
+        "raw_overlaps_removed": 53
+      }
+    },
+    "latest_forecast_rule_exact_all_origins": true,
+    "direct_target_truth_index_exact_all_origins": true,
+    "current_future_positive_label_mutation_selected_truth_unchanged": true,
+    "metadata_matches_selected_rows": true,
+    "cap_recomputed_all_origins": 0.15,
+    "head_max_abs_over_base": 0.15,
+    "above_cap_points": 0,
+    "head_shape_each_origin": [
+      289,
+      30,
+      5
+    ],
+    "nonzero_head_entries_each_origin": 43350,
+    "saved_zero_prediction_exact_base": true,
+    "selection_matches_embedded_results": true,
+    "model_text_file_count": 10,
+    "fit_head_keys": [
+      "861",
+      "1150"
+    ],
+    "trained1439_directory_exists": false,
+    "predictions_file_exists": false,
+    "posthoc_lp_reproduced": {
+      "batch05_matched": {
+        "success": true,
+        "first_order_common_gain_upper_pct": 0.0
+      },
+      "batch05_native21": {
+        "success": true,
+        "first_order_common_gain_upper_pct": 0.0
+      },
+      "batch07_visible": {
+        "success": true,
+        "first_order_common_gain_upper_pct": 0.0
+      }
+    },
+    "affine_capacity_readonly": {
+      "inputs": 9,
+      "vector_length": 8670,
+      "input_hashes_all_match": true,
+      "layouts_all_match": true,
+      "gram_rank_at_declared_cutoff": 8,
+      "stationarity_relative_residual": 8.246865346812632e-16,
+      "two_MSE_identity_difference": 0.0,
+      "nominal_conditional_rmse": 840086.0603241279,
+      "fixed_weights_rounding_interval": [
+        840086.0595642759,
+        840086.0610839798
+      ],
+      "reported_interval_max_abs_difference": 0.0,
+      "weight_sum": 0.9999999999999998,
+      "weight_L1": 14.811917601229966,
+      "new_labels_read": false,
+      "new_csv_created": false,
+      "other_metrics_known": false,
+      "official_submission": false
+    },
+    "eligible_before1439": false,
+    "late1439_built_or_scored": false,
+    "accepted_upgrade": false,
+    "official_submission": false
+  }
+}

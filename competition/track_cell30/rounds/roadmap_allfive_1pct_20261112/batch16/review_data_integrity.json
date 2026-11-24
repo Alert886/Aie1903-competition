@@ -1,0 +1,167 @@
+{
+  "role": "data_integrity",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    {
+      "id": "Q01",
+      "scope": "fit_performance",
+      "detail": "matched/membership两个arm的保存signed权重均为0，真实FIT风险增益为0；报告约-2.22e-14%是舍入，未达0.1%，Grid增量0也未达0.01pp。"
+    },
+    {
+      "id": "Q02",
+      "scope": "late_and_official_target",
+      "detail": "chosen_before1439=null，无1439重建/评分、CSV或官网提交，未完成同一CSV官网五项各降1%目标。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "D01",
+      "severity": "verified",
+      "detail": "membership有273个唯一Grid，ID集合与空Grid模板273列一致，Cell集合与weekday30列一致；按模板列重排后，273个索引恰覆盖一次，receipt映射逐项相同。3个Cell各1个Grid、27个各10个。第三列是grid_index_within_cell组内序号，不是被忽略的聚合权重。",
+      "sources": [
+        "run.py:mapping",
+        "input_receipt.json",
+        "grid_cell_membership.csv",
+        "empty grid_test.csv header"
+      ]
+    },
+    {
+      "id": "D02",
+      "severity": "verified",
+      "detail": "Grid模板289x273数据值全部为空，不含新Grid真值。以模板首时间减1728*5分钟得到同一起点，再按origin/5分钟步构造336/625/861/1150每个289点时间序列，与对应Cell时间戳全部逐位一致。四个Grid预测均289x273、有限非负，其SHA匹配training receipt；membership/空模板SHA也匹配。",
+      "sources": [
+        "run.py:mapping/features",
+        "input_receipt.json",
+        "selection.json:training.membership.grid_forecast_hashes",
+        "allowed rebuilt/predictions/*/grand_pareto_5m.npy"
+      ]
+    },
+    {
+      "id": "D03",
+      "severity": "verified",
+      "detail": "两个arm均37维，原native32在四个源origin逐位不变；matched尾5维全0。membership尾5维分别为预测child总和/最大值与parent的log比、child std/总和、总和/(最大值*数量)、数量/10。独立按ID聚合重算后的37维与实现逐位相同，没有Grid真值或Cell当前标签输入。聚合仅是covariate，不代表真实Grid/Cell测量必须相加相等。",
+      "sources": [
+        "PREDECLARED.json:fixed_features/mapping",
+        "run.py:features",
+        "allowed Grid frozen point forecasts"
+      ]
+    },
+    {
+      "id": "D04",
+      "severity": "verified",
+      "detail": "补零matched的最终五head与batch07在861/1150逐位完全相同，fingerprint最大差0；membership head相对matched改变31595/32542项，20个新树模型文本实际存在。两个arm仍用同一visible标签/权重/物理target和固定超参数，head幅度最大0.15*parent。未把补零接口相同误说为额外有效特征或新的训练样本。",
+      "sources": [
+        "run.py:teachers/main",
+        "selection.json:matched_vs_batch07_max_abs/training",
+        "fit_heads.npz",
+        "../batch07/fit_heads.npz",
+        "trained"
+      ]
+    },
+    {
+      "id": "D05",
+      "severity": "verified_with_limits",
+      "detail": "保存零权重乘回两组head后，预测均逐位保持parent；约1e-14个百分点的五风险结果只是浮点噪声。solver成功/一步零解并非性能合格或全局无改善方向证明；代码按minFIT/增量门槛拒绝两个arm，early return使late/CSV分支不执行。",
+      "sources": [
+        "run.py:main",
+        "selection.json:arms/chosen_before1439/membership_increment_pp",
+        "fit_heads.npz"
+      ]
+    },
+    {
+      "id": "D06",
+      "severity": "verified_with_limits",
+      "detail": "本轮只读取获准旧Grid预测、membership与全空测试模板；没有Grid原始观测CSV、Sunday或未来Grid truth访问。旧Grid forecast的训练/旧窗口选择继承继续存在；timestamp和SHA匹配只证明固定来源与对齐，不会把旧forecast变成新purged独立验证。",
+      "sources": [
+        "PREDECLARED.json:new_information/stop",
+        "run.py",
+        "input_receipt.json"
+      ]
+    }
+  ],
+  "next_directions": [
+    "关闭本次固定浅树membership-covariate recipe，不把失败外推为所有层级建模无效。",
+    "保持Grid聚合为预测协变量的解释，不以空模板和对齐替代真实总量守恒或全链因果证明。",
+    "本批不进入1439；按后续独立任务仅补batch12 SCS终态，不重复已有效链路。"
+  ],
+  "evidence": {
+    "protocol_pass_scope": "新增映射、timestamp、特征、matched指纹与数值拒绝通过；不表示性能晋级、真实总量相等或旧Grid全链无泄漏。",
+    "reused_evidence": "复用native32、visible标签、五风险、15%cap和signed FIT，仅核新Grid输入/聚合与保存结果。",
+    "review_boundary": {
+      "Grid_raw_observation_CSV_read": false,
+      "Grid_forecast_arrays_read": true,
+      "membership_read": true,
+      "empty_Grid_template_read": true,
+      "sunday_labels_read": false,
+      "training_run": false,
+      "optimizer_rerun": false,
+      "1439_built_or_scored": false,
+      "official_submission": false,
+      "other_reviewer_outputs_read": false,
+      "writes": [
+        "review_data_integrity.json"
+      ]
+    },
+    "membership_shape": [
+      273,
+      3
+    ],
+    "empty_template_shape": [
+      289,
+      273
+    ],
+    "template_nonnull_values": 0,
+    "unique_Grid_ids_exact_template": true,
+    "Cell_ids_exact_weekday_columns": true,
+    "every_Grid_used_once": true,
+    "mapping_indices_match_receipt": true,
+    "child_count_histogram": {
+      "1": 3,
+      "10": 27
+    },
+    "all289_timestamps_match_origins": [
+      336,
+      625,
+      861,
+      1150
+    ],
+    "membership_and_template_SHA_match_receipt": true,
+    "all_four_forecast_SHA_match_training_receipt": true,
+    "feature_shape": [
+      289,
+      30,
+      37
+    ],
+    "first32_exact_native_all_origins": true,
+    "matched_last5_zero_all_origins": true,
+    "membership_feature_reconstruction_max_error": 0.0,
+    "matched_vs_batch07_head_max_abs_difference": {
+      "861": 0.0,
+      "1150": 0.0
+    },
+    "membership_changed_head_entries": {
+      "861": 31595,
+      "1150": 32542
+    },
+    "maximum_head_abs_over_parent": 0.15,
+    "model_text_file_count": 20,
+    "saved_zero_weights_keep_parent": true,
+    "actual_five_risk_gain_pct_both_arms": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "reported_minFIT_gain_pct_both_arms": -2.220446049250313e-14,
+    "membership_increment_pp": 0.0,
+    "chosen_before1439": null,
+    "selection_frozen": true,
+    "prediction_file_exists": false,
+    "late_results_file_exists": false,
+    "late1439_built_or_scored": false,
+    "accepted_upgrade": false,
+    "official_submission": false
+  }
+}

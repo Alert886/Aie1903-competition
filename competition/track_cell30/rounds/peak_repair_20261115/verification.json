@@ -1,0 +1,68 @@
+{
+  "status": "passed_new_layer_checks",
+  "boundary_checks": {
+    "861": {
+      "actual_future_values_mutated": true,
+      "new_middle_tail_context_stack_risk_inputs_invariant": true,
+      "event_models_calibrations_and_final_prediction_invariant": true
+    },
+    "1150": {
+      "actual_future_values_mutated": true,
+      "new_middle_tail_context_stack_risk_inputs_invariant": true,
+      "event_models_calibrations_and_final_prediction_invariant": true
+    },
+    "1439": {
+      "actual_future_values_mutated": true,
+      "new_middle_tail_context_stack_risk_inputs_invariant": true,
+      "event_models_calibrations_and_final_prediction_invariant": true
+    }
+  },
+  "saved_model_replay_max_abs": {
+    "861": 0.0,
+    "1150": 0.0,
+    "1439": 0.0,
+    "1728": 0.0
+  },
+  "prediction_shape_finite_positive_bounded": true,
+  "saved_event_and_final_pipeline_replay_max_abs": {
+    "balanced_event_calibration_336": 0.0,
+    "balanced_event_calibration_625": 0.0,
+    "balanced_event_calibration_861": 0.0,
+    "balanced_event_calibration_1150": 0.0,
+    "balanced_event_calibration_1439": 0.0,
+    "balanced_event_calibration_1728": 0.0
+  },
+  "historical_pooled_acceptance": {
+    "metrics": [
+      415864.9030384572,
+      843923.5180688798,
+      32.53438269501512,
+      29.728996994646323,
+      26.178641933651875
+    ],
+    "gain_pct": [
+      0.11073855696484003,
+      0.018488768798119448,
+      0.11310110449292976,
+      0.14600043634700466,
+      0.3019752297641842
+    ],
+    "increment_vs_middle_pct": [
+      0.10707152796294306,
+      0.053641538464510585,
+      0.04426655611167174,
+      0.058273453769353,
+      0.0650471341217096
+    ],
+    "all_five_positive": true,
+    "preserves_four_middle_gains": true
+  },
+  "runtime": {
+    "python": "3.13.5 (tags/v3.13.5:6cb20a2, Jun 11 2025, 16:15:46) [MSC v.1943 64 bit (AMD64)]",
+    "numpy": "2.4.1",
+    "pandas": "2.3.3",
+    "scipy": "1.18.1",
+    "lightgbm": "4.7.0"
+  },
+  "scope": "Checks do not assert performance, independent validation, or removal of legacy Sunday/selection exposure. Formal1728 has no available future targets; only historical mutation tests are nontrivial."
+}

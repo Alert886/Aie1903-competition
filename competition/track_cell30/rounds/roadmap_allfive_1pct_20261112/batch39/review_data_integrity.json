@@ -1,0 +1,209 @@
+{
+  "role": "data_integrity",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "review_finalized": true,
+  "blockers": [],
+  "scope": "只审39新增derivedbase身份/本地匹配训练/保存adapter和21Q/五头与实际评分；复用34有效损失和输入契约以及38公共质量证据，不再解析public raw。",
+  "findings": [
+    {
+      "id": "D39-01",
+      "severity": "info",
+      "conclusion": "固定38公开adapter合并初始化的来源与派生基座记录一致，PEFT重载没有指回旧基座。",
+      "detail": "PUBLIC_PARENT SHA与38冻结300步adapter实际字节相同：822d6c9963461fdb8328e8ef43b1bd3612234893d17d7399da287aa4403a7668；38原私有失败仍保留。worker只加载既有adapter、标准canonical unwrap/merge并导出domain_base，再在新private训练前逐key比较重载state_dict为bitwise。DOMAIN_BASE登记派生model SHA 765eb255bbbdfe7bbcaca7897cc92d73dbffccff3463f43e6bb17cbcc6b15541及config SHA，没有重复public训练。两份正式adapter_config.base_model_name_or_path均准确指向/root/aie1903/roadmap_cell30_batch39_20261112/domain_base，训练记录base_checkpoint SHA亦指该派生值。",
+      "evidence": [
+        "PUBLIC_PARENT.json",
+        "trained/DOMAIN_BASE.json",
+        "run_remote.py",
+        "models/*/step_300/adapter_config.json",
+        "models/*/fit.json"
+      ],
+      "limitation": "478MB派生base仅留server，本审没有重新下载或独立逐tensor重载；完整state bitwise为保留的运行源码断言与DOMAIN_BASE记录证据。38公开时区/重复块/基础预训练可见性限制继承，不重审也不升级为新增盲数据。"
+    },
+    {
+      "id": "D39-02",
+      "severity": "info",
+      "conclusion": "39与34的本地训练数据/损失/normalizer/抽样实际匹配，改变的是初始化。",
+      "detail": "lora_core34.py与34/repair01完整字节SHA一致，worker仅把core.WEIGHTS重绑定至固定domain_base后调用同fit/forecast。两origin NPZ与34逐字节相同；target/aux normalizers及来源/最大标签相同；models保存prepared所有字段逐位相等，context32×571/860。两窗各300个draw字典逐项等于34target30，实际最大label859/1148均<当前861/1150。两份正式adapter均194个有限F32 LoRA张量、1206912参数，rank8/alpha16、seed1903/300步及日志正确，仅lora_可训；step300与trainer final adapter/config逐字节相同。3份保存smoke数组21×289×30通过原rtol1e-5/atol1，memory-reload max0且两fresh reload逐位相同。",
+      "evidence": [
+        "CORE_REUSE.json",
+        "lora_core34.py",
+        "inputs/*",
+        "models/*/prepared.npz",
+        "models/*/fit.json",
+        "models/*/trainable_parameters.json",
+        "models/*/training_log.json",
+        "models/*/step_300/*",
+        "smoke/replay_fields.npz"
+      ],
+      "limitation": "匹配的是新增本地训练程序和数据，不是累计预训练计算量；额外公开训练计算已预登记。未重训或从adapter重演全部梯度更新。"
+    },
+    {
+      "id": "D39-03",
+      "severity": "info",
+      "conclusion": "39五头和实际评分准确，低于自身门槛且对34增量为负，拒绝正确。",
+      "detail": "两份原生21Q及其输出/输入/adapter SHA正确。用固定物理21Q五动作独立解码、减S后±15%S cap，与保存fit_heads逐位相同。保存signed/split关系、L1和单权重范围成立；按已有weekday真值独立复算实际五风险，收益记录误差<=2.23e-14pp，minFIT=0.0423007941563025%，相对冻结最佳控制0.05135939104735643%增量=-0.009058596891053927pp。不满足>=0.1%和增量>=0.01pp，chosen=None/eligible=false，无1439/CSV/官网。",
+      "evidence": [
+        "evaluate.py",
+        "selection.json",
+        "fit_heads.npz",
+        "trained/861.npz",
+        "trained/1150.npz",
+        "trained/*.json"
+      ],
+      "limitation": "两个暴露FIT日期没有增加独立验证日期；局部拟合成绩不构成官网达标，也不证明全局无可行方向。"
+    }
+  ],
+  "next_directions": [
+    "保持39关闭、0晋级；固定38/34原失败记录不改，无本批初始化/训练参数重试或1439/CSV。"
+  ],
+  "evidence": {
+    "method": "只读本地源码/JSON/NPZ/safetensors，CPU检查身份、matched prepared/draws/normalizers、saved smoke、五头和保存权重实际评分；未运行fit/solver/GPU、下载、训练或public raw解析，未读taskSunday/其他审查报告。",
+    "independently_recomputed": {
+      "source": {
+        "core34_exact_bytecopy": true,
+        "public38_adapter_sha256": "822d6c9963461fdb8328e8ef43b1bd3612234893d17d7399da287aa4403a7668",
+        "domain_base_record": {
+          "parent_adapter_sha256": "822d6c9963461fdb8328e8ef43b1bd3612234893d17d7399da287aa4403a7668",
+          "derived_model_sha256": "765eb255bbbdfe7bbcaca7897cc92d73dbffccff3463f43e6bb17cbcc6b15541",
+          "derived_config_sha256": "26207068f4631569b58893cc097c81f9f8685d9cc1c5b532c5ddf60b767b8c7a",
+          "all_state_tensors_bitwise_reloaded": true,
+          "public_training_repeated": false,
+          "new_private_training_started": false
+        },
+        "derived_checkpoint_not_local": true,
+        "environment": {
+          "python": "3.12.16",
+          "torch": "2.14.1+cu130",
+          "numpy": "2.5.4",
+          "sources": {
+            "chronos.chronos2.pipeline": {
+              "path": "/root/aie1903/aggregate_gls_20261111/env/lib/python3.12/site-packages/chronos/chronos2/pipeline.py",
+              "sha256": "9fad1e4fb7251471463a40408a32d25d31b23b7afb88069911f095071b9b0599"
+            },
+            "chronos.chronos2.model": {
+              "path": "/root/aie1903/aggregate_gls_20261111/env/lib/python3.12/site-packages/chronos/chronos2/model.py",
+              "sha256": "2aaab2f90cc9bb486d69483cb1f0d11b593643ce54c97f4902958a7776905782"
+            },
+            "chronos.chronos2.dataset": {
+              "path": "/root/aie1903/aggregate_gls_20261111/env/lib/python3.12/site-packages/chronos/chronos2/dataset.py",
+              "sha256": "90b34b05af99069972a33aa780019ab2fca7514e907b68921a2d5c9205584e0a"
+            },
+            "chronos.chronos2.preprocess": {
+              "path": "/root/aie1903/aggregate_gls_20261111/env/lib/python3.12/site-packages/chronos/chronos2/preprocess.py",
+              "sha256": "a6da6192bc3e51a24d7adee4398c7436ce56f532fbdcf8dcef4c0c366ee02246"
+            }
+          },
+          "worker_sha256": "9c34884f6a69614cd5aa295d812cb3aaff93e97c53b1021e6795373f52b2c458",
+          "core34_sha256": "8c0ef03c8ce695f5c32824dd99cb3b41e2287a99911b0ebed858ca63f72cad24",
+          "base_model_changed_only_by_fixed_public38_adapter": true,
+          "public_raw_data_accessed_by_this_run": false
+        }
+      },
+      "smoke": {
+        "shape": [
+          21,
+          289,
+          30
+        ],
+        "memory_vs_reload_max_abs": 0,
+        "two_reload_bitwise": true,
+        "three_fields_saved": true
+      },
+      "origins": {
+        "861": {
+          "input_bitwise34": true,
+          "normalizers_exact34": true,
+          "prepared_context_shape": [
+            32,
+            571
+          ],
+          "all_prepared_fields_bitwise34": true,
+          "all300_draws_exact34": true,
+          "maximum_actual_target": 859,
+          "actual_training_steps": 300,
+          "new_LoRA_adapter_sha256": "2778f3d2acce2fdccba1bddef279e6437d7323ec175591f25cdfbacba5549976",
+          "LoRA_tensors": 194,
+          "LoRA_parameters": 1206912,
+          "adapter_all_finite_F32": true,
+          "callback_final_adapter_config_bitwise": true,
+          "correct_PEFT_domain_base_path": true,
+          "native_output_sha256": "de4f8e8bd5dc96e6e0d06bf7dccdc0bfd5f4f30358eb9c8e88fd93585e2cb235",
+          "five_heads_max_reconstruction_error": 0,
+          "actual_metrics": [
+            404947.05850075535,
+            776629.9606487055,
+            32.97127215184325,
+            30.00410597222215,
+            26.291626464126626
+          ],
+          "actual_gain_pct": [
+            0.2738763822875079,
+            0.08081986946961717,
+            0.08357458880509094,
+            0.34828882378880044,
+            0.04230079464841996
+          ],
+          "record_gain_max_error_pp": 2.220446049250313e-14,
+          "actual_source_ratio_min_max": [
+            0.9673136157679104,
+            1.0404727384163606
+          ],
+          "signed_beta_L1": 0.2730427376455084,
+          "split_sum": 0.465068133394902
+        },
+        "1150": {
+          "input_bitwise34": true,
+          "normalizers_exact34": true,
+          "prepared_context_shape": [
+            32,
+            860
+          ],
+          "all_prepared_fields_bitwise34": true,
+          "all300_draws_exact34": true,
+          "maximum_actual_target": 1148,
+          "actual_training_steps": 300,
+          "new_LoRA_adapter_sha256": "d552413e35e8b0ffdaf963353b0fead36feb6e89912301a5b20d459a38ba5ff2",
+          "LoRA_tensors": 194,
+          "LoRA_parameters": 1206912,
+          "adapter_all_finite_F32": true,
+          "callback_final_adapter_config_bitwise": true,
+          "correct_PEFT_domain_base_path": true,
+          "native_output_sha256": "17eaa935fdadbd5a41bcd0d2ffa37b218939541cbced6f567facd77cade4b4ad",
+          "five_heads_max_reconstruction_error": 0,
+          "actual_metrics": [
+            408549.48480360117,
+            788167.7219759838,
+            32.55958603524711,
+            29.489147418802126,
+            25.490408135192276
+          ],
+          "actual_gain_pct": [
+            0.10073413578024493,
+            0.0423007941563025,
+            0.04230079464837555,
+            0.04230079464838665,
+            0.04230079464841996
+          ],
+          "record_gain_max_error_pp": 2.220446049250313e-14,
+          "actual_source_ratio_min_max": [
+            0.9674949108818854,
+            1.0404727384163606
+          ],
+          "signed_beta_L1": 0.2730427376455084,
+          "split_sum": 0.465068133394902
+        }
+      },
+      "selection": {
+        "recorded_minFIT_pct": 0.0423007941563025,
+        "actual_minFIT_pct": 0.0423007941563025,
+        "increment_pp": -0.009058596891053927,
+        "eligible": false,
+        "chosen": null,
+        "no1439": true,
+        "noCSV": true
+      }
+    },
+    "reused": "34修复后canonical FP32/风险物理单位/原生语义；38已验证公开144实测×100、原nominal holdout重复与六目标限定。私有五项阈值仍作用于真实y>=300000/1000000，MAE/RMSE物理量、MAPE百分比。"
+  }
+}

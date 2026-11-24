@@ -1,0 +1,17 @@
+{
+  "profiles": [
+    "uniform",
+    "volume"
+  ],
+  "data": "weekday1438 only",
+  "sampling": "ceil(clip(sqrt(prefix_mean/median_prefix_mean),1,8))",
+  "transform": "raw / 1e6",
+  "steps": 160,
+  "lr": 1e-05,
+  "batch": 64,
+  "seed": 1903,
+  "blend": ".25 new median; high-flow sigmoid gate at 100000 with log10 width .2; GPU1 parent",
+  "no_sunday_new_training": true,
+  "old_parent_exposure": true,
+  "audit_already_reused": true
+}

@@ -1,0 +1,220 @@
+{
+  "role": "independent_overfitting_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "verdict_scope": "E05旧缓存恢复与E11固定尾部取值对照的诊断协议通过；维持0晋级。恢复历史强参考不算本轮新性能提升，重复三窗亦不构成独立确认。",
+  "blockers": [
+    {
+      "scope": "performance_promotion",
+      "issue": "E05对R65/R81、E11主成对及两父移植的原逐窗五指标0.01% gate全部为false；没有同一CSV官网五项各较当前分项最好下降1%的证据。",
+      "required_action": "维持accepted_upgrades=0与official_submissions=0；不得把旧缓存恢复或E11普通MAPE单项收益改记为新升级。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "OF301",
+      "severity": "low",
+      "kind": "historical_recovery_not_improvement",
+      "finding": "E05仅AST提取旧Substantial predict，并加载冻结reference、quantiles和已保存theta；没有重训。三窗预测及1728预测分别重现expected_prediction，1728也匹配既有正式参考CSV。这确立了旧模型身份与比较可用性，不能记作新方法提升或新官网成绩。",
+      "pooled_gain_vs_R81_pct": {
+        "MAE": 0.15385657490087912,
+        "RMSE": 0.09270303870255736,
+        "MAPE": 0.4098042571883287,
+        "MAPE_ge_300000": 0.15775291642792233,
+        "MAPE_ge_1000000": 0.21848508223388796
+      },
+      "gate_detail": "相对R81虽然三窗五项都向好，但861的RMSE仅改善0.003254431484411846%，低于0.01%；相对R65的RMSE三窗均退步。",
+      "retention": "值得保留为固定历史强参考及后续组件来源；不得替换正式基线并追认本轮晋级。",
+      "implication": "后续只展示相对R81的pooled收益会夸大进展；应同时保留Substantial和R65等有不同强项的固定参考。"
+    },
+    {
+      "id": "OF302",
+      "severity": "low",
+      "kind": "recovery_scope_and_data_boundary",
+      "finding": "receipt记录113个提取文件，结果记录112个已校验manifest成员；manifest.json自身不在该成员列表计数中，因此二者并不矛盾。旧bank覆盖六origin，但本脚本实际逐点重现861/1150/1439/1728四origin，336/625未在本轮重现循环中。",
+      "boundary_evidence": "receipt明确排除cell_30_train.csv、cell_30_test.csv等原始归档成员；batch03未导入旧训练入口，只提取predict函数。该predict只读冻结npy和meta_parameters.json，不读原始CSV。",
+      "implication": "可称恢复六origin bank并验证外层三窗及正式origin，不能把saved_predictions_reproduced泛化成已逐点重现全部六origin。沿用已有Sunday继承声明，不能声称旧Substantial为全链weekday-only新模型。"
+    },
+    {
+      "id": "OF303",
+      "severity": "low",
+      "kind": "matched_native_tail_effect",
+      "finding": "E11控制/处理均使用相同14个模型权重、37个分位位置、midpoint-bin质量、三个风险决定的原阈值/逆权重下限及fallback；两者均返回原q33给下游门控。full仅改变可用原生宽尾模型的尾部支持值，其他模型仍钳制。",
+      "native_tail_metadata": {
+        "checked_origins": [
+          861,
+          1150,
+          1439
+        ],
+        "broad_level_range": [
+          0.01,
+          0.99
+        ],
+        "broad_level_count": 21,
+        "broad_models": [
+          {
+            "family": "t0beta",
+            "transform": "asinh",
+            "weight": 0.06
+          },
+          {
+            "family": "t0beta",
+            "transform": "log",
+            "weight": 0.05
+          },
+          {
+            "family": "timestral",
+            "transform": "raw",
+            "weight": 0.04
+          },
+          {
+            "family": "t0gamma",
+            "transform": "log",
+            "weight": 0.03
+          }
+        ],
+        "broad_model_total_weight": 0.18,
+        "remaining_model_count": 10,
+        "remaining_level_range": [
+          0.1,
+          0.9
+        ],
+        "remaining_level_count": 9,
+        "metadata_consistent_across_origins": true
+      },
+      "implication": "within-pair可以归因于这四种模型的现有原生尾值；不是为全部14模型恢复了宽尾，也没有尾部质量/分位点选择。批次02先前只见窄尾的概括由本轮元数据证据得到具体修正。"
+    },
+    {
+      "id": "OF304",
+      "severity": "medium",
+      "kind": "quadrature_confounding",
+      "finding": "相对旧33点head，新的37点head同时改变支持网格、积分质量和风险分布构造（旧head为分位点加权barycenter，本轮控制/处理为模型概率混合）。E11 native-vs-clamped只改变尾值；相对旧33点head的总差不能只归因于尾部。",
+      "implication": "不能把新37点head对旧R81的MAPE改善统称为原生尾部收益。原计划已说明quadrature混杂；实际还能看到barycenter到模型混合的构造变化，应在汇报中一并保留。"
+    },
+    {
+      "id": "OF305",
+      "severity": "low",
+      "kind": "tail_component_retention",
+      "finding": "E11普通MAPE在三窗均改善（0.012451%、0.026375%、0.022193%），但MAE、RMSE、300k掩码MAPE三窗均退步；百万掩码仅861小幅改善，另两窗退步。两父加性移植的普通MAPE也改善，但不消除其他指标权衡。",
+      "pooled_native_vs_clamped_gain_pct": {
+        "MAE": -0.0030425242172560374,
+        "RMSE": -0.0010059230714842826,
+        "MAPE": 0.020302717723830188,
+        "MAPE_ge_300000": -0.00895527435937904,
+        "MAPE_ge_1000000": -0.0009294670398674043
+      },
+      "retention": "可保留原生尾值加载及匹配37点对照作为研究组件和证据，优先级有限；当前没有采用全尾处理替换控制的性能依据。",
+      "implication": "尾值存在不等于尾部已校准；离散风险理论与本轮真实五指标结果不能互相替代。不得仅保留普通MAPE收益或以单个有利父模型认定晋级。"
+    },
+    {
+      "id": "OF306",
+      "severity": "medium",
+      "kind": "selection_and_repeated_exposure",
+      "finding": "E05仅新增一个固定历史参考；E11一个固定控制、一个固定处理和两个预声明父模型加性移植，无本轮权重拟合、分位点挑选或父模型选择。全部使用既有三窗，继承历史选择与重复曝光。",
+      "selection_accounting": {
+        "recovered_frozen_reference_models": 1,
+        "E11_fixed_controls": 1,
+        "E11_fixed_treatments": 1,
+        "predeclared_additive_transports": 2,
+        "newly_constructed_full_prediction_paths": 4,
+        "new_prediction_window_score_vectors": 12,
+        "recovered_prediction_window_score_vectors": 3,
+        "independent_new_windows": 0,
+        "new_weight_search_observed": false,
+        "note": "新构造包括37点clamped/native与两个移植；计数为曝光口径，不是独立试验数。"
+      },
+      "implication": "跨父迁移重复使用同一差值与真值，只是敏感性证据；本轮选择值得留存的组件属于看过开发结果后的研究优先级，不能据此宣称独立泛化。"
+    }
+  ],
+  "next_directions": [
+    {
+      "priority": "must_maintain",
+      "action": "保持0晋级，并把E05记作历史参考恢复。后续报告完整保留原逐窗五指标0.01%门槛以及官网同一CSV五项各较当前分项最好下降1%的原目标。",
+      "rationale": "pooled全项改善和恢复旧成绩均不足以改变门槛结论。"
+    },
+    {
+      "priority": "must_maintain_attribution",
+      "action": "明确区分native-vs-clamped尾值效应与相对旧33点head的总差；后者同时含quadrature及barycenter到模型混合的变化。描述缓存验证时列出本轮实际重现的四个origin。",
+      "rationale": "避免把多机制差异误归因于尾部，或将六origin缓存恢复误写为六origin全部重现。无需重跑本批。"
+    },
+    {
+      "priority": "research",
+      "action": "将Substantial纳入下一批预先固定的强参考，继续保留R65的RMSE强项和其他既有参考；如果研究其组件，预先固定组合/对照，不能把历史更强预测重新命名成新优化收益。",
+      "rationale": "恢复的Substantial整体强于R81，却未全面优于R65，单一较弱参考会掩盖真实权衡。"
+    },
+    {
+      "priority": "research",
+      "action": "若继续研究尾部，保持同一37点控制，只针对已确认四种宽尾缓存提出一个固定机制；先有允许的过去weekday校准证据再引入校准，不在现有三窗扫描尾质量、分位点或模型权重。",
+      "rationale": "本轮只识别到小幅普通MAPE收益且多项退步；当前不支持增加自由度追逐开发集。"
+    },
+    {
+      "priority": "research",
+      "action": "未来若需要分解相对旧head的总差，预声明分步对照：固定33点概率混合、37点钳制混合、37点原生混合。已有尾值成对证据直接复用，不为审查重复运行；真正未见weekday数据出现后再作冻结确认。",
+      "rationale": "可分别识别分布混合、quadrature和原生尾值的作用；重新计算相同三窗不能产生独立验证。"
+    }
+  ],
+  "evidence": [
+    {
+      "source": "PREDECLARED.json",
+      "lines": "4-13",
+      "supports": "E05历史恢复；E11同37位置/质量单因素；固定两父移植；Sunday继承与原门槛保留。"
+    },
+    {
+      "source": "cache_and_tails.py",
+      "lines": "15-38",
+      "supports": "选择性manifest成员校验、AST只提取predict、重现四origin及既有正式参考CSV、不重训。"
+    },
+    {
+      "source": "cache_and_tails.py",
+      "lines": "40-56,67-87",
+      "supports": "37点质量与固定模型混合；只切换tail lookup范围；原q33门控保留；四条新路径和0晋级。"
+    },
+    {
+      "source": "results.json",
+      "json_pointers": [
+        "/E05_substantial",
+        "/E11_native_vs_clamped",
+        "/E11_cross_parent_additive_delta",
+        "/accepted_upgrades",
+        "/official_submissions",
+        "/legacy_inheritance"
+      ],
+      "supports": "112成员校验、历史成绩恢复、尾值对照及两父移植、全部gate=false、0晋级/0提交。"
+    },
+    {
+      "source": "../substantial_cache_receipt.json",
+      "json_pointers": [
+        "/extracted_files",
+        "/excluded_members",
+        "/raw_training_csv_extracted",
+        "/raw_training_csv_read"
+      ],
+      "supports": "113文件选择性提取，原始train/test等成员排除，未读原始训练CSV。"
+    },
+    {
+      "source": "C:/Users/poror/AppData/Local/Temp/aie1903-substantial-replay-20261112/extracted/research_sources/substantial_model.py",
+      "lines": "36-59",
+      "supports": "旧predict只读冻结reference、theta及quantile数组，校验历史prior完成边界，不读取原始train/test。"
+    },
+    {
+      "source": "frozen_foundation_complete_json_metadata",
+      "roots_relative_to_competition": [
+        "round64_cell30_toto2_t0beta_families_20261104/gpu/foundation",
+        "round48_cell30_causal_state_20261104/gpu/foundation",
+        "round60_cell30_gpu_representations_20261104/gpu/foundation"
+      ],
+      "checked": "14种SPECS × origins861/1150/1439的complete.json，仅读取levels元数据。",
+      "supports": "四种宽尾为0.01–0.99共21级，其余十种0.1–0.9共9级；跨窗一致。未载入数组、真值或运行模型。"
+    },
+    {
+      "source": "../batch02/risk_experiment.py; ../../../scripts/round81_cell30_eight_phase.py",
+      "lines": "risk_experiment.py:11-20；round81_cell30_eight_phase.py:100-136",
+      "supports": "复用已验证的14模型固定权重及离散median；旧33点barycenter与新概率混合的区别。"
+    },
+    {
+      "source": "../batch01/common.py; ../batch01/replay_r81.py",
+      "supports": "复用已有效的weekday真值、clock前缀、接线和原门槛证据，未重复全链核查。"
+    }
+  ],
+  "review_limits": "只读本轮指定脚本/结果、提取receipt及必要旧predict源码和分位levels元数据；未读其他审查员、未读Sunday或全周原始CSV、未提取归档、未训练/运行模型/搜索参数/重跑打分、未提交官网。仅写本review_overfitting.json。"
+}

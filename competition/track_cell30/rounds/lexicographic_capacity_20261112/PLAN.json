@@ -1,0 +1,20 @@
+{
+  "attempt": 18,
+  "accepted_improvements_before": 0,
+  "closest_prior": [
+    "F26/R49/R51/R59 constrained mixtures and capacity diagnostics",
+    "Trials14-17 minimax epigraph mixed with weighted utility and regularization; Trial17 exact15D candidate bank"
+  ],
+  "deduplication": "Same expert family and same15D predictions, not a new backbone or claim that maximin is novel. Read closest historical source R49/R51/R59 and current14-17 recipes; this fixed-bank lexicographic priority plus numerical convex supporting-bound calculation has not been established for these aligned/cross-series directions.",
+  "evidence": "Trial17 raises pooled MAE/MAPE gains to0.217/0.432% but weakest0.141976% is below retained16=0.145631%. The previous scalar objective permits trading minimum gain for weighted improvements. Test whether stronger weakest-first priority recovers allmetrics, and if not bound current-bank capacity rather than repeat coefficients.",
+  "resources": "No new training/input/GPU/dependencies/downloads/API. Exact frozen Trial17 columns,217vs30 arms, and frozen16 FIT reference only; original861/1150. No new independent dates.",
+  "objective_primary": "Same15signed globallyshared coefficients/L1<=0.5 and18%percolumnclip. Maximize minimum pooled five relative gains exactly, with perFITwindowregression<=1% and eachpooledmetric nonregressing relative frozen16 as hardconstraints. Main217/control30 sameobjective/class/budget. Start both from embedded frozen16 beta+5zeros and abs epigraph, a known feasible point. Oneprimary SLSQP350/ftol1e-11 eacharm, no parameter sweep.",
+  "objective_secondary": "Only if primary succeeds, weightedutility[.3,.3,.1,.15,.15]+L2=.0001+L1=.000001, constrained to preserve eachgain>=achievedprimaryminimum-1e-8fraction, same hardretained16 floors andwindowconstraints. One secondary SLSQP350/ftol1e-11 perarm. Require finalminimum floor within1e-8constraint tolerance; no replacing failedsecondary or extra starts.",
+  "capacity_bound": "At primary beta, five convex relative losses r and analytic subgradients J. For lambda>=0,sumlambda1, all feasible common gain t <= -lambda*r +(J.T*lambda) dot beta +0.5*norminf(J.T*lambda), from convex tangent and relaxedL1ball. Minimize this expression by one HiGHS LP perarm; clip/renormalize lambda and recompute RHS directly, add1e-7fraction numerical allowance. Ignore hardfloors/windows in bound (relaxation), so bound applies to whole current signed15D class, not all models. Report as numerical supporting bound, not exact arithmetic proof. Do not infer official/late bounds.",
+  "fit_gate": "Unchanged: main eachpooledgain>=0.1%,eachwindowregression<=1%,botharmoptimizerssuccess. Main minimum>=matched30minimum+0.01pp and>=retained16minimum+0.01pp; eachpooledmetric>=retained16. Primary/secondary success required. No inherited gain counted as new improvement.",
+  "freeze_boundary": "Only FIT select/evaluate. Lock source/plan/parents/primary-secondary weights/dualwitness. Separate fixed postfreeze pipeline only if allgates pass. No changing failed parent directories.",
+  "postfreeze": "Same17 fixed newchild teacher recipes. Verify allidentities before1439truth; each1439 and3window pooledgain>=0.05%,fixedlegacy separatelypoolednonregressing andeachwindowregression<=1%.1439 reused diagnostic, notblindvalidation.",
+  "stop_condition": "Stop on solver/identity/FIT/control/reference failure. If current-bank supportingupperbound isbelow1%FIT, stop additional strength/weight-only permutations of this fixedclass; seek substantively new visible information or prediction directions. Do not relax gate to exploit partial gains.",
+  "sunday": "No newSundayobservations/DEV/reserve; inherited incumbent/legacy exception unchanged andlegacy remainspostfreeze stress.",
+  "official": "Same-file officialSecondGuarded five each>=1%, latestuserrevision. Three role reviews eachoptimization, fivegenuine accepted improvements beforejointreview. Partialbenefits retainedresearch only; noformalCSV/official at failedgates."
+}

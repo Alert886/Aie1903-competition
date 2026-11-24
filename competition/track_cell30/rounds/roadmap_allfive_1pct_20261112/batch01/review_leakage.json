@@ -1,0 +1,116 @@
+{
+  "role": "independent_development_leakage_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    {
+      "id": "PERFORMANCE_GATE_FAILED",
+      "blocks": "promotion_or_formal_export",
+      "detail": "E02 correct-slot replay、E06 discrete-median 及所列跨父探索诊断均未通过原逐窗五指标至少改善 0.01% 的门槛；本批不得晋级。protocol_pass 仅表示本次机制诊断的数据隔离与前缀使用通过，不表示新盲测、性能合格或官方提升。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "NO_NEW_SUNDAY_ACCESS",
+      "status": "pass",
+      "detail": "实际新增路径只读取验证过的 weekday_train.csv、weekday_proxies.npz、冻结预测/分位数及元数据。preflight 和 R81 replay 通过 AST 仅提取指定纯函数，没有执行历史 round81.run 或其全周 CSV 读取入口。新增时钟、经验统计、conditional 标签和特征未发现 Sunday 数值来源。"
+    },
+    {
+      "id": "COMPLETED_PREFIX",
+      "status": "pass",
+      "detail": "conditional.predict 先调用 completed_rows：只取 origin 更早的窗口，并拒绝 origin + len(truth) 超出当前 origin 的样本。三个原 origin 861/1150/1439 映射到 weekday origin 571/860/1149，训练标签分别为 8490/17160/25830 个 Cell 值，与结果 observed_bands 总数一致。目标窗口 truth 只在预测后的评分与诊断中使用。下层 snapshot 使用 train[:origin]；phase.training_pairs 的标签 stop 不晚于当前 origin。"
+    },
+    {
+      "id": "CACHE_AND_INHERITANCE",
+      "status": "pass_with_limits",
+      "detail": "weekday 输入、代理和 weekday foundation bank 的 SHA256 均匹配元数据；代理记录的九个方法/锁文件哈希全部匹配。R81 replay 涉及 15 种冻结分位数规格、共 45 份 complete.json，均匹配登记输入哈希和 max_observation=origin-1。R45/R64/R65/R78/R81/R83 等旧冻结上游预测及 R81 foundation quantiles 可继承历史 Sunday 信息，已明确标记，不能据此宣称整个旧父模型为 Sunday-free。formal_pair 读取的是冻结预测 CSV，无 Saturday 标签。"
+    },
+    {
+      "id": "OOF_AND_REUSED_DEVELOPMENT",
+      "status": "limitation",
+      "detail": "局部 foundation/回归头有逐 origin 前缀截止，但 incumbent 的冻结 mask_repair 与 per-cell stress rules 曾使用旧开发标签选择，不能把复用后的整条堆叠链称为严格外层 OOF。861/1150/1439 是重复使用的旧开发窗口，既非三个新盲测，也不足以证明未见数据泛化。当前仅作固定单因素机制诊断，不因这些限制判为新增 Sunday 泄露。"
+    },
+    {
+      "id": "PROXY_SOURCE_NAMING_CORRECTED",
+      "status": "resolved_reporting_issue",
+      "detail": "原 HEAD_PLAN:17 把 probability_shrunk 称为 frozen selected mode，实际旧 selection.json 的 chosen_before_1439 为 probability。最终 median_experiment.py、median_results.json 和 CLARIFICATIONS.json 已明确本轮复现的是冻结研究代理 weekday_only_probability_shrunk，而非历史获准/发布模型；原计划保留，数值结果未改。"
+    },
+    {
+      "id": "POST_HOC_EXPOSURE",
+      "status": "exploratory_only",
+      "detail": "跨父 additive delta 诊断未在原 HEAD_PLAN 中明确枚举，最终已标为 post-hoc exploratory extra exposure，并禁止用它选择父模型或晋级。该观察增加旧开发窗暴露，不能算预注册确认性证据。"
+    },
+    {
+      "id": "NO_EXACT_HISTORICAL_SECOND",
+      "status": "limitation",
+      "detail": "冻结变体只按其真实文件名比较；没有精确历史 Second 预测或可归因的 Saturday 标签成绩。correct weekday replay 也改变了旧 Sunday-informed clock/empirical summaries，只有 correct/substituted 配对内部可把差异归因于 R60/R61 接线，不能称精确历史重放。"
+    }
+  ],
+  "next_directions": [
+    "关闭 E02/E06 的升级资格，保留机制诊断和当前官方基线；数学中位数反例与局部指标改善均不能替代性能门槛。",
+    "后续实验先登记固定比较与数据来源，新增数值特征/教师继续遵守 weekday-only 与已完成前缀边界；旧 Sunday 继承只允许留在明确标记的冻结父输入中。",
+    "若后续需要声称严格 OOF 或新盲测，必须另外建立符合既有授权与隔离边界的证据；本批三个复用开发窗和 post-hoc 结果不具备该资格。"
+  ],
+  "evidence": {
+    "review_method": "只读静态调用链、JSON 元数据、weekday 时间索引及必要文件哈希；未导入/运行训练入口，未训练、提交、读取 Sunday 数值或其他审查员输出。只写本文件。",
+    "reviewed_batch_files": [
+      "PREDECLARED.json",
+      "HEAD_PLAN.json",
+      "common.py",
+      "preflight.py",
+      "cache_benchmark.py",
+      "replay_r81.py",
+      "median_experiment.py",
+      "preflight_results.json",
+      "cache_benchmark_results.json",
+      "wiring_results.json",
+      "median_results.json",
+      "CLARIFICATIONS.json"
+    ],
+    "generic_results_json": "batch01/results.json 不存在；实际结果为上述四个命名结果文件。",
+    "call_chain": [
+      "common.truth_cases -> second_guarded_residual_20261111/weekday_proxies.{json,npz}",
+      "replay_r81.namespace -> AST 提取 round41_fit.at_quantile/integral 与 round81 指定函数；load_* 替换为受控 quantile 包装器",
+      "median_experiment -> flow_band_training_weekday_20261109/experiment -> calendar_residual_weekday_20261109/blend -> cell_stable_weekday_20261109/run -> guarded_affine_weekday_20261109/study -> track_grid273/rounds/eight_phase_sealed_20261109/segment_experiment",
+      "conditional.predict -> flow_heads.completed_rows/design",
+      "segment_experiment.read_inputs/snapshot/training_pairs/fit_predict -> 验证 weekday 文件与 weekday foundation bank"
+    ],
+    "key_locations": [
+      "common.py:32-48",
+      "preflight.py:8-13,25-50",
+      "cache_benchmark.py:20-28,34-52",
+      "replay_r81.py:20-27,47-65,72-100",
+      "median_experiment.py:16-47,50-59",
+      "flow_band_training_weekday_20261109/flow_heads.py:22-47",
+      "flow_band_training_weekday_20261109/conditional.py:34-76",
+      "guarded_affine_weekday_20261109/study.py:78-121",
+      "track_grid273/rounds/eight_phase_sealed_20261109/segment_experiment.py:71-93,144-198,232-259",
+      "track_grid273/rounds/eight_phase_sealed_20261109/weekday_forecasts.py:27-35,114-127,145-161"
+    ],
+    "weekday_input_metadata": {
+      "rows": 1438,
+      "cells": 30,
+      "first_timestamp": "2024-12-02 00:00:00",
+      "last_timestamp": "2024-12-06 23:45:00",
+      "weekend_timestamp_count": 0,
+      "sha256": "6c5cb04191f336a292aca51e75f6719239ca83d6e091b3bf640f70cf99ab70ae"
+    },
+    "metadata_checks": {
+      "weekday_proxy_sha256_matches": true,
+      "weekday_bank_sha256_matches": true,
+      "proxy_method_and_lock_hashes_matching": 9,
+      "legacy_quantile_metadata_checks": 45,
+      "legacy_quantile_metadata_all_prefix_checks_pass": true
+    },
+    "performance_gate_evidence": {
+      "wiring_within_pair_original_per_window_001pct_gate": false,
+      "weekday_replay_vs_cached_R81_original_per_window_001pct_gate": false,
+      "weekday_replay_vs_R65_original_per_window_001pct_gate": false,
+      "median_single_factor_original_per_window_001pct_gate": false,
+      "median_cross_parent_R65_original_per_window_001pct_gate": false,
+      "median_cross_parent_R81_original_per_window_001pct_gate": false,
+      "cache_benchmark_accepted_upgrades": 0,
+      "official_submissions_used": 0
+    }
+  }
+}

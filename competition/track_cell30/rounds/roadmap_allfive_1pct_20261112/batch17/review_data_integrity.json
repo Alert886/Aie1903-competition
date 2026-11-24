@@ -1,0 +1,142 @@
+{
+  "role": "data_integrity",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    {
+      "id": "Q01",
+      "scope": "fit_performance",
+      "detail": "PFN37最小FIT收益0.00789507080476426%，未达0.1%；相对冻结PFN32增量0.0004904783728165718pp，未达0.01pp。"
+    },
+    {
+      "id": "Q02",
+      "scope": "late_and_official_target",
+      "detail": "eligible_before1439=false，无1439重建/评分或官网提交，不能宣称同一CSV官网五项各降1%。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "D01",
+      "severity": "verified",
+      "detail": "两份新packet各2040x37，六项context target/来源/Cell/reference/indices与batch11逐位相同；context和query前32维逐位匹配旧PFN32。按旧context indices从已审查batch16固定Grid37特征重建，完整新context37与future37均逐位相同。新变化只有固定5个membership预测特征，没有重抽样或改标签/目标尺度。",
+      "sources": [
+        "PREDECLARED.json:matched_control/new_inputs",
+        "prepare.py",
+        "inputs/*.npz",
+        "../batch11/inputs/*.npz",
+        "../batch16/run.py:features"
+      ]
+    },
+    {
+      "id": "D02",
+      "severity": "verified",
+      "detail": "packet SHA、plan SHA和旧control packet SHA均匹配metadata，两份下载输出及input SHA均匹配receipt。REMOTE_RECIPE声明的三处替换能精确重建新run_remote源码，除此无参数/预处理/seed/精度变化；远端environment script SHA也匹配当前源码。TERMINAL=complete、two_membership_fits=true，输出receipt耗时4.1041/3.1341秒，支持两次已完成GPU拟合/推断，不是两独立日期验证。",
+      "sources": [
+        "REMOTE_RECIPE.json",
+        "run_remote.py",
+        "trained_pfn/environment.json",
+        "trained_pfn/*.json",
+        "TERMINAL.json",
+        "inputs/*.json"
+      ]
+    },
+    {
+      "id": "D03",
+      "severity": "verified",
+      "detail": "本批直接复用batch11已验证的physical decoder，仍将PFN residual量乘1e6并加parent、用共同21Q质量形成五动作，再按15% parent cap。重新解码两个新输出与fit_heads逐位一致，最大abs delta/parent为0.15。非正预测support数量2279/209属于分布输出，不是真标签；同一decoder继续排除其相对风险质量。",
+      "sources": [
+        "evaluate.py",
+        "../batch11/evaluate_fit.py:physical",
+        "fit_heads.npz",
+        "trained_pfn/*_37.npz"
+      ]
+    },
+    {
+      "id": "D04",
+      "severity": "verified",
+      "detail": "冻结PFN32 control字典与batch11原selection逐值一致，没有重拟合控制。新PFN37仅运行一次原signed五head FIT；独立使用保存weights/head重算两窗五风险增益，最大差4.44e-14个百分点，最小FIT与增量精确匹配报告。小幅正增量不等于满足门槛，未追认接受旧PFN32或本批。",
+      "sources": [
+        "evaluate.py",
+        "selection.json:new_pfn37/frozen_pfn32_control/minimum_FIT_increment_pp",
+        "../batch11/selection.json",
+        "fit_heads.npz"
+      ]
+    },
+    {
+      "id": "D05",
+      "severity": "verified_with_limits",
+      "detail": "Grid映射/原forecast来源与batch16相同，沿用其timestamp与无新Grid真值边界；context中past标签可见性已由旧packet逐位复用验证。输入维数32到37改变有效容量，不能称相同统计容量或独立seed因果证明。旧Cell/Grid/LoRA父模型继承及已暴露日期限制保持。",
+      "sources": [
+        "PREDECLARED.json:matched_control/new_inputs",
+        "input_receipt.json",
+        "../batch16/review_data_integrity.json"
+      ]
+    },
+    {
+      "id": "D06",
+      "severity": "verified",
+      "detail": "optimizer success但最小FIT与增量均失败，eligible_before1439=false、selection_frozen=true、late1439_built_or_scored=false；没有为追分改context/概率温度/seed或执行late分支。真实完成训练/推断的证据没有被误当作性能晋级。",
+      "sources": [
+        "PREDECLARED.json:selection/later",
+        "evaluate.py",
+        "selection.json",
+        "TERMINAL.json"
+      ]
+    }
+  ],
+  "next_directions": [
+    "关闭本次固定PFN37 membership recipe，不按结果改seed/context/温度等。",
+    "保留PFN37相对冻结PFN32的小增量为FIT描述，不能升级为独立验证或合格候选。",
+    "无1439或官网推进；完成既定末批损失审查后结束这些固定失败recipe。"
+  ],
+  "evidence": {
+    "protocol_pass_scope": "新packet、冻结control、远端输出身份、解码与拒绝记录通过；不表示性能晋级或独立统计验证。",
+    "reused_evidence": "复用batch11 context/物理decoder/signed风险和batch16 Grid映射/特征，未重审完整旧链或重训。",
+    "review_boundary": {
+      "Grid_raw_observation_CSV_read": false,
+      "sunday_labels_read": false,
+      "training_run": false,
+      "optimizer_rerun": false,
+      "remote_gpu_connection": false,
+      "1439_built_or_scored": false,
+      "official_submission": false,
+      "other_reviewer_outputs_read": false,
+      "writes": [
+        "review_data_integrity.json"
+      ]
+    },
+    "packet_shape": [
+      2040,
+      37
+    ],
+    "copied_context_target_provenance_reference_indices_exact": true,
+    "context_query_first32_exact_control": true,
+    "full_new_context_query_exact_batch16_features": true,
+    "packet_plan_control_packet_SHA_match": true,
+    "two_output_and_input_SHA_match": true,
+    "remote_only_registered_substitutions": true,
+    "remote_recipe_hashes_match": true,
+    "remote_environment_script_SHA_match": true,
+    "terminal_status": "complete",
+    "completed_membership_fits": 2,
+    "output_seconds": {
+      "861": 4.104062455997337,
+      "1150": 3.1340786939836107
+    },
+    "physical_decoder_saved_head_max_abs_difference": 0.0,
+    "maximum_abs_head_over_parent": 0.15,
+    "nonpositive_predicted_support_points": {
+      "861": 2279,
+      "1150": 209
+    },
+    "frozen_control_selection_exact": true,
+    "minimum_fit_gain_pct_independent": 0.00789507080476426,
+    "increment_over_frozen_control_pp_independent": 0.0004904783728165718,
+    "fit_gain_pct_max_difference": 4.440892098500626e-14,
+    "eligible_before1439": false,
+    "selection_frozen": true,
+    "late1439_built_or_scored": false,
+    "accepted_upgrade": false,
+    "official_submission": false
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "role": "independent_overfitting_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "review_finalized": true,
+  "verdict_scope": "仅审batch33新true-joint217与同源joint30输入/实际分组、固定推理与decoder、两arm选择及实际拒绝。旧来源/原公共checkpoint/风险decoder/signed solver有效边界复用，不重审全链。",
+  "blockers": [
+    {
+      "kind": "performance",
+      "finding": "main joint217 minFIT=-2.220446049250313e-14%（浮点零），相对joint30的0.003245726193745746%增量−0.0032457261937679505pp；未达0.1%与+0.01pp。唯一main资格失败，joint30不得替补。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "info",
+      "topic": "确为新的联合输入比较",
+      "finding": "旧15必要代码核实predict_chronos按每series建独立id、单target，再predict_df(cross_learning=False)；本轮改为一个target矩阵[30或217,n]的prepared task，共用两known时钟协变量。实际四path各一次model forward，group_ids仅[0]且counts分别[32]/[219]；32/219包含30/217目标及2clock，并非32批截断或各target独立组。",
+      "implication": "这是同冻结Chronos权重上的真joint30/217条件输入比较，不应称旧univariate217或旧pooled NN再跑一次。batch_size32未截断219组已有实际记录支持；这些group counts是网络内变量数量，不是独立任务、训练样本日期或模型数。",
+      "evidence": [
+        "PREDECLARED.json:3-6",
+        "run_remote.py:18-47",
+        "trained/*_30.json",
+        "trained/*_217.json",
+        "../crossseries_forecast_risk_20261111/run_bank.py:52-68（仅必要旧predict路径）"
+      ]
+    },
+    {
+      "id": "F2",
+      "severity": "info",
+      "topic": "联合历史输入的未来信息边界",
+      "finding": "两个origin沿用24的同一217weekday packet，hash完全相同。prepared context在861/1150为32或219×571/860，目标历史逐点等于packet float32矩阵；两arm first30和两clock历史相同。future_covariates的全部30/217 target行均NaN，只有两clock有限；未来真实target或aux值未作为known covariates。两origin最大原始观察仍860/1149。",
+      "implication": "新增187辅助历史可成为合法的已知上下文，但不是新增未来标签或独立验证日期。辅助series同日相关、prefix重叠，不能据217输出或219 attention变量主张更多独立日期。旧父预测与公共模型/数据选择继承限制仍在，新包未读Sunday不等于全链Sunday-free。",
+      "evidence": [
+        "PREDECLARED.json:5,8",
+        "prepare.py:8-14",
+        "run_remote.py:21-28,65-70",
+        "inputs/*.json; inputs/*.npz",
+        "trained/*_prepared.npz"
+      ]
+    },
+    {
+      "id": "F3",
+      "severity": "info",
+      "topic": "无新参数训练，但条件信息与外选择仍存在",
+      "finding": "四次predict调用=两origin×两固定group size，checkpoint/runtime/FP32/seed42和同一inference代码保持一致；body eval/frozen，无LoRA/NN/head/PEFT安装或参数训练路径，offline/local checkpoint。四runtime引用hash与保存environment一致，worker/hash/计划/输入输出身份吻合。两arm差异在于加入187历史series及联合attention context。",
+      "implication": "固定权重不等于candidate没有拟合/选择：后续两arm各用已曝光FIT labels做signed5拟合并进行门槛比较。group规模改变条件计算和上下文信息，不能称新训练数据量或独立因果replication；本对照可评价固定recipe的辅助联合上下文效果，不能泛化为所有joint/context规模的优劣。",
+      "evidence": [
+        "PREDECLARED.json:4-7",
+        "run_remote.py:50-75",
+        "trained/environment.json",
+        "source_reference.json",
+        "evaluate.py:25-30",
+        "TERMINAL.json"
+      ]
+    },
+    {
+      "id": "F4",
+      "severity": "info",
+      "topic": "完整rawQ与固定风险代理",
+      "finding": "API输出完整保存21×289×30/217 raw quantiles及timestamps，四文件有限。raw负值/乱序计数与meta逐项一致：861 joint30为1215/26、joint217为19411/168；1150分别870/5和15335/121，未先把这些值在归档中抹去。评分只取first30，经固定非负排序support和midpoint mass产生五action，再clip(action−S)到±15%S。",
+      "implication": "负值与交叉是已声明decoder处理对象，不构成选quantile/隐藏丢弃的证据。300k/1m mask作用模型预测support，不能当真实未来mask或已校准条件分布；离散支持mean也不能凭模型冻结而保证真实五风险改善。21个quantile、217输出和五风险头不等于更多独立验证。",
+      "evidence": [
+        "PREDECLARED.json:6-7",
+        "run_remote.py:34-47",
+        "evaluate.py:19-23",
+        "trained/*_30.npz",
+        "trained/*_217.npz"
+      ]
+    },
+    {
+      "id": "F5",
+      "severity": "info",
+      "topic": "固定选择次数和不可替补规则",
+      "finding": "两group size事前固定，无group/seed/quantile/表示sweep，四path均运行成功，未执行缩group/内存重试。外层各一次冻结06 signed FIT，joint30 18次SLSQP迭代、joint217 1次；这是两次求解，不是19个候选。只有joint217可qualified，要求minFIT≥.1%且比joint30高.01pp；joint30_not_fallback=true。",
+      "implication": "joint30虽十项FIT gain为正但最弱仅.0032457%，既不足pilot也不能作为失败main的事后替补。旧frozen30或其他group大小同样没有本次回调授权。只测试两输入规模不证明已选出最佳group，也不允许按失败结果再调大小。",
+      "evidence": [
+        "PREDECLARED.json:4,7-8",
+        "run_remote.py:71-75",
+        "evaluate.py:25-30",
+        "selection.json"
+      ]
+    },
+    {
+      "id": "F6",
+      "severity": "info",
+      "topic": "严格失败与部分证据的边界",
+      "finding": "joint217 solver success=true、全零signed/split系数、minFIT约−2.22e-14%、increment负；chosen_before1439=null、eligible=false、selection_frozen=true、late1439_built_or_scored=false、accepted_upgrade=false、official_submission=false。",
+      "implication": "按计划关闭正确，数据/推理执行通过不能代替性能资格。可保留真实joint输入、完整rawQ和固定对照结果作研究证据；不能将控制臂局部FIT正值或group attention实际发生称为已验证升级组件。一次局部signed求解的零结果不证明所有联合foundation forecast均无效，结论仅限本217固定recipe。",
+      "evidence": [
+        "selection.json",
+        "TERMINAL.json",
+        "PREDECLARED.json:7-8"
+      ]
+    }
+  ],
+  "next_directions": [
+    {
+      "priority": "must",
+      "action": "保持main217 recipe关闭，不建1439/候选CSV、不提交；joint30/旧frozen30不替补，不按本次结果改变group size、子集、seed、quantile、decoder或signed权重重试。"
+    },
+    {
+      "priority": "research",
+      "action": "保留已证实的联合输入机制与raw输出作为有限负结果。未来若另立实质新机制，先登记，并优先获得真实不同日期的证据；不把更多辅助series或forward内部group变量当独立验证。"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "PREDECLARED.json; prepare.py; run_remote.py",
+      "supports": "固定新joint输入、同源30/217匹配、future target NaN、冻结推理、固定两group规模与停止。"
+    },
+    {
+      "path": "trained/*_prepared.npz; inputs/*.npz",
+      "supports": "最小只读确认上下文/clock匹配、target历史与packet一致、future仅时钟有限。"
+    },
+    {
+      "path": "trained/*_30.json; trained/*_217.json; run.log",
+      "supports": "四次实际单group forward，32/219变量均参与，完整输出/负值/乱序与metadata。"
+    },
+    {
+      "path": "trained/environment.json; source_reference.json",
+      "supports": "本轮worker与四runtime身份一致，无新checkpoint/参数训练。"
+    },
+    {
+      "path": "selection.json; evaluate.py; TERMINAL.json",
+      "supports": "两次FIT、main失败、control禁止替补、无1439/CSV/官网。"
+    },
+    {
+      "path": "../crossseries_forecast_risk_20261111/run_bank.py:52-68",
+      "supports": "仅为本次新旧机制差异核实旧15按单id/单target predict_df，未重审旧结果。"
+    }
+  ],
+  "review_limits": [
+    "仅审本轮新联合输入和选择，旧有效sources/decoder/solver证据直接复用，未读其他审查员。",
+    "未模型推理/训练、未重跑FIT/旧检查、未读Sunday/全周原始CSV或1439，未提交，仅写本review。",
+    "只有两已曝光FIT日期；protocol_pass认可实际执行/拒绝，performance_qualified=false，官网同CSV五项各降1%仍未达成。"
+  ]
+}

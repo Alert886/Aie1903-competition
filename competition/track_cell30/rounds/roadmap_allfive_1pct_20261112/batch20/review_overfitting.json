@@ -1,0 +1,169 @@
+{
+  "role": "independent_overfitting_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "review_finalized": true,
+  "verdict_scope": "透明的输出可行性协议修订和单一冻结候选执行可接受；旧batch12数值失败未改写，无重新选权。实际1439/pooled/legacy完整门槛失败，候选关闭，0晋级、无CSV/官网；RMSE仅作局部本地研究证据。",
+  "blockers": [
+    {
+      "scope": "source_full_performance_gate",
+      "issue": "1439 source的MAE/MAPE/M300k/M1m退步，只有RMSE改善；pooled source MAPE/M300k也退步，原逐窗及pooled全五项要求失败。",
+      "required_action": "保持performance_gate_pass=false、accepted_upgrade=false，不因数值入场获准或RMSE收益接受该候选。"
+    },
+    {
+      "scope": "legacy_performance_gate",
+      "issue": "R65/R81在1439也均有四项退步，且pooled相对风险有退步，不满足各窗/pooled非退。",
+      "required_action": "按前瞻合同关闭唯一候选，不切换父模型、权重、裁剪、日期或指标。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "OF2001",
+      "severity": "medium",
+      "kind": "transparent_postresult_protocol_revision",
+      "finding": "本轮明确承认已见batch12 FIT/数值失败后才修订数值入场规则，以实际有限/box/FIT风险及物理可行性代替strict optimizer终止。它是新的前瞻固定候选验证，不是原始协议天然通过。",
+      "boundary": "原Clarabel与SCS继续按原strict契约失败；新合同明确不声称全局最优、容量上界或独立验证。性能门槛没有随1439结果追改。",
+      "implication": "允许评价可行固定预测器有科学合理性，但须保留事后修订和上游多轮选择偏差；不能洗白旧失败或将新数值入场等同完整升级。"
+    },
+    {
+      "id": "OF2002",
+      "severity": "low",
+      "kind": "frozen_unique_candidate_and_no_reweighting",
+      "finding": "register禁止postfreeze目录预先存在，冻结原batch12的同一19权重/有序basis/输入；SCS不是备选。CONTRACT与FREEZE的19权重逐值一致，results源身份一致，当前6项既有source/input/basis/revision/旧新pipeline身份均匹配合同。",
+      "checked_identities": [
+        "source_selection",
+        "source_fit_inputs",
+        "source_basis",
+        "PROTOCOL_REVISION",
+        "source_pipeline",
+        "new_pipeline"
+      ],
+      "execution": "新pipeline只重建源head并对固定delta评分，没有优化器或新组合拟合调用；还显式断言旧source status不合格、fit_success/eligible仍false。",
+      "implication": "未见读取本候选新1439成绩后换权、换basis或从两个solver解择优；旧失败记录与本轮结果保持分离。"
+    },
+    {
+      "id": "OF2003",
+      "severity": "medium",
+      "kind": "new_teacher_fitting_not_new_combination_fitting",
+      "selection_accounting": {
+        "retained_candidates_evaluated": 1,
+        "frozen_combination_coefficients": 19,
+        "new_combination_weight_fits": 0,
+        "new_optimizer_solves": 0,
+        "new_late_LGB_models": 10,
+        "new_late_PFN32_fit_jobs": 1,
+        "internal_PFN_estimators": 2,
+        "new_candidate_late_window_evaluations": 1,
+        "source_windows_reported": 3,
+        "parents_reported": 3,
+        "new_independent_blind_dates": 0
+      },
+      "training_boundary": "两LGB bank在1439使用1103个去重目标时间/33090个Cell×time训练行，最大标签1438；PFN使用同旧固定2040/seed规则构造过去context。此次新拟合是因果源教师拟合，不是新beta拟合。",
+      "implication": "不能说完全无新fit；也不能把1439称为新盲测，因为其历史日期和其他模型成绩早已曝光。三父×三窗不等于九个独立验证日期。"
+    },
+    {
+      "id": "OF2004",
+      "severity": "low",
+      "kind": "actual_scored_output_and_clipping",
+      "finding": "按预冻结规则重建同19列，逐列15% source cap，再按每个父预测15%预算裁剪实际delta并评分。全部19个late组件clip计数为0，三个父模型三窗部署clip计数也全0。",
+      "implication": "本轮失败不是裁剪政策的事后改变或隐藏重调造成，也没有通过活跃clip把不利结果修成合格。实际输出即固定候选在这些点的原delta应用。"
+    },
+    {
+      "id": "OF2005",
+      "severity": "low",
+      "kind": "unambiguous_performance_failure",
+      "source_1439_gain_pct": {
+        "MAE": -0.04215748848304113,
+        "RMSE": 0.2196587904216396,
+        "MAPE": -0.3897671336175357,
+        "MAPE_ge_300000": -1.0470261437492523,
+        "MAPE_ge_1000000": -0.4245658666461871
+      },
+      "source_pooled_gain_pct": {
+        "MAE": 0.13098784579577138,
+        "RMSE": 0.1719749183190955,
+        "MAPE": -0.03071710596398436,
+        "MAPE_ge_300000": -0.2583499291180624,
+        "MAPE_ge_1000000": 0.006149823777823471
+      },
+      "finding": "source逐窗gate=false，R65/R81的1439同样只有RMSE为正而另四项负，legacy非退门槛也失败。这些幅度远非浮点容差问题。",
+      "implication": "数值入场修订并未自动放行性能；结果完整保留，拒绝明确。不能用FIT0.1365%、pooled MAE或任一父模型局部收益覆盖失败项。"
+    },
+    {
+      "id": "OF2006",
+      "severity": "low",
+      "kind": "RMSE_partial_retention",
+      "finding": "source1439 RMSE改善约0.21966%，pooled约0.17197%，可保留为这个固定delta的本地风险权衡证据；旧FIT窗也包含RMSE收益。",
+      "limitation": "它与四项late损失共存，不是官网得分、不是已接受组件，更不满足用户同一CSV五项各较分项记录改善1%的目标。",
+      "implication": "可以保存原始结果和候选身份供不同新机制研究，不能按RMSE另选权重/日期或以分指标多文件结果替代同文件目标。"
+    },
+    {
+      "id": "OF2007",
+      "severity": "low",
+      "kind": "close_candidate_without_second_relaxation",
+      "finding": "performance_gate_pass=false、accepted_upgrade=false、official_submission=false与完整门槛一致；register/prepare/evaluate没有失败后自动重选或输出官网CSV的分支。",
+      "implication": "按合同关闭唯一候选。修订数值入场具有明确限度，不能在新1439失败后再放宽性能、换clip或再拟合同19方向以追认成功；也不将此一次失败推广为所有联合模型无效。"
+    }
+  ],
+  "next_directions": [
+    {
+      "priority": "must_close_fixed_candidate",
+      "action": "保持gate=false和0晋级，关闭原Clarabel固定19权重候选，不依据现已曝光1439调权/改basis/clip/阈值或切父模型。",
+      "rationale": "source和legacy完整性能条件均实质失败。"
+    },
+    {
+      "priority": "must_preserve_revision_history",
+      "action": "保留batch12原数值失败、本次事后动机及前瞻合同；数值入场通过只作为新候选可评估条件，不重写旧qualified状态。",
+      "rationale": "避免把透明协议修订转成事后洗白。"
+    },
+    {
+      "priority": "must_report_new_fit_and_validation_roles",
+      "action": "明确10个新LGB与1次PFN是late源教师拟合，beta固定未再拟合；1439仍是已曝光的开发诊断。",
+      "rationale": "无新组合拟合不等于无训练，也不等于新盲验证。"
+    },
+    {
+      "priority": "research_only_partial_RMSE",
+      "action": "只留存固定候选的本地RMSE收益与全部损失作为研究材料，不接受/提交官网；未来若有不同机制需单独给证据和事前规则。",
+      "rationale": "当前单CSV五项目标未达到，不应继续挽救同一已失败候选。"
+    }
+  ],
+  "evidence": [
+    {
+      "source": "PROTOCOL_REVISION.json",
+      "lines": "2-11",
+      "supports": "结果后动机透明、唯一候选/新数值入场、旧失败保留、新源训练及全部原性能门槛与停止。"
+    },
+    {
+      "source": "CONTRACT.json; register.py",
+      "lines": "register.py:12-53",
+      "supports": "postfreeze不存在的注册守卫、原failed状态/19权重/basis/源身份固定、仅替换数值qualified逻辑。"
+    },
+    {
+      "source": "late_pipeline.py",
+      "lines": "23-60",
+      "supports": "当前source仍旧failed、独立FIT风险/物理入场、FREEZE先写后late LGB训练、无新beta拟合。"
+    },
+    {
+      "source": "late_pipeline.py",
+      "lines": "61-86,103-128",
+      "supports": "固定PFNcontext规则、同19basis、每父实际部署clip、完整source/legacy门槛及不自动接受。"
+    },
+    {
+      "source": "postfreeze/FREEZE.json; postfreeze/results.json",
+      "supports": "19权重与合同逐值相同、结果source身份一致；source/legacy实际失败、全clip计数0、未接受/官网。"
+    },
+    {
+      "source": "postfreeze/teacher_metadata.json; postfreeze/TERMINAL.json",
+      "supports": "1439源教师最大训练标签1438、1103目标时间/33090行及单PFN late job完成。"
+    },
+    {
+      "source": "read-only existing contract identity checks",
+      "supports": "source selection/input/basis/revision/旧新pipeline现有6项身份全部匹配；未重算预测或评分。"
+    },
+    {
+      "source": "prior valid source/decoder/causal evidence",
+      "supports": "复用原source训练/概率decoder/weekday与legacy边界；未重审旧全链，未读CONSULTATION或其他review意见。"
+    }
+  ],
+  "review_limits": "只静态审本轮revision/contract/register/pipeline及postfreeze结果、冻结和新metadata；做现有身份和权重相等核对。未读其他review/CONSULTATION、未训练或执行solver/评分、未读Sunday或原始全周CSV、未导出CSV或提交官网。既有全链证据直接复用，仅写batch20/review_overfitting.json。"
+}

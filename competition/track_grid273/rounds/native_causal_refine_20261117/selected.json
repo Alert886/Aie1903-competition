@@ -1,0 +1,206 @@
+{
+  "selected": "budget4_guarded",
+  "source_config": {
+    "id": "budget4_guarded",
+    "dimensions": 8,
+    "ridge": 0.0003,
+    "deployment_scale": 0.75,
+    "coefficient_max": 2.0,
+    "sum_max": 4.0
+  },
+  "metrics": {
+    "861": {
+      "max_relative_correction": 0.0,
+      "cold_start": true,
+      "metrics": [
+        109553.3013987614,
+        446123.3794649529,
+        336.14745796287997,
+        47.754651601084255,
+        39.61959224661047
+      ],
+      "gain_latest_pct": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "1150": {
+      "max_relative_correction": 0.0,
+      "cold_start": true,
+      "metrics": [
+        123498.60277420592,
+        571575.8875044353,
+        453.5630997552321,
+        49.7446306306784,
+        41.30574406038701
+      ],
+      "gain_latest_pct": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "1439": {
+      "max_relative_correction": 0.01550163768626156,
+      "cold_start": false,
+      "metrics": [
+        123055.31026161413,
+        559610.9689884294,
+        824.6317434224087,
+        48.883113762783644,
+        38.90465152535217
+      ],
+      "gain_latest_pct": [
+        0.09487224751917323,
+        0.16631442566129584,
+        0.0862263955544007,
+        0.043762313992457,
+        0.1067586864727077
+      ]
+    },
+    "1728": {
+      "max_relative_correction": 0.02075769914658358,
+      "cold_start": false
+    },
+    "pooled": {
+      "metrics": [
+        118702.40481152714,
+        528800.3723819547,
+        537.9285987228442,
+        48.78869745908164,
+        39.942433253983374
+      ],
+      "gain_latest_pct": [
+        0.032804128714170044,
+        0.062183742201527004,
+        0.04403595108305458,
+        0.014777215203154448,
+        0.03473680083966313
+      ]
+    },
+    "passed_gate": true
+  },
+  "baseline": "Exact MULTIFAMILY_6ORIGIN_TRI_GUARDED_20261115",
+  "deployed_fits": {
+    "861": {
+      "cold_start": true,
+      "weights": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_target": null
+    },
+    "1150": {
+      "cold_start": true,
+      "weights": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_target": null
+    },
+    "1439": {
+      "cold_start": false,
+      "max_target": 1438,
+      "unique_target_rows": 578,
+      "success": true,
+      "solver_message": "Optimization terminated successfully",
+      "deployed_weights": [
+        0.0347436693232477,
+        0.30220262755452987,
+        0.4345265483333535,
+        0.0,
+        0.10753228729906113,
+        0.0,
+        0.0645843927807925,
+        0.07989355067667758
+      ],
+      "shrinkage": 0.5005773672055427,
+      "eligible_directions": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "past_pool_deployed_gain_pct": [
+        0.04577299785002431,
+        0.043097412872716845,
+        0.03889520131153956,
+        0.040608262045871424,
+        0.0438134739817686
+      ]
+    },
+    "1728": {
+      "cold_start": false,
+      "max_target": 1727,
+      "unique_target_rows": 867,
+      "success": true,
+      "solver_message": "Optimization terminated successfully",
+      "deployed_weights": [
+        0.0062010405574346806,
+        0.4569517174739228,
+        0.5930771184738135,
+        4.7925863240022843e-17,
+        0.20963215456280096,
+        8.284684240720101e-19,
+        0.0,
+        0.12766366116428554
+      ],
+      "shrinkage": 0.562987012987013,
+      "eligible_directions": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "past_pool_deployed_gain_pct": [
+        0.10281875964252007,
+        0.1270220182646553,
+        0.1132202363848478,
+        0.08532741676715583,
+        0.09192509556380513
+      ]
+    }
+  },
+  "active_history_origins": [
+    1439
+  ],
+  "unchanged_warmup_origins": [
+    861,
+    1150
+  ],
+  "historical_performance_gate_passed": true,
+  "official_performance_gate_passed": false,
+  "independent_blind_validation": false,
+  "official_score_estimate": null,
+  "selection_exposure": "History repeatedly used. Warmup rule and budget refined after diagnostics. This is development evidence, not untouched test data.",
+  "python": "3.13.5",
+  "numpy": "2.4.1",
+  "pandas": "2.3.3",
+  "scipy": "1.18.1",
+  "seed": 1903
+}

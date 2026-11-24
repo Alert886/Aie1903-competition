@@ -1,0 +1,15 @@
+{
+  "arms": [
+    "r65_native_gate",
+    "r65_expert_gate"
+  ],
+  "middle_anchor": "unchanged",
+  "correction": ".25*gate^2*clip(R65pure-parent,-.2*parent,.2*parent)",
+  "gates": {
+    "r65_native_gate": "native calibrated P(Y>=3m)",
+    "r65_expert_gate": "expit(log(R65pure/3m)/.35)"
+  },
+  "reason": "Native-mean upward boosts reduce some MSE damage but cost the other losses; use a separately trained peak shape allowing both upward and downward changes.",
+  "provenance": "Historical R65 causal_selected; formal PURE_CAUSAL CSV, no formal-only weekend override. Official RMSE leader is WEEKEND_ADAPTED, so its score is not assigned to this pure component.",
+  "limitations": "R65 frozen recipe inherits legacy selection/Sunday exposure, as does the parent. New gate has no target input, no per-Cell override, no weight sweep."
+}

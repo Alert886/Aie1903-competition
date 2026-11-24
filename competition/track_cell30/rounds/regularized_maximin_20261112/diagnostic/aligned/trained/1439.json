@@ -1,0 +1,65 @@
+{
+  "origin": 1439,
+  "heads": [
+    "MAE",
+    "RMSE",
+    "MAPE",
+    "MAPE_ge_300000",
+    "MAPE_ge_1000000"
+  ],
+  "input_sha256": "71cf4096318811c56cbc09bc35dc567ff40bd7775c6053384ee13b68633fc35e",
+  "forecast_sha256": "4854e2515249fe8e391cbd0be64d8525c2b681388661c1a5f086a6bf50628a2d",
+  "script_sha256": "9425d3699274c266adb9227c9ce0ee25f75912791f9f48a030ae09fdfdc44291",
+  "rollout_sha256": "0e38d3ed2ae75c4a540c7e1d7a33f2ed4a27abcb4bb85daeffb29439da52ce0c",
+  "plan_sha256": "fdec556de998734f6504b3fcac7c8f6f51b9b9f5ca341f4ffa301b79b88a4048",
+  "checkpoint_sha256": "e262d00805bb43ac716a5f7db9c68c2017247a9fe4f571e25f3310ca02393f9c",
+  "max_label_weekday": 1148,
+  "independent_teachers": 1,
+  "context_rows": 1149,
+  "autoregressive_chunks": 3,
+  "stage_contexts": [
+    {
+      "stage": 0,
+      "observed_rows": 1149,
+      "generated_rows": 0,
+      "context_rows": 1149,
+      "coarse_rows": 19,
+      "fine_rows": 512,
+      "coarse_start_index": 9,
+      "coarse_end_exclusive": 1149,
+      "fine_end_exclusive": 1149,
+      "native_inferred_endpoint_lag": 0
+    },
+    {
+      "stage": 1,
+      "observed_rows": 1149,
+      "generated_rows": 128,
+      "context_rows": 1277,
+      "coarse_rows": 21,
+      "fine_rows": 512,
+      "coarse_start_index": 17,
+      "coarse_end_exclusive": 1277,
+      "fine_end_exclusive": 1277,
+      "native_inferred_endpoint_lag": 8
+    },
+    {
+      "stage": 2,
+      "observed_rows": 1149,
+      "generated_rows": 256,
+      "context_rows": 1405,
+      "coarse_rows": 23,
+      "fine_rows": 512,
+      "coarse_start_index": 25,
+      "coarse_end_exclusive": 1405,
+      "fine_end_exclusive": 1405,
+      "native_inferred_endpoint_lag": 16
+    }
+  ],
+  "first128_exactly_equal_native": true,
+  "native_reference_sha256": "e9ca05f47bcc9e3691497769d0c8ff8cf8784c5b4748cb4690e6af843932c1aa",
+  "nonnegative_quantile_projection_count": 993,
+  "quantile_reorder_count": 18,
+  "negative_native_mean_count": 0,
+  "scored": false,
+  "seconds": 0.5258645829744637
+}

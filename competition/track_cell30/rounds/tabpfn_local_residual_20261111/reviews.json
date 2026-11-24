@@ -1,0 +1,26 @@
+{
+  "attempt": 9,
+  "reviewers": {
+    "overfitting": {
+      "agent": "/root/review_model_strategy",
+      "protocol_passed": true,
+      "performance_accepted": false,
+      "finding": "Four actual local PFN outputs verified,2040 rows per seed and68 perCell exactly match fixed index-based uniform sampling. No true-flow or future-score sample selection. FIT weakest gain0.007056%<0.1% and1150 regresses; this is in-context tabular PFN, not fullTabPFN-TS or parameter tuning. Two seeds are not independent tests."
+    },
+    "data_distortion": {
+      "agent": "/root/review_official_validation",
+      "protocol_passed": true,
+      "performance_accepted": false,
+      "finding": "Fixed44,390,977-byte v2 checkpoint and attribution, contexts,81features, physical scale and four21Q supports verified. All fiveheads reproduce; percentage actions are discrete approximations, saved native mean/median are already physical units. Pooled scores, gradients and1.83387% actual perturbation reproduce. Direct evaluate gatesFIT before any1439/legacy read."
+    },
+    "development_leakage": {
+      "agent": "/root/review_data_protocol",
+      "protocol_passed": true,
+      "performance_accepted": false,
+      "finding": "Inputs rebuilt with weekday nrows571/860; context rows end570/859. Worker reads only context x/target andfuture x/ref/scale with explicit local weights. Support-based gates use no true future labels. Isolated select/evaluate reproduce reports while1439 keys,legacy functions and rawCSV reads are forbidden. No newSunday access or cloud prediction."
+    }
+  },
+  "decision": "reject_at_fit_gate_before_diagnostic",
+  "accepted_improvement_count": 0,
+  "official_submission": false
+}

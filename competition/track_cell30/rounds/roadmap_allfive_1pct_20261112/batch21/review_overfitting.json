@@ -1,0 +1,149 @@
+{
+  "role": "independent_overfitting_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "review_finalized": true,
+  "verdict_scope": "两个固定预测风险投影operator按已声明规则执行，未拟合新教师或权重，旧20失败未追认。mixture/all_four最弱source FIT分别-0.1230263%/-0.0300674%，真实门槛与legacy条件失败，chosen=null、无新1439投影/CSV/官网，关闭该operator。",
+  "blockers": [
+    {
+      "scope": "actual_performance",
+      "issue": "mixture minFIT=-0.12302629170650725%，all_four=-0.030067434368352686%，均低于本轮0.01%；legacy FIT也有退步。",
+      "required_action": "保持两arm拒绝，不因predicted_risk_constraints_pass=true或all_four更保守而放行，不运行新1439投影。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "OF2101",
+      "severity": "low",
+      "kind": "new_operator_and_preserved_old_failure",
+      "finding": "输入是完整batch20 deployed source输出减固定Substantial的delta，不是重新训练/提取一个已经合格的RMSE专用模型。原19权重、源recipe及物理cap未改，receipt明确source20仍拒绝。",
+      "operator_change": "逐query按预测分布风险选择alpha，新增非线性输出规则；不是原固定19系数改名或再求解。各parent独立按其p/物理cap得到alpha，计划没有声称同一delta原样迁移。",
+      "implication": "可以研究有局部RMSE证据的旧修正，但不能因此追认20为接受升级或称该部分已获五指标认证。"
+    },
+    {
+      "id": "OF2102",
+      "severity": "low",
+      "kind": "truth_free_projection_and_model_scope",
+      "finding": "Projection只接收p、固定delta、预测支持和固定质量；五约束为模型下绝对/平方/逆支持绝对风险差。未来真值不进入rootfinding，mask作用于预测支持，零预测mask质量形成零约束。",
+      "numerical_method": "固定40步二分找[0,1]上可行的最大缩放；模型风险沿该线段为凸，包含alpha0的可行前缀适用该搜索。预检覆盖解析2/3根、0/1端点及冲突expert差别。",
+      "implication": "这是有限预测分布内的数值证书，不是真实风险或官网保证。RMSE用平方误差方向约束，预测mask也不是未来真实mask；四teacher同意不代表四份独立真值或校准置信度。"
+    },
+    {
+      "id": "OF2103",
+      "severity": "medium",
+      "kind": "query_capacity_and_selection_counts",
+      "selection_accounting": {
+        "fixed_operator_arms": 2,
+        "parent_recipes_per_arm": 3,
+        "FIT_origins": [
+          861,
+          1150
+        ],
+        "query_points_per_parent_origin": 8670,
+        "query_alpha_outputs_computed": 104040,
+        "bisection_steps_per_query_rule": 40,
+        "new_teacher_fits": 0,
+        "new_combination_weight_fits": 0,
+        "new_posterior_mass_fits": 0,
+        "new_operator_1439_evaluations": 0,
+        "new_independent_validation_dates": 0
+      },
+      "finding": "104040个alpha是由同一固定规则、预测支持和两种分布假设生成的输出，不是104040个自由truth拟合参数。40步也不是40轮标签筛选；但无新fit不等于没有新增条件行为容量。",
+      "inherited_selection": "旧19权重已经用这些FIT标签拟合，且本operator由20已曝光1439失败触发；两arm也按当前FIT结果择优。其选择历史不会因没有新增权重训练而清零。",
+      "implication": "这是后验动机明确的新开发试验，不能称独立盲验证；同一query在三父模型上的不同alpha也不增加独立日期。"
+    },
+    {
+      "id": "OF2104",
+      "severity": "medium",
+      "kind": "explicit_threshold_protocol",
+      "finding": "本轮在实际operator FIT前明示直接用原完整逐窗0.01%及legacy非退，而不沿用新教师/拟合blend的0.1%pilot。旧0.1%失败仍保持原分类，当前没有retroactive relabel。",
+      "limitation": "没有新FIT系数不能作为无选择偏差的理由，因为delta本身含旧FIT学习和上游选择；这只是新operator的公开开发admission规则，不是独立性证明。",
+      "current_impact": "两个arm实际最弱FIT为负，0%、0.01%和0.1%门槛都拒绝。因此本次结论不依赖该门槛区别，不能借门槛修订放行。",
+      "unused_tie_branch": "计划写eligible最小增益相同时按RMSE，代码当前只按minFIT取max；因无eligible arm未触发，不影响本轮拒绝，无需重跑或重开recipe。"
+    },
+    {
+      "id": "OF2105",
+      "severity": "low",
+      "kind": "expected_certificate_actual_failure",
+      "finding": "所有parent/FIT预测风险约束标志均true，但真实source861在mixture下五项全退；all_four的source两个FIT窗五项也均退。mixture1150普通MAPE退步约0.123%，构成其最弱值。",
+      "attained_min_fit_pct": {
+        "mixture": -0.12302629170650725,
+        "all_four": -0.030067434368352686
+      },
+      "implication": "all_four比mixture模型内约束更强，不代表真实评分更安全。少数窗口RMSE或其他单项正收益不能覆盖真实失败；残差能量保留比例也不是保留RMSE收益比例。"
+    },
+    {
+      "id": "OF2106",
+      "severity": "low",
+      "kind": "selection_and_stop",
+      "finding": "eligible同时检查source逐窗五项0.01%和两legacy同窗非退；两arm均false，chosen=null后返回，没有新1439 gate输出或官方文件。未来全三窗/pooled/legacy与官方同文件1%条件保持声明。",
+      "implication": "正确关闭当前两假设投影operator，不更换expert约束、质量、root threshold或二分容差追逐通过。失败限这个分布/修正/投影recipe，不证明所有风险控制或后处理无用。"
+    }
+  ],
+  "next_directions": [
+    {
+      "priority": "must_close_operator",
+      "action": "保持两arm拒绝、chosen=null、无新1439/CSV/官网，停止该operator的expert/mass/root条件变体。",
+      "rationale": "真实source和legacy门槛实质失败，模型期望证书不能覆盖。"
+    },
+    {
+      "priority": "must_preserve_threshold_history",
+      "action": "将0.01%规则记录为新operator的事前admission，保留旧0.1%和20失败，不宣传无新fit即无旧FIT选择偏差。",
+      "rationale": "协议解释需要透明，当前负分结论不依赖采用哪一个正门槛。"
+    },
+    {
+      "priority": "must_report_expected_vs_actual",
+      "action": "并列报告模型约束pass与真实退步，说明每parent不同alpha及零新参数拟合/非零输出规则容量。",
+      "rationale": "避免把局部预测分布证书或三父计数当成实际风险保证/独立验证。"
+    },
+    {
+      "priority": "research",
+      "action": "只保留失败结果与数值实现，不挑较小负分arm继续1439；不以新投影结果追认原RMSE修正。",
+      "rationale": "当前试验已足够停止，没有必要补跑旧链或扩同窗自由度。"
+    }
+  ],
+  "evidence": [
+    {
+      "source": "PREDECLARED.json",
+      "lines": "2-11",
+      "supports": "20后验触发、固定delta与物理cap、新模型风险规则、两假设、parent专属alpha、门槛解释及停止。"
+    },
+    {
+      "source": "run.py",
+      "lines": "15-55",
+      "supports": "无truth Projection输入、五模型风险差、40步root与解析边界fixtures。"
+    },
+    {
+      "source": "run.py",
+      "lines": "57-79",
+      "supports": "固定20 source delta、native质量、不用14/19重拟合mass、每parent独立物理bound/alpha。"
+    },
+    {
+      "source": "run.py",
+      "lines": "96-114",
+      "supports": "只构建两FIT投影后实际评分、0.01%及legacy资格、无eligible即止；未触发tie-break细节。"
+    },
+    {
+      "source": "preflight.json; input_receipt.json",
+      "supports": "解析root/0/1/expert冲突fixture通过；保留20输入身份、无新fit及原失败标志。"
+    },
+    {
+      "source": "selection.json",
+      "json_pointers": [
+        "/arms/mixture",
+        "/arms/all_four",
+        "/chosen_before1439",
+        "/selection_frozen",
+        "/late1439_built_or_scored",
+        "/accepted_upgrade",
+        "/official_submission"
+      ],
+      "supports": "模型约束pass但真实负最弱FIT、legacy退步、未选择/无新1439/晋级。"
+    },
+    {
+      "source": "previously valid batch20/native21/weekday evidence",
+      "supports": "复用旧修正、预测支持与父模型因果/legacy边界，不重审全链或读取raw标签。"
+    }
+  ],
+  "review_limits": "仅静态读本轮方案/run/selection/preflight/input_receipt，复用旧证据；未读其他review、未训练/运行root或评分/读取Sunday或原始全周CSV、未生成新1439输出或提交官网。仅写batch21/review_overfitting.json。"
+}

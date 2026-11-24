@@ -1,0 +1,13 @@
+{
+  "purpose": "Same adapter standardcanonicalmerged-FP32 comparison afterwrapper removal; no training/true-y metrics.",
+  "previous_failures_preserved": [
+    "originalsmoke",
+    "diagnostic01allowlist",
+    "diagnostic02unmerged-vs-merged619points"
+  ],
+  "new_condition": "Use standard PeftModel.merge_and_unload onthealreadyunwrapped same model, compareallpersistentstate tensors andpredictionsbitwise withfreshmergedreload.",
+  "no_tolerance_relaxation": true,
+  "runtime_reference_revision_proposed_if_passed": true,
+  "final_export_already_specified_merged_FP32": true,
+  "source_sha256": "7653929bc17226130c755de379886d1edd0e6f10a8144b4c52e2f5788508e7d2"
+}

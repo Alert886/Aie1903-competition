@@ -1,0 +1,7 @@
+{
+  "closest_old": "Unweighted binary peak_event classifier from peak_repair; this round residual means, frozen calibration and unconditional stoploss did not retain MAE/RMSE.",
+  "difference": "Weight binary classification by squared prediction-time body/tail gap, optionally also by squared existing action gate. The local MSE sensitivity of the conditional mean to probability error is gap^2; effective action sensitivity includes gate^2. Weights are known forecast features, not future test magnitude or a positive-class multiplier.",
+  "arms": ["gap_weighted_event", "action_weighted_event"],
+  "fixed": "Original conditional mean forecasts, same balanced frequency/severity calibration, same60round depth2 classifier, same bounds and windows. No depth, threshold, weight-mixture or seed search.",
+  "stop": "Evaluate these two loss-alignment alternatives; retain only if every pooled metric improves over the previous candidate, then inspect date stability."
+}

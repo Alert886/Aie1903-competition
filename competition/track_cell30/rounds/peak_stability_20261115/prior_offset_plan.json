@@ -1,0 +1,9 @@
+{
+  "closest_old": "Native quantile gate and supervised binary peak classifier in peak_repair. Previous new classifiers learn event probabilities almost from scratch; ordinal state expansion worsened raw-unit losses.",
+  "difference": "Use the native calibrated exceedance probability as an explicit forecast-time prior. Compare adding its log-odds as one feature versus residual log-odds boosting initialized at that prior. This tests whether discarding the foundation distribution structure causes peak errors, rather than more threshold or mixture searches.",
+  "arms": ["native_prior_feature", "native_prior_offset"],
+  "prior_boundary": "Native probability clipped to [.005,.995], midpoint of unrepresented outer1% quantile tail, fixed before evaluation. No labels determine per-point clipping.",
+  "training": "Same60round depth2 four-leaf binary model, features plus native logit. Offset training uses per-sample init_score; inference explicitly adds the current native logit to booster raw score, avoiding lost-init-score deployment bug.",
+  "unchanged": "Original conditional means, equal frequency/severity calibration, fixed action gate/cap, chronological validation, no parameter sweep.",
+  "stop": "Two arms only, plus diagnostic convex-hull first-order upper bound across this round; do not deploy outer-fitted mixture weights."
+}

@@ -1,0 +1,92 @@
+{
+  "role": "independent_development_leakage_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    {
+      "id": "ENDPOINT_FIT_GATE_FAILED",
+      "blocks": "1439_bridge_or_scoring_and_promotion",
+      "detail": "level_only和level_plus_slope的signed/split权重均为零，最低FIT改善约浮点零，未达登记0.1%；slope增量0pp也未达+0.01pp。chosen_before1439=null，保持拒绝。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "RAW_ENDPOINT_PREFIX_ONLY",
+      "status": "pass",
+      "detail": "heads(o)的交通数值只从past=frame.iloc[:o-290]取最后一个观测与最后7个观测；未来范围只读取已知时间索引，不读取相应交通值。861/1150的原始观测最大行分别860/1149。对两个起点修改全部当前及未来交通值后，两臂heads与元数据逐点不变。CSV入口整体加载已验证weekday文件，这一保证针对head的数值依赖边界。"
+    },
+    {
+      "id": "ACTUAL_TIME_DIFFERENCES",
+      "status": "pass",
+      "detail": "elapsed从各预测时间戳减最后可见观测时间计算；速度由最近7个观测的6个实际time-difference slopes取中位数，不硬编码每步5分钟。合成不等间隔时间上的已知线性速度可被正确恢复为slope*elapsed*exp(-elapsed/60)。保存metadata对应861的23:30->23:35、1150的23:35->23:40，日期、prefix_rows和raw_observation_max均与已验证weekday索引一致。"
+    },
+    {
+      "id": "TWO_FIXED_HEADS",
+      "status": "pass",
+      "detail": "level仅使用last_observation减冻结parent首点，再按固定60分钟衰减；slope只用过去速度及相同衰减。两个方向各自裁剪到parent正负15%。保存产物确认level_only只有第0列，level_plus_slope与其共享同一第0列、仅增加第1列，其他列全零；五列容器不产生额外输出方向。未进行decay、符号限制、horizon或Cell扫描。"
+    },
+    {
+      "id": "FIT_LABELS_AFTER_CAUSAL_HEADS",
+      "status": "pass",
+      "detail": "main先在861/1150构建两个确定性头，再调用既有signed FIT使用当前窗口真值拟合权重。当前FIT标签没有送入heads；endpoint gap探针也只涉及最后可见值与已冻结首点预测，计划已将其称为gap而非可修复错误证明。两个窗口仍是已曝光的拟合/选择数据，不是新盲测。"
+    },
+    {
+      "id": "WEEKDAY_AND_PARENT_INHERITANCE",
+      "status": "pass_with_limits",
+      "detail": "入口检查既有weekday文件SHA和非周末时间戳，没有原始全周/Sunday观测入口。冻结Substantial parent的Sunday/历史选择继承仍存在，按计划保留；新增raw-prefix桥接不代表旧父链完整外层OOF或全链Sunday-free。"
+    },
+    {
+      "id": "NO_LATE_AND_FIXED_FAMILY_STOP",
+      "status": "pass",
+      "detail": "selection与FIT头先保存，chosen=None于line45返回，1439 heads与评分在其后；无晚期results/predictions、CSV或提交。两个固定候选均失败后应按计划关闭该endpoint-bridge recipe，不能凭正反号、衰减时间或Cell选择继续扫到通过。"
+    }
+  ],
+  "next_directions": [
+    "保留零解和未late状态，关闭本固定endpoint桥接类，不构建/评分1439或正式提交。",
+    "未来若有不同机制，另行登记，并继续使用原origin前观测数值和真实时间差，不将当前FIT误差混入确定性head。",
+    "报告保留endpoint gap与实际误差改善的区别、旧父继承和重复开发数据限制。"
+  ],
+  "evidence": {
+    "review_method": "仅审新PREDECLARED、run.py、selection与必要FIT产物；复用旧评分/父来源/weekday文件证据。AST提取heads，在stub冻结parent及不等间隔合成数据上检验未来值不变性和真实时间斜率，未运行真实训练/FIT优化、读取Sunday观测或他人意见，只写本文件。",
+    "key_locations": [
+      "PREDECLARED.json:3-9",
+      "run.py:11-25,31-46",
+      "selection.json:arms,causal_heads,slope_increment_pp,chosen_before1439"
+    ],
+    "synthetic_checks": {
+      "origins": [861,1150],
+      "both_heads_invariant_to_current_future_value_changes": true,
+      "both_metadata_invariant": true,
+      "irregular_time_differences_recover_known_velocity": true
+    },
+    "metadata_checks": {
+      "861": {"prefix_rows":571,"raw_observation_max":860,"last_observation_time":"2024-12-03 23:30:00","first_forecast_time":"2024-12-03 23:35:00"},
+      "1150": {"prefix_rows":860,"raw_observation_max":1149,"last_observation_time":"2024-12-04 23:35:00","first_forecast_time":"2024-12-04 23:40:00"},
+      "both_timestamp_pairs_match_verified_weekday_index": true,
+      "decay_minutes": 60,
+      "slope_observations": 7
+    },
+    "artifact_checks": {
+      "keys_exactly_two_origins_times_two_arms": true,
+      "all_head_shapes": [289,30,5],
+      "all_heads_finite": true,
+      "only_level_then_slope_columns_active": true,
+      "level_columns_equal_between_arms": true,
+      "late_results_or_predictions_present": false,
+      "csv_files": 0
+    },
+    "qualification": {
+      "both_solver_success": true,
+      "both_signed_and_split_weights_zero": true,
+      "both_min_fit_gain_pct": -2.220446049250313e-14,
+      "required_min_fit_gain_pct": 0.1,
+      "slope_increment_pp": 0.0,
+      "required_increment_pp": 0.01,
+      "chosen_before1439": null,
+      "selection_frozen": true,
+      "late1439_built_or_scored": false,
+      "accepted_upgrade": false,
+      "official_submission": false
+    }
+  }
+}

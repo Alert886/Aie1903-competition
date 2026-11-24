@@ -1,0 +1,10 @@
+{
+  "experiment": "E17 explicit short-lived observed-endpoint bridge",
+  "evidence": "FIT prefix-only probe: median acrossCell absolute gap between firstSubstantial forecast and lastvisible observation is9.56%/9.76% at861/1150. This is a gap, not proof of a bug or repairable error. No current/future labels used by probe.",
+  "prior": "F23 prefix state residuals and F28 timing/smoothing exist. batch09 uses learned errors with72/288step decays. This contrast inserts a deterministic direct raw-endpoint short bridge, preserving original forecast shape; not a new foundation model or another old-bank weighting scan.",
+  "recipes": "Two arms: level_only and level_plus_slope. Level direction=(last_observation-first_forecast)*exp(-elapsed_minutes/60). Slope direction=median(last6 observed first-difference/time-difference slopes)*elapsed_minutes*exp(-elapsed_minutes/60). elapsed uses actual observed and forecast timestamps. Each direction individually capped15% fixed parent; current/future raw values not accessed. No decay-time sweep, no Cell exclusions.",
+  "capacity": "Existing signed5head FIT recipe, with unused columns identicallyzero: level incolumn0, slope incolumn1. Perdirection coefficients box[-.5,.5], globalL1<=1, same regularization. Extra zero columns do not create extra output degrees of freedom. Same source/legacy evaluation as previous batches.",
+  "FIT": "Exactly two fixed arms on861/1150, each five risk gains>=.1% and optimizer success. level_plus_slope additionally needs .01pp minimumFIT increment over level_only. Freeze before1439. These are exposed development dates, not new blind validation.",
+  "postfreeze": "Chosen recipe only, build1439 from raw history[:o-290], unchanged original eachwindow .01% gains and R65/R81 eachwindow/pooled nonregression, then3reviews. No formalCSV/official without full gates. Sunday remains sealed, legacy parent inheritance explicit.",
+  "stop": "If both fail close this fixed endpoint-bridge recipe; no sign restriction/decay/horizon/cell search afterresult. Preserve partial findings, not an accepted upgrade."
+}

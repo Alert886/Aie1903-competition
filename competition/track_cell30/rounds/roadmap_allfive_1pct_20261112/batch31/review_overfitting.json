@@ -1,0 +1,137 @@
+{
+  "role": "independent_overfitting_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "review_finalized": true,
+  "verdict_scope": "仅审batch31监督H压缩+native32强S残差NN、整段历史forecast-source留出、内外选择及实际拒绝。旧H/来源/风险函数/signed solver有效证据复用；按CLARIFICATIONS保留并纠正对26的归因。",
+  "blockers": [
+    {
+      "kind": "performance",
+      "finding": "control/latent两次外层signed FIT均返回五个全零权重，minFIT=-2.220446049250313e-14%（浮点零），latent increment=0pp；均未达0.1%，latent额外0.01pp门槛也未达，无1439资格。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "info",
+      "topic": "新监督模型与不匹配的有效容量",
+      "finding": "新增四个真正训练的NN：两arm×两origin，H1280→4与native32拼接，36→32 SiLU→5直接预测强Substantial父预测的逐risk残差；输出.15p*tanh，最终层零初始化。6469名义参数=5120+1184+165。control把history4坐标固定为零，故H投影5120及其后128连接在函数上均不活跃，有效可用参数至多1221，显著低于latent。",
+      "implication": "监督投影和强父目标区别于28无监督PCA+树及26弱Cisco action目标；新NN不装载或更新public body，只消费已冻结H。相同名义参数/初始化/步数不等于相同活跃容量，不能据该对照作纯“历史信息本身”因果证明。原计划已披露容量差，未发现掩饰。",
+      "evidence": [
+        "PREDECLARED.json:3,5-6",
+        "run_remote.py:14-38",
+        "TERMINAL.json",
+        "trained/*_head.npz"
+      ]
+    },
+    {
+      "id": "F2",
+      "severity": "info",
+      "topic": "实际整段可见source留出及零权位置",
+      "finding": "861仅train source336的289个唯一时刻336..624（30轨迹case），validation source625的全部已可见236时刻625..860；1150 train source336/625的525时刻336..860（60case），validation source861的289时刻861..1149。两split标签交集均为0，不final refit。625的53个未用lead在861 validation、1150 train中各1590个Cell/lead条目，均target0、weight0、label−1；其余已知y均正。",
+      "implication": "留出的是最新source全部已可见行，并非提前读取625未来53行以凑满289。H与Q归一化、risk reference和训练损失不纳入这些零权位置或验证/query标签。整段source留出改变历史选择方式，但仍属于同一weekday样本与旧开发日期，不自动产生新独立日期。",
+      "evidence": [
+        "PREDECLARED.json:4-6",
+        "prepare.py:14-36",
+        "run_remote.py:27-44",
+        "inputs/861.npz",
+        "inputs/1150.npz"
+      ]
+    },
+    {
+      "id": "F3",
+      "severity": "info",
+      "topic": "训练信息边界与复用来源",
+      "finding": "保存train/validation/query H分别逐点等于28相应source缓存。H norm按每context有效训练时间行数289/236加权，Q norm仅按训练weight；保存两arm buffers相同，与train-only float64复算的最大绝对差≤3.38e-7（float32舍入量级）。当前queryH仅用于最终forward。26已测试risk函数经AST逐字提取，实际risk_reference源码相等；包/计划/worker/output SHA吻合。",
+      "implication": "未发现验证或当前H进入normalizer/reference/监督训练。H规范化估计仅有30/60个相关entity/source状态，不能把广播到289lead后的多行当成同等数量独立H样本。public body虽本轮不装载，旧H及父预测仍继承已披露的数据/选择边界，不能宣传新全链Sunday-free。",
+      "evidence": [
+        "run_remote.py:25-33",
+        "prepare.py:11-13,21-22,32-36",
+        "risk_reference.py",
+        "inputs/*.json",
+        "trained/*_head.npz",
+        "../batch28/trained/*_latent.npz（仅冻结H相等验证）"
+      ]
+    },
+    {
+      "id": "F4",
+      "severity": "resolved_scope_difference",
+      "topic": "纠正旧26共享H的错误归因",
+      "finding": "PREDECLARED data原句把26描述为last128 validation sharing H withtrain，未被旧实现支持。最小只读26缓存核实：861训练context cuts128..315、validation cut443；1150训练128..604、validation732。即train max=n−256，val=n−128，验证cut均不在训练cuts中，26本来就使用不同context H。",
+      "implication": "31真正新点为强S目标、监督H+native32及以最新forecast source全部可见236/289行整段留出，不是首次隔离train/val H。已核对CLARIFICATIONS保留原计划与结果，明确旧句错误且不能用于解释26失败；实际split、四NN、serveflags、零FIT与门槛均未改变，未重训。该归因范围差异已澄清。",
+      "evidence": [
+        "PREDECLARED.json:4",
+        "CLARIFICATIONS.json",
+        "../batch26/inputs/861_cache.npz:context_cuts,val_label_rows_weekday",
+        "../batch26/inputs/1150_cache.npz:context_cuts,val_label_rows_weekday",
+        "旧有效26训练/验证构造证据"
+      ]
+    },
+    {
+      "id": "F5",
+      "severity": "info",
+      "topic": "真实选择数与内外角色",
+      "finding": "四NN各固定100 AdamW步骤、seed1903/lr.001/wd.01/gradclip1；每arm重置相同初始化和采样序列，861每步30全部轨迹、1150每步32/60，不是seed或checkpoint搜索。记录五个曲线点不用于best checkpoint。最终每origin/arm五ownrisk gate共20个二元选择，四套均[false,true,true,true,true]，16serve/4fallback；随后两arm各一次冻结signed FIT。",
+      "implication": "gate是真实历史验证选择，不能当独立测试；同一NN的五输出共享大量参数，不是五独立训练试验。MAE列被回退为精确零，剩余四列仍可在signed组合时改变所有真实风险。单头ownrisk通过或更低训练loss不保证外层五项改善；两个outer FIT日期及历轮重复曝光未增加独立性。",
+      "evidence": [
+        "PREDECLARED.json:6-7",
+        "run_remote.py:26,34-54",
+        "run.log",
+        "selection.json:prefix_training",
+        "evaluate.py:23-28",
+        "fit_heads.npz"
+      ]
+    },
+    {
+      "id": "F6",
+      "severity": "info",
+      "topic": "实际零收益与关闭范围",
+      "finding": "两次冻结SLSQP均success=true、1 iteration、constraint violation2.22e-16，所有signed/split权重0。latent与control门控head确有不同（两origin最大差约691284.42/508589.70），故不是历史branch未运行；但外层两arm都返回浮点零。chosen_before1439=null、eligible=false、selection_frozen=true，未建1439/accepted/官网。",
+      "implication": "按预案关闭正确。可保留监督特征头实现和历史ownrisk改善作为研究记录，不能称有效升级组件或用非MAE四头的gate结果宣称全五项达标。单次固定局部求解和100步训练不是所有监督压缩/强父NN无改进的证明；本结论只关闭当前6469参数固定recipe，不回调rank/width/epochs/lr/seed/weights。",
+      "evidence": [
+        "selection.json:arms",
+        "selection.json:chosen_before1439,eligible_before1439",
+        "evaluate.py:20-28",
+        "TERMINAL.json",
+        "fit_heads.npz"
+      ]
+    }
+  ],
+  "next_directions": [
+    {
+      "priority": "must",
+      "action": "保持当前recipe关闭，不建1439/候选CSV、不提交、不更换rank/width/steps/lr/seed/gate或signed权重重试；保留原计划及纠正旧26归因的CLARIFICATIONS。"
+    },
+    {
+      "priority": "research",
+      "action": "将整段source留出作为明确的历史选择边界保留；若另立新机制，须提前说明活跃容量与日期证据。优先增加真实不同日期，而非把30/60轨迹、多个head或同entity的新context当作新独立样本。"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "PREDECLARED.json; prepare.py",
+      "supports": "固定模型/两arm、整段可见source留出、输入H来源、风险函数及标签边界。"
+    },
+    {
+      "path": "run_remote.py; risk_reference.py",
+      "supports": "真正监督训练、train-only buffers/reference、100步同初始化采样、最终逐头gate、无publicbody加载。"
+    },
+    {
+      "path": "inputs/*.npz; trained/*_head.npz",
+      "supports": "本次最小只读标签/零权/归一化/参数量复核，未推理或训练。"
+    },
+    {
+      "path": "selection.json; run.log; TERMINAL.json",
+      "supports": "4训练、20gate、两零权FIT及正确拒绝。"
+    },
+    {
+      "path": "CLARIFICATIONS.json; ../batch26/inputs/*_cache.npz",
+      "supports": "原26训练/验证H本已不同cut；新31实际改动归因收窄，输出/门槛不改。"
+    }
+  ],
+  "review_limits": [
+    "仅审本轮新训练/选择及旧26具体归因疑点，复用既有来源/decoder/risk/solver证据；未读其他审查员。",
+    "未重训、未重新推理/FIT或运行旧测试，未读Sunday/全周原始CSV或1439，未提交，仅写本review。",
+    "protocol_pass仅认可实际执行和拒绝分支；performance_qualified=false。whole-origin历史留出不等于全新独立日期，官网同CSV五项各降1%仍未达成。"
+  ]
+}

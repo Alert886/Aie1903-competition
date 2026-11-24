@@ -1,0 +1,191 @@
+{
+  "role": "independent_development_leakage_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    "私有public_domain外层minFIT=0.005146204411432542%，小于0.1%；相对冻结控制增量=-0.046213186635923886个百分点，小于0.01个百分点。公共screen通过不能替代私有门槛，必须关闭。"
+  ],
+  "findings": [
+    {
+      "id": "L38-01",
+      "status": "pass",
+      "finding": "新LoRA只接收2004公开Abilene测量矩阵，脚本固定取原720列中0,5,...715的144条实测OD、固定乘100转换单位，保留零/源顺序，没有估计列、任务标签或calendar特征进入训练。公开数据时区/精确日界未知，未造weekday/clock或跨数据时间join。公开2004周末观测属于获准外部语料，不是任务封闭Sunday。"
+    },
+    {
+      "id": "L38-02",
+      "status": "pass",
+      "finding": "完整30240×144公共cache确实先被加载RAM；模型训练参数明确只传series[:24192]，并通过public.T.copy()复制为144×24192独立训练tensor。shadow RNG与逐slice断言保证context为cut前576行、target为随后289行且cut+289<=24192，future cov全NaN。全部300实际draw的最大public label为24047<24192，训练未传入私有obs/label、held区行索引或六个score目标；跨分区同值复制问题仍按L38-03保留；仅标准native quantile loss，未调用34物理任务auxiliary。"
+    },
+    {
+      "id": "L38-03",
+      "status": "source_limitation_retained",
+      "finding": "CPU直接复核模型实际series：train内部重复值行288，跨train-held完整144维向量复制288；train23904–24191逐位等于held24192–24479，held内部无重复。原DUPLICATE_CHECK的original_partition_eligible=false仍保留，不能把整3周称为完全未见。训练内部重复288原样保留为源值权重，没有去重、插值、重新定日期或假报独立观测。"
+    },
+    {
+      "id": "L38-04",
+      "status": "pass_fixed_target_population_with_disclosure",
+      "finding": "六个原定score起点24768/25632/26784/27648/28800/29664完全保持。其6×289=1734目标行均无与train相等的完整144维float32时点向量，独立重算与VALIDATION_TARGET_CHECK一致；未删值、换窗或移动partition。跨分区复制仅进入前两个窗口的已观测context，各288行，不落任一score target。该结论限于完整向量相等检查，不能称整体盲测。"
+    },
+    {
+      "id": "L38-05",
+      "status": "pass_with_prior_quality_access",
+      "finding": "公共held值在训练前已用于完整cache profile/重复质量检查，因此不声称held原值从未被读取；它们未进入NN训练、训练归一化或checkpoint选择；公共滚动预测时target之前的held已见context会参与当次推理归一化，这是声明的past-only输入。300步固定adapter先写ADAPTER_FREEZE，再对六个既定目标评分。只有一套最终300step参数和一次未评分2step接口smoke，无按public score选epoch、再fit或换窗口；smoke所用held已观测context及数值replay也不是性能证据。"
+    },
+    {
+      "id": "L38-06",
+      "status": "pass",
+      "finding": "独立重算六窗base/domain公共风险及gate全部精确一致，pooled MAE/RMSE增益3.3708991826067236%/0.7708677678491038%，最差单窗增益0.4681982674173524%，按原规则通过public screen。MAE和RMSE使用两个分别声明动作，不声称一份统一提交。公共foundation可能已预训练整个Abilene，screen仅为新LoRA的固定target块finetune留出检查，不是foundation全新盲测或新的私有日期。"
+    },
+    {
+      "id": "L38-07",
+      "status": "pass",
+      "finding": "private读取/预测分支位于public gate通过之后；两个私有prefix packet逐字节等于33，模型只用已知前30目标历史与两known clock，实际单32group且未来target rows缺失。两个origin均使用同一冻结public-only adapter SHA，无私有微调、目标专用refit或真实当前y输入。私有观测只用于后续冻结模型推理，私有未来y只在模型固定后的06 signed FIT评分阶段使用。"
+    },
+    {
+      "id": "L38-08",
+      "status": "pass_with_inheritance",
+      "finding": "实际adapter仅含有限lora_*张量，1,206,912参数、base冻结；源码/core及原公共运行时身份一致，只有step300导出，300step日志/adapter/freeze哈希一致，smoke原容差及双reload通过。训练归一化只依赖该训练slice的576步mini-context，不用held或私有数据；公共/私有推理则分别用各自已见前缀作当次归一化。公共base预训练来源以及最终SourceS的旧Sunday/开发选型继承保留，不洗白旧父；公共周数也不计为Cell30新验证窗。"
+    },
+    {
+      "id": "L38-09",
+      "status": "rejected_as_required",
+      "finding": "公共screen通过后实际私有FIT已执行，private_FIT_evaluated=true；低增益与负增量未被公共成绩绕过。chosen_before1439=null、eligible_before1439=false、selection_frozen=true、late1439_built_or_scored=false、accepted_upgrade=false、official_submission=false。没有1439或CSV，固定recipe关闭。"
+    }
+  ],
+  "next_directions": [
+    "关闭本固定public-corpus domain recipe；不按public/private分数改语料、目标窗口、去重/筛值、scale、epoch或loss，不进入1439或提交。继续保留原始分区失败与固定score目标检查的不同含义。"
+  ],
+  "evidence": {
+    "scope": "仅审38公共训练/held来源及先public后private边界；复用旧公共模型、canonical数值参考、33私有prefix与旧父/评分证据。CPU只读取获准public_dataset.npz和现有产物，没有新下载、GPU、训练、solver、任务Sunday或其他审查员输出；唯一写入本review。",
+    "static_sources": [
+      "PREDECLARED.json、acquire_public.py/resume01：固定X06..X20/真实144测量列/物理单位转换、24192分界和原六个score origins。",
+      "DUPLICATE_CHECK.json与VALIDATION_TARGET_CHECK.json：整体分区复制失败保留，固定target范围没有筛值/改窗。",
+      "run_remote.py::fit及标准Dataset调用：仅public first24192 copy，576 past/289 target nativeQL、逐draw边界断言，无private输入或auxiliary。",
+      "run_remote.py::main：全cache入RAM但fit传前24192，fresh最终300step后freeze，公共固定screen通过才读取私有prefix；无score后再训练。",
+      "evaluate.py：独立重算public gate，确认同一freeze adapter后才私有signed FIT；原0.1%/0.01pp与失败关线。"
+    ],
+    "public_training_and_source_checks": {
+      "cache_path": "C:/Users/poror/AppData/Local/Temp/aie1903-abilene-domain-20261112/public_dataset.npz",
+      "corpus_sha256": "ae55c7c2e5b8c32e7a75dae49e442bc0939059327d3d45949e68ba3b6484022c",
+      "full_loaded_shape": [
+        30240,
+        144
+      ],
+      "copied_training_tensor_shape": [
+        144,
+        24192
+      ],
+      "finetune_held_raw_rows": 6048,
+      "training_source_files": "X06..X17",
+      "held_source_files": "X18..X20",
+      "fixed_measured_columns": "0,5,...715",
+      "unit_conversion": 100,
+      "actual_training_draws": 300,
+      "actual_maximum_public_training_label": 24047,
+      "training_end_exclusive": 24192,
+      "all_draw_context_and_target_boundaries_pass": true,
+      "private_obs_or_labels_in_new_NN_training": false,
+      "public_covariates": 0,
+      "public_calendar_features": false,
+      "full_cache_RAM_not_model_training_extent": true,
+      "public_zero_counts": {
+        "train": 131751,
+        "held": 41341
+      },
+      "zero_measurements_retained": true,
+      "raw_source_provenance": "原始gzip文件的owner/shape/measurement-column/SHA记录复用；本次CPU独立确认的是实际模型float32语料中的重复及固定目标边界，未重新下载或解析未在本地的X17/X18 gzip。"
+    },
+    "duplicate_and_target_checks": {
+      "within_train_duplicate_value_rows": 288,
+      "within_held_duplicate_value_rows": 0,
+      "cross_train_heldout_duplicate_vectors": 288,
+      "cross_train_rows_inclusive": [
+        23904,
+        24191
+      ],
+      "cross_heldout_rows_inclusive": [
+        24192,
+        24479
+      ],
+      "original_partition_eligible_remains_false": true,
+      "fixed_validation_origins": [
+        24768,
+        25632,
+        26784,
+        27648,
+        28800,
+        29664
+      ],
+      "scored_target_total_rows": 1734,
+      "targets_equal_to_any_training_complete144vector_each_window": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cross_copy_rows_in_each_observed_context": [
+        288,
+        288,
+        0,
+        0,
+        0,
+        0
+      ],
+      "no_target_filter_or_window_reselection": true,
+      "quality_checks_read_public_held_values_before_training": true,
+      "three_raw_weeks_not_fully_unseen": true,
+      "foundation_pretraining_exposure_unknown": true
+    },
+    "freeze_screen_and_private_checks": {
+      "frozen_adapter_sha256": "822d6c9963461fdb8328e8ef43b1bd3612234893d17d7399da287aa4403a7668",
+      "formal_public_fits": 1,
+      "formal_steps": 300,
+      "unscored2step_smoke": 1,
+      "trainable_LoRA_parameters": 1206912,
+      "same_adapter_fit_freeze_private_metadata": true,
+      "adapter_only_finite_LoRA": true,
+      "only_step300_export": true,
+      "public_scores_independently_reconstructed_exact": true,
+      "public_pooled_gain_pct_MAE_RMSE": [
+        3.3708991826067236,
+        0.7708677678491038
+      ],
+      "public_worst_window_gain_pct": 0.4681982674173524,
+      "public_gate_passed": true,
+      "score_after_adapter_freeze_controlflow": true,
+      "private_branch_after_public_gate": true,
+      "private_packets_exact33_both_origins": true,
+      "private_model_group_counts": [
+        32
+      ],
+      "private_future_target_rows_missing": true,
+      "all_private_raw_and_input_hashes_match": true,
+      "all_private_FIT_direction_arrays_exact_raw_decode": true,
+      "public_Sunday_not_task_closed_Sunday": true,
+      "no_new_task_Sunday_access": true,
+      "original_acquisition_and_partition_failures_preserved": true
+    },
+    "qualification": {
+      "public_screen_passed": true,
+      "private_FIT_evaluated": true,
+      "private_minFIT_pct": 0.005146204411432542,
+      "private_increment_pp": -0.046213186635923886,
+      "chosen_before1439": null,
+      "eligible_before1439": false,
+      "selection_frozen": true,
+      "late1439_built_or_scored": false,
+      "accepted_upgrade": false,
+      "official_submission": false,
+      "numeric1439_artifacts_found": false,
+      "CSV_found": false
+    },
+    "terminal": {
+      "worker": "complete_public_gate_pass_private_forecasts_built",
+      "local_evaluation": "private_FIT_completed_rejected",
+      "new_private_training": false,
+      "official_submission": false
+    }
+  }
+}

@@ -1,0 +1,260 @@
+{
+  "plan": {
+    "closest_old": "Native quantile gate and supervised binary peak classifier in peak_repair. Previous new classifiers learn event probabilities almost from scratch; ordinal state expansion worsened raw-unit losses.",
+    "difference": "Use the native calibrated exceedance probability as an explicit forecast-time prior. Compare adding its log-odds as one feature versus residual log-odds boosting initialized at that prior. This tests whether discarding the foundation distribution structure causes peak errors, rather than more threshold or mixture searches.",
+    "arms": [
+      "native_prior_feature",
+      "native_prior_offset"
+    ],
+    "prior_boundary": "Native probability clipped to [.005,.995], midpoint of unrepresented outer1% quantile tail, fixed before evaluation. No labels determine per-point clipping.",
+    "training": "Same60round depth2 four-leaf binary model, features plus native logit. Offset training uses per-sample init_score; inference explicitly adds the current native logit to booster raw score, avoiding lost-init-score deployment bug.",
+    "unchanged": "Original conditional means, equal frequency/severity calibration, fixed action gate/cap, chronological validation, no parameter sweep.",
+    "stop": "Two arms only, plus diagnostic convex-hull first-order upper bound across this round; do not deploy outer-fitted mixture weights."
+  },
+  "fits": {
+    "native_prior_feature_625": {
+      "training_max_target": 624,
+      "training_points": 8670,
+      "uses_initial_log_odds": false
+    },
+    "native_prior_feature_861": {
+      "training_max_target": 860,
+      "training_points": 15750,
+      "uses_initial_log_odds": false
+    },
+    "native_prior_feature_1150": {
+      "training_max_target": 1149,
+      "training_points": 24420,
+      "uses_initial_log_odds": false
+    },
+    "native_prior_feature_1439": {
+      "training_max_target": 1438,
+      "training_points": 33090,
+      "uses_initial_log_odds": false
+    },
+    "native_prior_feature_1728": {
+      "training_max_target": 1727,
+      "training_points": 41760,
+      "uses_initial_log_odds": false
+    },
+    "native_prior_offset_625": {
+      "training_max_target": 624,
+      "training_points": 8670,
+      "uses_initial_log_odds": true
+    },
+    "native_prior_offset_861": {
+      "training_max_target": 860,
+      "training_points": 15750,
+      "uses_initial_log_odds": true
+    },
+    "native_prior_offset_1150": {
+      "training_max_target": 1149,
+      "training_points": 24420,
+      "uses_initial_log_odds": true
+    },
+    "native_prior_offset_1439": {
+      "training_max_target": 1438,
+      "training_points": 33090,
+      "uses_initial_log_odds": true
+    },
+    "native_prior_offset_1728": {
+      "training_max_target": 1727,
+      "training_points": 41760,
+      "uses_initial_log_odds": true
+    }
+  },
+  "candidates": {
+    "native_prior_feature": {
+      "861": {
+        "metrics": [
+          405369.814234428,
+          775653.8078994047,
+          33.000701922291896,
+          30.110883081268252,
+          26.300670858131365
+        ],
+        "gain_parent_pct": [
+          0.1697645245241186,
+          0.2064091299082027,
+          -0.0056096395242954955,
+          -0.0063466931215838684,
+          0.007915062877350554
+        ],
+        "gain_previous_pct": [
+          -0.11018854896795993,
+          -0.03799366326022735,
+          -0.06244698858559605,
+          -0.08054572867901566,
+          -0.17546473783307537
+        ]
+      },
+      "1150": {
+        "metrics": [
+          409684.5826515833,
+          789440.9664449628,
+          32.56673476983422,
+          29.493115781966733,
+          25.457585229713114
+        ],
+        "gain_parent_pct": [
+          -0.17682206222102703,
+          -0.1191757343757649,
+          0.020354229947461278,
+          0.028849457927393463,
+          0.17101203754147365
+        ],
+        "gain_previous_pct": [
+          -0.13444977580179263,
+          -0.026368120358122304,
+          -0.14374816740752028,
+          -0.1860335566603366,
+          -0.12028776633641325
+        ]
+      },
+      "1439": {
+        "metrics": [
+          433453.9490177616,
+          955201.589097847,
+          32.111006816831676,
+          29.669559879432107,
+          26.810133573099616
+        ],
+        "gain_parent_pct": [
+          0.11596832110604138,
+          -0.047355173257845884,
+          0.09470907420795482,
+          0.12051348697298403,
+          0.5564636709354587
+        ],
+        "gain_previous_pct": [
+          0.019057933160504525,
+          0.007682510995365988,
+          -0.024774757859069574,
+          -0.03073979145578054,
+          0.13296049343441974
+        ]
+      },
+      "pooled": {
+        "metrics": [
+          416169.448634591,
+          844050.9354743657,
+          32.5594811696526,
+          29.758307474077224,
+          26.191811232662882
+        ],
+        "gain_parent_pct": [
+          0.03758779465894424,
+          0.003393343105062563,
+          0.036043893294335216,
+          0.047552157017882735,
+          0.2518216311805044
+        ],
+        "gain_previous_pct": [
+          -0.07323185820893308,
+          -0.015098217167519579,
+          -0.0771444624376727,
+          -0.09859222440695703,
+          -0.0503055087593296
+        ],
+        "all_five_better_than_previous": false,
+        "all_five_better_than_parent": true
+      }
+    },
+    "native_prior_offset": {
+      "861": {
+        "metrics": [
+          404549.87174581236,
+          775812.4032713412,
+          32.91503782989817,
+          30.01124698762857,
+          26.169910204358544
+        ],
+        "gain_parent_pct": [
+          0.37169137956001297,
+          0.1860046640243973,
+          0.2539875594754104,
+          0.3245715897061019,
+          0.5050518267650017
+        ],
+        "gain_previous_pct": [
+          0.09230456781638141,
+          -0.058448101375829786,
+          0.19729775030380425,
+          0.2506180767404276,
+          0.3225837466247161
+        ]
+      },
+      "1150": {
+        "metrics": [
+          409456.10310012475,
+          789428.1578262288,
+          32.54616497894652,
+          29.469000396379712,
+          25.46150730061589
+        ],
+        "gain_parent_pct": [
+          -0.12095382519052844,
+          -0.1175513084788804,
+          0.08350334271700621,
+          0.11059201984329192,
+          0.15563208828831554
+        ],
+        "gain_previous_pct": [
+          -0.07860516963613673,
+          -0.024745200257614286,
+          -0.08049540433279212,
+          -0.10411529317424506,
+          -0.13571259409923542
+        ]
+      },
+      "1439": {
+        "metrics": [
+          433657.62990219,
+          955667.9062773302,
+          32.08152825412212,
+          29.63517899792678,
+          26.83224698625998
+        ],
+        "gain_parent_pct": [
+          0.06903261326733912,
+          -0.09619701042775652,
+          0.18642417988407045,
+          0.23625314757367288,
+          0.47444110290250086
+        ],
+        "gain_previous_pct": [
+          -0.027923313064848188,
+          -0.04113245748214034,
+          0.06705003642497598,
+          0.08517514040151664,
+          0.05058861342532861
+        ]
+      },
+      "pooled": {
+        "metrics": [
+          415887.86824937566,
+          844271.4509222461,
+          32.5142436876556,
+          29.705553102523062,
+          26.15788201064648
+        ],
+        "gain_parent_pct": [
+          0.10522239548844681,
+          -0.02273161639287924,
+          0.1749317840799236,
+          0.22474397398697388,
+          0.3810367534010983
+        ],
+        "gain_previous_pct": [
+          -0.005522276766001255,
+          -0.0412280077420224,
+          0.061900689951011056,
+          0.07885867164466598,
+          0.07930099299271465
+        ],
+        "all_five_better_than_previous": false,
+        "all_five_better_than_parent": false
+      }
+    }
+  }
+}

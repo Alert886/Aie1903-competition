@@ -1,0 +1,161 @@
+{
+  "role": "independent_overfitting_reviewer",
+  "protocol_pass": true,
+  "protocol_pass_scope": "repair01明确修订后的canonical FP32 merged数值重放、固定四正式训练及实际拒绝通过；原34 unmerged数值门禁仍failed，绝不追认原smoke。",
+  "original_runtime_gate_pass": false,
+  "performance_qualified": false,
+  "review_finalized": true,
+  "verdict_scope": "复用此前静态/原失败/diagnostic03审查，仅补查repair01新产物、正式LoRA容量/样本依赖、固定选择与最终拒绝；未重训、推理或重新FIT。",
+  "blockers": [
+    {
+      "kind": "performance",
+      "finding": "target30 minFIT=.05135939104735643%、pooled217=.03261963562299908%，均<.1%。target30较冻结33增+.04811366485361068pp但仍失败；pooled217较max(matched30,frozen217)下降.01873975542435735pp，也未达额外+.01pp。无arm获1439/CSV/官网资格。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "resolved_protocol_revision",
+      "topic": "原数值失败保留，修复不是按分选择",
+      "finding": "原34两步smoke有1310419/1316973点(99.5%)超原rtol1e-5/atol1，最大差2616864；diagnostic02的FP32 unmerged与merged仍有619点超容差。二者保持failed且原terminal SHA与登记相符。无训练/无真实y的diagnostic03仅证明标准unwrap+merge的canonical state_dict逐key/dtype/tensor相等，且canonical与两fresh merged预测逐位相等，不证明unmerged≈merged。",
+      "implication": "repair01是已明确登记的数值重放参考修订：统一原本用于正式输出的FP32 merged表示，保持原容差和性能门槛。它改变了比较的表示对象，不能宣传原门禁已通过或所有差异只是舍入；但在无外FIT/官网y评分下，以标准导出一致性为依据，属于合理工程修订，不是按准确率挑路径或洗白旧性能失败。",
+      "evidence": [
+        "TERMINAL.json",
+        "diagnostic02/TERMINAL.json",
+        "diagnostic03/TERMINAL.json",
+        "CANONICAL_DIAGNOSTIC_PLAN.json",
+        "repair01/NUMERICAL_REPAIR.json",
+        "CLARIFICATIONS.json",
+        "此前只读diagnostic03 raw预测逐位复核"
+      ]
+    },
+    {
+      "id": "F2",
+      "severity": "info",
+      "topic": "修复范围及额外训练次数",
+      "finding": "独立比对原/repair worker：fit函数、loss、sampler及300步配方无变化，增加的仅标准unwrap/merge、原登记身份校验及fresh两步学习一致性断言。repair fresh smoke与原smoke adapter实际文件SHA均0376f3bc10e745237f96c8a99656a730acea5d9f8745b4c1488d9a445822e82e，张量逐位相同；canonical-memory vs reload max0、两fresh reload bitwise。原计划文件也逐字节相同。",
+      "implication": "实际为两个各2步工程smoke（原失败+repair重放），另有无训练诊断，之后四个fresh300模型；不能继续写成总共只一次smoke。smoke/诊断未使用FIT truth或挑性能checkpoint，不计为新的性能候选，但属于真实工程尝试必须留痕。新smoke只验证学习/导出一致性，不证明模型准确率。",
+      "evidence": [
+        "run_remote.py vs repair01/run_remote.py（本次只读diff）",
+        "repair01/NUMERICAL_REPAIR.json",
+        "repair01/smoke/LEARNING_IDENTITY.json",
+        "repair01/smoke/SMOKE.json",
+        "smoke/step_2/adapter_model.safetensors",
+        "repair01/smoke/step_2/adapter_model.safetensors"
+      ]
+    },
+    {
+      "id": "F3",
+      "severity": "info",
+      "topic": "真实attention-LoRA容量",
+      "finding": "四正式模型各有1206912个trainable LoRA参数/120684576总参数，约1.00005%；所有trainable名字均为lora_*，作用time/group self_attention q/k/v/o及输出patch projection。基座参数不被optimizer更新，合并后有效attention/输出权重确实改变；不是24/26/31冻结特征上的外接小头，也不是仅上下文推理33。",
+      "implication": "<2%是参数比例约束，不是过拟合较小或足够独立数据的证明；每模型约120.7万监督参数相对两日期短prefix容量仍高。rank8/alpha16、seed1903、lr1e-5及300步均事前固定，无rank/seed/epoch/LoRA位置搜索。旧Sunday训练模型和本weekday-only模型应区分，旧source S及公共模型来源继承边界仍不可清零。",
+      "evidence": [
+        "PREDECLARED.json:model,optimization",
+        "repair01/models/*/*/trainable_parameters.json",
+        "repair01/models/*/*/fit.json",
+        "repair01/TERMINAL.json",
+        "repair01/trained/environment.json"
+      ]
+    },
+    {
+      "id": "F4",
+      "severity": "info",
+      "topic": "两种群比较同时改变信息、目标权重与计算",
+      "finding": "target30与pooled217均为单joint任务+2clock，实际训练target维数30/217、group变量32/219，未来clock目标为NaN。pooled加入187真实辅助历史及其prefix监督标签；相同步数不等于同token、监督点或计算量。原生quantile loss保持各series原权重，main不是整体50/50；仅新auxiliary为.5target30+.5aux187，control auxiliary仅target30。",
+      "implication": "比较的是完整训练population recipe，不能把结果单独归因于新增实体本身或宣称相等计算预算下的纯数据效应。217 native loss中目标30的相对占比与30-only不同，auxiliary对target也从1降为.5；额外实体并未新增独立日期。记录已明确披露这些差异，未发现事后重权以追FIT。",
+      "evidence": [
+        "PREDECLARED.json:data,optimization",
+        "run_remote.py:26-37,89-111（修复未改）",
+        "repair01/models/*/*/fit.json:native_quantile_loss_not_group_balanced",
+        "repair01/NUMERICAL_REPAIR.json"
+      ]
+    },
+    {
+      "id": "F5",
+      "severity": "info",
+      "topic": "样本依赖、真实标签边界与训练目标",
+      "finding": "四模型各300draw/300更新，仅保存step_300，无中途checkpoint选择或final refit。同origin两population实际draw序列完全相同；861仅121个不同cut，实际past144..281，训练标签最大859；1150仅222个不同cut，past144..570，标签最大1148，均严格早于当前861/1150。context576是配置上限，不代表每样本拥有576个历史点。289步监督区间高度重叠，仍只有两实际FIT日期。",
+      "implication": "300切片、217实体和21quantile不能计作独立验证。target/aux normalizers仅来自当时完整已知prefix的lag288 naive误差，不使用外窗truth；它们是训练集尺度，不是每个mini-cut单独的过去验证。auxiliary作用原量纲median预测的五个平滑风险，native loss和该代理均不保证五个最终decoder action或官方五项同时改善。",
+      "evidence": [
+        "PREDECLARED.json:data,optimization",
+        "prepare.py:8-23（此前静态证据复用）",
+        "repair01/models/*/*/fit.json:draws,normalizers",
+        "repair01/models/*/*/training_log.json",
+        "此前runtime model quantile_preds逆归一化及risk函数静态核实"
+      ]
+    },
+    {
+      "id": "F6",
+      "severity": "info",
+      "topic": "固定外FIT、controls和实际门槛",
+      "finding": "仅四fresh300模型、两固定arm的两次signed5 FIT；target30/pooled217分别29/18次SLSQP迭代，均success，violation约2.08e-13/0。冻结33对照直接复用。target30控制增量+.0481137pp满足+.01pp，但absolute minFIT .0513594%未达.1%；pooled217 minFIT .0326196%且matched增量为负，两项资格均失败。",
+      "implication": "两arm各十项FIT gain为正、甚至高于原完整source门槛.01%，也不能绕过本新训练pilot .1%或缺失第三窗/legacy检查。固定最后300模型和冻结数值表示未据外FIT选优，最高eligible/tie30规则没有触发。结果只支持同两已反复曝光窗口的有限局部正收益，不是独立泛化、全局最优或官网五项提升证明。",
+      "evidence": [
+        "evaluate.py:23-55",
+        "selection.json:arms,control_increment_over_frozen33_pp,pooled_increment_over_matched_and_frozen_pp",
+        "PREDECLARED.json:selection",
+        "repair01/models/*/*/step_300"
+      ]
+    },
+    {
+      "id": "F7",
+      "severity": "info",
+      "topic": "输出边界、正确关闭和部分留存",
+      "finding": "四正式adapter/output SHA匹配登记，原public checkpoint身份保持，full native21Q完整保存并由固定33 decoder处理first30。source组件15%clip实际影响约920–4282/8670个点/头，不可将最终结果当未裁剪原生forecast表现。chosen_before1439=null、eligible=false、selection_frozen=true，late1439_built_or_scored=false、accepted_upgrade=false、official_submission=false。",
+      "implication": "正确关闭该固定LoRA recipe；原smoke失败、diag2 false及repair数值参照修订应一并保留。可留存可复核adapter/重放实现及target30相对冻结模型的FIT局部收益为研究产物，不能称已通过的升级组件。不得再用steps/loss/seed/population/group size、候选权重或其他表示追分；这次负结果也不证明所有LoRA/辅助数据方法均无效。",
+      "evidence": [
+        "repair01/trained/*json; repair01/models/*/*/fit.json",
+        "selection.json:transforms,chosen_before1439,eligible_before1439",
+        "evaluate.py:35-42",
+        "TERMINAL.json",
+        "repair01/TERMINAL.json"
+      ]
+    }
+  ],
+  "next_directions": [
+    {
+      "priority": "must",
+      "action": "保持本次固定300步/seed1903/两种群LoRA recipe关闭；不建1439/候选CSV、不提交，不做steps/loss/rank/seed/群组/权重重试。保留原34 failed、diag2 false及repair01唯一canonical部署参照，禁止追认旧smoke。"
+    },
+    {
+      "priority": "research",
+      "action": "保留adapter和导出一致性修复作为工程成果，局部FIT收益仅作研究证据。若另立实质新机制，事前区分数据、计算及loss权重变化，并优先增加真实不同日期的独立评价，而非更多重叠切片或实体数量。"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "PREDECLARED.json; repair01/PREDECLARED.json; repair01/NUMERICAL_REPAIR.json",
+      "supports": "原训练/性能合同未变，唯一数值重放参照的明确前瞻修订，修复前未用FIT truth评分。"
+    },
+    {
+      "path": "TERMINAL.json; diagnostic02/TERMINAL.json; diagnostic03/TERMINAL.json; CLARIFICATIONS.json",
+      "supports": "旧失败保持且hash吻合，canonical一致性不追认unmerged检查。"
+    },
+    {
+      "path": "repair01/smoke/LEARNING_IDENTITY.json; repair01/smoke/SMOKE.json",
+      "supports": "fresh两步学习张量/实际SHA与旧一致，canonical-memory零差及两reload逐位相同。"
+    },
+    {
+      "path": "run_remote.py; repair01/run_remote.py",
+      "supports": "最小diff核实仅导出/身份/一致性路径改变，fit/loss/sampler未改。"
+    },
+    {
+      "path": "repair01/models/*/*/fit.json; repair01/models/*/*/trainable_parameters.json; repair01/models/*/*/training_log.json",
+      "supports": "四正式LoRA-only参数、300steps/seed、实际cut/标签界限/强重叠和最终checkpoint。"
+    },
+    {
+      "path": "selection.json; evaluate.py; fit_heads.npz",
+      "supports": "两外FIT严格失败、两个对照规则、固定输出clip、无1439或接受/官网。"
+    },
+    {
+      "path": "SETUP_TERMINAL.json; repair01/trained/environment.json",
+      "supports": "仅新隔离env安装PEFT0.21.2、沿用固定公共runtime及原checkpoint；无共享环境/新模型下载改变。"
+    }
+  ],
+  "review_limits": [
+    "只补查正式新产物，复用此前静态/数据/诊断有效证据；未读其他审查员意见。",
+    "未重训、推理、重跑solver/FIT或旧测试，未读Sunday/全周原始CSV或1439，未提交，仅写本review。",
+    "protocol_pass专指已披露repair01路线及实际拒绝；原34门禁仍failed。性能不合格，原同CSV官网五项各降1%目标仍未达成。"
+  ]
+}

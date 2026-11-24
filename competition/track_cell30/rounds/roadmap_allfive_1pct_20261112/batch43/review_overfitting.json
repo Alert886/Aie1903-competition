@@ -1,0 +1,137 @@
+{
+  "role": "independent_overfitting_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "review_finalized": true,
+  "verdict_scope": "仅审43新五动作输出分支、LoRA联合梯度/序列化、实际训练匹配与选择；旧sources、34原失效边界、core风险函数有效证据复用，不GPU或重solver。",
+  "blockers": [
+    {
+      "kind": "performance",
+      "finding": "learned_five_actions minFIT=.058813748669228616% <.1%；比34target30 .05135939104735643%只增加.007454357621872187pp，亦<所需+.01pp。两项资格门槛均失败，chosen=None，无1439/CSV/官网资格。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "info",
+      "topic": "真实新结构及额外容量",
+      "finding": "新增risk_decision_head从forecast patch H做Linear768→80，按16 patch positions×5risk布局；实际weight80×768+b80共61520参数。LoRA1206912与head合计1268432可训练参数。H在训练hook中不detach，head/LoRA处于同一图；smoke head梯度norm约.51180/.05821，hidden.requires_grad为true，head从零更新为非零。",
+      "implication": "这是与LoRA联合学习的新点决策输出架构，区别于26/31冻结Cisco/latent上外接头；底座原参数冻结并不意味着预测表征完全冻结。相对34同时增加容量和改变风险作用位置，不能归因为单纯多61520参数，也不能将总训练能力仍描述成LoRA-only。",
+      "evidence": [
+        "PREDECLARED.json:3-6",
+        "run_remote.py:26-30,81-101,118-134",
+        "smoke/HEAD_GRADIENT.json",
+        "models/*/trainable_parameters.json",
+        "trained/*npz:query_hidden,head_weight,head_bias"
+      ]
+    },
+    {
+      "id": "F2",
+      "severity": "info",
+      "topic": "各动作自己的风险，非概率校准",
+      "finding": "保留native21Q/nativeQL，新action_k=max(native_Bayes_action_k+max(native q50,1)*head_logit_k,0)。每k使用同core.risk_terms的第k风险，等权平均后加nativeQL；旧34五风险都作用同q50。零head对应固定native五action initializer，不是SourceS identity，也不是原q50-all-risk行为。真实label masks只进入过去训练loss。",
+      "implication": "目标语义/gradient routing变化是完整recipe的一部分，不能作纯head容量因果证明。五输出是共享H/LoRA的点决策，不是五独立模型、分位数或已校准分布；sorted-support/inverse-median routing piecewise且非负clamp，不提供真实tail概率或全五项风险保证。当前推理不读取未来真实mask。",
+      "evidence": [
+        "PREDECLARED.json:4-5,9",
+        "run_remote.py:41-56,118-125",
+        "lora_core34.py:risk_terms（字节同34）",
+        "evaluate.py:55-69"
+      ]
+    },
+    {
+      "id": "F3",
+      "severity": "info",
+      "topic": "head真正保存、加载并用于当前输出",
+      "finding": "为防pipeline.fit重建模型丢head，使用pinned Chronos2Trainer/原Dataset直接训练，PEFT modules_to_save含risk_decision_head；loader先构造已验证native base+head，再载PEFT并canonical FP32 merge。保存query H为32×19×768，CPU H@W+b最大差1.12e-7/8.94e-8；训练导出head与实际query head权重逐位相同，point动作由保存baseline/scale/logits和非负clamp精确重构。",
+      "implication": "新增head不是名义模块或nativeQ fallback：两个origin各43350个评分动作（30×289×5）全部不同于其native initializer。candidate明确使用saved learned actions，nativeQ只诊断，没有再拟合一套quantile-decoded候选择优。原生304位置中仅前289目标位置用于评分，不是额外日期或额外试验。",
+      "evidence": [
+        "run_remote.py:31-56,95-150",
+        "models/*/step_300/adapter_config.json",
+        "models/*/head_weights.npz",
+        "trained/*npz",
+        "evaluate.py:33-62",
+        "selection.json:native_quantile_decode_not_used_as_candidate"
+      ]
+    },
+    {
+      "id": "F4",
+      "severity": "info",
+      "topic": "训练信息/采样匹配及接口检查",
+      "finding": "core文件字节同34repair；两个origin Prepared全keys和300draw序列逐位同34，norms/seed1903/rank8alpha16/300steps/lr1e-5等事前固定。两个fresh300fit均只step_300，max actual label859/1148，实际32组future target全NaN。另一个两步未评分smoke后fresh restart，native memory/reload max0、point max.25在原rtol1e-5/atol1内，两reload逐位相同。",
+      "implication": "局部输入/采样匹配已实证，但训练目标及参数类不同，不能宣称纯架构单因素实验。300高度重叠切片及两模型仍只有两个已反复曝光FIT日期，1150可合法包含已发生的861窗label，两个窗口不独立。旧Sunday/父模型开发选择继承未被purge，数值重放不证明泛化。",
+      "evidence": [
+        "PREDECLARED.json:5-7,9",
+        "models/*/prepared.npz",
+        "models/*/fit.json",
+        "models/*/trainable_parameters.json",
+        "smoke/SMOKE.json",
+        "trained/*.json",
+        "本次只读34 Prepared/draw匹配"
+      ]
+    },
+    {
+      "id": "F5",
+      "severity": "info",
+      "topic": "label隔离与下载漏项没有变成看分修复",
+      "finding": "过去fixture cut144/max original label722<861，改变future_target标签为1.7倍后nativeQ及五actions逐位不变、仅loss改变；未改真实训练样本。根LABEL_ISOLATION.json先漏下载，评分guard要求其存在/通过；补传后才生成selection，本地时间为01:21:31检查file、01:21:32 selection。算法、模型及检查/性能阈值没有变。",
+      "implication": "该恢复是评分前材料完整性恢复，不是新FIT候选或根据分数修算法。fixture与head梯度/三套重放字段是新调用链的具体检查，不能上升为所有数据路径均无泄漏或概率校准的统计证明；本轮只有一次已评分外FIT。",
+      "evidence": [
+        "LABEL_ISOLATION.json",
+        "run_remote.py:62-80,181-190",
+        "evaluate.py:14-22",
+        "smoke/replay_fields.npz",
+        "执行记录及本地check-before-selection时间序列"
+      ]
+    },
+    {
+      "id": "F6",
+      "severity": "info",
+      "topic": "固定选择数及双重门槛拒绝",
+      "finding": "一个固定Linear/五动作/300步recipe，两正式模型、一个两步工程smoke，随后一次06 signed5外FIT（18次SLSQP迭代），success、violation约5.35e-12。十项FIT gain虽正且min比34高.00745436pp，但min .05881375%和增量均未达原要求。eligible=false、chosen=null、selection_frozen=true、未建1439/accepted/官网。",
+      "implication": "真实head学习和局部增益可保留为研究产物，不是已验证升级组件。不得因接近增量门槛而改head width/residual scale/loss weights/steps/seed/gating、nativeQ备用或旧bank组合追分；parent-specific后续未触发，也无legacy/同CSV五项验收。旧家族失败与34原unmerged失败保持。",
+      "evidence": [
+        "PREDECLARED.json:8-10",
+        "evaluate.py:65-71",
+        "selection.json",
+        "TERMINAL.json"
+      ]
+    }
+  ],
+  "next_directions": [
+    {
+      "priority": "must",
+      "action": "保持43固定联合五动作head recipe关闭；不建1439/候选CSV、不提交，不追加lr/head宽度/scale/loss权重/steps/seed/gates、nativeQ fallback或oldbank混合。两资格门槛不放宽，旧失败不追认。"
+    },
+    {
+      "priority": "research",
+      "action": "保留真正反传、保存加载与实际learned action使用的工程证据。若另立实质新机制，先界定容量/目标语义因素并优先新增真实不同日期证据，不能将同窗小增益或接口检查视为校准/泛化证明。"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "PREDECLARED.json; run_remote.py; CORE_REUSE.json",
+      "supports": "固定新架构、ownrisk/action语义、direct Trainer和modules_to_save策略及未改gates。"
+    },
+    {
+      "path": "models/*/trainable_parameters.json; models/*/fit.json; models/*/head_weights.npz",
+      "supports": "LoRA+61520真实head容量、past label、固定300/seed及非零训练权重。"
+    },
+    {
+      "path": "trained/*npz; trained/*.json; models/*/step_300/adapter_config.json",
+      "supports": "query H/linear/point reconstruction、headcheckpoint实际使用、32group/no targetfuture和身份。"
+    },
+    {
+      "path": "LABEL_ISOLATION.json; smoke/HEAD_GRADIENT.json; smoke/SMOKE.json; smoke/replay_fields.npz",
+      "supports": "具体label隔离/非零梯度与原容差数值重放；下载漏项在评分前补齐。"
+    },
+    {
+      "path": "selection.json; evaluate.py; TERMINAL.json",
+      "supports": "唯一learned action候选/一次FIT、两门槛皆失败、无1439/CSV/官网。"
+    }
+  ],
+  "review_limits": [
+    "仅43新架构/模型与选择链；旧proof复用，未读其他审查或复核旧公共数据。",
+    "未GPU/训练/solver/FIT/旧测试，未下载或读Sunday/全周原始CSV/1439，未提交；仅最小只读CPU保存字段复核，写本review。",
+    "protocol_pass认可本轮执行和正确关线，performance_qualified=false；只有两曝光日期，不证明概率校准或泛化，同CSV官网五项各降1%未达成。"
+  ]
+}

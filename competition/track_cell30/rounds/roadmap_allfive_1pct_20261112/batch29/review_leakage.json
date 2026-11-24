@@ -1,0 +1,136 @@
+{
+  "role": "independent_development_leakage_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    "absolute minFIT约-2.22e-14%（浮点零），relative minFIT=0.008683602249215383%；两种固定表示均小于0.1%入口门槛，不能选择进入1439或晋级。"
+  ],
+  "findings": [
+    {
+      "id": "L29-01",
+      "status": "pass",
+      "finding": "误差流仅从visible_rows最新source起点去重的过去标签生成。逐项核对标签336..o-1、source origin/lead、真实weekday值及冻结p后，absolute=(y-p)/1e6与relative=asinh(((y-p)/p)/.15)均精确匹配。861为525点、source336/625、max860；1150为814点、source336/625/861、max1149，时间严格连续5分钟。没有当前forecast target误差进入history。"
+    },
+    {
+      "id": "L29-02",
+      "status": "pass",
+      "finding": "packet只有两种已观测误差history、过去标签/source/lead元数据及reference。reference逐位等于当前冻结父预测p，是已知未来时点的forecast reference而非真实未来值；远程误差预测循环并不把reference或当前真值作为context。它只对两个history调用冻结rollout。输入、计划、worker与输出实际哈希匹配。"
+    },
+    {
+      "id": "L29-03",
+      "status": "pass",
+      "finding": "同一冻结Cisco预测的是有符号误差表示，三次128步调用的后续context仅追加该表示自身raw mean。独立用初始误差流和保存base逐段重建context长度/历史sigma，全部精确一致；保存289点means/15Q也逐项等于三段raw输出拼接截取。无教师未来误差、traffic真值或learned head回灌。"
+    },
+    {
+      "id": "L29-04",
+      "status": "pass",
+      "finding": "逆变换保留有符号raw误差quantile，排序后才转为physical target支持：absolute用p+1e6*q，relative用p*(1+.15*sinh(q))，再非负裁剪。relative溢出保护与finite检查保持。五动作只用这些预测支持、固定midpoint mass和预测支持的positive/300k/1m proxy mask；没有真实当前y路由，也没有新标签校准或阈值选择。"
+    },
+    {
+      "id": "L29-05",
+      "status": "pass",
+      "finding": "仅编译NumPy decoder/actions作固定输出检查，未重新运行模型推理或signed FIT。两表示×两窗保存FIT方向都能由raw15Q、已知父p、声明逆变换和15%固定裁剪精确重构。零误差支持的五动作均在float64容差内重现父预测，最大误差1.40e-9<1e-8。该预测分布未被称为真实条件校准分布。"
+    },
+    {
+      "id": "L29-06",
+      "status": "inheritance_retained",
+      "finding": "本次新增观测只来自weekday过去标签，无新增Sunday读取。prepare/evaluate物化weekday整表后按已审行选择有效数据，不能称未来工作日行从未进入本地内存。旧父预测的历史训练、路由/调参及Sunday继承仍保留；OOF误差在此表示旧forecast起点/目标映射的过去误差流，不追认旧父全链为独立无泄露OOF。公共冻结Cisco来源继续继承。"
+    },
+    {
+      "id": "L29-07",
+      "status": "rejected_as_required",
+      "finding": "只有2dates×2固定表示的4条零样本推理路径，没有backbone、H/PCA或NN head训练，不增加独立日期。两个预声明signed FIT均未达0.1%，chosen_before1439=null、eligible_before1439=false、selection_frozen=true、late1439_built_or_scored=false、accepted_upgrade=false、official_submission=false。未发现1439数值产物或CSV，旧23–28及39方向组合失败未重开。"
+    }
+  ],
+  "next_directions": [
+    "保持两种固定误差流recipe关闭；不按FIT成绩改表示尺度、decoder、mask或clip，不建1439或生成提交。"
+  ],
+  "evidence": {
+    "scope": "只核新误差流、递推、逆变换与预测proxy routing，复用原父/公共模型/评分边界。未训练、运行GPU推理、重跑signed FIT、读取Sunday数值或其他审查员输出；唯一写入本review。",
+    "static_sources": [
+      "PREDECLARED.json：固定absolute/relative表示、纯过去误差、三段raw mean续推、物理逆变换、proxy masks及0.1%入口。",
+      "prepare.py：visible_rows最新source去重、source+lead<o、标签连续336..o-1、两个固定误差表示与已知reference。",
+      "run_remote.py与frozen_core.py::rollout：仅误差history参与三段推理，后续只追加自身raw mean，原生冻结模型无更新。",
+      "evaluate.py::actions/main：仅raw quantiles/p/levels/arm决定支持和动作；零误差恒等、15%固定裁剪先于FIT，两个表示之外无候选。"
+    ],
+    "identity_checks": {
+      "worker_sha256": "8fb5b4fb9bf8239089efe38521f6bd87c33b8fd626cf64f2869a3bb8603b2eba",
+      "plan_sha256": "eaefce42b9ac64986c74650bbc0cb786000d63bfc3d56e29eaf5ed44211cd873",
+      "frozen_core_sha256": "ef3ab4e241f1ee066629af0d50abdada636a7c8ca5fdac3ae39b266e3b323e48",
+      "checkpoint_sha256": "7c10af07f9ee49c9afb22a22967300c82697c5390342e9ec88faf6c396583734",
+      "input_plan_output_worker_hashes_match": true,
+      "core_source_reference_exact24": true,
+      "checkpoint_and_seven_runtime_sources_exact24": true
+    },
+    "prefix_and_rollout_checks": {
+      "861": {
+        "context_first_original": 336,
+        "maximum_label_original": 860,
+        "history_rows": 525,
+        "source_origins": [
+          336,
+          625
+        ],
+        "three_stage_context_rows": [
+          525,
+          653,
+          781
+        ],
+        "absolute_zero_error_max_abs_error": 9.313225746154785e-10,
+        "relative_zero_error_max_abs_error": 9.313225746154785e-10,
+        "relative_max_abs_predicted_quantile": 40.83840560913086
+      },
+      "1150": {
+        "context_first_original": 336,
+        "maximum_label_original": 1149,
+        "history_rows": 814,
+        "source_origins": [
+          336,
+          625,
+          861
+        ],
+        "three_stage_context_rows": [
+          814,
+          942,
+          1070
+        ],
+        "absolute_zero_error_max_abs_error": 1.3969838619232178e-09,
+        "relative_zero_error_max_abs_error": 1.3969838619232178e-09,
+        "relative_max_abs_predicted_quantile": 64.05683898925781
+      },
+      "both_error_arrays_exact_past_labels_and_latest_source_p": true,
+      "source_leads_and_label_rows_exact_visible_dedup": true,
+      "actual_timeline_strict_5min": true,
+      "reference_exact_known_current_parent_forecast": true,
+      "all_context_rows_sigma_exact_own_rawmean_recursion": true,
+      "saved_means_quantiles_exact_three_native_chunks": true,
+      "all_four_FIT_direction_arrays_exact_prediction_only_decode": true,
+      "relative_inverse_guard_absolute_q_limit": 600,
+      "zero_error_identity_tolerance": 1e-08,
+      "verification_data": "只读取必要weekday前860行及已审冻结父预测重建两个origin的过去误差；没有读取当前1439真值、Sunday或原全周CSV。"
+    },
+    "qualification": {
+      "absolute_minFIT_pct": -2.220446049250313e-14,
+      "relative_minFIT_pct": 0.008683602249215383,
+      "chosen_before1439": null,
+      "eligible_before1439": false,
+      "selection_frozen": true,
+      "late1439_built_or_scored": false,
+      "accepted_upgrade": false,
+      "official_submission": false,
+      "numeric1439_artifacts_found": false,
+      "CSV_found": false
+    },
+    "terminal": {
+      "status": "complete",
+      "origins": [
+        861,
+        1150
+      ],
+      "inference_paths": 4,
+      "new_backbone_training": false,
+      "new_small_head_training": false,
+      "official_submission": false
+    }
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "role": "independent_overfitting_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "review_finalized": true,
+  "verdict_scope": "仅审batch28冻结Cisco历史H→train-only weightedPCA→Substantial残差树的新信息路径、匹配控制、选择容量与实际拒绝。复用既有输入/模型来源和冻结06/07的有效边界，不重审全链。",
+  "blockers": [
+    {
+      "kind": "performance",
+      "finding": "matched与latent两次signed FIT均返回五个全零系数，minFIT=-2.220446049250313e-14%（浮点精度内零），latent增量0pp，未达0.1%及+0.01pp门槛。无1439/候选CSV/官网资格。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "info",
+      "topic": "新机制确实改变信息而非重开旧头",
+      "finding": "Cisco仅作为已冻结的历史表征提取器；128步forecast API的预测值被丢弃，只保留30×1280的history H。新增四个PCA坐标用于强Substantial父预测的同07残差树，未训练Cisco NN head、decoder或backbone，未重开23–26原生action/adapter方向或25联合银行。",
+      "implication": "这是新的信息路径。与native32+四零控制同为36维、相同树配方及预算；它匹配接口和训练设置，不代表信息容量相同。H可能同时编码实体、水平、长度等历史差异，本结果不能单独归因于某种语义或证明其预测价值。",
+      "evidence": [
+        "PREDECLARED.json:3-6",
+        "run_remote.py:7-26",
+        "evaluate.py:32-47",
+        "TERMINAL.json"
+      ]
+    },
+    {
+      "id": "F2",
+      "severity": "info",
+      "topic": "PCA拟合不含当前H或标签值",
+      "finding": "861投影仅用336/625的H，共60context；1150仅用336/625/861，共90context。每source的30Cell行各按实际可见唯一时间行数289/236[/289]赋权再归一；这些计数依赖历史可见性，不依赖label数值。center/std floor .1、weighted SVD四分量、最大绝对loading正号、unit-variance缩放全部仅由训练H拟合；当前query H只在冻结变换后投影。",
+      "implication": "未发现当前query H参与中心、尺度或PCA选择，也未用目标label挑坐标/维数。未来origin可重新按同预定recipe使用其当时已可见历史拟合变换；这是当前origin训练管线，不应称PCA在每个旧source origin当时已经拟合。",
+      "evidence": [
+        "PREDECLARED.json:5",
+        "evaluate.py:20-30",
+        "local_models/861_projection.npz",
+        "local_models/1150_projection.npz"
+      ]
+    },
+    {
+      "id": "F3",
+      "severity": "info",
+      "topic": "实际保存投影与短历史处理",
+      "finding": "最小只读核实保存center/spread与上述训练H计算值完全一致；weights与289/236[/289]公式完全一致，分量shape4×1280、规范符号成立，正交误差≤1.56e-15，训练score均值误差≤9.72e-17、各方差约1。四origin H全部有限，query有限且没有坐标触发±30clip。输入/计划/worker/output SHA一致，core与旧24相同。",
+      "implication": "336只有46行历史（最大原始观察335），625/861/1150分别335/571/860行；实际固定runtime成功输出有限H，未伪造前缀扩展。有限性证明运行有效，不证明46行表征准确或可靠。四维是输出维数，不是仅四个估计参数：center/std/loadings/eigenvalues仍从有限训练context估计。",
+      "evidence": [
+        "run_remote.py:11-20",
+        "run.log",
+        "trained/*_latent.json",
+        "trained/*_latent.npz",
+        "local_models/*_projection.npz",
+        "本审查只读元数据、hash与保存H/投影矩阵统计；未重新做SVD或模型推理"
+      ]
+    },
+    {
+      "id": "F4",
+      "severity": "info",
+      "topic": "真实样本与日期数",
+      "finding": "四次history提取各30Cell，共120个H。PCA使用的60/90行是2/3个source origin×30Cell，不是60/90独立日期，且每条state广播到该source所有预测lead。树训练仍为861的525×30和1150的814×30去重可见目标，最大训练标签860/1149；只有两实际外层FIT日期。本轮输入为Cell30，无新增187辅助实体。",
+      "implication": "时间行权重不创造新的H、独立观测或日期；Cell共享日历/事件及prefix重叠，不能当独立重复试验。PCA无监督也不会消除这些相关性或历轮FIT重复曝光。原source parents的数据继承/历史选择限制仍在，不能宣称新全链从未接触Sunday。",
+      "evidence": [
+        "PREDECLARED.json:4-7",
+        "prepare.py:14-22",
+        "evaluate.py:20-21",
+        "evaluate.py:34-47",
+        "selection.json:training"
+      ]
+    },
+    {
+      "id": "F5",
+      "severity": "info",
+      "topic": "匹配控制和真实选择次数",
+      "finding": "新增20个固定浅树fit：两arm×两origin×五risk，各60rounds，lr.04/leaves7/depth3/minleaf256/L2=20/seed1903/4threads，未扫参。PCA是每origin一次预定四分量变换，无标签选维；四次GPU仅history编码。随后每arm一次冻结06 signed FIT，共两次，均1 iteration。零特征control与旧07保存head在两origin逐点bitwise相等，源预测/标签/目标/训练cap相符。",
+      "implication": "必要匹配控制已落到实际输出，排除了仅追加零列导致训练漂移。latent相对matched的head最大差异分别285020.2381和306375.0811，表明确有信息作用，零FIT并非特征静默失效。60/90context PCA、树分裂搜索及signed系数学习均属本固定recipe内部估计，不能当独立验证。",
+      "evidence": [
+        "PREDECLARED.json:6-7",
+        "evaluate.py:35-63",
+        "local_models/matched",
+        "local_models/latent",
+        "fit_heads.npz",
+        "batch07/fit_heads.npz（仅本轮匹配等价复核）"
+      ]
+    },
+    {
+      "id": "F6",
+      "severity": "info",
+      "topic": "严格拒绝与结论边界",
+      "finding": "两arm solver success=true、violation2.22e-16，所有signed/split权重全零；minFIT约-2.22e-14%是浮点零，latent_increment_pp=0。eligible_before1439=false、selection_frozen=true、late1439_built_or_scored=false、accepted_upgrade=false、official_submission=false。",
+      "implication": "按预案关闭正确。只能保留可复核的历史编码/PCA和匹配实验实现，不能把坐标、单个树输出变化或方差解释率当已验证收益组件。冻结局部SLSQP返回零不构成全部组合、所有latent表征或所有冻结基础模型特征方法无改进的证明；结论限于本次4维PCA+固定浅树recipe。无理由以新维数、seed、cap、权重或当前H重试并追认旧结果。",
+      "evidence": [
+        "selection.json",
+        "evaluate.py:59-64",
+        "TERMINAL.json"
+      ]
+    }
+  ],
+  "next_directions": [
+    {
+      "priority": "must",
+      "action": "保持本固定4维PCA+同07浅树recipe关闭；不建1439或候选CSV、不提交，不在同数据上追加PCA维数/归一化/seed/tree参数/cap/权重扫描。当前实际拒绝路径无须修复。"
+    },
+    {
+      "priority": "research",
+      "action": "将结果限制为特定recipe负结果；若另立实质新假设，事前登记，并优先增加真实不同日期的证据。短历史336和60/90相关context应作为表征稳定性限制，不能靠重复Cell或加权解释成新增日期。"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "PREDECLARED.json; prepare.py; run_remote.py",
+      "supports": "新信息路径、纯history包、四次冻结编码、无未来truth及固定四维recipe。"
+    },
+    {
+      "path": "evaluate.py",
+      "supports": "train-only weightedPCA、当前H只transform、同树配方、旧07bitwise门禁、固定两FIT门槛。"
+    },
+    {
+      "path": "inputs/*.json; trained/*_latent.json; run.log; TERMINAL.json",
+      "supports": "46/335/571/860历史长度、实际成功、源/输出/worker/计划身份及backbone冻结。"
+    },
+    {
+      "path": "local_models/*_projection.npz",
+      "supports": "保存训练source origins、60/90权重、center/spread、4×1280分量和方差，最小只读一致性验证。"
+    },
+    {
+      "path": "fit_heads.npz; batch07/fit_heads.npz; selection.json",
+      "supports": "匹配控制两origin精确复现、latent确实不同、两次FIT均零和严格拒绝。"
+    }
+  ],
+  "review_limits": [
+    "只读本轮方案/输入链/结果及必要旧控制代码和冻结数组；未读其他审查员意见。",
+    "未训练、未重新执行PCA/SVD或FIT、未调用模型、未读Sunday/全周原始CSV或1439、未提交；仅写本review。",
+    "protocol_pass仅认可实际训练与拒绝路径，performance_qualified=false；官网同CSV五项各降1%仍未达成。"
+  ]
+}

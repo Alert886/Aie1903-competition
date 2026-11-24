@@ -1,0 +1,32 @@
+{
+  "successful_checkpoints": 72,
+  "training_audits": 36,
+  "methods": [
+    "cell_temporal_balanced",
+    "cell_temporal_equal",
+    "cell_temporal_highflow",
+    "cell_temporal_lowflow",
+    "cell_temporal_microflow",
+    "cell_temporal_midflow",
+    "cell_temporal_minimax",
+    "cell_temporal_rmse",
+    "cell_temporal_safemax",
+    "cell_temporal_tinyflow",
+    "pointwise_balanced",
+    "pointwise_equal",
+    "raw_balanced",
+    "raw_five",
+    "raw_loghuber",
+    "raw_mean",
+    "temporal_equal"
+  ],
+  "all_checkpoint_replays_bitwise_equal": true,
+  "all_training_last_labels_before_origin": true,
+  "source_hashes_validated": {
+    "GPU_PLAN.json": true,
+    "GPU_STAGE2_PLAN.json": true,
+    "RAW_CURVE_PLAN.json": true,
+    "AVERAGE_RISK_PLAN.json": true
+  },
+  "timer_note": "Correction-head audit training_seconds records the final seed duration, not the sum of both seeds; use the per-seed log entries for those timings. Raw-curve audits time the entire method. No duration claim is derived from the shorter correction field."
+}

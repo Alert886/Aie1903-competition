@@ -1,0 +1,16 @@
+{
+  "objective": "Reweight current Cell30 forecast with four measured native median experts, preserve balanced performance and export one new CSV.",
+  "candidate_space": "One convex blend of Substantial parent plus measured Chronos2 log-joint FT, T0beta log, TimesFM raw and T0gamma raw. Family medians are exactly the models officially tested. This changes output stacking weights, not the original distribution-layer family coefficients.",
+  "weights": "Nonnegative, sum1, total four standalone experts <=.35. Positive ridge toward parent. No negative extrapolation or per-Cell exceptions.",
+  "fit": "Fit on same861 and1150 windows only; freeze before1439 candidate evaluation. Chronological one-step version trains on earlier resolved forecasts only. Existing source/selection exposure acknowledged.",
+  "official_use": "Record four observed scores; compute official MSE of convex mixes by norm identity from scalar RMSE and known predictions. This is supervised use of public aggregate feedback, not independent validation; never solve hidden per-point labels.",
+  "guard": "Require historical all5 pooled and1439 non-degradation versus matched Substantial parent. Report actual costs if any. Use official aggregate MSE as one rejection guard and regularized tie-break, never claim other mixed official losses are known.",
+  "no_new_sunday_labels": true,
+  "automatic_submission": false,
+  "new_base_training": false,
+  "predeclared_candidates": [
+    "historical_maximin",
+    "score_informed_maximin",
+    "causal_shrunk_stack"
+  ]
+}

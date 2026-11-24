@@ -1,0 +1,8 @@
+{
+  "reason": "Expanded pooled capacity improved4 metrics materially vs balanced, only mask100k regressed0.08037%. Unguarded native masked decisions lost MAE/RMSE chiefly in high forecast flow, while >1m forecasts dominate absolute losses.",
+  "arms": ["protected_mask100k", "expanded_protected_mask100k", "expanded_protected_mask10k"],
+  "action": "confidence=max(2*native_probability_at_threshold-1,0)^2; protection=max(1-(balanced/1m)^2,0)^2. Correction=clip(confidence*protection*(native_conditional_weighted_median-balanced),+/- .025balanced).",
+  "protection": "Exactly zero extra masked correction wherever balanced forecast>=1m. Threshold1m was an existing diagnostic/architecture boundary, not selected by score search; no true-flow or grid-ID routing.",
+  "composition": "Standalone applies correction to balanced; expanded arms add same correction to frozen expanded_capacity_pooled. At most5%combined relative change. Same rule at historical and formal origins.",
+  "stop": "Three fixed variants only; no strength sweep. All5 metrics and per-window transfer determine whether the added action actually helps."
+}

@@ -1,0 +1,22 @@
+{
+  "attempt": 19,
+  "accepted_improvements_before": 0,
+  "closest_prior": [
+    "F19/R60 peergraph neural specialists use raw30Cell prefix peers",
+    "F30/31 Trial15 pooled217 teachers use own-series foundation forecasts",
+    "Trial18 fixed15D capacity bound stops pureweight rearrangement"
+  ],
+  "substantive_difference": "New prediction directions from forecast-covariate transfer: map other series actual frozen Chronos/Cisco future forecasts to each target through a prefix-only constrained linear relation. Additional187 peer future predictions were not used by Trial15 own56feature teacher or R60 raw30peer neural specialists. Not a new backbone or claim of novel graphmethod.",
+  "source_check": "Read scripts/round60_gpu_worker.py::run_peer_neural and Trial15train_teachers.py::snapshot. Raw30 peers and ownseries56feature calibration differ from this cross-series forecast transfer. OldGrid membership is not exact flowconservation.",
+  "inputs": "Reuse Trial15 pureweekday217history/native banks only atn571/860 (original861/1150). Mapping/order/clock and nonduplicates inherit sourcepreflight. No rawCSV/newGPU/API/modeldownload/seedsearch. No new independent days.",
+  "peer_selection": "For each targetCell andeachcurrentprefix, Pearson correlation of centered log1p history, zero norm=>zero correlations, descendingcorrelation stableties originalcolumnindex. Select fixed8 fromaux187(main) vsother29targets(control), exclude self/exactduplicates. Candidatepoolsize differs butsame8predictors/capacity/recipe; prefix-only selection doesnot prove independentdate coverage.",
+  "peer_regression": "mu=max(prefixmean,1), z=history/mu-1. PerCell fit8 nonnegative weights,sum<=1, objective mean((Zpeer*w-ztarget)^2)+0.1*sumw^2, zero initial,SLSQPmax100/ftol1e-10. Onefit/Cell/arm/prefix,120total. Failure stopsbeforeanyFITscore, no fallback or sweep. Samegraphweights across two forecastfamilies.",
+  "transfer": "For each family native sortednonnegative support and rawnativepoint, qtarget=mu_target*(1-sumw+sumw*qpeer/mu_peer). Sameformula for nativepoint (preserve negativepoint untiltargetheadprojection). Quantiles remain ordered/positive up to float tolerance. Save fulltransferred quantiles/point and weights/indices. Approx5heads fromtarget q50/nativepoint and inverse-flow discreteweightedmedian with3e5/1e6 masks. These are pointpredictors under a comonotonic quantile transfer approximation, not calibrated joint/marginal distribution proof; twofamilies are not independentseeds.",
+  "controlled_blend": "Botharms share exactlyTrial18main frozen15directions (includingpooled217oldhead). Append10peerforecastdirections(5Chronos+5nativeCisco) using existing singleteacher flowgates, no fake2seedagreement. Main/control differ onlyaux187 vsother29peer candidates. Same25D signedclass/L1<=.5/percolumn18%clip/9%bound.",
+  "optimization": "Trial18lexicographic recipe unchanged, bothstart frozen18main15beta+10zeros. Hard floor eachmetric vsretained18, primary maxmin then secondary primarymin-1e-8fraction. Oneprimary/secondary plusonecapacitywitnessLP perarm. Preserve function/scipy settings; no repeatedstarts.",
+  "fit_gate": "Same: main pooled eachgain>=.1%,individualwindowregression<=1%,main/controlstage success; minimum main gain>=matchedcontrolminimum+.01pp and>=retained18minimum+.01pp; everypooledmetric>=retained18. Stopfailedgates beforelate. Keep partialbenefitswithoutcountingaccepted.",
+  "postfreeze": "Only if allFITgates pass, isolated newchild n1149peer models/forecasts andfixedparent15/16recipes undernewlock, neveroverridingfailedparentgates. Verifyforecast/input/recipeidentity before1439truth; each1439/3pooledmetric>=.05%gain,eachlegacyseparatelypoolednonregressing/eachwindowregression<=1%. Existing1439reuseddiagnostic,notnewblindtest.",
+  "sunday": "No newSundayobservations/DEV/reserve/labels. Inherited incumbent exception explicit; legacy remainspostfreeze stress.",
+  "stop_condition": "Stopmodel/numerical/identity/FIT/matched/referencefailure. No changingk/ridge/correlation/clip basedonscores. Boundonlythisnewfixed25D/2FITproxy, notofficial or allmodels.",
+  "official": "LatesttargetsameSecondGuardedCSVfiveeach>=1%.Threeindependentreviews eachoptimization;fivegenuineacceptedimprovements thenjointreview. NoformalCSV/submissionatfailedgate."
+}

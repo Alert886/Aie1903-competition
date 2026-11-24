@@ -1,0 +1,180 @@
+{
+  "role": "independent_overfitting_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "review_finalized": true,
+  "verdict_scope": "冻结Cisco主体加rank4外头的真实训练、前缀内选择与外层FIT分工明确。两外层arm最低FIT0.0591393%/0.0182718%均未达0.1%，训练recipe相对control增量负，无1439/CSV/官网，关闭固定latent-head recipe。",
+  "blockers": [
+    {
+      "scope": "outer_performance_advancement",
+      "issue": "control最低FIT=0.059139297528221224%、fitted=0.018271836407524056%，均<0.1%；head增量=-0.04086746112069717pp，未达+0.01pp。",
+      "required_action": "保持chosen_before1439=null、eligible=false及0晋级，不以内验证约1.135%混合loss改善或两个FIT已过较低0.01%而追改资格。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "OF2301",
+      "severity": "medium",
+      "kind": "genuine_training_and_capacity",
+      "finding": "每origin对外部1280->4->2048加bias头做100步AdamW，trainable参数15360；主体checkpoint及runtime固定、requires_grad=false，backbone梯度保持None。两origin都实际训练，即使其中一个后来fallback。",
+      "capacity": "rank4不是4个参数，也不代表整个预测器只有低容量；15360参数加训练latent归一化统计是真实适应能力。它仍不是新Cisco骨干或对旧officialTrial23重新命名。",
+      "implication": "可以保留冻结表征上新监督头训练的实现证据，不能把仅外头训练包装成基础模型训练或已接受性能提升。"
+    },
+    {
+      "id": "OF2302",
+      "severity": "low",
+      "kind": "inner_target_split_and_overlap_weights",
+      "recorded_splits": [
+        {
+          "origin": 861,
+          "train_context_cases": 960,
+          "context_cuts": 32,
+          "cells": 30,
+          "training_unique_time_rows": 315,
+          "training_unique_Cell_time_targets": 9450,
+          "train_max_original": 732,
+          "inner_val_first_original": 733,
+          "inner_val_last_original": 860
+        },
+        {
+          "origin": 1150,
+          "train_context_cases": 960,
+          "context_cuts": 32,
+          "cells": 30,
+          "training_unique_time_rows": 604,
+          "training_unique_Cell_time_targets": 18120,
+          "train_max_original": 1021,
+          "inner_val_first_original": 1022,
+          "inner_val_last_original": 1149
+        }
+      ],
+      "finding": "每context预测128目标，训练cut+127严格早于最后128行的inner验证起点。validation latent只编码其目标之前的prefix；所有内层目标均早于外层origin。latent标准化只用训练context。",
+      "implication": "训练/inner验证目标无重叠。960×128的122880个目标槽位含大量重复，逆timestamp重数权重修正重复贡献，不能消除时序/Cell相关或创造新独立日期。"
+    },
+    {
+      "id": "OF2303",
+      "severity": "medium",
+      "kind": "declared_inner_model_selection",
+      "finding": "只验证最终100步头与零头，没有从日志的5个训练loss快照选checkpoint或回调早停。861 inner loss由0.5302622升至0.5443151而回退；1150由0.5302730降至0.5242522而使用训练头。",
+      "interpretation": "每origin的keep/fallback是前缀内的预声明二选一模型选择；不是独立性能证据。1150约1.135%的改善属于MSE/median/pinball混合loss，不是任一官网指标的1%改善。",
+      "error_boundary": "fallback只处理有限但验证loss不改善；非有限值/数值异常明确abort和rethrow，不伪装成零头成功。"
+    },
+    {
+      "id": "OF2304",
+      "severity": "low",
+      "kind": "matched_rollout_and_decoder",
+      "finding": "新raw control完整289步的mean和15 raw quantile对旧aligned Cisco逐点最大差均0。control与fitted共用128步三阶段右对齐rollout、公共主体和同decoder/15%Substantial cap；fitted仅追加自身预测mean，未teacher-force未来truth。",
+      "limit": "内验证只检查单个128步prefix预测，部署三阶段量化值仍是条件rollout，不是校准joint marginals。训练pinball均值也未被宣传为精确CRPS或五项官方联合目标。",
+      "implication": "排除了更换零样本控制或rollout版本作为增量来源，仍不能用inner loss证明289步实际风险改善。"
+    },
+    {
+      "id": "OF2305",
+      "severity": "medium",
+      "kind": "inner_outer_selection_accounting",
+      "selection_accounting": {
+        "outer_arms": 2,
+        "new_external_heads_trained": 2,
+        "parameters_per_head": 15360,
+        "fixed_AdamW_steps_per_head": 100,
+        "batch_size_contexts": 64,
+        "inner_final_head_vs_zero_decisions": 2,
+        "served_trained_heads": 1,
+        "checkpoint_or_seed_or_rank_sweeps": 0,
+        "outer_signed_solver_runs": 2,
+        "shared_signed_coefficients_per_outer_arm": 5,
+        "outer_solver_iterations": {
+          "control": 15,
+          "fitted": 10
+        },
+        "new_backbone_updates": 0,
+        "new_1439_head_fits": 0,
+        "new_independent_blind_dates": 0
+      },
+      "finding": "因果训练、inner gate和当前861/1150外层五权重FIT是三层不同角色。当前FIT标签不进入外头训练/inner选择，但确实用于外层权重与arm选择。",
+      "nuance": "861的fitted raw forecast因fallback等于control，不保证两路最终FIT预测相同：两arm在两个窗口上另拟合了不同共享组合权重。",
+      "implication": "100步不是100个可选checkpoint，两个inner验证也不构成新的独立官方日期；多层选择需完整披露。"
+    },
+    {
+      "id": "OF2306",
+      "severity": "low",
+      "kind": "actual_outer_failure",
+      "finding": "两signed solver均success=true且约束误差在容差内；拒绝来自外层最弱FIT与负增量，非数值执行失败。chosen=null、eligible=false、late1439=false与TERMINAL一致。",
+      "implication": "控制较强或1150若干指标局部改善都不能替代0.1%和+0.01pp资格；原三窗0.01%、legacy非退及同文件官网五项各1%仍未获得完整证据。"
+    },
+    {
+      "id": "OF2307",
+      "severity": "low",
+      "kind": "partial_retention_and_stop",
+      "finding": "可保存15360参数训练、正确对齐控制及1150 prefix验证改善的局部材料。861差loss/fallback与外层负增量同样必须保留。",
+      "implication": "当前不能接受训练头、宣称latent有效泛化或把prefix loss当官网收益；也不能泛称所有latent学习无用。按预案关闭这个固定rank/100步/loss recipe，不增加rank/steps或改loss追分。"
+    }
+  ],
+  "next_directions": [
+    {
+      "priority": "must_close_recipe",
+      "action": "保持两outer arm拒绝、无1439/CSV/官网，关闭固定rank4 latent-head recipe，不扫描rank/steps/lr/seed/loss。",
+      "rationale": "外层资格和增量均失败，不能以inner loss替代。"
+    },
+    {
+      "priority": "must_preserve_selection_roles",
+      "action": "分开记录真实外头训练、两次prefix keep/fallback、两次outer signed拟合；保留861回退与1150使用的事实。",
+      "rationale": "因果head与inner验证选择不等于外层独立验证。"
+    },
+    {
+      "priority": "must_report_unique_targets",
+      "action": "报告315/604个训练目标时间与重复context，而非将960cases×128targets或quantile通道算成独立标签/日期。",
+      "rationale": "逆重数权重不创造新独立样本。"
+    },
+    {
+      "priority": "research",
+      "action": "仅留存训练/对齐和prefix局部证据，不追认旧officialTrial23或接受本候选；不同机制需新的具体依据。",
+      "rationale": "本试验有真实训练进展，但没有完成五风险性能目标。"
+    }
+  ],
+  "evidence": [
+    {
+      "source": "PREDECLARED.json",
+      "lines": "2-13",
+      "supports": "与旧officialTrial23区别、冻结主体/15360参、固定训练/inner gate/rollout、外层资格和停止。"
+    },
+    {
+      "source": "prepare.py",
+      "lines": "14-27",
+      "supports": "输入只包含weekday prefix及已知时间，1439受eligible守卫，无当前目标。"
+    },
+    {
+      "source": "run_remote.py",
+      "lines": "19-31,49-98",
+      "supports": "低秩参数、混合loss、无重叠target split、逆重复权重、100步及最终head/zero inner选择。"
+    },
+    {
+      "source": "run_remote.py",
+      "lines": "100-132,138-156",
+      "supports": "自预测三阶段、实际frozen backbone/无grad、非有限abort和两origin执行终态。"
+    },
+    {
+      "source": "evaluate.py",
+      "lines": "29-51",
+      "supports": "完整control指纹、同decoder、独立外层FIT及0.1%/+0.01pp资格。"
+    },
+    {
+      "source": "selection.json; TERMINAL.json",
+      "json_pointers": [
+        "selection:/arms",
+        "selection:/head_increment_pp",
+        "selection:/control_fingerprints",
+        "selection:/prefix_training",
+        "selection:/chosen_before1439",
+        "selection:/late1439_built_or_scored",
+        "terminal:/new_backbone_training",
+        "terminal:/new_small_head_training"
+      ],
+      "supports": "raw control逐点差0、严格train/val边界、inner用头状态、负外层增量与无late/晋级。"
+    },
+    {
+      "source": "previously valid Cisco public body/input and common risk evidence",
+      "supports": "按要求直接复用公共checkpoint/runtime、weekday与legacy anchor边界，不重审旧链或运行模型。"
+    }
+  ],
+  "review_limits": "只静态读取当前方案/prepare/run_remote/evaluate/selection/TERMINAL，复用既有输入/publicbody证据；未读其他review、未训练/运行solver/读取Sunday或原始全周CSV、未构建1439/导出CSV/提交官网。仅写batch23/review_overfitting.json。"
+}

@@ -1,0 +1,122 @@
+{
+  "role": "independent_overfitting_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "review_finalized": true,
+  "verdict_scope": "仅审batch29新增历史OOF误差时间流、两固定表示、冻结Cisco递归推理与物理支持decoder，以及两次外层FIT的选择和实际拒绝。旧来源/decoder组件及冻结06求解器的有效证据复用。",
+  "blockers": [
+    {
+      "kind": "performance",
+      "finding": "absolute minFIT=-2.220446049250313e-14%（浮点零）；relative minFIT=0.008683602249215383%。均小于预声明0.1%，无eligible arm，必须停止于1439之前。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "info",
+      "topic": "真实新增任务变量与表示数",
+      "finding": "新预测变量是强Substantial父预测已实际发生的past signed OOF errors，而非物理流量、旧Cisco原生action、latent或新增NN head。absolute=(y−p)/1m，relative=asinh(((y−p)/p)/.15)，只两个事前固定表示，无scale/representation/seed搜索。“absolute”在此指原始物理量纲误差，未取绝对值；实际输入两表示均有正负值且同号。",
+      "implication": "属于新任务表示，不是重开旧23–28 head/latent参数或25联合权重。冻结Cisco推理本身无训练，但整条candidate之后仍用FIT labels学习signed组合并比较两arm；不能将整条选择流程称为未经监督适配的独立zero-shot验证。",
+      "evidence": [
+        "PREDECLARED.json:2-7",
+        "prepare.py:18-27",
+        "run_remote.py:13-24",
+        "selection.json"
+      ]
+    },
+    {
+      "id": "F2",
+      "severity": "info",
+      "topic": "误差时间流的因果边界",
+      "finding": "本次只读包内label/source/lead核实：861历史为336..860共525时间行，sources336/625分别289/236；1150为336..1149共814行，sources336/625/861分别289/236/289。每行source+lead=label、lead在0..288，source为该时刻最近的历史预测起点且严格小于当前origin。reference仅为已知当前source forecast，输入无当前future truth；包与计划/worker/输出SHA均吻合。",
+      "implication": "当时已发生的误差可合法成为当前预测输入，包括1150读取已经发生的861窗口误差；这不使两外层窗口相互独立。OOF在此指按历史forecast origin/lead拼接误差的本轮信息边界，不是旧父模型全链独立cross-validation的证明；旧父预测的训练/选择/Sunday继承及反复曝光的两FIT日期均不被重置。",
+      "evidence": [
+        "PREDECLARED.json:4",
+        "prepare.py:19-30",
+        "run_remote.py:7-14",
+        "inputs/861.npz",
+        "inputs/1150.npz",
+        "inputs/*.json; trained/*.json"
+      ]
+    },
+    {
+      "id": "F3",
+      "severity": "info",
+      "topic": "固定递归推理与容量",
+      "finding": "共2origin×2representation=4条新推理路径，每条3次128步同冻结Cisco调用，拼接取前289；递归只追加该表示下原生raw predicted mean，未用真实后续误差/新head纠正。保存raw mean/15Q与三段trace逐点相等，context长度861为525/653/781，1150为814/942/1070，全部有限。core与旧24同文件，实际无backbone/head/PCA训练。",
+      "implication": "三段递归、30Cell及15个quantile不是独立日期或额外label候选；仅两真实外层FIT日期。输入context长度也不是新增训练样本或基础模型实际利用全部历史的证明。误差流包含source切换与预测lead重置，不能据连续时间索引假设误差分布平稳或条件校准。",
+      "evidence": [
+        "PREDECLARED.json:5",
+        "run_remote.py:13-21",
+        "frozen_core.py:33-47,100-112（本轮实际复用路径）",
+        "trained/*_trace.npz",
+        "trained/861.npz",
+        "trained/1150.npz",
+        "run.log; TERMINAL.json"
+      ]
+    },
+    {
+      "id": "F4",
+      "severity": "info",
+      "topic": "预测支持mask、反变换和物理cap",
+      "finding": "十五raw quantiles先排序，再按各表示的单调反变换加到当前source p、下限0，形成模型预测的physical support；五action使用固定midpoint mass、median/discrete mean及inverse-support weighted median。300k/1m mask仅判断预测support，未查看真实未来y；无该支持质量则固定回退median。相对表示逆sinh带overflow/nonfinite拒绝，之后五action与p的差统一clip到±15%p。raw mean只用于递归，不替代physical支持上的mean action。",
+      "implication": "这是在未校准十五点预测支持上的风险代理，不是实际未来mask、实际条件分布或所有真实风险不退保证。非线性反变换、排序、离散质量、非负截断及15%cap都是该固定完整recipe的一部分；不能将任何局部FIT改善单独归因于误差表示已校准。零误差identity检查误差≤1.397e-9，小于事前1e-8容差，未发现decoder制造伪零误差收益。",
+      "evidence": [
+        "PREDECLARED.json:6",
+        "evaluate.py:12-21",
+        "evaluate.py:33-36",
+        "selection.json:zero_error_decoder_max_error"
+      ]
+    },
+    {
+      "id": "F5",
+      "severity": "info",
+      "topic": "选择次数、实际拒绝及部分收益",
+      "finding": "外层每表示一次冻结06 signed5 fit，共2次，absolute/relative分别1/20次SLSQP迭代；无额外scale、quantile、mask、clip或表示重试。absolute全零；relative五个非零signed系数在两已曝光FIT窗口十项均正，最弱仅.008683602249215383%。按事前0.1%资格门槛，chosen_before1439=null、eligible=false，selection_frozen=true、未建/评分1439、未accepted、未提交。",
+      "implication": "relative某单项达到.10005796%或其十项FIT全正，均不能替代最弱值门槛；其最弱值甚至小于原完整source逐窗.01%，无放宽门槛后晋级的依据。可保留有限FIT局部正收益及误差流/decoder实现为研究产物，不能当已验证升级组件。一次固定局部求解的失败也不证明所有误差预测方法均无效；结论限于两个固定表示及当前recipe，应按计划关闭。",
+      "evidence": [
+        "PREDECLARED.json:7",
+        "evaluate.py:38-43",
+        "selection.json",
+        "TERMINAL.json"
+      ]
+    }
+  ],
+  "next_directions": [
+    {
+      "priority": "must",
+      "action": "关闭本固定误差流recipe；不建1439/候选CSV、不提交，不看分后更换表示尺度、decoder、预测mask、clip或signed权重。正确拒绝分支无须修复。"
+    },
+    {
+      "priority": "research",
+      "action": "保留raw输出/trace与两表示定义，报告absolute为有符号量纲误差、mask来自预测support。未来若提出实质新机制，先登记并优先增加真实不同日期证据；不得把本轮FIT局部正收益追认为独立泛化或官方五项收益。"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "PREDECLARED.json; prepare.py",
+      "supports": "两表示事前固定、latest-source去重历史误差、label边界、old parent继承、原门槛。"
+    },
+    {
+      "path": "inputs/861.npz; inputs/1150.npz; inputs/*.json",
+      "supports": "只读核实525/814连续时间行、历史source与lead、signed误差及输入身份，无当前future truth字段。"
+    },
+    {
+      "path": "run_remote.py; frozen_core.py; trained/*_trace.npz; trained/*.json",
+      "supports": "冻结三段mean递归、无模型训练、四path及实际数值有限/输出身份。"
+    },
+    {
+      "path": "evaluate.py; selection.json",
+      "supports": "物理支持预测mask、identity check、一次fit/representation、严格拒绝和停止。"
+    },
+    {
+      "path": "TERMINAL.json; run.log",
+      "supports": "两origin四条推理路径完成，backbone/head无新训练、无官网动作。"
+    }
+  ],
+  "review_limits": [
+    "仅审本轮新变量/信息/选择；未看其他审查员，未重新训练、推理、decode评分或FIT。",
+    "仅对新包及trace做最小只读一致性检查；未读Sunday/全周原始CSV或1439，未提交，仅写本review。",
+    "protocol_pass仅认可实际执行和拒绝分支；performance_qualified=false，官网同CSV五项各降1%目标仍未达成。"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "batch": 8,
+  "status_at_registration": "not_run",
+  "experiment": "E22 early controlled reliability extension: route NEW visible-label/native21 risk teachers by predicted flow",
+  "trigger": "Global5-head positive/signed cones had no common FIT improvement; one set of coefficients forces low-flow and high-flow objectives to share conflicting corrections. Test a fixed3-regime shared gate, not another scalar sweep of the same class.",
+  "control": "Batch07 frozen five teacher outputs and zero global coefficients. No new FIT teacher training or input changes.",
+  "gates": "g_low=1-sigmoid(log(p/300k)/.35), g_high=sigmoid(log(p/1m)/.35), g_middle=1-g_low-g_high. Nonnegative partition of unity; p is frozen Substantial prediction, no labels in gate. Five heads times three gates form15 genuinely conditional directions.",
+  "coefficients": "Shared across all Cells and times; each signed coefficient<=.5, total L1<=1, so inherited15%-of-parent point bound remains. No Cell/clock-specific coefficients and no gate-threshold search.",
+  "solver": "Existing CVXPY1.9.3/Clarabel0.11.1 environment, one convex SOCP solve with well-scaled absolute errors and exact five physical risks. Objective -minimum_gain +1e-4*sum_squares(beta); min risk each FIT window. max_iter200, tolerances1e-9, strict status optimal plus original-risk/physical feasibility<=1e-8; no performance retries.",
+  "preflight": "Before solve, verify conditioned conic expressions equal independent physical risks at zero and a fixed small coefficient vector. Not scored teacher selection.",
+  "advance": "Only861/1150 in selection, require minimum gain>=0.1% to build1439 using unchanged visible-label teacher recipe. Freeze15 coefficients first. Original0.01% per-window full-candidate and R65/R81 no-regression every-window/pooled gates remain. No alternate gates after1439 rejection.",
+  "class_scope": "Old15D/25D foundation/probability-bank stops remain valid; this is new native21/Substantial teacher information with an explicitly changed conditional basis, not an old-bank reweight. If this fixed gate class fails, no threshold/seed/L1 sweep.",
+  "boundary": "Same exposed historical windows, Sunday closed, inherited old predictions labeled, no new independent dates. No official submission or CSV from solver."
+}

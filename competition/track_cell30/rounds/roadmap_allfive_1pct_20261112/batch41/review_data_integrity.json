@@ -1,0 +1,300 @@
+{
+  "role": "data_integrity",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "review_finalized": true,
+  "blockers": [],
+  "scope": "仅审41新增历史误差/plug-in moments/固定参数Kalman数值/预测方差/31点物理求积与保存权重评分。未重新拟合MLE、外层solver或模型，旧父源继承和weekday证据复用。",
+  "findings": [
+    {
+      "id": "D41-01",
+      "severity": "info",
+      "conclusion": "历史误差与age对齐准确，全部来自当前origin前的唯一目标时间。",
+      "detail": "独立按更早冻结source的latest-source规则重建历史；861为336..860共525点、source最大625；1150为336..1149共814点、source最大861，按Cell共15750/24420个已见误差。保存history_z/age/target_rows/source均逐位相同。z=asinh(((y-p)/p)/.15)为无量纲相对误差，age=旧forecast lead/288；没有当前预测残差或未来真值进入。共享age斜率等价于30个Cell内去均值OLS斜率的平均，各Cell mu和population sigma由同prefix去age残差得到；独立moments最大差4.45e-16，1e-6 sigma floor均未触发。两臂共用同moments，当前S只用于未来物理支持。",
+      "evidence": [
+        "state_model.py:history",
+        "state_model.py:moments",
+        "fit_heads.npz:*_history_*",
+        "models.json"
+      ],
+      "limitation": "mu/beta/sigma是prefix plug-in moments，不是与phi/kappa联合MLE；旧SourceS Sunday/历史选择暴露继承保持原登记，不能把历史误差叫作纯新盲OOF。"
+    },
+    {
+      "id": "D41-02",
+      "severity": "info",
+      "conclusion": "状态递推、创新目标和未来horizon方差公式正确，无已证实时钟/variance错位。",
+      "detail": "q=kappa*(1-phi²)、r=1-kappa均正，初始方差kappa使第一次预测仍为stationary kappa。使用固定已保存phi/kappa，独立Joseph形式posterior variance递推重算，末状态均值/方差与保存值一致，innovation目标逐点复现：861 .2203368936112469、1150 .23291445336620328。未来从h=1..289（对应query lead0..288）逐步推演latent mean/var并加emission noise r，与保存闭式zmean/zvariance误差分别<=4.45e-16/8.89e-16。闭式obs variance为sigma²*[1+phi^(2h)*(v_last-kappa)]，已含过程与观测噪声，始终正、随h回到静态sigma²；phi0分布与static逐位恒等。",
+      "evidence": [
+        "state_model.py:kalman",
+        "state_model.py:distribution",
+        "models.json",
+        "fit_heads.npz:*_mean",
+        "fit_heads.npz:*_variance"
+      ],
+      "limitation": "innovation_nll_per_point省略参数无关的0.5*log(2pi)常数；sigma plug-in标准化Jacobian对本次phi/kappa也为常数，均不影响该条件优化。success/status为原MLE运行记录，本审仅核固定参数的目标及递推，不宣称重证优化器收敛或全局最优。"
+    },
+    {
+      "id": "D41-03",
+      "severity": "info",
+      "conclusion": "31点求积质量、物理逆变换、五风险动作与cap均可复原。",
+      "detail": "独立hermgauss31经sqrt2节点与1/sqrt(pi)质量转换，mass sum=1.0000000000000002、node mean约0、variance约1且质量全正。对保存zmean/zvariance转P*(1+.15*sinh(z))再clamp0，支持随节点单调；四份负支持计数/最大支持与traces准确。按质量中位数、物理均值、positive和support>=300000/1000000的逆支持加权下中位数构造五头，先减P后±15%P cap，四份保存delta逐位相同。各masked非空质量均>1e-12，没有实际非空fallback误用。",
+      "evidence": [
+        "state_model.py:decode",
+        "fit_heads.npz",
+        "selection.json:quadrature_traces"
+      ],
+      "limitation": "31点是固定Gauss-Hermite积分近似，不是31个独立样本/标签或校准概率证据；clamp把负物理值映到0，不是截断高斯。极端节点可产生最高约9.53e13的有限支持，这是该未校准尾部变换的数值而非观测；最终component cap及实际输出边界均核验，不把尾部支持当成真实流量或已校准分布。"
+    },
+    {
+      "id": "D41-04",
+      "severity": "info",
+      "conclusion": "实际评分记录准确，dynamic虽高于static但未达自身门槛，关闭正确。",
+      "detail": "保存signed/split系数关系和L1约束均成立。使用四份重建delta、保存固定系数及weekday真值独立复算五项，记录误差<=4.45e-14pp。dynamic minFIT=0.0026552243280630883%，static=.00037380955828503204%，而既有13direct=.05231915690124822%；dynamic对max(static,13direct)增量=-.04966393257318513pp，未过>=.1%和增量>=.01pp。chosen=None/eligible=false、static_not_fallback=true，无1439/CSV/官网。",
+      "evidence": [
+        "selection.json",
+        "state_model.py:main",
+        "fit_heads.npz"
+      ],
+      "limitation": "外层FIT明确使用同两已暴露日期的真实标签做选择，不是新独立测试。局部求解的微小正收益不表示官网五项目标达成，也不能据此主张全局可行/不可行。"
+    }
+  ],
+  "next_directions": [
+    "保持41关闭且0晋级；不追加phi/kappa/age/quad/tail变体或1439/CSV。"
+  ],
+  "evidence": {
+    "method": "只读本地源码/JSON/NPZ与已审weekday数据及冻结expected_prediction字段，NumPy独立重建历史、moments、固定参数滤波/未来方差/五头及保存系数实际评分。未调用MLE、外层solver、GPU或训练，未读taskSunday/私有全周数据或其他审查报告。",
+    "independently_recomputed": {
+      "quadrature": {
+        "points": 31,
+        "mass_sum": 1.0000000000000002,
+        "node_mean": 1.972241143238338e-17,
+        "node_variance": 1.0000000000000007
+      },
+      "origins": {
+        "861": {
+          "history_times": 525,
+          "history_first_target": 336,
+          "history_last_target": 860,
+          "source_max": 625,
+          "history_z_age_indices_sources_exact": true,
+          "shared_OLS_beta": -0.3618137606631842,
+          "mu_sigma_match_max_abs": 4.440892098500626e-16,
+          "sigma_floor_activated_cells": 0,
+          "phi": 0.8331082467866016,
+          "kappa": 0.7575594215286532,
+          "q": 0.23176064558747092,
+          "r": 0.2424405784713468,
+          "fixed_param_NLL_without_constant": 0.2203368936112469,
+          "NLL_saved_error": 0,
+          "Joseph_filter_m_max_saved_error": 0,
+          "Joseph_filter_variance_error": 0,
+          "iterative_dynamic_mean_max_error": 4.440892098500626e-16,
+          "iterative_dynamic_variance_max_error": 8.881784197001252e-16,
+          "forecast_variance_positive": true,
+          "forecast_variance_nondecreasing": true,
+          "phi0_static_identity": true,
+          "MLE_success_recorded": true,
+          "arms": {
+            "static": {
+              "head_reconstruction_max_abs_error": 0,
+              "quadrature_trace": {
+                "raw_negative_support_points": 105064,
+                "maximum_physical_support": 95306040906105.36
+              },
+              "nonempty_mask_wrong_fallback_counts": [
+                0,
+                0,
+                0
+              ],
+              "cap_counts_by_head": [
+                1180,
+                5362,
+                1504,
+                1602,
+                4633
+              ],
+              "actual_metrics": [
+                406045.13903325,
+                777255.2341974021,
+                32.998727452855434,
+                30.108859606986954,
+                26.300963605712234
+              ],
+              "actual_gain_pct": [
+                0.003452600642583903,
+                0.00037380955855148557,
+                0.0003738095602945357,
+                0.0003738095602501268,
+                0.0068020706982085954
+              ],
+              "record_gain_error_pp": 4.440892098500626e-14,
+              "signed_beta_L1": 0.03453182190674983,
+              "split_sum": 0.034744433112769015,
+              "physical_source_ratio_min_max": [
+                0.997413527955967,
+                1.002834568284632
+              ]
+            },
+            "dynamic": {
+              "head_reconstruction_max_abs_error": 0,
+              "quadrature_trace": {
+                "raw_negative_support_points": 104997,
+                "maximum_physical_support": 89916382229579.52
+              },
+              "nonempty_mask_wrong_fallback_counts": [
+                0,
+                0,
+                0
+              ],
+              "cap_counts_by_head": [
+                1181,
+                5324,
+                1546,
+                1617,
+                4615
+              ],
+              "actual_metrics": [
+                406005.79424758616,
+                777237.5017154068,
+                32.997974612199954,
+                30.108172696449724,
+                26.297304953757127
+              ],
+              "actual_gain_pct": [
+                0.013142022695300515,
+                0.002655224328051986,
+                0.0026552243280741905,
+                0.0026552243280630883,
+                0.020711838970810525
+              ],
+              "record_gain_error_pp": 2.220446049250313e-14,
+              "signed_beta_L1": 0.0798898742309006,
+              "split_sum": 0.08197847350360105,
+              "physical_source_ratio_min_max": [
+                0.9919527965834111,
+                1.008497031471383
+              ]
+            }
+          }
+        },
+        "1150": {
+          "history_times": 814,
+          "history_first_target": 336,
+          "history_last_target": 1149,
+          "source_max": 861,
+          "history_z_age_indices_sources_exact": true,
+          "shared_OLS_beta": -0.26801483635589113,
+          "mu_sigma_match_max_abs": 4.440892098500626e-16,
+          "sigma_floor_activated_cells": 0,
+          "phi": 0.8148770304204954,
+          "kappa": 0.7646505718784292,
+          "q": 0.25690380108744826,
+          "r": 0.23534942812157078,
+          "fixed_param_NLL_without_constant": 0.23291445336620328,
+          "NLL_saved_error": 0,
+          "Joseph_filter_m_max_saved_error": 0,
+          "Joseph_filter_variance_error": 0,
+          "iterative_dynamic_mean_max_error": 4.440892098500626e-16,
+          "iterative_dynamic_variance_max_error": 4.440892098500626e-16,
+          "forecast_variance_positive": true,
+          "forecast_variance_nondecreasing": true,
+          "phi0_static_identity": true,
+          "MLE_success_recorded": true,
+          "arms": {
+            "static": {
+              "head_reconstruction_max_abs_error": 0,
+              "quadrature_trace": {
+                "raw_negative_support_points": 105198,
+                "maximum_physical_support": 15829078420806.496
+              },
+              "nonempty_mask_wrong_fallback_counts": [
+                0,
+                0,
+                0
+              ],
+              "cap_counts_by_head": [
+                740,
+                5368,
+                1676,
+                1735,
+                4171
+              ],
+              "actual_metrics": [
+                408946.562112776,
+                788498.3167796105,
+                32.5713586335541,
+                29.500653601014488,
+                25.501100017561225
+              ],
+              "actual_gain_pct": [
+                0.0036400672441594395,
+                0.0003738095583072365,
+                0.0061590009793222045,
+                0.0032989379907144567,
+                0.0003738095602945357
+              ],
+              "record_gain_error_pp": 2.220446049250313e-14,
+              "signed_beta_L1": 0.03453182190674983,
+              "split_sum": 0.034744433112769015,
+              "physical_source_ratio_min_max": [
+                0.9974105136522625,
+                1.0025540253623997
+              ]
+            },
+            "dynamic": {
+              "head_reconstruction_max_abs_error": 0,
+              "quadrature_trace": {
+                "raw_negative_support_points": 105077,
+                "maximum_physical_support": 15829078420806.496
+              },
+              "nonempty_mask_wrong_fallback_counts": [
+                0,
+                0,
+                0
+              ],
+              "cap_counts_by_head": [
+                776,
+                5355,
+                1753,
+                1769,
+                4193
+              ],
+              "actual_metrics": [
+                408912.7988539326,
+                788480.3277953079,
+                32.56930974352841,
+                29.499806791173867,
+                25.500518229524694
+              ],
+              "actual_gain_pct": [
+                0.011895920934101856,
+                0.0026552243280297816,
+                0.012449078889742449,
+                0.006169321529814198,
+                0.002655224328096395
+              ],
+              "record_gain_error_pp": 4.440892098500626e-14,
+              "signed_beta_L1": 0.0798898742309006,
+              "split_sum": 0.08197847350360105,
+              "physical_source_ratio_min_max": [
+                0.991952796583411,
+                1.0100993087835533
+              ]
+            }
+          }
+        }
+      },
+      "selection": {
+        "dynamic_minFIT_pct": 0.0026552243280630883,
+        "static_minFIT_pct": 0.00037380955828503204,
+        "old13_direct_minFIT_pct": 0.05231915690124822,
+        "increment_pp": -0.04966393257318513,
+        "chosen": null,
+        "eligible": false,
+        "no1439": true,
+        "noCSV": true
+      }
+    },
+    "metric_contract": "MAE/RMSE为原物理流量，MAPE三项百分比，阈值按真实y>=300000/1000000；31点仅为模型支持测度，不能换成真实标签阈值。"
+  }
+}

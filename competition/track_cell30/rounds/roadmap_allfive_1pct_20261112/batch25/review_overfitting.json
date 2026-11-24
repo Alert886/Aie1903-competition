@@ -1,0 +1,184 @@
+{
+  "role": "independent_overfitting_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "review_finalized": true,
+  "verdict_scope": "39方向唯一组合与前瞻冻结执行符合声明，FIT入场和已声明head-off压力条件通过；完整1439评分中三项source相对风险退步、legacy非退也失败。pooled五项正不覆盖逐窗失败，关闭39bank，0接受/CSV/官网。",
+  "blockers": [
+    {
+      "scope": "source_each_window_gate",
+      "issue": "source1439 MAE/RMSE为正，但MAPE=-0.2999049%、M300k=-0.5451870%、M1m=-0.2982725%，未满足每窗每项>=0.01%。",
+      "required_action": "保持performance_gate_pass=false，不以全正pooled、强FIT或RMSE收益替代逐窗条件。"
+    },
+    {
+      "scope": "legacy_nonregression",
+      "issue": "R65/R81的1439相对风险均退步，R65 MAE也退步；不满足每窗非退。",
+      "required_action": "关闭唯一39方向候选，不改weights/group/cap、强制head-off或切换父模型。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "OF2501",
+      "severity": "low",
+      "kind": "new_bank_and_paired_increment",
+      "finding": "原19列保持相等，新增13direct5、22children5、frozen Cisco5与24 fitted-control原始物理差5，构成固定39列。全部来源原来只是partial/失败，不被追认为独立接受组件。",
+      "paired_scope": "paired差在source clipping之前计算；1150与分别clip两个head再相减的最大差达572155.42。它是实质不同的方向表示，不是等价数值重写；包含改变自回归mean contexts的整体效果，不是孤立网络输出。",
+      "implication": "新类可研究联合互补，但不能将整体FIT增益归因于某一个来源、latent训练成功或恢复了旧失败。"
+    },
+    {
+      "id": "OF2502",
+      "severity": "medium",
+      "kind": "39D_capacity_and_high_L1",
+      "finding": "39共享系数box±.5、仅软L1/L2正则，取消硬L1上限并用净pointwise15%min-parent bound。返回L1=7.6364865161761015，两个full FIT物理预算几乎用满。",
+      "risk_interpretation": "在未触发净clip的线性区域，组件扰动的最坏误差放大受||beta||1控制，可达约7.64倍最大单列扰动；有限净幅度不能排除大gross抵消或源误差敏感性。39列及上游拟合容量面对的仍仅两个旧FIT窗口。",
+      "limit": "高L1不是自动违规，也不能单独证明本次失败由抵消导致。强FIT而晚窗退步与有限日期适配/时变/源错配均相容；现有证据足以拒绝，无需声称已识别唯一因果。",
+      "optimality_scope": "Clarabel optimal与独立实际可行性支持该正则化经验问题的入场，不提供未见数据或官网容量保证。"
+    },
+    {
+      "id": "OF2503",
+      "severity": "medium",
+      "kind": "fallback_stress_is_training_not_validation",
+      "attained_FIT": {
+        "full_min_pct": 0.4892499117493676,
+        "off_min_pct": 0.36783024375538487,
+        "required_full_pct": 0.14653219496359005,
+        "legacy_min_pct": 0.42370116949579373
+      },
+      "finding": "861因原24 inner gate拒绝，paired五列本就零；1150另加last5=0场景。两场景复用同actual y，不是合成真值或新日期。共有9个parent/scenario报告、45风险约束，全部都是FIT约束。",
+      "implication": "head-off通过只覆盖这一个声明的输入退化场景，不保证1439风险。1439 prefix gate实际serve=true，必须按其预定选择评分，不能看三项坏分后手动off或再删其他组。"
+    },
+    {
+      "id": "OF2504",
+      "severity": "low",
+      "kind": "freeze_and_no_late_feedback",
+      "finding": "11个FREEZE来源身份当前全部匹配，39权重与selection逐值相同。late check在prepare/evaluate前执行，后续没有组合优化器调用，原19/20失败分类保持。",
+      "selection_accounting": {
+        "joint_banks": 1,
+        "shared_coefficients": 39,
+        "Clarabel_solves": 1,
+        "Clarabel_iterations": 83,
+        "fixed_numerical_probe_vectors": 3,
+        "FIT_origins": [
+          861,
+          1150
+        ],
+        "distinct_FIT_parent_scenario_reports": 9,
+        "scalar_risk_constraints": 45,
+        "new_late_candidates": 1,
+        "new_weight_fits_after_freeze": 0,
+        "new_late_child_ridge_models": 150,
+        "new_late_Cisco_heads": 1,
+        "Cisco_trainable_parameters": 15360,
+        "new_backbone_updates": 0,
+        "new_independent_blind_dates": 0
+      },
+      "teacher_roles": "1439 entity尺度和150 child ridge模型只用标签<=1438；Cisco保持24 balanced recipe，训练max1310、inner验证1311..1438。旧20 late19来源直接复用，不把新teacher拟合叫作新beta拟合。",
+      "implication": "冻结执行成立；1439仍是已曝光的开发日期，不是新blind evidence，上游多轮source/权重选择偏差未被新bank预声明清零。"
+    },
+    {
+      "id": "OF2505",
+      "severity": "low",
+      "kind": "pooled_positive_but_each_window_fails",
+      "source_1439_gain_pct": {
+        "MAE": 0.0359241220205031,
+        "RMSE": 0.3101458845957472,
+        "MAPE": -0.29990494456877403,
+        "MAPE_ge_300000": -0.5451869550900712,
+        "MAPE_ge_1000000": -0.29827253072858273
+      },
+      "source_pooled_gain_pct": {
+        "MAE": 0.45673498964546866,
+        "RMSE": 0.4128276156752486,
+        "MAPE": 0.2296692298762837,
+        "MAPE_ge_300000": 0.14412063767846872,
+        "MAPE_ge_1000000": 0.4674205957667765
+      },
+      "finding": "source及两legacy的pooled五项全正，但这些pool含两个用于拟合的窗口。1439 source三相对风险负，legacy同窗相对风险也负；R65 MAE约-0.00503%。",
+      "implication": "pooled不能稀释或覆盖合同逐窗约束。一次晚窗足以判定本候选未过门槛，但不足以把失败归纳为所有39方向方法或全部新增信息无用。"
+    },
+    {
+      "id": "OF2506",
+      "severity": "low",
+      "kind": "actual_clipping_and_head_gate",
+      "finding": "late前29列无新clip，Cisco control五列和paired五列各有大量既定per-component clips。部署净clip只有R65在1439的1点，source/R81为0；结果按实际裁剪输出计分。",
+      "implication": "这些预定非线性cap必须作为方向定义保留，不能把raw模型分数当实际组合效果。主source失败不是post-hoc净clip修改造成，也不能根据结果换cap/重新解码。",
+      "prefix_gate": "1439 inner control loss0.5906678、head0.5868865，serve=true；这只是过去mixed loss gate，不保证当前五个精确风险。native control与旧aligned逐点相等的检查保留。"
+    },
+    {
+      "id": "OF2507",
+      "severity": "low",
+      "kind": "stop_and_partial_retention",
+      "finding": "performance_gate_pass=false、accepted_upgrade=false、official_submission=false，与真实门槛一致。RMSE的1439约+0.31015%、pooled约+0.41283%可保留为本地风险权衡材料。",
+      "implication": "不能接受该候选、提交官网或按单指标改权重。三窗/legacy失败后应关闭39bank，禁止对新曝光1439做groupdrop、head-off切换、重新clip或重拟合。官方同一CSV五项各较记录1%的目标没有达成。"
+    }
+  ],
+  "next_directions": [
+    {
+      "priority": "must_close_39_bank",
+      "action": "保持gate=false及0接受/CSV/官网，关闭39bank；不再改weights/groups/cap/threshold或从full/off中按1439表现挑选。",
+      "rationale": "source逐窗和legacy均实质失败，冻结合同已给出停止条件。"
+    },
+    {
+      "priority": "must_report_pool_and_capacity",
+      "action": "并列保留FIT full/off、L1=7.636、两个真实FIT窗口及实际晚窗损失；明确pooled正不覆盖逐日失败。",
+      "rationale": "高容量/抵消风险和训练pool乐观性需要透明，但不单凭L1作因果断言。"
+    },
+    {
+      "priority": "must_keep_fallback_scope",
+      "action": "把head-off标成同标签的FIT输入压力约束，保留1439真实prefix gate serve=true和实际评分，不进行事后回调。",
+      "rationale": "压力测试不是第三日期或未来保证。"
+    },
+    {
+      "priority": "research_only_partial",
+      "action": "仅保存RMSE/pooled局部收益、frozen候选身份及全部失败结果；后续新机制必须另有实质证据，不挽救同一39权重。",
+      "rationale": "当前没有完成原三窗或官方同文件五项1%目标。"
+    }
+  ],
+  "evidence": [
+    {
+      "source": "PREDECLARED.json",
+      "lines": "2-11",
+      "supports": "固定39来源、raw paired含义、head-off场景、数值入场/真实性能门槛、冻结及失败后关闭。"
+    },
+    {
+      "source": "prepare.py; basis.json",
+      "lines": "prepare.py:19-40",
+      "supports": "精确旧19、四新增组、paired在cap前、861 paired为零、1150与clipped差不等、两真实FIT日期。"
+    },
+    {
+      "source": "solve.py; selection.json",
+      "lines": "solve.py:19-66",
+      "supports": "9个同日期parent/scenario人口、fallback约束、soft L1/L2、实际入场、optimal/39权重/L1及FIT full/off数字。"
+    },
+    {
+      "source": "FREEZE.json; late.py",
+      "lines": "late.py:16-44,77-120",
+      "supports": "11个来源和39参数锁定、1439不得重拟合、实际decoder/clip/inner gate输出与完整验收。"
+    },
+    {
+      "source": "postfreeze/results.json",
+      "json_pointers": [
+        "/comparisons",
+        "/deployment_clip_counts",
+        "/late_component_clip_counts",
+        "/late_head_gate_used",
+        "/performance_gate_pass",
+        "/accepted_upgrade"
+      ],
+      "supports": "pooled全正而逐窗失败、legacy退步、source无净clip/R65仅1、实际serve=true和拒绝。"
+    },
+    {
+      "source": "postfreeze/local_metadata.json; trained/1439.json; TERMINAL.json",
+      "supports": "因果local head到1438、150ridge及15360参Cisco训练/inner split、public backbone冻结、完成终态。"
+    },
+    {
+      "source": "read-only FREEZE identity comparison",
+      "supports": "11来源全匹配、权重逐值不变；未重算预测或评分。"
+    },
+    {
+      "source": "prior valid input/public-body/source evidence",
+      "supports": "直接复用旧217/Cell/Grid/decoder来源证据，不重训或重审已有效完整链。"
+    }
+  ],
+  "review_limits": "先静态审新方案/prepare/solve/selection/FREEZE/late，再在收到终态后仅读实际results和新1439metadata，核对现有11项身份与参数相等；未读其他review、未训练/执行solver/再评分、未读raw/Sunday、未改脚本/导出CSV/提交官网。仅写batch25/review_overfitting.json。"
+}

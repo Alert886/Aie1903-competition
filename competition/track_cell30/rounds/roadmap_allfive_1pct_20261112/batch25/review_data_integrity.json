@@ -1,0 +1,528 @@
+{
+  "role": "data_integrity",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "review_finalized": true,
+  "blockers": [
+    {
+      "scope": "performance",
+      "detail": "1439 source MAPE/MAPE_ge_300000/MAPE_ge_1000000 gains=-0.2999049446/-0.5451869551/-0.2982725307%, below each-window +0.01% requirement; pooled all-five positive cannot replace the per-window gate."
+    },
+    {
+      "scope": "performance",
+      "detail": "1439 R65 and R81 also violate actual five-risk nonregression. Full gate false; no accepted upgrade or official submission."
+    }
+  ],
+  "findings": [
+    {
+      "id": "D01",
+      "severity": "info",
+      "title": "39方向身份与raw paired cap顺序准确",
+      "detail": "两个FIT bank均为289×30×39 float64，独立按旧19+entity_direct5+child_forecast5+cisco_frozen5+cisco_raw_paired5重建，逐位等于保存fit_inputs；旧19及truth/source/R65/R81逐位不变。Cisco decoded raw actions先转float64，再做fitted-control，最后将差分cap±15%S；不是分别cap source-head再相减。1150二者最大差572155.4201129847，1439为581481.1919836368，顺序有实际影响。861内层fallback使末5方向全零，1150末5的43350个条目均非零。组件reclip计数全部匹配。39方向/9场景不代表39独立模型或9独立日期，实际仍两FIT窗。"
+    },
+    {
+      "id": "D02",
+      "severity": "info",
+      "title": "exact五风险/全关fallback约束及FIT资格可复算",
+      "detail": "source/legacy实际流量MAE/RMSE及truth>=300000/1000000百分比风险均按正确单位计算。对三个固定probe独立重建conditioned norm/absolute表达式，最大误差6.66e-16，无求解器调用。全/末5关闭fallback只在1150产生不同情景，source full最小.48924991174935%、off最小.36783024375538%、所有legacy最小.42370116949579%；均达到登记floor .14653219496359%及fallback .1%/legacy不退步。实际pointwise minparent budget最大.9999999999976525，box/physical违约0，FIT部署clip全0。L1=7.6364865仅报告、计划无L1总帽。status=optimal、保存auxgain与实际min比例差2.30e-15。候选FIT晋级资格真实，但不是完整性能晋级。"
+    },
+    {
+      "id": "D03",
+      "severity": "info",
+      "title": "冻结身份、1439新local heads与217prefix重建通过",
+      "detail": "FREEZE weights与selection逐位一致，全部冻结输入/basis/脚本/配方SHA在late前后检查仍相同，无组合权重重拟合。新增1439 entity_direct以1103个去重past时间重建加权median/MSE尺度beta，与保存metadata/head逐位一致；150个child ridge保存参数用当前past center/std/scale/eps重算，maxg∞8.072302819849952e-6<1e-5、梯度元数据误差0，无Newton补正，head逐位一致；maxlabel1438。1439 canonical217 packet与许可原封存source全部数组一致，target30等于weekday前1149行；前860×217及列序与24完全相同，timestamp/future5min metadata精确。未读raw217/Sunday。"
+    },
+    {
+      "id": "D04",
+      "severity": "info",
+      "title": "1439新Cisco缓存、验证与输出可CPU重建",
+      "detail": "late worker只含已登记的两个替换：新编码1439 target cache/新算native control；body/损失/15360参数/32+32 sampler和24配方不变。新cache为6944×1280 H、960target+5984aux，cut/cell/label/target/倒数重复权重精确；训练unique893时刻且最大1310，target-only val1311..1438，严格早于1439。重复权重累计误差2.98e-8，全部physical scales精确，50/50 latent normalization与CPU float64最大差7.13e-7。CPU val loss .586886467845 vs control .590667819841，记录误差3.36e-10，故serve_head=true准确。三stage只按保存预测mean递推，control整289mean/15Q与旧aligned逐位相同；CPU learned前向最大1流量单位、RMS .03292135，记录为有限精度重建而非bitwise重放，无GPU/optimizer重跑。"
+    },
+    {
+      "id": "D05",
+      "severity": "info",
+      "title": "late39 float64组装/实际裁剪与拒绝准确",
+      "detail": "新增late_basis独立重建为289×30×39 float64并逐位一致；旧20的19方向复用，新local10、raw control5、raw paired5顺序正确。所有9份保存candidate逐位等于对应basis乘唯一冻结weights后按各parent±15%裁delta的输出。1439 source/R81裁0点，R65裁1点，故部署后不同parent不保证完全相同delta；评分确实使用实际已裁输出。独立新1439与拼接三窗pooled评分最大指标误差2.33e-10、gain误差3.34e-14pp。source1439 MAE+.03592412%、RMSE+.31014588%，但三个MAPE退步；source pooled五项约+.456735/.412828/.229669/.144121/.467421%，均不足以绕过每窗和legacy门槛。performance_gate_pass/accepted_upgrade/official_submission均false准确，关闭39bank。"
+    }
+  ],
+  "next_directions": [
+    "保留本轮FIT合格而完整性能失败的区别，关闭39bank；不据已见1439调整weights、group、gate、clip或选SCS。",
+    "保留pooled五项收益和1439三MAPE/legacy退步的完整结果，局部收益不计接受或官网1%目标完成。",
+    "现有证据充分，无需重训、重跑旧bank/求解器或追加相同问题数值审计；重复开发窗不能称新盲验证。"
+  ],
+  "evidence": {
+    "scope": "只新增39方向拼接/配对差分及fallback exact-risk数值、冻结状态、新1439local参数和217packet、GPU已存cache/head的CPU重建、新late_basis/实际score与拒绝；旧有效来源/损失/评分证据复用。未训练、未调用GPU或solver、未读Sunday/原始全周/Grid/217 CSV、未读其他审查员结果。",
+    "files": [
+      "batch25/PREDECLARED.json",
+      "batch25/prepare.py",
+      "batch25/solve.py",
+      "batch25/fit_inputs.npz",
+      "batch25/basis.json",
+      "batch25/input_receipt.json",
+      "batch25/selection.json",
+      "batch25/FREEZE.json",
+      "batch25/late.py",
+      "batch25/inputs/1439.npz/json",
+      "batch25/postfreeze/local_heads.npz",
+      "batch25/postfreeze/local_metadata.json",
+      "batch25/postfreeze/spatial/trained/own_plus_children/1439.json",
+      "batch25/postfreeze/REMOTE_RECIPE.json",
+      "batch25/run_remote.py",
+      "batch25/frozen_core.py",
+      "batch25/trained/1439_training_cache.npz",
+      "batch25/trained/1439_head.npz",
+      "batch25/trained/1439_rollout_trace.npz",
+      "batch25/trained/1439.npz/json",
+      "batch25/TERMINAL.json",
+      "batch25/postfreeze/late_basis.npz",
+      "batch25/postfreeze/predictions.npz",
+      "batch25/postfreeze/results.json",
+      "冻结12/13/22/24 FIT heads与旧20 late19基础组件、原1439 aligned control、许可canonical2171149 packet及weekday_train（旧有效映射证据复用）"
+    ],
+    "fit_new_composition_and_risks": {
+      "freeze_sha_all_match": true,
+      "bank_replay": {
+        "861": {
+          "bank_exact": true,
+          "shape": [
+            289,
+            30,
+            39
+          ],
+          "dtype": "float64",
+          "fallback_last5_only": true,
+          "paired_nonzero_entries": 0,
+          "raw_pair_vs_clipped_difference_max_abs": 0,
+          "actual_scores": {
+            "full_source": {
+              "gain_pct": [
+                0.7441478786570532,
+                0.4892499117493454,
+                0.4892499150651153,
+                0.48924991358489933,
+                1.260085176697845
+              ],
+              "clips": 0
+            },
+            "full_R65": {
+              "gain_pct": [
+                0.817964823860029,
+                0.5287651489501499,
+                0.608194683221952,
+                0.6448642225670209,
+                1.3127410804215423
+              ],
+              "clips": 0
+            },
+            "full_R81": {
+              "gain_pct": [
+                0.7643296911516217,
+                0.49534175115302226,
+                0.5400987549159519,
+                0.5159876797521723,
+                1.282166112264116
+              ],
+              "clips": 0
+            }
+          }
+        },
+        "1150": {
+          "bank_exact": true,
+          "shape": [
+            289,
+            30,
+            39
+          ],
+          "dtype": "float64",
+          "fallback_last5_only": true,
+          "paired_nonzero_entries": 43350,
+          "raw_pair_vs_clipped_difference_max_abs": 572155.4201129847,
+          "actual_scores": {
+            "full_source": {
+              "gain_pct": [
+                0.6178926512751537,
+                0.48924991174956745,
+                0.48924991382243155,
+                0.4892499128521077,
+                0.48924991257797146
+              ],
+              "clips": 0
+            },
+            "full_R65": {
+              "gain_pct": [
+                0.697417073137585,
+                0.5125746150188126,
+                0.6006243126275179,
+                0.5500552578976636,
+                0.6396102261230996
+              ],
+              "clips": 0
+            },
+            "full_R81": {
+              "gain_pct": [
+                0.690454473385016,
+                0.5172077356345395,
+                0.5450138070306365,
+                0.548303372241632,
+                0.6188322796561896
+              ],
+              "clips": 0
+            },
+            "off_source": {
+              "gain_pct": [
+                0.6219093806797638,
+                0.507535827635841,
+                0.554474808654859,
+                0.36783024375538487,
+                0.5011882963015579
+              ],
+              "clips": 0
+            },
+            "off_R65": {
+              "gain_pct": [
+                0.6989252761713249,
+                0.5271549485411864,
+                0.6721484972183722,
+                0.4335702406321418,
+                0.6385047354062645
+              ],
+              "clips": 0
+            },
+            "off_R81": {
+              "gain_pct": [
+                0.6894165396727492,
+                0.5312594349277111,
+                0.6084632323319128,
+                0.42370116949579373,
+                0.6198264915418972
+              ],
+              "clips": 0
+            }
+          }
+        }
+      },
+      "max_abs_metric_error": 2.3283064365386963e-10,
+      "max_abs_gain_pp_error": 4.440892098500626e-14,
+      "conditioned_exact_risk_preflight_error": 6.661338147750939e-16,
+      "actual_min_fullFIT_gain_pct": 0.4892499117493454,
+      "actual_min_fallbackFIT_gain_pct": 0.36783024375538487,
+      "actual_min_legacy_gain_pct": 0.42370116949579373,
+      "physical_budget_max": 0.9999999999976525,
+      "aux_gain": 0.004892499117491157,
+      "aux_vs_actual_full_gain_error": 2.2967738821932926e-15,
+      "status": "optimal",
+      "L1_report_only": 7.6364865161761015,
+      "candidate_output_eligible": true
+    },
+    "late_local_and_prefix": {
+      "freeze_all_sha_unchanged": true,
+      "new_local_heads": {
+        "entity_shape": [
+          289,
+          30,
+          5
+        ],
+        "spatial_shape": [
+          289,
+          30,
+          5
+        ],
+        "entity_coefficients_independent_exact": true,
+        "local_heads_exact": true,
+        "training_unique_time_rows": 1103,
+        "max_label": 1438,
+        "ridge_parameters": 150,
+        "max_gradient": 8.072302819849952e-06,
+        "gradient_metadata_error": 0,
+        "polished_records": []
+      },
+      "prefix217": {
+        "shape": [
+          1149,
+          217
+        ],
+        "source_all_arrays_exact": true,
+        "target30_weekday_exact": true,
+        "first860_all217_and_column_order_exact24": true,
+        "all_timestamps_exact": true
+      },
+      "late_worker_exact_two_registered_substitutions": true
+    },
+    "late_Cisco_cache_and_CPU_replay": {
+      "packet_output_worker_core_SHA_match": true,
+      "cache_shape": [
+        6944,
+        1280
+      ],
+      "case_order_target_aux_exact": true,
+      "labels_targets_weights_exact": true,
+      "unique_training_time_rows": 893,
+      "train_max_original_label": 1310,
+      "validation_original_labels": [
+        1311,
+        1438
+      ],
+      "duplicate_weight_mass_error": 2.9802322387695312e-08,
+      "all_scales_exact": true,
+      "balanced_normalization_max_errors": {
+        "mean": 6.08885708963669e-07,
+        "std": 7.120023965967448e-07
+      },
+      "parameters": 15360,
+      "first32plus32_loss_error": 3.0420724272950395e-09,
+      "CPU_validation_control_loss": 0.5906678198413005,
+      "CPU_validation_head_loss": 0.5868864678449118,
+      "recorded_head_loss": 0.5868864681799243,
+      "serve_head": true,
+      "rollout_replay": {
+        "control": {
+          "CPU_max_abs_error": 0,
+          "CPU_RMS_error": 0,
+          "max_error_relative_1e6": 0
+        },
+        "fitted": {
+          "CPU_max_abs_error": 1,
+          "CPU_RMS_error": 0.0329213508511538,
+          "max_error_relative_1e6": 9.999999974752427e-07
+        }
+      },
+      "full_control_289mean15Q_bitwise": true,
+      "terminal": {
+        "status": "complete",
+        "origins": [
+          1439
+        ],
+        "new_backbone_training": false,
+        "new_small_head_training": true,
+        "official_submission": false
+      }
+    },
+    "late_actual_outputs_and_scores": {
+      "frozen_inputs_weights_scripts_still_unchanged": true,
+      "late_basis_exact": true,
+      "shape": [
+        289,
+        30,
+        39
+      ],
+      "dtype": "float64",
+      "component_clip_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2682,
+        4295,
+        3602,
+        3511,
+        4726,
+        2209,
+        1964,
+        2406,
+        2178,
+        2281
+      ],
+      "raw_pair_vs_difference_of_clipped_heads_max_abs": 581481.1919836368,
+      "pair_nonzero_entries": 43350,
+      "all_saved_predictions_exact_assembly": true,
+      "max_abs_metric_error": 2.3283064365386963e-10,
+      "max_abs_gain_pp_error": 3.3306690738754696e-14,
+      "scores": {
+        "source": {
+          "1439": {
+            "old": {
+              "MAE": 433957.2018991228,
+              "RMSE": 954749.465834123,
+              "MAPE": 32.141447684370576,
+              "MAPE_ge_300000": 29.705358843191874,
+              "MAPE_ge_1000000": 26.960157052725176
+            },
+            "new": {
+              "MAE": 433801.3065843958,
+              "RMSE": 951788.3496576382,
+              "MAPE": 32.23784147523199,
+              "MAPE_ge_300000": 29.86730858456765,
+              "MAPE_ge_1000000": 27.04057179545474
+            },
+            "gain_pct": {
+              "MAE": 0.0359241220205031,
+              "RMSE": 0.3101458845957805,
+              "MAPE": -0.29990494456877403,
+              "MAPE_ge_300000": -0.5451869550900712,
+              "MAPE_ge_1000000": -0.29827253072858273
+            }
+          },
+          "pooled": {
+            "old": {
+              "MAE": 416325.9363726667,
+              "RMSE": 844079.5779905266,
+              "MAPE": 32.57122110583265,
+              "MAPE_ge_300000": 29.772464923345666,
+              "MAPE_ge_1000000": 26.257934391361516
+            },
+            "new": {
+              "MAE": 414424.43015028356,
+              "RMSE": 840594.9843943065,
+              "MAPE": 32.49641503315758,
+              "MAPE_ge_300000": 29.729556657045542,
+              "MAPE_ge_1000000": 26.135199397993365
+            },
+            "gain_pct": {
+              "MAE": 0.45673498964546866,
+              "RMSE": 0.4128276156752486,
+              "MAPE": 0.2296692298762837,
+              "MAPE_ge_300000": 0.14412063767846872,
+              "MAPE_ge_1000000": 0.4674205957667765
+            }
+          },
+          "late_deployed_clip_count": 0,
+          "late_max_physical_fraction": 0.14608188631093447
+        },
+        "R65": {
+          "1439": {
+            "old": {
+              "MAE": 434956.1578157956,
+              "RMSE": 952303.4500455599,
+              "MAPE": 33.46278246557798,
+              "MAPE_ge_300000": 30.093978179695462,
+              "MAPE_ge_1000000": 27.065992548910913
+            },
+            "new": {
+              "MAE": 434978.017704363,
+              "RMSE": 949477.5776684715,
+              "MAPE": 33.62328072751691,
+              "MAPE_ge_300000": 30.253480240804297,
+              "MAPE_ge_1000000": 27.15922115565502
+            },
+            "gain_pct": {
+              "MAE": -0.005025768269861786,
+              "RMSE": 0.296740747600277,
+              "MAPE": -0.47963214686055355,
+              "MAPE_ge_300000": -0.5300132144591352,
+              "MAPE_ge_1000000": -0.3444492441045055
+            }
+          },
+          "pooled": {
+            "old": {
+              "MAE": 417746.0236089826,
+              "RMSE": 842329.7546296269,
+              "MAPE": 33.91471631921543,
+              "MAPE_ge_300000": 30.207479110037955,
+              "MAPE_ge_1000000": 26.35743736152153
+            },
+            "new": {
+              "MAE": 415687.2821856484,
+              "RMSE": 838748.6685597076,
+              "MAPE": 33.83064717252256,
+              "MAPE_ge_300000": 30.140359903710625,
+              "MAPE_ge_1000000": 26.220992086572046
+            },
+            "gain_pct": {
+              "MAE": 0.4928213093564393,
+              "RMSE": 0.42514063527221424,
+              "MAPE": 0.2478839743242589,
+              "MAPE_ge_300000": 0.2221940006408074,
+              "MAPE_ge_1000000": 0.5176727656713509
+            }
+          },
+          "late_deployed_clip_count": 1,
+          "late_max_physical_fraction": 0.1499999999999999
+        },
+        "R81": {
+          "1439": {
+            "old": {
+              "MAE": 434976.5907999756,
+              "RMSE": 956249.4555254019,
+              "MAPE": 32.36298633207439,
+              "MAPE_ge_300000": 29.77543792733511,
+              "MAPE_ge_1000000": 27.0420139821253
+            },
+            "new": {
+              "MAE": 434770.03258161637,
+              "RMSE": 953208.4497841009,
+              "MAPE": 32.47264685790722,
+              "MAPE_ge_300000": 29.93512325574296,
+              "MAPE_ge_1000000": 27.116387540354232
+            },
+            "gain_pct": {
+              "MAE": 0.047487203387053256,
+              "RMSE": 0.3180138533652954,
+              "MAPE": -0.33884550921108314,
+              "MAPE_ge_300000": -0.5362988406671043,
+              "MAPE_ge_1000000": -0.27502965673373847
+            }
+          },
+          "pooled": {
+            "old": {
+              "MAE": 416967.4682377482,
+              "RMSE": 844862.7914710876,
+              "MAPE": 32.70524860694795,
+              "MAPE_ge_300000": 29.819506063825752,
+              "MAPE_ge_1000000": 26.315429679537054
+            },
+            "new": {
+              "MAE": 414920.7065531841,
+              "RMSE": 841264.2284169161,
+              "MAPE": 32.62288990136108,
+              "MAPE_ge_300000": 29.76724395898705,
+              "MAPE_ge_1000000": 26.17742692882883
+            },
+            "gain_pct": {
+              "MAE": 0.4908684347041392,
+              "RMSE": 0.4259346121641361,
+              "MAPE": 0.2518210657153519,
+              "MAPE_ge_300000": 0.17526147055166863,
+              "MAPE_ge_1000000": 0.5244176226221198
+            }
+          },
+          "late_deployed_clip_count": 0,
+          "late_max_physical_fraction": 0.14788061152285514
+        }
+      },
+      "rejection": {
+        "performance_gate_pass": false,
+        "accepted_upgrade": false,
+        "official_submission": false
+      },
+      "new_models_for_late": {
+        "child_ridge_heads": 150,
+        "Cisco_small_head": 1,
+        "Cisco_backbone_updated": false
+      }
+    },
+    "precision_limit": "CPU NumPy uses saved frozen H/base/scale, not GPU re-encoding or optimizer replay.1439 learned max1 raw-flow discrepancy/RMS .03292; actual saved GPU forecast assembly and scores exact within ordinary scoring roundoff.",
+    "terminal": {
+      "FIT_candidate_output_eligible": true,
+      "late_evaluated": true,
+      "performance_gate_pass": false,
+      "accepted_upgrade": false,
+      "official_submission": false
+    },
+    "runtime": "py -3.13 -X utf8; NumPy CPU; sys.dont_write_bytecode=True"
+  }
+}

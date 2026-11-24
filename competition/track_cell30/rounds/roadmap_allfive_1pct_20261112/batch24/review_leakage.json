@@ -1,0 +1,140 @@
+{
+  "role": "independent_development_leakage_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    "性能未达原门槛：本批 pooled minFIT=0.033227972324267885%，小于0.1%。",
+    "相对两个冻结控制中较优者的增量=-0.02591132520395334个百分点，小于0.01个百分点；不能晋级或据此构建1439。"
+  ],
+  "findings": [
+    {
+      "id": "L24-01",
+      "status": "pass",
+      "finding": "新路径仅选择读取封存 canonical217 NPZ 的 history、timestamps、future_timestamps、columns 四项；包中没有当前 forecast target。原包/元数据/preflight/preparer/plan 的实际哈希与记录一致。两个217列前缀分别为571、860行，均为工作日5分钟时间序列；前30列的历史值、历史时间及未来时间与batch23逐项相同。该阶段未新增原217 CSV或Sunday观测读取。"
+    },
+    {
+      "id": "L24-02",
+      "status": "pass",
+      "finding": "复制的batch23目标训练缓存、验证缓存、零头预测和rollout trace均与原文件哈希相同；新训练缓存的前960项与原目标缓存逐字段相同。frozen_core.py逐字节等于batch23/run_remote.py，公共冻结backbone checkpoint和七项运行时源码身份沿用。新head按固定seed重新零输出初始化，没有载入已选batch23训练head。"
+    },
+    {
+      "id": "L24-03",
+      "status": "pass",
+      "finding": "新增187实体仅用与目标相同的32个训练cut，cut从128到n-256；context为history[:cut,cell]，target为随后的128点。逐项核对5984个aux样本的cell/cut/目标行/目标数值/逆目标时间重复次数权重，均与封存前缀一致。全部训练标签严格早于目标验证最后128点，aux在目标验证同时间段的标签没有进入训练。"
+    },
+    {
+      "id": "L24-04",
+      "status": "pass",
+      "finding": "H归一化是960个目标训练H与5984个aux训练H各占50%的均值和围绕共同均值的方差；独立重算与保存head参数一致（float32容差内）。每次更新32目标+32辅助，固定100次更新、15360参数。val_h/val_base/val_scale/val_target/val_label_rows完全复用目标30列验证缓存；归一化和优化器均不读取验证H或标签。"
+    },
+    {
+      "id": "L24-05",
+      "status": "pass",
+      "finding": "固定100步训练后，仅以已观测目标30列的最后128标签比较训练head和冻结零头；无挑选epoch或验证后refit。861验证退化，实际回退且输出与冻结控制相同；1150验证改善，实际serve新head。当前forecast rollout仅处理目标30列，后续块仅追加自身预测均值，不注入真实未来目标。"
+    },
+    {
+      "id": "L24-06",
+      "status": "inheritance_retained",
+      "finding": "217实体及重叠目标不是新增日期或独立周；实际两个包前288行的217列值指纹各不相同，但不能据此声称统计独立。封存canonical217的来源/映射选择、公共预训练Cisco以及旧Substantial/native21风险父预测的历史训练、调参和Sunday继承按既有审查保留；本批不构成全链新净化或新盲测。batch23旧失败保留。"
+    },
+    {
+      "id": "L24-07",
+      "status": "rejected_as_required",
+      "finding": "只有861/1150进入一次新signed FIT。两个旧控制的选择结果直接冻结复制，未重新选权；eligible显式要求success、minFIT>=0.1%和相对较优控制>=0.01个百分点。本批两项性能门槛均失败，selection_frozen=true、eligible_before1439=false、accepted_upgrade=false；未建/评1439，无CSV或官网提交。"
+    }
+  ],
+  "next_directions": [
+    "保持本固定pooled-training recipe拒绝；按PREDECLARED stop不继续扫描采样比、步数、rank或实体子集，不进入1439。",
+    "保留可复用的封存前缀和冻结backbone缓存证据；辅助实体增加与内层验证改善不替代外层FIT及最终各项1%门槛。"
+  ],
+  "evidence": {
+    "scope": "只审batch24新增封存217数据依赖、辅助训练时序、H归一化、内层选择和实际拒绝；复用已有效batch23公共backbone/decoder/父预测边界。未运行训练、求解、提交、原raw CSV入口，未读取Sunday数值或其他审查员输出。",
+    "static_sources": [
+      "PREDECLARED.json:4-10：唯一变更、封存来源、训练/验证隔离、控制与停止规则。",
+      "prepare.py:13-40：仅两个FIT origin；封存来源身份检查、选择四个NPZ键、目标30精确匹配、目标缓存复制。",
+      "run_remote.py:12-31：aux context[:cut]、128点标签、逆重复次数、验证目标复用、全部train<label validation断言。",
+      "run_remote.py:33-65：训练H的50/50归一化、32+32采样、固定100步及训练完成后的目标验证serve规则。",
+      "run_remote.py:70-104：仅目标30 rollout、冻结零头复用、预测包身份检查及冻结core调用。",
+      "evaluate.py:17-34：weekday事后FIT只861/1150，两个冻结控制与双性能门槛，late/accept/official均false。"
+    ],
+    "artifact_checks": {
+      "sealed_source": "track_cell30/rounds/crossseries_forecast_risk_20261111/inputs/{571,860}.npz及配套元数据；只读取封存四项和来源元数据，不读取原始CSV。",
+      "source_and_cache_hashes_match": true,
+      "target30_packet_and_cache_arrays_exact23": true,
+      "aux_cells_cuts_targets_weights_exact": true,
+      "current_packet_keys": [
+        "history",
+        "timestamps",
+        "future_timestamps",
+        "columns"
+      ],
+      "frozen_core_sha256": "ef3ab4e241f1ee066629af0d50abdada636a7c8ca5fdac3ae39b266e3b323e48",
+      "worker_sha256": "616cd135076f05c05334f42427003a32bc88b65e97ee6015a04c3b6663cd6023",
+      "checkpoint_sha256": "7c10af07f9ee49c9afb22a22967300c82697c5390342e9ec88faf6c396583734",
+      "runtime_seven_sources_match23": true,
+      "frozen_controls_exact23_selection": true,
+      "batch23_remains_rejected": true
+    },
+    "prefix_checks": {
+      "861": {
+        "history_rows": 571,
+        "history_first": "2024-12-02 00:00",
+        "history_last": "2024-12-03 23:30",
+        "history_columns": 217,
+        "target_train_cases": 960,
+        "aux_train_cases": 5984,
+        "training_max_original": 732,
+        "validation_first_original": 733,
+        "validation_last_original": 860,
+        "serve_head": false,
+        "H_mean_max_abs_error": 3.0749988777500903e-07,
+        "H_std_max_abs_error": 4.441669898547218e-08
+      },
+      "1150": {
+        "history_rows": 860,
+        "history_first": "2024-12-02 00:00",
+        "history_last": "2024-12-04 23:35",
+        "history_columns": 217,
+        "target_train_cases": 960,
+        "aux_train_cases": 5984,
+        "training_max_original": 1021,
+        "validation_first_original": 1022,
+        "validation_last_original": 1149,
+        "serve_head": true,
+        "H_mean_max_abs_error": 2.040172493167347e-07,
+        "H_std_max_abs_error": 1.0303487751883722e-07
+      },
+      "normalization_check_tolerance": {
+        "absolute": 2e-05,
+        "relative": 1e-05
+      },
+      "timestamp_units": "NPZ timestamps为int64纳秒；按datetime64[ns]解释后核对工作日与严格5分钟间隔。",
+      "all_training_labels_before_target_validation": true,
+      "all_validation_labels_before_current_origin": true,
+      "first288_unique_valuecolumns_each_origin": 217
+    },
+    "terminal": {
+      "status": "complete",
+      "origins": [
+        861,
+        1150
+      ],
+      "new_backbone_training": false,
+      "new_small_head_training": true,
+      "parameters_per_head": 15360,
+      "updates_per_head": 100
+    },
+    "qualification": {
+      "new_minFIT_pct": 0.033227972324267885,
+      "frozen_zero_control_minFIT_pct": 0.059139297528221224,
+      "frozen_target_only_head_minFIT_pct": 0.018271836407524056,
+      "increment_over_best_control_pp": -0.02591132520395334,
+      "eligible_before1439": false,
+      "accepted_upgrade": false,
+      "late1439_built_or_scored": false,
+      "official_submission": false,
+      "numeric_1439_artifacts_found": false,
+      "csv_artifacts_found": false
+    }
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "role": "data_integrity",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    {
+      "id": "Q01",
+      "scope": "fit_performance",
+      "detail": "native_mass最小FIT增益约0.00316106948%，prefix_calibrated约0.00124946786%，均未达0.1%；校准增量约-0.00191160161pp，也未达+0.01pp。"
+    },
+    {
+      "id": "Q02",
+      "scope": "late_and_official_target",
+      "detail": "chosen_before1439=null，无1439重建/评分、CSV或官网提交，不能证明同一CSV官网五项各降1%。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "D01",
+      "severity": "verified",
+      "detail": "计数只使用已审查visible规则产生的唯一历史标签：861为525个时刻/15750个Cell点、最大标签860；1150为814/24420、最大1149，均无重复或当前标签。四教师分别对相同过去点做21-bin分配，每教师计数总和等于实际点数；没有把四次模型分配误称四倍独立观测。",
+      "sources": [
+        "PREDECLARED.json:calibration",
+        "run.py:mass",
+        "../batch07/visible_training.py:visible_rows",
+        "selection.json:calibration"
+      ]
+    },
+    {
+      "id": "D02",
+      "severity": "verified",
+      "detail": "bin边界是相邻排序分位支持值的物理中点。独立对每点用searchsorted(edges,y,side=left)重算，与全部保存counts逐位相同；边界相等时落较低bin，符合源代码y>edge计数。索引为0..20，没有丢尾或额外bin。计数用过去真值，当前风险动作的mask则用预测support，二者没有混用。",
+      "sources": [
+        "run.py:quantiles/mass",
+        "selection.json:calibration.counts"
+      ]
+    },
+    {
+      "id": "D03",
+      "severity": "verified",
+      "detail": "每教师posterior mass=(counts+8670*native_mass)/(observed_points+8670)，固定伪计数为289x30=8670，不随结果调节。独立重算masses与metadata逐位相同，各向量为正、和在浮点误差内为1；四教师仍各占1/4，joint质量和为1。两arm使用相同四组原生21支持值，只替换质量，未调整分位值或教师权重。",
+      "sources": [
+        "PREDECLARED.json:calibration/actions",
+        "run.py:mass/heads",
+        "selection.json:calibration.masses/pseudo_count"
+      ]
+    },
+    {
+      "id": "D04",
+      "severity": "verified",
+      "detail": "本批原生LoRA quantiles已是物理流量，不是batch11 PFN的百万缩放残差。五动作分别为全混合proper离散weighted median、weighted mean及三个逆流量/预测support掩码median；排序时质量与值配对移动，空masked质量fallback为原parent。独立重建两窗两arm全部head逐位相同，输出delta逐点不超过15% parent。",
+      "sources": [
+        "run.py:weighted_median/heads",
+        "fit_heads.npz",
+        "../batch04/review_data_integrity.json:21Q physical units"
+      ]
+    },
+    {
+      "id": "D05",
+      "severity": "verified_with_limits",
+      "detail": "将861当前及以后raw标签改成正值哨兵，mass逐位不变，支持prefix校准未使用当前/未来标签数值。它是固定离散分位网格上的边际质量校准；21-bin计数/伪计数公式及同支持比较正确，但不能由此认定条件CDF、新日期概率或泛化校准已被证明。旧窗暴露和legacy Sunday继承限制仍有效。",
+      "sources": [
+        "PREDECLARED.json:material_difference/calibration/postfreeze",
+        "run.py:mass",
+        "selection.json:calibration.no_current_window_truth"
+      ]
+    },
+    {
+      "id": "D06",
+      "severity": "verified",
+      "detail": "仅两个预声明arm使用同一原signed五head FIT方案，各固定一次，无质量温度/分组/收缩强度选择。独立使用保存weights/head复算五指标，最大差3.33e-14个百分点；原生与校准最小收益及负增量均真实。solver成功未被当成性能晋级，chosen为空，selection_frozen=true，early return使1439及CSV未执行。",
+      "sources": [
+        "PREDECLARED.json:FIT/stop",
+        "run.py:main",
+        "selection.json:arms/calibrated_increment_pp/chosen_before1439",
+        "fit_heads.npz"
+      ]
+    }
+  ],
+  "next_directions": [
+    "按预声明关闭本次边际mass校准recipe，不扫伪计数、温度或条件分组以追分。",
+    "保留原生/校准两arm失败和负增量，不以概率质量合法或solver成功替代风险改善门槛。",
+    "本批不进入1439，不改动batch12原拒绝及待终态SCS复核。"
+  ],
+  "evidence": {
+    "protocol_pass_scope": "新增bin计数、mass归一、同支持五风险动作与拒绝记录通过；不表示概率校准得到统计证明或性能晋级。",
+    "reused_evidence": "复用weekday/visible去重、四LoRA native21物理单位、Substantial parent、五风险及signed优化器证据，仅复算新counts/mass/actions和保存权重得分。",
+    "review_boundary": {
+      "raw_full_week_csv_read": false,
+      "sunday_labels_read": false,
+      "new_model_training_run": false,
+      "empirical_counts_recomputed_for_audit": true,
+      "optimizer_rerun": false,
+      "candidate_weight_search_run": false,
+      "1439_built_or_scored": false,
+      "official_submission": false,
+      "other_reviewer_outputs_read": false,
+      "batch12_files_modified": false,
+      "writes": [
+        "review_data_integrity.json"
+      ]
+    },
+    "targeted_checks": "独立二分查表重算每点21-bin及全部计数，用固定伪计数公式复算mass，以累计质量argmax重建五动作，核对保存head并独立评分；不重跑FIT求解器。",
+    "historical_rows": {
+      "861": {
+        "unique_times": 525,
+        "max_label": 860,
+        "duplicate_times": 0,
+        "count_per_teacher": 15750
+      },
+      "1150": {
+        "unique_times": 814,
+        "max_label": 1149,
+        "duplicate_times": 0,
+        "count_per_teacher": 24420
+      }
+    },
+    "all_teacher_counts_metadata_exact": true,
+    "posterior_mass_metadata_max_abs_difference": 0.0,
+    "pseudo_count": 8670,
+    "minimum_posterior_mass": {
+      "861": 0.013435708435708437,
+      "1150": 0.013511634935025689
+    },
+    "posterior_teacher_mass_sums": {
+      "861": [
+        1.0,
+        1.0,
+        1.0000000000000002,
+        0.9999999999999999
+      ],
+      "1150": [
+        1.0,
+        1.0000000000000002,
+        1.0,
+        1.0
+      ]
+    },
+    "joint_calibrated_mass_sum": {
+      "861": 1.0,
+      "1150": 1.0
+    },
+    "head_reconstruction_max_abs_difference": {
+      "861": {
+        "native_mass": 0.0,
+        "prefix_calibrated": 0.0
+      },
+      "1150": {
+        "native_mass": 0.0,
+        "prefix_calibrated": 0.0
+      }
+    },
+    "maximum_abs_head_over_parent": 0.15,
+    "current_future_positive_label_mutation_861_mass_unchanged": true,
+    "minimum_fit_gain_pct_independent": {
+      "native_mass": 0.0031610694769645953,
+      "prefix_calibrated": 0.0012494678647390067
+    },
+    "calibrated_increment_pp_independent": -0.0019116016122255886,
+    "fit_gain_pct_max_difference": 3.3306690738754696e-14,
+    "head_keys": [
+      "861_native_mass",
+      "861_prefix_calibrated",
+      "1150_native_mass",
+      "1150_prefix_calibrated"
+    ],
+    "chosen_before1439": null,
+    "selection_frozen": true,
+    "late1439_built_or_scored": false,
+    "late_results_file_exists": false,
+    "prediction_file_exists": false,
+    "accepted_upgrade": false,
+    "official_submission": false
+  }
+}

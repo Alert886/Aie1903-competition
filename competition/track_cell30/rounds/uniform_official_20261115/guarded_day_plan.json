@@ -1,0 +1,18 @@
+{
+  "architecture_ablation": [
+    "mlp",
+    "linear"
+  ],
+  "optimizer": "mgda",
+  "validation": "last 288 resolved rows before each outer forecast, never included in training",
+  "grid_forecast_features": false,
+  "checkpoints": [
+    0,
+    20,
+    60,
+    120
+  ],
+  "selection": "maximize minimum of five validation gains; require each >0.0001%; otherwise exact frozen parent",
+  "reason": "full-prefix training improved all losses by 2-6% but future windows regressed; isolate excessive capacity/checkpoint selection",
+  "unchanged": "same features, update rule, bounds, seed, final 0.5 shrinkage as paired conflict experiment"
+}

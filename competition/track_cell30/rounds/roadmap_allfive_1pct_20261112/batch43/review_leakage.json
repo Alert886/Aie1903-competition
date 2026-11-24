@@ -1,0 +1,213 @@
+{
+  "role": "independent_development_leakage_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    "learned_five_actions minFIT=0.058813748669228616%，未达到预登记0.1%门槛。",
+    "相对冻结batch34 target30增量=0.007454357621872187个百分点，未达到+0.01个百分点；控制不可替补。"
+  ],
+  "findings": [
+    {
+      "id": "F43-01",
+      "status": "pass",
+      "finding": "输入NPZ与已审34 repair01逐字节一致，分别为571/860×217的weekday历史；模型Prepared实际仅前30目标+2已知时钟，与34所有Prepared字段逐位相同。current query truth不在包内，预测仅用prefix与未来已知clock。"
+    },
+    {
+      "id": "F43-02",
+      "status": "pass",
+      "finding": "已核新hook所依赖的pinned native model源码：forecast_embeds来自历史与known future covariates编码，future_target数值只用于native loss；形状校验不使标签进入embedding。新Linear读取output_patch_embedding的pre-input H，不读取target。H不detach用于正常反向传播，并非将标签作为预测特征。"
+    },
+    {
+      "id": "F43-03",
+      "status": "pass_with_evidence_limit",
+      "finding": "LABEL_ISOLATION保存的past-only cut144 fixture最大标签722<861；同一固定模型只把future_target乘1.7，native Q与五动作逐位不变且loss改变。审查核对该测试源码及既有通过记录，未重跑GPU前向，也不谎称本地独立重放未保存的扰动配对数组。该测试为接口数值证据，不是新性能窗。"
+    },
+    {
+      "id": "F43-04",
+      "status": "pass",
+      "finding": "两个最终模型各300次draw与34逐条相同，cut>=144且cut+289<=history长度，context止于cut-1，实际最大监督标签859/1148。时钟target为NaN，目标未来covariates为NaN。target_normalizers沿用34外层可见prefix规则，末标签860/1149；不声称每个mini-cut只用其更早历史重新估计normalizers。"
+    },
+    {
+      "id": "F43-05",
+      "status": "pass",
+      "finding": "true-y有限/阈值mask只出现在训练risk_terms和native loss；推理baseline actions的排序、inverse/threshold mask、scale、linear correction和非负裁剪均由预测Q、H及训练后参数决定。每个action使用对应risk component，未以当前future truth选择路由。"
+    },
+    {
+      "id": "F43-06",
+      "status": "pass",
+      "finding": "实际标准PEFT保存modules_to_save=[risk_decision_head]且base path为GENERAL；手工loader先在同GENERAL构造零Linear再载入adapter，避免丢头或错基座。两最终adapter各196个F32 tensor均finite，仅LoRA及head；LoRA1,206,912参数、head61,520参数，基础权重冻结，未误称仅LoRA训练。保存head与实际使用head逐位一致，复合smoke四字段三份memory/reload数组通过原容差、两次reload逐位一致。"
+    },
+    {
+      "id": "F43-07",
+      "status": "pass",
+      "finding": "本地纯NumPy重构保存H到linear logits、五native初始化动作、scale、raw/非负动作及15% SourceS cap后fit_heads。两origin每个43,350个实际目标动作均发生变化，确认评分使用训练后五动作而非以native-Q诊断替补；CPU/GPU线性投影最大差约1.12e-7/8.94e-8，在原固定容差内。"
+    },
+    {
+      "id": "F43-08",
+      "status": "pass_with_inheritance",
+      "finding": "新增模型结构和损失仍只使用同861/1150两个已曝光开发窗，重叠训练标签不算新日期。无新增公开raw数据或任务Sunday读取；foundation及旧SourceS Sunday/历史选型继承继续保留，不称全链净化、严格未曝光OOF或纯架构因果实验。已披露本地漏传LABEL_ISOLATION导致首次evaluate FileNotFound；源码先读取该文件、后构造bank与FIT，故该类失败发生在FIT前。补取既有服务器文件不改变算法或验收门槛。"
+    },
+    {
+      "id": "F43-09",
+      "status": "pass_rejection",
+      "finding": "minFIT及相对控制增量同时低于预登记门槛，selection保存chosen=null/eligible=false且native诊断不作候选。无1439输入/评分、CSV或官网提交，实际拒绝与源码判断一致；部分正向FIT信号不构成晋级。"
+    }
+  ],
+  "next_directions": [
+    "关闭此固定五动作Linear+LoRA recipe，保留失败，不以native-Q或旧控制替补。",
+    "后续新方向另行预登记，继续注明旧父Sunday/开发集曝光与本批结构及损失共同改变的限制。"
+  ],
+  "evidence": {
+    "scope": "仅新增动作头的label隔离/缓存重构/PEFT和时序边界；复用canonical217、34 core/normalizers/native模型来源、23 decoder与06 signed FIT既有有效证据。不读其他review、任务Sunday或任务raw CSV；不训练、优化、GPU重放、下载或提交。",
+    "files": [
+      "PREDECLARED.json",
+      "run_remote.py",
+      "evaluate.py",
+      "lora_core34.py",
+      "CORE_REUSE.json",
+      "LABEL_ISOLATION.json",
+      "inputs/861.npz",
+      "inputs/1150.npz",
+      "models/*/prepared.npz",
+      "models/*/fit.json",
+      "models/*/trainable_parameters.json",
+      "models/*/step_300/adapter_config.json",
+      "models/*/step_300/adapter_model.safetensors",
+      "models/*/head_weights.npz",
+      "trained/*.json",
+      "trained/861.npz",
+      "trained/1150.npz",
+      "smoke/HEAD_GRADIENT.json",
+      "smoke/replay_fields.npz",
+      "smoke/SMOKE.json",
+      "TERMINAL.json",
+      "selection.json",
+      "fit_heads.npz"
+    ],
+    "plan_sha256": "632bba6a1c65c1564ecbc699bb5e6ced01e22d746dedfed8b87d49c66356116a",
+    "worker_sha256": "cf9d13a0a956669424fc3044666895e720d5f52fac1b7918073ca4d41f04beb3",
+    "target_core_sha256": "8c0ef03c8ce695f5c32824dd99cb3b41e2287a99911b0ebed858ca63f72cad24",
+    "core_byte_identical_to34_repair01": true,
+    "pinned_model_source_sha256": "2aaab2f90cc9bb486d69483cb1f0d11b593643ce54c97f4902958a7776905782",
+    "runtime_source_hashes_match_saved34_sources": true,
+    "native_forward_label_boundary": "encode._validate_input检查future_target形状；encode实际embedding只用context/group/knowncov。forward先生成forecast_embeds/Q，再_compute_loss使用future_target。",
+    "label_isolation": {
+      "passed": true,
+      "native_and_point_predictions_bitwise_equal": true,
+      "labels_changed_loss_not_predictions": true,
+      "fixture_cut_weekday": 144,
+      "fixture_max_original_label": 722,
+      "fixture_is_allowed_past_only": true,
+      "externalFIT_labels_scored": false
+    },
+    "label_isolation_not_rerun_by_reviewer": true,
+    "head_gradient": {
+      "finite_nonzero": true,
+      "head_gradient_norms": [
+        0.5118008852005005,
+        0.05821133404970169
+      ],
+      "forecast_hidden_requires_grad": true
+    },
+    "CPU_checks": {
+      "861": {
+        "history_shape": [
+          571,
+          217
+        ],
+        "prepared_shape": [
+          32,
+          571
+        ],
+        "same34_prepared_and_300_draws": true,
+        "max_training_label": 859,
+        "normalizer_max_label": 860,
+        "adapter_tensor_count": 196,
+        "trained_head_nonzero_weights": 61440,
+        "changed_target_actions": 43350,
+        "linear_projection_max_abs_error": 1.1175870895385742e-07
+      },
+      "1150": {
+        "history_shape": [
+          860,
+          217
+        ],
+        "prepared_shape": [
+          32,
+          860
+        ],
+        "same34_prepared_and_300_draws": true,
+        "max_training_label": 1148,
+        "normalizer_max_label": 1149,
+        "adapter_tensor_count": 196,
+        "trained_head_nonzero_weights": 61440,
+        "changed_target_actions": 43350,
+        "linear_projection_max_abs_error": 8.940696716308594e-08
+      },
+      "input_hashes_match34": true,
+      "all_future_training_covariates_NaN": true,
+      "all_draws_prefix_bounded": true,
+      "adapter_hash_and_saved_head_exact": true,
+      "PEFT_general_parent_and_modules_to_save_verified": true,
+      "query_single_group_count": 32,
+      "query_H_shape": [
+        32,
+        19,
+        768
+      ],
+      "head_weight_shape": [
+        80,
+        768
+      ],
+      "native_quantiles_shape": [
+        32,
+        21,
+        304
+      ],
+      "point_actions_shape": [
+        32,
+        304,
+        5
+      ],
+      "only_first30_targets_first289_leads_scored": true,
+      "predicted_support_baseline_scale_verified": true,
+      "raw_and_clipped_actions_exact": true,
+      "SourceS_cap_fit_heads_exact": true,
+      "smoke_memory_reload_original_tolerance_pass": true,
+      "smoke_two_reloads_bitwise": true
+    },
+    "smoke": {
+      "status": "passed",
+      "point_memory_vs_reload_max_abs": 0.25,
+      "native_memory_vs_reload_max_abs": 0.0,
+      "two_reloads_bitwise": true,
+      "externalFIT_labels_scored": false,
+      "final_fresh_restart": true
+    },
+    "completed_budget": {
+      "origins": [
+        861,
+        1150
+      ],
+      "new_final_fits": 2,
+      "steps_each": 300,
+      "seed": 1903,
+      "unscored_two_step_smoke": 1,
+      "same_two_exposed_FIT_windows": true,
+      "additional_dates": 0
+    },
+    "performance": {
+      "min_fit_gain_pct": 0.058813748669228616,
+      "frozen34_control_minFIT_gain_pct": 0.05135939104735643,
+      "increment_pp": 0.007454357621872187,
+      "min_fit_threshold_pct": 0.1,
+      "increment_threshold_pp": 0.01,
+      "chosen_before1439": null,
+      "eligible_before1439": false,
+      "late1439_built_or_scored": false,
+      "accepted_upgrade": false,
+      "official_submission": false
+    },
+    "no_1439_or_csv_artifacts_in_batch": true
+  }
+}

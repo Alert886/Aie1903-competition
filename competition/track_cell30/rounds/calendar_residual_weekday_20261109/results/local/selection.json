@@ -1,0 +1,317 @@
+{
+  "method_sha256": {
+    "calendar_residual_weekday_20261109/blend.py": "2a66d29981a3dee5d6197f443c0c0ab9e5eff7a04e72723d47f07857e5dfe200",
+    "calendar_residual_weekday_20261109/calendar_heads.py": "c3596c4e992c42518ee9cbe10e340e11398ed02e6d95128e4fd70409e0283185",
+    "calendar_residual_weekday_20261109/local_routes.py": "e0b873c23b737eaf9c6f43d751746e4f07f2bf52abbd8a9a4a6030694453df19",
+    "cell_stable_weekday_20261109/run.py": "126e0686b31a269caa1b9e97fb91f2c442bb9d848a557d334f4cb7b666afc2fc",
+    "stress/selection.json": "3719b543855a0c2d3aa8f8e5d95e5a16a63a74acdb40bfb0d0ea605decf276d2",
+    "guarded_affine_weekday_20261109/study.py": "2e75fa11404679f8f79bd4e56fdbc4f362d9ce7060ab95947065a1ac0a800fcb"
+  },
+  "fit_original_origins": [
+    861,
+    1150
+  ],
+  "early_fit_weekday_rows": [
+    288,
+    571
+  ],
+  "chosen_before_1439": "local_balanced",
+  "arms": {
+    "local_balanced": {
+      "eligible": true,
+      "rules": {
+        "low": {
+          "9": {
+            "expert": "low_empirical",
+            "weight": 0.28
+          },
+          "15": {
+            "expert": "cal_mae",
+            "weight": 0.28
+          },
+          "25": {
+            "expert": "recent_low",
+            "weight": 0.28
+          }
+        },
+        "main": {
+          "4": {
+            "expert": "calendar_recent",
+            "weight": -0.04
+          },
+          "5": {
+            "expert": "night_quantile",
+            "weight": 0.04
+          },
+          "8": {
+            "expert": "peak_scale",
+            "weight": 0.2
+          },
+          "9": {
+            "expert": "calendar_mean",
+            "weight": 0.1
+          },
+          "10": {
+            "expert": "cal_mae",
+            "weight": 0.1
+          },
+          "11": {
+            "expert": "recent_low",
+            "weight": -0.2
+          },
+          "13": {
+            "expert": "night_scale",
+            "weight": 0.04
+          },
+          "14": {
+            "expert": "high_ensemble",
+            "weight": -0.04
+          },
+          "17": {
+            "expert": "cal_mae",
+            "weight": 0.1
+          },
+          "18": {
+            "expert": "legacy_median",
+            "weight": 0.2
+          },
+          "20": {
+            "expert": "legacy_median",
+            "weight": -0.1
+          },
+          "22": {
+            "expert": "night_mean",
+            "weight": 0.1
+          },
+          "25": {
+            "expert": "cal_rmse",
+            "weight": 0.2
+          },
+          "27": {
+            "expert": "peak_scale",
+            "weight": 0.2
+          }
+        }
+      },
+      "objective": -0.001367020744415548,
+      "status": {
+        "low": 3,
+        "main": 14
+      },
+      "fitting": {
+        "early_weekday_288": {
+          "old": {
+            "MAE": 453781.52868154267,
+            "RMSE": 782513.250433624,
+            "MAPE": 44.23667903129211,
+            "MAPE_ge_300000": 35.71403594735089,
+            "MAPE_ge_1000000": 27.64979626394109
+          },
+          "new": {
+            "MAE": 452560.94755255955,
+            "RMSE": 781623.4736188367,
+            "MAPE": 44.08273610842479,
+            "MAPE_ge_300000": 35.6043805626333,
+            "MAPE_ge_1000000": 27.571742614570017
+          },
+          "error_change_pct": {
+            "MAE": -0.26897990593172105,
+            "RMSE": -0.11370757163463585,
+            "MAPE": -0.34799837202613704,
+            "MAPE_ge_300000": -0.30703722446613346,
+            "MAPE_ge_1000000": -0.2822937595126751
+          },
+          "passes": true
+        },
+        "861": {
+          "old": {
+            "MAE": 407107.9032710252,
+            "RMSE": 778275.1565945006,
+            "MAPE": 35.274070289600154,
+            "MAPE_ge_300000": 30.272317253912423,
+            "MAPE_ge_1000000": 25.949655410774113
+          },
+          "new": {
+            "MAE": 406319.9379656589,
+            "RMSE": 777281.1049210466,
+            "MAPE": 35.217982140293635,
+            "MAPE_ge_300000": 30.242485261196144,
+            "MAPE_ge_1000000": 25.893515537634297
+          },
+          "error_change_pct": {
+            "MAE": -0.19355195490806665,
+            "RMSE": -0.1277249652685386,
+            "MAPE": -0.15900674020897787,
+            "MAPE_ge_300000": -0.09854545479970334,
+            "MAPE_ge_1000000": -0.21634149760811905
+          },
+          "passes": true
+        },
+        "1150": {
+          "old": {
+            "MAE": 410659.0309443669,
+            "RMSE": 791417.2977172814,
+            "MAPE": 34.16108208131988,
+            "MAPE_ge_300000": 29.461103708879342,
+            "MAPE_ge_1000000": 25.149030799185137
+          },
+          "new": {
+            "MAE": 409927.0767906825,
+            "RMSE": 790474.410262536,
+            "MAPE": 34.132719572563545,
+            "MAPE_ge_300000": 29.429538431977512,
+            "MAPE_ge_1000000": 25.11027654044724
+          },
+          "error_change_pct": {
+            "MAE": -0.17823890345260995,
+            "RMSE": -0.11913910113728887,
+            "MAPE": -0.08302579142200894,
+            "MAPE_ge_300000": -0.10714220761632864,
+            "MAPE_ge_1000000": -0.15409841853289974
+          },
+          "passes": true
+        }
+      }
+    },
+    "local_guarded": {
+      "eligible": true,
+      "rules": {
+        "low": {
+          "9": {
+            "expert": "low_empirical",
+            "weight": 0.28
+          },
+          "15": {
+            "expert": "cal_mae",
+            "weight": 0.28
+          },
+          "25": {
+            "expert": "recent_low",
+            "weight": 0.28
+          }
+        },
+        "main": {
+          "4": {
+            "expert": "calendar_recent",
+            "weight": -0.04
+          },
+          "8": {
+            "expert": "peak_scale",
+            "weight": 0.2
+          },
+          "9": {
+            "expert": "legacy_median",
+            "weight": -0.1
+          },
+          "10": {
+            "expert": "cal_mae",
+            "weight": 0.1
+          },
+          "14": {
+            "expert": "high_ensemble",
+            "weight": -0.04
+          },
+          "17": {
+            "expert": "cal_mae",
+            "weight": 0.1
+          },
+          "18": {
+            "expert": "legacy_median",
+            "weight": 0.2
+          },
+          "22": {
+            "expert": "night_mean",
+            "weight": 0.04
+          },
+          "25": {
+            "expert": "cal_rmse",
+            "weight": 0.2
+          },
+          "27": {
+            "expert": "peak_scale",
+            "weight": 0.2
+          }
+        }
+      },
+      "objective": -0.0011194173343306857,
+      "status": {
+        "low": 3,
+        "main": 10
+      },
+      "fitting": {
+        "early_weekday_288": {
+          "old": {
+            "MAE": 453781.52868154267,
+            "RMSE": 782513.250433624,
+            "MAPE": 44.23667903129211,
+            "MAPE_ge_300000": 35.71403594735089,
+            "MAPE_ge_1000000": 27.64979626394109
+          },
+          "new": {
+            "MAE": 452796.7915916635,
+            "RMSE": 781834.7606401136,
+            "MAPE": 44.09696385063588,
+            "MAPE_ge_300000": 35.620873398702685,
+            "MAPE_ge_1000000": 27.594033549813208
+          },
+          "error_change_pct": {
+            "MAE": -0.21700686952602632,
+            "RMSE": -0.08670649259094887,
+            "MAPE": -0.3158356000399598,
+            "MAPE_ge_300000": -0.26085696051137974,
+            "MAPE_ge_1000000": -0.20167495483720543
+          },
+          "passes": true
+        },
+        "861": {
+          "old": {
+            "MAE": 407107.9032710252,
+            "RMSE": 778275.1565945006,
+            "MAPE": 35.274070289600154,
+            "MAPE_ge_300000": 30.272317253912423,
+            "MAPE_ge_1000000": 25.949655410774113
+          },
+          "new": {
+            "MAE": 406530.88128457003,
+            "RMSE": 777700.5859356278,
+            "MAPE": 35.2233199300597,
+            "MAPE_ge_300000": 30.248696325116672,
+            "MAPE_ge_1000000": 25.905155292204306
+          },
+          "error_change_pct": {
+            "MAE": -0.14173686676650643,
+            "RMSE": -0.0738261595535139,
+            "MAPE": -0.14387440724529243,
+            "MAPE_ge_300000": -0.07802814894422028,
+            "MAPE_ge_1000000": -0.1714863564289626
+          },
+          "passes": true
+        },
+        "1150": {
+          "old": {
+            "MAE": 410659.0309443669,
+            "RMSE": 791417.2977172814,
+            "MAPE": 34.16108208131988,
+            "MAPE_ge_300000": 29.461103708879342,
+            "MAPE_ge_1000000": 25.149030799185137
+          },
+          "new": {
+            "MAE": 410096.0496636566,
+            "RMSE": 790752.1204683396,
+            "MAPE": 34.13324797717809,
+            "MAPE_ge_300000": 29.43015685368487,
+            "MAPE_ge_1000000": 25.11265680512588
+          },
+          "error_change_pct": {
+            "MAE": -0.13709214659558544,
+            "RMSE": -0.08404886408982515,
+            "MAPE": -0.08147898850374702,
+            "MAPE_ge_300000": -0.10504309512729959,
+            "MAPE_ge_1000000": -0.14463378071983835
+          },
+          "passes": true
+        }
+      }
+    }
+  }
+}

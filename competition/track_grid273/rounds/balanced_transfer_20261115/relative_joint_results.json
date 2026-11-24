@@ -1,0 +1,245 @@
+{
+  "plan": {
+    "closest_old": "all5_1pct_and_rank1_20261114/train_joint.py; old4-risk fit used R70 scale=max(R70,2000), omitted ordinaryMAPE and permitted .25*(.6GPU1+10000) absolute changes. Result ordinaryMAPE deteriorated108-200%.",
+    "arms": {
+      "relative_four_loss": [
+        0.35,
+        0.35,
+        0.0,
+        0.15,
+        0.15
+      ],
+      "relative_five_loss": [
+        0.3,
+        0.3,
+        0.1,
+        0.15,
+        0.15
+      ]
+    },
+    "fixed_difference": "Residual scale=max(R70,1) and final correction balanced+.25*clip(head-balanced,+/- .10*balanced). Exact same scale/cap in both arms; only ordinary-MAPE inclusion differs. No official-dependent V12 clipping or test-only override.",
+    "model": "Existing causal train_joint features and fixed7leaf depth3 180round LightGBM recipe,seed1903, weekday resolved targets only. Final head always uses the same R70 anchor as training.",
+    "loss": "Smoothed absolute risks normalized by past reference scores, include ordinaryMAPE only on y>0; MSE tangent normalized by past RMSE^2. Zero targets remain in MAE/MSE.",
+    "selection": "Two fixed arms, no blend sweep. Compare pooled and each date to balanced and GPU1; any metric deterioration rejects replacement."
+  },
+  "fits": {
+    "861": {
+      "training_max_target": 860,
+      "training_min_target": 625,
+      "training_timestamps": 236,
+      "points": 64428
+    },
+    "1150": {
+      "training_max_target": 1149,
+      "training_min_target": 625,
+      "training_timestamps": 525,
+      "points": 143325
+    },
+    "1439": {
+      "training_max_target": 1438,
+      "training_min_target": 625,
+      "training_timestamps": 814,
+      "points": 222222
+    },
+    "1728": {
+      "training_max_target": 1727,
+      "training_min_target": 625,
+      "training_timestamps": 1103,
+      "points": 301119
+    }
+  },
+  "candidates": {
+    "relative_four_loss": {
+      "861": {
+        "metrics": [
+          109853.2810808715,
+          446063.71850671794,
+          348.32354825056393,
+          47.68260951354775,
+          39.9767220010708
+        ],
+        "gain_balanced_pct": [
+          -0.05391287847165138,
+          0.17815574057541417,
+          -1.9298844182821018,
+          0.6617803189231553,
+          -0.614341366691229
+        ],
+        "gain_gpu1_pct": [
+          0.06748746937585981,
+          0.2626021931262601,
+          -1.9298844219841182,
+          1.3690190278572434,
+          -0.31114447931166467
+        ]
+      },
+      "1150": {
+        "metrics": [
+          123573.84448945076,
+          571931.2228029476,
+          469.59453183555763,
+          49.67706525687181,
+          41.437456831444884
+        ],
+        "gain_balanced_pct": [
+          0.1323781106363997,
+          0.04893756877222266,
+          -2.115799995740164,
+          0.7033921330039106,
+          -0.12778273995734946
+        ],
+        "gain_gpu1_pct": [
+          0.13237810878378165,
+          0.04893756866694021,
+          -1.272359842463433,
+          0.7599988078741293,
+          -0.11540482935625818
+        ]
+      },
+      "1439": {
+        "metrics": [
+          123486.30764238625,
+          561410.8642823442,
+          855.6922111287415,
+          48.813860314554006,
+          39.18965268206851
+        ],
+        "gain_balanced_pct": [
+          -0.0521476236549967,
+          0.11613607920308855,
+          -2.2264011598419398,
+          0.6520453800776038,
+          -0.1522136262876117
+        ],
+        "gain_gpu1_pct": [
+          0.28831240906294076,
+          0.29667325235065434,
+          -1.4914626759504612,
+          2.2772503134819266,
+          0.9071149031082748
+        ]
+      },
+      "pooled": {
+        "metrics": [
+          118971.14440423618,
+          529547.0778942964,
+          557.6775651891708,
+          48.71906582692405,
+          40.20042006208674
+        ],
+        "gain_balanced_pct": [
+          0.011275074364192061,
+          0.10471423417511838,
+          -2.1334136969521023,
+          0.6724402422871867,
+          -0.2964437706147516
+        ],
+        "gain_gpu1_pct": [
+          0.16644209681816458,
+          0.19248723293532333,
+          -1.5209101143061732,
+          1.475562465034086,
+          0.15531879574323115
+        ],
+        "all_five_better_balanced": false,
+        "all_five_better_gpu1": false
+      }
+    },
+    "relative_five_loss": {
+      "861": {
+        "metrics": [
+          109742.06500458991,
+          445839.4461111469,
+          335.23279394277,
+          47.94919094232631,
+          39.949765994912674
+        ],
+        "gain_balanced_pct": [
+          0.04738226262452905,
+          0.2283442746649489,
+          1.9008616804046086,
+          0.10640541798834224,
+          -0.5464978650303598
+        ],
+        "gain_gpu1_pct": [
+          0.1686597040807536,
+          0.31274826913766374,
+          1.9008616768417363,
+          0.8175981199492144,
+          -0.24350542105571193
+        ]
+      },
+      "1150": {
+        "metrics": [
+          123629.96499109858,
+          572267.9656210766,
+          449.3372281783089,
+          49.98763091178816,
+          41.4834114538345
+        ],
+        "gain_balanced_pct": [
+          0.08702368258601823,
+          -0.009911819224339702,
+          2.289257193982319,
+          0.082620436976244,
+          -0.23882561754613452
+        ],
+        "gain_gpu1_pct": [
+          0.0870236807325675,
+          -0.009911819329677662,
+          3.0963131431354207,
+          0.139580999278488,
+          -0.22643397969797086
+        ]
+      },
+      "1439": {
+        "metrics": [
+          123616.95423472513,
+          562048.4720822199,
+          842.1712005754595,
+          49.14113674532178,
+          39.2326639947209
+        ],
+        "gain_balanced_pct": [
+          -0.15800123927260934,
+          0.0026955764101277424,
+          -0.6110957603887801,
+          -0.014040927839187312,
+          -0.26213238999943655
+        ],
+        "gain_gpu1_pct": [
+          0.18281899486319864,
+          0.18343778996052773,
+          0.11222977334670592,
+          1.6220603220302388,
+          0.798358770536578
+        ]
+      },
+      "pooled": {
+        "metrics": [
+          118996.32807680454,
+          529830.7657968841,
+          542.0561631766217,
+          49.020548445367766,
+          40.22109994158179
+        ],
+        "gain_balanced_pct": [
+          -0.0098904218715834,
+          0.051198531265383984,
+          0.7274995150270747,
+          0.05778287373742197,
+          -0.34803821584081795
+        ],
+        "gain_gpu1_pct": [
+          0.14530944615605002,
+          0.1390185516011333,
+          1.322845935011463,
+          0.8658749658062126,
+          0.10395674598512317
+        ],
+        "all_five_better_balanced": false,
+        "all_five_better_gpu1": true
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "trial": 4,
+  "reviewers": {
+    "overfitting": {
+      "agent": "/root/review_model_strategy",
+      "protocol_passed": true,
+      "performance_accepted": false,
+      "finding": "1439 is excluded from this fit but has been inspected repeatedly. Tiny primary gains fall below the registered floor and fail transfer stress. Do not continue posthoc tuning of these eight directions or claim a five-percent gain."
+    },
+    "data_distortion": {
+      "agent": "/root/review_official_validation",
+      "protocol_passed": false,
+      "performance_accepted": false,
+      "finding": "All primary and legacy predictions, metrics, identities and gradients independently reproduce; actual maximum perturbation0.98495%. Bank index2 is q30, not the q25 claimed by the frozen code variable and plan. Preserve original bytes and record the semantic error. Numeric checks pass but method description does not."
+    },
+    "development_leakage": {
+      "agent": "/root/review_data_protocol",
+      "protocol_passed": true,
+      "performance_accepted": false,
+      "finding": "Bank prefix chronology and weekday-only source verified; origin/time/truth mapping and new forecast-only shifts/gates match. Only861/1150 enter fit. Sunday protection holds for the new module, with the fixed legacy exception."
+    }
+  },
+  "erratum": "Variable q25 and direction low_q25_down actually use q30; no numeric result is reinterpreted as q25.",
+  "decision": "reject_and_keep_fixed_base",
+  "accepted_improvement_count": 0,
+  "official_submission": false
+}

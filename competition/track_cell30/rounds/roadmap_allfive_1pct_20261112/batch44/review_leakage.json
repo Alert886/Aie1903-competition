@@ -1,0 +1,171 @@
+{
+  "role": "independent_development_leakage_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    "spatial_grid_history minFIT=0.0021279330937873375%，未达到预登记0.1%门槛。",
+    "相对冻结batch33 joint30控制的增量=-0.0011177930999584085个百分点，未达到+0.01个百分点；控制不可替补。"
+  ],
+  "findings": [
+    {
+      "id": "F44-01",
+      "status": "pass",
+      "finding": "新增Grid测量仅从预登记round66_grid273_sunday_protocol_20261104/weekday_train.csv读取前860行；未访问mixed Sunday原文件。已核源hash、860×273形状、索引唯一/weekday/5分钟间隔，以及有限非负数值。源文件完整hash用于来源确认，没有解析860行之后的流量数值。"
+    },
+    {
+      "id": "F44-02",
+      "status": "pass_with_materialization_limit",
+      "finding": "prepare一次读取860行，因而861之后、但在1150之前的Grid数值可在准备进程中存在；这不等于861未来值从未进入RAM。实际每origin按n=o-290截取：861只571行、1150只860行；重复列检查也按该prefix进行。无跨origin数值统计/归一化用于861模型，完整860行的共同有限/非负检查仅为预登记数据完整性检查。"
+    },
+    {
+      "id": "F44-03",
+      "status": "pass",
+      "finding": "新packet前30列与batch33 Cell30历史精确相同，后273列精确等于Grid源相应prefix；timestamps转datetime64[ns]后逐行一致，future_timestamps直接复用33。861末观察860、1150末观察1149，未来首时点紧随各历史末点，没有Grid/Cell时间平移或未来值入包。"
+    },
+    {
+      "id": "F44-04",
+      "status": "pass",
+      "finding": "实际Prepared为305行，前303个Cell+Grid target的future_covariates全NaN；仅两行已知clock有限且从原时间戳精确重构。前30Cell、历史clock、未来clock均与33 joint30控制逐位一致。Grid未来是联合预测的未知目标，不是把未来Grid真值作为known future covariate。"
+    },
+    {
+      "id": "F44-05",
+      "status": "pass",
+      "finding": "frozen_core33与原33逐字节相同，仅HERE绑定到44及固定303输入；两个实际forward各单305-variate group，无训练、额外下载或依赖。861 repeat的输入hash与全303输出逐位相同，只作同一次输入的数值复现，不是新日期、候选或独立性能证据。"
+    },
+    {
+      "id": "F44-06",
+      "status": "pass",
+      "finding": "保存输出均为21×289×303的有限预测；仅前30Cell预测进入既有五action decoder、15% SourceS cap和06 signed FIT。纯NumPy独立重构预测support阈值路由及保存fit_heads通过，Grid未来观测或预测没有另被当作评分标签或教师真值。"
+    },
+    {
+      "id": "F44-07",
+      "status": "pass_with_inheritance",
+      "finding": "新增Grid273历史是新的空间测量输入，不是新增独立日期或当前future标签。273列在各prefix中互异、与旧217完整列序列无精确重复，不据此声称统计独立或Grid/Cell守恒。SourceS历史Sunday/选型曝光及foundation来源继承继续保留，不能称全链净化或新盲测。"
+    },
+    {
+      "id": "F44-08",
+      "status": "pass_rejection",
+      "finding": "仍只在两个已曝光FIT窗861/1150估计旧signed系数；minFIT与相对控制增量均失败。chosen=null、eligible=false，无1439建包/评分、CSV或官网提交，控制不替补，实际关闭符合预登记。"
+    }
+  ],
+  "next_directions": [
+    "关闭本批固定rawGrid联合预测recipe，保留失败，不从当前FIT追加实体子集、变换、group或旧bank混合搜索。",
+    "对结果继续区分空间输入增加与独立日期增加，并保留旧SourceS Sunday/开发集选型继承。"
+  ],
+  "evidence": {
+    "scope": "仅新增Grid源/前缀切分、时间对齐、联合Prepared未来目标隔离与实际拒绝；复用33 frozen模型、23 decoder和06 signed FIT有效证据。不读其他review、任务Sunday或mixed原CSV，不训练、重solver/GPU或提交。",
+    "files": [
+      "PREDECLARED.json",
+      "prepare.py",
+      "run_remote.py",
+      "frozen_core33.py",
+      "CORE_REUSE.json",
+      "evaluate.py",
+      "input_receipt.json",
+      "inputs/861.npz",
+      "inputs/1150.npz",
+      "trained/*_303_prepared.npz",
+      "trained/*_303.npz",
+      "trained/*_303.json",
+      "trained/environment.json",
+      "repeat/inputs/861.npz",
+      "repeat/trained/861_303.npz",
+      "TERMINAL.json",
+      "selection.json",
+      "fit_heads.npz"
+    ],
+    "new_source": {
+      "path": "数据竞赛/round66_grid273_sunday_protocol_20261104/weekday_train.csv",
+      "sha256": "3741d4054b84a8f69bb9353ab89464fa80eaa0cba35564c0f1ca3a4bf2e40306",
+      "rows_numerically_parsed": 860,
+      "columns": 273,
+      "parsed_dates_weekday_unique_and_5min": true,
+      "values_finite_nonnegative": true,
+      "mixed_Sunday_file_read": false,
+      "full_file_hash_only_beyond_parsed_prefix": true
+    },
+    "plan_sha256": "c1607c9ba64910a044ba4164de1045eaaae2812f54c6a62bd3ea49a533ee0b1a",
+    "core_sha256": "a8fabbe99b5a72c6a5eb98c3d307eeed6e7c18d545079f97982e8ad72b6299f0",
+    "worker_sha256": "c7a9ddec8247276388408f0e29617d536e5cc32f23e4886ed177a8573456d596",
+    "core_byte_identical_to33": true,
+    "CPU_actual_packet_checks": {
+      "861": {
+        "input_shape": [
+          571,
+          303
+        ],
+        "max_observation_original": 860,
+        "Grid_rows_used": 571,
+        "history_first": "2024-12-02 00:00:00",
+        "history_last": "2024-12-03 23:30:00",
+        "future_start": "2024-12-03 23:35:00",
+        "Prepared_shape": [
+          305,
+          571
+        ],
+        "future_unknown_target_NaNs": 87567
+      },
+      "1150": {
+        "input_shape": [
+          860,
+          303
+        ],
+        "max_observation_original": 1149,
+        "Grid_rows_used": 860,
+        "history_first": "2024-12-02 00:00:00",
+        "history_last": "2024-12-04 23:35:00",
+        "future_start": "2024-12-04 23:40:00",
+        "Prepared_shape": [
+          305,
+          860
+        ],
+        "future_unknown_target_NaNs": 87567
+      },
+      "source_and_input_hashes_verified": true,
+      "cell30_history_exact33": true,
+      "grid_history_exact_source_prefix": true,
+      "timestamps_exact_ns": true,
+      "future_timestamps_exact33": true,
+      "Grid273_distinct_and_no_exact_old217_column_both_prefixes": true,
+      "cell30_and_clock_Prepared_exact33": true,
+      "known_future_only_two_clock_rows": true,
+      "single_actual_group_count_each": 305,
+      "raw_output_shape_each": [
+        21,
+        289,
+        303
+      ],
+      "raw_outputs_finite": true,
+      "saved_fit_heads_independently_reconstructed_atol": 1e-08
+    },
+    "repeat": {
+      "origin": 861,
+      "same_input_hash": true,
+      "full_raw_303_output_bitwise_equal_CPU_verified": true,
+      "unscored_numerical_repeat_only": true
+    },
+    "budget": {
+      "new_training": false,
+      "new_FIT_input_inferences": 2,
+      "same_input_repeat": 1,
+      "exposed_origins": [
+        861,
+        1150
+      ],
+      "additional_dates": 0
+    },
+    "performance": {
+      "min_fit_gain_pct": 0.0021279330937873375,
+      "frozen33_joint30_control_minFIT_gain_pct": 0.003245726193745746,
+      "increment_pp": -0.0011177930999584085,
+      "min_fit_threshold_pct": 0.1,
+      "increment_threshold_pp": 0.01,
+      "chosen_before1439": null,
+      "eligible_before1439": false,
+      "late1439_built_or_scored": false,
+      "accepted_upgrade": false,
+      "official_submission": false
+    },
+    "no_1439_or_csv_artifacts_in_batch": true
+  }
+}

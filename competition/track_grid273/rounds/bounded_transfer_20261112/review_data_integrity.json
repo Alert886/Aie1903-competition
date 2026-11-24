@@ -1,0 +1,224 @@
+{
+  "role": "data_integrity",
+  "protocol_pass": true,
+  "csv_integrity_pass": true,
+  "research_export_deliverable": true,
+  "performance_qualified": false,
+  "review_finalized": true,
+  "blockers": [],
+  "findings": [
+    {
+      "id": "GRID-D01",
+      "conclusion": "最终CSV与选定trial02正式预测逐位一致。",
+      "evidence": "实际289×274（timestamp+273Grid），共78897个流量值全部有限非负。列顺序、289个timestamp与空test模板精确一致，2024-12-06 23:50至2024-12-07 23:50、每5分钟且唯一，无额外index列。round_trip读取逐位等trial02/frozen_predictions.npz['1728_candidate']与trial02/csv_values.json；根目录友好副本bytes/SHA相同。",
+      "csv_sha256": "fc8c0405838e0a2be056eb7aaa749ccad2ac1a69f324b8a6e99ebdcf726e824f"
+    },
+    {
+      "id": "GRID-D02",
+      "conclusion": "七方向/冻结系数和历史五指标可独立重建，使用Grid正确真值掩码。",
+      "evidence": "plan/extension plan及5个来源SHA均匹配。按实际GPU1为中心、R70决定ramp的7方向与保存7系数重算，861/1150/1439/1728四份candidate全部逐位等冻结NPZ，系数在登记bounds内。正式GPU1父预测与其原官网CSV桥一致。仅从weekday_train按timestamp取三块真实标签，MAE/RMSE、普通MAPE(y>0)、Masked MAPEs(y>=10000/y>=100000)的每窗与拼接pooled数值均吻合validation；没有混用Cell30的30万/100万阈值，零标签仅排除普通MAPE分母。"
+    },
+    {
+      "id": "GRID-D03",
+      "conclusion": "仅有部分收益，未达到五项性能要求，退步披露准确。",
+      "evidence": "trial02 pooled gain%为MAE+.0814749536845、RMSE+.0915484450118、MAPE+4.73882365265、M1e4−.00568647142904、M1e5+.340010176134。1439 M1e4 gain=−.2338792209833%，确实退步。861处约1e-10%负差为原报告非退步容差内的数值边界，不能写成实质五项改善。trial02承接已观察trial01，1439已复用，metadata明确不是新盲holdout；控制拟合窗口与pooled都不能充当新独立验证。"
+    },
+    {
+      "id": "GRID-D04",
+      "conclusion": "DELIVERY预估算术及对团队纪录的退步方向正确，未冒充新官方成绩。",
+      "evidence": "独立重算GPU1官方锚点×pooled(candidate/GPU1)及三历史窗口的敏感性范围，与DELIVERY一致。预估MAE127786.2994、RMSE552821.0406、MAPE488.14599、M1e4 49.41581、M1e5 41.37594。对所存团队纪录的预估改善%为−.318496、+.0915484、−469.42716、−3.850725、−1.929001；普通MAPE纪录确为85.7258，预估更差469.427%，不是优于纪录。范围是历史比例敏感性，非置信区间。无agent自动官网提交。",
+      "limitation": "官网锚点/分项纪录采用本轮已保存、已由主流程核对的DELIVERY/record_result记录；本审独立核算转换，未重新联网验证账户历史。尚无该Grid新CSV的实际官网成绩。"
+    }
+  ],
+  "next_directions": [
+    "可交付用户明确请求的未达五项门槛研究CSV，由用户自行决定是否提交；本审不改系数/CSV或执行提交。"
+  ],
+  "evidence": {
+    "csv_absolute_path": "Z:/Allen's document/大二/AIE1903/数据竞赛/track_grid273/rounds/bounded_transfer_20261112/grid273_GPU_GUARDED_BOUNDED_RESEARCH_20261112.csv",
+    "friendly_copy": "Z:/Allen's document/大二/AIE1903/数据竞赛/grid273_GPU_GUARDED_BOUNDED_RESEARCH_20261112.csv",
+    "independently_recomputed": {
+      "CSV": {
+        "shape": [
+          289,
+          274
+        ],
+        "numeric_values": 78897,
+        "sha256": "fc8c0405838e0a2be056eb7aaa749ccad2ac1a69f324b8a6e99ebdcf726e824f",
+        "friendly_copy_same_SHA": true,
+        "column_order_timestamps_exact_empty_template": true,
+        "timestamp_first_last": [
+          "2024-12-06 23:50:00",
+          "2024-12-07 23:50:00"
+        ],
+        "timestamps_unique_5min": true,
+        "all_finite_nonnegative": true,
+        "trial02_1728_bitwise": true,
+        "trial02_payload_bitwise": true,
+        "minimum_value": 0.9227763147497015,
+        "maximum_value": 16960847.328212615
+      },
+      "frozen_trial02": {
+        "seven_directions_and_weights_reconstruct_all4_origins_bitwise": true,
+        "plans_and_five_source_SHA_match": true,
+        "coefficient_bounds_pass": true,
+        "formal_relative_correction_max": 0.10462350416369126,
+        "no_refit_by_reviewer": true
+      },
+      "windows": {
+        "861": {
+          "gain_pct": {
+            "MAE": -1.368682944757893e-10,
+            "RMSE": 7.915890165577366e-11,
+            "MAPE": 5.695908411128725,
+            "MAPE_ge_10000": 1.4842571616213718e-10,
+            "MAPE_ge_100000": -2.30415686530705e-10
+          },
+          "label_count_by_relative_metric": [
+            72811,
+            40695,
+            13588
+          ],
+          "zero_labels_excluded_from_ordinaryMAPE": 6086,
+          "baseline": [
+            109927.46834740811,
+            447238.1757647741,
+            341.72858158901033,
+            48.34445429171508,
+            39.85272245529574
+          ],
+          "candidate": [
+            109927.46834755858,
+            447238.17576442007,
+            322.264034567051,
+            48.34445429164332,
+            39.85272245538757
+          ]
+        },
+        "1150": {
+          "gain_pct": {
+            "MAE": 0.059413066882318954,
+            "RMSE": 5.5289106626332796e-12,
+            "MAPE": 6.178718308976173,
+            "MAPE_ge_10000": 0.2222191553464481,
+            "MAPE_ge_100000": 0.2778328403565622
+          },
+          "label_count_by_relative_metric": [
+            72649,
+            39972,
+            13581
+          ],
+          "zero_labels_excluded_from_ordinaryMAPE": 6248,
+          "baseline": [
+            123737.64604513888,
+            572211.2490758841,
+            463.6946670997361,
+            50.05750167283695,
+            41.389691129026346
+          ],
+          "candidate": [
+            123664.12971473548,
+            572211.2490758525,
+            435.04427980589855,
+            49.94626431543204,
+            41.274696974547766
+          ]
+        },
+        "1439": {
+          "gain_pct": {
+            "MAE": 0.1758378732965138,
+            "RMSE": 0.2440304238852442,
+            "MAPE": 3.55769030680142,
+            "MAPE_ge_10000": -0.23387922098330183,
+            "MAPE_ge_100000": 0.7468967894645573
+          },
+          "label_count_by_relative_metric": [
+            72622,
+            40988,
+            13614
+          ],
+          "zero_labels_excluded_from_ordinaryMAPE": 6275,
+          "baseline": [
+            123843.36342694705,
+            563081.3761142432,
+            843.1174293554717,
+            49.951378231929155,
+            39.548402131746776
+          ],
+          "candidate": [
+            123625.59989047823,
+            561707.2862452928,
+            813.1219222963388,
+            50.068204126208414,
+            39.25301638594023
+          ]
+        }
+      },
+      "pooled": {
+        "baseline": {
+          "MAE": 119169.49260649801,
+          "RMSE": 530568.3542382,
+          "MAPE": 549.3228582774335,
+          "MAPE_ge_10000": 49.44871246753767,
+          "MAPE_ge_100000": 40.26295600047731
+        },
+        "candidate": {
+          "MAE": 119072.39931759077,
+          "RMSE": 530082.6271601705,
+          "MAPE": 523.2914167399646,
+          "MAPE_ge_10000": 49.45152435444416,
+          "MAPE_ge_100000": 40.12605785286344
+        },
+        "gain_pct": {
+          "MAE": 0.08147495368453495,
+          "RMSE": 0.09154844501175763,
+          "MAPE": 4.738823652650892,
+          "MAPE_ge_10000": -0.0056864714290449925,
+          "MAPE_ge_100000": 0.3400101761337315
+        }
+      },
+      "delivery_estimate": {
+        "official_GPU_anchor": {
+          "MAE": 127890.4981,
+          "RMSE": 553327.6034,
+          "MAPE": 512.4291,
+          "MAPE_ge_10000": 49.413,
+          "MAPE_ge_100000": 41.5171
+        },
+        "official_team_records_from_saved_receipt": {
+          "MAE": 127380.5978,
+          "RMSE": 553327.6034,
+          "MAPE": 85.7258,
+          "MAPE_ge_10000": 47.5835,
+          "MAPE_ge_100000": 40.5929
+        },
+        "recomputed_estimate": {
+          "MAE": 127786.2993759061,
+          "RMSE": 552821.0405832665,
+          "MAPE": 488.1459886061338,
+          "MAPE_ge_10000": 49.415809856127225,
+          "MAPE_ge_100000": 41.375937635164384
+        },
+        "estimated_improvement_vs_record_pct": {
+          "MAE": -0.3184955816764923,
+          "RMSE": 0.09154844501174653,
+          "MAPE": -469.4271603252857,
+          "MAPE_ge_10000": -3.850725264276944,
+          "MAPE_ge_100000": -1.929001463715041
+        },
+        "ordinaryMAPE_estimate_regression_vs_record_pct": 469.4271603252857,
+        "all_arithmetic_and_ranges_match": true,
+        "not_actual_new_official_scores": true
+      },
+      "status": {
+        "partial_research_export": true,
+        "allfive_qualified": false,
+        "audit1439_mask1e4_gain_pct": -0.23387922098330183,
+        "audit1439_previously_exposed": true,
+        "official_auto_submissions": 0,
+        "weekday_only_labels_used_in_review": true,
+        "no_Sunday_cache_members_accessed": true
+      }
+    },
+    "method": "一次独立只读CPU审核，源码只读不执行main/record_result；仅解压指定4个origin的已冻R70/GPU1/R8/fwd经验与head字段及trial02预测，标签只读物理weekday CSV。未解优化、训练、GPU、改参数/预测、读取Sunday或raw全周标签、外发或读取其他review。"
+  }
+}

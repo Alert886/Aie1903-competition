@@ -1,0 +1,160 @@
+{
+  "role": "independent_overfitting_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "verdict_scope": "本轮固定条件基及单次conic拟合的实际拒绝协议通过：返回optimal_inaccurate，实际最低FIT收益0.0248515%又低于0.1%，两个条件均独立阻止晋级；未构建/评分1439，未重试，0晋级。",
+  "blockers": [
+    {
+      "scope": "solver_acceptance",
+      "issue": "预声明要求严格optimal，实际status=optimal_inaccurate，故fit_success=false。",
+      "required_action": "不得以物理可行性接近机器精度替代状态要求，也不把该状态事后改为可接受。"
+    },
+    {
+      "scope": "performance_advancement",
+      "issue": "实际最低FIT收益0.02485154028042391%<0.1%，eligible_before1439=false。",
+      "required_action": "维持未late、accepted_upgrade=false及0晋级；不因其超过原0.01%开发门槛就绕过本轮更严格FIT资格门槛。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "OF801",
+      "severity": "low",
+      "kind": "new_conditional_basis_not_new_teachers",
+      "finding": "prepare复用batch07的NEW native21五个head，分别乘同一冻结Substantial点预测生成的低/中/高流量分区；五乘三得到15个条件方向。没有新增教师、输入值、Cell专属系数或阈值搜索。",
+      "attribution": "这与旧15D概率/基础模型银行不是同一组方向，不能仅因维数相同称作旧银行重扫；相对batch07也没有新的native21信息，新增的是预测流量与head的条件交互和15个共享系数。",
+      "implication": "可称预先声明的条件决策类研究，不能包装成新骨干、新教师训练、新日期或新可靠度校准。logistic流量分区本身不是经验证的概率可靠度。"
+    },
+    {
+      "id": "OF802",
+      "severity": "low",
+      "kind": "capacity_and_point_bound",
+      "finding": "低/高流量门控按冻结p计算，中区为差值，数学上非负且三者和为1；代码检查该性质。每列幅度不超过原head的15%父预测cap；总L1<=1因此保证最终每点绝对修正<=15%父预测。",
+      "proof": "|sum(beta_ik*g_k*d_i)| <= 0.15*p*sum(|beta_ik|*g_k) <= 0.15*p。",
+      "capacity_limit": "15个条件系数增加了分区自由度，点幅度相同不代表统计容量相同。另一方面，表示原常数global beta_i需在三个分区复制，L1成本为3*sum|beta_i|，因此相同L1预算下新类不是原5D可行域的简单包含扩张。",
+      "implication": "比较应表述为预先固定的新条件类，不应声称在完全相同参数预算下只验证了门控信息。"
+    },
+    {
+      "id": "OF803",
+      "severity": "low",
+      "kind": "conic_physical_consistency",
+      "finding": "solve使用正缩放gamma对绝对误差和RMSE范数建模，四种绝对风险与RMSE的原始物理定义一致；零与固定小系数向量预检的四个最大误差约1.1e-16至4.4e-16。返回权重也重新按物理风险评分、复核系数边界和L1。",
+      "result": {
+        "status": "optimal_inaccurate",
+        "fit_success": false,
+        "actual_max_violation": 8.32145170912707e-13,
+        "L1": 0.9999999990304818,
+        "iterations": 44,
+        "minimum_fit_gain_pct": 0.02485154028042391
+      },
+      "implication": "近乎精确的原风险/约束可行性与严格优化状态是两项不同要求。当前记录正确拒绝，没有吞掉不准确状态报成功；44次内部迭代不是44个候选试验。"
+    },
+    {
+      "id": "OF804",
+      "severity": "medium",
+      "kind": "selection_and_exposure",
+      "selection_accounting": {
+        "reused_teacher_banks": 1,
+        "newly_trained_FIT_models": 0,
+        "fixed_flow_regimes": 3,
+        "actual_shared_coefficients": 15,
+        "gain_epigraph_variables": 1,
+        "FIT_origins": [
+          861,
+          1150
+        ],
+        "optimizer_solves": 1,
+        "solver_iterations": 44,
+        "fixed_numerical_preflight_vectors": 2,
+        "numerical_preflight_risk_checks": 4,
+        "performance_driven_solver_retries": 0,
+        "new_1439_teacher_models": 0,
+        "new_independent_validation_windows": 0,
+        "note": "两个预定小向量用于数值一致性检查，没有从中选择教师或候选；大量绝对值辅助变量不是额外预测参数。"
+      },
+      "finding": "15个系数直接用同一861/1150真值拟合，两个FIT窗十个风险均向好仍是训练/选择表现。prepare只构建两个FIT的输入数组，selection明确未late、无官方提交。",
+      "implication": "这是继续利用已有开发结果触发的新类选择，不是独立确认。两窗约0.02485%共同FIT收益不能外推到1439或官网五项1%目标。"
+    },
+    {
+      "id": "OF805",
+      "severity": "medium",
+      "kind": "causal_attribution_limit",
+      "finding": "相对batch07零global组合，本轮同时改变条件方向、系数表示/可行域及SLSQP到CVXPY/Clarabel的求解实现；这些变化均已预声明，但没有同conic实现、同预算的global匹配对照。",
+      "implication": "当前可描述为该条件conic程序返回了一个小幅共同FIT改善的候选，不能将增量唯一归因于低/高流量冲突被解决、门控提升可靠度或新信息有效。旧global方向LP所报零上界也不能直接约束新的条件方向。",
+      "retention": "可保留固定门控与返回候选作研究记录，不能把候选接受为性能组件；不要求为了归因在本轮追加对照或重跑。"
+    },
+    {
+      "id": "OF806",
+      "severity": "low",
+      "kind": "failed_class_not_capacity_certificate",
+      "finding": "optimal_inaccurate没有提供本review可接受的严格最优性证书；0.0248515%是返回候选重新计算的共同FIT收益，不是整个15D条件类的最优收益上界。",
+      "implication": "按事前预算停止这一固定类是合理结论，但不能宣称已经证明该类最大收益低于0.1%。同样，不应借此区别继续扫阈值、seed、L1或重试solver；PREDECLARED已规定失败后停止这些搜索。"
+    }
+  ],
+  "next_directions": [
+    {
+      "priority": "must_stop_this_fixed_class",
+      "action": "保持严格状态与0.1%FIT资格要求，维持0晋级、未late；按预声明停止该固定流量门控类的阈值/seed/L1扫描和成绩驱动重试。",
+      "rationale": "当前有两个独立拒绝理由，已有结果足以结束本轮。"
+    },
+    {
+      "priority": "must_maintain_attribution",
+      "action": "把结果称为新条件基conic程序的小幅FIT候选表现；区分点幅度上限、参数容量、求解器状态和最优收益上界。",
+      "rationale": "15维不等于旧银行，但也不是没有新增自由度；不准确最优状态不能支撑容量证书。"
+    },
+    {
+      "priority": "must_maintain_validation_roles",
+      "action": "保留两个重复FIT窗口的选择角色及1439未打开记录；原逐窗0.01%、legacy每窗/pooled非退及官网同CSV五项各降1%均不放宽。",
+      "rationale": "超过较低开发阈值的FIT分数不能绕过本轮资格或替代未做的后续评估。"
+    },
+    {
+      "priority": "research",
+      "action": "只有新的具体输入覆盖缺口或不同机制证据才开启下一类；若未来确需纯门控归因，先预声明匹配预算/求解器的对照，当前不补跑以寻找成功。",
+      "rationale": "本轮没有未解决的物理风险表达疑点，也未给继续扩大同窗自由度提供充分性能依据。"
+    }
+  ],
+  "evidence": [
+    {
+      "source": "PREDECLARED.json",
+      "lines": "4-13",
+      "supports": "复用新E16银行、固定预测流量分区/系数预算、单次Clarabel严格optimal要求、两FIT资格及失败后的搜索停止。"
+    },
+    {
+      "source": "prepare.py",
+      "lines": "10-26",
+      "supports": "只读batch07冻结head与Substantial预测、非负partition、head×三个分区、仅构建两FIT数组。"
+    },
+    {
+      "source": "solve.py",
+      "lines": "10-35",
+      "supports": "独立物理评分、正缩放conic风险表达及两个固定向量的一致性预检。"
+    },
+    {
+      "source": "solve.py",
+      "lines": "36-53",
+      "supports": "仅一次固定求解、原风险和L1/边界复核、严格optimal及0.1%资格、无late/晋级/提交。"
+    },
+    {
+      "source": "selection.json",
+      "json_pointers": [
+        "/status",
+        "/fit_success",
+        "/actual_max_violation",
+        "/minimum_fit_gain_pct",
+        "/L1",
+        "/fit",
+        "/eligible_before1439",
+        "/preflight_errors",
+        "/iterations",
+        "/environment",
+        "/late1439_built_or_scored",
+        "/accepted_upgrade"
+      ],
+      "supports": "optimal_inaccurate、可行性约8.32e-13、实际FIT最低0.02485%、未eligible/未late、固定环境及0晋级。"
+    },
+    {
+      "source": "../batch07/visible_training.py; ../batch07/selection.json; prior teacher boundary evidence",
+      "supports": "复用有效的五head身份、15%逐点cap、前向可见样本、旧native21来源及Sunday/重复开发继承边界；未重训或重复读取数组。"
+    }
+  ],
+  "review_limits": "仅静态读取本轮四文件并复用既有边界证据；未读其他审查员、未训练/运行求解器/重算预测、未读Sunday或原始全周CSV、未打开1439或提交官网。仅写本review_overfitting.json。"
+}

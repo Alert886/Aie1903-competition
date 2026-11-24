@@ -1,0 +1,88 @@
+{
+  "role": "independent_development_leakage_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    {
+      "id": "STRICT_SOLVER_AND_FIT_GATE_FAILED",
+      "blocks": "1439_branch_and_promotion",
+      "detail": "求解状态为 optimal_inaccurate，未满足登记的严格 optimal；最低 FIT 改善0.02485154028042391%也低于0.1%门槛。fit_success=false、eligible_before1439=false，不能因实际可行误差较小而放宽状态要求或晋级。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "FIXED_HEADS_AND_TWO_WINDOW_INPUTS",
+      "status": "pass",
+      "detail": "prepare 只遍历 t.FIT=(861,1150)，读取 batch07 已训练的固定五头、冻结 Substantial base 和相同 weekday 真值，不调用新老师训练。fit_inputs.npz 恰含两个 origin 的 p/y/d 六个数组；y 与已验证 weekday proxy 逐点一致，p 与冻结 expected_prediction 逐点一致，没有新增日期或1439标签数组。"
+    },
+    {
+      "id": "LABEL_FREE_CONDITIONAL_GATES",
+      "status": "pass",
+      "detail": "gated(p,heads) 只从冻结预测 p 计算固定 low/middle/high，不接收 y。两个 origin 的门控均非负且和为1；保存的15维方向与原 batch07 五头乘这三个门控逐点精确一致，单方向仍在父预测正负15%内。没有 Cell/时钟系数或按真值分流，也没有门控阈值搜索。"
+    },
+    {
+      "id": "FIT_RISK_LABEL_USAGE",
+      "status": "pass_with_limits",
+      "detail": "solve 只读取 fit_inputs 中861/1150的已曝光 FIT 真值。y 用于既有五项物理风险、真实掩码和数值缩放 gamma，是预声明的系数拟合标签；不回流到 prepare 的门控或原老师训练。固定零向量/小向量 preflight 仅核对同一 FIT 上表达式等价性，没有增加候选选择或独立日期。此处不是无拟合，实际拟合了15个共享系数；只是没有新老师训练或新标签来源。"
+    },
+    {
+      "id": "NO_NEW_SUNDAY_WITH_INHERITANCE",
+      "status": "pass_with_limits",
+      "detail": "新增路径没有原始全周/Sunday CSV、归档原入口或新观测读取；prepare 复用已审查 weekday 文件和 batch07 前缀训练头。旧 Substantial/native21/R65/R81 的 Sunday 与历史选择继承仍有效，已在 PREDECLARED boundary 保留，不能把本次条件基转换称为完整外层 OOF 或全链 Sunday-free。"
+    },
+    {
+      "id": "ONE_SOLVE_STRICT_REJECTION",
+      "status": "pass",
+      "detail": "源码只有一次 problem.solve，固定 max_iter200、1e-9容差、warm_start=false，无按成绩重试。success 同时要求 cp.OPTIMAL、有限系数和实际物理可行误差<=1e-8；eligible 再要求 minimum>=.001，即0.1%。本次虽有非零系数和小幅 FIT 改善，仍按原规则拒绝；selection 明确未构建/评分1439、未晋级/提交，目录无 trained 或 predictions.npz。"
+    },
+    {
+      "id": "DEVELOPMENT_AND_CLASS_LIMIT",
+      "status": "limitation",
+      "detail": "两个 FIT 窗口仍是已重复使用的开发数据，15维条件基不增加独立日期或新泛化证据。该试验只改变新 native21 老师的条件方向，既有旧15D/25D停止结论不被撤销；本固定门控类失败后应遵守登记的不做阈值/seed/L1扫描限制。1439和跨父验收本次未执行，不能宣称通过。"
+    }
+  ],
+  "next_directions": [
+    "保留 optimal_inaccurate 和未达0.1%的双重拒绝，停止本次1439构建/评分和升级流程。",
+    "不对同一固定门控类追加阈值、seed或L1扫描；任何后续不同机制先登记，并继续沿用逐目标可见标签边界。",
+    "报告可保留0.02485%的 FIT 局部改善作为诊断，同时明确其不是合格解、新盲测或官方收益。"
+  ],
+  "evidence": {
+    "review_method": "只审新 PREDECLARED.json、prepare.py、solve.py、selection.json、fit_inputs.npz；用 AST 仅提取 gated 纯函数核对输入来源，不运行求解器或训练。复用 batch05–07 已有效的标签/冻结特征边界；未读 Sunday 观测、提交或查看其他审查员意见，只写本文件。",
+    "key_locations": [
+      "PREDECLARED.json:6-13",
+      "prepare.py:10-15,17-26",
+      "solve.py:18-29,30-40,42-53",
+      "selection.json:status,fit_success,minimum_fit_gain_pct,eligible_before1439"
+    ],
+    "input_checks": {
+      "keys": ["861_p","861_y","861_d","1150_p","1150_y","1150_d"],
+      "keys_exactly_two_fit_origins": true,
+      "p_y_shapes": [289,30],
+      "d_shapes": [289,30,15],
+      "all_finite": true,
+      "both_y_match_verified_weekday_proxy": true,
+      "both_p_match_frozen_substantial": true,
+      "both_d_match_gated_batch07_heads": true,
+      "both_gates_nonnegative_partition": true,
+      "both_direction_bounds_le_15pct_parent": true
+    },
+    "solver_and_stop": {
+      "solver_call_count": 1,
+      "status": "optimal_inaccurate",
+      "fit_success": false,
+      "actual_max_violation": 8.32145170912707e-13,
+      "minimum_fit_gain_pct": 0.02485154028042391,
+      "required_min_fit_gain_pct": 0.1,
+      "L1": 0.9999999990304818,
+      "max_preflight_expression_error": 4.440892098500626e-16,
+      "iterations": 44,
+      "eligible_before1439": false,
+      "late1439_built_or_scored": false,
+      "trained_directory_exists": false,
+      "predictions_npz_exists": false,
+      "accepted_upgrade": false,
+      "official_submission": false
+    },
+    "recorded_environment": {"python":"3.13.5","numpy":"2.4.1","cvxpy":"1.9.3","clarabel":"0.11.1"}
+  }
+}

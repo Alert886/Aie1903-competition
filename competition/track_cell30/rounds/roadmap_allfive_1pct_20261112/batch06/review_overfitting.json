@@ -1,0 +1,150 @@
+{
+  "role": "independent_overfitting_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "verdict_scope": "补充修正后的最终状态：FIT拒绝分支符合预声明，两recipe有界符号组合均零、未构建/评分1439。两处未触发接受分支已对齐并明确门槛，完成的选择和性能结果不变；维持0晋级。",
+  "blockers": [
+    {
+      "scope": "performance_advancement",
+      "issue": "两recipe的五个实际signed weights及十个split weights均为0，最低FIT收益实质为0，低于0.1%资格阈值。",
+      "required_action": "维持chosen_before1439=null、accepted_upgrade=false，按capacity_limit停止同一冻结5-head类别的纯权重搜索；不为追逐增量打开1439。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "OF601",
+      "severity": "low",
+      "kind": "explicit_adaptive_followup",
+      "finding": "PREDECLARED明确承认本轮由batch05零组合及FIT后验单头方向诊断触发，并在执行前固定signed方法、两recipe、阈值和停止规则；没有改写batch05拒绝结论。",
+      "implication": "这是已经披露来源的新跟进实验，不是batch05事前计划的一部分。复用的是新E16五风险教师银行，不能说成旧15D/25D银行的重新扫权；但仍属于同一开发证据上的适应性组合选择。"
+    },
+    {
+      "id": "OF602",
+      "severity": "low",
+      "kind": "bounded_signed_class",
+      "finding": "SignedRisk把d扩为[d,-d]，十个非负部分变量生成beta=u-v；每部分<=0.5且总和<=1，因此每个实际系数绝对值<=0.5、实际L1范数<=1。配合既有单头15% cap，整体修正不超过父预测15%。",
+      "attribution_limit": "相对batch05，既允许负号，也把单头系数上限从1收紧到0.5，因此它测试的是预先声明的有界signed类别，不是只改变符号而保持全部可行域不变的严格单因素比较。",
+      "implication": "本轮没有非零性能差异可归因；不应宣称负号无条件无效、所有signed组合数学上均无益，或已经穷尽所有方向。无需为追求纯符号归因再加本银行调权试验。"
+    },
+    {
+      "id": "OF603",
+      "severity": "medium",
+      "kind": "selection_counts_and_roles",
+      "selection_accounting": {
+        "reused_feature_recipes": 2,
+        "reused_risk_heads_per_recipe": 5,
+        "reused_FIT_origins": [
+          861,
+          1150
+        ],
+        "newly_trained_FIT_models": 0,
+        "solver_runs": 2,
+        "solver_iterations_each": 1,
+        "nonnegative_part_variables_per_recipe": 10,
+        "actual_signed_coefficients_per_recipe": 5,
+        "additional_epigraph_variable_per_recipe": 1,
+        "new_1439_teacher_models": 0,
+        "new_independent_validation_windows": 0,
+        "performance_driven_retries_observed": false,
+        "note": "十个正负部分是五个实际系数的冗余表示，并不等于十个新教师；仍是连续参数拟合，不是仅比较两个无自由度固定预测。"
+      },
+      "finding": "当前861/1150标签用于拟合signed组合和recipe选择；复用batch05已验证的前向教师，但组合FIT分数仍是选择成绩。结果没有调用postfreeze分支。",
+      "implication": "无新训练、无新骨干、无新特征信息增量；1439本轮新教师未打开，不会恢复其在此前批次已曝光的标签独立性。"
+    },
+    {
+      "id": "OF604",
+      "severity": "low",
+      "kind": "zero_result_and_stop",
+      "finding": "selection与results一致：两solver success=true、iterations=1，约束误差约2.22e-16，在容差内；权重全0，min_fit_gain约-2.22e-14%是数值0，chosen=null且late1439_built_or_scored=false。",
+      "implication": "可结论为该固定signed求解程序没有找到合格FIT组合。应按计划关闭同银行纯调权路线；不能利用数值噪声宣称微收益，也不能事后换初始化、solver、种子、正则或系数边界以挽救本轮。",
+      "retention": "保留选择文件及零结果，作为该受限研究路径的停止证据；不是已接受性能组件。"
+    },
+    {
+      "id": "OF605",
+      "severity": "medium",
+      "kind": "dormant_native_selection_contract",
+      "status": "resolved_without_rerun",
+      "finding": "PREDECLARED说native21仅在比matched最低FIT收益高至少0.01pp时优先；signed_teacher.py:44在matched不eligible时会直接选择eligible native21，不检查这0.01pp差距。若matched刚低于0.1%、native刚高于0.1%，可能绕过文字要求。",
+      "current_impact": "本轮两者均不eligible，故不影响chosen=null、冻结顺序或0晋级。",
+      "required_action": "保持最终严格增量条件；无需重训或重跑FIT。",
+      "resolution": "最终代码始终要求native21最低FIT收益>=matched+0.01pp，不再因matched不eligible而绕过增量；CLARIFICATIONS已记录，原零结果不变。"
+    },
+    {
+      "id": "OF606",
+      "severity": "medium",
+      "kind": "dormant_transfer_gate_contract",
+      "status": "resolved_by_explicit_transfer_criterion",
+      "finding": "PREDECLARED postfreeze要求原三窗0.01%门槛并且预声明R65/R81迁移诊断must pass；最终performance_gate_pass对own使用逐窗五项0.01%，对两个迁移只要求pooled五项不退，并不检查迁移逐窗门槛。",
+      "current_impact": "该分支未执行，也没有performance_gate_pass=true或晋级宣称，故本轮实际原门槛没有被放宽。",
+      "required_action": "保持已明确的own逐窗0.01%与legacy各窗/pooled非退标准；无需重跑。",
+      "scope_note": "此处记录契约歧义，不在本轮增加新的迁移实验或重跑已拒绝方案。",
+      "resolution": "CLARIFICATIONS明确own仍为各窗五项至少0.01%；legacy迁移为每窗及pooled五项均不退，浮点容差1e-10个百分点。最终代码逐窗与pooled均检查，未用此澄清挽救零结果。"
+    }
+  ],
+  "next_directions": [
+    {
+      "priority": "must_stop_same_bank_weight_search",
+      "action": "结束同一冻结5-head类别的纯调权；不再换solver、重启点、正负边界或正则去重复使用861/1150。",
+      "rationale": "预声明capacity_limit明确规定signed对照失败后停止；本轮条件已满足。"
+    },
+    {
+      "priority": "must_maintain_resolved_contract",
+      "action": "保持最终native增量始终>=matched+0.01pp，以及legacy迁移每窗/pooled非退的明确条件。",
+      "rationale": "两处原未触发边界已最小修正；完成的零结果和拒绝结论没有变化。"
+    },
+    {
+      "priority": "must_maintain_reporting",
+      "action": "将本轮称为已披露后验动机的、有界signed跟进；区分五个实际系数与十个正负部分变量，记录0新FIT训练、0晋级和本轮1439输出未曝光。",
+      "rationale": "避免把参数表示或银行复用包装成新教师、新骨干或独立验证。"
+    },
+    {
+      "priority": "research",
+      "action": "后续路线必须由新的输入覆盖缺口或不同因果机制的具体证据支持；没有这种证据时保留失败记录并结束本路径，复用已有模型和边界证据。",
+      "rationale": "当前signed零结果不提供扩大全局权重搜索、Cell自由度或新骨干训练的依据。"
+    }
+  ],
+  "evidence": [
+    {
+      "source": "PREDECLARED.json",
+      "lines": "4-11",
+      "supports": "明确后验触发、复用新E16银行、signed界限和选择规则、freeze-before1439、迁移要求及同银行停止条件。"
+    },
+    {
+      "source": "signed_teacher.py",
+      "lines": "12-29",
+      "supports": "d/-d构造、十部分/五系数、固定SLSQP一次求解、物理风险复用及约束检查。"
+    },
+    {
+      "source": "signed_teacher.py",
+      "lines": "35-50",
+      "supports": "仅加载batch05既有FIT head，无重训；两recipe拟合、实际native选择条件、chosen=null直接停止。"
+    },
+    {
+      "source": "signed_teacher.py",
+      "lines": "51-69",
+      "supports": "未触发的1439教师与迁移分支；最终own逐窗0.01%及legacy各窗/pooled非退检查。"
+    },
+    {
+      "source": "selection.json; results.json",
+      "json_pointers": [
+        "selection:/arms",
+        "selection:/chosen_before1439",
+        "selection:/selection_frozen",
+        "results:/selection",
+        "results:/late1439_built_or_scored",
+        "results:/accepted_upgrade",
+        "results:/official_submission"
+      ],
+      "supports": "两solver/所有权重均零、数值误差、两文件选择一致、无1439教师成绩/无晋级/无提交。"
+    },
+    {
+      "source": "../batch05/train_risk.py; ../batch05/fit_results.json",
+      "supports": "复用已有效的20个小型LightGBM教师、前向标签块、两feature recipes、物理风险函数、训练cap及冻结父模型继承证据；未重新训练或读取FIT数组/真值。"
+    },
+    {
+      "source": "CLARIFICATIONS.json; signed_teacher.py:44,66-68",
+      "supports": "native增量始终适用；legacy迁移逐窗/pooled非退、1e-10个百分点容差；完成结果不变且不重跑。"
+    }
+  ],
+  "review_limits": "仅静态读取本轮指定文件并复用batch05有效证据；未读其他审查员、未训练/运行solver/读取Sunday或全周原始CSV、未构建1439或提交官网。仅写本review_overfitting.json。 经通知后仅核对未触发分支最小修正及CLARIFICATIONS，未重跑数值实验。"
+}

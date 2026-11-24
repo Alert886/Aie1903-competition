@@ -1,0 +1,99 @@
+{
+  "role": "independent_development_leakage_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    {
+      "id": "MEMBERSHIP_FIT_GATE_FAILED",
+      "blocks": "1439_teacher_or_scoring_and_promotion",
+      "detail": "matched和membership的最低FIT改善均约浮点零，未达0.1%；membership增量0pp未达+0.01pp。chosen_before1439=null，无晋级资格。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "GRID_OBSERVATIONS_CLOSED",
+      "status": "pass",
+      "detail": "新增Grid数据入口只有既有grand_pareto_5m预测NPY、grid_cell_membership.csv和空grid_test.csv；没有Grid_train读取、哈希、生成入口或原Grid训练模块导入。实际membership为273×3，列仅grid_id/cell_id/grid_index_within_cell；template为289×273且所有流量单元为空，未引入Grid真实目标或新Sunday观测。"
+    },
+    {
+      "id": "MAPPING_COMPLETE_AND_ORDERED",
+      "status": "pass",
+      "detail": "273个Grid ID唯一且与空模板列集合完全一致，映射按模板列顺序重排；Cell ID集合与已验证weekday的30列完全一致，30组均非空且合计273。独立重建的indices_by_cell与receipt一致，两个metadata文件哈希匹配。聚合只作为协变量，未声称Grid预测和Cell真实流量总量相等。"
+    },
+    {
+      "id": "FORECAST_CLOCK_ALIGNMENT",
+      "status": "pass",
+      "detail": "由正式Grid空模板推得time zero为2024-11-30 23:50:00。对336/625/861/1150四个所用origin，Grid起点加每步5分钟的完整289点时间轴均与当前Cell对应weekday索引一致；空模板本身也为规则5分钟。四个冻结预测均为289×273、有限非负，其实际哈希与membership训练metadata一致。时间元数据推导不读取该日期的任何原始观测。"
+    },
+    {
+      "id": "FEATURE_AND_LABEL_SEPARATION",
+      "status": "pass",
+      "detail": "新增5维只由冻结Grid子预测、固定成员关系和当前冻结Cell parent计算；frame只用于列/时间对齐，未向新Grid特征提供当前真实流量。matched追加5个零，membership追加5个登记协变量，前32维仍沿用已审查native特征。训练复用visible_rows，在每组断言s+max(rows)<o后选择历史标签；两臂861/1150均为15750/24420个Cell标签，最大860/1149。"
+    },
+    {
+      "id": "LEGACY_GRID_AND_CELL_INHERITANCE",
+      "status": "pass_with_limits",
+      "detail": "Grid R70预测具有旧训练/选型继承，与Substantial/native21/R65/R81其他旧父输入一致；PREDECLARED和receipt已明确标记。新残差老师的标签满足前缀边界，不代表旧Grid模型已重新净化或整链严格因果/OOF。没有新增Sunday观测，也没有新增独立日期。"
+    },
+    {
+      "id": "MATCHED_CONTROL_AND_NO_LATE",
+      "status": "pass",
+      "detail": "20个新树对应两臂×两个FIT origin×五头；新37维matched实际保存heads与batch07的32维控制逐点完全相同，fingerprint为0且未静默假设。两臂各一次原signed FIT，原门槛保留。selection保存后chosen=None于line91返回，1439老师/评分在其后；无1439命名产物、CSV或提交。"
+    }
+  ],
+  "next_directions": [
+    "保留两臂零解和未late状态，关闭本固定浅层membership协变量recipe，不构建/评分1439或正式提交。",
+    "后续若有不同层级机制，另行登记，并继续将Grid观测封闭、新Cell标签限定到可见去重前缀。",
+    "继续将冻结Grid输出称为带旧训练/选择继承的协变量，不宣称新净化父模型或新增独立验证。"
+  ],
+  "evidence": {
+    "review_method": "只审本批PREDECLARED/run/selection/receipt及新依赖的成员表、空模板和冻结预测。Cell文件只取已验证列名/时间元数据；未读取任何Grid_train观测、重训、求解、提交或他人审查。复用公共标签/父来源证据，只写本文件。",
+    "key_locations": [
+      "PREDECLARED.json:4-10",
+      "run.py:17-45,47-66,72-92",
+      "input_receipt.json",
+      "selection.json:training,matched_vs_batch07_max_abs,arms,chosen_before1439"
+    ],
+    "mapping_and_clock_checks": {
+      "membership_columns": ["grid_id","cell_id","grid_index_within_cell"],
+      "membership_shape": [273,3],
+      "grid_ids_unique_exact_template": true,
+      "cell_ids_exact_30_weekday_columns": true,
+      "all_cells_nonempty_total_grid_count": 273,
+      "receipt_indices_and_hashes_match": true,
+      "template_shape": [289,273],
+      "template_all_flow_values_empty": true,
+      "template_times_regular_5min": true,
+      "grid_time_zero": "2024-11-30 23:50:00",
+      "checked_forecast_origins": [336,625,861,1150],
+      "all_289_point_time_axes_match_cell": true,
+      "all_forecasts_finite_nonnegative_shape_289x273": true,
+      "recorded_forecast_hashes_match": true
+    },
+    "training_and_artifact_checks": {
+      "both_arms_feature_count": 37,
+      "max_training_labels": {"861":860,"1150":1149},
+      "training_cell_values": {"861":15750,"1150":24420},
+      "trained_model_files": 20,
+      "trained_origins": [861,1150],
+      "fit_head_arrays": 4,
+      "all_head_shapes": [289,30,5],
+      "all_heads_finite": true,
+      "both_matched_heads_exactly_equal_batch07": true,
+      "1439_named_artifacts": 0,
+      "csv_files": 0
+    },
+    "qualification": {
+      "both_solver_success": true,
+      "both_min_fit_gain_pct": -2.220446049250313e-14,
+      "required_min_fit_gain_pct": 0.1,
+      "membership_increment_pp": 0.0,
+      "required_increment_pp": 0.01,
+      "chosen_before1439": null,
+      "selection_frozen": true,
+      "late1439_built_or_scored": false,
+      "accepted_upgrade": false,
+      "official_submission": false
+    }
+  }
+}

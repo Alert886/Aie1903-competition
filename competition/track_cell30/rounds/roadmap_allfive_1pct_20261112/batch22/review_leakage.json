@@ -1,0 +1,100 @@
+{
+  "role": "independent_development_leakage_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    {
+      "id": "INDIVIDUAL_CHILD_RIDGE_FIT_GATE_FAILED",
+      "blocks": "1439_teacher_or_scoring_and_promotion",
+      "detail": "own_only最低FIT改善约浮点零，own_plus_children为0.002226445137953892%，均低于0.1%；child增量0.0022264451379760963pp也低于0.01pp。chosen_before1439=null，保持拒绝。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "FORECAST_ONLY_NEW_INPUTS",
+      "status": "pass",
+      "detail": "matrix仅使用冻结Substantial预测和固定成员关系下各自最多10个旧Grid R70预测，不读取Grid raw或新Sunday观测。input_receipt与已审batch16完全相同，继续复用映射/时钟证据。两臂均12列，但控制child槽为0、有效维度不同，计划已明确不称容量等价；没有观察后选child子集。"
+    },
+    {
+      "id": "PAST_LABEL_AND_PREPROCESSING_SCOPE",
+      "status": "pass",
+      "detail": "teachers仅按visible_rows选s+rows<o后拼接训练raw/y/p。每Cell center/std只取raw历史预测，target scale只取历史p均值，epsilon只取历史y中位数，五risk权重/支持掩码也只由过去标签生成。当前query只使用原forecast输入并套同一历史归一化。独立过去池重建与四份保存参数的center/std/scale/epsilon及支持行数全部匹配。"
+    },
+    {
+      "id": "VISIBLE_PREFIX_METADATA",
+      "status": "pass",
+      "detail": "861来自336/625共525个去重时刻，最大标签860；1150来自336/625/861共814个，最大1149。perCell归一化、目标与loss闭包均在选中行后创建，不捕获当前窗口真值。当前FIT标签仅在所有teacher完成后用于原signed共享组合选择，不能将其当作独立测试。"
+    },
+    {
+      "id": "COMPLETE_CACHE_REUSE_VALIDATED",
+      "status": "pass",
+      "detail": "NUMERICAL_REPAIR记录复用已完整own_only861/1150和children861，未完成children1150重建。代码只在整个teacher的30Cell/五头均完成后写参数JSON；缓存读取要重新匹配归一化/scale/epsilon，并在当前同一过去目标上检查有限系数与原梯度阈值，不能把未完成参数标为成功。独立复核全部4个最终文件、600个非跳过参数，最大梯度9.405883697820739e-6<=1e-5，四组保存heads与参数推理一致。"
+    },
+    {
+      "id": "PRE_FIT_NUMERICAL_REPAIR",
+      "status": "pass_with_execution_record",
+      "detail": "原尝试因children1150某MAPE参数梯度超1e-5准确中止，记录发生于任何arm FIT评分之前；main的FIT调用也位于全部teacher完成之后。修复限定L-BFGS成功但梯度未达标时，对原强凸目标做一次解析Hessian Newton修正，要求目标不增、有限参数和原阈值通过，否则中止。当前记录合计仅1次修正、单模型最多1步；旧450个已完成记录未因修复被重写为新模型。数据、正则、特征、容差和性能门槛未依FIT调节。"
+    },
+    {
+      "id": "LEGACY_INHERITANCE_AND_NO_LATE",
+      "status": "pass_with_limits",
+      "detail": "旧Grid/Cell预测的训练/选型及Sunday继承明确保留；新past-only监督不净化旧父链，也不增加独立日期。两臂各一次原signed FIT，原0.1%及child+0.01pp条件均未满足。selection保存后chosen=None于line124返回，1439训练/评分在其后；无1439、晚期results/predictions、CSV或提交。"
+    }
+  ],
+  "next_directions": [
+    "关闭本固定individual-child ridge recipe，保留失败结果，不构建/评分1439或提交。",
+    "保留原中止及一次数值修复记录，不追加正则、child选择、solver或权重扫描来追求通过。",
+    "未来有实质新机制时另行登记，并继续只从各origin前可见行估计归一化、目标、风险权重及求解诊断。"
+  ],
+  "evidence": {
+    "review_method": "只审新PREDECLARED/run/NUMERICAL_REPAIR、selection、现有参数/头和输入receipt。复用公共数据/父来源证据；从冻结预测和已选weekday过去行重建预处理，在600个现存固定参数上计算梯度及推理，不运行minimize、训练、FIT、1439评分，不读Grid raw/Sunday或他人意见，只写本文件。",
+    "key_locations": [
+      "PREDECLARED.json:4-10",
+      "NUMERICAL_REPAIR.json",
+      "run.py:42-98,104-125",
+      "trained/{own_only,own_plus_children}/{861,1150}.json",
+      "selection.json:training,arms,children_increment_pp,chosen_before1439"
+    ],
+    "prefix_and_normalization_checks": {
+      "861": {"source_origins":[336,625],"training_time_rows":525,"max_training_label":860},
+      "1150": {"source_origins":[336,625,861],"training_time_rows":814,"max_training_label":1149},
+      "all_four_normalizations_scales_epsilons_match_past_reconstruction": true,
+      "all_supported_row_counts_match_past_labels": true,
+      "input_receipt_matches_reviewed_batch16": true,
+      "maximum_associated_children": 10
+    },
+    "cache_and_numerical_checks": {
+      "complete_parameter_files": 4,
+      "original_complete_files_reused_as_recorded": 3,
+      "incomplete_teacher_rebuilt_as_recorded": "own_plus_children/1150",
+      "checked_non_skipped_parameter_vectors": 600,
+      "maximum_recomputed_gradient": 9.405883697820739e-6,
+      "unchanged_gradient_threshold": 1e-5,
+      "maximum_newton_steps_per_record": 1,
+      "total_newton_steps_recorded": 1,
+      "pre_repair_records_without_new_polish_field": 450,
+      "all_four_saved_head_banks_match_parameter_inference": true,
+      "inference_check_atol_physical": 1e-7,
+      "inference_check_rtol": 1e-12
+    },
+    "artifact_checks": {
+      "FIT_keys_exactly_two_arms_two_origins": true,
+      "1439_named_artifacts": 0,
+      "late_results_or_predictions_present": false,
+      "csv_files": 0
+    },
+    "qualification": {
+      "both_optimizer_success": true,
+      "own_only_min_fit_gain_pct": -2.220446049250313e-14,
+      "own_plus_children_min_fit_gain_pct": 0.002226445137953892,
+      "required_min_fit_gain_pct": 0.1,
+      "children_increment_pp": 0.0022264451379760963,
+      "required_increment_pp": 0.01,
+      "chosen_before1439": null,
+      "selection_frozen": true,
+      "late1439_built_or_scored": false,
+      "accepted_upgrade": false,
+      "official_submission": false
+    }
+  }
+}

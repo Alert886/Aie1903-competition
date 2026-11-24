@@ -1,0 +1,12 @@
+{
+  "batch": 9,
+  "status_at_registration": "not_run",
+  "experiment": "E17: add causally observed day-state and prior-forecast-error inputs",
+  "control": "Batch07 visible-label native21 teachers, with batch08 fixed3-flow-gate conic selection. New trial keeps labels, sampling, losses, hyperparameters, output cap, gate thresholds and same conic solver; only add the known-prefix state feature block.",
+  "new_information": "Observed last-day same-clock flow, robust weekday clock median/spread, recent cell/network momentum, available-history coverage, and already-observed errors of the latest earlier frozen Substantial forecast. These describe what current forecast-only features miss.",
+  "causality": "For origin o, raw weekday observations restricted to rows before o-290. Earlier forecast s<o contributes error features only on target times<s+289 and<o. Feature fallback when no earlier forecast is zero plus availability flag; no current/future targets used. Same code applies to each training forecast origin before its labels are read.",
+  "training": "Same five physical-risk heads, fixed LGB60 rounds/depth3/leaves7/min_leaf256/L2=20/seed1903. Same latest-origin visible-label de-duplication as batch07. No Cell ID or source/day label features.",
+  "selection": "Same two FIT windows861/1150 only; same fixed15 gated directions and conditioned conic problem/strict optimal+actualfeasibility threshold as batch08. One solver run; require>=0.1% minimum FIT gain and at least0.01pp over batch08 attained control to advance. Control's inaccurate result is an attained comparison, not a proven optimum.",
+  "postfreeze": "Freeze coefficients before training/scoring1439. If eligible, same forward feature/teacher recipe; all old three-window0.01% and legacy R65/R81 every-window/pooled nonregression tests apply. No threshold or feature change after1439 failure.",
+  "scope": "Real new observed-state inputs, not a coefficient resweep. No new independent dates, Sunday observation access, dependency install or official submission. Frozen legacy parents may inherit Sunday and old hyperparameter selection."
+}

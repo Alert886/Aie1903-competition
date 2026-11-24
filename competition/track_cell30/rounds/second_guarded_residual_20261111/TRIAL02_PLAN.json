@@ -1,0 +1,30 @@
+{
+  "trial": 2,
+  "previous_trial_accepted": false,
+  "reason": "Trial01 reduced four metrics but regressed the 300000 masked MAPE at 1439; it is not counted.",
+  "hypothesis": "A new globally Sunday-protected pooled teacher may provide directions unavailable to nine scored formal predictions; bounded residual blending may be safer than replacing the strong baseline.",
+  "training": {
+    "reuse_worker": "weekend_transfer_20261111/train_gpu.py",
+    "cases": [861, 1150, 1439, 1728],
+    "architectures": ["linear", "mlp"],
+    "seeds": [1903, 42],
+    "steps": 520,
+    "all_sunday_blocks_and_embargo_globally_masked": true,
+    "only_allowed_sunday_slots": [12, 36],
+    "formal_uses_same_sunday_visibility_as_historical_cases": true,
+    "checkpoint_selection": "fixed steps; no Sunday development or reserve score access"
+  },
+  "residual": {
+    "fit": [861, 1150],
+    "frozen_historical_diagnostic": 1439,
+    "directions": "two seed-averaged architectures times five risk heads; clipped teacher-to-baseline relative differences",
+    "coefficient_sign": "nonnegative",
+    "coefficient_sum_max": 0.5,
+    "individual_direction_cap": "[-0.18,+0.18] of its base; combined absolute change <=9%",
+    "selection": "one minimax fit with a small coefficient penalty, all five metrics constrained at both fit origins",
+    "postfreeze_stress": ["Frozen", "R65", "R81", "R83"],
+    "failed_case_policy": "do not refit using 1439 or stress errors; reject and retain base"
+  },
+  "official_candidate": "not exported unless offline gate and the three role reviews pass",
+  "official_result_claim": "none before an actual official score"
+}

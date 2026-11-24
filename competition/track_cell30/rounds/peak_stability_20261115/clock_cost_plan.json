@@ -1,0 +1,8 @@
+{
+  "reason": "Daily-clock inputs produce the largest positive incremental RMSE seen this round(+0.02770%) but lose MAPE and masked300k. Gap-weighted learning retains positive directions for those metrics. Test their causal training integration once; do not tune a score-fitted output blend.",
+  "arm": "daily_clock_gap_weighted",
+  "inputs": "Exactly daily_clock_event features, no new lags, future observations or forecast-shape feature search.",
+  "training": "Same classifier as gap_weighted_event with known forecast-time(body-tail)^2 sample weights and original capacity. Conditional means, calibration and output bounds unchanged.",
+  "scope": "Combination was motivated after exploratory results on reused dates. Results remain exploratory and require uncertainty and causal replay; no claim of independent acceptance.",
+  "stop": "One combined-training arm. No cap/weight/depth sweep."
+}

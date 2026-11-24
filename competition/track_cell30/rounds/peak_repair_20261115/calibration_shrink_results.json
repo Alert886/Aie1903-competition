@@ -1,0 +1,147 @@
+{
+  "plan": {
+    "arm": "one_day_calibration_shrink",
+    "calibrated_weight": "n_unique_resolved_rows_from_trained_event_forecasts/(n+288)",
+    "prior": "One observed day, reused from earlier context/ridge shrinkage; counts timestamps, not Cell observations as independent dates",
+    "construction": "Convex blend of already bounded raw-flow and calibrated-flow forecasts; same function at each origin and formal1728",
+    "reason": "Full past-only calibration yields five positive pooled gains, but loses some prior MAPE/300k gain; stabilize a short calibration history without selecting a constant blend on outer scores.",
+    "restriction": "Single fixed prior; no retry or sweep of pseudo-days/mixture weights after the result; windows remain reused, not blind."
+  },
+  "fits": {
+    "336": {
+      "unique_resolved_calibration_rows": 0,
+      "prior_rows": 288,
+      "calibrated_weight": 0.0,
+      "max_calibration_target": null
+    },
+    "625": {
+      "unique_resolved_calibration_rows": 0,
+      "prior_rows": 288,
+      "calibrated_weight": 0.0,
+      "max_calibration_target": null
+    },
+    "861": {
+      "unique_resolved_calibration_rows": 236,
+      "prior_rows": 288,
+      "calibrated_weight": 0.45038167938931295,
+      "max_calibration_target": 860
+    },
+    "1150": {
+      "unique_resolved_calibration_rows": 525,
+      "prior_rows": 288,
+      "calibrated_weight": 0.6457564575645757,
+      "max_calibration_target": 1149
+    },
+    "1439": {
+      "unique_resolved_calibration_rows": 814,
+      "prior_rows": 288,
+      "calibrated_weight": 0.7386569872958257,
+      "max_calibration_target": 1438
+    },
+    "1728": {
+      "unique_resolved_calibration_rows": 1103,
+      "prior_rows": 288,
+      "calibrated_weight": 0.7929547088425594,
+      "max_calibration_target": 1727
+    }
+  },
+  "candidates": {
+    "one_day_calibration_shrink": {
+      "861": {
+        "metrics": [
+          405112.5045630948,
+          776551.8557341429,
+          32.952004470715124,
+          30.053669012390436,
+          26.15335636403362
+        ],
+        "gain_pct": [
+          0.23313205752066857,
+          0.09086864356114832,
+          0.141963534655265,
+          0.18367662809672947,
+          0.5679875981274174
+        ]
+      },
+      "1150": {
+        "metrics": [
+          409017.46554591256,
+          788864.8609964943,
+          32.5438932222643,
+          29.4657780741091,
+          25.402099208730753
+        ],
+        "gain_pct": [
+          -0.01369736966632118,
+          -0.04611238310772148,
+          0.09047761968917767,
+          0.12151454383810822,
+          0.388594077265636
+        ]
+      },
+      "1439": {
+        "metrics": [
+          433540.11838911026,
+          955079.7690663914,
+          32.12905631731359,
+          29.690265888472283,
+          26.847169672675037
+        ],
+        "gain_pct": [
+          0.09611166912019131,
+          -0.034595801735282095,
+          0.038552610257847064,
+          0.0508088617924618,
+          0.4190902146051001
+        ]
+      },
+      "pooled": {
+        "metrics": [
+          415890.0294993725,
+          844100.6888673631,
+          32.54165133676433,
+          29.73706354783045,
+          26.137687205825383
+        ],
+        "gain_pct": [
+          0.10470327097371612,
+          -0.0025010529086211264,
+          0.09078495697854017,
+          0.11890643118184219,
+          0.4579460963833215
+        ],
+        "increment_vs_middle_pct": [
+          0.10103602041077187,
+          0.03265909662588662,
+          0.021935029984554433,
+          0.031155645097780127,
+          0.22138865884053782
+        ],
+        "all_five_positive": false,
+        "preserves_four_middle_gains": true
+      },
+      "true_bands_diagnostic_only": {
+        "0": {
+          "count": 3686,
+          "MSE_change": 777239.1472475565,
+          "MAE_change": 1.8523644471876983
+        },
+        "300000": {
+          "count": 7736,
+          "MSE_change": 26350736.922715414,
+          "MAE_change": 251.7161335218457
+        },
+        "1000000": {
+          "count": 12478,
+          "MSE_change": -1592356321.376676,
+          "MAE_change": -849.596489532491
+        },
+        "3000000": {
+          "count": 2110,
+          "MSE_change": 1600867310.9983017,
+          "MAE_change": 160.12111826925343
+        }
+      }
+    }
+  }
+}

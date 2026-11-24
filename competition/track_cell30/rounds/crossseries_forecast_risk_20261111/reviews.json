@@ -1,0 +1,26 @@
+{
+  "attempt": 15,
+  "reviewers": {
+    "overfitting": {
+      "agent": "/root/review_model_strategy",
+      "protocol_passed": true,
+      "performance_accepted": false,
+      "finding": "Fixed two-arm recipe and 15D residual capacity are fair. Same recipe does not imply matched sample size/effective regularization. Additional187series add no independent dates. Frozen beta scores and gradients reproduce; 8 selected MAE/MSE model replays exact. 40 valid models plus one unscored failed-save fit. Main weakest FIT0.1369805866% below control0.1376476692%; reject, no late data."
+    },
+    "data_distortion": {
+      "agent": "/root/review_official_validation",
+      "protocol_passed": true,
+      "performance_accepted": false,
+      "finding": "Clock+50min and first288 unique exact mapping verified. All217 traces distinct within1; duplicate target columns match full prefixes. Eight banks and four 56-feature snapshots reproduce. Labels[288,n), physical weights, all40 text models and all8 teacher predictions exact; risk gradients error<=2.24e-10. Maximum perturbation6.41235%<9%. Matched gate fails; reject."
+    },
+    "development_leakage": {
+      "agent": "/root/review_data_protocol",
+      "protocol_passed": true,
+      "performance_accepted": false,
+      "finding": "Read interception confirms skiprows1..290 before auxiliary observations, mapping only first288 weekday points. Anchor-specific features unchanged across later cutoffs. Isolated fixed-beta select/evaluate excludes1439/864/1149, legacy, rawCSV and Trial14 scores; results exact. Six mocked/actual failed-gate late prepare/train cases block before reads. No Sunday or new protected labels; inherited incumbent exception explicit."
+    }
+  },
+  "decision": "reject_at_matched_control_gate",
+  "accepted_improvement_count": 0,
+  "official_submission": false
+}

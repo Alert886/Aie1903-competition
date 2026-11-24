@@ -1,0 +1,13 @@
+{
+  "registered_before_fit": true,
+  "reason": "Trial01 loses MAE/RMSE to scored GPU1 on every historical window; do not export an inferior incumbent",
+  "base": "Exact official GPU Guarded / GPU1 cached forecasts",
+  "fit": [861, 1150],
+  "audit_once": 1439,
+  "audit_previously_exposed": true,
+  "directions": ["R8_lowflow_downward", "empirical_mask1e4", "empirical_mask1e5", "causal_median_head", "causal_mean_head", "bounded_moderate_flow_bias", "bounded_highflow_bias"],
+  "bounds": [[0,1],[0,0.5],[0,0.5],[0,0.65],[0,0.65],[-1,1],[-1,1]],
+  "objective": "MAE30/RMSE30/MAPE10/Mask15/Mask15 smooth worst-window + 0.003 L2",
+  "guards": "All five metrics separately non-degrading against GPU1 in both fit windows",
+  "controls": "No Sunday label access; no audit-driven retune; reject if not superior to incumbent. Inherited forecasts and existing head provenance unchanged."
+}

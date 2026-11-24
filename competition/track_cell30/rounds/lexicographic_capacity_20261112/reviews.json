@@ -1,0 +1,27 @@
+{
+  "attempt": 18,
+  "reviewers": {
+    "overfitting": {
+      "agent": "/root/review_model_strategy",
+      "protocol_passed": true,
+      "performance_accepted": false,
+      "finding": "Preregistered a827eb PLAN/source/environment match. Same15D/initial16/budget acrossarms, primary maximin and hard16floors then secondary primarymin-1e-8fraction implemented. Frozen primary/secondary constraints reproduce, finalminimum0.1469967765%, +0.0013662663pp<0.01. Supportingbound signs/simplex/L1 support valid, direct witness uppermain0.147654551%,control0.147077640%; numerical fixed15D/2FIT only, notofficial/allmodels/exactproof. Uppermain below required0.1556305102% supports stopping thisbank weight permutations."
+    },
+    "data_distortion": {
+      "agent": "/root/review_official_validation",
+      "protocol_passed": true,
+      "performance_accepted": false,
+      "finding": "SixFITarrays/allmetrics/stages reproduce, independent risk-gradient error<=2.45e-10. Main q/p[.93587094,1.05290671]; retained floors andwindowconstraints hold. Secondary floor residual -3.60e-15fraction. Without LPsolve, lambda simplex,primary beta,r,J,weightedgradient and supportRHS match; added1e-7fraction allowance. Relaxed floors/windows valid conservative bound; primary not asserted exactglobal optimum (witnessgap0.0006567745pp). Matched/reference gates fail, no late/CSV/official."
+    },
+    "development_leakage": {
+      "agent": "/root/review_data_protocol",
+      "protocol_passed": true,
+      "performance_accepted": false,
+      "finding": "Three preregistered source/environment blobs match; no selection/eval incommit. Frozen solver stubs show exactly4SLSQP and2LP calls, all risklabels equal17340FITpoints/15directions. Forbidden1439/864/1149,parentreports,14late,rawCSV,legacy,parentoptimizers still reproduce selection/eval/6arrays. columns1439 fails beforeteacher. Boundwitness onlyFIT; cannot infer official1%infeasibility. No writes/train/GPU/reoptimization."
+    }
+  },
+  "decision": "retain_nonregressing_partial_research_but_reject_comparison_gates_and_stop_fixed_bank_weight_sweeps",
+  "accepted_improvement_count": 0,
+  "official_target_each_gain_pct": 1,
+  "official_submission": false
+}

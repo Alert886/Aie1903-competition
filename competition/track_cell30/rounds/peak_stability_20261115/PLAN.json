@@ -1,0 +1,11 @@
+{
+  "objective": "Improve all five losses beyond balanced_event_calibration while preserving its four non-RMSE gains, specifically repair later-window peak RMSE. Report failure rather than treating training improvement as acceptance.",
+  "reference_commit": "d724557d424cf26c7aa406af33bec33b7a1f2bbb",
+  "baseline": "Both previous balanced_event_calibration and exact same Substantial parent; no formal-only parent swap",
+  "data": "Existing weekday labels only, source indices 290..1727. Keep evaluation origins 861,1150,1439 and formal origin1728; fit only resolved targets strictly earlier than origin.",
+  "first_diagnosis": "Break later-window incremental MSE into known forecast flow/probability groups and diagnostic actual flow groups; compare body and tail conditional mean biases and magnitude distributions.",
+  "first_experiment": "Four fixed hurdle mean ablations: original conditional means; normalized tail-residual model; normalized body-residual model; both. Keep original event classifier, fixed calibration procedure, middle anchor, flow gate and bounds. Depth2, four leaves,60rounds, minleaf300, seed1903; no parameter or outer-window coefficient sweep.",
+  "residual_derivation": "Fit z=(y-native_conditional_mean)/scale with weights proportional to scale^2, scale=max(parent,1m), so squared loss is the original units up to a constant. Predictions remain conditional-body[0,3m] and conditional-tail>=3m.",
+  "anti_overfit": "These dates were reused extensively and are not blind. No Cell/hour exclusions selected from observed outer outcomes, no official-score parameter fitting, no Sunday reads. Choose mechanism changes, keep all failed results, freeze before uncertainty/replay checks.",
+  "delivery": "No official submission. Export only if pooled five losses improve over the previous balanced candidate and the original parent, inspect date stability and uncertainty; sync completed research including failures to GitHub. If not achieved, retain prior CSV and report no accepted replacement."
+}

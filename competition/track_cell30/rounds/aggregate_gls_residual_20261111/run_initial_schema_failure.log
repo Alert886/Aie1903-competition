@@ -1,0 +1,18 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+`torch_dtype` is deprecated! Use `dtype` instead!
+861 HINDCAST 282
+Traceback (most recent call last):
+  File "/root/aie1903/aggregate_gls_20261111/run_aggregate.py", line 135, in <module>
+    main()
+  File "/root/aie1903/aggregate_gls_20261111/run_aggregate.py", line 130, in main
+    run(model,origin)
+  File "/root/aie1903/aggregate_gls_20261111/run_aggregate.py", line 87, in run
+    calibration_raw,calibration = predict(model,history[:cut],times[:cut],times[cut:])
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/aie1903/aggregate_gls_20261111/run_aggregate.py", line 61, in predict
+    columns = [next(c for c in result.columns if c not in {"id","timestamp","predictions"} and
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/aie1903/aggregate_gls_20261111/run_aggregate.py", line 62, in <genexpr>
+    abs(float(c)-level)<1e-12) for level in LEVELS]
+        ^^^^^^^^
+ValueError: could not convert string to float: 'target_name'

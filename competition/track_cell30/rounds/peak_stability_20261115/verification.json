@@ -1,0 +1,54 @@
+{
+  "status": "passed_new_layer_integrity_checks",
+  "tested_variants_including_control": 20,
+  "new_variants": 19,
+  "checks": {
+    "861": {
+      "future_actual_arrays_and_later_forecast_banks_mutated": true,
+      "features_training_matrices_calibration_and_final_prediction_unchanged": true
+    },
+    "1150": {
+      "future_actual_arrays_and_later_forecast_banks_mutated": true,
+      "features_training_matrices_calibration_and_final_prediction_unchanged": true
+    },
+    "1439": {
+      "future_actual_arrays_and_later_forecast_banks_mutated": true,
+      "features_training_matrices_calibration_and_final_prediction_unchanged": true,
+      "actual_retraining_mutation_test_and_saved_model_match": true
+    }
+  },
+  "saved_model_replay_max_abs": 0.0,
+  "performance": {
+    "metrics": [
+      415836.7732276838,
+      843885.9144464541,
+      32.533562708531186,
+      29.727977502128716,
+      26.17630520158164
+    ],
+    "gain_parent_pct": [
+      0.1174952368437121,
+      0.022943754252835458,
+      0.11561862289135583,
+      0.14942471619830977,
+      0.31087437634367276
+    ],
+    "gain_previous_pct": [
+      0.006764170423589899,
+      0.004455809278991474,
+      0.0025203689635655557,
+      0.0034292866247342957,
+      0.008926101194084435
+    ],
+    "all_five_better_than_previous": true,
+    "all_five_better_than_parent": true
+  },
+  "runtime": {
+    "python": "3.13.5 (tags/v3.13.5:6cb20a2, Jun 11 2025, 16:15:46) [MSC v.1943 64 bit (AMD64)]",
+    "numpy": "2.4.1",
+    "pandas": "2.3.3",
+    "scipy": "1.18.1",
+    "lightgbm": "4.7.0"
+  },
+  "scope": "Actual retraining invariance at1439 plus three nontrivial feature/calibration future-mutation tests. These do not remove legacy parent/Sunday selection exposure or establish independent performance/generalization."
+}

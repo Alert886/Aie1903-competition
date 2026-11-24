@@ -1,0 +1,502 @@
+{
+  "role": "data_integrity",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "review_finalized": true,
+  "blockers": [
+    {
+      "scope": "performance",
+      "detail": "mixture minimum source FIT gain=-0.12302629170650725%, all_four=-0.030067434368352686%; both below frozen original full-performance pre-late >=0.01% gate, and legacy nonregression also fails. No arm qualifies for1439."
+    }
+  ],
+  "findings": [
+    {
+      "id": "D01",
+      "severity": "info",
+      "title": "投影五个预测风险差公式成立",
+      "detail": "令u=alpha*delta，MAE差为sum mass*(|p+u-q|-|p-q|)；MSE差为total*u²+2u*(total*p-sum mass*q)。单调平方根使同一分布下MSE不增足以约束RMSE不增。MAPE和两掩码风险使用mass/max(q,1)乘同一绝对差，分别限定q>0、q>=300000、q>=1000000。各query的正归一化常数与100因子不改变不增约束，空mask为零约束。小型非对称独立fixture核得最大相对误差<1e-15。"
+    },
+    {
+      "id": "D02",
+      "severity": "info",
+      "title": "4教师与84支持点轴及求根正确",
+      "detail": "原生支持为4×21×289×30；mixture按teacher-major展为1×84×289×30，每个teacher native21 midpoint mass乘1/4，总质量1。all_four保留四个假设分别要求五项全不增，未错误沿teacher轴求和。逆变换逐位一致；真实支持无负值，861/1150分别有1613/1867个零点，正支持最小14.25，max(q,1)在实际正支持上不改变逆权。各风险关于alpha凸且0可行，因此[0,1]可行集为包含0的区间，固定40次二分有效；deterministic root与2/3相差6.1e-13，最优点禁动、安全方向全动、conflicting expert robust禁动/mixture全动fixtures均通过。"
+    },
+    {
+      "id": "D03",
+      "severity": "info",
+      "title": "原20固定分量、概率投影及实际保存输出可复核",
+      "detail": "input receipt的20保存预测/CONTRACT/本轮计划SHA全部匹配；新输入是20 source实际输出减原source，先按各parent15%帽再乘alpha。Projection及build不接收真值，标签只在固定输出完成后的fit_report评分使用。无需重训或重跑旧模型。对12份保存输出直接重算五项预测风险差，scaled最大正残差1.384968228518451e-17，属于浮点误差，最大实际点幅度9.2359864%<15%。在每个bank仅抽禁动/全动/部分移动各1点，36个40步root结果与保存预测精确一致，未全链重跑。actual all_four alpha逐点不大于mixture（浮点容差1e-9）。"
+    },
+    {
+      "id": "D04",
+      "severity": "low",
+      "title": "内部alpha计数与保存输出变动计数需区分",
+      "detail": "selection的disabled_points/full_points/partial_points按内部alpha==0/==1/介于0和1统计；每bank有13–22个极小正alpha，p+alpha*delta在float64中舍入回p，所以实际保存不变点略多。例如mixture861 source内部8274/323/73，实际保存8287/323/60。抽样确认alpha=2.1827872842550278e-11、delta=.326481775555294，对p尝试改变量7.1264e-12小于其半ULP，故输出不变。这是诊断口径，不影响预测/风险/成绩/拒绝；已通知主代理建议加口径澄清。"
+    },
+    {
+      "id": "D05",
+      "severity": "info",
+      "title": "真实评分、门槛和拒绝准确",
+      "detail": "独立用原始流量MAE/RMSE、百分比MAPE、truth>=300000/1000000掩码重算12份保存预测，最大指标误差3.4924596548080444e-10、gain误差2.220446049250313e-14个百分点。mixture/source861五项均退步，1150最差MAPE=-.12302629%；all_four/source两个FIT窗五项均退步。原20完整分量FIT改善不意味着逐query预测风险投影保留真实改善。当前明确以原full .01%而非fittedblend .1%pilot作prelate门槛，登记透明且两arm仍失败。chosen=null、late=false、accepted=false、official=false，与无1439/results/predictions文件一致。预测分布不增证书不保证真实风险下降。"
+    }
+  ],
+  "next_directions": [
+    "关闭本投影候选，保留两个固定arm失败；不据分数调expert约束、mass、40步root或门槛，不构建1439/CSV/官网。",
+    "诊断说明内部alpha类别与实际保存输出是否改变的区别；分数和拒绝证据有效，无需重投影或重算。",
+    "保留本轮是受已见20结果触发的post-hoc开发假设，不能视为新的盲验证。"
+  ],
+  "evidence": {
+    "scope": "只核新增Projection数学、4/84轴、tiny preflight与36个代表root、保存输出约束/真实FIT分数；旧模型/概率/源预测映射及评分定义证据复用。未训练、未读Sunday/全周/Grid raw CSV、未读其他审查员结果。",
+    "files": [
+      "batch21/PREDECLARED.json",
+      "batch21/run.py",
+      "batch21/input_receipt.json",
+      "batch21/preflight.json",
+      "batch21/selection.json",
+      "batch21/fit_predictions.npz",
+      "batch20/postfreeze/predictions.npz",
+      "batch20/CONTRACT.json",
+      "batch20/postfreeze/results.json",
+      "许可weekday_train.csv与既有冻结Substantial四教师21Q/R65/R81预测"
+    ],
+    "receipt_all_sha_match": true,
+    "formula_fixture": {
+      "formula_relative_errors": [
+        0,
+        9.816623136710883e-16,
+        5.551115123125783e-17,
+        1.3877787807814457e-17,
+        3.469446951953614e-18
+      ],
+      "empty_mask_constraints_zero": true,
+      "preflight": {
+        "deterministic_support_root": 0.6666666666660603,
+        "analytic_root": 0.6666666666666666,
+        "at_optimum_alpha": 0,
+        "safe_small_step_alpha": 1,
+        "conflicting_expert_robust_alpha": 0,
+        "same_fixture_mixture_alpha": 1,
+        "iterations": 40
+      },
+      "clarification_exists": false
+    },
+    "support_axis": {
+      "861": {
+        "shape": [
+          4,
+          21,
+          289,
+          30
+        ],
+        "minimum": 0,
+        "zero_count": 1613,
+        "negative_count": 0,
+        "mixture_mass_sum": 1,
+        "each_teacher_mass_sum": 1
+      },
+      "1150": {
+        "shape": [
+          4,
+          21,
+          289,
+          30
+        ],
+        "minimum": 0,
+        "zero_count": 1867,
+        "negative_count": 0,
+        "mixture_mass_sum": 1,
+        "each_teacher_mass_sum": 1
+      }
+    },
+    "independent_support_details": {
+      "861": {
+        "positive_support_min": 14.25,
+        "support_0_to_1_count": 0,
+        "rounded_positive_alpha_examples": [
+          {
+            "index": [
+              66,
+              20
+            ],
+            "alpha": 2.1827872842550278e-11,
+            "delta": 0.326481775555294,
+            "attempted_change": 7.126402682230997e-12,
+            "parent_ulp": 1.4551915228366852e-11
+          },
+          {
+            "index": [
+              41,
+              29
+            ],
+            "alpha": 9.094947017729282e-13,
+            "delta": 3.489275487139821,
+            "attempted_change": 3.1734775685798204e-12,
+            "parent_ulp": 7.275957614183426e-12
+          }
+        ]
+      },
+      "1150": {
+        "positive_support_min": 14.25,
+        "support_0_to_1_count": 0,
+        "rounded_positive_alpha_examples": [
+          {
+            "index": [
+              61,
+              28
+            ],
+            "alpha": 4.547473508864641e-12,
+            "delta": 3.047298504738137,
+            "attempted_change": 1.3857509223899511e-11,
+            "parent_ulp": 2.9103830456733704e-11
+          },
+          {
+            "index": [
+              69,
+              12
+            ],
+            "alpha": 5.4569682106375694e-12,
+            "delta": 4.688805952377152,
+            "attempted_change": 2.558666502797033e-11,
+            "parent_ulp": 5.820766091346741e-11
+          }
+        ]
+      }
+    },
+    "actual_output_risk_and_bounds": {
+      "mixture_861_source": {
+        "max_predicted_risk_increase_scaled": 2.5029823591364575e-18,
+        "max_physical_fraction": 0.08438109286410035
+      },
+      "mixture_861_R65": {
+        "max_predicted_risk_increase_scaled": 0,
+        "max_physical_fraction": 0.08302817493540487
+      },
+      "mixture_861_R81": {
+        "max_predicted_risk_increase_scaled": 0,
+        "max_physical_fraction": 0.08313686629376389
+      },
+      "all_four_861_source": {
+        "max_predicted_risk_increase_scaled": 0,
+        "max_physical_fraction": 0.06231698273299255
+      },
+      "all_four_861_R65": {
+        "max_predicted_risk_increase_scaled": 2.5394047758683924e-18,
+        "max_physical_fraction": 0.06615309905850641
+      },
+      "all_four_861_R81": {
+        "max_predicted_risk_increase_scaled": 0,
+        "max_physical_fraction": 0.061868721651872294
+      },
+      "mixture_1150_source": {
+        "max_predicted_risk_increase_scaled": 2.927345865710862e-18,
+        "max_physical_fraction": 0.09235986365051414
+      },
+      "mixture_1150_R65": {
+        "max_predicted_risk_increase_scaled": 9.147955830346444e-20,
+        "max_physical_fraction": 0.04976572925892288
+      },
+      "mixture_1150_R81": {
+        "max_predicted_risk_increase_scaled": 1.384968228518451e-17,
+        "max_physical_fraction": 0.08898012867104363
+      },
+      "all_four_1150_source": {
+        "max_predicted_risk_increase_scaled": 0,
+        "max_physical_fraction": 0.05624618971192583
+      },
+      "all_four_1150_R65": {
+        "max_predicted_risk_increase_scaled": 0,
+        "max_physical_fraction": 0.02344971954336256
+      },
+      "all_four_1150_R81": {
+        "max_predicted_risk_increase_scaled": 0,
+        "max_physical_fraction": 0.05481643420709393
+      }
+    },
+    "alpha_count_vs_actual_output": [
+      {
+        "arm": "mixture",
+        "origin": 861,
+        "parent": "source",
+        "actual_saved_output": {
+          "unchanged": 8287,
+          "full": 323,
+          "partial": 60
+        },
+        "internal_alpha": {
+          "disabled": 8274,
+          "full": 323,
+          "partial": 73
+        }
+      },
+      {
+        "arm": "mixture",
+        "origin": 861,
+        "parent": "R65",
+        "actual_saved_output": {
+          "unchanged": 8379,
+          "full": 222,
+          "partial": 69
+        },
+        "internal_alpha": {
+          "disabled": 8363,
+          "full": 222,
+          "partial": 85
+        }
+      },
+      {
+        "arm": "mixture",
+        "origin": 861,
+        "parent": "R81",
+        "actual_saved_output": {
+          "unchanged": 8295,
+          "full": 307,
+          "partial": 68
+        },
+        "internal_alpha": {
+          "disabled": 8282,
+          "full": 307,
+          "partial": 81
+        }
+      },
+      {
+        "arm": "all_four",
+        "origin": 861,
+        "parent": "source",
+        "actual_saved_output": {
+          "unchanged": 8503,
+          "full": 133,
+          "partial": 34
+        },
+        "internal_alpha": {
+          "disabled": 8487,
+          "full": 133,
+          "partial": 50
+        }
+      },
+      {
+        "arm": "all_four",
+        "origin": 861,
+        "parent": "R65",
+        "actual_saved_output": {
+          "unchanged": 8546,
+          "full": 93,
+          "partial": 31
+        },
+        "internal_alpha": {
+          "disabled": 8529,
+          "full": 93,
+          "partial": 48
+        }
+      },
+      {
+        "arm": "all_four",
+        "origin": 861,
+        "parent": "R81",
+        "actual_saved_output": {
+          "unchanged": 8513,
+          "full": 126,
+          "partial": 31
+        },
+        "internal_alpha": {
+          "disabled": 8497,
+          "full": 126,
+          "partial": 47
+        }
+      },
+      {
+        "arm": "mixture",
+        "origin": 1150,
+        "parent": "source",
+        "actual_saved_output": {
+          "unchanged": 7973,
+          "full": 611,
+          "partial": 86
+        },
+        "internal_alpha": {
+          "disabled": 7953,
+          "full": 611,
+          "partial": 106
+        }
+      },
+      {
+        "arm": "mixture",
+        "origin": 1150,
+        "parent": "R65",
+        "actual_saved_output": {
+          "unchanged": 8214,
+          "full": 387,
+          "partial": 69
+        },
+        "internal_alpha": {
+          "disabled": 8192,
+          "full": 387,
+          "partial": 91
+        }
+      },
+      {
+        "arm": "mixture",
+        "origin": 1150,
+        "parent": "R81",
+        "actual_saved_output": {
+          "unchanged": 7940,
+          "full": 622,
+          "partial": 108
+        },
+        "internal_alpha": {
+          "disabled": 7920,
+          "full": 622,
+          "partial": 128
+        }
+      },
+      {
+        "arm": "all_four",
+        "origin": 1150,
+        "parent": "source",
+        "actual_saved_output": {
+          "unchanged": 8442,
+          "full": 169,
+          "partial": 59
+        },
+        "internal_alpha": {
+          "disabled": 8421,
+          "full": 169,
+          "partial": 80
+        }
+      },
+      {
+        "arm": "all_four",
+        "origin": 1150,
+        "parent": "R65",
+        "actual_saved_output": {
+          "unchanged": 8560,
+          "full": 97,
+          "partial": 13
+        },
+        "internal_alpha": {
+          "disabled": 8541,
+          "full": 97,
+          "partial": 32
+        }
+      },
+      {
+        "arm": "all_four",
+        "origin": 1150,
+        "parent": "R81",
+        "actual_saved_output": {
+          "unchanged": 8490,
+          "full": 145,
+          "partial": 35
+        },
+        "internal_alpha": {
+          "disabled": 8470,
+          "full": 145,
+          "partial": 55
+        }
+      }
+    ],
+    "representative_root_checks_count": 36,
+    "representative_partial_examples": [
+      {
+        "arm": "mixture",
+        "origin": 861,
+        "parent": "source",
+        "kind": "partial",
+        "index": [
+          2,
+          28
+        ],
+        "alpha": 0.22075547158874542,
+        "saved_prediction_exact": true
+      },
+      {
+        "arm": "mixture",
+        "origin": 861,
+        "parent": "R65",
+        "kind": "partial",
+        "index": [
+          1,
+          26
+        ],
+        "alpha": 0.25911277040177083,
+        "saved_prediction_exact": true
+      },
+      {
+        "arm": "mixture",
+        "origin": 861,
+        "parent": "R81",
+        "kind": "partial",
+        "index": [
+          2,
+          28
+        ],
+        "alpha": 0.14421159177345544,
+        "saved_prediction_exact": true
+      },
+      {
+        "arm": "all_four",
+        "origin": 861,
+        "parent": "source",
+        "kind": "partial",
+        "index": [
+          7,
+          5
+        ],
+        "alpha": 0.254606679817698,
+        "saved_prediction_exact": true
+      }
+    ],
+    "all_four_alpha_le_mixture": true,
+    "independent_scoring": {
+      "metric_order": [
+        "MAE",
+        "RMSE",
+        "MAPE",
+        "MAPE_ge_300000",
+        "MAPE_ge_1000000"
+      ],
+      "max_abs_metric_error": 3.4924596548080444e-10,
+      "max_abs_gain_pp_error": 2.220446049250313e-14,
+      "minimum_source_FIT_gain_pct": {
+        "mixture": -0.12302629170650725,
+        "all_four": -0.030067434368352686
+      },
+      "source_861_mixture_gain_pct": {
+        "MAE": -0.004870066295681319,
+        "RMSE": -0.0173615656727355,
+        "MAPE": -0.020789741579130272,
+        "MAPE_ge_300000": -0.017346817014596283,
+        "MAPE_ge_1000000": -0.03640246744940345
+      },
+      "source_1150_mixture_gain_pct": {
+        "MAE": 0.0006104802779072216,
+        "RMSE": 0.01334219194636388,
+        "MAPE": -0.12302629170650725,
+        "MAPE_ge_300000": -0.0114658954085467,
+        "MAPE_ge_1000000": 0.005748437665897832
+      },
+      "source_861_all_four_gain_pct": {
+        "MAE": -0.009028287626300369,
+        "RMSE": -0.022629742523472274,
+        "MAPE": -0.009648268100126423,
+        "MAPE_ge_300000": -0.012066191847792673,
+        "MAPE_ge_1000000": -0.030067434368352686
+      },
+      "source_1150_all_four_gain_pct": {
+        "MAE": -0.016035551484394617,
+        "RMSE": -0.008342157623664193,
+        "MAPE": -0.023932332163467684,
+        "MAPE_ge_300000": -0.017803605538113665,
+        "MAPE_ge_1000000": -0.016138393348752444
+      }
+    },
+    "terminal": {
+      "chosen_before1439": null,
+      "late1439_built_or_scored": false,
+      "accepted_upgrade": false,
+      "official_submission": false
+    },
+    "audit_note": "首个独立检查误将实际q=0直接相除，产生本审查脚本的0/0；已按明确max(q,1)及q>0掩码修正后验证。生产投影实现未出现该问题。",
+    "runtime": "py -3.13 -X utf8; sys.dont_write_bytecode=True; no model training"
+  }
+}

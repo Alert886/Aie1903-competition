@@ -1,0 +1,155 @@
+{
+  "role": "independent_overfitting_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "review_finalized": true,
+  "verdict_scope": "仅审batch30固定11方向的新拟合class、固定分组/选择、真实FIT资格、冻结后唯一protected输出及实际1439拒绝。旧方向的数据/模型边界复用，不重审全链；protocol_pass不表示性能合格。",
+  "blockers": [
+    {
+      "kind": "performance",
+      "finding": "1439 source MAE−0.0024330762%、RMSE+0.1582066330%、MAPE−0.3914114362%、M3−0.0773489695%、M1−0.1971239977%；四项退步，原逐窗门槛失败。R65/R81也有1439退步，原legacy非退门槛失败。pooled五项正不能覆盖这些失败。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "info",
+      "topic": "固定旧composite与新的meta拟合class",
+      "finding": "旧25的39权重theta逐项冻结，先合成一个方向；其余十列是29relative五方向与27PAVA减13scalar五方向。差方向及每列按15%source cap后进入11维box±.5、L1≤1的单一meta层，未重开旧39系数。实际full/off11列与该构造逐点完全一致。",
+      "implication": "新增的是依赖已选择旧composite和部分失败组件的受约束meta模型，不是11个独立来源或独立证据。27单调性只属于其各teacher；差方向和signed组合均无最终单调保证。旧25 late失败保留，本次不得追认为25成功。",
+      "evidence": [
+        "PREDECLARED.json:3-4",
+        "prepare.py:16-25",
+        "basis.json",
+        "fit_inputs.npz",
+        "../batch25/FREEZE.json（仅冻结权重复用）"
+      ]
+    },
+    {
+      "id": "F2",
+      "severity": "info",
+      "topic": "分组为已知历史条件而非新日期",
+      "finding": "分组为第一288条weekday流量均值的稳定排序，三组各10Cell；已用旧28纯history缓存交叉核实排名完全一致，实际时段为2024-12-02周一00:00–23:55，早于861。分组不随query flow或FIT结果更改，不剔除任何Cell；两FIT各组五risk mask非空，百万mask最少1110/1046点。",
+      "implication": "这些是同两FIT日期上的三个固定子群，不是新fold、三次独立复验或置信度保证；Cell、风险mask及同日时间点相关。分组方案由此前25已知late失败促发，本次事前固定不等于1439从未曝光。group约束只保护训练FIT场景，不能称未见日期上各group已获保证。",
+      "evidence": [
+        "PREDECLARED.json:5-8",
+        "prepare.py:12-15,26-33",
+        "basis.json",
+        "../batch28/inputs/861.npz（只读首288历史及timestamps交叉核对）"
+      ]
+    },
+    {
+      "id": "F3",
+      "severity": "info",
+      "topic": "FIT真实通过且没有改门槛追分",
+      "finding": "protected Clarabel一次146迭代、status optimal；实际full最弱.3131282453887829%，legacy最弱.3136742386292024%，group最弱.000010000454919723012%，L1=.9999999999940455、box/L1/budget violation0、FIT各parent clip0，budget最高.590712。最小只读重算全部full/off/global/group真实风险，保存reports最大差2.22e-14pp，均按原门槛通过。",
+      "implication": "报告的fallback=.318918903979859%只统计非重复1150off；861off与full相同，被预声明省略。因此全两窗off最弱实际为.3131282454%，仍超过.1%，不改变资格。group约.00001%是数值buffer量级，不是有实用幅度的泛化余量。事前明确不要求超过失败25的.489%FIT，改变的是新研究目标/比较角色，原最终三窗及legacy门槛未变。",
+      "evidence": [
+        "PREDECLARED.json:6-8",
+        "solve.py:13-55",
+        "protected.json",
+        "fit_inputs.npz",
+        "本审查仅固定weights的风险/预算复核，无新求解"
+      ]
+    },
+    {
+      "id": "F4",
+      "severity": "info",
+      "topic": "选择次数与唯一可部署arm",
+      "finding": "只进行了matched全局约束与protected增加group约束两次固定Clarabel求解；两者status optimal，matched FIT更高(.4415308%)但仅诊断。唯一protected的选择角色在FIT前声明，selection/FREEZE/late均禁止matched替补；未追加SCS、求解设置、groups、cap或权重搜索。",
+      "implication": "新增group约束是同拟合数据上的容量限制；同11方向、同solver比较可描述本次约束代价，不能称groups产生独立验证或证明未来稳健性。18个protected人口/场景风险块仍共享两日期与大量标签。历史反复FIT曝光和旧方向选择总量不能因压成11列而清零。",
+      "evidence": [
+        "PREDECLARED.json:4-8",
+        "solve.py:19-27,60-68",
+        "selection.json",
+        "matched.json",
+        "protected.json",
+        "FREEZE.json"
+      ]
+    },
+    {
+      "id": "F5",
+      "severity": "info",
+      "topic": "meta L1不等于底层gross风险消除",
+      "finding": "11列meta L1≤1真实成立，旧composite系数约.405271。旧theta39原L1约7.636487；若仅把旧composite代数展开为其39列并保留其余十个meta列，名义pre-clip L1约3.689576，而非≤1。差方向自身还包含两个已拟合头，且clip使全链并非统一线性展开。",
+      "implication": "meta L1约束相对当前归一化11列有效，不能宣传底层全部原始模型系数gross L1也≤1或旧高容量/相消风险已消除。该展开数值也不能直接当作预测风险或证明失败原因。真正落实的幅度保障是各场景15%min三parent物理约束及实际输出检查；本次所有parent所有窗clip0，1439 source budget约.598648，幅度合规仍未防住风险退步。",
+      "evidence": [
+        "basis.json:frozen25_weights",
+        "FREEZE.json:weights",
+        "protected.json:L1,physical_budget_fraction",
+        "postfreeze/results.json:deployment_clip_counts",
+        "postfreeze/late_basis.npz; inputs/1439.npz（只读预测公式/预算）"
+      ]
+    },
+    {
+      "id": "F6",
+      "severity": "info",
+      "topic": "冻结后工作与登记诊断修复",
+      "finding": "FREEZE所列来源身份均验证通过，唯一late.py变化对应EVALUATION_REPAIR登记原/新SHA；登记内容为评分前诊断group truth字典索引修复和精确hash例外。weights与protected仍逐项相等。1439新建150条PAVA、150个scalar估计及一条冻结relative error forecast，无新神经网络训练；其训练/误差标签最大1438，共1103去重历史时刻336..1438。",
+      "implication": "当前worker文本与29原worker只将两表示循环改为relative-only完全一致（按Python文本换行语义比较）。未见借诊断bug改变候选/目标/gate或重选参数。唯一1439 source预测与saved11basis@FREEZE weights加source逐点相等；修复不抹旧失败，也不把历史已曝光1439称为新盲测。head-off仅是旧composite特定小head回退压力测试，仍不等于所有组件故障或新日期。",
+      "evidence": [
+        "FREEZE.json",
+        "EVALUATION_REPAIR.json",
+        "late.py:17-33,41-60,63-97",
+        "postfreeze/REMOTE_RECIPE.json",
+        "postfreeze/local_metadata.json",
+        "inputs/1439.json; inputs/1439.npz",
+        "postfreeze/predictions.npz"
+      ]
+    },
+    {
+      "id": "F7",
+      "severity": "info",
+      "topic": "pooled正而逐日失败，必须关闭",
+      "finding": "source pooled五项为+.363241/+.248768/+.109102/+.402902/+.214534%，但1439仅RMSE正，四项负；R65/R81 pooled同样全正而1439各有退步。三group在1439也各有负项，例如中组MAPE−.8430361%、高组RMSE−.1225659%。performance_gate_pass=false，accepted_upgrade=false，official_submission=false。",
+      "implication": "pooled包含两已优化FIT窗口，不能抵销late逐日门槛或作为独立泛化验证；group FIT保护未外推到1439。RMSE正收益与局部组件可保留为研究证据，不构成同CSV五项升级，更不能仅择有利group/metric宣称改善。按预案关闭protected11，不建matched1439、不换arm、权重、group、cap或强制head状态补救。",
+      "evidence": [
+        "postfreeze/results.json:comparisons",
+        "postfreeze/results.json:source_group_gain_pct_diagnostic",
+        "postfreeze/results.json:performance_gate_pass",
+        "PREDECLARED.json:4-8"
+      ]
+    }
+  ],
+  "next_directions": [
+    {
+      "priority": "must",
+      "action": "保持protected11失败与关闭；不评分matched1439或以其替补，不回调11/39权重、groups、cap或fallback状态，不生成候选CSV/提交。原25失败保持不变。"
+    },
+    {
+      "priority": "research",
+      "action": "保留原始固定候选、RMSE局部收益及group FIT/late差异作研究记录；将未来改进优先放在新增真实日期证据与事前定义的新机制。不要在同bank/同日期上继续改变分组或系数来追逐已知late结果。"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "PREDECLARED.json; prepare.py; basis.json; input_receipt.json",
+      "supports": "11方向冻结构造、Monday固定分组、两日期与独立性边界、门槛事前声明。"
+    },
+    {
+      "path": "solve.py; matched.json; protected.json; selection.json",
+      "supports": "两次一次性求解、唯一protected、真实FIT/physics/group资格；本审查只读固定weights重算核实。"
+    },
+    {
+      "path": "FREEZE.json; EVALUATION_REPAIR.json; late.py",
+      "supports": "原冻结保留、已登记诊断修复、禁止参数/arm/group回调及最终原门槛。"
+    },
+    {
+      "path": "postfreeze/REMOTE_RECIPE.json; postfreeze/local_metadata.json; inputs/1439.json",
+      "supports": "新因果PAVA/scalar和relative-only冻结推理，无新NN训练及最大历史标签1438。"
+    },
+    {
+      "path": "postfreeze/late_basis.npz; postfreeze/predictions.npz",
+      "supports": "唯一source1439输出逐点来自冻结11weights公式，无final source clip，幅度预算合规。"
+    },
+    {
+      "path": "postfreeze/results.json",
+      "supports": "1439逐项退步、pooled全正、三组负项与严格拒绝。"
+    }
+  ],
+  "review_limits": [
+    "只审新增meta模型与唯一完整结果，复用旧源/模型有效证据；未读其他审查员。",
+    "未重训、未执行solver/FIT、未读Sunday或全周原始CSV，未提交；仅检查保存输入/权重/预测与风险，写本review。",
+    "1439为已反复曝光的development日期；仅本冻结候选首次评分，不构成独立统计盲测。官网同CSV五项各降1%仍未达成。"
+  ]
+}

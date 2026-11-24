@@ -1,0 +1,20 @@
+{
+  "attempt": 9,
+  "accepted_improvements_before": 0,
+  "closest_prior": ["F15: TabPFN-TS incomplete access/socket attempts", "F31: foundation-conditioned tree teachers"],
+  "substantive_difference": "Actually run a local pretrained tabular PFN with explicitly pinned publicly accessible TabPFN-v2 regression weights on the causal foundation-feature table. Previous TabPFN attempts failed before prediction; matched LightGBM is not a TabPFN result.",
+  "evidence_for_retry": "Old cloud skip reports missing PriorLabs token; old local skip reports a Windows socket error.2026-11-11 Hugging Face metadata confirms Prior-Labs/TabPFN-v2-reg revision02a44705ff7790b50cded404bc59adb94da456a1 is ungated and its default regression checkpoint is44MB. No cloud inference or login is needed for this public v2 file.",
+  "resource_decision": "An unexecuted model family can provide a new error source. Download one44MB checkpoint and install pinned tabpfn9.2.0 in a separate server venv reusing installed CUDA Torch. Do not install/download the gated default3.5 model or modify the base environment.",
+  "checkpoint": {"repo": "Prior-Labs/TabPFN-v2-reg", "revision": "02a44705ff7790b50cded404bc59adb94da456a1", "file": "tabpfn-v2-regressor-v2_default.ckpt", "license": "Upstream public v2 license retained with attribution"},
+  "inputs": "Reuse attempt7 causal81-feature preparation, fixed seven-family q50 reference and prefix series scales. Only weekday history, no protected Sunday labels.",
+  "context": "Deterministically sample up to68 past feature rows perCell, at most2040 total per seed; uniform within eachCell, not stratified by future or true flow.",
+  "model": {"package": "tabpfn==9.2.0", "device": "RTX5090", "n_estimators": 2, "seeds": [1903, 42], "precision": "float32", "fit_mode": "fit_with_cache", "context_oom_fallback": "34 rows perCell only if memory failure before scoring, same fallback then used consistently"},
+  "heads": "Native predictive mean forRMSE; predicted median and discretized21-quantile probability support forMAE/MAPE/two masked MAPE actions. Physical values are fixed_reference+prefix_scale*normalized_residual; no future-derived correction.",
+  "quantiles": [0.01, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85, 0.90, 0.95, 0.99],
+  "blend": "Same5 prediction-gated nonnegative residual directions; seed sign agreement, per-direction18% limit, coefficient sum<=0.5,total<=9%.",
+  "stages": "Run teachers861/1150 and freeze pooled fit first. If FIT gate fails, stop before1439. If it passes, run the fixed1439 teacher and diagnostic once.1728 only after all necessary gates.",
+  "acceptance": "Attempt8 prospective protocol retained: FIT pooled each>=0.1%,1439 and3-window pooled each>=0.05%,each legacy separately pooled nonregressing, per-window regression<=1%,three independent role reviews. No old trial is retroactively accepted.",
+  "stop_condition": "Stop on unavailable public checkpoint/dependency failure or failed fit/diagnostic gate. No default-model substitution, token request, extra grid search, or new score-based feature tuning.",
+  "official": "Fixed Second Guarded base and same-file five-percent targets unchanged. No official submission before five effective improvements and joint review.",
+  "primary_sources": ["https://github.com/PriorLabs/TabPFN/tree/v9.2.0", "https://huggingface.co/Prior-Labs/TabPFN-v2-reg/tree/02a44705ff7790b50cded404bc59adb94da456a1", "https://github.com/PriorLabs/TabPFN/blob/v9.2.0/README.md"]
+}

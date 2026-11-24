@@ -1,0 +1,45 @@
+{
+  "status": "passed",
+  "same_stream_bitwise": true,
+  "maximum_abs_difference": 0.0,
+  "performance_labels_scored": false,
+  "saved_field_replay": true,
+  "replay_trace": {
+    "actual_prepare_static_calls": [
+      {
+        "rows": 32,
+        "group_counts": [
+          32
+        ],
+        "requested_horizon": 289,
+        "context_length": 571,
+        "finite_known_target_future": 0
+      }
+    ],
+    "seconds": 1.9331938279792666,
+    "peak_gpu_bytes": 6412641792,
+    "sampler_config": {
+      "num_samples": 128,
+      "ode_steps": 1,
+      "sampler_method": "parallel",
+      "max_output_patches": 30,
+      "source_sampling": "stratified",
+      "sampling_protocol": "global_strata_v1",
+      "final_step": "euler",
+      "model_evaluations_per_path": 1,
+      "amp": false,
+      "seed": 42,
+      "token_budget": 32768,
+      "path_chunked": true,
+      "packed_paths": true,
+      "history_cache": true,
+      "history_cache_min_tokens": 8192
+    },
+    "raw_negative_values": 7149,
+    "raw_shape": [
+      128,
+      289,
+      30
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "candidate": "balanced_event_calibration",
+  "formula": ".5*event_calibrated_flow+.5*severity_mean_calibration",
+  "weights": [
+    0.5,
+    0.5
+  ],
+  "weight_search": false,
+  "reason": "Frequency and squared-loss severity calibration optimize different estimates; take the fixed equal prediction average, preserving the bounded forecasting rule.",
+  "selection_exposure": "This integration follows exploratory component results on reused dates. Equal averaging removes a fitted mixture coefficient but does not eliminate selection bias.",
+  "evaluation": "Freeze recipe before computing paired block uncertainty; report per-window results and preserve both positive and negative evidence."
+}

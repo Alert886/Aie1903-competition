@@ -1,0 +1,17 @@
+REUSE_TORCH 2.14.1+cu130 /opt/aie-train/lib/python3.12/site-packages/torch/__init__.py
+Looking in indexes: https://pypi.doubanio.com/simple/
+ERROR: Ignored the following versions that require a different python version: 1.0.0 Requires-Python >=3.11,<3.12; 1.0.1 Requires-Python >=3.11,<3.12; 1.0.2 Requires-Python >=3.11,<3.12
+ERROR: Could not find a version that satisfies the requirement cisco-tsm==1.0.2 (from versions: none)
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: /root/aie1903/cisco_forecast_20261111/env/bin/python -m pip install --upgrade pip
+ERROR: No matching distribution found for cisco-tsm==1.0.2
+Traceback (most recent call last):
+  File "/root/aie1903/cisco_forecast_20261111/bootstrap.py", line 22, in <module>
+    if __name__=="__main__":main()
+                            ^^^^^^
+  File "/root/aie1903/cisco_forecast_20261111/bootstrap.py", line 17, in main
+    subprocess.run([str(python),"-m","pip","install","cisco-tsm==1.0.2"],check=True)
+  File "/root/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/root/aie1903/cisco_forecast_20261111/env/bin/python', '-m', 'pip', 'install', 'cisco-tsm==1.0.2']' returned non-zero exit status 1.

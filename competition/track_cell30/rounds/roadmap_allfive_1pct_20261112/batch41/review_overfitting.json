@@ -1,0 +1,126 @@
+{
+  "role": "independent_overfitting_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "review_finalized": true,
+  "verdict_scope": "仅审batch41新age-adjusted Gaussian AR1/Kalman误差状态估计、plug-in与MLE角色、static配对和实际失败关线。旧29表示/来源与06 solver证据复用，不重优化或重读原始Sunday。",
+  "blockers": [
+    {
+      "kind": "performance",
+      "finding": "dynamic minFIT=.0026552243280630883% <.1%，相对max(static,.05231915690124822%的13directscalar)下降.04966393257318513pp，未达+.01pp。static仅.00037380955828503204%且不得fallback；chosen=None，无1439/CSV/官网资格。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "info",
+      "topic": "新局部状态估计器而非变换重试",
+      "finding": "history z=asinh(((y−p)/p)/.15)及其时间/source/lead序列与29已保存relative_history逐位相同。新内容是共享lead线性趋势、显式Gaussian emission及共享AR1/Kalman状态滤波；不调用Cisco/新foundation、NN、public adapter或旧bank。训练数据仍为原始336..o−1的525/814个唯一past时间，query P只在物理support解码时使用。",
+      "implication": "确为固定新估计模型，不是29asinh尺度/表示再扫或重开38–40已关闭家族。误差流只在本轮wrapper层使用已发生label与先前issued forecasts；SourceS的旧Sunday/开发选择继承不被重置，也不能称pure unseen OOF。",
+      "evidence": [
+        "PREDECLARED.json:3-4",
+        "state_model.py:13-22,72-79",
+        "fit_heads.npz:*_history_z,*_history_age,*_history_target_rows,*_history_source",
+        "../batch29/inputs/*.npz（仅表示/序列匹配复核）"
+      ]
+    },
+    {
+      "id": "F2",
+      "severity": "info",
+      "topic": "只两参数进NLL，不等于整个模型仅两参数",
+      "finding": "每origin先由prefix估计mu30、sigma30及共享OLS age beta1，共61个plug-in estimates，再仅优化phi/kappa两个共享参数；不是所有参数的joint MLE。两arm共用相同moments/age公式。filtered mean30与common posterior variance由固定滤波递推得到，不单独调权。mu残差均值误差≤1.13e-15、sigma population std误差≤2.23e-16与保存参数相符。",
+      "implication": "相较高容量NN是低维结构，但仍包含数据估计的moments、30状态与外层signed系数，不能宣称总共只有2个自由估计量。30Cell共享phi/kappa及标准化可聚合信息，也有横截面相关性；T×30并非同等数量独立观测。static配对控制对齐了moments，不能把动态改进当全模型无过拟合证明。",
+      "evidence": [
+        "PREDECLARED.json:5-6",
+        "state_model.py:23-45",
+        "models.json",
+        "selection.json:models",
+        "fit_heads.npz（只读moments一致性核实）"
+      ]
+    },
+    {
+      "id": "F3",
+      "severity": "info",
+      "topic": "固定NLL拟合与新forecast发行的假设",
+      "finding": "每prefix一次固定start[.9,.5]、固定bounds/100maxiter/原ftol/gtol的L-BFGS-B；两MLE均success，7/9迭代、24/30函数eval，没有多起点/phi网格或看FIT调衰减。phi=.8331082468/.8148770304、kappa=.7575594215/.7646505719；动态transient半衰期约3.80/3.39个5分钟步，即约19/17分钟。",
+      "implication": "函数eval是同一次训练likelihood优化，不是独立风险候选；MLE成功只说明声明模型下数值收敛。短衰减属于Kalman transient，静态mu+beta*age项仍贯穿289步，不应称整个校正都会快速消失。把上一issued forecast的残差状态带入新forecast发行是模型假设，age调整不能证明状态平稳或跨发行可转移。",
+      "evidence": [
+        "PREDECLARED.json:6-7,10",
+        "state_model.py:29-54",
+        "models.json:phi,kappa,iterations,evaluations",
+        "selection.json:prefix_MLE_failed"
+      ]
+    },
+    {
+      "id": "F4",
+      "severity": "info",
+      "topic": "方差/求积正确性不代表概率校准",
+      "finding": "保存dynamic预测方差正，固定mean/variance与模型公式在float64舍入内一致，phi=0退化static检查已执行。31个固定Gauss-Hermite节点/归一化weights对每点Gaussian做数值求积；不是随机样本、31个拟合或31日期。物理support仍为max(P*(1+.15*sinh(z)),0)，inverse-mask动作采用预测support与固定denom floor1。",
+      "implication": "内部协方差递推和恒等检查只验证该假设下的实现，不能当真实概率校准/coverage。Cells相关、重尾、发行切换均违反理想独立Gaussian；非负clamp引入零质量，不是截断Gaussian重新归一。极大但有限support（trace约1.6e13–9.5e13）说明非线性尾部敏感，不授权再挑nodes/tails/decay。五action最后15%cap和signed L1边界只保幅度，不保风险收益。",
+      "evidence": [
+        "PREDECLARED.json:6-9",
+        "state_model.py:46-65,74-81",
+        "selection.json:quadrature_traces,phi0_static_identity_passed",
+        "fit_heads.npz:*_mean,*_variance"
+      ]
+    },
+    {
+      "id": "F5",
+      "severity": "info",
+      "topic": "选择次数、日期与static角色",
+      "finding": "本轮一个moment/emission/AR1/31point recipe；两causal prefix MLE，随后static/dynamic各一次冻结06 signed5外FIT（10/18次SLSQP迭代），仅dynamic可晋级，static_not_fallback=true。两个NLL拟合只见past labels，外层FIT明确使用861/1150真实labels学习5个共享signed系数并选择；没有随机seed或backtest重排。",
+      "implication": "2个prefix、30latent states和31求积点都不增加独立测试日期。1150 history含已发生的861窗label，合法因果使用也使两个窗口不独立；历轮曝光仍在。模型/decoder同表示并不等于新盲测，也不能把静态较小正收益改成备用路线。",
+      "evidence": [
+        "PREDECLARED.json:8-10",
+        "state_model.py:72-93",
+        "selection.json",
+        "models.json:history_times"
+      ]
+    },
+    {
+      "id": "F6",
+      "severity": "info",
+      "topic": "真实失败、有限局部增益与停止",
+      "finding": "dynamic .0026552243%比matched static .0003738096%高约.0022814148pp，但二者都极小且动态对预声明最佳scalar参考的增量为负。两外FIT success，violation约2.06e-14/2.24e-16，不是数值故障；eligible=false、chosen=null、selection_frozen=true、未建1439/accepted/官网。",
+      "implication": "不能以NLL收敛、正确方差或超过static代替.1%及最佳scalar+.01pp，更没有官方五项收益。可保留状态估计/数值实现和小幅FIT对照差异为研究产物，不能当已验证升级组件。局部模型失败不证明全部状态空间方法无效，但须按预案关闭，不再扫phi/kappa/age/bounds/optimizer/transform/旧bank混合。",
+      "evidence": [
+        "state_model.py:84-93",
+        "selection.json:arms,dynamic_increment_over_static_and_old_scalar_pp",
+        "PREDECLARED.json:selection,stop"
+      ]
+    }
+  ],
+  "next_directions": [
+    {
+      "priority": "must",
+      "action": "关闭当前age-adjusted Gaussian AR1/Kalman recipe；不建1439/候选CSV、不提交，不改phi/kappa、age、初值/bounds、optimizer、GH节点、尾部/变换/平滑或signed权重重试，static不fallback。"
+    },
+    {
+      "priority": "research",
+      "action": "保留明确的低维状态结构与prefix似然/外FIT角色。后续若实质新假设另立计划，应优先考虑真实不同日期证据及发行切换/重尾/相关性限制；不要以方差正、31节点或训练NLL作为概率已校准的证据。"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "PREDECLARED.json; state_model.py",
+      "supports": "固定新模型、共享plugin moments、两参数NLL、同31点解码、旧gates和停止。"
+    },
+    {
+      "path": "fit_heads.npz; ../batch29/inputs/*.npz",
+      "supports": "最小只读确认相同表示/尺度/时间source/lead，saved mean/variance正且符合公式，无新训练/优化。"
+    },
+    {
+      "path": "models.json; selection.json",
+      "supports": "两MLE一次性收敛、static/dynamic两外FIT、低于旧scalar及严格拒绝，未假称概率校准。"
+    },
+    {
+      "path": "selection.json:quadrature_traces,phi0_static_identity_passed",
+      "supports": "仅内部数值/分布恒等与尾部支持记录，不是独立统计验证。"
+    }
+  ],
+  "review_limits": [
+    "仅审新增局部状态估计及选择，旧29来源/表示和06求解器证据复用，未读其他审查。",
+    "未重跑MLE、solver/FIT、滤波训练或新系数搜索，未读Sunday/全周原始CSV或1439，未提交；只写本review。",
+    "protocol_pass认可实际执行和正确失败关线，不表示Gaussian假设成立、概率已校准、无继承污染或新独立日期；同CSV官网五项各降1%未达成。"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "trial": 1,
+  "selection_sha256": "c3398a91d202165e6ee44d5f17822712831fff9279edfe2a7cb88fde089f5599",
+  "reviewers": {
+    "overfitting": {
+      "agent": "/root/review_model_strategy",
+      "protocol_passed": true,
+      "performance_accepted": false,
+      "finding": "Fit uses 861/1150 only. All windows are previously inspected diagnostics. Weakest fitted gain 0.01337%, and 1439 masked-low regresses. Do not count or submit."
+    },
+    "data_distortion": {
+      "agent": "/root/review_official_validation",
+      "protocol_passed": true,
+      "performance_accepted": false,
+      "finding": "Recomputed all primary and legacy metrics; cache truth equals original weekday slices; prediction formula and identities reproduce exactly; maximum actual perturbation about 0.539%. No pseudo-label use."
+    },
+    "development_leakage": {
+      "agent": "/root/review_data_protocol",
+      "protocol_passed": true,
+      "performance_accepted": false,
+      "finding": "Weekday proxies rebuilt identically with Sunday/full-train reads blocked. New residual fit and gates use weekday labels and p/minutes only. Legacy Frozen replay reads inherited Sunday history after freeze and is not globally sealed."
+    }
+  },
+  "decision": "reject_and_keep_fixed_base",
+  "accepted_improvement_count": 0,
+  "official_submission": false
+}

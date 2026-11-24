@@ -1,0 +1,13 @@
+{
+  "arms": [
+    "native_peak_mean",
+    "empirical_tail_mean"
+  ],
+  "anchor": "unchanged middle_confidence",
+  "peak_probability": "group-calibrated forecast P(Y>=3m), squared",
+  "correction": ".25 * Ppeak^2 * clip(max(mean - parent,0),0,.2*parent)",
+  "tail_mean": "Native atom mean plus a half-weight, prefix-estimated signed residual of the last quantile bin; flow groups use the existing min(.5,n/(n+4000)) shrinkage.",
+  "reason": "Dropping downward corrections helps RMSE but loses relative-error gains. Add independent positive peak information instead. Native finite atoms cannot represent arbitrarily large observed exceedances.",
+  "no_oracle": "Historical observed tails are calibration labels only; query gate and correction use predicted atoms and frozen past calibration.",
+  "selection": "Two predeclared mechanisms, unchanged cap/blend. No search of thresholds or strength on reused evaluation windows."
+}

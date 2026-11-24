@@ -1,0 +1,17 @@
+{
+  "arms": [
+    "flow",
+    "past_bias_flow"
+  ],
+  "parameters": [
+    4,
+    8
+  ],
+  "reason": "Global sign coefficients cannot preserve the four historical gains while repairing RMSE; test a small conditional extension, not per-Cell overrides chosen on held-out errors.",
+  "flow_gate": "expit(log(parent/1m)/.35)",
+  "past_bias_gate": "expit(cell past relative mean error * n/(n+288) / .10); computed independently at each source origin",
+  "bounds": "Each sign multiplier in [0,2]; convex gates sum1; corrections bounded by10% of parent",
+  "fit": "maximin five gains, preserve the four old middle gains on prior resolved targets; fixed .0001 mean-square pull to1",
+  "failure": "failed constrained fit returns parent and is not called preserved gain",
+  "selection": "One control and one contextual extension; no outer-window parameter sweep"
+}

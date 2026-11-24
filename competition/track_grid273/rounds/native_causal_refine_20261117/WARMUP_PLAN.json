@@ -1,0 +1,12 @@
+{
+  "reason":"One-closed-day fitted meta coefficients failed to generalize RMSE to1150. Two-closed-day extended correction had all five gains at1439. Treat insufficient date diversity as no-adaptation, rather than override specific forecast timestamps.",
+  "minimum_closed_target_timestamps":576,
+  "minimum_closed_origin_days":2,
+  "causal_rule":"Use original extended_guarded recipe only when at least two complete289-row exact-parent residual days have resolved; otherwise output unchanged latest baseline. Same rule at historical and formal origins. This two-day rule was proposed after diagnostics on reused history, so it is development selection, not independent validation.",
+  "arms":["warmup_extended","warmup_extended_tiny_head"],
+  "tiny_head":"Optional additional equal5_s0.25 residual head, downward correction only, multiplied by max(1-(parent/10000),0)^2 * max(1-p10000/.08,0)^2. It uses prediction probabilities, not future truth, and cannot guarantee true-label mask separation.",
+  "acceptance":"Each pooled metric strict gain>0.0001%; all historical metrics non-regression; last1439all strict positive. Earliest861 and1150 are cold-start unchanged, explicitly not counted as improved dates. At least one nontrivial evaluation date required. Formal forecast must differ from baseline.",
+  "selection":"Highest minimum five pooled gain among these two fixed arms; retain both diagnostics. No official score input, no new source variant search.",
+  "limitations":"Only one nontrivial forward evaluation day remains after warmup, inherited and repeated history exposure. Cannot claim five-way official improvement or exclude overfitting from these observations.",
+  "verify":"Actual1439 refit under future-label/later-bank mutations; cached-vs-retrained prediction equality; export structure and exact values."
+}

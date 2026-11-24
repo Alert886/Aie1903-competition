@@ -1,0 +1,18 @@
+{
+  "objective": "Deliver a genuinely new aggressive Cell30 CSV using four newly scored base models, seeking balanced five-loss improvement without claiming unmeasured official losses.",
+  "predeclared_arms": [
+    {"id":"wide_convex","bounds":[0,0.75],"sum_max":0.85,"ridge":0.005,"official_mse_weight":0.15},
+    {"id":"bounded_affine","bounds":[-0.25,0.65],"sum_max":0.85,"ridge":0.02,"official_mse_weight":0.15},
+    {"id":"strong_affine","bounds":[-0.4,0.8],"sum_max":0.9,"ridge":0.02,"official_mse_weight":0.3}
+  ],
+  "basis": "Substantial plus four residuals (native q50 expert minus Substantial), identical in historical and formal origins; do not substitute Second only at formal origin.",
+  "fit": "861 and1150 only, deterministic constrained normalized five-loss maximin. Freeze all arms and selection before evaluating1439 labels in this round. Old dates have prior exposure, not a fresh blind test.",
+  "constraints": "Each training window normalized losses regress at most0.5%; pooled maximin is optimized, total absolute expert residual weight<=1.2, sum>=-0.5. Predictions constrained nonnegative and absolute correction <=35% of max(parent,100000) at fit points. Apply same conditions as post-freeze acceptance at evaluation/formal points; no clipping because clipping invalidates exact aggregate MSE identity.",
+  "selection": "Choose maximum pooled fit minimum-gain minus0.1 times mean per-window negative gain, subject to known official RMSE improving. Report holdout1439 once; reject nonfinite/negative/unbounded forecast. If holdout has tradeoff, report it explicitly and deliver a research candidate rather than claim all5 acceptance.",
+  "fallback": "If no signed-residual arm has positive fit maximin and improved identifiable official RMSE, expand prior scored-ensemble convex budget to1%,3%,5%, remove50%Second floor and use the largest RMSE gain at <=3% four-loss upper-bound risk. Historical proxies are not exact Second replay and cannot be called matched validation.",
+  "official_feedback": "Four scalar base scores and known scored forecast identity determine affine-combination MSE, but not affine MAE/MAPE. No hidden target labels reconstructed. Score feedback means public-test exposure.",
+  "no_new_model_training": true,
+  "no_sunday_labels_used": true,
+  "no_per_cell_fit_or_future_target_features": true,
+  "automatic_submission": false
+}

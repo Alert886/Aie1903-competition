@@ -1,0 +1,394 @@
+{
+  "plan": {
+    "arms": [
+      "signed_all",
+      "signed_peak"
+    ],
+    "directions": [
+      "R65_pure-parent",
+      "learned-parent",
+      "native_mean-parent",
+      "native_median-parent",
+      "tail_corrected_mean-parent"
+    ],
+    "objective": "minimize normalized MSE + .001 coefficient squared norm",
+    "constraints": "Other four training metrics <= min(parent,middle); RMSE<=parent; signed coefficient L1<=.5 and each signed part<=.25",
+    "bound": "Each component delta clipped at .2parent; L1<=.5 => added correction <=.1parent. Existing middle correction retained.",
+    "reason": "A uniform positive mean shift is not selective enough; signed expert differences can correct correlated errors while the four absolute-loss risks are constrained.",
+    "selection": "Paired global versus predicted-peak gate, all coefficient fits strictly pre-origin, same formal construction. No official-score fitted coefficients."
+  },
+  "fits": {
+    "signed_all_861": {
+      "success": true,
+      "message": "Optimization terminated successfully",
+      "weights": [
+        -0.14954377156160442,
+        -0.25,
+        0.025294509535645347,
+        0.001593888939099326,
+        0.010775801096945035
+      ],
+      "training_gain_pct": [
+        0.029099816664723832,
+        0.0015131939124501947,
+        0.13456547570369626,
+        0.056829185854678776,
+        0.2019345213180368
+      ],
+      "minimum_constraint": -9.309081277423404e-14,
+      "max_training_target": 860,
+      "min_training_target": 336,
+      "fallback": "unchanged middle, still unqualified if fit fails"
+    },
+    "signed_all_1150": {
+      "success": false,
+      "message": "Positive directional derivative for linesearch",
+      "weights": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "training_gain_pct": [
+        0.0067317058727867085,
+        -0.041448877532501704,
+        0.06504093502127661,
+        0.08158583553630194,
+        0.2433167367944855
+      ],
+      "minimum_constraint": -0.00016075352136088675,
+      "max_training_target": 1149,
+      "min_training_target": 336,
+      "fallback": "unchanged middle, still unqualified if fit fails"
+    },
+    "signed_all_1439": {
+      "success": false,
+      "message": "Positive directional derivative for linesearch",
+      "weights": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "training_gain_pct": [
+        -0.008114234302913914,
+        -0.04314795967557128,
+        0.053349283998094243,
+        0.0674443576146877,
+        0.2315809213002562
+      ],
+      "minimum_constraint": -0.00018158569246283672,
+      "max_training_target": 1438,
+      "min_training_target": 336,
+      "fallback": "unchanged middle, still unqualified if fit fails"
+    },
+    "signed_all_1728": {
+      "success": false,
+      "message": "Positive directional derivative for linesearch",
+      "weights": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "training_gain_pct": [
+        -0.011272282754015706,
+        -0.04723529328229947,
+        0.05952324543311294,
+        0.07514291650005944,
+        0.2226879667970194
+      ],
+      "minimum_constraint": -9.763904455891536e-05,
+      "max_training_target": 1727,
+      "min_training_target": 336,
+      "fallback": "unchanged middle, still unqualified if fit fails"
+    },
+    "signed_peak_861": {
+      "success": true,
+      "message": "Optimization terminated successfully",
+      "weights": [
+        1.7025698121905874e-16,
+        -0.23503458657976856,
+        -0.014965413420231412,
+        -0.24999999999999997,
+        0.0
+      ],
+      "training_gain_pct": [
+        0.035758364840310364,
+        0.06266581907771185,
+        0.04558557165796895,
+        0.06938599738536277,
+        0.2034791914878098
+      ],
+      "minimum_constraint": -4.440892098500626e-16,
+      "max_training_target": 860,
+      "min_training_target": 336,
+      "fallback": "unchanged middle, still unqualified if fit fails"
+    },
+    "signed_peak_1150": {
+      "success": true,
+      "message": "Optimization terminated successfully",
+      "weights": [
+        -0.0024163353520062288,
+        -0.24758366464799342,
+        -9.364452815881777e-17,
+        -0.24999999999999997,
+        6.368532821958808e-16
+      ],
+      "training_gain_pct": [
+        0.05684662536973306,
+        0.05909795748562097,
+        0.06504093502126551,
+        0.1000004794683873,
+        0.2837641026302018
+      ],
+      "minimum_constraint": -3.3306690738754696e-16,
+      "max_training_target": 1149,
+      "min_training_target": 336,
+      "fallback": "unchanged middle, still unqualified if fit fails"
+    },
+    "signed_peak_1439": {
+      "success": true,
+      "message": "Optimization terminated successfully",
+      "weights": [
+        -0.07248238550998987,
+        -0.18738766659153147,
+        2.272339734412668e-18,
+        -0.21696572696761982,
+        0.023164220930858726
+      ],
+      "training_gain_pct": [
+        0.03298820342898523,
+        0.026193803621477052,
+        0.05334928397482397,
+        0.0772069108650908,
+        0.2776294804914814
+      ],
+      "minimum_constraint": -2.3298007266617753e-13,
+      "max_training_target": 1438,
+      "min_training_target": 336,
+      "fallback": "unchanged middle, still unqualified if fit fails"
+    },
+    "signed_peak_1728": {
+      "success": true,
+      "message": "Optimization terminated successfully",
+      "weights": [
+        -0.16423113283828406,
+        -0.15299498953255522,
+        2.3832996924047183e-19,
+        -0.1469831125156127,
+        0.035790765113548076
+      ],
+      "training_gain_pct": [
+        0.032022114797403134,
+        0.002901644107278223,
+        0.05952324499163275,
+        0.07520701232062166,
+        0.2834111804281281
+      ],
+      "minimum_constraint": -4.4147657815740944e-12,
+      "max_training_target": 1727,
+      "min_training_target": 336,
+      "fallback": "unchanged middle, still unqualified if fit fails"
+    }
+  },
+  "candidates": {
+    "signed_all": {
+      "861": {
+        "metrics": [
+          405982.44020731124,
+          775819.3166810806,
+          33.17076192386359,
+          30.206021442654425,
+          26.245455767727982
+        ],
+        "gain_pct": [
+          0.018893411323861464,
+          0.18511520280338756,
+          -0.5209609242491586,
+          -0.3223267966250942,
+          0.21783640059559461
+        ]
+      },
+      "1150": {
+        "metrics": [
+          409177.0983438052,
+          788877.7458646719,
+          32.567502495441204,
+          29.49476582381546,
+          25.451558220731663
+        ],
+        "gain_pct": [
+          -0.05273107282959266,
+          -0.04774647917851205,
+          0.017997317755391595,
+          0.023256404169391676,
+          0.19464625899766608
+        ]
+      },
+      "1439": {
+        "metrics": [
+          434057.8483262984,
+          955299.0940571974,
+          32.114224134943214,
+          29.673740869509995,
+          26.909384344973564
+        ],
+        "gain_pct": [
+          -0.023192708113883853,
+          -0.0575677958190246,
+          0.08469920115203866,
+          0.10643861886598938,
+          0.18832497026006756
+        ]
+      },
+      "pooled": {
+        "metrics": [
+          416405.7956258049,
+          843962.8880392247,
+          32.617496184749335,
+          29.79200710369715,
+          26.20540860054405
+        ],
+        "gain_pct": [
+          -0.01918190680936238,
+          0.013824520145344632,
+          -0.14207351565458382,
+          -0.06563843605760233,
+          0.200037786806051
+        ],
+        "increment_vs_middle_pct": [
+          -0.02285370531402986,
+          0.04897892972751672,
+          -0.21108391121831271,
+          -0.15355135449914847,
+          -0.037132558813679495
+        ],
+        "all_five_positive": false,
+        "preserves_four_middle_gains": false
+      },
+      "true_bands_diagnostic_only": {
+        "0": {
+          "count": 3686,
+          "MSE_change": 15761345.890298426,
+          "MAE_change": 63.94820884862474
+        },
+        "300000": {
+          "count": 7736,
+          "MSE_change": 165608848.67748615,
+          "MAE_change": 331.60869084475115
+        },
+        "1000000": {
+          "count": 12478,
+          "MSE_change": -274825514.75645375,
+          "MAE_change": -262.96212730357684
+        },
+        "3000000": {
+          "count": 2110,
+          "MSE_change": -103522272.967971,
+          "MAE_change": -52.73551925159976
+        }
+      }
+    },
+    "signed_peak": {
+      "861": {
+        "metrics": [
+          405634.56883936166,
+          777268.2066820243,
+          32.92322404888455,
+          30.014420157834547,
+          26.166385849151812
+        ],
+        "gain_pct": [
+          0.10456353119494555,
+          -0.0012951963945573297,
+          0.22917997137308355,
+          0.31403263743164933,
+          0.5184510144542132
+        ]
+      },
+      "1150": {
+        "metrics": [
+          409162.2422491769,
+          789384.371964418,
+          32.5246327108976,
+          29.444110591673983,
+          25.431815021633547
+        ],
+        "gain_pct": [
+          -0.0490984334500677,
+          -0.11199825944843145,
+          0.14960725357487936,
+          0.19495958655256773,
+          0.2720669399979059
+        ]
+      },
+      "1439": {
+        "metrics": [
+          433941.94653674803,
+          955547.6637928333,
+          32.09281409121301,
+          29.648796206342816,
+          26.860988753710274
+        ],
+        "gain_pct": [
+          0.003515407120335823,
+          -0.0836028704151337,
+          0.15131114701226744,
+          0.1904122321754853,
+          0.36783279422654136
+        ]
+      },
+      "pooled": {
+        "metrics": [
+          416246.25254176214,
+          844658.6864132932,
+          32.51355695033172,
+          29.702906268567247,
+          26.15655838317664
+        ],
+        "gain_pct": [
+          0.019139771016618568,
+          -0.06860827318500018,
+          0.17704020157415234,
+          0.2336341816423615,
+          0.3860776200972804
+        ],
+        "increment_vs_middle_pct": [
+          0.015469379336896516,
+          -0.03342488083430961,
+          0.10824971521625759,
+          0.14598418991215167,
+          0.14934939019164428
+        ],
+        "all_five_positive": false,
+        "preserves_four_middle_gains": true
+      },
+      "true_bands_diagnostic_only": {
+        "0": {
+          "count": 3686,
+          "MSE_change": 2777053.1323836674,
+          "MAE_change": 5.859663106348332
+        },
+        "300000": {
+          "count": 7736,
+          "MSE_change": -130104512.08238737,
+          "MAE_change": -19.942178867392194
+        },
+        "1000000": {
+          "count": 12478,
+          "MSE_change": -888872622.4447231,
+          "MAE_change": -706.3748064312922
+        },
+        "3000000": {
+          "count": 2110,
+          "MSE_change": 1994162634.1593378,
+          "MAE_change": 640.7734912877895
+        }
+      }
+    }
+  }
+}

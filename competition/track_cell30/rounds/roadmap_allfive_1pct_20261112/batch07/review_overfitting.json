@@ -1,0 +1,202 @@
+{
+  "role": "independent_overfitting_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "verdict_scope": "E16-visible对NEW训练的样本可用性修订已事前明确，静态边界与记录一致；一个native21新银行的signed FIT仍为零，未构建/评分1439，维持0晋级。后验LP为额外限定范围的数值诊断，不是本轮事前候选或全模型容量结论。",
+  "blockers": [
+    {
+      "scope": "performance_advancement",
+      "issue": "当前五个signed系数及十个split变量均零，最低FIT收益实质为0，未达两FIT窗各五指标最低0.1%的资格阈值。",
+      "required_action": "保持eligible_before1439=false、late1439_built_or_scored=false及0晋级；原逐窗0.01%、legacy各窗/pooled非退和官网五项各降1%的目标没有后续通过证据。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "OF701",
+      "severity": "low",
+      "kind": "visible_label_causality_and_deduplication",
+      "finding": "visible_rows只选s<origin且s+h<origin的目标；s按升序遍历，同一目标字典后写覆盖前写，因而固定取最近预测起点。目标按时间排序后分组，不重复使用重叠标签。",
+      "recorded_training": [
+        {
+          "origin": 861,
+          "forecast_rows": {
+            "336": [
+              0,
+              288,
+              289
+            ],
+            "625": [
+              0,
+              235,
+              236
+            ]
+          },
+          "target_range_inclusive": [
+            336,
+            860
+          ],
+          "unique_target_times": 525,
+          "training_points": 15750,
+          "max_training_label": 860
+        },
+        {
+          "origin": 1150,
+          "forecast_rows": {
+            "336": [
+              0,
+              288,
+              289
+            ],
+            "625": [
+              0,
+              235,
+              236
+            ],
+            "861": [
+              0,
+              288,
+              289
+            ]
+          },
+          "target_range_inclusive": [
+            336,
+            1149
+          ],
+          "unique_target_times": 814,
+          "training_points": 24420,
+          "max_training_label": 1149
+        }
+      ],
+      "implication": "参与拟合的标签都严格早于当前origin。部分预测包无须等整个289点包完成才能使用已经观测的目标，新的可用性定义在本轮前向教师训练中成立。"
+    },
+    {
+      "id": "OF702",
+      "severity": "low",
+      "kind": "explicit_protocol_revision",
+      "finding": "相对batch05 native21，两个FIT起点各新增236个已观察目标时间点，即7080个小区训练行；旧训练样本、旧拒绝和原门槛没有改写。新增行来自原来被whole-window规则排除的625预测包可见部分。",
+      "source_protocol_check": "保持32特征、五种物理残差损失、60轮LightGBM固定参数/seed1903、cap规则及signed求解器；本轮cap仍均为0.15。变化是样本可用性/去重规则与由此重训的新银行，没有新增day-state特征。",
+      "implication": "这不是在同一冻结银行上继续纯调权，而是有明确机制依据的新训练协议；同时它不增加独立日期、验证窗口或基础模型信息，不能把更多相关小区行当作更多独立验证样本。"
+    },
+    {
+      "id": "OF703",
+      "severity": "medium",
+      "kind": "selection_exposure_and_roles",
+      "selection_accounting": {
+        "new_feature_recipes": 1,
+        "new_FIT_teacher_models": 10,
+        "risk_heads_per_origin": 5,
+        "FIT_origins": [
+          861,
+          1150
+        ],
+        "signed_SLSQP_runs": 1,
+        "signed_SLSQP_iterations": 1,
+        "split_variables": 10,
+        "actual_signed_coefficients": 5,
+        "extra_epigraph_variable": 1,
+        "additional_posthoc_LP_diagnostics": 3,
+        "posthoc_LP_banks": [
+          "batch05_matched",
+          "batch05_native21",
+          "batch07_visible"
+        ],
+        "late1439_teacher_models": 0,
+        "new_independent_validation_windows": 0
+      },
+      "finding": "教师只用当时可见标签训练，组合权重仍使用861/1150真值拟合；因此组合FIT成绩属于选择成绩。LP在已查看SLSQP零结果后追加，应单列后验曝光，不能计成事前仅一个求解器的完整执行记录。",
+      "implication": "新增10个模型是小型LightGBM教师，不是新骨干。1439本轮新教师未打开的事实成立，但其历史标签已在此前路线曝光，不能恢复为盲测。"
+    },
+    {
+      "id": "OF704",
+      "severity": "low",
+      "kind": "recorded_zero_and_gate_integrity",
+      "finding": "selection与results一致：solver success=true、iterations=1、约束误差2.22e-16，所有权重为0，约-2.22e-14%的最低FIT收益是浮点数值0。eligible=false立即退出，未调用late教师/三窗打分。",
+      "gate_check": "可执行postfreeze分支保留own逐窗五项0.01%，并要求R65/R81每窗及pooled五项均不退，浮点容差1e-10个百分点；没有以新样本协议放松验收。",
+      "implication": "新的可见标签训练没有产生当前选择规则下的合格组合。可保留模型和失败证据，不得把训练行增加或数值零包装成改善。"
+    },
+    {
+      "id": "OF705",
+      "severity": "medium",
+      "kind": "posthoc_LP_scope",
+      "finding": "POSTHOC_SOLVER_DIAGNOSTIC明确为事后必要一阶可行性检查，三个指定银行HiGHS均报数值最优共同增益上界0；没有新教师训练、被接受的LP权重或1439成绩。其价值是限定方向集合内的求解诊断，而不是另一轮被接受的候选。",
+      "mathematical_limit": "对固定线性修正与凸经验风险，合法基点次梯度给出风险下界，匹配相同权重可行域的LP可给共同收益上界；这依赖实际梯度/次梯度、单位、域和界限构造正确。摘要JSON没有这些LP构造源码，因此本review只记录其所报的限定数值结论，没有独立重算或认证LP构造。",
+      "implication": "不能外推为全部教师/所有输入/所有模型/未来日期/官网容量上界；也不能用该后验诊断放行额外权重搜索或改写旧失败。主0晋级结论不依赖LP，当前无需重跑验证。"
+    },
+    {
+      "id": "OF706",
+      "severity": "low",
+      "kind": "inheritance_and_attribution",
+      "finding": "本轮只检验同一native21特征与学习器在不同可见样本规则下的结果；没有matched新样本recipe、没有新的特征处理对照。旧Substantial/LoRA及R65/R81输入的历史Sunday和选择继承仍明确保留。",
+      "implication": "可以描述可用训练标签增加后仍未找到合格组合；不能称证明native21信息无用、证明所有可见标签训练无效，或宣称新的全链Sunday-free模型。先前batch05/06结果保持原协议含义。"
+    }
+  ],
+  "next_directions": [
+    {
+      "priority": "must_maintain",
+      "action": "保留本轮新协议与旧whole-window协议的清晰分界、零权重拒绝和未late记录；不为了获得正分在当前银行变更权重、solver或验收门槛。",
+      "rationale": "目前证据足够结束这一轮，不存在需要重训解决的时间边界疑点。"
+    },
+    {
+      "priority": "must_label_posthoc",
+      "action": "将三次LP与原事前SLSQP选择分开记录，继续保留exact frozen directions、数值上界及非官网容量的限定；不把LP作为额外候选选择通道。",
+      "rationale": "后验诊断并非原计划，但可以作为不改变结果的有限数值说明，不能成为停止规则的规避方式。"
+    },
+    {
+      "priority": "conditional_reporting_requirement",
+      "action": "若未来需要正式主张该银行的不可行性证书，再在现有诊断中交代实际LP可行域、梯度来源和单位；现阶段不为0晋级结论追加求解或证明文件。",
+      "rationale": "现有JSON是摘要，足以记录限定诊断，不足以让本review独立验证LP构造；也没有必要把此限制扩成新审计循环。"
+    },
+    {
+      "priority": "research",
+      "action": "后续新增day-state或其他输入必须先指出可见标签/现有32特征未表达的具体机制，并预声明单一变化、候选预算及固定验证角色；不靠同窗纯调权延长此银行路径。",
+      "rationale": "样本可用性已经得到实际受控试验，增加相关训练行仍未带来合格FIT增量，本轮没有支持扩大无目标自由度的证据。"
+    }
+  ],
+  "evidence": [
+    {
+      "source": "PREDECLARED.json",
+      "lines": "4-12",
+      "supports": "显式NEW训练协议修订、可见目标与最近起点去重、单native21方案、原停止/门槛及无独立日期声明。"
+    },
+    {
+      "source": "visible_training.py",
+      "lines": "14-45",
+      "supports": "字典升序覆写实现最近起点、严格s+h<origin、32特征、原损失/超参/cap、记录训练范围。"
+    },
+    {
+      "source": "visible_training.py",
+      "lines": "55-76",
+      "supports": "两FIT重训五教师、一次复用signed fit、eligible=false停止、保留own及legacy门槛。"
+    },
+    {
+      "source": "selection.json; results.json",
+      "json_pointers": [
+        "selection:/fit",
+        "selection:/eligible_before1439",
+        "selection:/training",
+        "results:/selection",
+        "results:/late1439_built_or_scored",
+        "results:/accepted_upgrade"
+      ],
+      "supports": "525/814目标时间点及15750/24420训练行、无重复/未来参与拟合、零组合/无late/无晋级。"
+    },
+    {
+      "source": "POSTHOC_SOLVER_DIAGNOSTIC.json",
+      "json_pointers": [
+        "/scope",
+        "/results",
+        "/limitation"
+      ],
+      "supports": "三次后验LP、数值上界0及严格容量范围限制；仅有摘要，未附实际LP构造源码。"
+    },
+    {
+      "source": "../batch05/train_risk.py; ../batch05/fit_results.json; ../batch06/signed_teacher.py",
+      "supports": "复用已有效的32特征、物理风险、固定小型教师、原银行身份及signed bounds/solver证据；未读取原始标签/模型数组或重新执行。"
+    },
+    {
+      "source": "../batch06/CLARIFICATIONS.json",
+      "supports": "本次已核对batch06的native增量及legacy逐窗/pooled非退修正，其review已同步resolved；本轮signed fit本体无新改变。"
+    }
+  ],
+  "review_limits": "静态读取本轮指定五文件，复用既有训练和数据边界证据；未读其他审查员、未训练/运行模型或solver、未读Sunday或原始全周CSV、未打开1439、未提交官网。仅写batch07/review_overfitting.json；另按明确通知更新batch06原review中两处已修正状态。"
+}

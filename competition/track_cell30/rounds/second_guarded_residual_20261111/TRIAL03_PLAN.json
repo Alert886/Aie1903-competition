@@ -1,0 +1,21 @@
+{
+  "trial": 3,
+  "accepted_improvements_before_trial": 0,
+  "hypothesis": "Global teachers are unable to improve 861 RMSE in any nonnegative combination. Separate low-flow downward corrections from high-flow upward corrections rather than giving each whole teacher a single weight.",
+  "training": "Reuse the 16 globally Sunday-protected teachers from Trial02. No new neural fitting or checkpoint selection.",
+  "features": "Prediction-only smooth flow gates around 300000 and 1000000; same gates for all Cells and times, no target-derived group membership.",
+  "directions_per_architecture": [
+    "low_flow_MAPE_downward_only",
+    "middle_flow_mask300000_downward_only",
+    "middle_flow_MAE_bidirectional",
+    "high_flow_RMSE_upward_only",
+    "high_flow_mask1000000_bidirectional"
+  ],
+  "seed_gate": "Both seeds must agree on teacher-minus-base sign.",
+  "parameter_count": 10,
+  "fit_origins": [861, 1150],
+  "optimizer": "one nonnegative bounded minimax fit; coefficients sum <=0.5; directions clipped to 18% of base; total <=9%",
+  "postfreeze_diagnostic": 1439,
+  "postfreeze_stress": ["Frozen", "R65", "R81", "R83"],
+  "acceptance": "unchanged PLAN.json gate; no effective improvement credit or official CSV before three role reviews"
+}

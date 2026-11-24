@@ -1,0 +1,164 @@
+{
+  "role": "independent_overfitting_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "verdict_scope": "E16小型残差风险教师的前向训练与两recipe选择协议通过；两种非负组合均返回零，未达到FIT资格门槛，正确停止在1439教师构建/评分之前，维持0晋级。",
+  "blockers": [
+    {
+      "scope": "performance_advancement",
+      "issue": "matched/native21的组合权重均为五个0，min_fit_gain约为数值0，低于预声明的两FIT窗各五指标最小收益0.1%；native增量为0。",
+      "required_action": "保持chosen_before_1439=null及0晋级，不构建/评分1439来挑选失败方案；原逐窗0.01%门槛和官网同一CSV五项各降1%的目标均没有获得后续通过证据。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "OF501",
+      "severity": "low",
+      "kind": "forward_teacher_training",
+      "finding": "past采用固定latest-first不重叠289行块。861教师仅训练于336块，最大标签624；1150教师训练于336和861块，最大标签1149。两feature recipes使用相同历史、损失、固定超参数、随机种子及仅由训练残差确定的cap；cap本轮均为0.15。",
+      "training_roles": {
+        "teacher_target": "物理残差(y-base)/1e6，无训练标签裁剪。",
+        "recipe_control": "matched为8特征，含基础预测、R65/R81分歧和时钟/lead。",
+        "recipe_treatment": "native21额外增加四个旧21Q教师的24个差异/分散度/预测质量特征，总32特征。",
+        "leakage_check": "当期FIT真值不进入该origin教师训练或cap；真值掩码只作为过去标签的训练权重。"
+      },
+      "implication": "新教师的训练时序成立；不重叠purge避免重复目标块。冻结父预测与LoRA特征的历史Sunday/选择继承仍存在且已明确，不能据此宣称全链Sunday-free。"
+    },
+    {
+      "id": "OF502",
+      "severity": "medium",
+      "kind": "training_selection_validation_roles",
+      "finding": "教师本身对各FIT窗口是前向预测，但五个组合权重直接用861/1150真值拟合和选择，因此组合FIT成绩是选择成绩，不能当独立外推性能。后窗教师训练包含已完成的861标签，属于允许的顺序更新，也使两个FIT窗口不独立。",
+      "late_window_boundary": "代码没有构建1439教师或计算其成绩；pandas会加载整个既有weekday文件，故准确说法是1439未用于本轮教师输出构建/评分/组合选择，而不是1439值从未进入内存。",
+      "implication": "停止 before1439保护的是本轮新教师的输出未进一步曝光；1439在此前批次已曝光，不能重新称作未见标签的盲测。"
+    },
+    {
+      "id": "OF503",
+      "severity": "low",
+      "kind": "selection_accounting",
+      "selection_accounting": {
+        "feature_recipes": 2,
+        "risk_heads_per_recipe": 5,
+        "FIT_origins": [
+          861,
+          1150
+        ],
+        "retained_trained_models": 20,
+        "head_channels_compared_across_recipes": 10,
+        "blend_parameters_per_recipe": 5,
+        "blend_solver_runs": 2,
+        "solver_iterations_each": 1,
+        "solver_retries_based_on_performance_observed": false,
+        "official_scores_used_for_fit": false,
+        "independent_new_validation_windows": 0,
+        "late1439_teacher_models": 0,
+        "note": "连续权重拟合不能当作只测试两个无自由度固定预测；20模型是保留拟合数量，另有EXECUTION_NOTES记录的前性能序列化修复重试。"
+      },
+      "finding": "两个recipe和五类损失均预声明，组合限非负且总和<=1；未见超参数、种子或solver成绩驱动重试。当前实际停止与预声明无合格者即止的分支一致。",
+      "implication": "这是一轮有训练和连续组合选择的受控CPU试验，不是无拟合的冻结输出对照。"
+    },
+    {
+      "id": "OF504",
+      "severity": "low",
+      "kind": "zero_fit_interpretation",
+      "finding": "两次SLSQP均success=true、iterations=1，约2.22e-16约束误差处于1e-8容差内；权重全0。约-2.22e-14%的最小FIT收益是浮点数值0，不是有实质意义的退步或收益。",
+      "implication": "可以说固定程序在当前feature/head/cap及非负权重约束下没有找到合格组合；不能由此宣称所有组合数学上都无用、native信息不存在、或负方向必然泛化有效。没有理由为本轮结论事后放宽非负约束或重启solver。",
+      "retained_outputs": "可保留20个训练模型、FIT head数组、环境版本和失败结果作后续研究输入；不能记为性能组件已获接受。"
+    },
+    {
+      "id": "OF505",
+      "severity": "medium",
+      "kind": "feature_bundle_attribution_and_backbone_claim",
+      "finding": "native21与matched的差异是增加整组24个来自旧LoRA21Q预测的特征；同时涉及均值/中位数分歧、spread及多个超阈质量。因此即使有增量，也只能先归因于该特征包，不能单独归因于原生尾部、21Q分辨率或某一个教师。",
+      "current_result": "native_increment_pp=0，没有达到预声明的最小0.01pp信息增量要求。",
+      "implication": "本轮真正新训练的是小型LightGBM残差决策头；四种LoRA量化输出与基础骨干均为旧冻结输入。没有新骨干训练、GPU训练或新基础模型架构的证据，原预声明对此表述正确。"
+    },
+    {
+      "id": "OF506",
+      "severity": "medium",
+      "kind": "posthoc_diagnostics_and_sign_ablation",
+      "finding": "任务说明另告已有单路正向teacher的FIT后验诊断，显示其MAE均退；这些逐头数值不在本次指定四个文件内，未作为独立数值结论重新审查。该诊断属于额外开发曝光，并非PREDECLARED中的新候选选择计划。",
+      "implication": "后续符号消融应另行预声明，明确由本轮失败诊断触发；不得修改本轮计划追认其事前性，也不能以FIT后验反向成绩证明泛化。单头全幅MAE退步本身也不能证明任意较小或混合正方向均无益。",
+      "selection_note": "将后验逐头检查及未来符号候选单列，不与本轮两recipe的事前资格评估混成一次实验。"
+    },
+    {
+      "id": "OF507",
+      "severity": "low",
+      "kind": "preperformance_io_retry",
+      "finding": "EXECUTION_NOTES记载第一固定MAE教师在Unicode路径保存时失败，修复为对同一model_to_string输出使用pathlib UTF-8写入；在失败前没有执行FIT组合或性能选择。",
+      "interpretation": "按现有说明属于具体序列化错误的前性能修复，不是搜索新种子/参数或按成绩重训；不应算成新的性能候选。",
+      "evidence_limit": "未重建全部执行历史；依据最终代码和执行说明判断，不重复训练验证。"
+    }
+  ],
+  "next_directions": [
+    {
+      "priority": "must_maintain",
+      "action": "保留两recipe零权重、chosen=null、1439未构建/评分及0晋级结论；不得靠放松本轮资格阈值、改权重符号或增跑solver来追认成功。",
+      "rationale": "当前停止规则执行正确，实质阻塞是没有合格FIT增量。"
+    },
+    {
+      "priority": "must_predeclare_before_new_sign_test",
+      "action": "符号消融另立下一批预声明，列出固定head/recipe、正负方向、是否拟合及候选预算，并明确其动机来自本轮FIT后验诊断；冻结选择规则后再决定是否允许触及1439新教师成绩。",
+      "rationale": "符号反转是本轮失败后的适应性新假设，不能算既有事前计划。"
+    },
+    {
+      "priority": "must_maintain_roles",
+      "action": "报告中区分过去标签训练教师、当前FIT标签拟合组合、冻结后诊断三个角色；将native21称为旧21Q信息特征包，新增模型称为LightGBM小型风险教师。",
+      "rationale": "避免将因果教师训练误写成FIT组合的独立验证，或把旧LoRA特征包装成新骨干训练。"
+    },
+    {
+      "priority": "research",
+      "action": "后续只围绕已观察到的方向/分布偏差提出一个受限消融，优先复用现有FIT head，不扩大骨干、Cell参数或超参数搜索；具体符号有利与否仍须完整五指标和所有原门槛验证。",
+      "rationale": "当前失败尚未识别大型基础模型覆盖缺口；扩大容量不能由零组合结果得到支持。"
+    },
+    {
+      "priority": "research",
+      "action": "即使后续获得FIT增量，也把1439定位为已曝光数据上的新教师诊断；真正未见weekday块出现时再做冻结确认。当前结果已足够结束本轮，无需重复全链检查。",
+      "rationale": "再算同一窗口不能恢复独立验证，且本轮无未解决的训练边界疑点。"
+    }
+  ],
+  "evidence": [
+    {
+      "source": "PREDECLARED.json",
+      "lines": "4-22",
+      "supports": "两recipe、五教师、固定过去块/参数/cap、两FIT组合选择、0.1%资格与0.01pp增量门槛、冻结后1439以及无新骨干宣传。"
+    },
+    {
+      "source": "train_risk.py",
+      "lines": "18-23,30-71",
+      "supports": "确定性无重叠过去块、8/32特征、只用过去标签训练、训练残差cap、固定LightGBM教师及模型保存。"
+    },
+    {
+      "source": "train_risk.py",
+      "lines": "73-96,105-119",
+      "supports": "当前FIT标签用于五维非负组合、固定一次SLSQP、实际约束复核、资格选择、两零权重后停止，不构建/评分1439。"
+    },
+    {
+      "source": "fit_results.json",
+      "json_pointers": [
+        "/arms",
+        "/chosen_before_1439",
+        "/native_increment_pp",
+        "/teacher_training",
+        "/environment",
+        "/late1439_built_or_scored",
+        "/accepted_upgrades",
+        "/official_submissions"
+      ],
+      "supports": "两组合全零、两solver成功但无FIT增量、真实训练块/模型元数据、依赖版本、无1439教师成绩/无晋级。"
+    },
+    {
+      "source": "EXECUTION_NOTES.json",
+      "supports": "保存失败发生于首次FIT选择前；只修复同一模型字符串的Unicode文件写入，未因成绩重试。"
+    },
+    {
+      "source": "current_review_task_context",
+      "supports": "主代理说明已有正向单头FIT后验诊断及准备新符号消融；未读取范围外诊断文件，不将其数值当作本review独立复核结果。"
+    },
+    {
+      "source": "../batch03 cached Substantial identity and prior weekday-boundary evidence",
+      "supports": "复用已有效的Substantial身份、旧21Q冻结输入及Sunday继承边界；不重复读取原始真值/冻结数组或全链核查。"
+    }
+  ],
+  "review_limits": "仅阅读指定四文件及既有任务上下文，复用已有效边界；未读其他审查员，未训练、重跑solver、读Sunday/原始全周CSV或提交官网。未审范围外逐头后验诊断数值；仅写本review_overfitting.json。"
+}

@@ -1,0 +1,159 @@
+{
+  "role": "independent_development_leakage_reviewer",
+  "protocol_pass": false,
+  "performance_qualified": false,
+  "blockers": [
+    "原预注册“no currenttruth accessed”若按进程物理读取解释未满足：共享860行已读取861窗口标签。CLARIFICATIONS如实记录偏差，不能事后改称原物理隔离协议通过；有效因果依赖仍通过。",
+    "861的leading3 variance fraction=0.2577257246268102<0.30，PC1 raw phi=0.8890554282952104<0.95。",
+    "1150的leading3 variance fraction=0.21566108323098487<0.30，PC1 raw phi=0.8672037545020341<0.95。",
+    "两个prefix均未激活；本批未评估新风险性能，不存在可据以晋级的FIT成绩。"
+  ],
+  "findings": [
+    {
+      "id": "F46-01",
+      "status": "pass",
+      "finding": "保存z/age/time/issued与已审41相应历史数组逐位相同：861仅target336..860共525行，1150仅336..1149共814行。目标去重递增，issue<origin且issue<=target；新PCA/OLS不含query target或当前query预测输入。"
+    },
+    {
+      "id": "F46-02",
+      "status": "recorded_protocol_deviation",
+      "finding": "实际入口只解析weekday前860行至原index1149，各origin通过已审41.history按自身过去行取值。该共享frame包含对861属未来、对1150属过去的行，不能称861未来数值从未进RAM；实际861矩阵、moments和诊断只依赖截至860的行，保存缓存与41精确匹配。新路径未读任务Sunday。 原PREDECLARED的no currenttruth accessed物理读取承诺因此未满足；CLARIFICATIONS.json保留这一措辞偏差，不事后把它解释成物理隔离通过。此项使protocol_pass=false，不等于发现queryY用于模型或风险选择。"
+    },
+    {
+      "id": "F46-03",
+      "status": "pass",
+      "finding": "mu/sigma/shared-age beta与41冻结记录精确一致；C=u.T@u/N仅由过去误差构建，固定K=3，无当前query H、风险标签或跨origin未来数据参与。CPU核对C对角为1、特征值/PSD、已保存loadings的正交性与特征方程、factor phi、末factor及idiosyncratic variance，均在1e-12容差内复现。"
+    },
+    {
+      "id": "F46-04",
+      "status": "pass_with_registration_limit",
+      "finding": "当前预声明与源码一致地要求两prefix同时满足variance3>=0.30、未裁剪PC1 lag1 phi>=0.95。文件创建/修改时间均显示计划在诊断产物之前，未见输出后改K/threshold的证据；本地时间戳不是不可篡改的外部注册证明，不将其夸大为此类保证。"
+    },
+    {
+      "id": "F46-05",
+      "status": "pass_rejected_before_performance",
+      "finding": "两个prefix的两项机制门槛均失败；activated=false后立即写selection并return，后面的distribution、current parent读取、physical decode、fit_heads、fit_frame nrows1149、06 signed FIT和FREEZE均未执行。arms={}且performance_evaluated=false，不能把机制失败当作minFIT=0或把models字段当作性能通过。"
+    },
+    {
+      "id": "F46-06",
+      "status": "pass_with_scope_limit",
+      "finding": "models中loadings、phi与候选variance字段是前缀机制计算的保存结果，不是已执行的预测/验证分支。审查没有运行条件分支的distribution、phi0 identity、风险优化或1439；这些未执行检查也不计为通过。CPU线性代数估计确已发生，但无新神经训练/GPU/依赖或数据下载。"
+    },
+    {
+      "id": "F46-07",
+      "status": "pass_with_inheritance",
+      "finding": "旧SourceS的Sunday/历史开发选型曝光继续继承，历史预测对不能因此改称全链净化OOF。仍仅同两个已曝光日期prefix的相关误差点，不是新盲测或独立日期；本批新风险选择次数为零。实际关闭，无1439、CSV或官网提交，也无控制替补。"
+    },
+    {
+      "id": "F46-08",
+      "status": "clarification_preserves_original_deviation",
+      "finding": "已只核对新增CLARIFICATIONS：原计划/代码/input/action/activation阈值均未改，无性能重跑。causal_dependency_boundary_pass=true，literal_process_level_no_currenttruth_read_promise_pass=false，performance_evaluated=false。澄清不追认原物理读取承诺，也不改变机制失败/无评分终态。"
+    }
+  ],
+  "next_directions": [
+    "按预登记关闭固定K3持久共享因子机制，不因当前诊断结果追改K、rotation或门槛。",
+    "保留activation失败与未评分状态；未来若有不同机制，另行预登记，旧父信息继承不追认清除。",
+    "保留原物理读取措辞偏差及澄清；无需为修改记录重复本批计算，后续预注册须明确承诺物理读取隔离还是有效前缀依赖。"
+  ],
+  "evidence": {
+    "scope": "仅审46实际执行的prefix机制诊断及提前退出；复用41 history/moments、07最新issue去重与旧SourceS有效证据。不读其他review、任务Sunday或新的任务raw CSV，不运行模型forecast/训练/风险优化/GPU。",
+    "files": [
+      "PREDECLARED.json",
+      "run.py",
+      "history_diagnostic.npz",
+      "models.json",
+      "selection.json",
+      "CLARIFICATIONS.json"
+    ],
+    "plan_sha256": "407fe3c7b438110e134713e256d7418e13be16565bb0e9ac124afc26280fdfdf",
+    "source_sha256": "81d37d1ca4590b3934ea51af4cc960cd1f91a32c39a7b22af4c34dd7646adde3",
+    "weekday_source_sha256_reused": "6c5cb04191f336a292aca51e75f6719239ca83d6e091b3bf640f70cf99ab70ae",
+    "metadata_plan_precedes_outputs": true,
+    "file_times": {
+      "PREDECLARED.json": {
+        "created_utc": "2026-11-12T01:56:20.672816+00:00",
+        "modified_utc": "2026-11-12T01:56:20.673817+00:00"
+      },
+      "run.py": {
+        "created_utc": "2026-11-12T01:56:20.673817+00:00",
+        "modified_utc": "2026-11-12T01:56:20.673817+00:00"
+      },
+      "history_diagnostic.npz": {
+        "created_utc": "2026-11-12T01:56:22.032395+00:00",
+        "modified_utc": "2026-11-12T01:56:22.043611+00:00"
+      },
+      "models.json": {
+        "created_utc": "2026-11-12T01:56:22.043611+00:00",
+        "modified_utc": "2026-11-12T01:56:22.043611+00:00"
+      },
+      "selection.json": {
+        "created_utc": "2026-11-12T01:56:22.044619+00:00",
+        "modified_utc": "2026-11-12T01:56:22.044619+00:00"
+      }
+    },
+    "fixed_mechanism_thresholds": {
+      "K": 3,
+      "leading3_variance_fraction_min": 0.3,
+      "PC1_raw_lag1_phi_min": 0.95,
+      "both_prefixes_required": true
+    },
+    "CPU_diagnostic_checks": {
+      "861": {
+        "history_shape": [
+          525,
+          30
+        ],
+        "target_min": 336,
+        "target_max": 860,
+        "leading3_variance_fraction": 0.2577257246268102,
+        "PC1_raw_phi": 0.8890554282952104,
+        "activation_pass": false
+      },
+      "1150": {
+        "history_shape": [
+          814,
+          30
+        ],
+        "target_min": 336,
+        "target_max": 1149,
+        "leading3_variance_fraction": 0.21566108323098487,
+        "PC1_raw_phi": 0.8672037545020341,
+        "activation_pass": false
+      },
+      "all_saved_history_fields_exact41": true,
+      "moments_exact41": true,
+      "target_unique_and_issue_cutoff_verified": true,
+      "C_diagonal_eigenvalues_loadings_phi_lastfactor_residual_variance_verified": true,
+      "linear_algebra_rtol_atol": 1e-12,
+      "models_json_equals_selection_models": true
+    },
+    "branch_state": {
+      "parsed_weekday_rows": 860,
+      "maximum_parsed_original_row": 1149,
+      "new_current_parent_loaded": false,
+      "conditional_distribution_evaluated": false,
+      "phi0_distribution_identity_evaluated": false,
+      "outer_fit_frame_1149_rows_read": false,
+      "new_risk_optimizer_runs": 0,
+      "arms": {},
+      "activation_passed": false,
+      "performance_evaluated": false,
+      "chosen_before1439": null,
+      "eligible_before1439": false,
+      "late1439_built_or_scored": false,
+      "accepted_upgrade": false,
+      "official_submission": false
+    },
+    "no_fit_heads_FREEZE_results_predictions_1439_or_csv_artifacts": true,
+    "clarification": {
+      "file": "CLARIFICATIONS.json",
+      "sha256": "f6101bf924191ac396a3957e668b9ebd4784327aaff4263ce3c8ca51180b5ebf",
+      "physical_read_scope_confirmed": "Initial shared weekday dataframe has860rows(original290..1149); it therefore already contains the861 outer truth as bytes/values. Do not claim those labels were not physically read.",
+      "not_retroactive_physical_isolation_pass": true,
+      "plan_code_input_threshold_results_unchanged": true,
+      "no_performance_rerun": true
+    },
+    "causal_dependency_boundary_pass": true,
+    "literal_process_level_no_currenttruth_read_promise_pass": false
+  }
+}

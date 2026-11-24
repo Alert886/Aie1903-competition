@@ -1,0 +1,134 @@
+{
+  "role": "independent_overfitting_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "review_finalized": true,
+  "verdict_scope": "仅审batch27新增逐Cell/逐risk单调校准、固定16knots与.25 identity penalty、冻结13direct对照和实际FIT拒绝。协议通过仅指实际执行及拒绝分支；单调性承诺按CLARIFICATIONS收窄为每个teacher action。",
+  "blockers": [
+    {
+      "kind": "performance",
+      "finding": "nonlinear minFIT=0.027700424807930446% <0.1%；相对冻结scalar minFIT=0.05231915690124822%反而下降0.024618732093317774pp，未达额外+0.01pp。未获1439或晋级资格。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "info",
+      "topic": "新增函数类与真实容量",
+      "finding": "每origin为30Cell×5risk=150条新曲线，两origin共300条。每曲线16个拟合纵坐标，上限4800个纵坐标；同一Cell五risk共用从该Cell历史预测p的16个等计数bin中位数产生的横坐标。PAVA池化使纵坐标有相等块，861/1150总块数1844/1926、单曲线范围7–16/8–16；这些是拟合结构，不是独立样本数或严格统计自由度。",
+      "implication": "相对每Cell/risk单比例scalar确有新非线性容量。单调、固定penalty、分bin、端点常数外推与物理cap同时规定这一完整recipe，结果不能归因为只改了单调性；它也不等价于旧线性covariates或旧树残差。PREDECLARED中的450不能作为本轮模型计数，实际新增300，旧scalar直接复用。",
+      "evidence": [
+        "PREDECLARED.json:3-6",
+        "run.py:47-71",
+        "trained/861.json",
+        "trained/1150.json"
+      ]
+    },
+    {
+      "id": "F2",
+      "severity": "info",
+      "topic": "固定正则与数据量",
+      "finding": "每risk的真实正权重先归一到可见时间行数N，再给同bin每个原生p固定.25 identity anchor权重；总真实权重N，penalty权重.25N。861分别525和131.25，1150分别814和203.5。保存记录全部16knots且penalty质量完全相符，真实权重总和浮点偏差仅1.14e-13/2.27e-13。",
+      "implication": ".25是显式正则强度，不是新增观测、校准置信度或额外25%的真实日期；稀疏mask下anchor也不能制造该risk的真实支持。无penalty/bin数量/插值方案事后搜索证据。训练目标字段包括真实loss和penalty，不能当held-out指标或把拟合后的16点插值称为所有连续函数中官方风险最优。",
+      "evidence": [
+        "PREDECLARED.json:5-7",
+        "run.py:54-67",
+        "trained/861.json",
+        "trained/1150.json"
+      ]
+    },
+    {
+      "id": "F3",
+      "severity": "info",
+      "topic": "可见历史与真实日期",
+      "finding": "沿用visible_rows最新origin去重：861用525唯一可见时间行、最大标签860、source origins336/625；1150用814行、最大标签1149、source origins336/625/861。同一标签只保留最近预测起点，query按已知p定位，真实y及阈值mask仅进入历史训练loss，不使用query truth路由。",
+      "implication": "头本身的训练按origin因果，但外层signed权重随后使用两FIT真实标签拟合，因果头不等于独立验证。两FIT日期、原有重复开发曝光不变；30Cell、五risk、16bins、300曲线和重叠source blocks不能扩写成独立测试日期。旧来源/继承选择限制直接复用，不作新全链Sunday-free主张。",
+      "evidence": [
+        "run.py:47-59",
+        "run.py:69-70",
+        "batch07/visible_training.py:14-24（必要旧元数据逻辑复用）",
+        "trained/861.json",
+        "trained/1150.json"
+      ]
+    },
+    {
+      "id": "F4",
+      "severity": "info",
+      "topic": "选择次数与冻结对照",
+      "finding": "只训练一个事前16knot/.25 recipe，新增一次冻结06 signed FIT（5实际系数，以10非负部分变量表达），70次SLSQP迭代属于同一次求解。13direct scalar的完整FIT结果与旧selection逐字段相同，没有重拟合、选control或调penalty。PAVA内块合并和toy HiGHS校验不是额外label驱动候选扫描。",
+      "implication": "与scalar比较对齐了可见source预测/日期与外层求解器，但不是相等参数容量、相同正则或严格数值嵌套模型的比较；不能从这一次失败推出更大函数类永远不如scalar，也不能回调bin数或penalty来追赶FIT。",
+      "evidence": [
+        "PREDECLARED.json:5-7",
+        "run.py:20-45",
+        "run.py:81-85",
+        "selection.json",
+        "batch13/selection.json:arms.direct（冻结对照必要元数据）"
+      ]
+    },
+    {
+      "id": "F5",
+      "severity": "resolved_scope_difference",
+      "topic": "teacher单调不等于signed最终组合单调",
+      "finding": "保存的300条teacher各自knots纵坐标非降，线性插值及端点常数外推非降，再与.85p/1.15p作min/max仍保持每条teacher action单调。代码的2001点检查仅针对这些teacher。最终source action为p+Σβk(fk(p)−p)，实际β含负值，故无最终组合单调保证。本审查只读所有knots/cap交点解析分段，861 cell index2/4/5存在负斜率，最弱分别-.3388221929/-.1726968690/-.0175996896；1150未发现。",
+      "implication": "例如861零基cell index2，p从116985.86272282917升至117672.27338667969，最终组合从117792.71829469105降至117560.14712836703。已核对CLARIFICATIONS保留原计划和输出，明确将单调承诺收窄为各risk teacher action，承认signed外层无此保证及861实际反例。这是已澄清的归因范围差异，不影响失败判定；未重新约束、重拟合或重评分。",
+      "evidence": [
+        "PREDECLARED.json:3,5-6",
+        "run.py:60-67",
+        "selection.json:nonlinear.signed_weights",
+        "trained/861.json",
+        "trained/1150.json",
+        "CLARIFICATIONS.json",
+        "本审查最小只读分段复核：无truth/模型调用/新fit"
+      ]
+    },
+    {
+      "id": "F6",
+      "severity": "info",
+      "topic": "实际失败及部分证据",
+      "finding": "nonlinear solver success=true、约束violation1.93e-16、signed L1约.465314；两个FIT窗口十项gain均为正，最弱仅.027700424807930446%，比scalar低.024618732093317774pp。eligible=false，selection_frozen=true，late1439_built_or_scored=false，accepted_upgrade=false，official_submission=false。",
+      "implication": "数值求解通过与FIT全正不构成晋级。即使最弱值高于原完整三窗门槛的.01%，也不得绕过本新拟合pilot的.1%及控制增量门槛，更未验证第三窗/legacy或同CSV官网五项各降1%。可留存单调teacher实现、toy数值校验和有限的FIT正收益研究证据，不能称为已保留的升级组件；本固定recipe应关闭。",
+      "evidence": [
+        "selection.json",
+        "run.py:82-88",
+        "preflight.json"
+      ]
+    }
+  ],
+  "next_directions": [
+    {
+      "priority": "must",
+      "action": "执行关闭：不建1439、不提交、不在同recipe上换bin数、penalty、插值、head组合或signed权重重试；报告仅称各risk teacher单调，保留原计划、原失败及CLARIFICATIONS。"
+    },
+    {
+      "priority": "research",
+      "action": "未来若目标确实要求端到端单调，必须在新实验中事前定义并约束最终组合；当前signed结果不能用post-hoc投影补救后追认。本轮不足以支持更广泛模型类优劣，后续价值优先由真实不同日期证据判断。"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "PREDECLARED.json; run.py",
+      "supports": "一个固定非线性recipe、16knots、.25正则、模型类、因果sample选择、一次FIT与明确停止。"
+    },
+    {
+      "path": "trained/861.json; trained/1150.json",
+      "supports": "300曲线参数、525/814时间行、penalty质量、PAVA池化块和逐teacher单调检查；只读汇总。"
+    },
+    {
+      "path": "selection.json; batch13/selection.json",
+      "supports": "旧scalar逐字段完全复用，新minFIT与负增量，全部后续/接受标志false。"
+    },
+    {
+      "path": "preflight.json",
+      "supports": "预存LAD PAVA与独立HiGHS toy loss均12，MSE pooled toy通过；未重新运行验证。"
+    },
+    {
+      "path": "CLARIFICATIONS.json",
+      "supports": "保留原输出，明确单调仅各teacher、signed最终组合无保证且861实际有负斜率；不改门槛或开启后续。"
+    }
+  ],
+  "review_limits": [
+    "仅本轮新变化；旧有效输入/decoder/visible_rows/signed solver证据复用，未看其他审查员。",
+    "不重训、不重新拟合、不读Sunday/全周原始CSV、不读1439、不提交；仅对新保存knots做最小只读结构与分段检查。",
+    "protocol_pass不代表性能接受；当前只有两已反复曝光的FIT日期，官网同CSV五项各降1%仍未达成。"
+  ]
+}

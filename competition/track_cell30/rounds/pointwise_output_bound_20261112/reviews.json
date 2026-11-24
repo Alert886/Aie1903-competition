@@ -1,0 +1,27 @@
+{
+  "attempt": 20,
+  "reviewers": {
+    "overfitting": {
+      "agent": "/root/review_model_strategy",
+      "protocol_passed": true,
+      "performance_accepted": false,
+      "finding": "d42e69 originalsource/env and210c1a6 evalrepair match. Frozen main/control scores reproduce,main minimum0.2990695341% vscontrol0.1536401244%. Primary301success,secondary350iterationlimit fail; cannotreplace withprimaryapprovedfallback. L1=2.891566,maxcoef.357324,9%outputcap holds butallowsmuchmore signedcancellation/effectivecapacity anddoesnotprove robustness onnewdays. OldL1bound notapplicable. Adapternp.abs repairsJSONlistonly, no weight/source/refit/statuschange."
+    },
+    "data_distortion": {
+      "agent": "/root/review_official_validation",
+      "protocol_passed": true,
+      "performance_accepted": false,
+      "finding": "25D exactly19target29,4FITarrays/metrics/control reproduced. Full17340pointGamma=D/p physicalmatrix correct,maxratioexpressiondifference5.56e-17; independentgradienterror<=2.16e-10. Actualq/p[.91,1.09],oneclippedpoint/windowonlyrounding1e-17/7e-16fraction. FeasibleFITlinear model agrees clipped predictions withinrounding; no globalgradientclaimoutsidefeasibleset. Secondary floor residual -2.21e-10fraction withinregisterednumeric tolerance butsolverstillfailed. Evaladapter/repairSHA valid,originalTypeError preFITreport reproduced. Comparisontrue,solvergatefalse correct."
+    },
+    "development_leakage": {
+      "agent": "/root/review_data_protocol",
+      "protocol_passed": true,
+      "performance_accepted": false,
+      "finding": "Six preregistered/repair blobs match; repaircommit pinsselectionSHA beforeevaluation evenselectionblobnotyetinthatcommit. Frozen replay select exactly2SLSQP,noLP/retry/fallback. Completephysicalconstraint/coefbox/clipusesonlyFITfixedpredictors. Originalevaluate listTypeError beforeFITload; badrepairSHArejects beforealias/scoring. Adapter actualentry reproducesreport/4arrays withalloptimizers,1439/864/1149,parentreports,rawCSV,legacy forbidden; immutable source/selection hashes unchanged. NoSunday/newprotectedlabels,stagefailurestopscorrectly."
+    }
+  },
+  "decision": "retain_solver_limited_partial_research_but_reject_promotion",
+  "accepted_improvement_count": 0,
+  "official_target_each_gain_pct": 1,
+  "official_submission": false
+}

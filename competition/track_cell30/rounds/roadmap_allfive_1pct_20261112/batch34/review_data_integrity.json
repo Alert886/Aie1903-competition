@@ -1,0 +1,505 @@
+{
+  "role": "data_integrity",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "review_finalized": true,
+  "original_smoke_runtime_gate_pass": false,
+  "repair01_canonical_runtime_gate_pass": true,
+  "blockers": [
+    {
+      "scope": "performance",
+      "detail": "repair01 target30 actual minFIT=0.051359391047345326% <0.1%; its +0.04811366485360pp over frozen33 control does not remove the absolute floor."
+    },
+    {
+      "scope": "performance",
+      "detail": "pooled217 actual minFIT=0.03261963562299908% <0.1%, increment over matched target30/frozen main=-0.01873975542434625pp <+0.01pp. Both closed, no1439/CSV/official."
+    }
+  ],
+  "findings": [
+    {
+      "id": "D01",
+      "severity": "info",
+      "title": "既有输入/新辅助风险量纲及权重证据复用有效",
+      "detail": "原34两packet与33 canonical217字节相同，target/aux分别用可见prefix lag288 seasonal-naive五风险normalizer，独立误差<=1.17e-10；repair01复制原packet和metadata逐字节一致。新smoothed abs/RMSE为sqrt(e²+1)/sqrt(mean(e²)+1)的原始流量单位，MAPE以fraction，target/aux各自归一化；只auxiliary=.5 target30+.5 aux187，native quantileloss原公式与全变量平均未重加权（clock loss0仍在原分母）。已验证model返回quantile_preds前inverse instance_norm，所以辅助median量纲为physical；独立synthetic gradient误差<3.67e-17，clock/unused梯度0。新修复未改这些函数AST，旧有效证据无需重算。"
+    },
+    {
+      "id": "D02",
+      "severity": "info",
+      "title": "原smoke失败及两种数值差异完整保留",
+      "detail": "原TERMINAL仍failed：BF16 wrapper vs fresh merged1310419点超原allclose、最大2616864。Accelerate源码会在Trainer返回model.forward上留下autocast+convert_outputs_to_fp32；eval/inference_mode及输出dtypeFP32不足以去除BF16算术。诊断02人工包装精确复现原失败5样本/计数/max，unwrap后逐位恢复unmergedFP32；但FP32 unmerged vsmerged仍619点超rtol1e-5/atol1（max376、mean.214011833、RMS.790337068），未改判旧smoke或diag02通过。原adapter callback和trainer结束文件字节相同、194tensor皆F32，排除早存/丢adapter。diag01显式import allowlist失败也保留，未预测。"
+    },
+    {
+      "id": "D03",
+      "severity": "info",
+      "title": "前瞻canonical修复最小且非得分路径选择",
+      "detail": "NUMERICAL_REPAIR在正式300/FIT前冻结原/新worker、原plan/inputs/失败及诊断hash。源diff只新增官方extract_model_from_parallel(keep_fp32_wrapper=False)、标准PeftModel.merge_and_unload和FP32断言，以及契约/learning identity检查；risk/aux/Capture/fit/sampler/packet等AST和四final300循环AST完全一致，原forecast余下body一致。诊断03同一adapter的canonical merged与两freshmerged预测逐位相同，运行逐key/dtype/state比较亦相同；修订的是明确reference representation，旧619点失败未消除。正式部署原已指定fresh merged FP32，未根据FIT在unmerged/merged中选分数路径，rtol/atol和性能门槛未放宽。"
+    },
+    {
+      "id": "D04",
+      "severity": "info",
+      "title": "fresh smoke与四个真实300步LoRA产物可信",
+      "detail": "repair fresh2step smoke与旧smoke的SHA 0376f3...2e82e及全部194tensor逐位一致，证明learning配方未变；canonical-memory vsreload max0，两freshreload逐位。总计原failed+repair两个2step工程smoke，不能把repair本地TERMINAL中的1误写为全轮只有一次；随后4个fresh300拟合齐全。每adapter194个finite F32 tensor、1206912可训练参数约1.00005%total，仅lora_*，含time/group attention两类q/k/v/o及output patch；base frozen、公共checkpoint SHA不变。各300adapter与trainer最终checkpoint字节相同、互相不同于smoke，只有step_300，没有100步择优。四Chronos source/PEFT/trainer快照与原版本相同；sidecar只装PEFT，未改共享runtime/模型权重。"
+    },
+    {
+      "id": "D05",
+      "severity": "info",
+      "title": "真实训练cut/label界限与population计数准确",
+      "detail": "四fit各300条draw和300个optimizer step记录，prepared history target矩阵均精确来自known prefix，native32/219variates对应30/217target+2known clocks。861 actual cuts144..281，max original target859<861；1150 cuts144..570，max1148<1150，每cut有完整289标签且context严格在cut前。shadow RNG只是复制global state预测同一randint，逐slice target/context assert未改data RNG；两population在同origin的300cut序列完全相同。所有保存native/aux risk与loss/grad_norm日志finite，normalizer同登记；相同update数不是相同计算量/独立日期。审查未重跑训练、optimizer或模型forward。"
+    },
+    {
+      "id": "D06",
+      "severity": "info",
+      "title": "完整21Q与actual decoder/sourcecap逐位复核",
+      "detail": "四final raw输出分别21×289×30/217，finite、全部保存，负值和raw crossing计数匹配metadata。独立取first30按同33非负排序21Q、midpoint mass(sum1)、median index10、physical支持mean、逆support正值/300k/1m weighted median和fallbackcenter解码，四份head及各方向±15%source cap计数逐位等于保存fit_heads。真实评分mask用truth而非预测support；无hidden label routing。新的weekday LoRA target30与旧Sunday训练模型不能互相改名替换。"
+    },
+    {
+      "id": "D07",
+      "severity": "info",
+      "title": "真实小收益和最终拒绝准确",
+      "detail": "冻结33 controls字典与原记录完全相同；新signed split/weights及box/sum限制通过。独立raw-unit MAE/RMSE、percent MAPE及truth300k/1m评分最大gain误差5.56e-14pp。target30 minFIT=.05135939104735%，control增量+.04811366485360pp但绝对门槛失败；pooled217 minFIT=.03261963562300%，对matched和frozen main的增量-.01873975542435pp且绝对门槛失败。chosen=null/eligible=false/late=false/accepted=false/official=false准确，原34failed保留、repair01complete不等于性能qualified，无1439/CSV。"
+    }
+  ],
+  "next_directions": [
+    "关闭固定LoRA30/217 recipe，保留四个300步actual结果与0晋级，不据FIT改steps/loss/population/rank/seed或重训。",
+    "保留原smoke、diag01和619点未合并比较失败；canonical工程契约只证明唯一正式推理representation可重放，不追认旧失败。",
+    "现有输入/数学/修复/产物/解码/分数证据已充分，无需重复诊断、GPU或旧217来源审计。"
+  ],
+  "evidence": {
+    "scope": "原静态数据/损失/diagnostic证据直接复用；本次只补repair01契约和ASTdiff、same-smoke tensor identity、四300step模型/日志/labelcuts/adapter身份、实际raw21Q解码和FIT拒绝。无训练/下载/模型forward或solver调用，无Sunday/原始全周217CSV、无其他审查员输出。",
+    "files": [
+      "batch34/PREDECLARED.json",
+      "batch34/run_remote.py",
+      "batch34/TERMINAL.json",
+      "batch34/CLARIFICATIONS.json",
+      "batch34/inputs/{861,1150}.npz/json",
+      "batch34/smoke/step_2/adapter_model.safetensors及fit/params/log",
+      "batch34/diagnostic*/TERMINAL.json及已核prediction_fields/sources",
+      "batch34/repair01/NUMERICAL_REPAIR.json",
+      "batch34/repair01/run_remote.py",
+      "batch34/repair01/PREDECLARED.json",
+      "batch34/repair01/inputs/{861,1150}.npz/json",
+      "batch34/repair01/smoke/{SMOKE,LEARNING_IDENTITY}.json及step_2 adapter",
+      "batch34/repair01/models/{861,1150}/{target30,pooled217}/fit.json/params/log/prepared.npz/step_300",
+      "batch34/repair01/trained/{861,1150}_{target30,pooled217}.npz/json",
+      "batch34/repair01/trained/environment.json及runtime_source",
+      "batch34/repair01/TERMINAL.json",
+      "batch34/evaluate.py",
+      "batch34/fit_heads.npz",
+      "batch34/selection.json",
+      "已验证33 controls/物理解码、source p与许可weekday_train（仅实际FIT评分）"
+    ],
+    "reused_original_input_and_math_checks": {
+      "new_normalizers_and_smoke_data": {
+        "861": {
+          "packet_exact_source33": true,
+          "shape": [
+            571,
+            217
+          ],
+          "seasonal_lag": 288,
+          "normalizers_target": [
+            566855.6581861012,
+            969444.7786458936,
+            0.5383827490086232,
+            0.4540941628702698,
+            0.37182137369702933
+          ],
+          "normalizers_aux": [
+            414565.1192721226,
+            1032987.4324069858,
+            1.0046695936451389,
+            0.5701871953644236,
+            0.4550408946907553
+          ],
+          "normalizers_max_abs_error": 1.1641532182693481e-10,
+          "normalizers_last_label_original": 860,
+          "training_cut_possible_weekday_bounds": [
+            144,
+            282
+          ],
+          "training_max_possible_label_original": 860,
+          "smoke_prepared_context_and_target_mask_exact": true,
+          "smoke_logged_draws_in_bounds": [
+            {
+              "cut_weekday": 189,
+              "maximum_target_original": 767,
+              "context_last_original": 478
+            },
+            {
+              "cut_weekday": 210,
+              "maximum_target_original": 788,
+              "context_last_original": 499
+            }
+          ]
+        },
+        "1150": {
+          "packet_exact_source33": true,
+          "shape": [
+            860,
+            217
+          ],
+          "seasonal_lag": 288,
+          "normalizers_target": [
+            578492.5457459207,
+            1017404.700264195,
+            0.5816228929467433,
+            0.4769826698538977,
+            0.38161505126529666
+          ],
+          "normalizers_aux": [
+            417072.2942017875,
+            1028700.5643677481,
+            1.1048010916434758,
+            0.5629173166455306,
+            0.4494559858845809
+          ],
+          "normalizers_max_abs_error": 0,
+          "normalizers_last_label_original": 1149,
+          "training_cut_possible_weekday_bounds": [
+            144,
+            571
+          ],
+          "training_max_possible_label_original": 1149
+        }
+      },
+      "auxiliary_original_unit_five_risk_checks": {
+        "30": {
+          "gradient_finite_difference_max_error": 3.66386036937481e-17,
+          "clamp_below1_gradient_zero": true,
+          "clock_and_unused_population_gradient_zero": true
+        },
+        "217": {
+          "gradient_finite_difference_max_error": 1.831930184687405e-17,
+          "clamp_below1_gradient_zero": true,
+          "clock_and_unused_population_gradient_zero": true
+        }
+      },
+      "recorded_preflight": {
+        "balanced_auxiliary_finite_difference_max_error": 3.888162965613874e-17,
+        "masked_clock_target_gradients_zero": true,
+        "synthetic_fixture_used_only_for_gradient_test": true,
+        "native_quantile_loss_not_reweighted": true
+      },
+      "original_terminal_failed": "failed",
+      "snapshot_scope": "Original failed-smoke input/math evidence reused; final repair01 artifacts and selection status are recorded separately."
+    },
+    "reused_original_adapter_integrity": {
+      "step_callback_and_final_adapter_files_byte_identical": true,
+      "adapter_sha256": "0376f3bc10e745237f96c8a99656a730acea5d9f8745b4c1488d9a445822e82e",
+      "safetensor_dtype_counts": {
+        "F32": 194
+      },
+      "saved_tensor_count": 194,
+      "total_saved_adapter_parameters": 1206912,
+      "trainable_metadata": {
+        "trainable": 1206912,
+        "total": 120684576,
+        "base_weights_frozen": true
+      },
+      "all_trainable_names_lora_only": true,
+      "tensor_parameters_match_trainable_count": true,
+      "LoRA_pairs": 97,
+      "max_lora_B": 1.5006762623670511e-05,
+      "max_scaled_delta_weight": 7.365653280205344e-06,
+      "last_pair": {
+        "module": "base_model.model.output_patch_embedding.output_layer",
+        "A_shape": [
+          8,
+          3072
+        ],
+        "B_shape": [
+          336,
+          8
+        ],
+        "A_max_abs": 0.018042398616671562,
+        "B_max_abs": 1.5006589819677174e-05,
+        "rank8_scaled_delta_max_abs": 3.0775558209499765e-06
+      }
+    },
+    "reused_diagnostic02_numeric_fields": {
+      "prediction_fields_independently_checked": true,
+      "all_shape": [
+        21,
+        289,
+        217
+      ],
+      "all_finite": true,
+      "unmerged_vs_unwrapped_bitwise": true,
+      "two_fresh_merged_bitwise": true,
+      "wrapper_and_merge_stats": {
+        "FP32_unmerged_vs_merged": {
+          "max_abs": 376,
+          "mean_abs": 0.21401183307170868,
+          "field_RMS_difference": 0.7903370682946004,
+          "outside_original_allclose_count": 619
+        },
+        "BF16_wrapped_vs_merged_FP32": {
+          "max_abs": 2616864,
+          "mean_abs": 2438.470703125,
+          "field_RMS_difference": 8394.069264740134,
+          "outside_original_allclose_count": 1310419
+        }
+      },
+      "original_619_point_failure_preserved": true,
+      "adapter_unchanged": true
+    },
+    "reused_diagnostic03_canonical_fields": {
+      "diagnostic03_script_SHA_matches_registered_plan": true,
+      "all6_fields_finite_shape": [
+        21,
+        289,
+        217
+      ],
+      "canonical_merged_vs_both_fresh_reloads_bitwise": true,
+      "all_common_fields_bitwise_reproduce_diagnostic02": true,
+      "original_unmerged_allclose_still_failed": true,
+      "adapter_unchanged": true,
+      "state_dict_equal_runtime_record": true,
+      "canonical_path_eligible_record": true,
+      "no_new_training": true,
+      "no_FIT_truth_used": true
+    },
+    "new_formal_repair_and_four_final_artifact_checks": {
+      "original_failures_and_contract_hashes_preserved": true,
+      "unchanged_AST_training_functions": [
+        "risk_terms",
+        "auxiliary",
+        "gradient_check",
+        "clock",
+        "prepared",
+        "Capture",
+        "fit",
+        "packet"
+      ],
+      "forecast_old_body_unchanged_after_4_canonical_lines": true,
+      "final4fit_loop_AST_unchanged": true,
+      "all_runtime_and_dependency_versions_same": true,
+      "fresh_smoke_194tensors_bitwise_identical_to_original": true,
+      "fresh_smoke_adapter_SHA_identical": true,
+      "smoke_canonical_memory_vs_reload_max0": true,
+      "smoke_twofreshreloads_bitwise": true,
+      "original_unmerged619_failure_not_reclassified": true,
+      "four_final_300fits": {
+        "861_target30": {
+          "steps": 300,
+          "seed": 1903,
+          "target_count": 30,
+          "variates": 32,
+          "actual_training_draws": 300,
+          "minimum_cut": 144,
+          "maximum_cut": 281,
+          "maximum_training_label_original": 859,
+          "only_LoRA_tensors": 194,
+          "trainable_parameters": 1206912,
+          "trainable_fraction": 0.010000548868813195,
+          "all_saved_adapter_tensors_F32_finite": true,
+          "adapter_SHA_matches_output_and_final_save": true,
+          "adapter_sha256": "9bd01b1f19e43fc9ab3e788324f0562cbfc60d279ae17350c2207ed53376a6fb",
+          "last_checkpoint_only": true,
+          "normalizers_exact_registered": true,
+          "native_and_aux_training_logs_finite": true,
+          "risk_log_count": 12,
+          "prepared_targets_from_known_prefix_exact": true
+        },
+        "861_pooled217": {
+          "steps": 300,
+          "seed": 1903,
+          "target_count": 217,
+          "variates": 219,
+          "actual_training_draws": 300,
+          "minimum_cut": 144,
+          "maximum_cut": 281,
+          "maximum_training_label_original": 859,
+          "only_LoRA_tensors": 194,
+          "trainable_parameters": 1206912,
+          "trainable_fraction": 0.010000548868813195,
+          "all_saved_adapter_tensors_F32_finite": true,
+          "adapter_SHA_matches_output_and_final_save": true,
+          "adapter_sha256": "6cbc29925f67626a5e47c5de43ca9aeaa2a8744f001e818bbe006d6fe27955b4",
+          "last_checkpoint_only": true,
+          "normalizers_exact_registered": true,
+          "native_and_aux_training_logs_finite": true,
+          "risk_log_count": 12,
+          "prepared_targets_from_known_prefix_exact": true
+        },
+        "1150_target30": {
+          "steps": 300,
+          "seed": 1903,
+          "target_count": 30,
+          "variates": 32,
+          "actual_training_draws": 300,
+          "minimum_cut": 144,
+          "maximum_cut": 570,
+          "maximum_training_label_original": 1148,
+          "only_LoRA_tensors": 194,
+          "trainable_parameters": 1206912,
+          "trainable_fraction": 0.010000548868813195,
+          "all_saved_adapter_tensors_F32_finite": true,
+          "adapter_SHA_matches_output_and_final_save": true,
+          "adapter_sha256": "985a65be115fe980b514dcd0914ebe5faeb3e7a8dc4892d25730411384304203",
+          "last_checkpoint_only": true,
+          "normalizers_exact_registered": true,
+          "native_and_aux_training_logs_finite": true,
+          "risk_log_count": 12,
+          "prepared_targets_from_known_prefix_exact": true
+        },
+        "1150_pooled217": {
+          "steps": 300,
+          "seed": 1903,
+          "target_count": 217,
+          "variates": 219,
+          "actual_training_draws": 300,
+          "minimum_cut": 144,
+          "maximum_cut": 570,
+          "maximum_training_label_original": 1148,
+          "only_LoRA_tensors": 194,
+          "trainable_parameters": 1206912,
+          "trainable_fraction": 0.010000548868813195,
+          "all_saved_adapter_tensors_F32_finite": true,
+          "adapter_SHA_matches_output_and_final_save": true,
+          "adapter_sha256": "093275e832f9c7fcb4a359db6c62b83088547d463ee785a64e84daccf7a8b795",
+          "last_checkpoint_only": true,
+          "normalizers_exact_registered": true,
+          "native_and_aux_training_logs_finite": true,
+          "risk_log_count": 12,
+          "prepared_targets_from_known_prefix_exact": true
+        }
+      },
+      "both_populations_same_cut_sequence_per_origin": true,
+      "total_smoke_training_attempts_original_plus_repair": 2
+    },
+    "new_actual_decoder_and_FIT_checks": {
+      "four_final_raw_decode_and_actual_scoring": {
+        "861_target30": {
+          "full_raw_shape": [
+            21,
+            289,
+            30
+          ],
+          "raw_negative_values": 553,
+          "raw_out_of_order_pairs": 154,
+          "mass_sum": 1,
+          "first30_decode_and_saved_cap_head_exact": true,
+          "component_clip_counts": [
+            1434,
+            3682,
+            3245,
+            3312,
+            4282
+          ],
+          "actual_gain_pct": {
+            "MAE": 0.32237507423832357,
+            "RMSE": 0.09548035983923953,
+            "MAPE": 0.21660713305868828,
+            "MAPE_ge_300000": 0.4577741946972469,
+            "MAPE_ge_1000000": 0.05135939106817311
+          },
+          "combined_max_physical_fraction": 0.05058195747410475
+        },
+        "861_pooled217": {
+          "full_raw_shape": [
+            21,
+            289,
+            217
+          ],
+          "raw_negative_values": 11736,
+          "raw_out_of_order_pairs": 2332,
+          "mass_sum": 1,
+          "first30_decode_and_saved_cap_head_exact": true,
+          "component_clip_counts": [
+            1610,
+            3236,
+            3473,
+            3470,
+            4216
+          ],
+          "actual_gain_pct": {
+            "MAE": 0.17057624115797143,
+            "RMSE": 0.032619635623032384,
+            "MAPE": 0.03261963562306569,
+            "MAPE_ge_300000": 0.2333611638801414,
+            "MAPE_ge_1000000": 0.03261963562305459
+          },
+          "combined_max_physical_fraction": 0.06276788947970513
+        },
+        "1150_target30": {
+          "full_raw_shape": [
+            21,
+            289,
+            30
+          ],
+          "raw_negative_values": 520,
+          "raw_out_of_order_pairs": 44,
+          "mass_sum": 1,
+          "first30_decode_and_saved_cap_head_exact": true,
+          "component_clip_counts": [
+            920,
+            3559,
+            2825,
+            2990,
+            4080
+          ],
+          "actual_gain_pct": {
+            "MAE": 0.1238266017856482,
+            "RMSE": 0.0513593910681287,
+            "MAPE": 0.05135939105204157,
+            "MAPE_ge_300000": 0.051359391047345326,
+            "MAPE_ge_1000000": 0.056539568451230426
+          },
+          "combined_max_physical_fraction": 0.05058195747410472
+        },
+        "1150_pooled217": {
+          "full_raw_shape": [
+            21,
+            289,
+            217
+          ],
+          "raw_negative_values": 8007,
+          "raw_out_of_order_pairs": 833,
+          "mass_sum": 1,
+          "first30_decode_and_saved_cap_head_exact": true,
+          "component_clip_counts": [
+            1094,
+            3937,
+            2672,
+            2825,
+            4138
+          ],
+          "actual_gain_pct": {
+            "MAE": 0.09155504487220467,
+            "RMSE": 0.04514955769765461,
+            "MAPE": 0.03261963562299908,
+            "MAPE_ge_300000": 0.03261963562302128,
+            "MAPE_ge_1000000": 0.04504052664257019
+          },
+          "combined_max_physical_fraction": 0.06276788947970514
+        }
+      },
+      "max_abs_gain_pp_error": 5.551115123125783e-14,
+      "actual_minFIT_gain_pct": {
+        "target30": 0.051359391047345326,
+        "pooled217": 0.03261963562299908
+      },
+      "target30_increment_over_frozen33_pp": 0.04811366485359958,
+      "pooled_increment_over_matched_and_frozen_pp": -0.01873975542434625,
+      "both_below_point1pct": true,
+      "chosen": null,
+      "late_built": false,
+      "original_failed_terminal_unchanged": true,
+      "repair_terminal_complete": true
+    },
+    "replay_limits": "No300-step optimizer or base model forward replay. Decoder/physical cap/scoring exact from actual saved rawQ; old diagnostic full-fields already independently verified. Canonical state equality comes from executed diagnostic per-key checks plus bitwise saved prediction fields.",
+    "terminal": {
+      "original_smoke_runtime_gate_pass": false,
+      "repair01_canonical_runtime_gate_pass": true,
+      "final300_step_LoRA_fits": 4,
+      "total2step_engineering_smoke_attempts": 2,
+      "chosen_before1439": null,
+      "eligible_before1439": false,
+      "late1439_built_or_scored": false,
+      "accepted_upgrade": false,
+      "official_submission": false
+    },
+    "runtime": "py -3.13 -X utf8; NumPy CPU/standard safetensors binary parsing; sys.dont_write_bytecode=True"
+  }
+}

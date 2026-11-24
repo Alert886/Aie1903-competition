@@ -1,0 +1,47 @@
+{
+  "actual_prepare_static_calls": [
+    {
+      "rows": 32,
+      "group_counts": [
+        32
+      ],
+      "requested_horizon": 289,
+      "context_length": 860,
+      "finite_known_target_future": 0
+    }
+  ],
+  "seconds": 2.0058474299730733,
+  "peak_gpu_bytes": 6399091712,
+  "sampler_config": {
+    "num_samples": 128,
+    "ode_steps": 1,
+    "sampler_method": "parallel",
+    "max_output_patches": 30,
+    "source_sampling": "stratified",
+    "sampling_protocol": "global_strata_v1",
+    "final_step": "euler",
+    "model_evaluations_per_path": 1,
+    "amp": false,
+    "seed": 42,
+    "token_budget": 32768,
+    "path_chunked": true,
+    "packed_paths": true,
+    "history_cache": true,
+    "history_cache_min_tokens": 8192
+  },
+  "raw_negative_values": 5604,
+  "raw_shape": [
+    128,
+    289,
+    30
+  ],
+  "origin": 1150,
+  "output_sha256": "2553e4f43daebb25f78a8749294b4350fb3d17a146501ebf63918312bd4bedec",
+  "input_sha256": "10fc85ae6725c1413561399d184abb1265d3f39ae108739250c4edefd663c946",
+  "new_model_training": false,
+  "new_sunday_access": false,
+  "future_target_truth_used": false,
+  "native_full_horizon_no_rollout": true,
+  "official_model_revision": "7a365c501033584acae524dc5fb7331306cf7156",
+  "first30exacttarget": true
+}

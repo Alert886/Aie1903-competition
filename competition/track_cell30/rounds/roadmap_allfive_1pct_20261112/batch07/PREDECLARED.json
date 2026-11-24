@@ -1,0 +1,13 @@
+{
+  "batch": 7,
+  "status_at_registration": "not_run",
+  "experiment": "E16-visible: controlled training-sample availability change, before adding new day-state features",
+  "reason": "Whole289-point-block purging leaves origin861 with only the oldest336 forecast for training, despite many later target values already observed. User authorized changes to training and methods. A label's actual observation time, not completion of its entire forecast package, determines causal availability.",
+  "changed_factor": "Only training samples: same fixed native21 features, five heads, physical target, hyperparameters, output cap rule and signed blend solver as batches05/06. This does not add independent dates, touch Sunday or relax any performance threshold.",
+  "training_rule": "For each saved forecast s<current origin, use only rows h with s+h<current origin. If several saved forecasts cover the same target timestamp, keep the latest available forecast origin (fixed metadata-only rule). Do not duplicate overlapping labels. All targets are weekday original rows>=336. No current/future labels enter teacher fitting.",
+  "control": "Batch05/06 native21 whole-window-trained heads and frozen zero outcome remain failed; no retroactive relabeling.",
+  "fit": "861/1150 only, one fixed new teacher recipe and one signed fit using batch06 exact objective/bounds. Require convergence and min five-risk gain>=0.1% to advance. No weighting/sampling variants searched.",
+  "postfreeze": "Freeze weights before generating1439 teachers, then use same visible-label rule; original per-window0.01% and R65/R81 no-regression each window/pooled requirements retained. If fail, reject without switching recipe after1439.",
+  "boundary": "No Sunday observations, no full-week CSV, no new dates and no claimed blind windows. All exposed-day and legacy-parent inheritance limitations remain. This is an explicit forward protocol revision for NEW training only; prior whole-window experiments retain their recorded outcomes.",
+  "official": "No automatic official submission. No threshold changed to force a pass."
+}

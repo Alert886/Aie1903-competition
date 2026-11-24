@@ -1,0 +1,35 @@
+{
+  "version": 2,
+  "fixed_formal_base": "CELL30_20261108_SECOND_GUARDED.csv",
+  "base_sha256": "22c197a4ec2404bfd94e8bd6fd55cdebe80af8bf792f45ffcb9daa3debb08862",
+  "official_targets": [398496.89501, 820786.235925, 31.655045, 28.489645, 24.276015],
+  "metric_order": ["MAE", "RMSE", "MAPE", "MAPE_ge_300000", "MAPE_ge_1000000"],
+  "accepted_improvements_per_cycle": 5,
+  "after_every_optimization": ["independent_overfitting_review", "independent_data_distortion_review", "independent_development_leakage_review"],
+  "after_five_accepted_improvements": "three_reviewer_joint_audit_before_one_authorized_official_submission",
+  "rejected_trials": "log_and_keep_previous_incumbent_do_not_increment_improvement_counter",
+  "historical_fit_origins": [861, 1150],
+  "historical_diagnostic_origin": 1439,
+  "historical_limitations": [
+    "The three rolling windows have been inspected in previous research. They are reused diagnostics, not fresh independent validation.",
+    "An exact Second Guarded replay for historical origins is unavailable. Fit on a weekday-only probability baseline, then stress-test the frozen rule on legacy Frozen/R65/R81/R83.",
+    "Legacy official models may have used Sunday observations. No claim is made that the inherited Second Guarded model never accessed the subsequently reserved Sunday blocks."
+  ],
+  "new_residual_protocol": {
+    "sunday_labels": "not_loaded_or_used_by_initial_weekday_residual_fit",
+    "development_blocks": ["Sunday 04:00-08:00", "Sunday 10:00-14:00"],
+    "reserve_block": "Sunday 16:00-24:00",
+    "development_and_reserve_new_access": "none; do not refit formal residual using full Sunday",
+    "total_change_bound": "abs(log(candidate / fixed_base)) <= log(1.10)",
+    "acceptance": "All five metrics improve at each fit origin and at 1439 by at least 0.01%, pooled improvement is positive, no legacy stress metric regresses; all three reviews pass. This is an offline proxy gate, not proof of official improvement."
+  },
+  "planned_methods_in_order": [
+    "low_dimensional_clock_and_flow_bias_calibration",
+    "bounded_new_residual_teacher_from_existing_two_seed_weekend_models",
+    "uncertainty_agreement_gating_for_low_flow",
+    "smooth_peak_timing_and_tail_correction",
+    "cross_proxy_shrinkage_and_transfer_stability"
+  ],
+  "official_submissions_authorized_this_run": 1,
+  "completion": "Same officially scored file meets all five targets. Never combine metrics from different files."
+}

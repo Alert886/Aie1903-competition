@@ -1,0 +1,303 @@
+{
+  "reviewer_id": "R07",
+  "overall_assessment": "优先保留Second的三项官网优势与R65的RMSE优势。六个入选方案覆盖已验证冠军、可复用风险专家及MAPE专项候选。最值得先处理的是R81/R83正式导出与历史回测的上游错接，其次核实最终评分口径并利用已评分预测的精确RMSE关系。暂不增加骨干训练；周日封闭数据不参与选型，Trial23不计正式升级。",
+  "selected_schemes": [
+    {
+      "name": "Second Guarded九路有符号仿射融合",
+      "why_selected": "官网MAE、MAPE、30万掩码三项队内最佳；精确回放与官网RMSE一致，是应保护的现有底座。",
+      "evidence": [
+        "数据竞赛/track_cell30/rounds/guarded_affine_weekday_20261109/references/plan.json",
+        "数据竞赛/track_cell30/rounds/guarded_affine_weekday_20261109/references/replay_exact.py",
+        "数据竞赛/official_history_20261111/official_submissions.csv"
+      ]
+    },
+    {
+      "name": "R65七家族Grand Pareto周末适配版",
+      "why_selected": "官网RMSE853683.0441仍为队内最佳，提供Second欠缺的绝对误差方向；七家族缓存可直接复用。",
+      "evidence": [
+        "数据竞赛/round65_cell30_seven_family_grand_pareto_20261104/README.md",
+        "数据竞赛/track_cell30/scripts/round65_seven_family_grand_pareto.py",
+        "数据竞赛/official_history_20261111/official_submissions.csv"
+      ]
+    },
+    {
+      "name": "R81八阶段与14表征分位数风险决策",
+      "why_selected": "官网相对R65明显改善普通MAPE，并作为Second的重要输入；源码存在可直接核实的部署连接和风险近似问题。",
+      "evidence": [
+        "数据竞赛/round81_cell30_eight_phase_harmonic_bayes_20261104/README.md",
+        "数据竞赛/track_cell30/scripts/round81_cell30_eight_phase.py",
+        "数据竞赛/track_cell30/scripts/test_round81_cell30.py"
+      ]
+    },
+    {
+      "name": "R83 Sunday16h加权及纯区风险修正",
+      "why_selected": "保留在官网Pareto前沿，又是Second的差分输入，适合与R81匹配版本比较；不把Sunday加权预设为有效。",
+      "evidence": [
+        "数据竞赛/round83_cell30_sunday16h_upweighted_20261105/README.md",
+        "数据竞赛/track_cell30/scripts/round83_cell30_sunday16h_upweighted.py",
+        "数据竞赛/track_cell30/rounds/second_guarded_diagnosis_20261112/analysis.json"
+      ]
+    },
+    {
+      "name": "Substantial八专家联合微调风险融合",
+      "why_selected": "官网MAE420166.9372和RMSE857423.2306具有竞争力，存在真实训练与完整失败对照；适合作均值/积分风险组件，不能整体替代Second。",
+      "evidence": [
+        "数据竞赛/track_cell30/method_review_20261111/sources/b0e689bfe9689cd9aef81121bfa8bed2386f0b4a.txt",
+        "数据竞赛/official_history_20261111/official_submissions.csv",
+        "数据竞赛/track_cell30/method_review_20261111/method_catalog.json"
+      ]
+    },
+    {
+      "name": "Calendar Residual工作日全局日历融合",
+      "why_selected": "现有缓存中1439普通MAPE下降2.1829%、三窗合并下降2.4652%，是值得保留的低成本专项方向；其余项退步及代理底座差异必须显式保留。",
+      "evidence": [
+        "数据竞赛/track_cell30/method_review_20261111/sources/985d6c5e6bbbbccdd8d499512ebef8a5cad28edd.txt",
+        "数据竞赛/track_cell30/method_review_20261111/github_source_index.json"
+      ]
+    }
+  ],
+  "points": [
+    {
+      "rank": 1,
+      "title": "先修复R81/R83正式导出时R60、R61上游错接",
+      "kind": "问题",
+      "evidence_status": "已证实",
+      "finding": "历史回测向r60/r61传入gpu_gated_pareto与cal_gpu_pareto_25；1728导出却传入up1728['r65_br']与['r64_g61']。上游明确将两者定义为R65、R64融合结果，语义并不等价。R83继承相同错接，现有测试未核对这条连接。",
+      "competition_value": "修复训练评价与正式预测的实际实现差异，比继续微调相同历史配方更可能产生可解释的比赛收益；现有成绩不能据此追改。",
+      "metrics": [
+        "MAE",
+        "RMSE",
+        "MAPE",
+        "M3",
+        "M1"
+      ],
+      "proposal": "在新的研究版本中让build_1728_upstream返回真实c60['gpu_gated_pareto']和c61['cal_gpu_pareto_25']，用具名参数连接R81/R83；保留已评分CSV及Second固定输入。",
+      "minimum_test": "先用不同常数哨兵替换各上游输出，静态/隔离单元检查证明历史与导出传参一致；再用已有历史缓存比较原连接和正确连接，不训练、不读Sunday。新正式预测的收益只能由获授权后的官网一次实测确认。",
+      "cost_and_quota": "首先只需代码检查和CPU缓存运算；不必新增基础模型训练。若已有1728中间缓存不足，另行说明所需计算；官网确认预计1次。",
+      "risk_or_dependency": "已证实的是连接不一致，尚未证明修复必然提分；若旧导出有意改配方，也必须单独命名并评价。不能用修复后的输入搭配旧官网RMSE。",
+      "evidence": [
+        "数据竞赛/track_cell30/scripts/round81_cell30_eight_phase.py:259",
+        "数据竞赛/track_cell30/scripts/round81_cell30_eight_phase.py:362",
+        "数据竞赛/track_cell30/scripts/round83_cell30_sunday16h_upweighted.py:282",
+        "数据竞赛/track_cell30/scripts/round78_cell30_diurnal_four_zone.py:343",
+        "数据竞赛/track_cell30/scripts/test_round81_cell30.py",
+        "数据竞赛/github_sync_20261104/competition/track_cell30/scripts/round81_cell30_eight_phase.py"
+      ]
+    },
+    {
+      "rank": 2,
+      "title": "先核实最终评分口径，保护Second、R65各自榜单优势",
+      "kind": "规则或目标",
+      "evidence_status": "规则待核实",
+      "finding": "官网允许未指定最终提交时五榜分别取最优；指定后五榜全部改用同一文件。Second比R65的RMSE差1.206826%，却保有三项最优。强制只追同一CSV五项各降1%是现有用户验收目标，不是已确认的门户要求，可能错过更低成本的单榜收益。",
+      "competition_value": "避免过早指定单一文件丢掉已有RMSE纪录，也可在课程口径允许时把研究预算投向最容易刷新的一榜。",
+      "metrics": [
+        "MAE",
+        "RMSE",
+        "MAPE",
+        "M3",
+        "M1"
+      ],
+      "proposal": "只读核对当前最终指定状态，并向课程方核实是否必须单文件及五榜如何计分。保留现有用户验收目标；仅在获得目标调整授权后才启用分榜专项候选，不自动改变最终提交。",
+      "minimum_test": "依据已归档20条记录分别计算指定Second、指定R65、保持逐榜最优的五项结果；这是决策算术，无需新预测。核实课程口径后再选策略。",
+      "cost_and_quota": "已有官网回执和榜单即可，CPU极低，0次官网提交。",
+      "risk_or_dependency": "课程综合成绩和截止时是否强制指定仍未知；当前页面规则不能代替课程要求，也不能把建议当作已经获得更改用户验收目标的授权。",
+      "evidence": [
+        "数据竞赛/track_cell30/rounds/ten_agent_review_20261112/REVIEW_BRIEF.md",
+        "数据竞赛/track_cell30/rounds/second_guarded_diagnosis_20261112/leaderboards.json",
+        "数据竞赛/track_cell30/rounds/second_guarded_diagnosis_20261112/analysis.json",
+        "数据竞赛/official_history_20261111/official_submissions.csv"
+      ]
+    },
+    {
+      "rank": 3,
+      "title": "已有评分预测的RMSE先做精确代数筛查，再分配训练与提交",
+      "kind": "改进",
+      "evidence_status": "有依据的推断",
+      "finding": "Second的RMSE事前区间与官网吻合，证明在身份、目标和池化口径一致时，和为1的仿射组合可由单份RMSE和预测两两距离精确核算。R65与Second有明确互补，继续先训练新代理再猜正式RMSE，浪费了现有确定性信息。",
+      "competition_value": "可在不消耗官网次数的情况下排除RMSE无竞争力的旧银行组合，并辨别确实需要新增误差方向还是仅缺少合理决策。",
+      "metrics": [
+        "RMSE"
+      ],
+      "proposal": "规则确认允许反馈利用后，复用已评分且有原CSV的预测，先写出RMSE²=Σw_iR_i²−(1/2)Σw_iw_jD_ij及四位分数舍入区间；只评估明确登记的少量仿射对照。未优于R65的方向停止继续纯调权，不包装成新模型。",
+      "minimum_test": "已有Second和R65作为代数复算对照；候选必须保持权重和1、同模板且不另做裁剪。先核验区间，再决定是否值得1次官网确认，其他四项仍需单独评价。",
+      "cost_and_quota": "已有9路CSV与成绩，CPU低、无GPU；代数筛查0次，最终候选最多1次官网实测。",
+      "risk_or_dependency": "反馈策略的课程许可需核实。非线性门控、按点裁剪或更换输入会破坏该等式的直接适用性；RMSE保证不能扩展到四项绝对/相对误差。",
+      "evidence": [
+        "数据竞赛/track_cell30/rounds/guarded_affine_weekday_20261109/references/replay_exact.py",
+        "数据竞赛/track_cell30/rounds/guarded_affine_weekday_20261109/references/plan.json",
+        "数据竞赛/track_cell30/method_review_20261111/sources/5041a1a962281fa1f5d720614e83d158aa3abab4.txt"
+      ]
+    },
+    {
+      "rank": 4,
+      "title": "分数反馈校准用按日期回看误差约束动作幅度",
+      "kind": "改进",
+      "evidence_status": "有依据的推断",
+      "finding": "RelativeV2的七组假设都预测RMSE下降，但实测865927.8003高于前版865604.3120；百万掩码也未落入当时25.0704～25.4699的范围。敏感性范围共用相同反馈，不能说明非线性动作可靠；历史文档已承认它不是置信区间。",
+      "competition_value": "减少非线性校准器对潜在收益的乐观估计，让稀缺提交机会优先用于超过既有回看误差的动作。",
+      "metrics": [
+        "MAE",
+        "RMSE",
+        "MAPE",
+        "M3",
+        "M1"
+      ],
+      "proposal": "冻结按官网提交日期排列的回看协议，仅用当日前已知汇总分预测下一份已评分文件；按指标记录偏差和最坏遗漏，再据此限制后续动作。共享父预测的文件整组处理，避免随机留一制造虚假独立性。",
+      "minimum_test": "先复用已保存的扣除晚间成绩拟合与12组校准参数，比较当时预测和后续真实回执；不足部分才在独立研究目录重建。回看只算校准诊断，不称独立测试。",
+      "cost_and_quota": "优先已有缓存与CPU；若确需重新拟合概率参数，明确GPU成本后执行；回看0次官网，新动作验证1次。",
+      "risk_or_dependency": "同一固定测试集上的顺序反馈仍具有自适应偏差，回看不能证明新日期泛化；使用官网反馈的课程许可必须核实。",
+      "evidence": [
+        "数据竞赛/track_cell30/rounds/second_guarded_residual_20261111/references/README.md",
+        "数据竞赛/official_history_20261111/official_submissions.csv",
+        "数据竞赛/track_cell30/method_review_20261111/sources/5041a1a962281fa1f5d720614e83d158aa3abab4.txt"
+      ]
+    },
+    {
+      "rank": 5,
+      "title": "R81的精确风险声明应改为截尾软掩码近似，并做单因素对照",
+      "kind": "问题",
+      "evidence_status": "已证实",
+      "finding": "R81实际只在0.10～0.90的33个分位上决策；普通MAPE使用1/max(q,10000)，两掩码则从26万、88万开始计权。它计算的是截尾且改变阈值的代理风险，并非官网全部正值、30万及100万掩码的精确风险。",
+      "competition_value": "低流量逆权重和掩码边界直接影响Second所依赖的相对误差保护；明确代理偏差比再增加相同分位点数量更有针对性。",
+      "metrics": [
+        "MAPE",
+        "M3",
+        "M1"
+      ],
+      "proposal": "保持同一分位数银行和门控，单独比较原软掩码与使用30万/100万真实评分阈值的决策；普通MAPE单独检查万元下限的影响。现有版本只更正文案，新候选另存，不把近似改正自动认定为性能提升。",
+      "minimum_test": "CPU从保存分位数构造边界附近和低值支持点，验证权重公式；再在既有工作日窗口用真实官网指标比较两种固定决策。仍使用预测分布门控，不能读取未来真实流量。",
+      "cost_and_quota": "已有分位数缓存，CPU低，离线0次；只有获准且显示可靠优势后才考虑1次官网。",
+      "risk_or_dependency": "软阈值可能有意补偿分布失配，机械换成官方阈值也可能变差；分位覆盖不足时无法宣称真实总体风险已精确求解。",
+      "evidence": [
+        "数据竞赛/track_cell30/scripts/round81_cell30_eight_phase.py:100",
+        "数据竞赛/track_cell30/scripts/round81_cell30_eight_phase.py:122",
+        "数据竞赛/round81_cell30_eight_phase_harmonic_bayes_20261104/README.md",
+        "数据竞赛/track_cell30/rounds/ten_agent_review_20261112/REVIEW_BRIEF.md"
+      ]
+    },
+    {
+      "rank": 6,
+      "title": "周末覆盖层先匹配版本，不能从R81与R83官网差异归因加权",
+      "kind": "问题",
+      "evidence_status": "已证实",
+      "finding": "R81官网文件是WEEKEND_ADAPTED，叠加R45减R36的weekend_delta；R83官网文件是GRAND_PARETO纯版。两者同时改变底座、覆盖层和加权，虽然R83官网四退一进，却不能直接证明Sunday加权本身有害或有效，R65周末版的成功也不能替其他底座背书。",
+      "competition_value": "隔离可复用的周末覆盖层，避免因错误归因放弃好组件或再提交同一种失败适配。",
+      "metrics": [
+        "MAE",
+        "RMSE",
+        "MAPE",
+        "M3",
+        "M1"
+      ],
+      "proposal": "完成导出连接修复后，分别固定R81或R83底座，只比较无覆盖层与同一weekend_delta；再在同覆盖层条件下比较R81/R83。现有Sunday使用只作为旧模型继承事实，不读取封闭Sunday观测或分数选型。",
+      "minimum_test": "先从已保存的纯版/适配版CSV核对差分公式、前两行零修正和裁剪影响；工作日可检查实现稳定性，周六真实收益仍需预登记且有区分力的一次官网对照。",
+      "cost_and_quota": "已有纯版与适配版CSV，CPU低；完整两因素官网试验较贵，应先用缓存缩到最有信息量的一对，预计1～2次且不超过当日额度。",
+      "risk_or_dependency": "只有一个固定周六目标，工作日改善不能验证周末迁移；旧继承Sunday数据不意味着新组件已获读取Sunday的授权。",
+      "evidence": [
+        "数据竞赛/track_cell30/scripts/round81_cell30_eight_phase.py:368",
+        "数据竞赛/track_cell30/scripts/round83_cell30_sunday16h_upweighted.py:288",
+        "数据竞赛/round81_cell30_eight_phase_harmonic_bayes_20261104/README.md",
+        "数据竞赛/round83_cell30_sunday16h_upweighted_20261105/README.md",
+        "数据竞赛/official_history_20261111/official_submissions.csv"
+      ]
+    },
+    {
+      "rank": 7,
+      "title": "保留Calendar的MAPE专项价值，避免把逐窗全胜作为唯一组件筛选器",
+      "kind": "改进",
+      "evidence_status": "有依据的推断",
+      "finding": "Calendar全局日历融合在1439普通MAPE下降2.1829%，三窗合并下降2.4652%，但因其他风险退步未采用。它不是合格整体升级，却包含比反复微调最弱项更明显的专项信号；其当前底座又明显弱于Second，不能直接把百分比搬到官网。",
+      "competition_value": "在最终口径允许分榜优化时，它是已有缓存中的低成本MAPE候选；在单文件目标下也可作为受约束的局部组件线索。",
+      "metrics": [
+        "MAPE",
+        "MAE",
+        "RMSE",
+        "M3"
+      ],
+      "proposal": "先保留原Calendar候选并与Frozen、R81等现有风险头比较；若有可迁移信号，只研究低流量条件分布的固定修正，其他Cell/时段保持底座。不得因本次建议追认旧门槛通过，也不在原失败目录继续调参。",
+      "minimum_test": "复用原固定系数和三窗预测，报告每窗及池化普通MAPE、两掩码、绝对误差；另核对与Second的输入机制差异。单榜策略需先完成第2点，实际官网优势需要1次评分。",
+      "cost_and_quota": "现有缓存与CPU，0新增基础模型训练；离线0次，专项候选官网验证1次。",
+      "risk_or_dependency": "1439反复查看过；低流量方向可能牺牲MAE或M3。没有Second历史精确回放，不能把代理上的提升当正式底座提升。",
+      "evidence": [
+        "数据竞赛/track_cell30/method_review_20261111/sources/985d6c5e6bbbbccdd8d499512ebef8a5cad28edd.txt",
+        "数据竞赛/track_cell30/method_review_20261111/sources/32a902ff15109c5c1a1530f919e49888171b995e.txt",
+        "数据竞赛/track_cell30/rounds/second_guarded_diagnosis_20261112/analysis.json"
+      ]
+    },
+    {
+      "rank": 8,
+      "title": "14表征同分位平均会压缩分歧，增加分布池化固定对照",
+      "kind": "改进",
+      "evidence_status": "待实验假设",
+      "finding": "R81将14路相同分位逐点加权成q33，再计算加权中位数；这属于分位函数平均，并不等于把14路预测分布按概率混合。专家分歧被折成一条曲线，可能低估低流量或尖峰情景，后续经验概率与风险头无法自动恢复全部分歧。",
+      "competition_value": "利用现有七家族的真实分歧改善相对风险决策与尾部保护，不需再找或训练一个基础模型。",
+      "metrics": [
+        "MAPE",
+        "M3",
+        "M1",
+        "RMSE"
+      ],
+      "proposal": "保持模型、权重、分位水平和后续门控不变，新增一次支持点池化：保留每路分位样本，按原模型权重赋质量后直接求对应风险最优点。与现有分位平均作固定成对对照，不扩大权重搜索。",
+      "minimum_test": "先用两个位置不同的简单分布验证分位平均与概率混合的区别；随后仅用保存的工作日分位数检查阈值概率及五项误差，尤其记录专家分歧较大点的结果。",
+      "cost_and_quota": "已有14路分位缓存，CPU中低，0GPU；离线0次，若固定对照可靠且获准再用1次官网。",
+      "risk_or_dependency": "分位平均可能比混合更稳健，假设尚未验证；表征高度相关也不能当成14个独立证据。必须保留归一化质量及分位覆盖的近似说明。",
+      "evidence": [
+        "数据竞赛/track_cell30/scripts/round81_cell30_eight_phase.py:101",
+        "数据竞赛/track_cell30/scripts/round81_cell30_eight_phase.py:118",
+        "数据竞赛/round81_cell30_eight_phase_harmonic_bayes_20261104/README.md",
+        "数据竞赛/track_cell30/method_review_20261111/method_catalog.json"
+      ]
+    },
+    {
+      "rank": 9,
+      "title": "Second的高抵消权重须按家族差分检查稳定性，不能顺手替换父预测",
+      "kind": "问题",
+      "evidence_status": "有依据的推断",
+      "finding": "Second权重绝对值和8.102544，R81为+1.731327、R83为−1.862691，Frozen与ScoreCalibrated也大幅抵消。它是同源预测间的外推，原CSV已验证有效；但把某一路换成修复版或重新导出版，即使单路稍好，也可能破坏整体抵消与既有分数。",
+      "competition_value": "保护目前三项最好成绩，避免将上游修复、模型升级或导出变化未经整体验证地传播到Second。",
+      "metrics": [
+        "MAE",
+        "RMSE",
+        "MAPE",
+        "M3",
+        "M1"
+      ],
+      "proposal": "原Second保留canonical九路输入不变。新研究用父预测加配对差分表达R81/R83和Frozen/ScoreCalibrated关系，先报告差分幅度与共同/相反扰动敏感性；每次只替换一对关联组件，再重新评价整份文件。",
+      "minimum_test": "用现有CSV做确定性小扰动的代数传播分析，区分共同误差与单路误差，记录受影响点和最大幅度；只用已评分且身份不变的输入可继续精确核算RMSE，替换输入后不能沿用旧分数。",
+      "cost_and_quota": "已有CSV与CPU，0训练、0官网；新家族组合若进入比赛仍需1次实测。",
+      "risk_or_dependency": "权重大不等于当前模型无效或必须缩小；直接限制L1可能损失现有收益。此项针对替换稳定性，不将确定性扰动当真实未来误差分布。",
+      "evidence": [
+        "数据竞赛/track_cell30/rounds/guarded_affine_weekday_20261109/references/plan.json",
+        "数据竞赛/track_cell30/rounds/second_guarded_diagnosis_20261112/analysis.json",
+        "数据竞赛/track_cell30/rounds/regularized_maximin_20261112/README.md"
+      ]
+    },
+    {
+      "rank": 10,
+      "title": "更正R81/R83 README错误摘要，明确精确评分计算使用哪份原文件",
+      "kind": "问题",
+      "evidence_status": "已证实",
+      "finding": "R81周末版、R83纯版README列出的SHA256，与原目录CSV以及Second精确回放plan不符；本次四文件只读计算确认，两处CSV副本彼此一致且匹配plan。这是文档摘要错误，不是已证实CSV损坏，旧文案会干扰文件与分数的身份核验。",
+      "competition_value": "确保精确RMSE推导和官网分数关联到真实预测；避免因文档错误误判输入损坏，或拿另一导出版沿用已知分数。",
+      "metrics": [
+        "RMSE",
+        "MAE",
+        "MAPE",
+        "M3",
+        "M1"
+      ],
+      "proposal": "后续获准维护文档时更正摘要，不改CSV字节。R81周末版正确值为da614e414c71495d8fcaf34fbee1d2902a558b5a6e6145effef6ba9e8ce410a1；R83纯版为b16ea573111db9b3be6393ce6faccd7714612e161be2c72680b55252ed6bd151。门户未提供上传摘要，绑定限于已有来源与回执。",
+      "minimum_test": "本次已完成两组原目录/回放副本四个CSV的Get-FileHash核对；再检查README字面值即可，不需训练、推理或重跑官网。原文件与门户绑定仍以既有文件名、回执和来源记录为限。",
+      "cost_and_quota": "已完成只读文件摘要检查，CPU极低，0次官网。",
+      "risk_or_dependency": "这是确定的本地文档摘要错误；门户没有公开上传内容摘要，不能将本地文件一致性扩大成官网字节级身份证明。",
+      "evidence": [
+        "数据竞赛/round81_cell30_eight_phase_harmonic_bayes_20261104/README.md",
+        "数据竞赛/round83_cell30_sunday16h_upweighted_20261105/README.md",
+        "数据竞赛/round81_cell30_eight_phase_harmonic_bayes_20261104/submissions/cell30_R81_EIGHT_PHASE_WEEKEND_ADAPTED.csv",
+        "数据竞赛/round83_cell30_sunday16h_upweighted_20261105/submissions/cell30_R83_SUNDAY16H_UPWEIGHTED_GRAND_PARETO.csv",
+        "数据竞赛/track_cell30/rounds/guarded_affine_weekday_20261109/references/plan.json"
+      ]
+    }
+  ]
+}

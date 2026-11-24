@@ -1,0 +1,62 @@
+{
+  "steps": 2,
+  "target_count": 30,
+  "actual_variates_per_group": 32,
+  "same_steps_not_equal_compute": true,
+  "seed": 1903,
+  "seconds": 3.1575518830213696,
+  "peak_gpu_bytes": 2600655360,
+  "risk_log": [
+    {
+      "step": 0,
+      "native_quantile_loss": 6.808972358703613,
+      "auxiliary_loss": 0.9212350249290466,
+      "target_risk_terms": [
+        0.958686888217926,
+        0.936857283115387,
+        0.9663920402526855,
+        0.8196762204170227,
+        0.924562394618988
+      ]
+    }
+  ],
+  "draws": [
+    {
+      "cut_weekday": 189,
+      "maximum_target_original": 767,
+      "context_last_original": 478
+    },
+    {
+      "cut_weekday": 210,
+      "maximum_target_original": 788,
+      "context_last_original": 499
+    }
+  ],
+  "adapter_sha256": "44b383d1cb82e326c81dd8232612f3ce35b6c097a663cae0110d01f8bf3d7a24",
+  "normalizers": {
+    "origin": 861,
+    "max_observation_original": 860,
+    "input_sha256": "b8fda0590aa9a028dcd6be98c657fe588319794c8b294f3ef85c215225c8ce4d",
+    "plan_sha256": "1f241978b99d8093c29b25c85e6810ba43543917e07b4263d2e59168582dd032",
+    "current_forecast_truth_present": false,
+    "no_new_sunday_access": true,
+    "target_normalizers": [
+      566855.6581861012,
+      969444.7786458936,
+      0.5383827490086232,
+      0.4540941628702698,
+      0.37182137369702933
+    ],
+    "aux_normalizers": [
+      414565.1192721226,
+      1032987.4324069857,
+      1.0046695936451389,
+      0.5701871953644236,
+      0.4550408946907553
+    ],
+    "normalizer_source": "only visible weekday lag288 seasonal-naive errors, separategroups; percentagesasfractions",
+    "normalizer_last_label_original": 860
+  },
+  "native_quantile_loss_not_group_balanced": true,
+  "base_checkpoint_unchanged_sha256": "765eb255bbbdfe7bbcaca7897cc92d73dbffccff3463f43e6bb17cbcc6b15541"
+}

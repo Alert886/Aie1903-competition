@@ -1,0 +1,102 @@
+{
+  "role": "independent_development_leakage_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    {
+      "id": "PERFORMANCE_GATE_FAILED",
+      "blocks": "promotion_or_formal_export",
+      "detail": "E05 对 R65/R81 的两个固定比较、E11 原生尾部配对及其两个跨父比较均未通过原逐窗五指标至少改善 0.01% 门槛。accepted_upgrades=0，不能因缓存恢复、池化局部改善或尾部理论晋级。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "ARCHIVE_RAW_DATA_EXCLUDED",
+      "status": "pass",
+      "detail": "归档目录头包含 cell_30_train.csv 和 cell_30_test.csv；当前提取目录共 113 个文件，两个原始 CSV 均不存在，receipt 明确记录未提取/读取。112 个已提取 manifest 成员的大小和 SHA256 全部匹配，唯一不在 manifest 内的提取文件是 manifest.json 本身。新代码没有原归档提取或原始 CSV 读取入口；本次审查只查看 ZIP 成员目录，不解压/读取其原始 CSV 内容。"
+    },
+    {
+      "id": "SAFE_SUBSTANTIAL_FUNCTION_EXTRACTION",
+      "status": "pass",
+      "detail": "substantial() 使用已审查的 AST functions 工具只提取 research_sources/substantial_model.py 的 predict，提供受控的 np/Path/read 和常量。predict 仅读取 origins/{origin} 下冻结 reference、meta_parameters 和分位数 NPY；没有 verify_manifest、main、pd.read_csv、训练或旧训练脚本调用。因此不会执行原包 verify_manifest 对全归档逐文件读取，也不会调用原 main/verify_substantial_replay 的原始 CSV 路径。"
+    },
+    {
+      "id": "FROZEN_INHERITANCE_AND_PREFIX",
+      "status": "pass_with_limits",
+      "detail": "Substantial 的冻结 reference、旧 LoRA quantiles、theta 及其他父预测可继承旧 Sunday 使用；PREDECLARED 和 results 均已明确说明，不能称新 Sunday-free 教师或整链重建。冻结 predict 的元参数断言 prior_origin+289<=origin，并核对 max_label；本批没有重拟合 theta。R81 新时钟/经验特征继续只取 frame.iloc[:o-290]，复用 batch01/02 已有效的 weekday 与缓存前缀证据。"
+    },
+    {
+      "id": "NATIVE_TAIL_PAIR_PREDECLARED",
+      "status": "pass",
+      "detail": "E11 使用固定 37 个概率位置和中点区间质量，沿用原 14 个模型权重。control 将 lookup 限于 0.1–0.9；treatment 只放开至各模型实际缓存端点，无尾部的模型保持原端点。两者共用质量、风险阈值、权重下限、fallback、原 q33 下游门控和同一 R81 头。factory 不接收 truth，没有标签校准、权重搜索、分位点选择或新推理/训练。"
+    },
+    {
+      "id": "REPLAY_SCOPE_LIMIT",
+      "status": "limitation",
+      "detail": "缓存归档覆盖六个 origin，但当前代码实际数值重放的是 861/1150/1439/1728 四个；336/625 已提取文件只参与完整性哈希检查。四个已重放预测均有结果断言，1728 还与既有冻结正式参考 CSV 比较。不能将本批描述为六个 origin 全部完成数值重放，也不是新日期推理或新正式成绩。"
+    },
+    {
+      "id": "DEVELOPMENT_ATTRIBUTION_LIMITS",
+      "status": "limitation",
+      "detail": "三个评分窗口仍是旧开发窗，不是新盲测；既有父模型选择和完整外层 OOF 限制继续适用，仍无精确历史 Second。只有 E11 native-vs-clamped 配对可归因于原生尾部支持值；相对旧 33 点头的变化还包含 37 点概率网格/质量变化，不能全部归因于尾部。跨父 additive delta 为预声明诊断，不是重新拟合的父模型。"
+    }
+  ],
+  "next_directions": [
+    "保留 E05 为已恢复的冻结历史参考，继续标明 Sunday 继承；如需宣称六个 origin 全部重放，应先补齐对应数值验证，当前不作该声明。",
+    "E11 本次固定配对未通过门槛，保留失败结果及全部指标；后续更改概率质量或尾部校准必须另行预声明并遵守 weekday 前缀边界。",
+    "继续避免导入原归档 main、verify_manifest、verify_substantial_replay 或训练入口；当前缓存恢复不需要原始全周数据。"
+  ],
+  "evidence": {
+    "review_method": "只审新代码、预登记、结果、缓存 receipt；追加 ZIP 目录头、提取文件清单/哈希、meta_parameters 元数据和预测包检查。复用 batch01/02 无变化的边界证据，未读 Sunday 数值、原归档 train/test CSV、训练或提交，未读其他审查员输出；只写本文件。",
+    "reviewed_files": [
+      "batch03/PREDECLARED.json",
+      "batch03/cache_and_tails.py",
+      "batch03/results.json",
+      "batch03/predictions.npz",
+      "substantial_cache_receipt.json",
+      "extracted/research_sources/substantial_model.py",
+      "extracted/manifest.json",
+      "extracted/origins/{861,1150,1439,1728}/meta_parameters.json"
+    ],
+    "key_locations": [
+      "batch03/PREDECLARED.json:4-13",
+      "batch03/cache_and_tails.py:15-38,40-56,63-88",
+      "extracted/research_sources/substantial_model.py:22-28,36-59,61-66",
+      "batch01/preflight.py:8-13"
+    ],
+    "archive_checks": {
+      "zip_size_bytes": 36179265,
+      "size_matches_receipt": true,
+      "sha256_matches_download_sidecar": true,
+      "extracted_files": 113,
+      "verified_manifest_members": 112,
+      "all_selected_manifest_members_match": true,
+      "raw_train_test_files_in_extraction": 0,
+      "only_unlisted_extracted_file": "manifest.json",
+      "all_resolved_extracted_paths_under_cache_root": true
+    },
+    "frozen_meta_prefixes": {
+      "861": {"prior_origins": [336], "max_label": 624},
+      "1150": {"prior_origins": [336,625,861], "max_label": 1149},
+      "1439": {"prior_origins": [336,625,861,1150], "max_label": 1438},
+      "1728": {"prior_origins": [336,625,861,1150,1439], "max_label": 1727}
+    },
+    "prediction_inventory": {
+      "keys_count": 9,
+      "exactly_three_origins_times_clamped_native_substantial": true,
+      "all_arrays_shape": [289,30],
+      "all_arrays_finite_and_ge_1": true,
+      "three_substantial_predictions_match_saved_expected": true,
+      "result_reports_four_origin_and_formal_reference_reproduction": true
+    },
+    "gate_summary": {
+      "E05_R65_gate": false,
+      "E05_R81_gate": false,
+      "E11_native_vs_clamped_gate": false,
+      "E11_transfer_R65_gate": false,
+      "E11_transfer_R81_gate": false,
+      "accepted_upgrades": 0,
+      "official_submissions": 0
+    }
+  }
+}
