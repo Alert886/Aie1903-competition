@@ -1,0 +1,441 @@
+{
+  "plan": {
+    "arms": [
+      "flow",
+      "past_bias_flow"
+    ],
+    "parameters": [
+      4,
+      8
+    ],
+    "reason": "Global sign coefficients cannot preserve the four historical gains while repairing RMSE; test a small conditional extension, not per-Cell overrides chosen on held-out errors.",
+    "flow_gate": "expit(log(parent/1m)/.35)",
+    "past_bias_gate": "expit(cell past relative mean error * n/(n+288) / .10); computed independently at each source origin",
+    "bounds": "Each sign multiplier in [0,2]; convex gates sum1; corrections bounded by10% of parent",
+    "fit": "maximin five gains, preserve the four old middle gains on prior resolved targets; fixed .0001 mean-square pull to1",
+    "failure": "failed constrained fit returns parent and is not called preserved gain",
+    "selection": "One control and one contextual extension; no outer-window parameter sweep"
+  },
+  "fits": {
+    "flow_861": {
+      "success": false,
+      "message": "Positive directional derivative for linesearch",
+      "weights": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "old_fit_gain_pct": [
+        -0.03394996805579087,
+        -0.0711363255766928,
+        0.045585571658002255,
+        0.05682918586394914,
+        0.2019345213180368
+      ],
+      "fit_gain_pct": [
+        0.0,
+        0.0,
+        0.0,
+        2.220446049250313e-14,
+        2.220446049250313e-14
+      ],
+      "max_training_target": 860,
+      "min_training_target": 336
+    },
+    "flow_1150": {
+      "success": false,
+      "message": "Positive directional derivative for linesearch",
+      "weights": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "old_fit_gain_pct": [
+        0.0067317058727867085,
+        -0.041448877532501704,
+        0.06504093502127661,
+        0.08158583553627974,
+        0.24331673679450772
+      ],
+      "fit_gain_pct": [
+        0.0,
+        0.0,
+        0.0,
+        2.220446049250313e-14,
+        1.1102230246251565e-14
+      ],
+      "max_training_target": 1149,
+      "min_training_target": 336
+    },
+    "flow_1439": {
+      "success": false,
+      "message": "Positive directional derivative for linesearch",
+      "weights": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "old_fit_gain_pct": [
+        -0.008114234302913914,
+        -0.04314795967557128,
+        0.05334928399811645,
+        0.0674443576146655,
+        0.2315809213002562
+      ],
+      "fit_gain_pct": [
+        -2.220446049250313e-14,
+        0.0,
+        0.0,
+        0.0,
+        2.220446049250313e-14
+      ],
+      "max_training_target": 1438,
+      "min_training_target": 336
+    },
+    "flow_1728": {
+      "success": false,
+      "message": "Positive directional derivative for linesearch",
+      "weights": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "old_fit_gain_pct": [
+        -0.011272282754015706,
+        -0.04723529328229947,
+        0.05952324543311294,
+        0.07514291650007054,
+        0.2226879667970194
+      ],
+      "fit_gain_pct": [
+        -2.220446049250313e-14,
+        0.0,
+        0.0,
+        0.0,
+        -2.220446049250313e-14
+      ],
+      "max_training_target": 1727,
+      "min_training_target": 336
+    },
+    "past_bias_flow_861": {
+      "success": false,
+      "message": "Positive directional derivative for linesearch",
+      "weights": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "old_fit_gain_pct": [
+        -0.03394996805579087,
+        -0.0711363255766928,
+        0.045585571658002255,
+        0.05682918586394914,
+        0.2019345213180368
+      ],
+      "fit_gain_pct": [
+        0.0,
+        0.0,
+        0.0,
+        2.220446049250313e-14,
+        2.220446049250313e-14
+      ],
+      "max_training_target": 860,
+      "min_training_target": 336
+    },
+    "past_bias_flow_1150": {
+      "success": false,
+      "message": "Positive directional derivative for linesearch",
+      "weights": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "old_fit_gain_pct": [
+        0.0067317058727867085,
+        -0.041448877532501704,
+        0.06504093502127661,
+        0.08158583553627974,
+        0.24331673679450772
+      ],
+      "fit_gain_pct": [
+        0.0,
+        0.0,
+        0.0,
+        2.220446049250313e-14,
+        1.1102230246251565e-14
+      ],
+      "max_training_target": 1149,
+      "min_training_target": 336
+    },
+    "past_bias_flow_1439": {
+      "success": false,
+      "message": "Positive directional derivative for linesearch",
+      "weights": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "old_fit_gain_pct": [
+        -0.008114234302913914,
+        -0.04314795967557128,
+        0.05334928399811645,
+        0.0674443576146655,
+        0.2315809213002562
+      ],
+      "fit_gain_pct": [
+        -2.220446049250313e-14,
+        0.0,
+        0.0,
+        0.0,
+        2.220446049250313e-14
+      ],
+      "max_training_target": 1438,
+      "min_training_target": 336
+    },
+    "past_bias_flow_1728": {
+      "success": false,
+      "message": "Positive directional derivative for linesearch",
+      "weights": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "old_fit_gain_pct": [
+        -0.011272282754015706,
+        -0.04723529328229947,
+        0.05952324543311294,
+        0.07514291650007054,
+        0.2226879667970194
+      ],
+      "fit_gain_pct": [
+        -2.220446049250313e-14,
+        0.0,
+        0.0,
+        0.0,
+        -2.220446049250313e-14
+      ],
+      "max_training_target": 1727,
+      "min_training_target": 336
+    }
+  },
+  "candidates": {
+    "flow": {
+      "861": {
+        "metrics": [
+          406059.15863437025,
+          777258.1396626229,
+          32.99885080571453,
+          30.10897215720337,
+          26.302752737549017
+        ],
+        "gain_pct": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "1150": {
+        "metrics": [
+          408961.44858450716,
+          788501.2642727037,
+          32.57336482741282,
+          29.501626841390237,
+          25.50119534346741
+        ],
+        "gain_pct": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "1439": {
+        "metrics": [
+          433957.2018991228,
+          954749.4658341228,
+          32.141447684370576,
+          29.705358843191874,
+          26.960157052725176
+        ],
+        "gain_pct": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "pooled": {
+        "metrics": [
+          416325.9363726667,
+          844079.5779905267,
+          32.57122110583265,
+          29.772464923345666,
+          26.257934391361516
+        ],
+        "gain_pct": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "increment_vs_middle_pct": [
+          -0.0036710943187800993,
+          0.03515927018256093,
+          -0.06891248916762738,
+          -0.08785525162837704,
+          -0.2376457268722154
+        ],
+        "all_five_positive": false,
+        "preserves_four_middle_gains": false
+      },
+      "true_bands_diagnostic_only": {
+        "0": {
+          "count": 3686,
+          "MSE_change": 0.0,
+          "MAE_change": 0.0
+        },
+        "300000": {
+          "count": 7736,
+          "MSE_change": 0.0,
+          "MAE_change": 0.0
+        },
+        "1000000": {
+          "count": 12478,
+          "MSE_change": 0.0,
+          "MAE_change": 0.0
+        },
+        "3000000": {
+          "count": 2110,
+          "MSE_change": 0.0,
+          "MAE_change": 0.0
+        }
+      }
+    },
+    "past_bias_flow": {
+      "861": {
+        "metrics": [
+          406059.15863437025,
+          777258.1396626229,
+          32.99885080571453,
+          30.10897215720337,
+          26.302752737549017
+        ],
+        "gain_pct": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "1150": {
+        "metrics": [
+          408961.44858450716,
+          788501.2642727037,
+          32.57336482741282,
+          29.501626841390237,
+          25.50119534346741
+        ],
+        "gain_pct": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "1439": {
+        "metrics": [
+          433957.2018991228,
+          954749.4658341228,
+          32.141447684370576,
+          29.705358843191874,
+          26.960157052725176
+        ],
+        "gain_pct": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "pooled": {
+        "metrics": [
+          416325.9363726667,
+          844079.5779905267,
+          32.57122110583265,
+          29.772464923345666,
+          26.257934391361516
+        ],
+        "gain_pct": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "increment_vs_middle_pct": [
+          -0.0036710943187800993,
+          0.03515927018256093,
+          -0.06891248916762738,
+          -0.08785525162837704,
+          -0.2376457268722154
+        ],
+        "all_five_positive": false,
+        "preserves_four_middle_gains": false
+      },
+      "true_bands_diagnostic_only": {
+        "0": {
+          "count": 3686,
+          "MSE_change": 0.0,
+          "MAE_change": 0.0
+        },
+        "300000": {
+          "count": 7736,
+          "MSE_change": 0.0,
+          "MAE_change": 0.0
+        },
+        "1000000": {
+          "count": 12478,
+          "MSE_change": 0.0,
+          "MAE_change": 0.0
+        },
+        "3000000": {
+          "count": 2110,
+          "MSE_change": 0.0,
+          "MAE_change": 0.0
+        }
+      }
+    }
+  }
+}

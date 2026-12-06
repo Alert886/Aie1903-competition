@@ -1,0 +1,1219 @@
+{
+  "sources": {
+    "lstm_mixup_20261018/mixup.py": "322848ddfb86b925f5324753ab584cda58eb95f4ef597868a5ccb948e3000d31",
+    "lstm_mixup_20261018/evaluate.py": "1ccef8eb40da2227f1e855b690b1d43b3df896be819986801eeccf7ca44a53cf",
+    "lstm_mixup_20261018/protocol.json": "e61abd8b5588e73268811e9f916fee5a426c563f80efebb1b90eff740bce3cd7",
+    "lstm_accuracy_next/accuracy.py": "12d966d7fd49848eede5db7b9fd81f2fe37b9748554fc87095784d46c93c3c54",
+    "lstm_pure_next/pure_lstm.py": "ca9a8c8d2a0aef1c3d13c726b16de6def897961bf36d84804596abd49d9a61e8",
+    "lstm_scratch/lstm_lab/core.py": "ae9cb7afa88ddec1b4a6e96a897c4a314aa84e54237650e63e99656eac212969"
+  },
+  "summary_code_sha256": "baee40c7d6b9f6275730d094c713b72b72bef2d835eb37a45605c99f5446a552",
+  "development_only": true,
+  "candidate_count": 36,
+  "frozen_ids": [],
+  "best_overall_by_mean_diagnostic_only": {
+    "id": "normal_similar08_step100",
+    "config": {
+      "name": "normal_similar08",
+      "lookback": 288,
+      "width": 128,
+      "patch": 12,
+      "transform": "log",
+      "seasonal": "smooth",
+      "quantile": 0.45,
+      "head": "normal",
+      "peers": true,
+      "prior": 0.5,
+      "augment": 0.0,
+      "multiscale": true,
+      "short_anchor": 0.0,
+      "metric_weight": 3.0,
+      "lr": 0.0001,
+      "windows": 4,
+      "seed": 42,
+      "dropout": 0.1,
+      "recipe": "similar08"
+    },
+    "steps": 100,
+    "comparisons": {
+      "bestpure": {
+        "mean_ratio": 1.0078689323306507,
+        "mean_gain_percent": -0.7868932330650669,
+        "mean_metric_gain_percent": {
+          "MAE": -1.3712064681325131,
+          "RMSE": -2.0298208307637067,
+          "MAPE": 1.9909809475897267,
+          "M3": -1.3354184546308545,
+          "M6": -1.1890013593878868
+        },
+        "improved_metrics": 1,
+        "winning_windows": 1,
+        "worst_metric_regression_percent": 5.21674712970801,
+        "ratios": [
+          [
+            1.0269140555953733,
+            1.05216747129708,
+            0.985615201531837,
+            1.0319507618193993,
+            1.0252769113153626
+          ],
+          [
+            1.0087572684655488,
+            1.0048441024940769,
+            0.9986247619906387,
+            1.0036525859158996,
+            1.0022542170441222
+          ],
+          [
+            1.0054648699830533,
+            1.0038830511317542,
+            0.9560306080498324,
+            1.0044592059036266,
+            1.0081389124221518
+          ]
+        ]
+      },
+      "pure9": {
+        "mean_ratio": 1.0037088693145682,
+        "mean_gain_percent": -0.3708869314568153,
+        "mean_metric_gain_percent": {
+          "MAE": -1.1092275737911272,
+          "RMSE": -1.4974149327725117,
+          "MAPE": 2.1471616354936884,
+          "M3": -0.31575664603813447,
+          "M6": -1.0791971401759248
+        },
+        "improved_metrics": 1,
+        "winning_windows": 1,
+        "worst_metric_regression_percent": 3.634967624866259,
+        "ratios": [
+          [
+            1.0251568649440297,
+            1.0363496762486626,
+            0.9830146065025982,
+            1.021754454699254,
+            1.0246218331354575
+          ],
+          [
+            1.0094087228170734,
+            1.011512242056424,
+            1.0014160966561154,
+            0.9961014819952206,
+            1.0018889866912395
+          ],
+          [
+            0.9987112394526306,
+            0.9970605296780887,
+            0.9511544477764757,
+            0.9916167626866694,
+            1.0058650943785807
+          ]
+        ]
+      },
+      "published_hybrid": {
+        "mean_ratio": 1.0779811828032264,
+        "mean_gain_percent": -7.798118280322641,
+        "mean_metric_gain_percent": {
+          "MAE": -8.519236993561208,
+          "RMSE": -12.083130857913794,
+          "MAPE": -4.56713881377504,
+          "M3": -6.3150825678340405,
+          "M6": -7.506002168528969
+        },
+        "improved_metrics": 0,
+        "winning_windows": 0,
+        "worst_metric_regression_percent": 16.53298822265812,
+        "ratios": [
+          [
+            1.0798749967312857,
+            1.1653298822265812,
+            1.0593322038733073,
+            1.1022802638368943,
+            1.0815583927766879
+          ],
+          [
+            1.1115397333700379,
+            1.15571821908872,
+            1.1024923183683533,
+            1.0541739946253863,
+            1.0729507236579279
+          ],
+          [
+            1.0641623797055129,
+            1.0414458244221123,
+            0.9751896421715903,
+            1.0329982185727407,
+            1.0706709486212533
+          ]
+        ]
+      },
+      "matched_none": {
+        "mean_ratio": 0.9987333120664136,
+        "mean_gain_percent": 0.1266687933586419,
+        "mean_metric_gain_percent": {
+          "MAE": -0.036471980963015405,
+          "RMSE": -0.18857941828602787,
+          "MAPE": 0.6863980246912704,
+          "M3": 0.616799136340529,
+          "M6": -0.44480179498962436
+        },
+        "improved_metrics": 2,
+        "winning_windows": 2,
+        "worst_metric_regression_percent": 0.7328317718745314,
+        "ratios": [
+          [
+            0.9978925537007935,
+            0.9964217010563853,
+            0.9941456661361852,
+            0.9956034557103253,
+            1.0011195745853967
+          ],
+          [
+            1.0006779559606638,
+            1.0019073637734501,
+            0.989935095233998,
+            0.9938192716060916,
+            1.005666238787717
+          ],
+          [
+            1.0025236497674328,
+            1.0073283177187453,
+            0.9953272978890786,
+            0.992073298593367,
+            1.0065582404765752
+          ]
+        ]
+      }
+    }
+  },
+  "best_augmented_by_mean_diagnostic_only": {
+    "id": "normal_similar08_step100",
+    "config": {
+      "name": "normal_similar08",
+      "lookback": 288,
+      "width": 128,
+      "patch": 12,
+      "transform": "log",
+      "seasonal": "smooth",
+      "quantile": 0.45,
+      "head": "normal",
+      "peers": true,
+      "prior": 0.5,
+      "augment": 0.0,
+      "multiscale": true,
+      "short_anchor": 0.0,
+      "metric_weight": 3.0,
+      "lr": 0.0001,
+      "windows": 4,
+      "seed": 42,
+      "dropout": 0.1,
+      "recipe": "similar08"
+    },
+    "steps": 100,
+    "comparisons": {
+      "bestpure": {
+        "mean_ratio": 1.0078689323306507,
+        "mean_gain_percent": -0.7868932330650669,
+        "mean_metric_gain_percent": {
+          "MAE": -1.3712064681325131,
+          "RMSE": -2.0298208307637067,
+          "MAPE": 1.9909809475897267,
+          "M3": -1.3354184546308545,
+          "M6": -1.1890013593878868
+        },
+        "improved_metrics": 1,
+        "winning_windows": 1,
+        "worst_metric_regression_percent": 5.21674712970801,
+        "ratios": [
+          [
+            1.0269140555953733,
+            1.05216747129708,
+            0.985615201531837,
+            1.0319507618193993,
+            1.0252769113153626
+          ],
+          [
+            1.0087572684655488,
+            1.0048441024940769,
+            0.9986247619906387,
+            1.0036525859158996,
+            1.0022542170441222
+          ],
+          [
+            1.0054648699830533,
+            1.0038830511317542,
+            0.9560306080498324,
+            1.0044592059036266,
+            1.0081389124221518
+          ]
+        ]
+      },
+      "pure9": {
+        "mean_ratio": 1.0037088693145682,
+        "mean_gain_percent": -0.3708869314568153,
+        "mean_metric_gain_percent": {
+          "MAE": -1.1092275737911272,
+          "RMSE": -1.4974149327725117,
+          "MAPE": 2.1471616354936884,
+          "M3": -0.31575664603813447,
+          "M6": -1.0791971401759248
+        },
+        "improved_metrics": 1,
+        "winning_windows": 1,
+        "worst_metric_regression_percent": 3.634967624866259,
+        "ratios": [
+          [
+            1.0251568649440297,
+            1.0363496762486626,
+            0.9830146065025982,
+            1.021754454699254,
+            1.0246218331354575
+          ],
+          [
+            1.0094087228170734,
+            1.011512242056424,
+            1.0014160966561154,
+            0.9961014819952206,
+            1.0018889866912395
+          ],
+          [
+            0.9987112394526306,
+            0.9970605296780887,
+            0.9511544477764757,
+            0.9916167626866694,
+            1.0058650943785807
+          ]
+        ]
+      },
+      "published_hybrid": {
+        "mean_ratio": 1.0779811828032264,
+        "mean_gain_percent": -7.798118280322641,
+        "mean_metric_gain_percent": {
+          "MAE": -8.519236993561208,
+          "RMSE": -12.083130857913794,
+          "MAPE": -4.56713881377504,
+          "M3": -6.3150825678340405,
+          "M6": -7.506002168528969
+        },
+        "improved_metrics": 0,
+        "winning_windows": 0,
+        "worst_metric_regression_percent": 16.53298822265812,
+        "ratios": [
+          [
+            1.0798749967312857,
+            1.1653298822265812,
+            1.0593322038733073,
+            1.1022802638368943,
+            1.0815583927766879
+          ],
+          [
+            1.1115397333700379,
+            1.15571821908872,
+            1.1024923183683533,
+            1.0541739946253863,
+            1.0729507236579279
+          ],
+          [
+            1.0641623797055129,
+            1.0414458244221123,
+            0.9751896421715903,
+            1.0329982185727407,
+            1.0706709486212533
+          ]
+        ]
+      },
+      "matched_none": {
+        "mean_ratio": 0.9987333120664136,
+        "mean_gain_percent": 0.1266687933586419,
+        "mean_metric_gain_percent": {
+          "MAE": -0.036471980963015405,
+          "RMSE": -0.18857941828602787,
+          "MAPE": 0.6863980246912704,
+          "M3": 0.616799136340529,
+          "M6": -0.44480179498962436
+        },
+        "improved_metrics": 2,
+        "winning_windows": 2,
+        "worst_metric_regression_percent": 0.7328317718745314,
+        "ratios": [
+          [
+            0.9978925537007935,
+            0.9964217010563853,
+            0.9941456661361852,
+            0.9956034557103253,
+            1.0011195745853967
+          ],
+          [
+            1.0006779559606638,
+            1.0019073637734501,
+            0.989935095233998,
+            0.9938192716060916,
+            1.005666238787717
+          ],
+          [
+            1.0025236497674328,
+            1.0073283177187453,
+            0.9953272978890786,
+            0.992073298593367,
+            1.0065582404765752
+          ]
+        ]
+      }
+    }
+  },
+  "best_matched_gain_by_head": {
+    "point": {
+      "id": "point_similar02_step100",
+      "config": {
+        "name": "point_similar02",
+        "lookback": 288,
+        "width": 128,
+        "patch": 12,
+        "transform": "log",
+        "seasonal": "smooth",
+        "quantile": 0.45,
+        "head": "point",
+        "peers": true,
+        "prior": 0.0,
+        "augment": 0.0,
+        "multiscale": true,
+        "short_anchor": 0.0,
+        "metric_weight": 3.0,
+        "lr": 0.0001,
+        "windows": 4,
+        "seed": 42,
+        "dropout": 0.1,
+        "recipe": "similar02"
+      },
+      "steps": 100,
+      "comparisons": {
+        "bestpure": {
+          "mean_ratio": 1.041367973316206,
+          "mean_gain_percent": -4.136797331620601,
+          "mean_metric_gain_percent": {
+            "MAE": -2.462881089752833,
+            "RMSE": -3.2568887391161594,
+            "MAPE": -11.854731886346915,
+            "M3": 0.46805222065789964,
+            "M6": -3.5775371635449638
+          },
+          "improved_metrics": 1,
+          "winning_windows": 0,
+          "worst_metric_regression_percent": 15.98806413229099,
+          "ratios": [
+            [
+              1.0389307233137415,
+              1.066076537952718,
+              1.0821241176626883,
+              1.008231246954344,
+              1.056956177387424
+            ],
+            [
+              1.0271393626453171,
+              1.024242794275316,
+              1.15988064132291,
+              1.001744129961861,
+              1.0431946319528216
+            ],
+            [
+              1.0078163467335268,
+              1.0073873299454505,
+              1.1136371976048092,
+              0.975983056464058,
+              1.0071753055661032
+            ]
+          ]
+        },
+        "pure9": {
+          "mean_ratio": 1.0371974687226106,
+          "mean_gain_percent": -3.719746872261065,
+          "mean_metric_gain_percent": {
+            "MAE": -2.200086004822732,
+            "RMSE": -2.7210098958975637,
+            "MAPE": -11.678292370385378,
+            "M3": 1.4672873059517477,
+            "M6": -3.466633396151475
+          },
+          "improved_metrics": 1,
+          "winning_windows": 0,
+          "worst_metric_regression_percent": 16.312271498778298,
+          "ratios": [
+            [
+              1.037152970497473,
+              1.0500496404831785,
+              1.0792688790289504,
+              0.9982693032042869,
+              1.0562808584357526
+            ],
+            [
+              1.0278026881333557,
+              1.0310396634423882,
+              1.163122714987783,
+              0.9942073845447511,
+              1.0428144825485346
+            ],
+            [
+              1.0010469215138535,
+              1.0005409929513602,
+              1.107957177094828,
+              0.9635046930724096,
+              1.004903660900257
+            ]
+          ]
+        },
+        "published_hybrid": {
+          "mean_ratio": 1.1139044930637696,
+          "mean_gain_percent": -11.39044930637696,
+          "mean_metric_gain_percent": {
+            "MAE": -9.698577117851691,
+            "RMSE": -13.461522649262726,
+            "MAPE": -19.31781718043679,
+            "M3": -4.42755613963024,
+            "M6": -10.046773444703216
+          },
+          "improved_metrics": 0,
+          "winning_windows": 0,
+          "worst_metric_regression_percent": 28.05205177704724,
+          "ratios": [
+            [
+              1.0925113989135213,
+              1.180734892787984,
+              1.1630593000660463,
+              1.0769442167396084,
+              1.114976658339
+            ],
+            [
+              1.1317947825301224,
+              1.1780295621740988,
+              1.2805205177704724,
+              1.0521694716810255,
+              1.1167789730742246
+            ],
+            [
+              1.0666511320919072,
+              1.045081224515799,
+              1.1359546975765855,
+              1.0037129957682738,
+              1.069647571927872
+            ]
+          ]
+        },
+        "matched_none": {
+          "mean_ratio": 0.9996013157906213,
+          "mean_gain_percent": 0.03986842093787191,
+          "mean_metric_gain_percent": {
+            "MAE": 0.08473326636604384,
+            "RMSE": 0.0778750429244468,
+            "MAPE": -0.28625328581439735,
+            "M3": 0.26146953518981775,
+            "M6": 0.061517546023426295
+          },
+          "improved_metrics": 4,
+          "winning_windows": 2,
+          "worst_metric_regression_percent": 1.0566608622933904,
+          "ratios": [
+            [
+              1.0004899295621215,
+              0.9996401161847938,
+              0.9974307168786674,
+              0.9986666236304073,
+              1.0025727856749391
+            ],
+            [
+              0.9956381593197471,
+              0.995448228380333,
+              1.010566608622934,
+              0.9973678846422482,
+              0.9918048787594348
+            ],
+            [
+              1.0013299131271503,
+              1.0025754041471397,
+              1.0005902730728304,
+              0.9961214056716503,
+              1.003776809184923
+            ]
+          ]
+        }
+      }
+    },
+    "mq": {
+      "id": "mq_similar02_step1000",
+      "config": {
+        "name": "mq_similar02",
+        "lookback": 288,
+        "width": 128,
+        "patch": 12,
+        "transform": "log",
+        "seasonal": "smooth",
+        "quantile": 0.45,
+        "head": "mq",
+        "peers": true,
+        "prior": 0.5,
+        "augment": 0.0,
+        "multiscale": true,
+        "short_anchor": 0.0,
+        "metric_weight": 3.0,
+        "lr": 0.0001,
+        "windows": 4,
+        "seed": 42,
+        "dropout": 0.1,
+        "recipe": "similar02"
+      },
+      "steps": 1000,
+      "comparisons": {
+        "bestpure": {
+          "mean_ratio": 1.0276440807655274,
+          "mean_gain_percent": -2.764408076552738,
+          "mean_metric_gain_percent": {
+            "MAE": -1.822018946045012,
+            "RMSE": -1.3116120280862953,
+            "MAPE": -3.2980430254835102,
+            "M3": -4.108398230333088,
+            "M6": -3.281968152815895
+          },
+          "improved_metrics": 0,
+          "winning_windows": 0,
+          "worst_metric_regression_percent": 8.675205011102172,
+          "ratios": [
+            [
+              1.0111857614766886,
+              0.9681473603103665,
+              1.048041491883508,
+              1.0526833940944682,
+              1.0275195838793447
+            ],
+            [
+              1.0026606468043608,
+              0.9941634393390013,
+              0.9641477487699757,
+              1.0258379921481566,
+              1.0379516290814763
+            ],
+            [
+              1.0408141601003005,
+              1.0770375611932208,
+              1.0867520501110217,
+              1.0447305606673678,
+              1.0329878316236558
+            ]
+          ]
+        },
+        "pure9": {
+          "mean_ratio": 1.023390394671445,
+          "mean_gain_percent": -2.3390394671445103,
+          "mean_metric_gain_percent": {
+            "MAE": -1.5528913050370852,
+            "RMSE": -0.8023752853656196,
+            "MAPE": -3.110935040167706,
+            "M3": -3.059181342553674,
+            "M6": -3.169814362598422
+          },
+          "improved_metrics": 0,
+          "winning_windows": 0,
+          "worst_metric_regression_percent": 8.120915521924644,
+          "ratios": [
+            [
+              1.009455484091588,
+              0.9535926844248087,
+              1.0452761819633767,
+              1.0422822358380992,
+              1.0268630727930264
+            ],
+            [
+              1.003308163964219,
+              1.0007607020833829,
+              0.9668427140224077,
+              1.018119973589551,
+              1.037573390274078
+            ],
+            [
+              1.0338230910953055,
+              1.0697178720527774,
+              1.0812091552192464,
+              1.03137323084896,
+              1.0306579678108483
+            ]
+          ]
+        },
+        "published_hybrid": {
+          "mean_ratio": 1.0980421637262885,
+          "mean_gain_percent": -9.804216372628849,
+          "mean_metric_gain_percent": {
+            "MAE": -8.991092740073992,
+            "RMSE": -11.10149150360462,
+            "MAPE": -9.979587785247212,
+            "M3": -9.210526730714541,
+            "M6": -9.738383103503834
+          },
+          "improved_metrics": 0,
+          "winning_windows": 0,
+          "worst_metric_regression_percent": 14.343388864419415,
+          "ratios": [
+            [
+              1.0633355487926204,
+              1.0722732646140736,
+              1.1264275364484253,
+              1.1244258663401614,
+              1.0839241744567931
+            ],
+            [
+              1.1048219257987049,
+              1.1434338886441942,
+              1.064429330464573,
+              1.0774761597753948,
+              1.1111661418889975
+            ],
+            [
+              1.1015753076108947,
+              1.117337591849871,
+              1.1085307666444177,
+              1.07441377580588,
+              1.0970611767593241
+            ]
+          ]
+        },
+        "matched_none": {
+          "mean_ratio": 0.9809284676882317,
+          "mean_gain_percent": 1.907153231176828,
+          "mean_metric_gain_percent": {
+            "MAE": 1.6562674441918168,
+            "RMSE": 4.562277213365318,
+            "MAPE": 0.6864973523327378,
+            "M3": 1.3561489738251553,
+            "M6": 1.27457517216909
+          },
+          "improved_metrics": 5,
+          "winning_windows": 3,
+          "worst_metric_regression_percent": 3.865517500653226,
+          "ratios": [
+            [
+              0.9935720494299048,
+              0.9844969180960661,
+              0.9882937015185284,
+              0.9956585822809124,
+              1.002794896956656
+            ],
+            [
+              0.9733463834810775,
+              0.9486253502650291,
+              0.9524562029049574,
+              0.9675634169728626,
+              0.9719556133757706
+            ],
+            [
+              0.9833935437632635,
+              0.9300094152379452,
+              1.0386551750065323,
+              0.99609353153147,
+              0.9870122345025004
+            ]
+          ]
+        }
+      }
+    },
+    "normal": {
+      "id": "normal_similar02_step1000",
+      "config": {
+        "name": "normal_similar02",
+        "lookback": 288,
+        "width": 128,
+        "patch": 12,
+        "transform": "log",
+        "seasonal": "smooth",
+        "quantile": 0.45,
+        "head": "normal",
+        "peers": true,
+        "prior": 0.5,
+        "augment": 0.0,
+        "multiscale": true,
+        "short_anchor": 0.0,
+        "metric_weight": 3.0,
+        "lr": 0.0001,
+        "windows": 4,
+        "seed": 42,
+        "dropout": 0.1,
+        "recipe": "similar02"
+      },
+      "steps": 1000,
+      "comparisons": {
+        "bestpure": {
+          "mean_ratio": 1.026242468551522,
+          "mean_gain_percent": -2.6242468551521902,
+          "mean_metric_gain_percent": {
+            "MAE": -1.087279363408844,
+            "RMSE": -1.7414657689730717,
+            "MAPE": -4.706055428848521,
+            "M3": -4.071936576289015,
+            "M6": -1.5144971382414552
+          },
+          "improved_metrics": 0,
+          "winning_windows": 1,
+          "worst_metric_regression_percent": 11.650908809119143,
+          "ratios": [
+            [
+              1.0262403296144444,
+              1.0261411358475971,
+              1.1165090880911914,
+              1.0527617937884006,
+              1.0196566506933284
+            ],
+            [
+              0.9964584083239256,
+              1.0040831401819252,
+              0.9472841391329024,
+              1.0258391884341598,
+              1.0089584653341888
+            ],
+            [
+              1.0099196429638955,
+              1.0220196970396698,
+              1.077388435641362,
+              1.0435571150661096,
+              1.016819798119726
+            ]
+          ]
+        },
+        "pure9": {
+          "mean_ratio": 1.021964240857329,
+          "mean_gain_percent": -2.1964240857329065,
+          "mean_metric_gain_percent": {
+            "MAE": -0.8240767316658015,
+            "RMSE": -1.217825171406961,
+            "MAPE": -4.512946323905287,
+            "M3": -3.023193667492552,
+            "M6": -1.4040785341940643
+          },
+          "improved_metrics": 0,
+          "winning_windows": 1,
+          "worst_metric_regression_percent": 11.356312299236059,
+          "ratios": [
+            [
+              1.0244842918005648,
+              1.0107146085880363,
+              1.1135631229923606,
+              1.04235986089492,
+              1.0190051634555952
+            ],
+            [
+              0.99710192008489,
+              1.0107462300028385,
+              0.949931967582847,
+              1.018121160875149,
+              1.0085907918935872
+            ],
+            [
+              1.0031360900645192,
+              1.015073916551334,
+              1.0718932991419516,
+              1.030214788254707,
+              1.0145264006766392
+            ]
+          ]
+        },
+        "published_hybrid": {
+          "mean_ratio": 1.0968859325515863,
+          "mean_gain_percent": -9.68859325515863,
+          "mean_metric_gain_percent": {
+            "MAE": -8.201049346402156,
+            "RMSE": -11.720282284027128,
+            "MAPE": -11.49357506250006,
+            "M3": -9.173133843536462,
+            "M6": -7.854925739327312
+          },
+          "improved_metrics": 0,
+          "winning_windows": 0,
+          "worst_metric_regression_percent": 20.001602156093902,
+          "ratios": [
+            [
+              1.0791665247442785,
+              1.1365043698898933,
+              1.200016021560939,
+              1.124509609129556,
+              1.0756296139479955
+            ],
+            [
+              1.0979877400908518,
+              1.1548430007279709,
+              1.0458117267434568,
+              1.0774774162795002,
+              1.0801278728602772
+            ],
+            [
+              1.0688772155569342,
+              1.0602610979029494,
+              1.098979503570606,
+              1.0732069898970376,
+              1.0798902853715466
+            ]
+          ]
+        },
+        "matched_none": {
+          "mean_ratio": 0.9878382982299979,
+          "mean_gain_percent": 1.2161701770002087,
+          "mean_metric_gain_percent": {
+            "MAE": 1.2927124732055595,
+            "RMSE": 1.684421518543644,
+            "MAPE": 0.7857143605630168,
+            "M3": 1.1841406791050502,
+            "M6": 1.1338618535838285
+          },
+          "improved_metrics": 5,
+          "winning_windows": 2,
+          "worst_metric_regression_percent": 4.756009028331554,
+          "ratios": [
+            [
+              0.9881513095471457,
+              1.0036274824913174,
+              1.0475600902833155,
+              0.9861953383176024,
+              0.9756911276182897
+            ],
+            [
+              0.9961027160599767,
+              0.9957822728620827,
+              0.9779969525661806,
+              0.9927255237494808,
+              1.0044290547628139
+            ],
+            [
+              0.9769646001967108,
+              0.9500575990902909,
+              0.9508715263336135,
+              0.9855549175597655,
+              0.9858639620113818
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "failures": [
+    {
+      "id": "point_none_step100",
+      "failed_gates": [
+        "mean_not_better_than_bestpure",
+        "fewer_than_four_mean_metrics_improved",
+        "fewer_than_two_development_windows_improved",
+        "fold_metric_regression_exceeds_two_percent"
+      ]
+    },
+    {
+      "id": "point_none_step300",
+      "failed_gates": [
+        "mean_not_better_than_bestpure",
+        "fewer_than_four_mean_metrics_improved",
+        "fewer_than_two_development_windows_improved",
+        "fold_metric_regression_exceeds_two_percent"
+      ]
+    },
+    {
+      "id": "point_none_step1000",
+      "failed_gates": [
+        "mean_not_better_than_bestpure",
+        "fewer_than_four_mean_metrics_improved",
+        "fewer_than_two_development_windows_improved",
+        "fold_metric_regression_exceeds_two_percent"
+      ]
+    },
+    {
+      "id": "point_random02_step100",
+      "failed_gates": [
+        "mean_not_better_than_bestpure",
+        "fewer_than_four_mean_metrics_improved",
+        "fewer_than_two_development_windows_improved",
+        "fold_metric_regression_exceeds_two_percent"
+      ]
+    },
+    {
+      "id": "point_random02_step300",
+      "failed_gates": [
+        "mean_not_better_than_bestpure",
+        "fewer_than_four_mean_metrics_improved",
+        "fewer_than_two_development_windows_improved",
+        "fold_metric_regression_exceeds_two_percent"
+      ]
+    },
+    {
+      "id": "point_random02_step1000",
+      "failed_gates": [
+        "mean_not_better_than_bestpure",
+        "fewer_than_four_mean_metrics_improved",
+        "fewer_than_two_development_windows_improved",
+        "fold_metric_regression_exceeds_two_percent"
+      ]
+    },
+    {
+      "id": "point_similar02_step100",
+      "failed_gates": [
+        "mean_not_better_than_bestpure",
+        "fewer_than_four_mean_metrics_improved",
+        "fewer_than_two_development_windows_improved",
+        "fold_metric_regression_exceeds_two_percent"
+      ]
+    },
+    {
+      "id": "point_similar02_step300",
+      "failed_gates": [
+        "mean_not_better_than_bestpure",
+        "fewer_than_four_mean_metrics_improved",
+        "fewer_than_two_development_windows_improved",
+        "fold_metric_regression_exceeds_two_percent"
+      ]
+    },
+    {
+      "id": "point_similar02_step1000",
+      "failed_gates": [
+        "mean_not_better_than_bestpure",
+        "fewer_than_four_mean_metrics_improved",
+        "fewer_than_two_development_windows_improved",
+        "fold_metric_regression_exceeds_two_percent"
+      ]
+    },
+    {
+      "id": "point_similar08_step100",
+      "failed_gates": [
+        "mean_not_better_than_bestpure",
+        "fewer_than_four_mean_metrics_improved",
+        "fewer_than_two_development_windows_improved",
+        "fold_metric_regression_exceeds_two_percent"
+      ]
+    },
+    {
+      "id": "point_similar08_step300",
+      "failed_gates": [
+        "mean_not_better_than_bestpure",
+        "fewer_than_four_mean_metrics_improved",
+        "fewer_than_two_development_windows_improved",
+        "fold_metric_regression_exceeds_two_percent"
+      ]
+    },
+    {
+      "id": "point_similar08_step1000",
+      "failed_gates": [
+        "mean_not_better_than_bestpure",
+        "fewer_than_four_mean_metrics_improved",
+        "fewer_than_two_development_windows_improved",
+        "fold_metric_regression_exceeds_two_percent"
+      ]
+    },
+    {
+      "id": "mq_none_step100",
+      "failed_gates": [
+        "mean_not_better_than_bestpure",
+        "fewer_than_four_mean_metrics_improved",
+        "fewer_than_two_development_windows_improved",
+        "fold_metric_regression_exceeds_two_percent"
+      ]
+    },
+    {
+      "id": "mq_none_step300",
+      "failed_gates": [
+        "mean_not_better_than_bestpure",
+        "fewer_than_four_mean_metrics_improved",
+        "fewer_than_two_development_windows_improved",
+        "fold_metric_regression_exceeds_two_percent"
+      ]
+    },
+    {
+      "id": "mq_none_step1000",
+      "failed_gates": [
+        "mean_not_better_than_bestpure",
+        "fewer_than_four_mean_metrics_improved",
+        "fewer_than_two_development_windows_improved",
+        "fold_metric_regression_exceeds_two_percent"
+      ]
+    },
+    {
+      "id": "mq_random02_step100",
+      "failed_gates": [
+        "mean_not_better_than_bestpure",
+        "fewer_than_four_mean_metrics_improved",
+        "fewer_than_two_development_windows_improved",
+        "fold_metric_regression_exceeds_two_percent"
+      ]
+    },
+    {
+      "id": "mq_random02_step300",
+      "failed_gates": [
+        "mean_not_better_than_bestpure",
+        "fewer_than_four_mean_metrics_improved",
+        "fewer_than_two_development_windows_improved",
+        "fold_metric_regression_exceeds_two_percent"
+      ]
+    },
+    {
+      "id": "mq_random02_step1000",
+      "failed_gates": [
+        "mean_not_better_than_bestpure",
+        "fewer_than_four_mean_metrics_improved",
+        "fewer_than_two_development_windows_improved",
+        "fold_metric_regression_exceeds_two_percent"
+      ]
+    },
+    {
+      "id": "mq_similar02_step100",
+      "failed_gates": [
+        "mean_not_better_than_bestpure",
+        "fewer_than_four_mean_metrics_improved",
+        "fewer_than_two_development_windows_improved",
+        "fold_metric_regression_exceeds_two_percent"
+      ]
+    },
+    {
+      "id": "mq_similar02_step300",
+      "failed_gates": [
+        "mean_not_better_than_bestpure",
+        "fewer_than_four_mean_metrics_improved",
+        "fewer_than_two_development_windows_improved",
+        "fold_metric_regression_exceeds_two_percent"
+      ]
+    },
+    {
+      "id": "mq_similar02_step1000",
+      "failed_gates": [
+        "mean_not_better_than_bestpure",
+        "fewer_than_four_mean_metrics_improved",
+        "fewer_than_two_development_windows_improved",
+        "fold_metric_regression_exceeds_two_percent"
+      ]
+    },
+    {
+      "id": "mq_similar08_step100",
+      "failed_gates": [
+        "mean_not_better_than_bestpure",
+        "fewer_than_four_mean_metrics_improved",
+        "fewer_than_two_development_windows_improved",
+        "fold_metric_regression_exceeds_two_percent"
+      ]
+    },
+    {
+      "id": "mq_similar08_step300",
+      "failed_gates": [
+        "mean_not_better_than_bestpure",
+        "fewer_than_four_mean_metrics_improved",
+        "fewer_than_two_development_windows_improved",
+        "fold_metric_regression_exceeds_two_percent"
+      ]
+    },
+    {
+      "id": "mq_similar08_step1000",
+      "failed_gates": [
+        "mean_not_better_than_bestpure",
+        "fewer_than_four_mean_metrics_improved",
+        "fewer_than_two_development_windows_improved",
+        "fold_metric_regression_exceeds_two_percent"
+      ]
+    },
+    {
+      "id": "normal_none_step100",
+      "failed_gates": [
+        "mean_not_better_than_bestpure",
+        "fewer_than_four_mean_metrics_improved",
+        "fewer_than_two_development_windows_improved",
+        "fold_metric_regression_exceeds_two_percent"
+      ]
+    },
+    {
+      "id": "normal_none_step300",
+      "failed_gates": [
+        "mean_not_better_than_bestpure",
+        "fewer_than_four_mean_metrics_improved",
+        "fewer_than_two_development_windows_improved",
+        "fold_metric_regression_exceeds_two_percent"
+      ]
+    },
+    {
+      "id": "normal_none_step1000",
+      "failed_gates": [
+        "mean_not_better_than_bestpure",
+        "fewer_than_four_mean_metrics_improved",
+        "fewer_than_two_development_windows_improved",
+        "fold_metric_regression_exceeds_two_percent"
+      ]
+    },
+    {
+      "id": "normal_random02_step100",
+      "failed_gates": [
+        "mean_not_better_than_bestpure",
+        "fewer_than_four_mean_metrics_improved",
+        "fewer_than_two_development_windows_improved",
+        "fold_metric_regression_exceeds_two_percent"
+      ]
+    },
+    {
+      "id": "normal_random02_step300",
+      "failed_gates": [
+        "mean_not_better_than_bestpure",
+        "fewer_than_four_mean_metrics_improved",
+        "fewer_than_two_development_windows_improved",
+        "fold_metric_regression_exceeds_two_percent"
+      ]
+    },
+    {
+      "id": "normal_random02_step1000",
+      "failed_gates": [
+        "mean_not_better_than_bestpure",
+        "fewer_than_four_mean_metrics_improved",
+        "fewer_than_two_development_windows_improved",
+        "fold_metric_regression_exceeds_two_percent"
+      ]
+    },
+    {
+      "id": "normal_similar02_step100",
+      "failed_gates": [
+        "mean_not_better_than_bestpure",
+        "fewer_than_four_mean_metrics_improved",
+        "fewer_than_two_development_windows_improved",
+        "fold_metric_regression_exceeds_two_percent"
+      ]
+    },
+    {
+      "id": "normal_similar02_step300",
+      "failed_gates": [
+        "mean_not_better_than_bestpure",
+        "fewer_than_four_mean_metrics_improved",
+        "fewer_than_two_development_windows_improved",
+        "fold_metric_regression_exceeds_two_percent"
+      ]
+    },
+    {
+      "id": "normal_similar02_step1000",
+      "failed_gates": [
+        "mean_not_better_than_bestpure",
+        "fewer_than_four_mean_metrics_improved",
+        "fewer_than_two_development_windows_improved",
+        "fold_metric_regression_exceeds_two_percent"
+      ]
+    },
+    {
+      "id": "normal_similar08_step100",
+      "failed_gates": [
+        "mean_not_better_than_bestpure",
+        "fewer_than_four_mean_metrics_improved",
+        "fewer_than_two_development_windows_improved",
+        "fold_metric_regression_exceeds_two_percent"
+      ]
+    },
+    {
+      "id": "normal_similar08_step300",
+      "failed_gates": [
+        "mean_not_better_than_bestpure",
+        "fewer_than_four_mean_metrics_improved",
+        "fewer_than_two_development_windows_improved",
+        "fold_metric_regression_exceeds_two_percent"
+      ]
+    },
+    {
+      "id": "normal_similar08_step1000",
+      "failed_gates": [
+        "mean_not_better_than_bestpure",
+        "fewer_than_four_mean_metrics_improved",
+        "fewer_than_two_development_windows_improved",
+        "fold_metric_regression_exceeds_two_percent"
+      ]
+    }
+  ],
+  "confirmation_evaluated": false,
+  "warning": "Diagnostic best-by-mean rows are not automatically eligible; no post-result ensemble or reselection"
+}

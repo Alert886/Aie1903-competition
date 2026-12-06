@@ -1,0 +1,69 @@
+{
+  "role": "independent_overfitting_reviewer",
+  "protocol_pass": false,
+  "performance_qualified": false,
+  "review_finalized": true,
+  "verdict_scope": "本轮已执行的PCA/OLS激活诊断与拒绝分支；未验收未执行的预测、解码、06FIT或late分支。",
+  "diagnostic_execution_pass": true,
+  "performance_evaluated": false,
+  "blockers": [
+    {
+      "kind": "protocol_wording_and_read_boundary",
+      "finding": "PREDECLARED称激活失败不access currenttruth，但run.py先读860行共享weekday dataframe，物理上已包含861外层标签；原文字面承诺未满足，故整体protocol_pass=false。CLARIFICATIONS准确保留该偏差；有效依赖严格past、未评分的较窄结论仍成立，不据此推断实际标签泄漏或重新选参。"
+    },
+    {
+      "kind": "mechanism_activation",
+      "finding": "两个prefix的top3方差占比与PC1原始lag1 phi均低于固定.30/.95门槛，不能进入预测/06FIT。性能未评估，不将未评分写成性能数值零或通过。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "O46-1",
+      "finding": "确为新增跨Cell低秩时滞耦合假设：30维标准化真实past OOF误差的PCA3与逐因子AR，区别41独立Cell状态/共享标量动力学，也非45经验支持mask的再调权。只有一个固定K=3、两个固定激活阈值与OLS配方；两个prefix各一次诊断，无新增outer性能选择、组件数/旋转/衰减搜索。假设及阈值受既有41观察启发，继承累计研究适应性，不是新盲测。"
+    },
+    {
+      "id": "O46-2",
+      "finding": "缓存只读重放确认history为336..860的525行和336..1149的814行；issued<=target且issued<origin。z/age及mu/sigma/beta与41逐位一致。按保存loadings计算的未钳制phi与记录完全一致，未用clipped phi放行，也未以较慢的其他PC替换事前PC1。"
+    },
+    {
+      "id": "O46-3",
+      "finding": "不是总共3参数：每prefix有30×3=90个受正交约束的加载矩阵元素、3个AR估计及特征值/末状态，并复用61个数据估计的mu/sigma/beta；这些来自同一历史，不能当作新增独立观测。525/814时间行互有重叠、相关，30个Cell/3个PC均不是新日期；仍只有两个已反复曝光的FIT起点，旧源选择/Sunday继承限制不消失。"
+    },
+    {
+      "id": "O46-4",
+      "finding": "selection arms为空、activation_passed=false、performance_evaluated=false、chosen=None、eligible=false；run.py在此处return，预测头、06FIT、FREEZE及1439均未创建/执行。未执行的phi0分布等条件检查不宣称已通过。失败只否定本次固定‘领先三维且PC1足够慢’激活条件，不能推出所有共同因子、局部状态模型或官网改进不可能。"
+    }
+  ],
+  "actual_diagnostics": {
+    "861": {
+      "history_times": 525,
+      "top3_variance_fraction": 0.2577257246268102,
+      "pc1_phi_raw": 0.8890554282952104,
+      "activation_pass": false
+    },
+    "1150": {
+      "history_times": 814,
+      "top3_variance_fraction": 0.21566108323098487,
+      "pc1_phi_raw": 0.8672037545020341,
+      "activation_pass": false
+    },
+    "fixed_gates": {
+      "top3_variance_fraction_min": 0.3,
+      "pc1_phi_raw_min": 0.95,
+      "both_prefixes_required": true
+    }
+  },
+  "next_directions": {
+    "required": "保持本固定诊断关线、原计划及read-scope偏差记录，不以事后改K/PC/阈值激活，不扩展本轮算法搜索。",
+    "claim_limits": "无合格组件、无1439/CSV/官网/升级；主目标未达。额外历史周可改善独立证据，但不是任何未来模型改善的数学必需条件。"
+  },
+  "evidence": [
+    "batch46/PREDECLARED.json：固定机制、K3/.30/.95和失败即停止。",
+    "batch46/run.py：严格past history，moments对41逐位断言，raw phi判定，false分支先于distribution/decode/fit返回。",
+    "batch46/models.json、history_diagnostic.npz：只读代数重放raw phi、方差占比、历史索引及41缓存等价；未重新PCA拟合、训练或求解。",
+    "batch46/selection.json：空arms、未评分与拒绝终态。",
+    "batch46/CLARIFICATIONS.json：物理读取与有效依赖的明确区分，原计划不改。",
+    "batch41/models.json、fit_heads.npz：仅复用moments/history基准；未重新审查旧链。"
+  ],
+  "review_limits": "未读Sunday/其他审查报告/新原始CSV；未GPU、重训、重解优化或审验未执行条件分支；本角色独立按原计划文字与实际已执行依赖判定。"
+}

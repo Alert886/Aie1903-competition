@@ -1,0 +1,132 @@
+{
+  "selected": {
+    "mode": "log_ratio_clipped",
+    "weight": 0.1,
+    "folds": [
+      {
+        "origin": 720,
+        "scores": {
+          "MAE": 335908.1509783869,
+          "RMSE": 846697.2842571011,
+          "MAPE": 56.78973342807768,
+          "M3": 36.56276808349595,
+          "M3_n": 39109,
+          "M6": 33.562483170521936,
+          "M6_n": 16690
+        },
+        "reference": {
+          "MAE": 336331.2324989591,
+          "RMSE": 843388.3305108049,
+          "MAPE": 57.411585841986,
+          "M3": 36.73676042128723,
+          "M3_n": 39109,
+          "M6": 33.50841866423636,
+          "M6_n": 16690
+        },
+        "relative_mean": 0.9977422525728737,
+        "worst_ratio": 1.0039234047076417,
+        "wins": 3,
+        "passes": true
+      },
+      {
+        "origin": 864,
+        "scores": {
+          "MAE": 317718.5201799577,
+          "RMSE": 760649.5073953073,
+          "MAPE": 45.90910644372987,
+          "M3": 35.16839429679244,
+          "M3_n": 39424,
+          "M6": 33.419712471518274,
+          "M6_n": 16993
+        },
+        "reference": {
+          "MAE": 317630.00953691674,
+          "RMSE": 758999.3629394404,
+          "MAPE": 46.19382310018925,
+          "M3": 35.352205042049285,
+          "M3_n": 39424,
+          "M6": 33.42949297583567,
+          "M6_n": 16993
+        },
+        "relative_mean": 0.9981594515044702,
+        "worst_ratio": 1.0021741051922313,
+        "wins": 3,
+        "passes": true
+      },
+      {
+        "origin": 1008,
+        "scores": {
+          "MAE": 325960.0047753482,
+          "RMSE": 807565.2959828026,
+          "MAPE": 53.185089461199986,
+          "M3": 35.70048722123504,
+          "M3_n": 39316,
+          "M6": 33.73315759255679,
+          "M6_n": 17181
+        },
+        "reference": {
+          "MAE": 326080.37413132214,
+          "RMSE": 808369.5447065053,
+          "MAPE": 53.89533364991156,
+          "M3": 35.94205907921414,
+          "M3_n": 39316,
+          "M6": 33.70458521967644,
+          "M6_n": 17181
+        },
+        "relative_mean": 0.9959168654378121,
+        "worst_ratio": 1.000847729550568,
+        "wins": 4,
+        "passes": true
+      }
+    ],
+    "strict_pass": true,
+    "worst_origin_ratio": 0.9981594515044702,
+    "mean_ratio": 0.997272856505052,
+    "source": "steps",
+    "config": {
+      "name": "log_metric25",
+      "kind": "lstm",
+      "lookback": 288,
+      "hidden": 256,
+      "layers": 2,
+      "patch": 12,
+      "output_patch": 12,
+      "attention": true,
+      "revin": true,
+      "decomposition": true,
+      "spatial": true,
+      "multiscale": true,
+      "seasonal": false,
+      "dropout": 0.1,
+      "input_mask": 0.0,
+      "loss": "pinball",
+      "lr": 5e-05,
+      "weight_decay": 0.0001,
+      "batch_size": 256,
+      "precision": "fp32",
+      "seed": 42,
+      "stride": 3,
+      "partial_targets": true,
+      "quantile": 0.4,
+      "metric_weight": 0.25,
+      "peak_weight": 0.0,
+      "recency_weight": 0.0,
+      "seasonal_context": false,
+      "scale_weight": 0.0,
+      "early_windows": false,
+      "transform": "log1p"
+    },
+    "steps": 300,
+    "seeds": [
+      42,
+      1903,
+      2026
+    ]
+  },
+  "all_six_original_intervals_pass": true,
+  "both_expansion_intervals_pass": true,
+  "all_available_enhanced_intervals_pass": true,
+  "known_history_only": true,
+  "submitted": false,
+  "new_gpu_stage_seconds": 259.4821481788531
+}

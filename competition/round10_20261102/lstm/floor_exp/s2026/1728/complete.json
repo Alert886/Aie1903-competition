@@ -1,0 +1,57 @@
+{
+  "config": {
+    "cells": 273,
+    "name": "floor_exp",
+    "lookback": 288,
+    "width": 64,
+    "patch": 12,
+    "transform": "log",
+    "seasonal": "smooth",
+    "quantile": 0.45,
+    "head": "point",
+    "peers": true,
+    "prior": 0.5,
+    "augment": 0.0,
+    "multiscale": true,
+    "short_anchor": 0.0,
+    "metric_weight": 3.0,
+    "lr": 0.0003,
+    "windows": 4,
+    "seed": 2026,
+    "dropout": 0.2
+  },
+  "arm": "floor_exp",
+  "origin": 1728,
+  "seed": 2026,
+  "steps": 1500,
+  "source": "d396e8e30e5bbaa21a8ebb7ccfd87163a117e37915807097f238788471231f39",
+  "backbone": "6377c5ab86d738cae307c79ee61101c570618454c0fad586dc9b2342a44b4111",
+  "data": {
+    "grid_test.csv": "5b300fbafad85766186f1c006e4dc4d19dc1d45df4d246ea249e8e305737103b",
+    "grid_train.csv": "5be53de5fe390439b540a5285123e817b90163d10c7e9819d5937dbace2ddfff",
+    "grid_cell_membership.csv": "8081c0d4233ffcea78a8d4622e827f6319305daf94319eb333aa01ab7e214412"
+  },
+  "setup_seconds": 1.491252743639052,
+  "seconds": 20.440676441416144,
+  "reload_exact": true,
+  "history": [
+    {
+      "step": 250,
+      "loss": 0.8497924208641052,
+      "seconds": 4.674601159058511,
+      "scores": null
+    },
+    {
+      "step": 750,
+      "loss": 0.7443950772285461,
+      "seconds": 10.986717907711864,
+      "scores": null
+    },
+    {
+      "step": 1500,
+      "loss": 0.7337087988853455,
+      "seconds": 20.440215224400163,
+      "scores": null
+    }
+  ]
+}

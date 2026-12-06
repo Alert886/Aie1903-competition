@@ -1,0 +1,233 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>融合方案提升 1%：实验结果</title>
+    <style>body{font:16px/1.65 system-ui;background:#f4f6f8;color:#182433;margin:0}main{max-width:1100px;margin:35px auto;padding:30px;background:white;border-radius:16px}h1{font-size:30px}h2{font-size:21px;margin-top:35px}.hero{background:#e5f3f0;padding:22px;border-radius:12px}.num{font-size:38px;color:#0f766e;font-weight:700}table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:8px;border-bottom:1px solid #dce3e8;text-align:right}th{background:#eef3f7}img{max-width:100%}code{background:#eef3f7;padding:2px 4px}a{color:#0f766e}</style><main>
+    <h1>原融合方案，再降低 1% 相对误差</h1><div class="hero"><span class="num">1.26%</span> 六个历史区间的平均降幅<p>开发三折 1.1355%；冻结后三折 1.3918%。六折均通过预设均衡门槛，确认三折各项指标全部改善。</p></div>
+    <p>基准：同起点重建的 Chronos-2＋TimesFM＋LoRA＋时刻平滑。内部指标为五项误差比值的等权均值，并非官方综合分。历史日期已被反复查看，窗口也重叠；隐藏测试集结果未知。不能把这些数字解释为旧提交 CSV 的官方成绩差。</p>
+    <h2>逐区间与逐指标</h2><p>正数表示误差下降，负数表示退步。MAPE、M3、M6 的改善也都是相对百分比。M3/M6 分别只统计真实值至少 30 万/100 万的样本。</p><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>origin</th>
+      <th>timestamp</th>
+      <th>role</th>
+      <th>mean_gain_pct</th>
+      <th>metric_wins</th>
+      <th>MAE</th>
+      <th>RMSE</th>
+      <th>MAPE</th>
+      <th>M3</th>
+      <th>M6</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>576</td>
+      <td>2024-12-02 23:00:00</td>
+      <td>confirmation</td>
+      <td>0.8588</td>
+      <td>5</td>
+      <td>0.4507</td>
+      <td>0.1668</td>
+      <td>2.8882</td>
+      <td>0.5414</td>
+      <td>0.2467</td>
+    </tr>
+    <tr>
+      <td>720</td>
+      <td>2024-12-03 11:00:00</td>
+      <td>development</td>
+      <td>0.9540</td>
+      <td>3</td>
+      <td>0.3772</td>
+      <td>-0.2449</td>
+      <td>3.1349</td>
+      <td>1.5673</td>
+      <td>-0.0646</td>
+    </tr>
+    <tr>
+      <td>864</td>
+      <td>2024-12-03 23:00:00</td>
+      <td>development</td>
+      <td>1.1699</td>
+      <td>4</td>
+      <td>0.2673</td>
+      <td>-0.1433</td>
+      <td>4.5075</td>
+      <td>0.7321</td>
+      <td>0.4858</td>
+    </tr>
+    <tr>
+      <td>1008</td>
+      <td>2024-12-04 11:00:00</td>
+      <td>development</td>
+      <td>1.2826</td>
+      <td>3</td>
+      <td>0.0002</td>
+      <td>-0.4492</td>
+      <td>5.6747</td>
+      <td>1.2780</td>
+      <td>-0.0907</td>
+    </tr>
+    <tr>
+      <td>1152</td>
+      <td>2024-12-04 23:00:00</td>
+      <td>confirmation</td>
+      <td>1.7995</td>
+      <td>5</td>
+      <td>0.3700</td>
+      <td>0.7743</td>
+      <td>6.6757</td>
+      <td>0.7581</td>
+      <td>0.4197</td>
+    </tr>
+    <tr>
+      <td>1439</td>
+      <td>2024-12-05 22:55:00</td>
+      <td>confirmation</td>
+      <td>1.5172</td>
+      <td>5</td>
+      <td>0.0413</td>
+      <td>0.5071</td>
+      <td>5.8068</td>
+      <td>0.7730</td>
+      <td>0.4578</td>
+    </tr>
+  </tbody>
+</table><img src="improvement.png" alt="六个区间的误差降幅及区间">
+    <p>误差线：2 小时循环分块、配对重采样 2,000 次的描述性 95% 区间。没有校正重复选择或区间重叠，不能据此宣称独立统计显著。各区间并非都超过 1%，最早一折为 0.86%。</p>
+    <h2>为什么这次有效</h2><p>现有 LSTM 的日内走势与原模型有互补性，但全局加大权重会损害部分指标。浅层树先修正可重复的历史偏差，再按<strong>预测流量</strong>分档分配两条辅助分支的权重，低流量档允许较大修正，高流量档更保守。每个辅助预测相对原方案的比值先截断到 1/1.5—1.5，防止极端修正。</p><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>predicted_load</th>
+      <th>foundation</th>
+      <th>tree</th>
+      <th>LSTM</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>&lt;300k</td>
+      <td>0.200000</td>
+      <td>0.554400</td>
+      <td>0.245600</td>
+    </tr>
+    <tr>
+      <td>300k–1m</td>
+      <td>0.689237</td>
+      <td>0.221852</td>
+      <td>0.088911</td>
+    </tr>
+    <tr>
+      <td>&gt;=1m</td>
+      <td>0.555813</td>
+      <td>0.301966</td>
+      <td>0.142221</td>
+    </tr>
+  </tbody>
+</table>
+    <p>主要收益来自 MAPE。开发区间的 RMSE 最多退步约 0.45%，不能称所有指标处处获胜。六个权重在开发集上优化，所以仍有调参偏差；冻结后未根据另外三折重选权重。</p>
+    <h2>方法试验与失败结果</h2><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>family</th>
+      <th>best_development_gain_pct</th>
+      <th>all_development_gates_pass</th>
+      <th>selected_variant</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>analog</td>
+      <td>-0.1957</td>
+      <td>False</td>
+      <td>analog_k8</td>
+    </tr>
+    <tr>
+      <td>direct_tree</td>
+      <td>0.2779</td>
+      <td>True</td>
+      <td>directtree_w1_l31_n300</td>
+    </tr>
+    <tr>
+      <td>lstm</td>
+      <td>0.2653</td>
+      <td>True</td>
+      <td>previous_fixed300</td>
+    </tr>
+    <tr>
+      <td>lstm_sqrt</td>
+      <td>0.4417</td>
+      <td>False</td>
+      <td>previous_sqrt600</td>
+    </tr>
+    <tr>
+      <td>neural</td>
+      <td>0.2047</td>
+      <td>False</td>
+      <td>nhits_season_0.0001@1200</td>
+    </tr>
+    <tr>
+      <td>ridge</td>
+      <td>0.0663</td>
+      <td>False</td>
+      <td>ridge_h4_reg100</td>
+    </tr>
+    <tr>
+      <td>tree</td>
+      <td>0.6435</td>
+      <td>True</td>
+      <td>gbm_regression_l1_l7_n120</td>
+    </tr>
+    <tr>
+      <td>tree_refine</td>
+      <td>0.6530</td>
+      <td>True</td>
+      <td>gbmr_p1.0_r0.0_leaf1000_n120</td>
+    </tr>
+    <tr>
+      <td>ttm</td>
+      <td>0.0522</td>
+      <td>False</td>
+      <td>ttm_log</td>
+    </tr>
+  </tbody>
+</table>
+    <p>共 95 种预测方案、760 次单分支融合评分、1,000 次双分支融合评分及 4 个分档配方。表内未通过的方向保留在记录中。网络结构为论文机制改编，并非完整论文复现。IBM TTM 实际下载并测试了 512→336 步权重，截取前 289 步；原始流量和对数输入两种方式均未通过三折门槛。TabPFN-TS 与 Moirai 仅作调研，没有测试。</p>
+    <h2>随机种子与可复现性</h2><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>mean_gain_pct</th>
+      <th>minimum_fold_gain_pct</th>
+      <th>all_fold_gates</th>
+    </tr>
+    <tr>
+      <th>seed</th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>42</th>
+      <td>1.2518</td>
+      <td>0.8072</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>1903</th>
+      <td>1.2237</td>
+      <td>0.7475</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <th>2026</th>
+      <td>1.2360</td>
+      <td>0.8577</td>
+      <td>False</td>
+    </tr>
+  </tbody>
+</table><p>单种子均有正的平均收益，但两个种子未满足所有开发折的“三项改善”门槛。最终交付采用三种子的等权 LSTM 预测。小批量学习、预测起点之后的数据扰动、第 289 步季节滞后、权重重载、五指标复算、CSV 格式及旧文件哈希检查均已通过。</p>
+    <h2>计算与交付</h2><p>本轮额外 GPU 阶段计费约 0.092 小时，累计约 2.458/48 小时；包含加载、检查和少量 CPU 调度等待，不等同于 GPU 满负荷时长。树模型在本机 CPU 训练。预训练历史成本未知。</p>
+    <p>同一台 5090 上，新增树＋三个 LSTM＋融合的 217×289 任务，20 次预热后测量中位数 90.1 ms，P95 94.0 ms，峰值分配显存 168.3 MiB。此处不含必须另行执行的原基础模型推理。GPU 重载预测最大差值 1.86e-09。</p>
+    <p>候选：<code>runs/cell_217_frontier_candidate.csv</code>，289 行、217 小区，未自动提交。SHA-256：<code>947eeeb0caafceab329b7a416d52a5e760f58d078a87b747cba6de8744a7e2b3</code>。</p>
+    <h2>原始来源</h2><ul><li><a href="https://lightgbm.readthedocs.io/en/stable/Parameters.html">LightGBM</a> — L1 regression and regularization; new tree is fitted only on matured historical forecast errors.</li><li><a href="https://arxiv.org/abs/2201.12886">N-HiTS</a> — Independent multi-rate pooling and interpolation adaptation; not an exact paper reproduction.</li><li><a href="https://arxiv.org/abs/2303.06053">TSMixer</a> — Independent temporal/channel mixing adaptation, trained from random weights.</li><li><a href="https://arxiv.org/abs/2401.03955">TTM</a> — Actually tested 512-336-r2, pinned commit 0009f51f52c87473e60ff3a03cd8633ee85d61e8, both raw and log inputs. Cropped 336 outputs to 289; no rolling/padding.</li><li><a href="https://arxiv.org/abs/2501.02945">TabPFN-TS</a> — Investigated only. Current default requires separate model access/license acceptance; not installed or tested. Replaced by openly downloadable TTM branch.</li><li><a href="https://arxiv.org/abs/2511.11698">Moirai 2.0</a> — Investigated only; not included in this round. No claims about its performance on this dataset.</li></ul></main></html>

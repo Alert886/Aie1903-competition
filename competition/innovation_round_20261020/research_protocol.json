@@ -1,0 +1,39 @@
+{
+  "registered_before_new_candidate_scores": true,
+  "date": "2026-10-20",
+  "baseline_registration_sha256": "778f4f3fb4a261bd27c5c8ede9de872b8f06992c90a69da8aa0e74e43d2e8984",
+  "fixed_goal_reference": "calibration_loadshape_20261018/runs/final/load_shape_balanced_exclude_MAE",
+  "goal": "At least1% decrease of the mean of six-window five-metric error ratios against the fixed goal reference. At least4 metric means improve, majority of windows improve, no window/metric deterioration above2% plus1e-8 ratio tolerance. Prefer5 means. Smaller eligible improvements may be retained without calling the1% goal complete.",
+  "development": [720,864,1008],
+  "confirmation": [576,1152,1439],
+  "formal_origin": 1728,
+  "forecast_shape": [289,217],
+  "branches": [
+    {
+      "name": "pure_lstm",
+      "mechanism": "Aligned forecast-revision consistency at neighboring training origins, with supervised-loss conflict protection. Keep all train labels before each fold origin. Compare fixed matched original training, aligned consistency, and an alignment or generic-smoothing control.",
+      "purity": "Random initialization only, official prefix data only; no pretrained predictions, teacher targets, outside training data or distillation.",
+      "primary_sources": ["https://arxiv.org/abs/2409.18267", "https://doi.org/10.1016/j.ijforecast.2025.07.002"],
+      "novelty_claim": "Data-specific adaptation and controlled experiment, not invention of consistency regularization. Exact finite recipes are registered separately before training."
+    },
+    {
+      "name": "fusion",
+      "mechanism": "Retrieve comparable completed historical windows from the same frozen forecaster, normalize residual scales, filter conflicting evidence and gate bounded correction. Generate missing earlier-origin predictions if needed, rather than relying on only seven historical caches.",
+      "information_boundary": "Every retrieved target coordinate and residual must be strictly before the query origin across ALL cells. No use of simultaneously unobserved other-cell outcomes. Only official training prefix is evidence.",
+      "controls": "Same-model global residual average; matched random or shuffled neighbors; retrieval without consensus. Exact finite recipes registered before candidate scoring.",
+      "primary_sources": ["https://arxiv.org/abs/2610.00405"],
+      "novelty_claim": "RACE-inspired adaptation for short cellular histories; not the authors' full reproduced system. The consulted preprint provides no public implementation download link."
+    }
+  ],
+  "workflow": [
+    "Restore original cached arrays by registered SHA; verify current baseline math and scoring. Record unrelated historical archive issues separately.",
+    "Recover isolated Python3.12 runtime while preserving old virtual environments. Verify5090 matrix/LSTM forward/backward/save/reload and fixedToto replay.",
+    "Deduplicate previous failed mechanisms. Register exact finite proposals, source hashes, seeds, input hashes and controls.",
+    "Run CPU leakage/boundary tests, then serialGPU DEV trials; keep all failures.",
+    "Freeze candidates and ranking before remaining historical-window evaluation. Do not tune on confirmation scores.",
+    "Recompute canonical metrics, CSV schema/nonnegative checks, repeat/reload comparisons; preserve default if gate fails.",
+    "Publish verified source, results and restore-compatible artifacts to the previously authorized GitHub repository; do not submit the competition."
+  ],
+  "limitations": "All six intervals are previously exposed and overlap. Results are exploratory historical backtests, not independent generalization evidence or official leaderboard results. A new mechanism or more GPU usage does not guarantee better accuracy.",
+  "official_submission": false
+}

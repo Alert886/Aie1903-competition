@@ -1,0 +1,26 @@
+{
+  "attempt": 6,
+  "reviewers": {
+    "overfitting": {
+      "agent": "/root/review_model_strategy",
+      "protocol_passed": true,
+      "performance_accepted": false,
+      "finding": "Fixed180 trees without Dev or1439 selection. Independent gradient/LP and convexity checks confirm no nonzero common-improvement combination in the five nonnegative directions. Reused windows and two seeds do not provide independent validation."
+    },
+    "data_distortion": {
+      "agent": "/root/review_official_validation",
+      "protocol_passed": true,
+      "performance_accepted": false,
+      "finding": "Physical risk scaling numerically equivalent within2.81e-15. All40 models reproduce teacher forecasts, head axes and gates match. Fifteen final arrays exactly equal their bases and75 metrics are unchanged. Fixed legacy cache matches original arrays without score-verifier calls. Zero solution independently confirmed."
+    },
+    "development_leakage": {
+      "agent": "/root/review_data_protocol",
+      "protocol_passed": true,
+      "performance_accepted": false,
+      "finding": "Isolated-key checks block future_y/Grid access in training, and1439/legacy functions during selection; same zero weights result. Forty models and all identities independently checked. The previous prefreeze1439-score execution defect is removed. Protection remains conditional on frozen inherited bases."
+    }
+  },
+  "decision": "reject_and_keep_fixed_base",
+  "accepted_improvement_count": 0,
+  "official_submission": false
+}

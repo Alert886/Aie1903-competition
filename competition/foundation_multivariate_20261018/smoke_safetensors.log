@@ -1,0 +1,98 @@
+/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/triton/language/core.py:2625: UserWarning: tl.make_block_ptr is deprecated. Use TensorDescriptor or tl.make_tensor_descriptor instead.
+  warn("tl.make_block_ptr is deprecated. Use TensorDescriptor or tl.make_tensor_descriptor instead.")
+Traceback (most recent call last):
+  File "/ai/aiaiai/aie1903-next-20261013/foundation_multivariate_20261018/run.py", line 229, in <module>
+    if __name__=='__main__': main()
+                             ^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/foundation_multivariate_20261018/run.py", line 226, in main
+    forecast(model,o,cfg)
+  File "/ai/aiaiai/aie1903-next-20261013/foundation_multivariate_20261018/run.py", line 88, in forecast
+    result=model.forecast(tasks,prediction_length=289,output_type='numpy',batch_size=16,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/tirex2/api_adapter/forecast.py", line 373, in forecast
+    return _gen_forecast(
+           ^^^^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/tirex2/api_adapter/forecast.py", line 300, in _gen_forecast
+    for formatted in batch_outputs:
+                     ^^^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/tirex2/api_adapter/forecast.py", line 103, in _predict_adaptive
+    forecasts = model.predict(timeseries[start:end], prediction_length, **predict_kwargs)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/tirex2/model/tirex2.py", line 337, in predict
+    forecasts = self._predict(timeseries, prediction_length, *args, tta_diff=tta_diff, **kwargs)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/tirex2/model/tirex2.py", line 478, in _predict
+    pred = self(batch)
+           ^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/tirex2/model/tirex2.py", line 229, in forward
+    for x in self._forward_layerwise(x, group_vector, target_mask, known_covariate_mask):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/tirex2/model/tirex2.py", line 251, in _forward_layerwise
+    x, new_block_state = block(
+                         ^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/tirex2/model/component/variate_mixing_block.py", line 167, in forward
+    self.time_mixer(x, target_mask=target_mask, known_covariate_mask=known_covariate_mask)
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/tirex2/model/component/bi_xlstm.py", line 113, in forward
+    x_fwd = self.fwd_cell(x_fwd) if x_fwd.shape[0] > 0 else x_fwd
+            ^^^^^^^^^^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/tirex2/model/component/flashrnn_slstm.py", line 314, in forward
+    y, _ = self.recurrence(Wx)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/tirex2/model/component/flashrnn_slstm.py", line 237, in recurrence
+    return self.slstm_flashrnn(Wx, self.get_R(), self.get_bias(), self.config, states)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/tirex2/model/component/flashrnn_slstm.py", line 249, in slstm_flashrnn
+    return flashrnn(Wx=Wx, R=R, b=b, states=states, config=config.flashrnn_config())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/flashrnn/flashrnn/flashrnn.py", line 1135, in flashrnn
+    h, last_h = kernel(Wx, states, R, b)
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/flashrnn/flashrnn/flashrnn.py", line 1036, in fn
+    states = FlashRNNFuncGenerator(
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/flashrnn/flashrnn/flashrnn.py", line 839, in FlashRNNFuncGenerator
+    flashrnn_cuda = _FlashRNNCUDA.instance(config=config)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/flashrnn/flashrnn/flashrnn.py", line 814, in instance
+    module = load(
+             ^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/flashrnn/flashrnn/cuda_init.py", line 168, in load
+    mod = _load(name + suffix, sources, **myargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/torch/utils/cpp_extension.py", line 1937, in load
+    return _jit_compile(
+           ^^^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/torch/utils/cpp_extension.py", line 2398, in _jit_compile
+    _write_ninja_file_and_build_library(
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/torch/utils/cpp_extension.py", line 2508, in _write_ninja_file_and_build_library
+    verify_ninja_availability()
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/torch/utils/cpp_extension.py", line 2574, in verify_ninja_availability
+    raise RuntimeError("Ninja is required to load C++ extensions (pip install ninja to get it)")
+RuntimeError: Ninja is required to load C++ extensions (pip install ninja to get it)

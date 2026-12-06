@@ -1,0 +1,1258 @@
+[
+  {
+    "config": {
+      "model": "basic",
+      "lookback": 288,
+      "hidden": 64,
+      "layers": 2,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "batch_size": 256,
+      "stride": 6,
+      "seed": 42,
+      "loss": "balanced",
+      "time_features": true,
+      "cell_embedding": true,
+      "seasonal_residual": true,
+      "global_features": true
+    },
+    "mode": "seed_mean",
+    "replicas": [
+      {
+        "id": "basic_ecbbc04120",
+        "config": {
+          "model": "basic",
+          "lookback": 288,
+          "hidden": 64,
+          "layers": 2,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "batch_size": 256,
+          "stride": 6,
+          "seed": 42,
+          "loss": "balanced",
+          "time_features": true,
+          "cell_embedding": true,
+          "seasonal_residual": true,
+          "global_features": true
+        },
+        "folds": [
+          {
+            "origin": 720,
+            "directory": "runs/main/replicas/basic_ecbbc04120/720",
+            "scores": {
+              "MAE": 377106.47919997585,
+              "RMSE": 979477.0583658345,
+              "MAPE": 66.89786124514838,
+              "M3": 41.151591077912094,
+              "M3_n": 39109,
+              "M6": 36.604807736351304,
+              "M6_n": 16690
+            },
+            "reference": {
+              "MAE": 336331.2324989591,
+              "RMSE": 843388.3305108049,
+              "MAPE": 57.411585841986,
+              "M3": 36.73676042128723,
+              "M3_n": 39109,
+              "M6": 33.50841866423636,
+              "M6_n": 16690
+            },
+            "decision": {
+              "relative_mean": 1.1320817419609868,
+              "worst_ratio": 1.1652327707733325,
+              "wins": 0,
+              "passes": false
+            },
+            "best_epoch": 57,
+            "parameters": 69217
+          },
+          {
+            "origin": 864,
+            "directory": "runs/main/replicas/basic_ecbbc04120/864",
+            "scores": {
+              "MAE": 366656.34584879945,
+              "RMSE": 909234.0025496932,
+              "MAPE": 59.354557352110064,
+              "M3": 38.9201576979597,
+              "M3_n": 39424,
+              "M6": 37.14875448921487,
+              "M6_n": 16993
+            },
+            "reference": {
+              "MAE": 317630.00953691674,
+              "RMSE": 758999.3629394404,
+              "MAPE": 46.19382310018925,
+              "M3": 35.352205042049285,
+              "M3_n": 39424,
+              "M6": 33.42949297583567,
+              "M6_n": 16993
+            },
+            "decision": {
+              "relative_mean": 1.169874694192154,
+              "worst_ratio": 1.284902468959468,
+              "wins": 0,
+              "passes": false
+            },
+            "best_epoch": 54,
+            "parameters": 69217
+          },
+          {
+            "origin": 1008,
+            "directory": "runs/main/replicas/basic_ecbbc04120/1008",
+            "scores": {
+              "MAE": 361207.0583805197,
+              "RMSE": 886526.7270316831,
+              "MAPE": 52.586550229294595,
+              "M3": 37.98066767438355,
+              "M3_n": 39316,
+              "M6": 37.20101686868408,
+              "M6_n": 17181
+            },
+            "reference": {
+              "MAE": 326080.37413132214,
+              "RMSE": 808369.5447065053,
+              "MAPE": 53.89533364991156,
+              "M3": 35.94205907921414,
+              "M3_n": 39316,
+              "M6": 33.70458521967644,
+              "M6_n": 17181
+            },
+            "decision": {
+              "relative_mean": 1.0681164090447823,
+              "worst_ratio": 1.1077240062140354,
+              "wins": 1,
+              "passes": false
+            },
+            "best_epoch": 28,
+            "parameters": 69217
+          }
+        ],
+        "rank_key": [
+          1.1233576150659743,
+          1.284902468959468,
+          69217
+        ]
+      },
+      {
+        "id": "basic_0e9197aabf",
+        "config": {
+          "model": "basic",
+          "lookback": 288,
+          "hidden": 64,
+          "layers": 2,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "batch_size": 256,
+          "stride": 6,
+          "seed": 1903,
+          "loss": "balanced",
+          "time_features": true,
+          "cell_embedding": true,
+          "seasonal_residual": true,
+          "global_features": true
+        },
+        "folds": [
+          {
+            "origin": 720,
+            "directory": "runs/main/replicas/basic_0e9197aabf/720",
+            "scores": {
+              "MAE": 380507.77189002867,
+              "RMSE": 994131.7756765817,
+              "MAPE": 70.27860212227158,
+              "M3": 41.55670083068982,
+              "M3_n": 39109,
+              "M6": 36.57485581511109,
+              "M6_n": 16690
+            },
+            "reference": {
+              "MAE": 336331.2324989591,
+              "RMSE": 843388.3305108049,
+              "MAPE": 57.411585841986,
+              "M3": 36.73676042128723,
+              "M3_n": 39109,
+              "M6": 33.50841866423636,
+              "M6_n": 16690
+            },
+            "decision": {
+              "relative_mean": 1.1513834361924569,
+              "worst_ratio": 1.2241188096719622,
+              "wins": 0,
+              "passes": false
+            },
+            "best_epoch": 31,
+            "parameters": 69217
+          },
+          {
+            "origin": 864,
+            "directory": "runs/main/replicas/basic_0e9197aabf/864",
+            "scores": {
+              "MAE": 361205.4333651443,
+              "RMSE": 890954.3791065341,
+              "MAPE": 59.52232886873941,
+              "M3": 37.96101819579013,
+              "M3_n": 39424,
+              "M6": 36.87790508773468,
+              "M6_n": 16993
+            },
+            "reference": {
+              "MAE": 317630.00953691674,
+              "RMSE": 758999.3629394404,
+              "MAPE": 46.19382310018925,
+              "M3": 35.352205042049285,
+              "M3_n": 39424,
+              "M6": 33.42949297583567,
+              "M6_n": 16993
+            },
+            "decision": {
+              "relative_mean": 1.15530545038937,
+              "worst_ratio": 1.2885343726506922,
+              "wins": 0,
+              "passes": false
+            },
+            "best_epoch": 54,
+            "parameters": 69217
+          },
+          {
+            "origin": 1008,
+            "directory": "runs/main/replicas/basic_0e9197aabf/1008",
+            "scores": {
+              "MAE": 372733.5292572941,
+              "RMSE": 907913.9418151487,
+              "MAPE": 54.47424826848355,
+              "M3": 38.28731837455794,
+              "M3_n": 39316,
+              "M6": 38.452672105296074,
+              "M6_n": 17181
+            },
+            "reference": {
+              "MAE": 326080.37413132214,
+              "RMSE": 808369.5447065053,
+              "MAPE": 53.89533364991156,
+              "M3": 35.94205907921414,
+              "M3_n": 39316,
+              "M6": 33.70458521967644,
+              "M6_n": 17181
+            },
+            "decision": {
+              "relative_mean": 1.0966161891754864,
+              "worst_ratio": 1.1430725637820305,
+              "wins": 0,
+              "passes": false
+            },
+            "best_epoch": 12,
+            "parameters": 69217
+          }
+        ],
+        "rank_key": [
+          1.1344350252524378,
+          1.2885343726506922,
+          69217
+        ]
+      },
+      {
+        "id": "basic_fa74f20a9c",
+        "config": {
+          "model": "basic",
+          "lookback": 288,
+          "hidden": 64,
+          "layers": 2,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "batch_size": 256,
+          "stride": 6,
+          "seed": 2026,
+          "loss": "balanced",
+          "time_features": true,
+          "cell_embedding": true,
+          "seasonal_residual": true,
+          "global_features": true
+        },
+        "folds": [
+          {
+            "origin": 720,
+            "directory": "runs/main/replicas/basic_fa74f20a9c/720",
+            "scores": {
+              "MAE": 374196.58151380933,
+              "RMSE": 979322.9076985593,
+              "MAPE": 65.53650946907817,
+              "M3": 40.747253451813776,
+              "M3_n": 39109,
+              "M6": 36.157285799928516,
+              "M6_n": 16690
+            },
+            "reference": {
+              "MAE": 336331.2324989591,
+              "RMSE": 843388.3305108049,
+              "MAPE": 57.411585841986,
+              "M3": 36.73676042128723,
+              "M3_n": 39109,
+              "M6": 33.50841866423636,
+              "M6_n": 16690
+            },
+            "decision": {
+              "relative_mean": 1.1207000105878409,
+              "worst_ratio": 1.1611767346904416,
+              "wins": 0,
+              "passes": false
+            },
+            "best_epoch": 42,
+            "parameters": 69217
+          },
+          {
+            "origin": 864,
+            "directory": "runs/main/replicas/basic_fa74f20a9c/864",
+            "scores": {
+              "MAE": 360516.7683693927,
+              "RMSE": 914392.1207515501,
+              "MAPE": 56.68676603144404,
+              "M3": 38.703110199624525,
+              "M3_n": 39424,
+              "M6": 37.13203149562193,
+              "M6_n": 16993
+            },
+            "reference": {
+              "MAE": 317630.00953691674,
+              "RMSE": 758999.3629394404,
+              "MAPE": 46.19382310018925,
+              "M3": 35.352205042049285,
+              "M3_n": 39424,
+              "M6": 33.42949297583567,
+              "M6_n": 16993
+            },
+            "decision": {
+              "relative_mean": 1.154489627167301,
+              "worst_ratio": 1.2271503466707392,
+              "wins": 0,
+              "passes": false
+            },
+            "best_epoch": 62,
+            "parameters": 69217
+          },
+          {
+            "origin": 1008,
+            "directory": "runs/main/replicas/basic_fa74f20a9c/1008",
+            "scores": {
+              "MAE": 363185.3785407257,
+              "RMSE": 874711.0064012617,
+              "MAPE": 53.84537159258835,
+              "M3": 38.00345541573394,
+              "M3_n": 39316,
+              "M6": 36.59395912873226,
+              "M6_n": 17181
+            },
+            "reference": {
+              "MAE": 326080.37413132214,
+              "RMSE": 808369.5447065053,
+              "MAPE": 53.89533364991156,
+              "M3": 35.94205907921414,
+              "M3_n": 39316,
+              "M6": 33.70458521967644,
+              "M6_n": 17181
+            },
+            "decision": {
+              "relative_mean": 1.0676023888094852,
+              "worst_ratio": 1.113790977173193,
+              "wins": 1,
+              "passes": false
+            },
+            "best_epoch": 27,
+            "parameters": 69217
+          }
+        ],
+        "rank_key": [
+          1.1142640088548756,
+          1.2271503466707392,
+          69217
+        ]
+      }
+    ],
+    "folds": [
+      {
+        "origin": 720,
+        "scores": {
+          "MAE": 372620.6640045177,
+          "RMSE": 979356.3161153981,
+          "MAPE": 66.62303708641433,
+          "M3": 40.6157708780742,
+          "M3_n": 39109,
+          "M6": 35.98696064743018,
+          "M6_n": 16690
+        },
+        "decision": {
+          "relative_mean": 1.1218234368256994,
+          "worst_ratio": 1.161216346830698,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 864,
+        "scores": {
+          "MAE": 358649.7003369692,
+          "RMSE": 895247.6382803015,
+          "MAPE": 57.755262333606304,
+          "M3": 37.9772721043655,
+          "M3_n": 39424,
+          "M6": 36.65100348503317,
+          "M6_n": 16993
+        },
+        "decision": {
+          "relative_mean": 1.1459112923568942,
+          "worst_ratio": 1.2502810648155616,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 1008,
+        "scores": {
+          "MAE": 359161.8846574897,
+          "RMSE": 873486.0535843566,
+          "MAPE": 52.87917375932394,
+          "M3": 37.53701807432029,
+          "M3_n": 39316,
+          "M6": 36.913228391531945,
+          "M6_n": 17181
+        },
+        "decision": {
+          "relative_mean": 1.060545087848,
+          "worst_ratio": 1.1014520135236494,
+          "wins": 1,
+          "passes": false
+        }
+      }
+    ],
+    "rank_key": [
+      1.1094266056768645,
+      1.2502810648155616,
+      207651
+    ]
+  },
+  {
+    "config": {
+      "model": "basic",
+      "lookback": 288,
+      "hidden": 64,
+      "layers": 2,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "batch_size": 256,
+      "stride": 6,
+      "seed": 42,
+      "loss": "balanced",
+      "time_features": true,
+      "cell_embedding": true,
+      "seasonal_residual": true,
+      "global_features": true
+    },
+    "mode": "single",
+    "replicas": [
+      {
+        "id": "basic_ecbbc04120",
+        "config": {
+          "model": "basic",
+          "lookback": 288,
+          "hidden": 64,
+          "layers": 2,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "batch_size": 256,
+          "stride": 6,
+          "seed": 42,
+          "loss": "balanced",
+          "time_features": true,
+          "cell_embedding": true,
+          "seasonal_residual": true,
+          "global_features": true
+        },
+        "folds": [
+          {
+            "origin": 720,
+            "directory": "runs/main/replicas/basic_ecbbc04120/720",
+            "scores": {
+              "MAE": 377106.47919997585,
+              "RMSE": 979477.0583658345,
+              "MAPE": 66.89786124514838,
+              "M3": 41.151591077912094,
+              "M3_n": 39109,
+              "M6": 36.604807736351304,
+              "M6_n": 16690
+            },
+            "reference": {
+              "MAE": 336331.2324989591,
+              "RMSE": 843388.3305108049,
+              "MAPE": 57.411585841986,
+              "M3": 36.73676042128723,
+              "M3_n": 39109,
+              "M6": 33.50841866423636,
+              "M6_n": 16690
+            },
+            "decision": {
+              "relative_mean": 1.1320817419609868,
+              "worst_ratio": 1.1652327707733325,
+              "wins": 0,
+              "passes": false
+            },
+            "best_epoch": 57,
+            "parameters": 69217
+          },
+          {
+            "origin": 864,
+            "directory": "runs/main/replicas/basic_ecbbc04120/864",
+            "scores": {
+              "MAE": 366656.34584879945,
+              "RMSE": 909234.0025496932,
+              "MAPE": 59.354557352110064,
+              "M3": 38.9201576979597,
+              "M3_n": 39424,
+              "M6": 37.14875448921487,
+              "M6_n": 16993
+            },
+            "reference": {
+              "MAE": 317630.00953691674,
+              "RMSE": 758999.3629394404,
+              "MAPE": 46.19382310018925,
+              "M3": 35.352205042049285,
+              "M3_n": 39424,
+              "M6": 33.42949297583567,
+              "M6_n": 16993
+            },
+            "decision": {
+              "relative_mean": 1.169874694192154,
+              "worst_ratio": 1.284902468959468,
+              "wins": 0,
+              "passes": false
+            },
+            "best_epoch": 54,
+            "parameters": 69217
+          },
+          {
+            "origin": 1008,
+            "directory": "runs/main/replicas/basic_ecbbc04120/1008",
+            "scores": {
+              "MAE": 361207.0583805197,
+              "RMSE": 886526.7270316831,
+              "MAPE": 52.586550229294595,
+              "M3": 37.98066767438355,
+              "M3_n": 39316,
+              "M6": 37.20101686868408,
+              "M6_n": 17181
+            },
+            "reference": {
+              "MAE": 326080.37413132214,
+              "RMSE": 808369.5447065053,
+              "MAPE": 53.89533364991156,
+              "M3": 35.94205907921414,
+              "M3_n": 39316,
+              "M6": 33.70458521967644,
+              "M6_n": 17181
+            },
+            "decision": {
+              "relative_mean": 1.0681164090447823,
+              "worst_ratio": 1.1077240062140354,
+              "wins": 1,
+              "passes": false
+            },
+            "best_epoch": 28,
+            "parameters": 69217
+          }
+        ],
+        "rank_key": [
+          1.1233576150659743,
+          1.284902468959468,
+          69217
+        ]
+      }
+    ],
+    "folds": [
+      {
+        "origin": 720,
+        "scores": {
+          "MAE": 377106.47919997585,
+          "RMSE": 979477.0583658345,
+          "MAPE": 66.89786124514838,
+          "M3": 41.151591077912094,
+          "M3_n": 39109,
+          "M6": 36.604807736351304,
+          "M6_n": 16690
+        },
+        "decision": {
+          "relative_mean": 1.1320817419609868,
+          "worst_ratio": 1.1652327707733325,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 864,
+        "scores": {
+          "MAE": 366656.34584879945,
+          "RMSE": 909234.0025496932,
+          "MAPE": 59.354557352110064,
+          "M3": 38.9201576979597,
+          "M3_n": 39424,
+          "M6": 37.14875448921487,
+          "M6_n": 16993
+        },
+        "decision": {
+          "relative_mean": 1.169874694192154,
+          "worst_ratio": 1.284902468959468,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 1008,
+        "scores": {
+          "MAE": 361207.0583805197,
+          "RMSE": 886526.7270316831,
+          "MAPE": 52.5865502292946,
+          "M3": 37.98066767438355,
+          "M3_n": 39316,
+          "M6": 37.20101686868408,
+          "M6_n": 17181
+        },
+        "decision": {
+          "relative_mean": 1.0681164090447823,
+          "worst_ratio": 1.1077240062140354,
+          "wins": 1,
+          "passes": false
+        }
+      }
+    ],
+    "rank_key": [
+      1.1233576150659743,
+      1.284902468959468,
+      69217
+    ]
+  },
+  {
+    "config": {
+      "model": "basic",
+      "lookback": 288,
+      "hidden": 64,
+      "layers": 2,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "batch_size": 256,
+      "stride": 6,
+      "seed": 42,
+      "loss": "log_mse",
+      "time_features": true,
+      "cell_embedding": true,
+      "seasonal_residual": true,
+      "global_features": true
+    },
+    "mode": "seed_mean",
+    "replicas": [
+      {
+        "id": "basic_9e68bbebf0",
+        "config": {
+          "model": "basic",
+          "lookback": 288,
+          "hidden": 64,
+          "layers": 2,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "batch_size": 256,
+          "stride": 6,
+          "seed": 42,
+          "loss": "log_mse",
+          "time_features": true,
+          "cell_embedding": true,
+          "seasonal_residual": true,
+          "global_features": true
+        },
+        "folds": [
+          {
+            "origin": 720,
+            "directory": "runs/main/replicas/basic_9e68bbebf0/720",
+            "scores": {
+              "MAE": 375419.7825915238,
+              "RMSE": 987518.55813078,
+              "MAPE": 69.13989461965356,
+              "M3": 40.359829529602905,
+              "M3_n": 39109,
+              "M6": 36.224728390219475,
+              "M6_n": 16690
+            },
+            "reference": {
+              "MAE": 336331.2324989591,
+              "RMSE": 843388.3305108049,
+              "MAPE": 57.411585841986,
+              "M3": 36.73676042128723,
+              "M3_n": 39109,
+              "M6": 33.50841866423636,
+              "M6_n": 16690
+            },
+            "decision": {
+              "relative_mean": 1.1342170622297136,
+              "worst_ratio": 1.2042847032643793,
+              "wins": 0,
+              "passes": false
+            },
+            "best_epoch": 28,
+            "parameters": 69217
+          },
+          {
+            "origin": 864,
+            "directory": "runs/main/replicas/basic_9e68bbebf0/864",
+            "scores": {
+              "MAE": 373907.8841954422,
+              "RMSE": 962789.1591894465,
+              "MAPE": 63.68729391027321,
+              "M3": 39.379343996494356,
+              "M3_n": 39424,
+              "M6": 37.53170320440926,
+              "M6_n": 16993
+            },
+            "reference": {
+              "MAE": 317630.00953691674,
+              "RMSE": 758999.3629394404,
+              "MAPE": 46.19382310018925,
+              "M3": 35.352205042049285,
+              "M3_n": 39424,
+              "M6": 33.42949297583567,
+              "M6_n": 16993
+            },
+            "decision": {
+              "relative_mean": 1.2122005718619588,
+              "worst_ratio": 1.3786971858151376,
+              "wins": 0,
+              "passes": false
+            },
+            "best_epoch": 13,
+            "parameters": 69217
+          },
+          {
+            "origin": 1008,
+            "directory": "runs/main/replicas/basic_9e68bbebf0/1008",
+            "scores": {
+              "MAE": 357508.45259872713,
+              "RMSE": 866188.7621415359,
+              "MAPE": 57.61721324270531,
+              "M3": 37.37544438230567,
+              "M3_n": 39316,
+              "M6": 36.16555028946871,
+              "M6_n": 17181
+            },
+            "reference": {
+              "MAE": 326080.37413132214,
+              "RMSE": 808369.5447065053,
+              "MAPE": 53.89533364991156,
+              "M3": 35.94205907921414,
+              "M3_n": 39316,
+              "M6": 33.70458521967644,
+              "M6_n": 17181
+            },
+            "decision": {
+              "relative_mean": 1.069972167769456,
+              "worst_ratio": 1.0963813861877747,
+              "wins": 0,
+              "passes": false
+            },
+            "best_epoch": 26,
+            "parameters": 69217
+          }
+        ],
+        "rank_key": [
+          1.138796600620376,
+          1.3786971858151376,
+          69217
+        ]
+      },
+      {
+        "id": "basic_15d6cced24",
+        "config": {
+          "model": "basic",
+          "lookback": 288,
+          "hidden": 64,
+          "layers": 2,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "batch_size": 256,
+          "stride": 6,
+          "seed": 1903,
+          "loss": "log_mse",
+          "time_features": true,
+          "cell_embedding": true,
+          "seasonal_residual": true,
+          "global_features": true
+        },
+        "folds": [
+          {
+            "origin": 720,
+            "directory": "runs/main/replicas/basic_15d6cced24/720",
+            "scores": {
+              "MAE": 373129.3270275876,
+              "RMSE": 983247.5107905308,
+              "MAPE": 68.23334374500493,
+              "M3": 40.234156527079804,
+              "M3_n": 39109,
+              "M6": 36.036610319779214,
+              "M6_n": 16690
+            },
+            "reference": {
+              "MAE": 336331.2324989591,
+              "RMSE": 843388.3305108049,
+              "MAPE": 57.411585841986,
+              "M3": 36.73676042128723,
+              "M3_n": 39109,
+              "M6": 33.50841866423636,
+              "M6_n": 16690
+            },
+            "decision": {
+              "relative_mean": 1.12687713957571,
+              "worst_ratio": 1.1884943212125105,
+              "wins": 0,
+              "passes": false
+            },
+            "best_epoch": 62,
+            "parameters": 69217
+          },
+          {
+            "origin": 864,
+            "directory": "runs/main/replicas/basic_15d6cced24/864",
+            "scores": {
+              "MAE": 375137.9611550019,
+              "RMSE": 951611.0522225247,
+              "MAPE": 65.54651130554369,
+              "M3": 39.91377040360087,
+              "M3_n": 39424,
+              "M6": 37.81729840201124,
+              "M6_n": 16993
+            },
+            "reference": {
+              "MAE": 317630.00953691674,
+              "RMSE": 758999.3629394404,
+              "MAPE": 46.19382310018925,
+              "M3": 35.352205042049285,
+              "M3_n": 39424,
+              "M6": 33.42949297583567,
+              "M6_n": 16993
+            },
+            "decision": {
+              "relative_mean": 1.2228113399258675,
+              "worst_ratio": 1.4189453677254775,
+              "wins": 0,
+              "passes": false
+            },
+            "best_epoch": 13,
+            "parameters": 69217
+          },
+          {
+            "origin": 1008,
+            "directory": "runs/main/replicas/basic_15d6cced24/1008",
+            "scores": {
+              "MAE": 357919.4190540513,
+              "RMSE": 863145.5571321103,
+              "MAPE": 56.282230556768056,
+              "M3": 37.245531511553985,
+              "M3_n": 39316,
+              "M6": 36.153647973657044,
+              "M6_n": 17181
+            },
+            "reference": {
+              "MAE": 326080.37413132214,
+              "RMSE": 808369.5447065053,
+              "MAPE": 53.89533364991156,
+              "M3": 35.94205907921414,
+              "M3_n": 39316,
+              "M6": 33.70458521967644,
+              "M6_n": 17181
+            },
+            "decision": {
+              "relative_mean": 1.0637237966805622,
+              "worst_ratio": 1.0976417087583032,
+              "wins": 0,
+              "passes": false
+            },
+            "best_epoch": 48,
+            "parameters": 69217
+          }
+        ],
+        "rank_key": [
+          1.137804092060713,
+          1.4189453677254775,
+          69217
+        ]
+      },
+      {
+        "id": "basic_1ca3f27ef9",
+        "config": {
+          "model": "basic",
+          "lookback": 288,
+          "hidden": 64,
+          "layers": 2,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "batch_size": 256,
+          "stride": 6,
+          "seed": 2026,
+          "loss": "log_mse",
+          "time_features": true,
+          "cell_embedding": true,
+          "seasonal_residual": true,
+          "global_features": true
+        },
+        "folds": [
+          {
+            "origin": 720,
+            "directory": "runs/main/replicas/basic_1ca3f27ef9/720",
+            "scores": {
+              "MAE": 374480.5521841,
+              "RMSE": 983243.5179560581,
+              "MAPE": 69.10567258537279,
+              "M3": 40.19808382899049,
+              "M3_n": 39109,
+              "M6": 35.96049962850561,
+              "M6_n": 16690
+            },
+            "reference": {
+              "MAE": 336331.2324989591,
+              "RMSE": 843388.3305108049,
+              "MAPE": 57.411585841986,
+              "M3": 36.73676042128723,
+              "M3_n": 39109,
+              "M6": 33.50841866423636,
+              "M6_n": 16690
+            },
+            "decision": {
+              "relative_mean": 1.130067898458924,
+              "worst_ratio": 1.2036886208921738,
+              "wins": 0,
+              "passes": false
+            },
+            "best_epoch": 41,
+            "parameters": 69217
+          },
+          {
+            "origin": 864,
+            "directory": "runs/main/replicas/basic_1ca3f27ef9/864",
+            "scores": {
+              "MAE": 373373.0299559891,
+              "RMSE": 979113.8461083273,
+              "MAPE": 66.67471272022854,
+              "M3": 39.79593381699974,
+              "M3_n": 39424,
+              "M6": 37.06535821133451,
+              "M6_n": 16993
+            },
+            "reference": {
+              "MAE": 317630.00953691674,
+              "RMSE": 758999.3629394404,
+              "MAPE": 46.19382310018925,
+              "M3": 35.352205042049285,
+              "M3_n": 39424,
+              "M6": 33.42949297583567,
+              "M6_n": 16993
+            },
+            "decision": {
+              "relative_mean": 1.228666481340005,
+              "worst_ratio": 1.4433685771281266,
+              "wins": 0,
+              "passes": false
+            },
+            "best_epoch": 25,
+            "parameters": 69217
+          },
+          {
+            "origin": 1008,
+            "directory": "runs/main/replicas/basic_1ca3f27ef9/1008",
+            "scores": {
+              "MAE": 359116.5112056977,
+              "RMSE": 870441.3862030383,
+              "MAPE": 58.65228235770053,
+              "M3": 37.58494077974257,
+              "M3_n": 39316,
+              "M6": 36.41361072384359,
+              "M6_n": 17181
+            },
+            "reference": {
+              "MAE": 326080.37413132214,
+              "RMSE": 808369.5447065053,
+              "MAPE": 53.89533364991156,
+              "M3": 35.94205907921414,
+              "M3_n": 39316,
+              "M6": 33.70458521967644,
+              "M6_n": 17181
+            },
+            "decision": {
+              "relative_mean": 1.0784893599752512,
+              "worst_ratio": 1.101312865462645,
+              "wins": 0,
+              "passes": false
+            },
+            "best_epoch": 31,
+            "parameters": 69217
+          }
+        ],
+        "rank_key": [
+          1.1457412465913934,
+          1.4433685771281266,
+          69217
+        ]
+      }
+    ],
+    "folds": [
+      {
+        "origin": 720,
+        "scores": {
+          "MAE": 371590.247605146,
+          "RMSE": 980751.6675442172,
+          "MAPE": 68.37945051798522,
+          "M3": 39.86412477995235,
+          "M3_n": 39109,
+          "M6": 35.75723525186998,
+          "M6_n": 16690
+        },
+        "decision": {
+          "relative_mean": 1.1221970464450612,
+          "worst_ratio": 1.1910392217031958,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 864,
+        "scores": {
+          "MAE": 369218.9626848033,
+          "RMSE": 956858.1193852663,
+          "MAPE": 64.73993532470371,
+          "M3": 39.16879391221919,
+          "M3_n": 39424,
+          "M6": 36.79201332688654,
+          "M6_n": 16993
+        },
+        "decision": {
+          "relative_mean": 1.2066262406790826,
+          "worst_ratio": 1.4014846786829056,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 1008,
+        "scores": {
+          "MAE": 353602.04035149515,
+          "RMSE": 854768.4711362701,
+          "MAPE": 57.08168642785295,
+          "M3": 37.04769705717097,
+          "M3_n": 39316,
+          "M6": 35.88801686077643,
+          "M6_n": 17181
+        },
+        "decision": {
+          "relative_mean": 1.0592927772492238,
+          "worst_ratio": 1.0844014801365789,
+          "wins": 0,
+          "passes": false
+        }
+      }
+    ],
+    "rank_key": [
+      1.1293720214577891,
+      1.4014846786829056,
+      207651
+    ]
+  },
+  {
+    "config": {
+      "model": "basic",
+      "lookback": 288,
+      "hidden": 64,
+      "layers": 2,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "batch_size": 256,
+      "stride": 6,
+      "seed": 42,
+      "loss": "log_mse",
+      "time_features": true,
+      "cell_embedding": true,
+      "seasonal_residual": true,
+      "global_features": true
+    },
+    "mode": "single",
+    "replicas": [
+      {
+        "id": "basic_9e68bbebf0",
+        "config": {
+          "model": "basic",
+          "lookback": 288,
+          "hidden": 64,
+          "layers": 2,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "batch_size": 256,
+          "stride": 6,
+          "seed": 42,
+          "loss": "log_mse",
+          "time_features": true,
+          "cell_embedding": true,
+          "seasonal_residual": true,
+          "global_features": true
+        },
+        "folds": [
+          {
+            "origin": 720,
+            "directory": "runs/main/replicas/basic_9e68bbebf0/720",
+            "scores": {
+              "MAE": 375419.7825915238,
+              "RMSE": 987518.55813078,
+              "MAPE": 69.13989461965356,
+              "M3": 40.359829529602905,
+              "M3_n": 39109,
+              "M6": 36.224728390219475,
+              "M6_n": 16690
+            },
+            "reference": {
+              "MAE": 336331.2324989591,
+              "RMSE": 843388.3305108049,
+              "MAPE": 57.411585841986,
+              "M3": 36.73676042128723,
+              "M3_n": 39109,
+              "M6": 33.50841866423636,
+              "M6_n": 16690
+            },
+            "decision": {
+              "relative_mean": 1.1342170622297136,
+              "worst_ratio": 1.2042847032643793,
+              "wins": 0,
+              "passes": false
+            },
+            "best_epoch": 28,
+            "parameters": 69217
+          },
+          {
+            "origin": 864,
+            "directory": "runs/main/replicas/basic_9e68bbebf0/864",
+            "scores": {
+              "MAE": 373907.8841954422,
+              "RMSE": 962789.1591894465,
+              "MAPE": 63.68729391027321,
+              "M3": 39.379343996494356,
+              "M3_n": 39424,
+              "M6": 37.53170320440926,
+              "M6_n": 16993
+            },
+            "reference": {
+              "MAE": 317630.00953691674,
+              "RMSE": 758999.3629394404,
+              "MAPE": 46.19382310018925,
+              "M3": 35.352205042049285,
+              "M3_n": 39424,
+              "M6": 33.42949297583567,
+              "M6_n": 16993
+            },
+            "decision": {
+              "relative_mean": 1.2122005718619588,
+              "worst_ratio": 1.3786971858151376,
+              "wins": 0,
+              "passes": false
+            },
+            "best_epoch": 13,
+            "parameters": 69217
+          },
+          {
+            "origin": 1008,
+            "directory": "runs/main/replicas/basic_9e68bbebf0/1008",
+            "scores": {
+              "MAE": 357508.45259872713,
+              "RMSE": 866188.7621415359,
+              "MAPE": 57.61721324270531,
+              "M3": 37.37544438230567,
+              "M3_n": 39316,
+              "M6": 36.16555028946871,
+              "M6_n": 17181
+            },
+            "reference": {
+              "MAE": 326080.37413132214,
+              "RMSE": 808369.5447065053,
+              "MAPE": 53.89533364991156,
+              "M3": 35.94205907921414,
+              "M3_n": 39316,
+              "M6": 33.70458521967644,
+              "M6_n": 17181
+            },
+            "decision": {
+              "relative_mean": 1.069972167769456,
+              "worst_ratio": 1.0963813861877747,
+              "wins": 0,
+              "passes": false
+            },
+            "best_epoch": 26,
+            "parameters": 69217
+          }
+        ],
+        "rank_key": [
+          1.138796600620376,
+          1.3786971858151376,
+          69217
+        ]
+      }
+    ],
+    "folds": [
+      {
+        "origin": 720,
+        "scores": {
+          "MAE": 375419.7825915238,
+          "RMSE": 987518.55813078,
+          "MAPE": 69.13989461965356,
+          "M3": 40.359829529602905,
+          "M3_n": 39109,
+          "M6": 36.224728390219475,
+          "M6_n": 16690
+        },
+        "decision": {
+          "relative_mean": 1.1342170622297136,
+          "worst_ratio": 1.2042847032643793,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 864,
+        "scores": {
+          "MAE": 373907.8841954422,
+          "RMSE": 962789.1591894465,
+          "MAPE": 63.68729391027321,
+          "M3": 39.379343996494356,
+          "M3_n": 39424,
+          "M6": 37.53170320440926,
+          "M6_n": 16993
+        },
+        "decision": {
+          "relative_mean": 1.2122005718619588,
+          "worst_ratio": 1.3786971858151376,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 1008,
+        "scores": {
+          "MAE": 357508.45259872713,
+          "RMSE": 866188.7621415359,
+          "MAPE": 57.61721324270531,
+          "M3": 37.37544438230567,
+          "M3_n": 39316,
+          "M6": 36.16555028946871,
+          "M6_n": 17181
+        },
+        "decision": {
+          "relative_mean": 1.069972167769456,
+          "worst_ratio": 1.0963813861877747,
+          "wins": 0,
+          "passes": false
+        }
+      }
+    ],
+    "rank_key": [
+      1.138796600620376,
+      1.3786971858151376,
+      69217
+    ]
+  }
+]

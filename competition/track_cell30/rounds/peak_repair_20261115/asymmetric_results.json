@@ -1,0 +1,359 @@
+{
+  "config": {
+    "goal": "Repair middle_confidence RMSE while preserving its four pooled gains; export a CSV only after all five improve over the same Substantial parent and temporal/leakage checks pass.",
+    "parent_round": "uniform_official_20261115 at GitHub 26308c77b3b1a2d225ec8660d1018a918e58a83b",
+    "official_submission": "Manual user submission. No automated scoring or final-submission selection.",
+    "anatomy_only": "Actual >=3m cohorts, Cells and hours diagnose errors; never become oracle inference gates. Negative changes add 1.2349e9 to pooled MSE in true peaks while positive changes remove 2.7524e8.",
+    "first_pair": [
+      "up_only: keep existing middle_confidence positive changes and cancel negative ones, no learned parameters",
+      "asymmetric: only two global nonnegative coefficients for positive and negative changes, bounded [0,2], fitted on unique resolved prior targets; preserve the original four historical gains and require nonnegative RMSE gain"
+    ],
+    "validation": {
+      "origins": [
+        336,
+        625,
+        861,
+        1150,
+        1439,
+        1728
+      ],
+      "evaluation": [
+        861,
+        1150,
+        1439
+      ],
+      "horizon": 289,
+      "new_labels": "Only Monday-Friday, original rows290..1727",
+      "fit": "Resolved targets strictly before each origin, latest forecast per target row; same method at formal1728",
+      "acceptance": "All five pooled gains positive; the four non-RMSE gains at least those of middle_confidence; inspect each window and block uncertainty; require formal change and causal/deployment replay checks.",
+      "limitations": "Reused historical windows are not blind; old parent has historical selection/Sunday exposure; new checks cannot erase it. No extra independent week exists."
+    },
+    "next_only_if_justified": "If the two-parameter repair fails, inspect prior-data conditional marginal MSE and empirical tail risk instead of sweeping outer-window thresholds or Cell IDs."
+  },
+  "fits": {
+    "861": {
+      "success": false,
+      "message": "Positive directional derivative for linesearch",
+      "coefficients": [
+        0.0,
+        0.0
+      ],
+      "min_training_target": 336,
+      "max_training_target": 860,
+      "old_gain_pct": [
+        -0.03394996805579087,
+        -0.0711363255766928,
+        0.045585571658002255,
+        0.05682918586394914,
+        0.2019345213180368
+      ],
+      "fit_gain_pct": [
+        0.0,
+        0.0,
+        0.0,
+        2.220446049250313e-14,
+        2.220446049250313e-14
+      ],
+      "constraint_floor_pct": [
+        0.0,
+        0.0,
+        0.045585571658002255,
+        0.05682918586394914,
+        0.2019345213180368
+      ],
+      "fallback": "exact parent when constrained problem fails; fallback does not preserve middle gains"
+    },
+    "1150": {
+      "success": false,
+      "message": "Positive directional derivative for linesearch",
+      "coefficients": [
+        0.0,
+        0.0
+      ],
+      "min_training_target": 336,
+      "max_training_target": 1149,
+      "old_gain_pct": [
+        0.0067317058727867085,
+        -0.041448877532501704,
+        0.06504093502127661,
+        0.08158583553627974,
+        0.24331673679450772
+      ],
+      "fit_gain_pct": [
+        0.0,
+        0.0,
+        0.0,
+        2.220446049250313e-14,
+        1.1102230246251565e-14
+      ],
+      "constraint_floor_pct": [
+        0.0067317058727867085,
+        0.0,
+        0.06504093502127661,
+        0.08158583553627974,
+        0.24331673679450772
+      ],
+      "fallback": "exact parent when constrained problem fails; fallback does not preserve middle gains"
+    },
+    "1439": {
+      "success": false,
+      "message": "Positive directional derivative for linesearch",
+      "coefficients": [
+        0.0,
+        0.0
+      ],
+      "min_training_target": 336,
+      "max_training_target": 1438,
+      "old_gain_pct": [
+        -0.008114234302913914,
+        -0.04314795967557128,
+        0.05334928399811645,
+        0.0674443576146655,
+        0.2315809213002562
+      ],
+      "fit_gain_pct": [
+        -2.220446049250313e-14,
+        0.0,
+        0.0,
+        0.0,
+        2.220446049250313e-14
+      ],
+      "constraint_floor_pct": [
+        0.0,
+        0.0,
+        0.05334928399811645,
+        0.0674443576146655,
+        0.2315809213002562
+      ],
+      "fallback": "exact parent when constrained problem fails; fallback does not preserve middle gains"
+    },
+    "1728": {
+      "success": false,
+      "message": "Positive directional derivative for linesearch",
+      "coefficients": [
+        0.0,
+        0.0
+      ],
+      "min_training_target": 336,
+      "max_training_target": 1727,
+      "old_gain_pct": [
+        -0.011272282754015706,
+        -0.04723529328229947,
+        0.05952324543311294,
+        0.07514291650007054,
+        0.2226879667970194
+      ],
+      "fit_gain_pct": [
+        -2.220446049250313e-14,
+        0.0,
+        0.0,
+        0.0,
+        -2.220446049250313e-14
+      ],
+      "constraint_floor_pct": [
+        0.0,
+        0.0,
+        0.05952324543311294,
+        0.07514291650007054,
+        0.2226879667970194
+      ],
+      "fallback": "exact parent when constrained problem fails; fallback does not preserve middle gains"
+    }
+  },
+  "candidates": {
+    "up_only": {
+      "861": {
+        "metrics": [
+          405954.10017348063,
+          776861.1644118181,
+          33.02093136394889,
+          30.134665143365208,
+          26.287040669152155
+        ],
+        "gain_pct": [
+          0.02587269826469507,
+          0.051073797821798994,
+          -0.06691311271522782,
+          -0.08533332200013621,
+          0.05973545261075408
+        ]
+      },
+      "1150": {
+        "metrics": [
+          408860.7275414567,
+          788109.681387808,
+          32.59483616871646,
+          29.5267559624894,
+          25.478681623263437
+        ],
+        "gain_pct": [
+          0.024628493321088296,
+          0.049661668615941235,
+          -0.06591686618011572,
+          -0.08517876398568269,
+          0.08828496037437406
+        ]
+      },
+      "1439": {
+        "metrics": [
+          433935.8516938798,
+          954597.4429289096,
+          32.15629424593335,
+          29.722601936125475,
+          26.954912498257283
+        ],
+        "gain_pct": [
+          0.004919887295229408,
+          0.015922805998169753,
+          -0.046191328121159,
+          -0.058047078389544815,
+          0.01945298188595901
+        ]
+      },
+      "pooled": {
+        "metrics": [
+          416250.22646960575,
+          843778.48924049,
+          32.5906872595329,
+          29.795145207243873,
+          26.243499971864477
+        ],
+        "gain_pct": [
+          0.01818524777018604,
+          0.03567065924677815,
+          -0.05976488765035981,
+          -0.07617872405458748,
+          0.05497164888106365
+        ],
+        "increment_vs_middle_pct": [
+          0.014514821049005366,
+          0.07081738788587977,
+          -0.12871856228973133,
+          -0.16410090269267652,
+          -0.18254344021659819
+        ],
+        "all_five_positive": false,
+        "preserves_four_middle_gains": false
+      },
+      "true_bands_diagnostic_only": {
+        "0": {
+          "count": 3686,
+          "MSE_change": 0.0,
+          "MAE_change": 0.0
+        },
+        "300000": {
+          "count": 7736,
+          "MSE_change": 183096557.24845725,
+          "MAE_change": 220.93617200136168
+        },
+        "1000000": {
+          "count": 12478,
+          "MSE_change": -416056072.4315379,
+          "MAE_change": -254.72631076042964
+        },
+        "3000000": {
+          "count": 2110,
+          "MSE_change": -275235560.5186258,
+          "MAE_change": -41.91976430194104
+        }
+      }
+    },
+    "asymmetric": {
+      "861": {
+        "metrics": [
+          406059.15863437025,
+          777258.1396626229,
+          32.99885080571453,
+          30.10897215720337,
+          26.302752737549017
+        ],
+        "gain_pct": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "1150": {
+        "metrics": [
+          408961.44858450716,
+          788501.2642727037,
+          32.57336482741282,
+          29.501626841390237,
+          25.50119534346741
+        ],
+        "gain_pct": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "1439": {
+        "metrics": [
+          433957.2018991228,
+          954749.4658341228,
+          32.141447684370576,
+          29.705358843191874,
+          26.960157052725176
+        ],
+        "gain_pct": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "pooled": {
+        "metrics": [
+          416325.9363726667,
+          844079.5779905267,
+          32.57122110583265,
+          29.772464923345666,
+          26.257934391361516
+        ],
+        "gain_pct": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "increment_vs_middle_pct": [
+          -0.0036710943187800993,
+          0.03515927018256093,
+          -0.06891248916762738,
+          -0.08785525162837704,
+          -0.2376457268722154
+        ],
+        "all_five_positive": false,
+        "preserves_four_middle_gains": false
+      },
+      "true_bands_diagnostic_only": {
+        "0": {
+          "count": 3686,
+          "MSE_change": 0.0,
+          "MAE_change": 0.0
+        },
+        "300000": {
+          "count": 7736,
+          "MSE_change": 0.0,
+          "MAE_change": 0.0
+        },
+        "1000000": {
+          "count": 12478,
+          "MSE_change": 0.0,
+          "MAE_change": 0.0
+        },
+        "3000000": {
+          "count": 2110,
+          "MSE_change": 0.0,
+          "MAE_change": 0.0
+        }
+      }
+    }
+  }
+}

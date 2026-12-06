@@ -1,0 +1,88 @@
+{
+  "candidate": "linear_l1_l7_n150_joint5",
+  "device": "cuda",
+  "records": [
+    {
+      "origin": 576,
+      "cold_load_and_first_prediction_including_verification_seconds": 1.4590099193155766,
+      "max_abs_difference": 0.03961824084399268,
+      "original_gain_percent": {
+        "MAE": 0.0019833625738541194,
+        "RMSE": 0.018287347765355566,
+        "MAPE": 0.7251423352999997,
+        "M3": 0.01649618719286039,
+        "M6": 0.5296921468263882
+      }
+    },
+    {
+      "origin": 720,
+      "cold_load_and_first_prediction_including_verification_seconds": 0.424012603238225,
+      "max_abs_difference": 0.038763536722399294,
+      "original_gain_percent": {
+        "MAE": 0.253828592890637,
+        "RMSE": 0.2505399370383077,
+        "MAPE": 0.08782800282537417,
+        "M3": 0.31156845175142056,
+        "M6": 0.7951593770271326
+      }
+    },
+    {
+      "origin": 864,
+      "cold_load_and_first_prediction_including_verification_seconds": 0.4124056287109852,
+      "max_abs_difference": 0.03860862186411396,
+      "original_gain_percent": {
+        "MAE": 0.18014587663433002,
+        "RMSE": 0.3022590422963711,
+        "MAPE": 0.019644020915754457,
+        "M3": 0.22262006412978597,
+        "M6": 0.6660620249368865
+      }
+    },
+    {
+      "origin": 1008,
+      "cold_load_and_first_prediction_including_verification_seconds": 0.4043718595057726,
+      "max_abs_difference": 0.03741641447413713,
+      "original_gain_percent": {
+        "MAE": 0.16837931222595248,
+        "RMSE": 0.1749713143449294,
+        "MAPE": 1.1145364799158397,
+        "M3": 0.1833243809072127,
+        "M6": 0.7165285363045171
+      }
+    },
+    {
+      "origin": 1152,
+      "cold_load_and_first_prediction_including_verification_seconds": 0.42707499023526907,
+      "max_abs_difference": 0.04088942246744409,
+      "original_gain_percent": {
+        "MAE": 0.07442231980816505,
+        "RMSE": 0.17076654293392002,
+        "MAPE": 0.8986791533281857,
+        "M3": 0.017790250838511934,
+        "M6": 0.6148077553464582
+      }
+    },
+    {
+      "origin": 1439,
+      "cold_load_and_first_prediction_including_verification_seconds": 0.48022364918142557,
+      "max_abs_difference": 0.03818303131265566,
+      "original_gain_percent": {
+        "MAE": 0.3111199972409495,
+        "RMSE": 0.30251734917945416,
+        "MAPE": 1.1230230839997857,
+        "M3": 0.3484186072468254,
+        "M6": 0.7468930598255152
+      }
+    },
+    {
+      "origin": 1728,
+      "cold_load_and_first_prediction_including_verification_seconds": 0.4500552359968424,
+      "max_abs_difference": 0.03795752988662571
+    }
+  ],
+  "elapsed_seconds": 4.290244581177831,
+  "source_sha256": "8d5b86997391f2ca9e046ef8cce6cc503820893aaa29c3315fc1248cbe527f8e",
+  "frozen_sha256": "08fd2ff068be50c54c4c1853958c0ded37f96c6fb373668df5c6b2c92777699b",
+  "scope": "Per-call past feature construction and complete fusion (two trees, three old pure LSTMs, one cycle LSTM, frozen load gates). Foundation forecasts and their past caches are preloaded; their inference excluded.",
+  "timing": "3 warmups, 20 synchronized repeats per method; single 5090, sequential methods."
+}

@@ -1,0 +1,112 @@
+{
+  "registration": {
+    "reason": "First frozen fusion failed confirmation, mainly MAPE; reuse old predicted-level bounded residual gate.",
+    "status": "Exploratory after original CHECK was viewed; reused historical confirmation is not blind.",
+    "choice_origins": [
+      720,
+      864,
+      1008
+    ],
+    "report_origins": [
+      576,
+      1152,
+      1439
+    ],
+    "thresholds": [
+      300000.0,
+      1000000.0
+    ],
+    "alphas": [
+      0.1,
+      0.25,
+      0.5,
+      0.75
+    ],
+    "source": "1bb45236415bbf214d92fa77a9b2f49f5443a5e879c7f4239848b87aa3687234",
+    "base_frozen": "4e6e9a882ebb74b3da2fcf15f08dd990ef5637b02fa972fd39780c719046df19"
+  },
+  "frozen": {
+    "recipe": {
+      "threshold": 1000000.0,
+      "alpha": 0.5
+    },
+    "gain_percent": 0.7164580726917058,
+    "metric_gains_percent": {
+      "MAE": 0.35743170686936,
+      "RMSE": -0.13449929263751326,
+      "MAPE": 1.1623487669814803,
+      "M3": 1.149510257173525,
+      "M6": 1.0474989250716438
+    },
+    "metric_wins": 4,
+    "fold_wins": 3,
+    "fold_gains_percent": [
+      1.5052590852994152,
+      0.2010105458290612,
+      0.443104586946641
+    ],
+    "worst_metric_regression_percent": 0.5038687620650295
+  },
+  "comparisons": {
+    "development": {
+      "gain_percent": 0.7164580726917058,
+      "metric_gains_percent": {
+        "MAE": 0.35743170686936,
+        "RMSE": -0.13449929263751326,
+        "MAPE": 1.1623487669814803,
+        "M3": 1.149510257173525,
+        "M6": 1.0474989250716438
+      },
+      "metric_wins": 4,
+      "fold_wins": 3,
+      "fold_gains_percent": [
+        1.5052590852994152,
+        0.2010105458290612,
+        0.443104586946641
+      ],
+      "worst_metric_regression_percent": 0.5038687620650295
+    },
+    "reused_confirmation": {
+      "gain_percent": 0.2847908741283378,
+      "metric_gains_percent": {
+        "MAE": 0.12812394262932125,
+        "RMSE": 0.015835954142617847,
+        "MAPE": 0.09028414380205518,
+        "M3": 0.9280220793655758,
+        "M6": 0.2616882507020635
+      },
+      "metric_wins": 5,
+      "fold_wins": 3,
+      "fold_gains_percent": [
+        0.5608075367740328,
+        0.2011807380176478,
+        0.0923843475933217
+      ],
+      "worst_metric_regression_percent": 0.6411569201331568
+    },
+    "all_six": {
+      "gain_percent": 0.5006244734100052,
+      "metric_gains_percent": {
+        "MAE": 0.24277782474934062,
+        "RMSE": -0.059331669247453256,
+        "MAPE": 0.6263164553917733,
+        "M3": 1.038766168269556,
+        "M6": 0.6545935878868647
+      },
+      "metric_wins": 4,
+      "fold_wins": 6,
+      "fold_gains_percent": [
+        0.5608075367740328,
+        1.5052590852994152,
+        0.2010105458290612,
+        0.443104586946641,
+        0.2011807380176478,
+        0.0923843475933217
+      ],
+      "worst_metric_regression_percent": 0.6411569201331568
+    }
+  },
+  "qualifies_historical": true,
+  "confirmation_mean_improves": true,
+  "warning": "Historical exploratory evidence only; first independent holdout failed and was not erased."
+}

@@ -1,0 +1,22 @@
+{
+  "purpose": "Two new contest-history-only controls: closed-form Ridge and nonparametric analog retrieval. Neither is an LSTM upgrade or paper reproduction.",
+  "development_origins": [720,864,1008],
+  "confirmation_origins": [576,1152,1439],
+  "final_origin": 1728,
+  "all_history_exposed": true,
+  "independent_blind_validation": false,
+  "matrix": {"ridge": {"tail": [24,72,288], "alpha": [0.0001,0.001,0.01,0.1]}, "analog": {"context": [48,96], "k": [8,32], "clock_gate_steps": [0,12]}},
+  "max_configurations": 20,
+  "selection": "Reference is best pure LSTM nine-network ensemble. Rank DEV rows by all five mean ratios <1 first; then mean ratio <1 and >=2/3 fold means <1; then mean ratio, worst fold/metric ratio, lexical id. Freeze top two distinct configurations overall. Do not reselect using CONF. Current objective_blend fusion is evaluation-only.",
+  "ridge": "Context288, origin stride6, 24 twelve-point pooled values +6 four-point recent pools +visible normalization mean/logstd +origin clock. Tail mean/std only from query past; std floor0.1 in log1p. Training-feature standardization fitted to prefix. Seasonal-log residual target. Coefficients share across13 linear horizon basis knots. Weighted squared error with equal visible-horizon total weight, exact regularized normal equations. L2 alpha except intercept receives0.01alpha. All partial labels strictly before fold cutoff; unavailable labels never enter arithmetic.",
+  "horizon289": "Safe seasonal baseline uses only same-clock indices strictly before each query origin. Horizon shared coefficients allow last step at cut576 with zero directly observed training labels; no synthetic target is added. Last-horizon training count is reported.",
+  "analog": "No fitted neural embedding. Pool normalized raw historical context to24 values. Full289 successor must end strictly before query origin. Search across217cells, stride6 origins, stable-sort squared distance. Optional circular clock gate+-12steps. Same-cell candidate origins within12steps deduplicated. TopK exponential weights with median-distance temperature. Query normalization is from past context only. No future-value routing. Stored model contains only visible raw prefix and config.",
+  "prediction_bounds": "log prediction clip[0,25] only for numeric stability, then expm1; no per-cell truth-dependent clipping",
+  "randomness": "No RNG, learned kmeans or stochastic optimizer. Three identical seeds would not be independent evidence and are not fabricated; test separate-process fixed-model reconstruction instead.",
+  "correctness": ["prefix mutation invariance", "last horizon same-clock bound", "masked labels only", "normal equation residual", "fixed model NPZ reload", "CSV289x218 finite nonnegative correct columns"],
+  "controls": "All20 configurations retained. Closed-form small synthetic solve verifies identifiability/learning; matched context normalization and ridge penalties are ablations. If later a neural variant is justified, register separate protocol before any additional search.",
+  "resource": "CPU only; GPU use0. Bound20configs*3DEV then2frozen*3CONF+1728.",
+  "sources": ["https://arxiv.org/abs/2606.27282", "https://github.com/SakanaAI/SearchCast", "https://arxiv.org/abs/2610.03491", "https://arxiv.org/abs/2606.17613"],
+  "source_limits": "SearchCast/DuoTS are recent preprints and task transfer unproven. No weights/code/data imported. Traffic RLS paper online future-label updates and weekly lags are not usable here and excluded.",
+  "automatic_submission": false
+}

@@ -1,0 +1,146 @@
+{
+  "role": "independent_overfitting_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "review_finalized": true,
+  "verdict_scope": "两个固定endpoint短桥arm及选择记录符合预声明；有效输出自由度最多1/2，因果head不看当前目标，FIT组合仍使用两旧窗口标签。两arm最低FIT数值0、增量0，正确拒绝并关闭当前recipe，无1439/CSV/官网。",
+  "blockers": [
+    {
+      "scope": "performance_advancement",
+      "issue": "level_only和level_plus_slope的minFIT均约-2.22e-14%，实质为0，低于0.1%；slope增量0pp亦未达+0.01pp。",
+      "required_action": "保持chosen_before1439=null和0晋级，按预案关闭固定endpoint-bridge，不因prefix gap而降门槛或继续扫描衰减/符号/horizon/Cell。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "OF1501",
+      "severity": "low",
+      "kind": "probe_is_hypothesis_not_error_validation",
+      "finding": "预声明中的9.56%/9.76%是last-visible observation与first固定forecast的跨Cell中位绝对gap，使用已知前缀及预测，不包含当前/未来真值。它只能支持提出短桥假设。",
+      "implication": "该gap不等于同时间点的已观测预测误差，也不能证明bug、端点错位或可修复收益。没有把probe计为FIT改善、额外候选或独立验证。",
+      "evidence_limit": "本review不重算该probe百分比，只审查其已声明用途与边界；当前拒绝结论不依赖gap数值。"
+    },
+    {
+      "id": "OF1502",
+      "severity": "low",
+      "kind": "causal_level_and_slope",
+      "finding": "heads只用frame[:o-290]的traffic值，未来仅使用已知timestamp元数据；861/1150最大raw观察为860/1149。实际first forecast均在last observation之后5分钟，时间顺序明确。",
+      "slope_definition": "最近7次过去观测提供6个按真实时间差归一化的斜率，逐Cell取中位数；level与slope都采用预定exp(-elapsed_minutes/60)并逐列clip15%父预测。",
+      "implication": "没有当前窗口残差进入head。60分钟是衰减时间常数，不是事后挑出的评分horizon；FIT仍对整个289行和五风险评价。"
+    },
+    {
+      "id": "OF1503",
+      "severity": "low",
+      "kind": "effective_capacity_and_zero_padding",
+      "finding": "level_only仅column0可能非零，level_plus_slope仅column0/1可能非零；其余列为统一signed5fit接口的零填充，不能增加输出函数自由度。",
+      "capacity_accounting": {
+        "level_only_actual_shared_coefficients_at_most": 1,
+        "level_plus_slope_actual_shared_coefficients_at_most": 2,
+        "interface_coefficients_per_arm": 5,
+        "interface_split_variables_per_arm": 10,
+        "new_neural_or_tree_training_jobs": 0
+      },
+      "physical_bound": "每方向先cap15%，同一box±.5和L1<=1约束保留总delta<=15%父预测；单列level_only因box更有最多7.5%的紧界，增加slope是预声明的额外方向/容量。",
+      "implication": "不能把零列算作五个新风险教师，也不能笼统说完全无容量：实际1/2个系数仍由FIT标签选择。"
+    },
+    {
+      "id": "OF1504",
+      "severity": "medium",
+      "kind": "FIT_roles_and_exposure",
+      "selection_accounting": {
+        "fixed_arms": 2,
+        "FIT_origins": [
+          861,
+          1150
+        ],
+        "signed_solver_runs": 2,
+        "solver_iterations_each": 1,
+        "prefix_slope_observations_per_Cell": 7,
+        "first_difference_slopes_per_Cell": 6,
+        "decay_constants_tried": 1,
+        "new_1439_head_rebuilds": 0,
+        "new_independent_validation_dates": 0,
+        "performance_driven_retries_or_Cell_subset_search_observed": false
+      },
+      "finding": "端点/斜率head由过去观测生成，当前861/1150标签只在后续全风险系数拟合与arm选择使用。两个FIT已反复曝光；7个相邻观测和30Cell都不是额外独立验证日期。",
+      "implication": "因果head与组合FIT成绩应分开报告。固定两arm、不扫参数是协议约束，不会把FIT变成盲测。"
+    },
+    {
+      "id": "OF1505",
+      "severity": "low",
+      "kind": "zero_result_and_gate_integrity",
+      "finding": "两solver success=true、各1迭代、约束误差约2.22e-16；signed与split权重均零。约-2.22e-14%的最弱FIT为浮点数值0，不是实质退步或微收益。slope增量0，chosen=null直接返回。",
+      "implication": "当前没有数值失败需重试，也没有达到0.1%advance。未追改门槛，未构建1439；原三窗0.01%、legacy各窗/pooled非退和官网同文件1%目标不受影响。"
+    },
+    {
+      "id": "OF1506",
+      "severity": "low",
+      "kind": "limited_family_conclusion",
+      "finding": "预声明承认旧prefix/timing/smoothing尝试，本轮仅测试固定60分钟的显式原始端点桥及一次斜率扩展；没有新骨干、隐藏日重建或官方成绩拟合。",
+      "implication": "可留存prefix gap和零组合的失败证据，不能称已证明所有endpoint方法无效。按事前预算关闭这个recipe，并不需要穷尽衰减、sign、horizon或Cell子集。"
+    }
+  ],
+  "next_directions": [
+    {
+      "priority": "must_close_recipe",
+      "action": "保持两arm拒绝、chosen=null及无late/CSV/官网，停止当前短桥的符号限制、60分钟衰减、horizon或Cell扫描。",
+      "rationale": "两个固定候选均为数值零，预声明停止条件已满足。"
+    },
+    {
+      "priority": "must_preserve_probe_and_fit_distinction",
+      "action": "将endpoint gap作为前缀诊断假设而非bug/真实未来误差，将1/2个有效FIT系数与五列接口分开说明。",
+      "rationale": "避免从合法可用输入和接口列数推导不存在的收益或容量。"
+    },
+    {
+      "priority": "must_keep_original_gates",
+      "action": "保留0.1%资格和后续原三窗/legacy/官网要求，不因已观察gap而调整门槛。",
+      "rationale": "当前没有足够证据进入1439。"
+    },
+    {
+      "priority": "research",
+      "action": "仅保存实现与失败结论供不同机制研究；batch12 SCS继续单独待终态，不重审或预判其结果。",
+      "rationale": "本轮已充分完成，无需重复有效边界或训练检查。"
+    }
+  ],
+  "evidence": [
+    {
+      "source": "PREDECLARED.json",
+      "lines": "2-9",
+      "supports": "prefix-only probe的非bug定位、固定两arm/60分钟/1或2列、原资格与失败后关闭。"
+    },
+    {
+      "source": "run.py",
+      "lines": "11-25",
+      "supports": "严格过去traffic、实际timestamp elapsed、7观测6斜率、15%cap及零填充。"
+    },
+    {
+      "source": "run.py",
+      "lines": "31-45",
+      "supports": "既有weekday源身份、两FIT一次/arm、原0.1%和增量资格、无候选即止。"
+    },
+    {
+      "source": "run.py",
+      "lines": "46-57",
+      "supports": "未触发的late构建及原own/legacy门槛，不自动接受/导出官网。"
+    },
+    {
+      "source": "selection.json",
+      "json_pointers": [
+        "/arms",
+        "/slope_increment_pp",
+        "/chosen_before1439",
+        "/selection_frozen",
+        "/causal_heads",
+        "/late1439_built_or_scored",
+        "/accepted_upgrade",
+        "/official_submission"
+      ],
+      "supports": "两组零权重/数值零、增量0、raw边界860/1149与5分钟endpoint间隔、无late/晋级。"
+    },
+    {
+      "source": "batch14 and previously valid signed/weekday-parent boundary evidence",
+      "supports": "直接复用物理risk、signed约束和源/legacy身份，不读取原始标签或重跑。"
+    }
+  ],
+  "review_limits": "仅静态读本轮方案/run/selection和当前metadata，复用batch14有效边界；未读其他审查员、未训练/运行solver/读取Sunday或原始全周CSV、未构建1439/导出CSV/提交官网。仅写本review_overfitting.json；batch12 SCS仍未终态，未重审。"
+}

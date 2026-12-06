@@ -1,0 +1,54 @@
+{
+  "config": {
+    "cells": 273,
+    "name": "anchor_stratified",
+    "lookback": 288,
+    "width": 64,
+    "patch": 12,
+    "transform": "log",
+    "seasonal": "smooth",
+    "quantile": 0.45,
+    "head": "point",
+    "peers": true,
+    "prior": 1.0,
+    "augment": 0.0,
+    "multiscale": true,
+    "short_anchor": 0.0,
+    "metric_weight": 3.0,
+    "lr": 0.0003,
+    "windows": 8,
+    "seed": 42,
+    "dropout": 0.2
+  },
+  "arm": "anchor_stratified",
+  "origin": 720,
+  "seed": 42,
+  "steps": 250,
+  "source": "d396e8e30e5bbaa21a8ebb7ccfd87163a117e37915807097f238788471231f39",
+  "backbone": "6377c5ab86d738cae307c79ee61101c570618454c0fad586dc9b2342a44b4111",
+  "data": {
+    "grid_test.csv": "5b300fbafad85766186f1c006e4dc4d19dc1d45df4d246ea249e8e305737103b",
+    "grid_train.csv": "5be53de5fe390439b540a5285123e817b90163d10c7e9819d5937dbace2ddfff",
+    "grid_cell_membership.csv": "8081c0d4233ffcea78a8d4622e827f6319305daf94319eb333aa01ab7e214412"
+  },
+  "setup_seconds": 0.45510015077888966,
+  "seconds": 3.94049019459635,
+  "reload_exact": true,
+  "history": [
+    {
+      "step": 250,
+      "loss": 0.8218851685523987,
+      "seconds": 3.9401600239798427,
+      "scores": {
+        "MAE": 157681.9148067809,
+        "RMSE": 620682.3254222547,
+        "MAPE": 95.68266909820127,
+        "MAPE_n": 72682,
+        "MAPE_ge_10000": 74.11758437354125,
+        "MAPE_ge_10000_n": 40300,
+        "MAPE_ge_100000": 49.67425519114053,
+        "MAPE_ge_100000_n": 13236
+      }
+    }
+  ]
+}

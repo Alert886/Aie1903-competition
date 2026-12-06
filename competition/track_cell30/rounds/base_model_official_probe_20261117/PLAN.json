@@ -1,0 +1,48 @@
+{
+  "track": "cell30",
+  "origin": 1728,
+  "selection": "Six deployed distribution-layer families; choose highest representation weight within family. Ties use log for T0-beta, raw for T0-gamma/Timestral/TimesFM. No official or validation score used to select representation or quantile.",
+  "point_rule": "Existing native exact q=0.50, no interpolation, clipping, mixture, calibration or scaling; cached multi-seed Chronos is identified explicitly.",
+  "weights_scope": "prepare_causal_dataset.py w_q hybrid arithmetic/geometric distribution pool; these are not end-to-end global final-forecast weights.",
+  "data_boundary": "Read forecast arrays, provenance JSON and prefix header only; no training/test/Sunday labels parsed.",
+  "automatic_submission": false,
+  "new_training": false,
+  "models": [
+    {
+      "id": "CHRONOS2_LOGJOINT_FT_Q50",
+      "family": "Chronos-2",
+      "family_layer_weight": 0.65,
+      "representation_layer_weight": 0.16
+    },
+    {
+      "id": "T0BETA_LOG_Q50",
+      "family": "T0-beta",
+      "family_layer_weight": 0.14,
+      "representation_layer_weight": 0.05
+    },
+    {
+      "id": "T0GAMMA_RAW_Q50",
+      "family": "T0-gamma",
+      "family_layer_weight": 0.08,
+      "representation_layer_weight": 0.04
+    },
+    {
+      "id": "TIMESTRAL_RAW_Q50",
+      "family": "Timestral",
+      "family_layer_weight": 0.06,
+      "representation_layer_weight": 0.03
+    },
+    {
+      "id": "TIMESFM_RAW_Q50",
+      "family": "TimesFM",
+      "family_layer_weight": 0.04,
+      "representation_layer_weight": 0.02
+    },
+    {
+      "id": "TOTO1B_LOGJOINT_Q50",
+      "family": "Toto-1B",
+      "family_layer_weight": 0.03,
+      "representation_layer_weight": 0.03
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "role": "independent_overfitting_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "review_finalized": true,
+  "verdict_scope": "两个固定质量方案按预声明完成，支持值/骨干/teacher混合权重一致，前缀质量估计因果边界有效。native_mass最低FIT0.00316107%、prefix_calibrated0.00124947%均<0.1%，增量为负，正确拒绝且无1439/CSV/官网。",
+  "blockers": [
+    {
+      "scope": "performance_advancement",
+      "issue": "native_mass最弱FIT=0.0031610694769867997%、prefix_calibrated=0.0012494678647279045%，均未达0.1%；校准相对控制增量=-0.0019116016122588952pp，亦未达+0.01pp。",
+      "required_action": "维持chosen_before1439=null和0晋级，关闭当前边际PIT质量recipe，不扫描伪计数、分组、温度或门槛挽救本轮。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "OF1401",
+      "severity": "low",
+      "kind": "matched_support_and_causality",
+      "finding": "两arm使用相同四种冻结native21支持、同一排序、相同等权teacher混合及五物理动作；只有每个teacher的21个质量由固定名义质量改为前缀经验收缩质量。support值、骨干、teacher组合权重均未改。",
+      "prefix_check": "visible_rows继承去重过去目标；每个分箱块检查s+max(rows)<o，861/1150最大标签860/1149。当前forecast支持用于出动作，当前目标真值仅在后续FIT组合拟合中使用，不进入质量估计。",
+      "implication": "新增信息是已观察历史的边际概率质量统计，不是隐藏标签重建或新模型训练；继承旧teacher/parent的Sunday与选择边界不变。"
+    },
+    {
+      "id": "OF1402",
+      "severity": "medium",
+      "kind": "calibration_parameter_count",
+      "parameter_accounting": {
+        "existing_teachers": 4,
+        "probability_bins_per_teacher": 21,
+        "estimated_mass_entries_per_origin": 84,
+        "simplex_coordinates_per_origin": 80,
+        "origin_specific_calibration_histograms": 8,
+        "total_mass_entries_two_FIT_origins": 168,
+        "total_simplex_coordinates_two_FIT_origins": 160,
+        "teacher_mixture_weights": "固定1/4，未拟合",
+        "grouping": "所有Cells与clocks共享，每teacher一组"
+      },
+      "finding": "校准不是无参数：每个origin估计四个21维simplex，后面两个arm还各拟合五个当前FIT共享signed系数。80是概率表示的自由坐标数，不是80个独立试验或精确有效统计自由度。",
+      "implication": "固定先验收缩降低自由估计幅度，但不能消除有限真实历史上的统计容量；没有Cell、clock分组搜索的事实应保留。"
+    },
+    {
+      "id": "OF1403",
+      "severity": "medium",
+      "kind": "real_counts_and_pseudocount_semantics",
+      "recorded_history": [
+        {
+          "origin": 861,
+          "source_forecast_blocks": [
+            336,
+            625
+          ],
+          "real_source_block_count": 2,
+          "unique_target_timestamps": 525,
+          "observed_Cell_time_points_per_teacher": 15750,
+          "pseudo_count_per_teacher": 8670,
+          "prior_mass_fraction": 0.35503685503685506
+        },
+        {
+          "origin": 1150,
+          "source_forecast_blocks": [
+            336,
+            625,
+            861
+          ],
+          "real_source_block_count": 3,
+          "unique_target_timestamps": 814,
+          "observed_Cell_time_points_per_teacher": 24420,
+          "pseudo_count_per_teacher": 8670,
+          "prior_mass_fraction": 0.26201269265639165
+        }
+      ],
+      "finding": "8670=289×30只是固定“一个完整预测包”等量的先验质量，不是额外一天观测、伪造周末或新增独立日期。四teacher对同一批y分别分箱，不能将真实样本量四倍相加。",
+      "implication": "实际新增验证日期为0。source块不是独立日历样本；Cell与相邻时间相关，不能把posterior mass表达式直接解释成已校准置信度或把N+8670当成新增真实标签数。"
+    },
+    {
+      "id": "OF1404",
+      "severity": "low",
+      "kind": "marginal_histogram_scope",
+      "finding": "代码以相邻sorted支持值的中点作Voronoi边界，统计观测所在bin，再用固定名义midpoint质量收缩；各teacher两个origin的count总数匹配真实Cell×time数，mass和在浮点误差内为1。",
+      "interpretation": "在预声明的分段线性分位函数解释下，中点支持边界对应中点level边界；实际方法仍是跨Cell/clock池化的边际bin质量估计，不是每个条件分布的独立概率校准。",
+      "implication": "当前五风险没有合格增量，不能宣称校准成功；反过来也不能据此断言所有概率校准或原生尾部信息无用。"
+    },
+    {
+      "id": "OF1405",
+      "severity": "medium",
+      "kind": "selection_and_FIT_roles",
+      "selection_accounting": {
+        "predeclared_arms": 2,
+        "FIT_origins": [
+          861,
+          1150
+        ],
+        "signed_solver_runs": 2,
+        "actual_signed_coefficients_per_arm": 5,
+        "split_variables_per_arm": 10,
+        "solver_iterations": {
+          "native_mass": 11,
+          "prefix_calibrated": 11
+        },
+        "new_backbone_or_teacher_training_jobs": 0,
+        "mass_strength_or_grouping_variants_searched": 0,
+        "new_1439_calibration_rebuilds": 0,
+        "new_independent_validation_dates": 0
+      },
+      "finding": "质量估计使用过去标签，signed权重和arm选择使用当前两FIT标签；两层角色必须区分。控制/处理分别重拟合权重，但共享同一预定拟合规则，比较的是完整质量生成加组合recipe。",
+      "implication": "没有seed/强度扫参不等于没有参数学习；当前正的微小FIT收益仍是选择成绩，不是前向独立验证。"
+    },
+    {
+      "id": "OF1406",
+      "severity": "low",
+      "kind": "rejection_and_stopping",
+      "finding": "两solver均success=true、约束误差在1e-8内；拒绝来自性能资格，不是数值失败。代码保持0.1%/+0.01pp要求并在chosen=null后返回，未触及1439。原三窗0.01%、legacy各窗/pooled非退及官方1%目标仍在后续阶段。",
+      "retention": "可保留分箱计数、质量与匹配动作实现作为失败研究证据，不能把少数FIT单项收益认定为已接受组件。",
+      "implication": "应关闭当前固定边际质量recipe；不因名义PIT或贝叶斯式伪计数解释而放宽结果标准，也不追加条件分组/收缩强度选择。"
+    }
+  ],
+  "next_directions": [
+    {
+      "priority": "must_close_recipe",
+      "action": "保持两个arm拒绝、chosen=null、无late/CSV/官网，按计划关闭边际PIT质量校准recipe。",
+      "rationale": "两者最弱FIT均远低于0.1%，且校准增量为负。"
+    },
+    {
+      "priority": "must_report_parameter_and_sample_semantics",
+      "action": "记录每origin四个21维质量/80个simplex坐标、过去真实2/3块与固定8670伪计数；四teacher共用标签不计四倍样本，不计新增日期。",
+      "rationale": "概率先验总质量与真实有效独立观测是不同概念。"
+    },
+    {
+      "priority": "must_preserve_roles_and_gates",
+      "action": "区分前缀质量拟合与两FIT组合拟合，保留所有原资格，不以单项或名义校准指标替代五风险结果。",
+      "rationale": "因果输入合法并不自动提供独立性能验证。"
+    },
+    {
+      "priority": "research",
+      "action": "只留存实现/计数和失败证据，不扫描强度、温度、Cell/clock分组或容差；batch12 SCS仍单独pending，不用于本批晋级叙述。",
+      "rationale": "当前固定recipe已给出充分停止证据，无需重复既有边界检查。"
+    }
+  ],
+  "evidence": [
+    {
+      "source": "PREDECLARED.json",
+      "lines": "2-9",
+      "supports": "既有分布、固定8670先验、两个匹配arm、无分组/强度搜索、FIT资格与失败后关闭。"
+    },
+    {
+      "source": "run.py",
+      "lines": "13-34",
+      "supports": "相同排序支持、strict过去分箱、真实count总数、四个归一化质量及伪计数。"
+    },
+    {
+      "source": "run.py",
+      "lines": "42-52,63-74",
+      "supports": "支持固定仅换质量、相同五动作与cap、两次signed拟合、增量选择和未合格即止。"
+    },
+    {
+      "source": "run.py",
+      "lines": "75-85",
+      "supports": "未触发的冻结后1439及原own/legacy门槛，非FIT自动CSV/官网。"
+    },
+    {
+      "source": "selection.json",
+      "json_pointers": [
+        "/arms",
+        "/calibrated_increment_pp",
+        "/chosen_before1439",
+        "/calibration",
+        "/late1439_built_or_scored",
+        "/accepted_upgrade",
+        "/official_submission"
+      ],
+      "supports": "两成功solver但弱FIT、负增量、真实来源/质量/伪计数、无late/晋级。"
+    },
+    {
+      "source": "read-only metadata arithmetic on selection.json",
+      "supports": "四teacher计数各为15750/24420、质量和≈1；prior权重35.5037%/26.2013%，未读原始标签或执行模型。"
+    },
+    {
+      "source": "batch13 and previously reviewed visible/signed/weekday evidence",
+      "supports": "直接复用有效去重边界、物理风险/全局signed约束、源身份及legacy继承，不重复审查。"
+    }
+  ],
+  "review_limits": "只静态读取本轮方案/run/selection并做现有元数据算术，复用batch13有效证据；未读其他审查员、未训练/执行solver/读取Sunday或原始全周CSV、未构建1439/导出CSV/提交官网。只写本review_overfitting.json；batch12 SCS仍pending，未重审。"
+}

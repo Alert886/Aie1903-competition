@@ -1,0 +1,182 @@
+{
+  "role": "independent_development_leakage_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    "PathFM外层signed FIT取全零系数，minFIT约-2.22e-14%（浮点零），未达0.1%；较冻结控制的增量=-0.05135939104737863个百分点，未达0.01个百分点。应保持关闭，不进入1439或提交。"
+  ],
+  "findings": [
+    {
+      "id": "L37-01",
+      "status": "pass",
+      "finding": "公开获取路径只按固定repo/revision下载公开config/权重并核对size/SHA；bootstrap不读取任务packet、真实标签或凭据，也不把任务数组放进URL/body。可见网络代码只有公共资产GET或可选HF资产下载；实际推理从已存在本地weights目录加载，local_files_only/HF offline启用，没有外部预测API。新数据没有发给公开资产服务。"
+    },
+    {
+      "id": "L37-02",
+      "status": "pass",
+      "finding": "11项vendor文件的本地SHA及声明Git blob与pinned官方source记录一致；config也精确匹配公开HF metadata的Git blob。repo revision、公开非gated状态、LFS权重size/SHA与plan/setup/environment一致。加载器在本地build后对safetensors执行strict=True state load，不使用随机API probe参数。API probe没有真实数据/评分，依赖版本差异如实记录；strictload/replay仅为接口/数值证据，不证明预测质量或复现上游benchmark。"
+    },
+    {
+      "id": "L37-03",
+      "status": "pass",
+      "finding": "两个输入packet与已审33前缀文件逐字节相同，模型prepared只取first30目标及两known clock，target原列序保持；217包的其余历史列没有进入模型。prepared为32×571/860，未来前30target行全部NaN，只有cos/sin两行等于已知未来时间戳。无新增Sunday、current forecast标签或future prior流量输入。"
+    },
+    {
+      "id": "L37-04",
+      "status": "pass",
+      "finding": "不仅检查prepared，还核对实际flow.prepare_static输入：context精确等于prepared历史，group_ids全0、单32group；future covariates为32×304，前30值仅0占位且known_mask全0。clock两行只有请求的289步mask=1且值精确一致；末尾15个patch对齐padding步所有mask/value均0，未填入真实未来观测。实际prepare_static仅调用一次/requested_horizon289。"
+    },
+    {
+      "id": "L37-05",
+      "status": "pass",
+      "finding": "固定128 native trajectory、1个distilled Euler step、seed42/按origin stream、FP32 amp=False、token budget32768，与receipt一致。289不超过native480，predict_samples路径直接生成该全horizon；源码在超native时要求显式rollout，当前没有点预测反馈或真实未来teacher forcing。内部path packing/chunking不增加预测日期或训练。参数冻结，无fine-tune或新依赖安装。"
+    },
+    {
+      "id": "L37-06",
+      "status": "pass",
+      "finding": "raw128路径保留负值，形状128×289×30、时间/哈希/负值计数匹配。直接用uniform empirical mass的median/mean/inverse-positive-support medians和声明fallback重构五动作，再固定15%SourceS cap，全部FIT方向逐项相同，未换用21Q质量近似或真实y阈值路由。same-stream replay记录逐位一致且未评分，只是数值复现检查。"
+    },
+    {
+      "id": "L37-07",
+      "status": "inheritance_retained",
+      "finding": "公共PathFM预训练来源及最终SourceS父的旧Sunday/开发选择继承保留；没有将新冻结模型解释为旧父全链净化或纯未知OOF。SourceS仅在解码后作为baseline/cap与外层FIT比较，不进入新模型input。128生成路径描述两个既有预测窗的分布，实际FIT仍为两个暴露开发日期；不同预训练、参数量、依赖及决策测度不构成纯架构归因。"
+    },
+    {
+      "id": "L37-08",
+      "status": "rejected_as_required",
+      "finding": "模型/采样recipe固定后唯一一次外层signed FIT失败绝对及增量门槛。chosen_before1439=null、eligible_before1439=false、selection_frozen=true、late1439_built_or_scored=false、accepted_upgrade=false、official_submission=false。没有1439、CSV或官网提交，冻结控制不作为失败替补，旧LoRA/模型失败未追认。"
+    }
+  ],
+  "next_directions": [
+    "关闭此固定PathFM资产/采样recipe；不按已见FIT更改模型size、样本数、seed、步数、context或变换，不建1439或生成提交。"
+  ],
+  "evidence": {
+    "scope": "仅核37新公开资产获取、vendor/model/input调用链和结果边界；复用33 canonical/公共预处理和旧父/评分证据。未下载、推理、训练、重求解、读取Sunday数值或其他审查员输出；唯一写入本review。",
+    "static_sources": [
+      "bootstrap.py：无真实数据的CPU build/import probe；随后固定公共HF URL GET，仅流式接收权重并核对bytes/SHA，不向公开服务发送任务数据。",
+      "VENDOR_SOURCE.json、model_metadata.json与vendor/loading.py：pinned官方文件身份、公开LFS权重身份、本地路径和strict state loading。",
+      "run_remote.py::infer/main：first30+clock、真实prepare_static context/knownmask截获、固定采样及stream replay、公共参数冻结。",
+      "vendor/pipeline.py::predict_samples/_predict_step：native horizon guard、NaN转zero占位与显式known mask、304步padding、单horizon采样。",
+      "evaluate.py：128均匀经验support专用decoder，固定SourceS cap、原双门槛及关闭规则。"
+    ],
+    "public_asset_checks": {
+      "official_source_commit": "8a3a42c05ce84981bc0fa292d5503b3f2ea22a8b",
+      "vendor_files_SHA_git_blobs_checked": 11,
+      "model_repo": "autogluon/pathfm-300m",
+      "model_revision": "7a365c501033584acae524dc5fb7331306cf7156",
+      "checkpoint_bytes": 1179989948,
+      "checkpoint_sha256": "6d0cef666247b6209ff896a6465559f3997ec898e2e0ef78496b80b613d38855",
+      "advertised_LFS_plan_setup_environment_identity_match": true,
+      "config_exact_advertised_Git_blob": true,
+      "fixed_public_GET_without_task_payload": true,
+      "strict_state_load_source_verified": true,
+      "existing_runtime_unchanged_no_new_packages": true,
+      "worker_environment_hash_matches": true,
+      "four_old_preprocessor_source_hashes_match33": true,
+      "dependency_difference_declared": true,
+      "compatibility_not_upstream_performance_reproduction": true,
+      "weight_file_checksum_evidence": "复用setup下载流与worker加载前checksum receipt；审查没有重复下载或重读1.18GB权重。"
+    },
+    "actual_input_checks": {
+      "861": {
+        "prepared_context_shape": [
+          32,
+          571
+        ],
+        "actual_context_shape": [
+          32,
+          571
+        ],
+        "actual_future_covariates_shape": [
+          32,
+          304
+        ],
+        "raw_shape": [
+          128,
+          289,
+          30
+        ],
+        "raw_negative_values": 7149
+      },
+      "1150": {
+        "prepared_context_shape": [
+          32,
+          860
+        ],
+        "actual_context_shape": [
+          32,
+          860
+        ],
+        "actual_future_covariates_shape": [
+          32,
+          304
+        ],
+        "raw_shape": [
+          128,
+          289,
+          30
+        ],
+        "raw_negative_values": 5604
+      },
+      "input_packets_exact33": true,
+      "first30_values_and_order_exact": true,
+      "actual_context_exact_prepared": true,
+      "clock_order": [
+        "cos_tod",
+        "sin_tod"
+      ],
+      "prepared_future_targets_all_NaN": true,
+      "actual_target_future_values_all_zero": true,
+      "actual_target_future_known_mask_nonzero_count": 0,
+      "clock_known_entries_each_origin": 578,
+      "only_289_clock_steps_known": true,
+      "unknown_padding_steps": 15,
+      "padding_values_and_masks_zero": true,
+      "single_actual_group_counts": [
+        32
+      ],
+      "actual_prepare_static_calls_each_path": 1,
+      "requested_horizon": 289,
+      "sampler": {
+        "paths": 128,
+        "ODE_steps": 1,
+        "model_evaluations_per_path": 1,
+        "seed": 42,
+        "source_sampling": "stratified",
+        "amp": false,
+        "token_budget": 32768
+      },
+      "native_capacity_horizon": 480,
+      "no_point_rollout_or_future_observation_feedback": true,
+      "all_raw_output_hashes_times_counts_finite_match": true,
+      "all_FIT_direction_arrays_exact_empirical_decode": true,
+      "same_stream_replay_receipt": {
+        "bitwise": true,
+        "max_abs_difference": 0.0,
+        "performance_labels_scored": false
+      },
+      "verification_method": "只读取保存prepared/actual model inputs/raw路径并重构NumPy empirical decoder；未运行GPU、sampler或solver。"
+    },
+    "qualification": {
+      "minFIT_pct": -2.220446049250313e-14,
+      "frozen_control_minFIT_pct": 0.05135939104735643,
+      "increment_pp": -0.05135939104737863,
+      "frozen_comparator_exact": true,
+      "chosen_before1439": null,
+      "eligible_before1439": false,
+      "selection_frozen": true,
+      "late1439_built_or_scored": false,
+      "accepted_upgrade": false,
+      "official_submission": false,
+      "numeric1439_artifacts_found": false,
+      "CSV_found": false
+    },
+    "terminal": {
+      "status": "complete",
+      "distinct_FIT_paths": 2,
+      "unscored_same_stream_replays": 1,
+      "new_training": false,
+      "official_submission": false
+    }
+  }
+}

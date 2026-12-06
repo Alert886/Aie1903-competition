@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/root/aie1903_round09/portal_routes_20261031/round09_constrained.py", line 75, in <module>
+    p=argparse.ArgumentParser();p.add_argument('--robust',action='store_true');a=p.parse_args();main(a.robust)
+                                                                                                ^^^^^^^^^^^^^^
+  File "/root/aie1903_round09/portal_routes_20261031/round09_constrained.py", line 64, in main
+    assert np.isfinite(p).all() and (p>=-1e-5).all();p=p.clip(0)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

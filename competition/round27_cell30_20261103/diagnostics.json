@@ -1,0 +1,128 @@
+{
+  "classification": {
+    "soft": {
+      "confusion": [
+        [
+          3916,
+          1027,
+          0
+        ],
+        [
+          927,
+          7027,
+          2374
+        ],
+        [
+          175,
+          2789,
+          16445
+        ]
+      ],
+      "brier_mean": 0.29674514483923087,
+      "middle_recall_percent": 68.03834237025562,
+      "middle_routed_high_percent": 22.986057319907047,
+      "scope": "four later origins, target cells excluded from classifier training; overlapping prediction events"
+    },
+    "cdf": {
+      "confusion": [
+        [
+          3824,
+          1119,
+          0
+        ],
+        [
+          855,
+          6690,
+          2783
+        ],
+        [
+          167,
+          2403,
+          16839
+        ]
+      ],
+      "brier_mean": 0.2910410892862559,
+      "middle_recall_percent": 64.77536793183579,
+      "middle_routed_high_percent": 26.946165762974438,
+      "scope": "four later origins, target cells excluded from classifier training; overlapping prediction events"
+    },
+    "classifier": {
+      "confusion": [
+        [
+          2755,
+          2181,
+          7
+        ],
+        [
+          379,
+          4593,
+          5356
+        ],
+        [
+          102,
+          849,
+          18458
+        ]
+      ],
+      "brier_mean": 0.34587126319950406,
+      "middle_recall_percent": 44.4713400464756,
+      "middle_routed_high_percent": 51.85902401239349,
+      "scope": "four later origins, target cells excluded from classifier training; overlapping prediction events"
+    },
+    "anchored": {
+      "confusion": [
+        [
+          3687,
+          1256,
+          0
+        ],
+        [
+          767,
+          7029,
+          2532
+        ],
+        [
+          157,
+          2637,
+          16615
+        ]
+      ],
+      "brier_mean": 0.29732844076490295,
+      "middle_recall_percent": 68.05770720371805,
+      "middle_routed_high_percent": 24.515879163439195,
+      "scope": "four later origins, target cells excluded from classifier training; overlapping prediction events"
+    }
+  },
+  "specialist_source_counts": {
+    "mae": {
+      "lstm600": 2,
+      "early_rebuilt": 4
+    },
+    "rmse": {
+      "lstm600": 2,
+      "timesfm_raw": 4
+    },
+    "mape": {
+      "lstm600": 2,
+      "early_rebuilt": 1,
+      "round11": 2,
+      "lstm300": 1
+    },
+    "masked300k": {
+      "lstm600": 2,
+      "early_rebuilt": 4
+    },
+    "masked1m": {
+      "lstm600": 2,
+      "empirical36": 3,
+      "lstm300": 1
+    }
+  },
+  "early_csv_replay": {
+    "close": false,
+    "max_absolute": 9563.215768793598,
+    "mean_relative": 0.0014574943695323975,
+    "max_relative": 0.00575594207670881
+  },
+  "caveat": "Original early weights were lost; same-seed legacy reruns differ. Never assign old official scores to early_rebuilt."
+}

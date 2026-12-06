@@ -1,0 +1,92 @@
+{
+  "role": "independent_development_leakage_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    {
+      "id": "MARGINAL_CALIBRATION_FIT_GATE_FAILED",
+      "blocks": "1439_recalibration_or_scoring_and_promotion",
+      "detail": "native_mass最低FIT改善0.0031610694769867997%，prefix_calibrated为0.0012494678647279045%，均低于0.1%；校准增量-0.0019116016122588952pp也未达+0.01pp。chosen_before1439=null，保持拒绝。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "PAST_VISIBLE_CALIBRATION_ONLY",
+      "status": "pass",
+      "detail": "mass(o)仅用batch07已验证visible_rows的去重历史行，逐块断言s+max(rows)<o，再选择旧预测支持和对应weekday真值。861使用336/625共525个目标时刻、最大860；1150使用336/625/861共814个、最大1149。当前origin只提供冻结支持和parent，不提供当前目标真值。"
+    },
+    {
+      "id": "CURRENT_FUTURE_ISOLATION",
+      "status": "pass",
+      "detail": "直方图bins、四教师counts、posterior masses和动作仅依赖已选过去标签。AST提取新函数并以合成数据/stub冻结支持检查：任意改动当前及未来行后，两个origin全部校准元数据和native/calibrated heads逐点不变。既有truth helper可能先物化完整weekday片段再切rows，本结论为未见标签不进入校准统计，并非声称整个文件后续行从未入内存。"
+    },
+    {
+      "id": "FIXED_PRIOR_AND_IDENTICAL_SUPPORTS",
+      "status": "pass",
+      "detail": "两臂在同一已排序四教师native21支持上取动作，仅把nominal masses改为过去histogram posterior；没有移动支持值、替换骨干、选择Cell或用官方成绩校准。保存的每教师counts总数均等于可见时刻×30，masses为4×21，非负且和为1，精确符合(counts+8670*native_mass)/(visible_points+8670)。固定伪计数没有按结果调整。"
+    },
+    {
+      "id": "WEEKDAY_LABELS_AND_FROZEN_INHERITANCE",
+      "status": "pass_with_limits",
+      "detail": "新观测只来自有固定SHA和非周末检查的weekday_train.csv；没有原全周/Sunday CSV或隐藏目标入口。四教师quantiles与Substantial parent仍是此前审查过的旧冻结预测，可继承Sunday和历史选择；新概率质量校准不撤销该继承，也不是新骨干或整链Sunday-free重建。"
+    },
+    {
+      "id": "FIT_LATE_SEPARATION",
+      "status": "pass",
+      "detail": "heads构建后，两个固定候选各调用一次原signed FIT，当前861/1150真值只作为已登记混合拟合/选择标签。原0.1%及校准+0.01pp门槛均保留。selection先保存；chosen=None于line74返回，1439校准/评分在其后。本批仅四个FIT头数组，无1439、晚期results/predictions或CSV，未提交。"
+    },
+    {
+      "id": "DEVELOPMENT_AND_RECIPE_STOP",
+      "status": "limitation",
+      "detail": "仅边际质量在两个重复使用的旧FIT窗拟合，不能据此称新盲测、独立校准证明或实际泛化改善。两个候选失败后应按登记关闭这一固定marginal PIT mass recipe，不追加条件分组、温度、收缩强度或容差扫描来追求通过。"
+    }
+  ],
+  "next_directions": [
+    "保留native/control和calibrated的失败结果，不在本试验构建/评分1439或导出/提交CSV。",
+    "关闭本固定边际质量校准recipe；未来若有不同机制，另行登记，继续只用origin前已观测去重标签。",
+    "报告区分过去标签的质量校准与当前FIT的混合拟合，并保留旧父模型继承及开发数据重复暴露限制。"
+  ],
+  "evidence": {
+    "review_method": "只审新PREDECLARED、run.py、selection与必要FIT产物；复用已有效公共代码和父来源证据。新mass/heads的隔离检验只用seed1903合成weekday数值及stub冻结支持，不运行真实校准/训练或FIT优化，不读Sunday/他人意见，只写本文件。",
+    "key_locations": [
+      "PREDECLARED.json:4-9",
+      "run.py:13-34,36-53,59-75",
+      "selection.json:calibration,arms,calibrated_increment_pp,chosen_before1439"
+    ],
+    "calibration_prefix": {
+      "861": {"actual_origins":[336,625],"unique_timestamps":525,"max_training_label":860,"points_per_teacher":15750},
+      "1150": {"actual_origins":[336,625,861],"unique_timestamps":814,"max_training_label":1149,"points_per_teacher":24420},
+      "both_mass_metadata_invariant_after_current_future_changes": true,
+      "both_head_arms_invariant_after_current_future_changes": true,
+      "posterior_pseudo_count": 8670,
+      "all_saved_count_totals_correct": true,
+      "all_saved_mass_shapes": [4,21],
+      "all_saved_posterior_formulas_exact": true,
+      "all_saved_masses_nonnegative_sum_one": true
+    },
+    "artifact_checks": {
+      "fit_head_arrays": 4,
+      "keys_exactly_two_origins_times_native_calibrated": true,
+      "all_head_shapes": [289,30,5],
+      "all_heads_finite": true,
+      "1439_named_artifacts": 0,
+      "late_results_json_exists": false,
+      "late_predictions_npz_exists": false,
+      "csv_files": 0
+    },
+    "qualification": {
+      "native_solver_success": true,
+      "calibrated_solver_success": true,
+      "native_min_fit_gain_pct": 0.0031610694769867997,
+      "calibrated_min_fit_gain_pct": 0.0012494678647279045,
+      "required_min_fit_gain_pct": 0.1,
+      "calibrated_increment_pp": -0.0019116016122588952,
+      "required_increment_pp": 0.01,
+      "chosen_before1439": null,
+      "selection_frozen": true,
+      "late1439_built_or_scored": false,
+      "accepted_upgrade": false,
+      "official_submission": false
+    }
+  }
+}

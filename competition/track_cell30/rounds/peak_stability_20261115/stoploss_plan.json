@@ -1,0 +1,10 @@
+{
+  "closest_old": "F24 and previous round hurdle: classify actual>=3m then regress conditional tail magnitude; residual_hurdle and frozen calibration this round failed RMSE.",
+  "difference": "Use the exact identity Y=min(Y,T)+(Y-T)+ to learn unconditional excess directly on ALL resolved points, including non-events. Avoid multiplying two separately estimated probability/magnitude models. T remains3m, not selected from outer outcomes.",
+  "arms": ["stoploss_l2_excess", "stoploss_tweedie_excess", "stoploss_tweedie_both"],
+  "models": "Excess: raw L2 versus log-link Tweedie(power1.5 default) with same60round depth2 capacity; capped component: normalized residual of native capped mean with squared-scale weights. No parameter sweep.",
+  "action": "middle+.25*existing_low_flow_gate*clip(new_mean-native_mean, +/- .2parent), same formal rule. Native capped mean retained except both arm.",
+  "evidence": "Tail conditional mean changes alone lost RMSE; excess learning couples event frequency and magnitude in a single proper-mean target, addressing rare large errors differently from binary event calibration.",
+  "stop": "Evaluate exactly three arms; no outer-selected Cell/hour rules or weight sweeps. Preserve failed variants.",
+  "documentation": "https://lightgbm.readthedocs.io/en/stable/Parameters.html#tweedie_variance_power"
+}

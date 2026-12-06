@@ -1,0 +1,16 @@
+{
+  "date": "2026-10-12",
+  "authorization": "User requested Chronos-2 LoRA on the original server and five-metric balanced verification.",
+  "server": "USER@YOUR_SERVER:YOUR_PORT",
+  "remote_root": "/root/aie1903_chronos_lora_20261012",
+  "base_python": "/root/aie1903_lstm_20261012/.venv/bin/python",
+  "base_model": "/root/aie1903_lstm_20261012/models/chronos-2",
+  "chronos_revision": "29ec3766d36d6f73f0696f85560a422f50e8498c",
+  "extra_dependency": "peft==0.21.2, isolated vendor directory, no dependency upgrades",
+  "hyperparameters": "Unchanged from plan.json lora section",
+  "selection": "Single fixed candidate. Tune 576, confirm 864 if tune passes, audit 1152 only if confirm passes. No retuning after seeing scores.",
+  "timing": "Wait for existing GPU jobs to finish. Record each full 100-step fit and process peak memory.",
+  "training_limit_seconds_per_fold": 300,
+  "submission": "No leaderboard submission or incumbent replacement.",
+  "history_is_exposed": true
+}

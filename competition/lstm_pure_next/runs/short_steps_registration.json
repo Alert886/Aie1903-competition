@@ -1,0 +1,89 @@
+{
+  "reason": "All original checkpoints start at300; later steps consistently worse. A bounded earlier-step check before any confirmation score is read.",
+  "selection": "Top4 distinct original configurations by registered DEV rank; 75/150/225 steps only.",
+  "selected": [
+    {
+      "config": {
+        "name": "direct_log_short_fine_early",
+        "lookback": 144,
+        "width": 128,
+        "layers": 1,
+        "patch": 6,
+        "transform": "log",
+        "seasonal": "none",
+        "quantile": 0.4,
+        "metric_weight": 1.0,
+        "lr": 0.0003,
+        "windows": 4,
+        "seed": 42,
+        "dropout": 0.1
+      },
+      "config_index": 10,
+      "chosen_from_development": "direct_log_short_fine@600"
+    },
+    {
+      "config": {
+        "name": "direct_asinh_early",
+        "lookback": 288,
+        "width": 128,
+        "layers": 1,
+        "patch": 12,
+        "transform": "asinh",
+        "seasonal": "none",
+        "quantile": 0.4,
+        "metric_weight": 1.0,
+        "lr": 0.0003,
+        "windows": 4,
+        "seed": 42,
+        "dropout": 0.1
+      },
+      "config_index": 7,
+      "chosen_from_development": "direct_asinh@300"
+    },
+    {
+      "config": {
+        "name": "direct_log_early",
+        "lookback": 288,
+        "width": 128,
+        "layers": 1,
+        "patch": 12,
+        "transform": "log",
+        "seasonal": "none",
+        "quantile": 0.4,
+        "metric_weight": 1.0,
+        "lr": 0.0003,
+        "windows": 4,
+        "seed": 42,
+        "dropout": 0.1
+      },
+      "config_index": 0,
+      "chosen_from_development": "direct_log@300"
+    },
+    {
+      "config": {
+        "name": "direct_log_metric4_early",
+        "lookback": 288,
+        "width": 128,
+        "layers": 1,
+        "patch": 12,
+        "transform": "log",
+        "seasonal": "none",
+        "quantile": 0.4,
+        "metric_weight": 4,
+        "lr": 0.0003,
+        "windows": 4,
+        "seed": 42,
+        "dropout": 0.1
+      },
+      "config_index": 2,
+      "chosen_from_development": "direct_log_metric4@300"
+    }
+  ],
+  "created_epoch": 1791870823.8971283,
+  "development_origins": [
+    720,
+    864,
+    1008
+  ],
+  "confirmation_not_read": true
+}

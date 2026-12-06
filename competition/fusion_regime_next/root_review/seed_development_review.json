@@ -1,0 +1,137 @@
+{
+  "source_sha256": {
+    "core.py": "0cdb4b502a3bc26d1f7a1aa2f6ad6640f3c85203c88e4b21c5dd1861d727c340",
+    "seed_run.py": "9a42654e980f238ebe28bbdf1eb9958e4add2f0f14978b4816aff1609e129cb5",
+    "joint.py": "4037080d55980f17e96b10bdcc486265543f73587f18de529fd449f25627c1f8",
+    "verify.py": "284a071377151ca642d5409e5ef1d0dd46a965b34c3c760a83609b04964ff005"
+  },
+  "reference": "accuracy_shape_next/runs/joint_final/all_g5_weakest",
+  "arbitrary_fold_gradients": [
+    {
+      "folds": 1,
+      "canonical_max_error": 2.220446049250313e-16,
+      "gradient_max_error": 2.2754242934297508e-11
+    },
+    {
+      "folds": 2,
+      "canonical_max_error": 2.220446049250313e-16,
+      "gradient_max_error": 3.296549491715872e-11
+    },
+    {
+      "folds": 3,
+      "canonical_max_error": 4.440892098500626e-16,
+      "gradient_max_error": 3.467862021849788e-11
+    },
+    {
+      "folds": 12,
+      "canonical_max_error": 4.440892098500626e-16,
+      "gradient_max_error": 2.953076672085331e-11
+    }
+  ],
+  "scenario_constraints_jacobian": [
+    {
+      "column": 0,
+      "constraint_max_abs": 6.776675882376546e-07,
+      "objective_abs": 1.3025879000102582e-13
+    },
+    {
+      "column": 5,
+      "constraint_max_abs": 2.524068141163127e-07,
+      "objective_abs": 1.3025879000102582e-13
+    },
+    {
+      "column": 9,
+      "constraint_max_abs": 5.26355847796367e-10,
+      "objective_abs": 1.5987211554602254e-13
+    }
+  ],
+  "baseline_dev_identity": true,
+  "CONF_arrays_or_scores_read": false,
+  "fold_bagged": [
+    {
+      "name": "seed_only_g1_mean_fold_bagged",
+      "subfits_feasible": true,
+      "final_weakest_mean_gain_percent": -0.03978026049595851,
+      "final_worst_single_deterioration_percent": 0.12350613051939074,
+      "final_original_constraints_met": false,
+      "final_retention_guard_met": true
+    },
+    {
+      "name": "seed_only_g1_weakest_fold_bagged",
+      "subfits_feasible": true,
+      "final_weakest_mean_gain_percent": -0.01204141500770195,
+      "final_worst_single_deterioration_percent": 0.059935400228017244,
+      "final_original_constraints_met": false,
+      "final_retention_guard_met": true
+    },
+    {
+      "name": "seed_only_g5_mean_fold_bagged",
+      "subfits_feasible": true,
+      "final_weakest_mean_gain_percent": -0.03346099554395465,
+      "final_worst_single_deterioration_percent": 0.15432140090065882,
+      "final_original_constraints_met": false,
+      "final_retention_guard_met": true
+    },
+    {
+      "name": "seed_only_g5_weakest_fold_bagged",
+      "subfits_feasible": true,
+      "final_weakest_mean_gain_percent": 0.011174881211706289,
+      "final_worst_single_deterioration_percent": 0.06106120568198925,
+      "final_original_constraints_met": true,
+      "final_retention_guard_met": true
+    },
+    {
+      "name": "diverse_g1_mean_fold_bagged",
+      "subfits_feasible": true,
+      "final_weakest_mean_gain_percent": -0.04863762361171364,
+      "final_worst_single_deterioration_percent": 0.11093261699597345,
+      "final_original_constraints_met": false,
+      "final_retention_guard_met": true
+    },
+    {
+      "name": "diverse_g1_weakest_fold_bagged",
+      "subfits_feasible": true,
+      "final_weakest_mean_gain_percent": -0.016182690712818193,
+      "final_worst_single_deterioration_percent": 0.05026721279273172,
+      "final_original_constraints_met": false,
+      "final_retention_guard_met": true
+    },
+    {
+      "name": "diverse_g5_mean_fold_bagged",
+      "subfits_feasible": true,
+      "final_weakest_mean_gain_percent": -0.07397913877718043,
+      "final_worst_single_deterioration_percent": 0.1617545002464471,
+      "final_original_constraints_met": false,
+      "final_retention_guard_met": true
+    },
+    {
+      "name": "diverse_g5_weakest_fold_bagged",
+      "subfits_feasible": true,
+      "final_weakest_mean_gain_percent": 0.009939993695962102,
+      "final_worst_single_deterioration_percent": 0.06488482791175976,
+      "final_original_constraints_met": true,
+      "final_retention_guard_met": true
+    },
+    {
+      "name": "control_g1_mean_fold_bagged",
+      "subfits_feasible": true,
+      "final_weakest_mean_gain_percent": 0.001509972990687558,
+      "final_worst_single_deterioration_percent": 0.0020352548063096165,
+      "final_original_constraints_met": false,
+      "final_retention_guard_met": true
+    },
+    {
+      "name": "control_g1_weakest_fold_bagged",
+      "subfits_feasible": true,
+      "final_weakest_mean_gain_percent": 0.008073364958127716,
+      "final_worst_single_deterioration_percent": 0.010080371001808253,
+      "final_original_constraints_met": true,
+      "final_retention_guard_met": true
+    }
+  ],
+  "notes": [
+    "Averaged coefficients satisfy convex coefficient bounds, but disjoint pair constraints do not guarantee identical full-DEV loss constraints.",
+    "core.current uses prior audit packet path; current DEV mapping is verified here, but runtime guard only hashes the fixed BASE files, not that packet mapping.",
+    "joint.search should also validate joint_binding.protocol_sha256; current member-file hashes and upstream frozen hashes are checked separately."
+  ]
+}

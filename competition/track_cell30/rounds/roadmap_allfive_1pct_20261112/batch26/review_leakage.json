@@ -1,0 +1,196 @@
+{
+  "role": "independent_development_leakage_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    "joint与role的signed FIT均取全零系数，最差增益约-2.22e-14%（浮点零），未达预登记0.1%门槛。role相对joint增量0个百分点，亦未达0.01个百分点。不得构建1439或晋级。"
+  ],
+  "findings": [
+    {
+      "id": "L26-01",
+      "status": "pass",
+      "finding": "输入217纯前缀、6944例latent缓存、native control及trace均与已审batch24来源文件实际哈希相同，只有861/1150。准备阶段仅复制封存包，不新增raw CSV/Sunday读取。frozen_core/source_reference及checkpoint/七项运行时源码身份延续原冻结实现；新worker、计划和输出实际哈希匹配记录。"
+    },
+    {
+      "id": "L26-02",
+      "status": "pass",
+      "finding": "原32cut及960目标+5984辅助例的cell/cut完全保留。full289训练target只填入t<n-128的已知标签；逐项核对保存的label、target、weight与217前缀及真实时间重复次数，均一致。未知位置全部target=0、weight=0、label=-1；没有先读取未来标签再mask。有效horizon为128到289，非所有训练例均有289真值。"
+    },
+    {
+      "id": "L26-03",
+      "status": "pass",
+      "finding": "最大训练原行仍为732/1021；目标30验证128点分别为733–860、1022–1149，严格早于当前origin并与任何实体训练标签隔离。辅助同时间验证标签没有进入训练。保存refs由训练标签及其有效权重计算，独立NumPy重算25项训练参考矩阵与记录一致；将未知位置换成合成正标签（跨阈值）不改变加权风险结果。"
+    },
+    {
+      "id": "L26-04",
+      "status": "pass",
+      "finding": "query仅由冻结native动作/quantiles、历史sigma、已知clock及lead产生。correction scale逐项等于max(native action,历史sigma)，不依赖target或真实未来。全部289步的动作/sigma字段一致，首128步全部query、native动作和scale与冻结缓存重新构造完全相同。H归一化仅用既有训练H的目标/辅助各50%统计，四个保存head均通过独立重算。"
+    },
+    {
+      "id": "L26-05",
+      "status": "pass",
+      "finding": "native训练续推仅把原生raw mean追加到history[:cut]，不追加真实未来或learned correction。固定100步训练完成后，才在目标30最后128已观测标签上计算五个匹配风险serve flag；这些标签不参与训练、refs或H统计，也没有refit/最佳epoch选择。保存四组serve flag与独立重算一致。当前预测只调用固定native轨迹上的小head，无learned autoregressive feedback。"
+    },
+    {
+      "id": "L26-06",
+      "status": "pass",
+      "finding": "5925参数、同seed1903、相同100步/采样器的两loss arm构成4个小NN fit，不是独立随机重复。用保存权重作NumPy纯前向重算，验证风险和当前输出均在浮点容差内匹配；关闭flag的输出逐位等于native对照。两个arm的实际FIT输入均逐项等于gated action减native后再作固定source15%裁剪，没有引入另一组native-source候选或39方向重拟合。"
+    },
+    {
+      "id": "L26-07",
+      "status": "inheritance_retained",
+      "finding": "增加实体、重叠目标和两个loss arm不增加独立日期；861/1150是已暴露开发窗。封存217映射/来源选择、公共预训练Cisco及旧Substantial/native21父预测的历史训练、调参和Sunday继承继续保留，本批无全链净化或新盲测声明。原23/24/25失败不追认。"
+    },
+    {
+      "id": "L26-08",
+      "status": "rejected_as_required",
+      "finding": "两arm都执行预声明的一次signed FIT并返回零系数，未达0.1%；role相对joint增量也为0。chosen_before1439=null、eligible_before1439=false、selection_frozen=true、late1439_built_or_scored=false、accepted_upgrade=false、official_submission=false。未发现1439数值产物或CSV，实际关门符合原规则。"
+    }
+  ],
+  "next_directions": [
+    "按PREDECLARED stop关闭此固定recipe；不按FIT结果追加loss、seed、步数、cap或其他候选扫描，不建1439/CSV或官网提交。"
+  ],
+  "evidence": {
+    "scope": "仅核batch26相对24的新full289 mask、native续推、训练refs/scale、验证serve及实际拒绝。复用既有纯前缀/父来源/decoder边界，未训练、求解、运行原raw reader、读取Sunday或其他审查员输出；唯一写入本review。",
+    "static_sources": [
+      "PREDECLARED.json：固定两loss arm、train t<n-128、未知target0/weight0、128目标验证、无learned feedback及停止条件。",
+      "prepare.py：只复制24两个217包、latent cache、native raw/trace与冻结core/source_reference。",
+      "run_remote.py::build_training：history[:cut]+native mean续推；仅在有效length内取y与时间重复权重，未知位置保持零。",
+      "run_remote.py::queries/risks/population_weights/train：query和scale无y；refs与loss乘有效权重；训练H统计、固定两种loss、训练结束后独立serving判断。",
+      "run_remote.py::run：当前query和H来自冻结native输出/trace，当前预测没有真实标签或learned续推。",
+      "evaluate.py：只有861/1150 raw paired residual进入固定signed FIT，双arm阈值与选择/关闭状态。"
+    ],
+    "identity_checks": {
+      "all_four_source_files_each_origin_exact24": true,
+      "core_and_source_reference_exact24": true,
+      "checkpoint_and_seven_runtime_sources_exact24": true,
+      "worker_sha256": "e4374fb914b39dae744057a9d2d57742dcb7a7f0608593ae67435fcdc8147dec",
+      "plan_sha256": "d4f43f37c32cca895320b6da1f1a48f48e564b830b34fe55bfe93c99a9e418af",
+      "core_sha256": "ef3ab4e241f1ee066629af0d50abdada636a7c8ca5fdac3ae39b266e3b323e48",
+      "checkpoint_sha256": "7c10af07f9ee49c9afb22a22967300c82697c5390342e9ec88faf6c396583734",
+      "input_output_worker_hashes_match": true
+    },
+    "mask_and_reference_checks": {
+      "861": {
+        "training_max_original": 732,
+        "validation_first_original": 733,
+        "validation_last_original": 860,
+        "horizon_min": 128,
+        "horizon_max": 289,
+        "partial_cases": 5859,
+        "unknown_slots": 483910,
+        "valid_zero_targets": 0,
+        "reference_max_relative_error": 9.779747839369476e-08,
+        "H_mean_max_abs_error": 3.0749988777500903e-07,
+        "H_std_max_abs_error": 4.441669898547218e-08
+      },
+      "1150": {
+        "training_max_original": 1021,
+        "validation_first_original": 1022,
+        "validation_last_original": 1149,
+        "horizon_min": 128,
+        "horizon_max": 289,
+        "partial_cases": 2387,
+        "unknown_slots": 201159,
+        "valid_zero_targets": 0,
+        "reference_max_relative_error": 1.201948718700928e-07,
+        "H_mean_max_abs_error": 2.040172493167347e-07,
+        "H_std_max_abs_error": 1.0303487751883722e-07
+      },
+      "all_target_cells_cuts_labels_values_weights_exact_prefix": true,
+      "unknown_y0_w0_label_minus1": true,
+      "all_training_labels_before_validation": true,
+      "finite_unknown_label_perturbation_risk_error": 0.0,
+      "synthetic_probe": "每origin选头尾共24个case，将未知位置改为合成1e4至8e6标签以跨越全部风险mask阈值，不读取真实未知数据。",
+      "scale_exact_native_actions_and_prefix_sigma": true,
+      "first128_native_queries_exact": true,
+      "all289_action_sigma_fields_exact": true,
+      "normalization_tolerance": {
+        "absolute": 2e-05,
+        "relative": 1e-05
+      },
+      "training_reference_relative_tolerance": 2e-06,
+      "remote_saved_gradient_preflight": {
+        "risk_matrix_numpy_max_error": 1.3322676295501878e-15,
+        "autograd_finite_difference_max_error": 2.942093016372003e-14,
+        "zero_weight_unknown_horizon_gradient_zero": true
+      },
+      "review_verification_method": "本地未安装torch；独立执行NumPy风险、有限合成未知标签扰动及保存参数纯前向重算，并静态核对mask/autograd调用。未重跑训练或远程preflight。"
+    },
+    "serving_and_forward_checks": {
+      "861": {
+        "joint_flags": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "role_flags": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "joint_current_max_abs_error": 0.125,
+        "role_current_max_abs_error": 0.15625
+      },
+      "1150": {
+        "joint_flags": [
+          true,
+          false,
+          true,
+          true,
+          false
+        ],
+        "role_flags": [
+          true,
+          false,
+          false,
+          true,
+          false
+        ],
+        "joint_current_max_abs_error": 0.125,
+        "role_current_max_abs_error": 0.09375
+      },
+      "validation_before_max_abs_error": 1.1102230246251565e-16,
+      "validation_after_max_abs_error": 3.261229619688777e-09,
+      "current_numpy_float32_forward_tolerance": {
+        "absolute": 2.0,
+        "relative": 2e-06
+      },
+      "failed_serve_heads_exact_native": true,
+      "native_current_actions_exact": true,
+      "actual_paired_FIT_banks_exact": true,
+      "new_small_head_fits": 4,
+      "parameters_per_head": 5925,
+      "updates_per_head": 100,
+      "seed": 1903,
+      "backbone_updated": false
+    },
+    "qualification": {
+      "joint_minFIT_pct": -2.220446049250313e-14,
+      "role_minFIT_pct": -2.220446049250313e-14,
+      "both_signed_coefficients_all_zero": true,
+      "role_increment_pp": 0.0,
+      "chosen_before1439": null,
+      "eligible_before1439": false,
+      "late1439_built_or_scored": false,
+      "accepted_upgrade": false,
+      "official_submission": false,
+      "numeric1439_artifacts_found": false,
+      "CSV_found": false
+    },
+    "terminal": {
+      "status": "complete",
+      "origins": [
+        861,
+        1150
+      ],
+      "new_backbone_training": false,
+      "new_small_head_training": true,
+      "official_submission": false
+    }
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "role": "data_integrity",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    {
+      "id": "Q01",
+      "scope": "fit_performance",
+      "detail": "两arm保存权重均为0，实际五风险收益为0；报告最小-2.22e-14%属于舍入，未达0.1%。slope增量为0，也未达+0.01pp。"
+    },
+    {
+      "id": "Q02",
+      "scope": "late_and_official_target",
+      "detail": "chosen_before1439=null，无1439重建/评分、CSV或官网提交，不能证明同一CSV官网五项各降1%。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "D01",
+      "severity": "verified",
+      "detail": "两个origin的原索引减290映射正确。861最后观测/首预测为12-03 23:30/23:35，1150为12-04 23:35/23:40；elapsed以真实最后观测为起点，289个预测位置从5到1445分钟且严格递增。最近7观测产生6个dt，全部为5分钟，没有把纳秒/秒或5分钟步数误当分钟。",
+      "sources": [
+        "run.py:heads",
+        "selection.json:causal_heads",
+        "weekday_train.csv index"
+      ]
+    },
+    {
+      "id": "D02",
+      "severity": "verified",
+      "detail": "level符号为last_visible-first_forecast，再乘exp(-elapsed/60)；slope为最近6个物理first-difference/dt的中位数，单位流量/分钟，乘elapsed_minutes和同一60分钟衰减后恢复流量delta。独立以纳秒时间差除60e9重算两方向，与保存列最大差0。初始5分钟衰减是计划的一部分，不是强行把首预测等同上一个观测。",
+      "sources": [
+        "PREDECLARED.json:recipes",
+        "run.py:heads",
+        "fit_heads.npz"
+      ]
+    },
+    {
+      "id": "D03",
+      "severity": "verified",
+      "detail": "两arm level列逐位相同；level_only只有column0，其他四列全0；level_plus_slope增加column1，其他三列全0。这是1/2个确定性物理方向接入旧5列契约，不是五个新训练教师；零列没有增加输出自由度。每方向逐点cap为15%当前parent，结合原signed总L1<=1保持物理预算。",
+      "sources": [
+        "PREDECLARED.json:capacity",
+        "run.py:heads",
+        "fit_heads.npz",
+        "../batch06/signed_teacher.py:fit"
+      ]
+    },
+    {
+      "id": "D04",
+      "severity": "verified",
+      "detail": "head只读取history[:o-290]的raw值，未来部分仅使用时间戳和冻结forecast。两个origin将当前及以后raw值全部置NaN后，两arm head逐位不变；metadata最大可见标签860/1149及prefix长度571/860一致。未使用当前真值决定gap、斜率或方向。",
+      "sources": [
+        "run.py:heads",
+        "selection.json:causal_heads",
+        "fit_heads.npz"
+      ]
+    },
+    {
+      "id": "D05",
+      "severity": "verified_with_limits",
+      "detail": "两次固定signed FIT都返回全零系数，独立乘回保存head后预测逐位等于parent；报告最大约3.33e-14个百分点的正负五风险值是浮点噪声。SLSQP成功/1次迭代不等于达到性能门槛，也不是全局不存在任何改进方向的数学证明。两arm最小收益与0增量均不合格，拒绝正确。",
+      "sources": [
+        "selection.json:arms/slope_increment_pp/chosen_before1439",
+        "run.py:main",
+        "fit_heads.npz"
+      ]
+    },
+    {
+      "id": "D06",
+      "severity": "verified_with_limits",
+      "detail": "计划明确endpoint gap仅是已观测值与首预测之间的差，不是对齐bug或可修复误差的证明。无选择时early return，当前只有FIT四个head键，没有late results.json、predictions.npz或正式CSV/官网；未把这种短桥方向叫作实际已完成的端点修复。旧窗与legacy父模型边界保持。",
+      "sources": [
+        "PREDECLARED.json:evidence/FIT/postfreeze/stop",
+        "run.py:main",
+        "selection.json",
+        "fit_heads.npz"
+      ]
+    }
+  ],
+  "next_directions": [
+    "按预声明关闭这组固定endpoint桥，不继续搜索衰减、符号、horizon或Cell子集。",
+    "保留零结果；endpoint gap不能单独证明模型bug或官方误差可修复。",
+    "本批不进入1439，不改动batch12既有审查或待终态SCS复核。"
+  ],
+  "evidence": {
+    "protocol_pass_scope": "新增timestamp/dt、物理方向、矩阵与零结果拒绝通过；不表示桥接改善、全局不可改进或官网目标完成。",
+    "reused_evidence": "复用weekday时间轴、Substantial parent、Cell30五风险和signed FIT；仅重算新方向与保存零权重效应，不重跑优化器或训练。",
+    "review_boundary": {
+      "raw_full_week_csv_read": false,
+      "sunday_labels_read": false,
+      "model_training_run": false,
+      "optimizer_rerun": false,
+      "candidate_weight_search_run": false,
+      "1439_built_or_scored": false,
+      "official_submission": false,
+      "other_reviewer_outputs_read": false,
+      "batch12_files_modified": false,
+      "writes": [
+        "review_data_integrity.json"
+      ]
+    },
+    "targeted_checks": "独立ns到分钟时间差、6段velocity median、level/slope公式及cap；核对零列与当前/未来NaN哨兵不变性；验证保存零系数使预测精确保持parent。",
+    "times": {
+      "861": {
+        "last_observation": "2024-12-03 23:30:00",
+        "first_forecast": "2024-12-03 23:35:00",
+        "prefix_rows": 571,
+        "max_raw_observation": 860
+      },
+      "1150": {
+        "last_observation": "2024-12-04 23:35:00",
+        "first_forecast": "2024-12-04 23:40:00",
+        "prefix_rows": 860,
+        "max_raw_observation": 1149
+      }
+    },
+    "recent_dt_minutes_all_origins": [
+      5.0
+    ],
+    "slope_observations": 7,
+    "slope_difference_count": 6,
+    "elapsed_minutes_range_all_origins": [
+      5.0,
+      1445.0
+    ],
+    "decay_minutes": 60,
+    "level_reconstruction_max_abs_difference": 0.0,
+    "slope_reconstruction_max_abs_difference": 0.0,
+    "level_column_equal_across_arms": true,
+    "level_only_other_four_columns_zero": true,
+    "level_plus_slope_other_three_columns_zero": true,
+    "maximum_abs_head_over_parent": 0.15,
+    "current_future_nan_mutation_heads_unchanged_all_origins": true,
+    "saved_zero_weights_exact_parent_both_arms_all_origins": true,
+    "maximum_reported_zero_gain_abs_pp": 3.3306690738754696e-14,
+    "actual_five_risk_gains_pct_both_arms": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "reported_minFIT_gain_pct_both_arms": -2.220446049250313e-14,
+    "slope_increment_pp": 0.0,
+    "chosen_before1439": null,
+    "selection_frozen": true,
+    "fit_head_keys": [
+      "861_level_only",
+      "861_level_plus_slope",
+      "1150_level_only",
+      "1150_level_plus_slope"
+    ],
+    "prediction_file_exists": false,
+    "late_results_file_exists": false,
+    "late1439_built_or_scored": false,
+    "accepted_upgrade": false,
+    "official_submission": false
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "role": "data_integrity",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    {
+      "id": "Q01",
+      "scope": "fit_performance",
+      "detail": "average/worst两arm保存signed权重均为0，真实FIT五风险增益为0；约-2.22e-14%的最小值是舍入，未达0.1%，worst增量0也未达0.01pp。"
+    },
+    {
+      "id": "Q02",
+      "scope": "late_and_official_target",
+      "detail": "chosen_before1439=null，无1439、CSV或官网提交，不能证明同一CSV官网五项各降1%。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "D01",
+      "severity": "verified",
+      "detail": "目标z为百万流量单位的physical residual，y/p及前两个reference风险同步除1e6。四个abs风险的a系数使用scaled y与percent MAPE reference，比例中的1e6恰抵消，mask仍按原始真值y>=300k/1m。epsilon=.01*过去visible训练y中位数/1e6，实际为0.011429445/0.01130906；不是当前FIT真值或residual尺度。reference用原parent exact风险，smoothabs surrogate在baseline不必精确等于1。",
+      "sources": [
+        "PREDECLARED.json:two_arms/fixed_inputs",
+        "run.py:JointLoss.__init__/teachers",
+        "selection.json:training"
+      ]
+    },
+    {
+      "id": "D02",
+      "severity": "verified",
+      "detail": "对e=z-target、r=sqrt(e^2+epsilon^2)，abs风险gradient=a*e/r、diagonal Hessian=a*epsilon^2/r^3正确。exact RMSE的对角项为1/(N*rms*ref)-e_i^2/(N^2*rms^3*ref)，与实现一致；本次toy和实际训练均为非零rms。两arm的gradient和diagonal Hessian同时乘N，与scalar loss乘N一致。",
+      "sources": [
+        "run.py:JointLoss.parts/value/objective",
+        "loss_preflight.json"
+      ]
+    },
+    {
+      "id": "D03",
+      "severity": "verified",
+      "detail": "worst为temperature=.02的log-sum-exp normalized risk；softmax权重对risk变化的贡献Var_w(per-risk gradient)/.02已加入diagonal Hessian，没有把权重视为常数。用独立直接物理scalar公式在固定toy五个坐标做中央差分，average/worst gradient绝对误差2.61e-6/3.35e-7，diagonal Hessian相对误差2.14e-5/1.36e-6，均优于预登记阈值。Hessian非负。提供的是精确对角项，tree学习仍按该对角近似使用，未声称完整稠密Newton求解。",
+      "sources": [
+        "PREDECLARED.json:implementation",
+        "run.py:JointLoss.parts/value/preflight",
+        "loss_preflight.json"
+      ]
+    },
+    {
+      "id": "D04",
+      "severity": "verified",
+      "detail": "真实训练沿用batch16 native37/visible去重行与物理parent，不重配context。861/1150训练点15750/24420、最大标签860/1149；四个已保存模型均37维。只做文本加载/预测，独立重算最终训练surrogate ratios和average/softmax风险权重，metadata最大差分别4.44e-16和2.75e-15。训练surrogate改善没有被当作当前窗exact FIT资格。",
+      "sources": [
+        "run.py:teachers",
+        "selection.json:training",
+        "trained/average/*.txt",
+        "trained/worst/*.txt",
+        "../batch16/run.py:features"
+      ]
+    },
+    {
+      "id": "D05",
+      "severity": "verified",
+      "detail": "四个scalar模型的query预测乘1e6并cap后，与保存head column0逐位相同，其余四列全0；每个scalar head有8670个非零点，最大abs delta/parent=0.15。确为每arm每origin一个联合风险模型，共4个，不是五个风险专家；boost_from_average=false使初始residual0与固定parent基线对应。",
+      "sources": [
+        "PREDECLARED.json:implementation/selection",
+        "run.py:teachers",
+        "fit_heads.npz",
+        "trained"
+      ]
+    },
+    {
+      "id": "D06",
+      "severity": "verified_with_limits",
+      "detail": "尽管四个模型及非零head真实存在，两个signed FIT均返回零，独立乘回后预测精确保持parent；exact五风险真实增益为0，solver成功不能替代门槛，也不证明全局没有任何可行方向。early return保持无1439/CSV/官网。旧Grid/Cell继承及已暴露日期限制未变。",
+      "sources": [
+        "run.py:main",
+        "selection.json:arms/chosen_before1439/worst_increment_pp",
+        "fit_heads.npz"
+      ]
+    }
+  ],
+  "next_directions": [
+    "按预声明关闭本次直接共享损失浅树recipe，不继续改epsilon、temperature、gradient scale或追加旧bank。",
+    "保留training surrogate与exact FIT的区别；不能用旧训练点的loss降低替代预测期五风险改善。",
+    "本批不进入1439；只完成已指定的下一批新conditional-mass审查。"
+  ],
+  "evidence": {
+    "protocol_pass_scope": "新增损失单位/归一化、gradient/diagonal Hessian、保存head和零结果拒绝通过；不表示模型晋级或全局优化证明。",
+    "reused_evidence": "复用batch16映射/native37、visible去重、parent/五指标/signed FIT，只核新loss和4个已训练模型；不重训、不重跑优化器。",
+    "review_boundary": {
+      "Grid_raw_observation_CSV_read": false,
+      "sunday_labels_read": false,
+      "training_run": false,
+      "optimizer_rerun": false,
+      "saved_model_inference_only": true,
+      "1439_built_or_scored": false,
+      "official_submission": false,
+      "other_reviewer_outputs_read": false,
+      "writes": [
+        "review_data_integrity.json"
+      ]
+    },
+    "independent_toy_scalar": {
+      "average": {
+        "value_abs_difference": 0.0,
+        "risk_ratio_max_difference": 2.220446049250313e-16,
+        "gradient_abs_error": 2.6133593333810268e-06,
+        "diagonal_Hessian_relative_error": 2.1353312339020797e-05
+      },
+      "worst": {
+        "value_abs_difference": 7.105427357601002e-15,
+        "risk_ratio_max_difference": 2.220446049250313e-16,
+        "gradient_abs_error": 3.351594450862194e-07,
+        "diagonal_Hessian_relative_error": 1.3624703212548482e-06
+      }
+    },
+    "epsilon_scaled": {
+      "861": 0.011429445,
+      "1150": 0.01130906
+    },
+    "training_points": {
+      "861": 15750,
+      "1150": 24420
+    },
+    "max_training_label": {
+      "861": 860,
+      "1150": 1149
+    },
+    "training_surrogate_ratio_metadata_max_difference": 4.440892098500626e-16,
+    "training_risk_weight_metadata_max_difference": 2.7478019859472624e-15,
+    "serialized_model_feature_count_all": 37,
+    "saved_scalar_head_reconstruction_max_difference": 0.0,
+    "other_four_columns_zero": true,
+    "nonzero_scalar_head_points_each_model": 8670,
+    "maximum_abs_head_over_parent": 0.15,
+    "model_text_files": 4,
+    "saved_zero_weights_exact_parent_all": true,
+    "actual_five_risk_gain_pct_both_arms": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "reported_minFIT_gain_pct_both_arms": -2.220446049250313e-14,
+    "worst_increment_pp": 0.0,
+    "chosen_before1439": null,
+    "selection_frozen": true,
+    "prediction_file_exists": false,
+    "late_results_file_exists": false,
+    "late1439_built_or_scored": false,
+    "accepted_upgrade": false,
+    "official_submission": false
+  }
+}

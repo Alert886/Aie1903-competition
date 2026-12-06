@@ -1,0 +1,17 @@
+{
+  "purpose": "Improve pure random-initialized LSTM using competition training CSVs only; no foundation predictions, weights, teacher or distillation in training",
+  "development_origins": [720,864,1008],
+  "confirmation_origins": [576,1152,1439],
+  "final_origin": 1728,
+  "pure_baseline": "lstm_robust/runs/steps/log_metric25/seed42/{origin}/prediction0300.npy",
+  "additional_comparisons": ["old pure three-seed mean", "current strong fusion_frontier (evaluation only)", "latest light cycle LSTM"],
+  "selection": "12 architectures/configurations, 300/600/1200 steps. Rank on DEV: five improved metrics at every origin first, then worst metric ratio, then mean relative ratio. Freeze at most two distinct configurations before CONF. Select repeat structure from DEV only. Seeds42/1903/2026 at fixed steps; same-seed mean reported separately.",
+  "all_history_previously_exposed": true,
+  "independent_blind_validation": false,
+  "metric_keys": ["MAE","RMSE","MAPE","M3","M6"],
+  "new_gpu_cap_seconds": 5400,
+  "prior_project_gpu_stage_hours": 2.536481540144887,
+  "no_automatic_submission": true,
+  "sources": ["https://arxiv.org/abs/2308.11200", "https://arxiv.org/abs/2409.18479"],
+  "source_note": "Independent segment-wise LSTM and seasonal-residual mechanism adaptation; not exact reproductions. All parameters randomly initialized. Seasonal profiles are deterministic statistics of strictly preceding raw data."
+}

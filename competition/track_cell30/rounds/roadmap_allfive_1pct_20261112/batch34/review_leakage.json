@@ -1,0 +1,204 @@
+{
+  "role": "independent_development_leakage_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    "登记后的repair01 target30 minFIT=0.05135939104735643%、pooled217 minFIT=0.03261963562299908%，两者均未达0.1%绝对门槛。",
+    "pooled217相对新target30及冻结33中较优者的增量=-0.01873975542435735个百分点，亦未达0.01个百分点；不得晋级1439或提交。"
+  ],
+  "findings": [
+    {
+      "id": "L34-01",
+      "status": "pass",
+      "finding": "原34与repair01两个packet逐字节等于已审24/33 canonical217前缀，571/860行，对各origin最大可见原行860/1149。lag288 target30/aux187 normalizers已独立重算一致，repair01原样复用。训练normalizers按该origin完整已见前缀固定，不包含当前forecast真实y；随机slice是同一可见训练集内的样本。没有新增Sunday或raw217读取。"
+    },
+    {
+      "id": "L34-02",
+      "status": "pass",
+      "finding": "新训练调用链已沿实际冻结Chronos2Dataset._construct_slice核对：cut在[144,n-289]，context仅cut之前，未来289监督标签全部仍在当前已知prefix。future_target的两clock行NaN，future_covariates的target行NaN、clock来自同一已知时间切片；真实traffic监督没有充当future covariate。shadow RandomState复制全局状态但不推进它，父方法消耗原随机draw，并逐slice断言context/target精确等于prepared截片。"
+    },
+    {
+      "id": "L34-03",
+      "status": "pass",
+      "finding": "四个final fit均保存300个实际draw、训练日志到step300且仅step_300导出，无validation_inputs、early stop或最佳checkpoint选择。861两population实际cut144–281、max训练标签859<=860；1150两population cut144–570、max1148<=1149。每origin的30/217模型采样顺序完全相同；300步的两种group大小计算量不等，不把它们称为等FLOPs或独立日期。"
+    },
+    {
+      "id": "L34-04",
+      "status": "pass",
+      "finding": "最终prepared target历史矩阵及cos/sin clock逐项匹配输入prefix；训练prepared外部future_covariates全NaN，训练known clock按Dataset从prefix切片重建。训练时只有lora_*参数可更新，实际adapter safetensors仅含有限LoRA张量，1,206,912参数/120,684,576总参数约1.00005%。target/aux 50/50仅用于额外五风险辅助loss，native quantile loss仍等系列权重，原记录明确。SourceS没有进入LoRA训练，只用于后续原父比较和输出cap。"
+    },
+    {
+      "id": "L34-05",
+      "status": "original_failure_preserved",
+      "finding": "原34 TERMINAL仍failed、0个原流程final fit；diag02的unmerged-vs-merged原容差检查仍619点超差/false。BF16 wrapper复现原大差，unwrap恢复原FP32，均不把原失败重写为成功。诊断预测字段只比较同一adapter数值行为，没有真实y性能评分或训练。旧失败终态/源码哈希与NUMERICAL_REPAIR记录一致。"
+    },
+    {
+      "id": "L34-06",
+      "status": "pass_prospective_reference_revision",
+      "finding": "repair01前瞻登记的是canonical FP32 merged部署表示：去除Accelerate wrapper并标准merge后再预测，比较对象语义已显式改变。它检验统一部署表示的保存/加载一致性，不证明旧unmerged检查通过；原rtol1e-5/atol1未放宽。diag03 canonical与两fresh reload预测逐位一致；fresh replay smoke的canonical对reload差为0，且其adapter与原2step smoke文件SHA完全相同。数据/切片/loss/fit函数AST不变，变更仅imports、forecast表示及注册/学习恒等guard。"
+    },
+    {
+      "id": "L34-07",
+      "status": "pass",
+      "finding": "实际共有原失败2step smoke和repair01 fresh 2step smoke两次未评分接口学习，后者权重与前者bitwise相同；四个正式300step fit均重新从同一public base、seed1903初始化，没有从smoke或其他population warmstart。sidecar仅新增PEFT依赖、共享运行时未修改；四个既有runtime及trainer/PEFT源码snapshot身份延续原smoke，base checkpoint hash保持。所有adapter/raw输出本地哈希匹配fit与评估记录。"
+    },
+    {
+      "id": "L34-08",
+      "status": "pass_with_inheritance",
+      "finding": "四份完整raw21Q及时间/target顺序正确，first30支持解码及15%S裁剪能逐项重构FIT方向，路由只用预测支持，不用当前真实y。新的LoRA更新只接触各origin的weekday prefix，不能据此清除公共base及最终S父的旧训练/调参/Sunday继承；最终candidate仍继承旧父。两个暴露FIT窗、辅助实体和重叠随机slice不构成新增独立日期或盲测。"
+    },
+    {
+      "id": "L34-09",
+      "status": "rejected_as_required",
+      "finding": "评估明确只使用repair01固定300step导出，并断言原失败仍保留；冻结33控制逐项相同。target30虽较冻结33有增量，仍未达0.1%；pooled217绝对和增量双失败。chosen_before1439=null、eligible_before1439=false、selection_frozen=true、late1439_built_or_scored=false、accepted_upgrade=false、official_submission=false。未发现1439数值产物或CSV，按固定recipe关闭。"
+    }
+  ],
+  "next_directions": [
+    "关闭本固定weekday LoRA recipe；不按已见FIT改loss、epoch、rank、seed、population或数值参考，不建1439或提交。保留原失败、诊断和repair01的分立来源记录。"
+  ],
+  "evidence": {
+    "reviewed_final_execution": "repair01 registered canonical FP32 merged replay；protocol_pass仅表示已审数据/计划边界合规，不追认原34 runtime gate。",
+    "scope": "复用已完成原34 prefix/normalizer/Dataset/smoke和diag02审查，仅补新登记、代码差异、四个正式产物及实际拒绝。未训练、推理、重跑FIT、读取Sunday数值或其他审查员输出；唯一写入本review。",
+    "source_records": [
+      "PREDECLARED.json",
+      "CANONICAL_DIAGNOSTIC_PLAN.json",
+      "repair01/NUMERICAL_REPAIR.json",
+      "原及repair01/run_remote.py",
+      "repair01/smoke/LEARNING_IDENTITY.json",
+      "repair01/smoke/SMOKE.json",
+      "repair01/models/{861,1150}/{target30,pooled217}/fit.json及training_log.json/trainable_parameters.json",
+      "evaluate.py与selection.json"
+    ],
+    "unchanged_learning_functions_AST": [
+      "risk_terms",
+      "auxiliary",
+      "gradient_check",
+      "clock",
+      "prepared",
+      "Capture",
+      "fit",
+      "packet"
+    ],
+    "prefix_and_slice_evidence": {
+      "861": {
+        "packet_shape": [
+          571,
+          217
+        ],
+        "lag288_normalizer_pairs_per_series": 283,
+        "visible_max_original": 860,
+        "allowed_cut_range": [
+          144,
+          282
+        ],
+        "actual_final_cut_range": [
+          144,
+          281
+        ],
+        "actual_final_max_training_label": 859
+      },
+      "1150": {
+        "packet_shape": [
+          860,
+          217
+        ],
+        "lag288_normalizer_pairs_per_series": 572,
+        "visible_max_original": 1149,
+        "allowed_cut_range": [
+          144,
+          571
+        ],
+        "actual_final_cut_range": [
+          144,
+          570
+        ],
+        "actual_final_max_training_label": 1148
+      },
+      "all_four_draw_counts": 300,
+      "all_four_max_training_log_steps": 300,
+      "all_draws_complete_289_labels_inside_prefix": true,
+      "paired_population_draw_sequences_equal": true,
+      "all_prepared_raw_targets_clock_exact_prefix": true,
+      "training_external_future_covariates_all_NaN": true,
+      "normalizer_metadata_exact_original_visible_prefix": true,
+      "clock_order": [
+        "cos_tod",
+        "sin_tod"
+      ],
+      "target_future_covariates_NaN_in_forecast": true
+    },
+    "repair_and_identity_checks": {
+      "original_worker_sha256": "b58912a1cde25cea8fbade89b0447348b9bf5d3a513da4148eee3aeac596a31a",
+      "repaired_worker_sha256": "8c0ef03c8ce695f5c32824dd99cb3b41e2287a99911b0ebed858ca63f72cad24",
+      "original_and_replay_plan_sha256": "86004ba887e30494d95763c1e5abab8e512e40ad668b99abaf30c007080f19ca",
+      "same_original_and_replay_smoke_adapter_sha256": "0376f3bc10e745237f96c8a99656a730acea5d9f8745b4c1488d9a445822e82e",
+      "original_terminal_still_failed": true,
+      "diag02_original_unmerged_check_still_false": true,
+      "diag02_outside_original_tolerance_points": 619,
+      "diag03_canonical_and_two_reloads_bitwise_verified": true,
+      "fresh_smoke_canonical_max_abs_difference": 0.0,
+      "original_tolerance": {
+        "rtol": 1e-05,
+        "atol": 1
+      },
+      "canonical_reference_revision_not_old_unmerged_pass": true,
+      "all_recorded_old_failure_hashes_match": true,
+      "all_data_learning_function_AST_unchanged": true,
+      "runtime_snapshots_same_as_original_smoke_and_hash_verified": true,
+      "replay_environment_worker_hash_matches": true
+    },
+    "actual_final_training": {
+      "formal_fits": 4,
+      "unscored_2step_engineering_smokes_total": 2,
+      "steps_per_formal_fit": 300,
+      "seed": 1903,
+      "only_finite_LoRA_adapter_tensors": true,
+      "trainable_parameters_per_fit": 1206912,
+      "total_parameters_per_fit": 120684576,
+      "trainable_fraction": 0.010000548868813195,
+      "only_step300_adapter_exported": true,
+      "no_eval_logs_or_checkpoint_choice": true,
+      "same_fixed_base_checkpoint_sha256": "ddcda3c7508bf2528087723e98a20707cc04b7f370ae275a9fd88078ddba4f42",
+      "adapter_and_raw_output_hashes_match": true,
+      "complete_raw_shapes": {
+        "target30": [
+          21,
+          289,
+          30
+        ],
+        "pooled217": [
+          21,
+          289,
+          217
+        ]
+      },
+      "all_four_first30_FIT_direction_arrays_exact": true,
+      "adapter_sha256": {
+        "861_target30": "9bd01b1f19e43fc9ab3e788324f0562cbfc60d279ae17350c2207ed53376a6fb",
+        "861_pooled217": "6cbc29925f67626a5e47c5de43ca9aeaa2a8744f001e818bbe006d6fe27955b4",
+        "1150_target30": "985a65be115fe980b514dcd0914ebe5faeb3e7a8dc4892d25730411384304203",
+        "1150_pooled217": "093275e832f9c7fcb4a359db6c62b83088547d463ee785a64e84daccf7a8b795"
+      }
+    },
+    "qualification": {
+      "frozen33_controls_exact": true,
+      "target30_minFIT_pct": 0.05135939104735643,
+      "pooled217_minFIT_pct": 0.03261963562299908,
+      "target30_increment_pp": 0.04811366485361068,
+      "pooled217_increment_pp": -0.01873975542435735,
+      "chosen_before1439": null,
+      "eligible_before1439": false,
+      "selection_frozen": true,
+      "late1439_built_or_scored": false,
+      "accepted_upgrade": false,
+      "official_submission": false,
+      "numeric1439_artifacts_found": false,
+      "CSV_found": false
+    },
+    "terminal": {
+      "original34": "failed",
+      "repair01": "complete",
+      "original_failures_not_reclassified": true
+    }
+  }
+}

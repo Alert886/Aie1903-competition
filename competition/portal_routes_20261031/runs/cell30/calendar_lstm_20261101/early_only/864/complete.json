@@ -1,0 +1,89 @@
+{
+  "identity": {
+    "config": {
+      "cells": 30,
+      "name": "early_only",
+      "lookback": 144,
+      "width": 64,
+      "patch": 12,
+      "transform": "log",
+      "seasonal": "smooth",
+      "quantile": 0.45,
+      "head": "point",
+      "peers": true,
+      "prior": 1.0,
+      "augment": 0.0,
+      "multiscale": true,
+      "short_anchor": 0.0,
+      "metric_weight": 3.0,
+      "lr": 0.0001,
+      "windows": 4,
+      "seed": 42,
+      "dropout": 0.1,
+      "kind": "refine",
+      "objective": "original",
+      "recipe": "none",
+      "strength": 0.0,
+      "layers": 1,
+      "recent": 288,
+      "revin": true,
+      "decomposition": true,
+      "spatial": true,
+      "attention": true,
+      "sampling": "iid",
+      "anchor": "daily",
+      "expert": "log",
+      "smoothing": 1,
+      "pretrain_steps": 0,
+      "mask_ratio": 0.4,
+      "supervised_mask": false,
+      "decoder": "smooth",
+      "bound": 1.0,
+      "trend": false,
+      "loss_recipe": "control",
+      "mid_weight": 0.0,
+      "bias_weight": 0.0,
+      "early": true,
+      "partial": true
+    },
+    "origin": 864,
+    "source": "7c06125fb7e260a97953c9d92cf0befbfa66775313be295570c1799024482f74",
+    "data": {
+      "cell_30_train.csv": "5a9f5ce10c99f725faa4f44adb668138e351856935eb4f2f5350eccd34432f76",
+      "cell_30_test.csv": "2438831f07c893cd6cf51b926139672e555410acedf8dae9e3deaea72470c8da"
+    }
+  },
+  "history": [
+    {
+      "step": 250,
+      "training_batch_loss": 3.0232596397399902,
+      "seconds": 1.909335906850174,
+      "scores": {
+        "MAE": 426851.3643184112,
+        "RMSE": 809472.3887541293,
+        "MAPE": 35.21490305771828,
+        "MAPE_n": 8670,
+        "MAPE_ge_300000": 30.218091482041082,
+        "MAPE_ge_300000_n": 7453,
+        "MAPE_ge_1000000": 27.73261865934827,
+        "MAPE_ge_1000000_n": 4771
+      }
+    },
+    {
+      "step": 500,
+      "training_batch_loss": 3.5130844116210938,
+      "seconds": 4.157970848958939,
+      "scores": {
+        "MAE": 426043.75958090037,
+        "RMSE": 809956.7327391871,
+        "MAPE": 35.07782454917005,
+        "MAPE_n": 8670,
+        "MAPE_ge_300000": 30.07751470295432,
+        "MAPE_ge_300000_n": 7453,
+        "MAPE_ge_1000000": 27.701875385006552,
+        "MAPE_ge_1000000_n": 4771
+      }
+    }
+  ],
+  "reload_exact": true
+}

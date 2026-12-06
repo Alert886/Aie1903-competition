@@ -1,0 +1,8 @@
+{
+  "closest_old": "all5_1pct_and_rank1_20261114/train_joint.py; old4-risk fit used R70 scale=max(R70,2000), omitted ordinaryMAPE and permitted .25*(.6GPU1+10000) absolute changes. Result ordinaryMAPE deteriorated108-200%.",
+  "arms": {"relative_four_loss":[0.35,0.35,0.0,0.15,0.15], "relative_five_loss":[0.30,0.30,0.10,0.15,0.15]},
+  "fixed_difference": "Residual scale=max(R70,1) and final correction balanced+.25*clip(head-balanced,+/- .10*balanced). Exact same scale/cap in both arms; only ordinary-MAPE inclusion differs. No official-dependent V12 clipping or test-only override.",
+  "model": "Existing causal train_joint features and fixed7leaf depth3 180round LightGBM recipe,seed1903, weekday resolved targets only. Final head always uses the same R70 anchor as training.",
+  "loss": "Smoothed absolute risks normalized by past reference scores, include ordinaryMAPE only on y>0; MSE tangent normalized by past RMSE^2. Zero targets remain in MAE/MSE.",
+  "selection": "Two fixed arms, no blend sweep. Compare pooled and each date to balanced and GPU1; any metric deterioration rejects replacement."
+}

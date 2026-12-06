@@ -1,0 +1,226 @@
+{
+  "role": "data_integrity",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    {
+      "id": "Q01",
+      "scope": "fit_performance",
+      "detail": "独立复算最小FIT五风险增益：tree32/tree44为0，pfn32约0.0074045924%，pfn44约0.0014655363%，均低于0.1%；PFN相对同维tree增量也低于0.01pp。四arm均不合格。"
+    },
+    {
+      "id": "Q02",
+      "scope": "late_and_official_target",
+      "detail": "chosen_before1439=null，1439未构建/评分且无官网提交；本批及两个附核诊断均不能证明同一CSV官网五项各降1%。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "D01",
+      "severity": "verified",
+      "detail": "两个origin各2040个唯一(target,cell)上下文点，每cell恰68点；不是2040个互不重复时间戳。固定seed1903重建的抽样索引与packet逐位相同，标签origin861最大860、origin1150最大1149，source origin也严格更早，无按结果挑context。",
+      "sources": [
+        "PREDECLARED.json:contexts/data_boundary",
+        "prepare.py:main",
+        "inputs/861.npz",
+        "inputs/1150.npz"
+      ]
+    },
+    {
+      "id": "D02",
+      "severity": "verified",
+      "detail": "context44逐位匹配其source forecast对应lead/cell的因果状态特征，context32逐位等于前32维；future32/44同样与已审查特征及彼此前缀逐位一致。按标签行/来源预测重算context_target=(observed-reference)/1e6最大差0；两个估计器和32/44维均读取同一target与索引，物理尺度一致，packet中没有当前/未来truth数组。",
+      "sources": [
+        "prepare.py:main",
+        "inputs/*.npz",
+        "../batch09/prepare.py:state_features",
+        "run_remote.py:main",
+        "tree_control.py:main"
+      ]
+    },
+    {
+      "id": "D03",
+      "severity": "verified_with_limits",
+      "detail": "四份PFN输出的本地SHA均匹配各自输出receipt，其input SHA匹配同origin packet；packet与plan SHA一致，远端环境记录的script SHA也匹配当前run_remote源码。TERMINAL=complete且日志包含四组FINISHED及ALL_FOUR_FITS_COMPLETE，支持四次已完成拟合/推断及下载完整性；树对照实存88个模型文本。checkpoint固定SHA、5090/FP32/MATH SDPA配置由远端源码断言和环境记录支持，本审查未重新连接GPU或重跑训练。",
+      "sources": [
+        "TERMINAL.json",
+        "run.log",
+        "run_remote.py",
+        "trained_pfn/environment.json",
+        "trained_pfn/*.json",
+        "trained_tree/models",
+        "tree_control.py"
+      ]
+    },
+    {
+      "id": "D04",
+      "severity": "verified",
+      "detail": "8份原生输出levels均为共同21点，midpoint mass和为1且均正；均值/中位数/分位数均有限，native median与q50逐位相同。分位数残差乘1e6后加当前reference恢复物理流量，再排序支持；mean/median使用原生点输出。MAPE逆权重仅保留正支持，两个mask按预测支持>=300k/1m判断，无当前真值门控；空质量fallback为固定parent。",
+      "sources": [
+        "PREDECLARED.json:risk_actions",
+        "evaluate_fit.py:median/physical",
+        "trained_pfn/*.npz",
+        "trained_tree/*.npz"
+      ]
+    },
+    {
+      "id": "D05",
+      "severity": "verified",
+      "detail": "独立以argmax累计质量方式重建全部8组五head，与fit_heads逐位相同；所有delta满足15%-of-parent逐点cap。非正预测support计数与报告一致，它们不是实际标签；所有8组的正且<1支持点数量为0，因此1单位逆权重保护在实际保留正支持上未改变1/y权重。native residual输出没有被误当成原流量或真值。",
+      "sources": [
+        "evaluate_fit.py:physical",
+        "fit_heads.npz",
+        "selection.json:nonpositive_synthetic_support_points/support_is_not_true_labels"
+      ]
+    },
+    {
+      "id": "D06",
+      "severity": "verified_with_limits",
+      "detail": "独立重算全部standalone与保存signed混合系数的两窗五指标增益，最大差4.44e-14个百分点；PFN小幅增益是真实FIT结果但不达门槛，tree零结果只是浮点零。signed solver复用已审查物理风险/梯度与正负拆分，本次未重跑；内部gain标量未保存，因此本审查没有声称完整独立重建violation字段，仅核查保存权重的实际物理收益与继承边界。该记录限制不影响四arm全部拒绝。",
+      "sources": [
+        "evaluate_fit.py:main",
+        "../batch06/signed_teacher.py:fit",
+        "selection.json:arms/standalone_fit_gains",
+        "fit_heads.npz"
+      ]
+    },
+    {
+      "id": "D07",
+      "severity": "verified_with_limits",
+      "detail": "本批是相同context/label下的分布估计器完整recipe比较：PFN两内部估计器与树mean+21 quantile模型的容量/预处理不同，不能称架构本身的独立因果证明。选择只使用861/1150，四arm固定且chosen为空，保留旧窗暴露及legacy Sunday继承，不宣称新模型、新独立日期或全链Sunday-free。",
+      "sources": [
+        "PREDECLARED.json:estimators/prior/material_difference/selection/data_boundary",
+        "run_remote.py",
+        "tree_control.py",
+        "selection.json"
+      ]
+    },
+    {
+      "id": "D08",
+      "severity": "static_verified_with_limits",
+      "detail": "附静态核查batch10：先拼接所有FIT点直接计算pooled物理风险，五个不等式共用一个minimum gain；不是平均五指标收益，也不是平均两天RMSE。记录最小pooled增益0.0051502283%低于诊断推进1%，日内回退保持可见，diagnostic_advance=false。未重跑该求解器或重新解释原逐窗失败。",
+      "sources": [
+        "../batch10/PREDECLARED.json",
+        "../batch10/pooled_diagnostic.py",
+        "../batch10/selection.json"
+      ]
+    },
+    {
+      "id": "D09",
+      "severity": "static_verified_with_limits",
+      "detail": "附静态核查physical affine：已知MSE二次式、15%-of-Second逐点约束及固定返回权重的舍入传播与原Gram公式一致。记录strict optimal/feasibility通过，但条件RMSE区间854797.4584至854797.4595高于845146.2136目标；其他四指标未知，且无CSV/提交。这里仅静态核对源码和结果口径，未重跑求解器、读取新标签或将其判为候选达标。",
+      "sources": [
+        "../affine_capacity/PHYSICAL_PLAN.json",
+        "../affine_capacity/physical_solve.py",
+        "../affine_capacity/physical_results.json"
+      ]
+    }
+  ],
+  "next_directions": [
+    "本批保持0晋级，不因个别standalone风险改善或PFN相对tree的微小收益放松原门槛。",
+    "保留四次PFN和88个tree模型为已完成的固定对照证据；后续无需为证明执行过而重训。",
+    "pooled和physical affine诊断各自保留限制；不以单一RMSE、pooled局部收益或synthetic support替代完整五项及官网证据。"
+  ],
+  "evidence": {
+    "protocol_pass_scope": "数据/context匹配、目标尺度、下载完整性、风险头转换和最终拒绝通过；不是PFN架构独立因果证明、solver最优性证书或官网目标完成。",
+    "reused_evidence": "复用native32/state44因果性、visible去重、Cell30五指标、Substantial base、signed物理风险/梯度；只查新context/原生输出与转换。",
+    "review_boundary": {
+      "raw_full_week_csv_read": false,
+      "sunday_labels_read": false,
+      "training_run": false,
+      "optimizer_rerun": false,
+      "remote_gpu_connection": false,
+      "1439_teacher_built": false,
+      "1439_scored": false,
+      "official_submission": false,
+      "other_reviewer_outputs_read": false,
+      "writes": [
+        "review_data_integrity.json"
+      ]
+    },
+    "targeted_checks": "重建seed抽样/来源行特征及past物理残差；本地校验已下载PFN输入输出SHA；从8份冻结native输出独立重建21Q风险动作并核对保存head/增益，无训练或求解调用。",
+    "packets": {
+      "861": {
+        "unique_target_cell_pairs": 2040,
+        "contexts_per_cell": 68,
+        "label_min": 336,
+        "label_max": 860
+      },
+      "1150": {
+        "unique_target_cell_pairs": 2040,
+        "contexts_per_cell": 68,
+        "label_min": 337,
+        "label_max": 1149
+      }
+    },
+    "fixed_seed_indices_exact": true,
+    "source_feature_context_exact": true,
+    "context32_equals_context44_first32": true,
+    "future_features_exact": true,
+    "context_target_physical_recompute_max_error": 0.0,
+    "packet_and_plan_hashes_all_match": true,
+    "PFN_input_output_SHA_all_four_match": true,
+    "remote_script_SHA_matches_local": true,
+    "checkpoint_SHA_from_remote_environment": "2ab5a07d5c41dfe6db9aa7ae106fc6de898326c2765be66505a07e2868c10736",
+    "terminal_status": "complete",
+    "completed_PFN_fits": 4,
+    "tree_model_text_files": 88,
+    "common_levels": 21,
+    "midpoint_mass_sum": 1.0,
+    "minimum_mass": 0.030000000000000002,
+    "all_native_outputs_finite": true,
+    "all_native_median_equals_q50": true,
+    "all_head_reconstruction_max_abs_difference": 0.0,
+    "maximum_head_abs_over_reference_all_outputs": 0.15,
+    "positive_support_below1_all_outputs": 0,
+    "nonpositive_predicted_support_counts": {
+      "tree32": {
+        "861": 4738,
+        "1150": 4079
+      },
+      "tree44": {
+        "861": 5158,
+        "1150": 4448
+      },
+      "pfn32": {
+        "861": 2858,
+        "1150": 76
+      },
+      "pfn44": {
+        "861": 3178,
+        "1150": 139
+      }
+    },
+    "maximum_standalone_or_mixture_gain_difference_pp": 4.440892098500626e-14,
+    "minimum_fit_gain_pct_independently_recomputed": {
+      "tree32": 0.0,
+      "tree44": 0.0,
+      "pfn32": 0.007404592431925483,
+      "pfn44": 0.0014655362589488519
+    },
+    "all_arms_eligible": false,
+    "chosen_before1439": null,
+    "late1439_built_or_scored": false,
+    "batch10_static": {
+      "pooled_objective_is_minimum_five_risks": true,
+      "minimum_pooled_fit_gain_pct": 0.005150228310590865,
+      "diagnostic_advance": false,
+      "numeric_resolve_performed": false
+    },
+    "physical_affine_static": {
+      "strict_solver_and_feasibility_pass": true,
+      "fixed_returned_weights_RMSE_interval": [
+        854797.4583666633,
+        854797.4595030514
+      ],
+      "RMSE_target": 845146.2136,
+      "meets_RMSE_target_only": false,
+      "other_four_metrics_known": false,
+      "forecast_CSV_created": false,
+      "official_submission": false,
+      "numeric_resolve_performed": false
+    },
+    "accepted_upgrade": false,
+    "official_submission": false
+  }
+}

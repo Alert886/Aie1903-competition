@@ -1,0 +1,67 @@
+{
+  "source": "User-provided competition screenshot",
+  "screenshot_sha256": "0ff926d88b1aec926dbbb761fab834bd0458e21aed30df167b1e329ba5d4a91e",
+  "scorer": "aie1903-pdf-1",
+  "track": "Grid273",
+  "metric_order": [
+    "MAE",
+    "RMSE",
+    "MAPE",
+    "Masked MAPE >=1e4",
+    "Masked MAPE >=1e5"
+  ],
+  "reference": {
+    "file": "grid273_NATIVE_CAUSAL_REFINED_1728_20261117.csv",
+    "scored_at": "2026-11-17 17:10:24 Asia/Shanghai",
+    "submission_id": "53c938d2-154e-4875-ba02-6f5bc54649b6",
+    "official_metrics": [
+      128564.3098,
+      554265.8582,
+      501.9669,
+      48.9127,
+      41.5168
+    ]
+  },
+  "candidate": {
+    "file": "grid273_GPU_LOWFLOW_AVERAGE_TRIAL_20261117.csv",
+    "sha256": "d3095696d0bced7841da46d4fb93c50067001137cf665a58de0ba4dcdcb453d4",
+    "scored_at": "2026-11-17 18:33:03 Asia/Shanghai",
+    "submission_id": "ed26731e-c481-4519-83fe-2ae7f5687708",
+    "official_metrics": [
+      128586.5428,
+      554269.1905,
+      422.4361,
+      49.4408,
+      41.5301
+    ]
+  },
+  "metric_difference_candidate_minus_reference": [
+    22.2329999999929,
+    3.332300000009127,
+    -79.5308,
+    0.528100000000002,
+    0.013299999999993872
+  ],
+  "relative_gain_pct_positive_is_better": [
+    -0.01729329083208775,
+    -0.0006012096813723389,
+    15.84383352766886,
+    -1.0796786928548352,
+    -0.032035224294735265
+  ],
+  "mean_of_five_relative_gains_pct": 2.9428450220011664,
+  "mean_definition": "100 * mean(1 - candidate_metric/reference_metric), custom equal-weight relative comparison; not an official aggregate score",
+  "improved_metrics": [
+    "MAPE"
+  ],
+  "worsened_metrics": [
+    "MAE",
+    "RMSE",
+    "Masked MAPE >=1e4",
+    "Masked MAPE >=1e5"
+  ],
+  "all_five_improved": false,
+  "new_official_single_metric_best_proven": false,
+  "comparison_to_all_previous_submissions_not_claimed": true,
+  "conclusion": "Official MAPE improvement confirmed versus the exact parent. Four metrics worsen. Average relative metric improves under the declared custom equal-weight calculation. Not a Pareto improvement and not evidence of beating every previous scored file."
+}

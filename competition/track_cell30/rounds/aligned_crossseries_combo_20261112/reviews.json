@@ -1,0 +1,27 @@
+{
+  "attempt": 17,
+  "reviewers": {
+    "overfitting": {
+      "agent": "/root/review_model_strategy",
+      "protocol_passed": true,
+      "performance_accepted": false,
+      "finding": "Preregistered bc619362 sources/parent identities match. Same15D two-arm class/objective/budget; frozen16 control not refit. Six FIT-only arrays and risk scores reproduce. Main weakest0.1419757903% below matched0.1456367902% and retained0.1456305102%; reject both comparison gates. L1=.5,maxmainperturb6.4167%. No late/parentreports read."
+    },
+    "data_distortion": {
+      "agent": "/root/review_official_validation",
+      "protocol_passed": true,
+      "performance_accepted": false,
+      "finding": "15columns correctly ordered Trial7five+alignedCISCOfive+armteacherfive,seedagreement/gates/units preserved. Six arrays/all scores exact; retained arrays bit-identical16 saved FIT. Gradient error<=2.45e-10. Main q/p[.9358330,1.0539999]. MAE/MAPE partial gains vs16 but RMSE andbothmask regress; early-stop/0accepted/noCSV/noofficial correct."
+    },
+    "development_leakage": {
+      "agent": "/root/review_data_protocol",
+      "protocol_passed": true,
+      "performance_accepted": false,
+      "finding": "bc619362 had no selection/eval/forecasts. Isolated select with frozenparameters and evaluate reproduce all6FITarrays with parent15/16evaluation,15selection,14latefiles,1439/864/1149,legacy/CSV and parentoptimizers forbidden. Only frozen16 selection used for reference; columns1439 fails beforeparentteacher read, wrongidentity rejects. FIT-only module no latebranch. No protecteddata or newSunday access; inheritedbaseexception explicit."
+    }
+  },
+  "decision": "retain_MAE_MAPE_partial_research_but_reject_matched_and_reference_gates",
+  "accepted_improvement_count": 0,
+  "official_target_each_gain_pct": 1,
+  "official_submission": false
+}

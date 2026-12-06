@@ -1,0 +1,286 @@
+{
+  "role": "data_integrity",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    {
+      "id": "Q01",
+      "scope": "performance_promotion",
+      "detail": "E07/E08/E09/E10及其跨父诊断均未通过原逐窗五指标至少下降0.01%的门槛；无本批晋级候选。"
+    },
+    {
+      "id": "Q02",
+      "scope": "official_target_evidence",
+      "detail": "本批只有已对齐weekday代理窗证据，无官网提交或同一CSV官网五项各下降1%的证据。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "D01",
+      "severity": "verified",
+      "detail": "三个控制预测与batch01正确槽位weekday-clock预测逐位完全相同。复用batch01已验证的Cell30五指标、30万/100万掩码、原单位、星期边界和时间对齐；独立对保存预测评分与本批报告的最大绝对差2.33e-10。未发现数值或评分口径失真。",
+      "sources": [
+        "predictions.npz:*_control",
+        "results.json:control_reproduced",
+        "../batch01/wiring_predictions.npz:*_correct",
+        "../batch01/common.py:scores/comparison"
+      ]
+    },
+    {
+      "id": "D02",
+      "severity": "verified",
+      "detail": "E07三窗只改变b300，E08三窗只改变b1m；q33及另两个风险头逐位不变。阈值同时写入分母max不会在保留support上额外改变权重，因为被保留的support已>=对应阈值，分母仍为support。三窗q33均单调，因此新的排序median没有引入额外排序因素。",
+      "sources": [
+        "PREDECLARED.json:experiments.E07_mask300/E08_mask1m",
+        "risk_experiment.py:factory/weighted_median",
+        "track_cell30/scripts/round81_cell30_eight_phase.py:build_14model_33q_bayes"
+      ]
+    },
+    {
+      "id": "D03",
+      "severity": "verified_with_limits",
+      "detail": "E09是真正无效的本批干预：三窗q33最小值分别12223.491699、10329.595296、11419.016394，全部超过10000，移除该inverse分母截断不会改变任一权重、风险头或最终预测。不是头已改变后被下游gate屏蔽，也不能外推该截断对其他分布、混合表示或未来窗口均无影响。",
+      "sources": [
+        "risk_experiment.py:factory",
+        "predictions.npz:*_E09_inverse",
+        "results.json:experiments.E09_inverse"
+      ]
+    },
+    {
+      "id": "D04",
+      "severity": "verified",
+      "detail": "E10使用原14个模型/变换和原模型权重，权重和为1；每模型33个等质量点，各点质量为model_weight/33，总质量为1，support共462x289x30。排序时质量按同一顺序广播并重排，没有丢失模型权重或把模型数重复计入。逆流量和两个掩码权重均乘该概率质量。",
+      "sources": [
+        "risk_experiment.py:SPECS/weighted_median/factory",
+        "track_cell30/scripts/round81_cell30_eight_phase.py:build_14model_33q_bayes"
+      ]
+    },
+    {
+      "id": "D05",
+      "severity": "verified_clarification",
+      "detail": "E10的控制barycenter必须按原源先加权raw模型分位数，再对合成q33整体clip>=1；最终代码及断言遵循此顺序。origin861针对性抽查该顺序与原q33最大差0；先逐模型clip再加权则最大差0.22。混合分布自己的462个support逐模型clip>=1以保证正流量，因此其均值不必等于原barycenter；不能把E10称为同一分布的纯数值等价改写。",
+      "sources": [
+        "risk_experiment.py:factory",
+        "../batch01/CLARIFICATIONS.json:batch02_preperformance_failure",
+        "track_cell30/scripts/round81_cell30_eight_phase.py:build_14model_33q_bayes"
+      ]
+    },
+    {
+      "id": "D06",
+      "severity": "verified_with_limits",
+      "detail": "E10仅替换三个inverse-risk决策，返回原q33供全部原下游q33门控使用；上游预测、时钟/empirical、变体、blend系数和原下游代码保持相同。本批不训练、不拟合新系数。修正前barycenter断言位于factory返回与最终结果写入之前，匹配“先失败、未保存结果、再修正计算顺序”的说明；最终文件本身不能独立证明过去运行的完整时间线，未把该历史声明当作成绩证据。",
+      "sources": [
+        "PREDECLARED.json:experiments.E10_mixture/mode/boundary",
+        "risk_experiment.py:factory/main",
+        "../batch01/CLARIFICATIONS.json:batch02_preperformance_failure"
+      ]
+    },
+    {
+      "id": "D07",
+      "severity": "verified_with_limits",
+      "detail": "本批跨父additive-delta诊断已在PREDECLARED明确列举，使用固定treatment-control差量加到既存R65/R81父预测并clip>=1，没有搜索权重。它是冻结差量的迁移诊断，不是对各父模型重新构建相同风险头。四组paired与全部跨父行均accepted=false，accepted_upgrades=0，与实际混合收益一致。冻结历史上游仍可能继承Sunday信息，该既有局限不因本批新特征仅weekday而消失。",
+      "sources": [
+        "PREDECLARED.json:validation/boundary",
+        "risk_experiment.py:main",
+        "results.json:experiments/accepted_upgrades"
+      ]
+    }
+  ],
+  "next_directions": [
+    "本批保持0晋级；E08的1M和RMSE局部收益、E10的MAPE局部收益均伴随其他指标恶化，不据此选窗、挑指标或合并治疗。",
+    "E09记录为本批未激活干预，不解读为inverse截断一般无效。",
+    "后续若比较混合表示，应明确模型support的正值裁剪与barycenter整体裁剪区别；若引入native tails或新分布需另行事前声明，不为补尾凭空增加概率质量。"
+  ],
+  "evidence": {
+    "protocol_pass_scope": "最终数据读取、预声明单因素与数值报告通过本角色范围审查；不表示性能晋级，也不把过去运行时间线的声明升级为独立验证。",
+    "reused_evidence": "batch01真值文件身份、Cell30五指标定义、三窗571/860/1149至861/1150/1439的映射、无周末行及5分钟对齐保持不变；未重复完整来源链或任何训练。",
+    "review_boundary": {
+      "raw_full_week_csv_read": false,
+      "sunday_labels_read": false,
+      "training_run": false,
+      "weight_search_run": false,
+      "official_submission": false,
+      "other_reviewer_outputs_read": false,
+      "full_experiment_rerun": false,
+      "targeted_head_checks": true,
+      "E10_source_sample_origins": [
+        861
+      ]
+    },
+    "independent_checks": "以保存npz预测直接重算三窗及pool五指标；另仅重算E07/E08/E09的分位数决策头和origin861的E10源support/概率质量，不运行完整预测实验或训练。",
+    "control_exact_to_batch01": {
+      "861": true,
+      "1150": true,
+      "1439": true
+    },
+    "max_metric_absolute_difference": 2.3283064365386963e-10,
+    "metric_order": [
+      "MAE",
+      "RMSE",
+      "MAPE",
+      "MAPE_ge_300000",
+      "MAPE_ge_1000000"
+    ],
+    "paired_pooled_gain_pct": {
+      "E07_mask300": [
+        -0.003474525794522343,
+        0.004572701302352211,
+        -0.07560934070833802,
+        -0.020821096940593087,
+        0.010375230474468644
+      ],
+      "E08_mask1m": [
+        0.038997258567041726,
+        0.08748359014258966,
+        -0.135020120829088,
+        -0.17252872569506472,
+        0.1467089204415184
+      ],
+      "E09_inverse": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "E10_mixture": [
+        -0.0010327682887112388,
+        -0.0003704238910273716,
+        0.06111422083082685,
+        -0.001297457086302245,
+        -0.006065324700554875
+      ]
+    },
+    "paired_changed_prediction_points": {
+      "E07_mask300": {
+        "861": 449,
+        "1150": 393,
+        "1439": 385
+      },
+      "E08_mask1m": {
+        "861": 2265,
+        "1150": 2501,
+        "1439": 2412
+      },
+      "E09_inverse": {
+        "861": 0,
+        "1150": 0,
+        "1439": 0
+      },
+      "E10_mixture": {
+        "861": 5235,
+        "1150": 5306,
+        "1439": 5267
+      }
+    },
+    "decision_head_changed_count_order": [
+      "q33",
+      "b_mape",
+      "b300",
+      "b1m"
+    ],
+    "decision_head_changed_counts": {
+      "861": {
+        "E07_mask300": [
+          0,
+          0,
+          1795,
+          0
+        ],
+        "E08_mask1m": [
+          0,
+          0,
+          0,
+          5243
+        ],
+        "E09_inverse": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "1150": {
+        "E07_mask300": [
+          0,
+          0,
+          1812,
+          0
+        ],
+        "E08_mask1m": [
+          0,
+          0,
+          0,
+          5235
+        ],
+        "E09_inverse": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "1439": {
+        "E07_mask300": [
+          0,
+          0,
+          1818,
+          0
+        ],
+        "E08_mask1m": [
+          0,
+          0,
+          0,
+          5042
+        ],
+        "E09_inverse": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "q33_minima": {
+      "861": 12223.491699039674,
+      "1150": 10329.595295600126,
+      "1439": 11419.016393757869
+    },
+    "q33_below_10000_count": {
+      "861": 0,
+      "1150": 0,
+      "1439": 0
+    },
+    "q33_monotonic_all_origins": true,
+    "mixture": {
+      "model_count": 14,
+      "points_per_model": 33,
+      "model_weight_sum": 1.0,
+      "total_probability_mass": 1.0,
+      "sample_origin": 861,
+      "support_shape": [
+        462,
+        289,
+        30
+      ],
+      "raw_supports_below_1": 393,
+      "raw_weight_then_clip_q33_max_error": 0.0,
+      "clip_each_then_weight_q33_max_error": 0.22000000000116415,
+      "changed_counts_q33_b_mape_b300_b1m": [
+        0,
+        8670,
+        8627,
+        7805
+      ]
+    },
+    "original_per_window_001pct_gate": {
+      "E07_mask300": false,
+      "E08_mask1m": false,
+      "E09_inverse": false,
+      "E10_mixture": false
+    },
+    "accepted_upgrades": 0,
+    "official_submissions": 0,
+    "related_batch01_clarification": "已按追加任务收窄batch01 D05：历史和目标内部时钟共同平移290时圆周距离矩阵三窗完全不变，未发现clock匹配错位。"
+  }
+}

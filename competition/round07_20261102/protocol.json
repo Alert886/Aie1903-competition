@@ -1,0 +1,69 @@
+{
+  "baseline": "Round06 primary, frozen predictions",
+  "pure_reference": "Latest locally completed three-seed pure LSTM",
+  "tracks": [
+    "grid273",
+    "cell30"
+  ],
+  "origins": [
+    576,
+    720,
+    864,
+    1008,
+    1152,
+    1439
+  ],
+  "arms": [
+    "state_aux",
+    "state_dual"
+  ],
+  "steps": [
+    250,
+    500
+  ],
+  "initial_seed": 42,
+  "confirmation_seed": 1903,
+  "training": "Random initialization; official public data only; no foundation model outputs in LSTM training",
+  "selection": "At least 4 mean metric improvements, majority folds improved, worst fold/metric regression <=2%; confirm with second seed before promoting",
+  "causal_fusion": "Fit only prior forecast residuals whose labels are already visible, inverse overlap weights, optional inner chronological guard",
+  "exposed_history": true,
+  "official_submission": false,
+  "followups": [
+    {
+      "name": "causal_risk_gate",
+      "purpose": "Directly fit bounded corrections on already observed out-of-fold errors",
+      "families": [
+        "linear",
+        "mlp16"
+      ],
+      "initial_seed": 42,
+      "inner_steps": [
+        50,
+        150,
+        300
+      ],
+      "unguarded_steps": 150
+    },
+    {
+      "name": "matched_grid_state_auxiliary",
+      "purpose": "Preserve winning Grid hyperparameters and compare auxiliary loss against a matched control",
+      "arms": [
+        "control",
+        "aux"
+      ],
+      "steps": [
+        250,
+        500,
+        1000
+      ],
+      "initial_seed": 42,
+      "confirmation_seed": 1903,
+      "pure_weights": [
+        0.05,
+        0.1,
+        0.25
+      ],
+      "note": "Weight .05 added after .1 slightly exceeded the worst-fold 2% guard; exploratory, not preregistered blind validation"
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "role": "independent_overfitting_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "review_finalized": true,
+  "verdict_scope": "仅审39固定公共初始化后的顺序适配、局部匹配、数值导出和实际拒绝；38数据/重复/公共screen证据直接复用，不重审或重跑公共训练。",
+  "blockers": [
+    {
+      "kind": "performance",
+      "finding": "sequential_domain minFIT=.0423007941563025% <.1%，比固定max(34target30,38public_domain)=.05135939104735643%下降.009058596891053927pp，额外+.01pp也未达。chosen=None，无1439/CSV/官网资格。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "info",
+      "topic": "初始化是唯一局部因子，非相等总预算",
+      "finding": "使用38唯一已冻结public300 adapter SHA822d6c9963461fdb8328e8ef43b1bd3612234893d17d7399da287aa4403a7668，与原Chronos基座canonical合并为derived domain_base，再启动两套fresh本地LoRA；不重新读取公共语料训练、不重跑38公共300。38 public screen通过但private失败的原结论保持。",
+      "implication": "这是预先固定的公共初始化→任务适配新recipe，不是34/38 steps/loss/seed扫描。局部训练唯一改变是初始化，额外公共300训练的学习史、数据与总计算预算并不匹配，不能宣称同总成本下纯公共覆盖因果效应。38的公共收益和private失败可启发新假设，不是独立确认或已接受组件。",
+      "evidence": [
+        "PREDECLARED.json:new_mechanism,parent",
+        "PUBLIC_PARENT.json",
+        "prepare.py:14-22",
+        "run_remote.py:26-39",
+        "trained/DOMAIN_BASE.json"
+      ]
+    },
+    {
+      "id": "F2",
+      "severity": "info",
+      "topic": "真正匹配的本地配方和新容量",
+      "finding": "lora_core34.py与34repair worker逐字节相同；两origin packet、target normalizers、prepared全部keys/数组均bitwise相同，300cut/draw序列完全相同。rank8/alpha16/seed1903/300steps/lr1e-5/QL+五平滑median风险均复用原函数。每origin1206912个LoRA-only trainable，仅step_300，无best checkpoint或earlystop。",
+      "implication": "支持固定本地训练算法下的初始化比较，排除了改数据/采样/本地步数的归因混淆。活跃参数数目与34相同，但公共更新已冻结进基座，整个模型学习历史更长；1.2M参数和300重叠切片不提供独立性或泛化保证。两套模型仍只有两已曝光FIT日期。",
+      "evidence": [
+        "CORE_REUSE.json",
+        "lora_core34.py",
+        "inputs/*.npz; inputs/*.json",
+        "models/*/prepared.npz",
+        "models/*/fit.json",
+        "models/*/trainable_parameters.json",
+        "selection.json:actual_local_fit_metadata"
+      ]
+    },
+    {
+      "id": "F3",
+      "severity": "info",
+      "topic": "初始化/PEFT导出没有丢失公共阶段",
+      "finding": "derivedbase导出后全部state_dict tensor重载相等；derived模型/config身份已记录。仅将core.WEIGHTS绑定该derivedbase，使Capture保存正确的PEFT base路径；两个最终adapter_config均指向batch39/domain_base。两步未评分smoke memory/reload max0、两reload bitwise，最终fresh restart，adapter及输出SHA吻合。",
+      "implication": "没有把新adapter误挂原冷基座、隐藏丢掉公共阶段或利用不同数值表示选性能路径的证据。标准canonical FP32策略及原rtol/atol保持；这不追认34旧unmerged门禁失败，也不将38失败转为成功。",
+      "evidence": [
+        "run_remote.py:28-50",
+        "trained/DOMAIN_BASE.json",
+        "smoke/SMOKE.json",
+        "models/*/step_300/adapter_config.json",
+        "trained/*.json",
+        "此前34/38已有效失败边界"
+      ]
+    },
+    {
+      "id": "F4",
+      "severity": "info",
+      "topic": "实际监督边界与选择次数",
+      "finding": "新增训练为两fresh本地300步模型加一个两步工程smoke；公共300模型是既有固定产物，不重复训练。两本地模型最大actual label859/1148，严格早于861/1150；不是public-only候选，任务past labels确实进入新NN训练。外层只有一次06 signed5 FIT，14次SLSQP迭代属于同一求解。",
+      "implication": "public-only训练38与现在private-prefix适配39应明确区分。1150可合法使用已发生的861窗标签，使两FIT不独立；原Sunday/父模型开发选择与38公共原块重复、六target窄范围检查及基础预训练暴露unknown全部继承，不增本地盲测日期。没有公共/本地step、loss或seed看分重试证据。",
+      "evidence": [
+        "PREDECLARED.json:local_training,selection,stop",
+        "run_remote.py:43-66",
+        "models/*/fit.json",
+        "selection.json",
+        "TERMINAL.json",
+        "复用38既有数据/重叠范围证据"
+      ]
+    },
+    {
+      "id": "F5",
+      "severity": "info",
+      "topic": "正确失败及未触发分支",
+      "finding": "一次FIT success、violation约4.92e-12，十项gain为正但min仅.0423007942%，且比34低.0090585969pp；eligible=false、chosen=null、selection_frozen=true、late1439=false、accepted_upgrade=false、official_submission=false。parent-specific difference/cap与冻结weights规则事前定义，但当前未触发。",
+      "implication": "局部正收益或高于原完整source .01%不能替代本新训练pilot .1%及增量门槛。应关闭顺序适配recipe，保留公共/本地研究产物，不把它们称已通过升级或legacy/官网验证；不依据39结果调公共或本地训练预算。另预登记40是额外候选，应另计选择，不能重命名为39通过。",
+      "evidence": [
+        "evaluate.py:23-53",
+        "selection.json",
+        "PREDECLARED.json:selection,cross_parent_function,stop"
+      ]
+    }
+  ],
+  "next_directions": [
+    {
+      "priority": "must",
+      "action": "关闭39顺序公共初始化+固定本地recipe；不建1439/候选CSV、不提交，不改变公共/本地steps、loss、rank、seed、初始化或绝对输出权重重试。38/34原失败保留。"
+    },
+    {
+      "priority": "research",
+      "action": "保留局部匹配与正确PEFT基座导出证据，结论仅限该固定初始化比较。公共语料局部收益不替代新增本地独立日期，也不能在更多同窗候选后重置选择历史。"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "PREDECLARED.json; PUBLIC_PARENT.json; CORE_REUSE.json",
+      "supports": "固定38初始化、原训练函数与预算差异、唯一候选及停止。"
+    },
+    {
+      "path": "run_remote.py; trained/DOMAIN_BASE.json; smoke/SMOKE.json",
+      "supports": "公共阶段不重训、derived状态重载、正确基座引用与数值重放。"
+    },
+    {
+      "path": "models/*/prepared.npz; models/*/fit.json; models/*/step_300/adapter_config.json",
+      "supports": "本地输入/采样与34实际逐项匹配、300步、label界限和PEFT保存路径。"
+    },
+    {
+      "path": "selection.json; evaluate.py; TERMINAL.json",
+      "supports": "一次外FIT及严格失败，无1439/接受/官网；本审查未重算solver。"
+    }
+  ],
+  "review_limits": [
+    "只审39新变化，38语料/重叠/公开screen和34原有效证据直接复用，未读其他审查。",
+    "未重训、GPU forward、solver/FIT、下载或读取Sunday/全周原始CSV/1439，未提交；只写本review。",
+    "protocol_pass指实际执行和正确拒绝，不表示新独立盲测或无继承污染；performance_qualified=false，同CSV官网五项各降1%未达成。"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "methods": [
+    "pointwise_balanced",
+    "cell_temporal_balanced",
+    "cell_temporal_rmse",
+    "cell_temporal_lowflow",
+    "cell_temporal_midflow",
+    "cell_temporal_highflow",
+    "cell_temporal_safemax"
+  ],
+  "development_origins": [
+    861,
+    1150
+  ],
+  "confirmation_origin": 1439,
+  "first_stage_results": "All 12 configurations failed cost gate; MAPE improved about 6% at strength .25 but other risks worsened. No 1439 labels checked.",
+  "same_original_gates": true,
+  "strengths": [
+    0.25,
+    0.5,
+    1.0
+  ],
+  "flow_gate": "prediction-only smooth low/mid/high segmentation; no target-conditioned routing",
+  "source_sha256": "d260620a86536576166f9bb1dbc5d8a453c701ec55a80b91c8c9b3a1c4590152"
+}

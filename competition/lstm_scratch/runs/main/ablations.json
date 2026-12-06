@@ -1,0 +1,588 @@
+{
+  "reference": {
+    "id": "enhanced_9ce0c4c627",
+    "config": {
+      "model": "enhanced",
+      "lookback": 288,
+      "hidden": 128,
+      "layers": 1,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "batch_size": 256,
+      "stride": 6,
+      "seed": 42,
+      "loss": "log_mse",
+      "time_features": true,
+      "cell_embedding": true,
+      "seasonal_residual": true,
+      "global_features": true
+    },
+    "folds": [
+      {
+        "origin": 720,
+        "directory": "runs/main/ablations/enhanced_9ce0c4c627/720",
+        "scores": {
+          "MAE": 379478.78358503146,
+          "RMSE": 966372.7707162776,
+          "MAPE": 67.19600113152362,
+          "M3": 43.08128102649026,
+          "M3_n": 39109,
+          "M6": 37.04590298785189,
+          "M6_n": 16690
+        },
+        "reference": {
+          "MAE": 336331.2324989591,
+          "RMSE": 843388.3305108049,
+          "MAPE": 57.411585841986,
+          "M3": 36.73676042128723,
+          "M3_n": 39109,
+          "M6": 33.50841866423636,
+          "M6_n": 16690
+        },
+        "decision": {
+          "relative_mean": 1.1445617505707542,
+          "worst_ratio": 1.172702234286469,
+          "wins": 0,
+          "passes": false
+        },
+        "best_epoch": 6,
+        "parameters": 79881
+      },
+      {
+        "origin": 864,
+        "directory": "runs/main/ablations/enhanced_9ce0c4c627/864",
+        "scores": {
+          "MAE": 376067.8412135322,
+          "RMSE": 885525.6039996141,
+          "MAPE": 61.96739771516834,
+          "M3": 42.24885239052598,
+          "M3_n": 39424,
+          "M6": 37.62141854978283,
+          "M6_n": 16993
+        },
+        "reference": {
+          "MAE": 317630.00953691674,
+          "RMSE": 758999.3629394404,
+          "MAPE": 46.19382310018925,
+          "M3": 35.352205042049285,
+          "M3_n": 39424,
+          "M6": 33.42949297583567,
+          "M6_n": 16993
+        },
+        "decision": {
+          "relative_mean": 1.2025254374277832,
+          "worst_ratio": 1.3414650175363916,
+          "wins": 0,
+          "passes": false
+        },
+        "best_epoch": 9,
+        "parameters": 79881
+      },
+      {
+        "origin": 1008,
+        "directory": "runs/main/ablations/enhanced_9ce0c4c627/1008",
+        "scores": {
+          "MAE": 365115.655699032,
+          "RMSE": 855854.9306819799,
+          "MAPE": 61.46767358220059,
+          "M3": 40.68405852182151,
+          "M3_n": 39316,
+          "M6": 36.8599034411651,
+          "M6_n": 17181
+        },
+        "reference": {
+          "MAE": 326080.37413132214,
+          "RMSE": 808369.5447065053,
+          "MAPE": 53.89533364991156,
+          "M3": 35.94205907921414,
+          "M3_n": 39316,
+          "M6": 33.70458521967644,
+          "M6_n": 17181
+        },
+        "decision": {
+          "relative_mean": 1.108901013832853,
+          "worst_ratio": 1.1405008452397152,
+          "wins": 0,
+          "passes": false
+        },
+        "best_epoch": 1,
+        "parameters": 79881
+      }
+    ],
+    "rank_key": [
+      1.15199606727713,
+      1.3414650175363916,
+      79881
+    ]
+  },
+  "ablations": [
+    {
+      "id": "enhanced_1d3d0e5bf6",
+      "config": {
+        "model": "enhanced",
+        "lookback": 288,
+        "hidden": 128,
+        "layers": 1,
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "batch_size": 256,
+        "stride": 6,
+        "seed": 42,
+        "loss": "log_mse",
+        "time_features": false,
+        "cell_embedding": true,
+        "seasonal_residual": true,
+        "global_features": true
+      },
+      "folds": [
+        {
+          "origin": 720,
+          "directory": "runs/main/ablations/enhanced_1d3d0e5bf6/720",
+          "scores": {
+            "MAE": 379837.8998564698,
+            "RMSE": 961069.680971577,
+            "MAPE": 69.24928945349238,
+            "M3": 43.75058007050747,
+            "M3_n": 39109,
+            "M6": 36.82316628132451,
+            "M6_n": 16690
+          },
+          "reference": {
+            "MAE": 336331.2324989591,
+            "RMSE": 843388.3305108049,
+            "MAPE": 57.411585841986,
+            "M3": 36.73676042128723,
+            "M3_n": 39109,
+            "M6": 33.50841866423636,
+            "M6_n": 16690
+          },
+          "decision": {
+            "relative_mean": 1.1529849221422226,
+            "worst_ratio": 1.2061901520032439,
+            "wins": 0,
+            "passes": false
+          },
+          "best_epoch": 1,
+          "parameters": 78857
+        },
+        {
+          "origin": 864,
+          "directory": "runs/main/ablations/enhanced_1d3d0e5bf6/864",
+          "scores": {
+            "MAE": 374262.51818317187,
+            "RMSE": 906486.0579254454,
+            "MAPE": 65.21889667555473,
+            "M3": 41.79055341438925,
+            "M3_n": 39424,
+            "M6": 37.114866179827,
+            "M6_n": 16993
+          },
+          "reference": {
+            "MAE": 317630.00953691674,
+            "RMSE": 758999.3629394404,
+            "MAPE": 46.19382310018925,
+            "M3": 35.352205042049285,
+            "M3_n": 39424,
+            "M6": 33.42949297583567,
+            "M6_n": 16993
+          },
+          "decision": {
+            "relative_mean": 1.21536617568632,
+            "worst_ratio": 1.4118531937506498,
+            "wins": 0,
+            "passes": false
+          },
+          "best_epoch": 4,
+          "parameters": 78857
+        },
+        {
+          "origin": 1008,
+          "directory": "runs/main/ablations/enhanced_1d3d0e5bf6/1008",
+          "scores": {
+            "MAE": 366315.59092157776,
+            "RMSE": 860891.372927684,
+            "MAPE": 60.81410237663446,
+            "M3": 40.90037730679828,
+            "M3_n": 39316,
+            "M6": 37.22182625255325,
+            "M6_n": 17181
+          },
+          "reference": {
+            "MAE": 326080.37413132214,
+            "RMSE": 808369.5447065053,
+            "MAPE": 53.89533364991156,
+            "M3": 35.94205907921414,
+            "M3_n": 39316,
+            "M6": 33.70458521967644,
+            "M6_n": 17181
+          },
+          "decision": {
+            "relative_mean": 1.1118090541549652,
+            "worst_ratio": 1.1379530932453343,
+            "wins": 0,
+            "passes": false
+          },
+          "best_epoch": 1,
+          "parameters": 78857
+        }
+      ],
+      "rank_key": [
+        1.1600533839945026,
+        1.4118531937506498,
+        78857
+      ],
+      "removed": "time_features"
+    },
+    {
+      "id": "enhanced_7910be4a76",
+      "config": {
+        "model": "enhanced",
+        "lookback": 288,
+        "hidden": 128,
+        "layers": 1,
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "batch_size": 256,
+        "stride": 6,
+        "seed": 42,
+        "loss": "log_mse",
+        "time_features": true,
+        "cell_embedding": false,
+        "seasonal_residual": true,
+        "global_features": true
+      },
+      "folds": [
+        {
+          "origin": 720,
+          "directory": "runs/main/ablations/enhanced_7910be4a76/720",
+          "scores": {
+            "MAE": 374730.10553309566,
+            "RMSE": 931319.6469104864,
+            "MAPE": 66.5644253638807,
+            "M3": 42.07411508214338,
+            "M3_n": 39109,
+            "M6": 36.60385944945029,
+            "M6_n": 16690
+          },
+          "reference": {
+            "MAE": 336331.2324989591,
+            "RMSE": 843388.3305108049,
+            "MAPE": 57.411585841986,
+            "M3": 36.73676042128723,
+            "M3_n": 39109,
+            "M6": 33.50841866423636,
+            "M6_n": 16690
+          },
+          "decision": {
+            "relative_mean": 1.1231037667640629,
+            "worst_ratio": 1.1594249555670884,
+            "wins": 0,
+            "passes": false
+          },
+          "best_epoch": 7,
+          "parameters": 77633
+        },
+        {
+          "origin": 864,
+          "directory": "runs/main/ablations/enhanced_7910be4a76/864",
+          "scores": {
+            "MAE": 372698.6848577847,
+            "RMSE": 919607.5115926943,
+            "MAPE": 64.86287623424435,
+            "M3": 41.288619046123095,
+            "M3_n": 39424,
+            "M6": 36.810760454804594,
+            "M6_n": 16993
+          },
+          "reference": {
+            "MAE": 317630.00953691674,
+            "RMSE": 758999.3629394404,
+            "MAPE": 46.19382310018925,
+            "M3": 35.352205042049285,
+            "M3_n": 39424,
+            "M6": 33.42949297583567,
+            "M6_n": 16993
+          },
+          "decision": {
+            "relative_mean": 1.2116386262863394,
+            "worst_ratio": 1.4041460931597718,
+            "wins": 0,
+            "passes": false
+          },
+          "best_epoch": 13,
+          "parameters": 77633
+        },
+        {
+          "origin": 1008,
+          "directory": "runs/main/ablations/enhanced_7910be4a76/1008",
+          "scores": {
+            "MAE": 359391.96470446495,
+            "RMSE": 841904.3466303501,
+            "MAPE": 58.6167971839157,
+            "M3": 39.9639282681407,
+            "M3_n": 39316,
+            "M6": 36.478904225847195,
+            "M6_n": 17181
+          },
+          "reference": {
+            "MAE": 326080.37413132214,
+            "RMSE": 808369.5447065053,
+            "MAPE": 53.89533364991156,
+            "M3": 35.94205907921414,
+            "M3_n": 39316,
+            "M6": 33.70458521967644,
+            "M6_n": 17181
+          },
+          "decision": {
+            "relative_mean": 1.0850915808391854,
+            "worst_ratio": 1.1118986861621534,
+            "wins": 0,
+            "passes": false
+          },
+          "best_epoch": 13,
+          "parameters": 77633
+        }
+      ],
+      "rank_key": [
+        1.139944657963196,
+        1.4041460931597718,
+        77633
+      ],
+      "removed": "cell_embedding"
+    },
+    {
+      "id": "enhanced_a0e733df41",
+      "config": {
+        "model": "enhanced",
+        "lookback": 288,
+        "hidden": 128,
+        "layers": 1,
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "batch_size": 256,
+        "stride": 6,
+        "seed": 42,
+        "loss": "log_mse",
+        "time_features": true,
+        "cell_embedding": true,
+        "seasonal_residual": false,
+        "global_features": true
+      },
+      "folds": [
+        {
+          "origin": 720,
+          "directory": "runs/main/ablations/enhanced_a0e733df41/720",
+          "scores": {
+            "MAE": 432622.4670577905,
+            "RMSE": 1005187.4997249185,
+            "MAPE": 78.73274211239443,
+            "M3": 46.215346365762215,
+            "M3_n": 39109,
+            "M6": 45.09039261020118,
+            "M6_n": 16690
+          },
+          "reference": {
+            "MAE": 336331.2324989591,
+            "RMSE": 843388.3305108049,
+            "MAPE": 57.411585841986,
+            "M3": 36.73676042128723,
+            "M3_n": 39109,
+            "M6": 33.50841866423636,
+            "M6_n": 16690
+          },
+          "decision": {
+            "relative_mean": 1.2906348296757515,
+            "worst_ratio": 1.371373755971324,
+            "wins": 0,
+            "passes": false
+          },
+          "best_epoch": 5,
+          "parameters": 79881
+        },
+        {
+          "origin": 864,
+          "directory": "runs/main/ablations/enhanced_a0e733df41/864",
+          "scores": {
+            "MAE": 354314.7768671399,
+            "RMSE": 857395.5633952222,
+            "MAPE": 56.8054450129556,
+            "M3": 37.91424454580493,
+            "M3_n": 39424,
+            "M6": 35.84715387830176,
+            "M6_n": 16993
+          },
+          "reference": {
+            "MAE": 317630.00953691674,
+            "RMSE": 758999.3629394404,
+            "MAPE": 46.19382310018925,
+            "M3": 35.352205042049285,
+            "M3_n": 39424,
+            "M6": 33.42949297583567,
+            "M6_n": 16993
+          },
+          "decision": {
+            "relative_mean": 1.1239294384730978,
+            "worst_ratio": 1.2297194992878362,
+            "wins": 0,
+            "passes": false
+          },
+          "best_epoch": 35,
+          "parameters": 79881
+        },
+        {
+          "origin": 1008,
+          "directory": "runs/main/ablations/enhanced_a0e733df41/1008",
+          "scores": {
+            "MAE": 366441.7042793589,
+            "RMSE": 875723.3375542418,
+            "MAPE": 61.47970367883766,
+            "M3": 38.852574444907084,
+            "M3_n": 39316,
+            "M6": 37.87166009367963,
+            "M6_n": 17181
+          },
+          "reference": {
+            "MAE": 326080.37413132214,
+            "RMSE": 808369.5447065053,
+            "MAPE": 53.89533364991156,
+            "M3": 35.94205907921414,
+            "M3_n": 39316,
+            "M6": 33.70458521967644,
+            "M6_n": 17181
+          },
+          "decision": {
+            "relative_mean": 1.1104870162694704,
+            "worst_ratio": 1.140724057451652,
+            "wins": 0,
+            "passes": false
+          },
+          "best_epoch": 13,
+          "parameters": 79881
+        }
+      ],
+      "rank_key": [
+        1.1750170948061065,
+        1.371373755971324,
+        79881
+      ],
+      "removed": "seasonal_residual"
+    },
+    {
+      "id": "enhanced_c320278468",
+      "config": {
+        "model": "enhanced",
+        "lookback": 288,
+        "hidden": 128,
+        "layers": 1,
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "batch_size": 256,
+        "stride": 6,
+        "seed": 42,
+        "loss": "log_mse",
+        "time_features": true,
+        "cell_embedding": true,
+        "seasonal_residual": true,
+        "global_features": false
+      },
+      "folds": [
+        {
+          "origin": 720,
+          "directory": "runs/main/ablations/enhanced_c320278468/720",
+          "scores": {
+            "MAE": 379333.8923498079,
+            "RMSE": 961508.9696897275,
+            "MAPE": 68.76320760185197,
+            "M3": 43.30202463881436,
+            "M3_n": 39109,
+            "M6": 37.045788153971486,
+            "M6_n": 16690
+          },
+          "reference": {
+            "MAE": 336331.2324989591,
+            "RMSE": 843388.3305108049,
+            "MAPE": 57.411585841986,
+            "M3": 36.73676042128723,
+            "M3_n": 39109,
+            "M6": 33.50841866423636,
+            "M6_n": 16690
+          },
+          "decision": {
+            "relative_mean": 1.1499828164139592,
+            "worst_ratio": 1.1977235359968814,
+            "wins": 0,
+            "passes": false
+          },
+          "best_epoch": 6,
+          "parameters": 78857
+        },
+        {
+          "origin": 864,
+          "directory": "runs/main/ablations/enhanced_c320278468/864",
+          "scores": {
+            "MAE": 374403.6069839938,
+            "RMSE": 927009.1470031728,
+            "MAPE": 66.81886971666303,
+            "M3": 41.64276007988237,
+            "M3_n": 39424,
+            "M6": 36.856217701468005,
+            "M6_n": 16993
+          },
+          "reference": {
+            "MAE": 317630.00953691674,
+            "RMSE": 758999.3629394404,
+            "MAPE": 46.19382310018925,
+            "M3": 35.352205042049285,
+            "M3_n": 39424,
+            "M6": 33.42949297583567,
+            "M6_n": 16993
+          },
+          "decision": {
+            "relative_mean": 1.225406617339367,
+            "worst_ratio": 1.446489275670913,
+            "wins": 0,
+            "passes": false
+          },
+          "best_epoch": 1,
+          "parameters": 78857
+        },
+        {
+          "origin": 1008,
+          "directory": "runs/main/ablations/enhanced_c320278468/1008",
+          "scores": {
+            "MAE": 366495.2417350984,
+            "RMSE": 863766.8455531701,
+            "MAPE": 58.33527620744376,
+            "M3": 40.04435614816075,
+            "M3_n": 39316,
+            "M6": 37.518288919095916,
+            "M6_n": 17181
+          },
+          "reference": {
+            "MAE": 326080.37413132214,
+            "RMSE": 808369.5447065053,
+            "MAPE": 53.89533364991156,
+            "M3": 35.94205907921414,
+            "M3_n": 39316,
+            "M6": 33.70458521967644,
+            "M6_n": 17181
+          },
+          "decision": {
+            "relative_mean": 1.1004278438040942,
+            "worst_ratio": 1.1239414291995997,
+            "wins": 0,
+            "passes": false
+          },
+          "best_epoch": 3,
+          "parameters": 78857
+        }
+      ],
+      "rank_key": [
+        1.1586057591858065,
+        1.446489275670913,
+        78857
+      ],
+      "removed": "global_features"
+    }
+  ]
+}

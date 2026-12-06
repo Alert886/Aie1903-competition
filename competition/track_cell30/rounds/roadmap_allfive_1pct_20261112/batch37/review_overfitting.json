@@ -1,0 +1,142 @@
+{
+  "role": "independent_overfitting_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "review_finalized": true,
+  "verdict_scope": "仅审batch37新PathFM资产补测、固定sampler/解码/选择、接口证据边界及实际拒绝；旧来源和冻结06/历史controls有效证据复用，不重跑GPU或solver。",
+  "blockers": [
+    {
+      "kind": "performance",
+      "finding": "唯一pathfm300m外FIT success但signed/split系数全零，minFIT=-2.220446049250313e-14%（浮点零）；较冻结参考.05135939104735643%下降.05135939104737863pp，未达.1%及+.01pp。chosen=None，无1439/CSV/官网资格。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "info",
+      "topic": "真实未执行资产缺口而非旧模型参数扫描",
+      "finding": "旧method_catalog F16明确记录PathFM-300M因2026-10-29权重不可用而未执行，状态不是已测性能失败。当前固定官方代码commit8a3a42c05ce84981bc0fa292d5503b3f2ea22a8b、公开ungated HF revision7a365c501033584acae524dc5fb7331306cf7156及1179989948-byte权重SHA6d0cef...；setup记录验证该size/SHA，vendor全部本地SHA及可用Git blob身份一致。",
+      "implication": "构成具体新资产的一次补测，不是34/36 LoRA、旧model-size/seed或表示重试。只测试一个300M资产不能抹去整个路线先前模型选择和同窗曝光；也不保证官方pretraining、架构或采样机制本身有效。",
+      "evidence": [
+        "PREDECLARED.json:3-4,7",
+        "../../../method_review_20261111/method_catalog.json:F16",
+        "model_metadata.json",
+        "VENDOR_SOURCE.json",
+        "SETUP_TERMINAL.json"
+      ]
+    },
+    {
+      "id": "F2",
+      "severity": "info",
+      "topic": "固定输入及真实未来信息边界",
+      "finding": "两origin沿用33同SHA prefix packet，但仅first30 history和2known clock进入PathFM，未使用187aux、未来source prior或额外raw truth。实际model input分别32×571/860、单32组、requested_horizon289；与prepared context逐位相同（含NaN）。未来target known-mask计数0，只有clock未来mask全1。",
+      "implication": "已知时间协变量不等于真实未来流量；context2048是请求上限，实际仅571/860历史点。模型原生horizon480足够一次289预测，未通过mean递归生成长窗。旧source父模型的Sunday/开发选择继承和两已曝光FIT日期仍在，不能宣传全链新盲测。",
+      "evidence": [
+        "PREDECLARED.json:5-6",
+        "run_remote.py:21-54,75-92",
+        "trained/*_prepared.npz",
+        "trained/*_actual_model_input.npz",
+        "inputs/*.json"
+      ]
+    },
+    {
+      "id": "F3",
+      "severity": "info",
+      "topic": "真实选择次数与路径依赖",
+      "finding": "一个固定294980129参数模型、FP32/ampFalse、128 stratified parallel paths、seed42、one distilled step/Euler、token_budget32768；两origin sampler配置相同，model.set_stream(origin)在调用前固定。仅两FIT预测调用加一次861 same-stream未评分重放，重放逐位相同、max0。内部path_chunked/packed/cache为该固定实现，不是另选sample数或seed。",
+      "implication": "128条coherent路径是一个条件生成器下的相关/分层采样支持，不是128模型、128seed试验或新日期；same-stream重放是重复性检查，不是独立性能复验。网络内32组变量和289lead也不能扩大日期数。固定weights只免除本轮网络训练，外层signed权重及候选admission仍使用FIT labels。",
+      "evidence": [
+        "PREDECLARED.json:6,9-10",
+        "run_remote.py:44-49,65-95",
+        "trained/861.json:sampler_config",
+        "trained/1150.json:sampler_config",
+        "trained/REPLAY.json",
+        "TERMINAL.json"
+      ]
+    },
+    {
+      "id": "F4",
+      "severity": "info",
+      "topic": "经验风险decoder与coherence归因边界",
+      "finding": "完整raw样本128×289×30保留，有限、output SHA匹配，负值861/1150分别7149/5604与metadata一致。固定physical support=max(raw,0)，逐点排序、mass1/128；MAE lower median、RMSE empirical mean、MAPE/tail为固定inverse-positive-support median（denom floor1），空mask回退median，随后action−S cap15%。常数/空mask/manual fixture仅验证decoder，未用于训练或选择。",
+      "implication": "这是经验分布上的点风险代理，不证明真实条件校准、尾部覆盖或官方五风险最优。逐点风险解码未单独检验跨时coherence收益。相对33/34 frozen controls同时改变pretraining/模型规模/生成机制及21Q近似到128经验支持，不能把结果归因于纯架构或coherence单因素。",
+      "evidence": [
+        "PREDECLARED.json:8-9",
+        "evaluate.py:10-35",
+        "DECODER_CHECK.json",
+        "trained/861.npz",
+        "trained/1150.npz"
+      ]
+    },
+    {
+      "id": "F5",
+      "severity": "info",
+      "topic": "依赖偏差明确披露，接口证据非benchmark证据",
+      "finding": "上游pyproject pins Torch2.9.1/Chronos2.3.1/Transformers5.13.0，实际沿用Torch2.14.1+cu130/Chronos2.3.2/Transformers4.57.6。API_PROBE为无真实数据CPU import/build、随机初始化不评分；正式loader使用strict=True state_dict加载，固定vendor源码未改，正式路径有限及same-stream重放通过，未安装/更改依赖。",
+      "implication": "可支持本次接口可运行、checkpoint结构匹配和该环境下重复性，不能声称上游benchmark、原环境数值等价或科学正确性已完全复现。偏差已事前披露且性能门槛未放宽；本轮实际拒绝不需要为取得更多接口证据而扩大测试或更换依赖后重试。",
+      "evidence": [
+        "PREDECLARED.json:6",
+        "vendor/pyproject.txt:18-20",
+        "vendor/src/pathfm/loading.py:60-64",
+        "API_PROBE.json",
+        "trained/environment.json",
+        "SETUP_TERMINAL.json",
+        "trained/REPLAY.json"
+      ]
+    },
+    {
+      "id": "F6",
+      "severity": "info",
+      "topic": "一次外FIT与正确关线",
+      "finding": "仅一次冻结06 signed5外FIT，SLSQP success、1 iteration、violation2.22e-16，所有权重0。参考固定为max(33joint30,34target30)=.0513593910%，不是看分后换controls；eligible=false、chosen=null、selection_frozen=true、late1439_built_or_scored=false、accepted_upgrade=false、official_submission=false。",
+      "implication": "API、native路径生成及重放成功不等于性能合格；浮点零不是正收益。保留native路径、资产来源及接口证据可作研究记录，不能称升级组件。局部signed求解零也不是所有PathFM/flow采样方法不可改善的证明；当前唯一模型/128paths/1step recipe必须按预案关闭，不改sample数、seed、steps、context、transform或重新混权。",
+      "evidence": [
+        "PREDECLARED.json:9-10",
+        "evaluate.py:38-45",
+        "selection.json",
+        "TERMINAL.json"
+      ]
+    }
+  ],
+  "next_directions": [
+    {
+      "priority": "must",
+      "action": "保持当前单资产/单采样recipe关闭；不建1439/候选CSV、不提交，不做模型size、sample-count、seed、ODE-step、context、packing、representation或signed权重重试。冻结controls不替补。"
+    },
+    {
+      "priority": "research",
+      "action": "保留带归属的原始路径及环境偏差说明，将结论限制为该固定recipe的负结果。若未来另立实质新机制，先登记并优先增加真实不同日期证据；不要把coherent paths或同stream重放当独立日期。"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "PREDECLARED.json; model_metadata.json; model_config.json; VENDOR_SOURCE.json",
+      "supports": "一个当前可用固定新资产、pinned code/weights、checkpoint配置差异和一次性测试合同。"
+    },
+    {
+      "path": "../../../method_review_20261111/method_catalog.json:F16",
+      "supports": "旧记录为未执行资产受阻，区别于旧模型性能失败或扫描重试。"
+    },
+    {
+      "path": "inputs/*.npz; trained/*_prepared.npz; trained/*_actual_model_input.npz",
+      "supports": "仅现有weekday cache、单32组、实际历史/known-mask与模型输入一致；最小只读复核。"
+    },
+    {
+      "path": "trained/*json; trained/REPLAY.json; trained/*npz",
+      "supports": "固定128sample/1step/seed42、路径原始负值完整、有限与未评分重放通过。"
+    },
+    {
+      "path": "API_PROBE.json; SETUP_TERMINAL.json; vendor/pyproject.txt; vendor/src/pathfm/loading.py",
+      "supports": "明确依赖pin差异、随机probe不评分、strict state加载与无新依赖修改；接口证据边界。"
+    },
+    {
+      "path": "evaluate.py; DECODER_CHECK.json; selection.json; TERMINAL.json",
+      "supports": "经验风险decoder、一次FIT、原门槛严格拒绝、无1439/CSV/官网。"
+    }
+  ],
+  "review_limits": [
+    "只审本轮新资产/选择及必要旧F16目录事实；旧sources/solver审计复用，未读其他审查报告。",
+    "未GPU推理/训练、未重跑求解/decoder测试、未下载或安装，未读Sunday/全周原始CSV或1439，未提交；只写本review。",
+    "protocol_pass认可固定执行和正确失败关线，不代表上游benchmark复现、无历史选择污染或性能资格；官网同CSV五项各降1%未达成。"
+  ]
+}

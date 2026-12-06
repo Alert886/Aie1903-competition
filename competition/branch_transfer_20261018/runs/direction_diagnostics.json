@@ -1,0 +1,138 @@
+{
+  "DEV_only": true,
+  "CONF_read": false,
+  "not_new_selection": true,
+  "rows": [
+    {
+      "structure": "additive",
+      "published_mean_ratio_derivative_per_alpha": {
+        "MAE": 7.965218129512483e-05,
+        "RMSE": 0.005487334111581597,
+        "MAPE": 0.00032610960534834474,
+        "M3": -0.007758588513566804,
+        "M6": 0.0009993177441286435
+      },
+      "published_mean_ratio_derivative_per_cal": {
+        "MAE": -0.17274148121007915,
+        "RMSE": -0.25148299324786066,
+        "MAPE": 0.8066259349388979,
+        "M3": 0.3307730005362879,
+        "M6": -0.47146577572093573
+      },
+      "target_objective_derivative": [
+        -0.00017196278209828536,
+        0.04409854691353997
+      ],
+      "tangent_constraints": [
+        {
+          "excluded": null,
+          "linearized_nonzero_direction_feasible": false,
+          "best_cal_per_alpha": null,
+          "best_target_ratio_derivative": null,
+          "diagnostic_not_an_additional_fit": true
+        },
+        {
+          "excluded": "MAE",
+          "linearized_nonzero_direction_feasible": false,
+          "best_cal_per_alpha": null,
+          "best_target_ratio_derivative": null,
+          "diagnostic_not_an_additional_fit": true
+        },
+        {
+          "excluded": "RMSE",
+          "linearized_nonzero_direction_feasible": false,
+          "best_cal_per_alpha": null,
+          "best_target_ratio_derivative": null,
+          "diagnostic_not_an_additional_fit": true
+        },
+        {
+          "excluded": "MAPE",
+          "linearized_nonzero_direction_feasible": true,
+          "best_cal_per_alpha": 0.02181990138066037,
+          "best_target_ratio_derivative": 0.0007902631625855815,
+          "diagnostic_not_an_additional_fit": true
+        },
+        {
+          "excluded": "M3",
+          "linearized_nonzero_direction_feasible": false,
+          "best_cal_per_alpha": null,
+          "best_target_ratio_derivative": null,
+          "diagnostic_not_an_additional_fit": true
+        },
+        {
+          "excluded": "M6",
+          "linearized_nonzero_direction_feasible": false,
+          "best_cal_per_alpha": null,
+          "best_target_ratio_derivative": null,
+          "diagnostic_not_an_additional_fit": true
+        }
+      ]
+    },
+    {
+      "structure": "relative",
+      "published_mean_ratio_derivative_per_alpha": {
+        "MAE": 0.0007906224756636165,
+        "RMSE": 0.0031393905493966325,
+        "MAPE": 0.010468120143349321,
+        "M3": -0.004499211526651228,
+        "M6": 0.0019840253329121704
+      },
+      "published_mean_ratio_derivative_per_cal": {
+        "MAE": -0.17274148121007915,
+        "RMSE": -0.25148299324786066,
+        "MAPE": 0.8066259349388979,
+        "M3": 0.3307730005362879,
+        "M6": -0.47146577572093573
+      },
+      "target_objective_derivative": [
+        0.002286807223089043,
+        0.04409854691353997
+      ],
+      "tangent_constraints": [
+        {
+          "excluded": null,
+          "linearized_nonzero_direction_feasible": false,
+          "best_cal_per_alpha": null,
+          "best_target_ratio_derivative": null,
+          "diagnostic_not_an_additional_fit": true
+        },
+        {
+          "excluded": "MAE",
+          "linearized_nonzero_direction_feasible": false,
+          "best_cal_per_alpha": null,
+          "best_target_ratio_derivative": null,
+          "diagnostic_not_an_additional_fit": true
+        },
+        {
+          "excluded": "RMSE",
+          "linearized_nonzero_direction_feasible": false,
+          "best_cal_per_alpha": null,
+          "best_target_ratio_derivative": null,
+          "diagnostic_not_an_additional_fit": true
+        },
+        {
+          "excluded": "MAPE",
+          "linearized_nonzero_direction_feasible": true,
+          "best_cal_per_alpha": 0.012483510351343962,
+          "best_target_ratio_derivative": 0.0028373118899634466,
+          "diagnostic_not_an_additional_fit": true
+        },
+        {
+          "excluded": "M3",
+          "linearized_nonzero_direction_feasible": false,
+          "best_cal_per_alpha": null,
+          "best_target_ratio_derivative": null,
+          "diagnostic_not_an_additional_fit": true
+        },
+        {
+          "excluded": "M6",
+          "linearized_nonzero_direction_feasible": false,
+          "best_cal_per_alpha": null,
+          "best_target_ratio_derivative": null,
+          "diagnostic_not_an_additional_fit": true
+        }
+      ]
+    }
+  ],
+  "interpretation": "At zero, the transferred pure delta improves only M3 on average against publishedg; MAE/RMSE/MAPE/M6 derivatives worsen. Calibration can compensate some but protected4or5 constraints prevent an objective-improving infinitesimal feasible change. Tangent LP is explanatory only, no new prediction/weight chosen."
+}

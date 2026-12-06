@@ -1,0 +1,15 @@
+{
+  "diagnostic_only": true,
+  "uses_outer_evaluation_labels": true,
+  "promotable": false,
+  "no_predictions_exported": true,
+  "expert_count": 19,
+  "global_simplex_joint_mae_rmse_reduction_pct": {
+    "MAE": 0.2906613706145311,
+    "RMSE": 0.9312906356085282,
+    "MAPE": -2.8619604926129805,
+    "MAPE_ge_300000": -1.5912081866066519,
+    "MAPE_ge_1000000": 0.5975597931479171
+  },
+  "note": "Optimistically fits convex weights directly to the 3 outer forward windows (861, 1150, 1439); shows that within the 19-expert causal pool (4 foundation models x raw/log quantiles & integrals + LSTM + 3 state trees + 2 Fourier models), the global simplex ceiling is ~0.43% on MAE and ~0.93%-1.01% on RMSE, below +1.5% simultaneous improvement."
+}

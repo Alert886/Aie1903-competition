@@ -1,0 +1,12 @@
+{
+  "batch": 6,
+  "status_at_registration": "not_run",
+  "experiment": "E16-signed controlled follow-up on the NEW five-risk teacher banks from batch05",
+  "trigger": "Batch05 nonnegative mixtures returned zero; post-fit single-head diagnostics showed every positive teacher worsened FIT MAE. Test whether bounded shared reverse shrinkage can correct these new teachers' systematic directions. This is a within-family sign ablation, not a new model or old15D/25D bank resweep.",
+  "reuse": "Identical existing matched/native21 FIT teacher outputs, base, features, labels and caps; no retraining at FIT origins and no changes to batch05 rejection.",
+  "method": "Represent five signed weights as positive/negative parts, ten nonnegative variables each<=.5 and total<=1, keeping physical correction <=15% of parent. Same exact physical risk functions. One SLSQP250-iteration solve per fixed recipe, no retries; small L2 on actual signed weights.",
+  "selection": "FIT861/1150 only, require solver success, actual violation<=1e-8, minimum five-risk improvement>=0.1%. Prefer native21 only if it beats matched minimum by>=0.01pp, otherwise prefer eligible simpler matched. Freeze choice/weights before training/scoring1439.",
+  "postfreeze": "Only if an arm qualifies, create1439 teacher using unchanged forward recipe, prior336/861/1150 and same frozen five coefficients. Original three-window0.01% gate plus predeclared R65/R81 additive-transfer diagnostics must pass; no exact historical Second claim. If fail, reject whole upgrade without selecting a different arm after1439.",
+  "capacity_limit": "No further pure weight-only search on this same frozen5-head class if this contrast fails. A later trial needs new input or different causal mechanism with explicit evidence.",
+  "boundary": "Sunday stays closed; old frozen parents' legacy inheritance explicit. Three historical windows are already exposed development diagnostics. No official submission from this script."
+}

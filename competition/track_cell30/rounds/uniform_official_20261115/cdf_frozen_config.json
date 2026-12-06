@@ -1,0 +1,25 @@
+{
+  "arms": [
+    "nominal_joint",
+    "global_joint",
+    "group_joint",
+    "group_median",
+    "group_mean",
+    "group_mask1m",
+    "prequential_fair"
+  ],
+  "fixed_blend": 0.25,
+  "action_bound": ".2 * baseline",
+  "joint_loss_weights": [
+    0.3,
+    0.3,
+    0.1,
+    0.15,
+    0.15
+  ],
+  "global_cdf_empirical_weight": 0.5,
+  "group_strength": "min(.5,n/(n+4000))",
+  "fair_max_total_weight": 0.35,
+  "selection": "fixed ablations; no parameter search on 1439",
+  "target_loss": "same five scoring metrics; RMSE optimization surrogate is normalized MSE/2"
+}

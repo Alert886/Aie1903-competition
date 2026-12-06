@@ -1,0 +1,774 @@
+{
+  "status": "confirmation_completed",
+  "upgrade": false,
+  "one_percent_goal": false,
+  "read_as_independent_blind_test": false,
+  "historical_windows_previously_exposed": true,
+  "metric_order": [
+    "MAE",
+    "RMSE",
+    "MAPE",
+    "M3",
+    "M6"
+  ],
+  "positive_gain_means_error_reduction": true,
+  "original_target": "accuracy_seed_next/runs/objective_blend/equal_average",
+  "published_reference": "foundation_gate_20261018/runs/final/load1000000_all_exclude_M6",
+  "development_fits": 48,
+  "matched_calibration_controls": 6,
+  "development_eligible": 2,
+  "frozen_order": [
+    "lightgbm_raw_c576_exclude_M6",
+    "lightgbm_raw_c576_exclude_MAPE"
+  ],
+  "best_nonzero_development_diagnostic": {
+    "name": "lightgbm_raw_c576_exclude_M6",
+    "coefficients": [
+      0.07944363081823488,
+      -0.004999999999999994
+    ],
+    "family": "lightgbm",
+    "eligible_for_freeze": true,
+    "target": {
+      "mean_gain_percent": 1.2147593457131678,
+      "metric_gain_percent": {
+        "MAE": 0.7170151845312112,
+        "RMSE": 0.4979833905809805,
+        "MAPE": 2.7318296816318477,
+        "M3": 1.5799854195785556,
+        "M6": 0.5469830522433106
+      },
+      "metric_wins": 5,
+      "fold_wins": 3,
+      "worst_single_deterioration_percent": 0.6576272770367764,
+      "eligible": true
+    },
+    "published": {
+      "mean_gain_percent": 0.10466641535591403,
+      "metric_gain_percent": {
+        "MAE": 0.0417922670565396,
+        "RMSE": 0.49433549597727167,
+        "MAPE": 0.010000000000209841,
+        "M3": 0.02392332122483909,
+        "M6": -0.04671900747930113
+      },
+      "metric_wins": 4,
+      "fold_wins": 2,
+      "worst_single_deterioration_percent": 0.5482856432762251,
+      "eligible": true
+    }
+  },
+  "best_per_family_diagnostic": {
+    "tabicl": [
+      {
+        "name": "tabicl_raw_c576_exclude_M3",
+        "coefficients": [
+          2.2488946798840904e-15,
+          -8.972868651313334e-09
+        ],
+        "family": "tabicl",
+        "eligible_for_freeze": false,
+        "target": {
+          "mean_gain_percent": 1.110182017482697,
+          "metric_gain_percent": {
+            "MAE": 0.675490806464174,
+            "RMSE": -2.2477804062503992e-07,
+            "MAPE": 2.7247048968908394,
+            "M3": 1.5570414801731047,
+            "M6": 0.5936731286633745
+          },
+          "metric_wins": 4,
+          "fold_wins": 2,
+          "worst_single_deterioration_percent": 1.6257604928568758,
+          "eligible": true
+        },
+        "published": {
+          "mean_gain_percent": 4.337636916318388e-08,
+          "metric_gain_percent": {
+            "MAE": -1.5499865835266746e-07,
+            "RMSE": -2.2565238566585322e-07,
+            "MAPE": 7.237747845501019e-07,
+            "M3": 2.9679826374362506e-07,
+            "M6": -4.2304002523252393e-07
+          },
+          "metric_wins": 0,
+          "fold_wins": 0,
+          "worst_single_deterioration_percent": 5.082869014572111e-07,
+          "eligible": false
+        }
+      }
+    ],
+    "lightgbm": [
+      {
+        "name": "lightgbm_raw_c576_exclude_M6",
+        "coefficients": [
+          0.07944363081823488,
+          -0.004999999999999994
+        ],
+        "family": "lightgbm",
+        "eligible_for_freeze": true,
+        "target": {
+          "mean_gain_percent": 1.2147593457131678,
+          "metric_gain_percent": {
+            "MAE": 0.7170151845312112,
+            "RMSE": 0.4979833905809805,
+            "MAPE": 2.7318296816318477,
+            "M3": 1.5799854195785556,
+            "M6": 0.5469830522433106
+          },
+          "metric_wins": 5,
+          "fold_wins": 3,
+          "worst_single_deterioration_percent": 0.6576272770367764,
+          "eligible": true
+        },
+        "published": {
+          "mean_gain_percent": 0.10466641535591403,
+          "metric_gain_percent": {
+            "MAE": 0.0417922670565396,
+            "RMSE": 0.49433549597727167,
+            "MAPE": 0.010000000000209841,
+            "M3": 0.02392332122483909,
+            "M6": -0.04671900747930113
+          },
+          "metric_wins": 4,
+          "fold_wins": 2,
+          "worst_single_deterioration_percent": 0.5482856432762251,
+          "eligible": true
+        }
+      }
+    ]
+  },
+  "selected_development": [
+    {
+      "name": "lightgbm_raw_c576_exclude_M6",
+      "coefficients": [
+        0.07944363081823488,
+        -0.004999999999999994
+      ],
+      "family": "lightgbm",
+      "eligible_for_freeze": true,
+      "target": {
+        "mean_gain_percent": 1.2147593457131678,
+        "metric_gain_percent": {
+          "MAE": 0.7170151845312112,
+          "RMSE": 0.4979833905809805,
+          "MAPE": 2.7318296816318477,
+          "M3": 1.5799854195785556,
+          "M6": 0.5469830522433106
+        },
+        "metric_wins": 5,
+        "fold_wins": 3,
+        "worst_single_deterioration_percent": 0.6576272770367764,
+        "eligible": true
+      },
+      "published": {
+        "mean_gain_percent": 0.10466641535591403,
+        "metric_gain_percent": {
+          "MAE": 0.0417922670565396,
+          "RMSE": 0.49433549597727167,
+          "MAPE": 0.010000000000209841,
+          "M3": 0.02392332122483909,
+          "M6": -0.04671900747930113
+        },
+        "metric_wins": 4,
+        "fold_wins": 2,
+        "worst_single_deterioration_percent": 0.5482856432762251,
+        "eligible": true
+      }
+    },
+    {
+      "name": "lightgbm_raw_c576_exclude_MAPE",
+      "coefficients": [
+        0.037975349840047905,
+        -0.001981232477767312
+      ],
+      "family": "lightgbm",
+      "eligible_for_freeze": true,
+      "target": {
+        "mean_gain_percent": 1.1700157397586008,
+        "metric_gain_percent": {
+          "MAE": 0.7165669770550331,
+          "RMSE": 0.2595594393368317,
+          "MAPE": 2.7038752581157066,
+          "M3": 1.566592103840192,
+          "M6": 0.6034849204452741
+        },
+        "metric_wins": 5,
+        "fold_wins": 3,
+        "worst_single_deterioration_percent": 1.1400521487693105,
+        "eligible": true
+      },
+      "published": {
+        "mean_gain_percent": 0.0597918782272,
+        "metric_gain_percent": {
+          "MAE": 0.0413503051309938,
+          "RMSE": 0.2578065465608348,
+          "MAPE": -0.020197460555859692,
+          "M3": 0.009999999999976694,
+          "M6": 0.010000000000098819
+        },
+        "metric_wins": 4,
+        "fold_wins": 2,
+        "worst_single_deterioration_percent": 0.28022018752460465,
+        "eligible": true
+      }
+    }
+  ],
+  "method_credit": "LightGBM uses exactly the same prefix-only feature matrices. A tree-only win cannot be attributed to TabICL.",
+  "anchor_gain_note": "A zero expert coefficient returns the published anchor (possibly scalar calibration); its gain over the older target is not improvement from the new family.",
+  "evidence_sha256": {
+    "protocol.json": "9fa10634dc45ab4b7c7197cce7671efaa358b0283e74a135cff0095140a70877",
+    "source_registration.json": "7ef600f2ca07e44bd0e9269f749e788a63d8e95082b34a07968756f9b5248294",
+    "runs/development.json": "1f2205bc8541c97d78718de9486941afe33f245b15f85a8aee7be6c8cf7fe1b7",
+    "runs/frozen.json": "b63c474b8b7d0b25153e02edff207470ae1189525dbffecc5bc0681994ca43a1",
+    "runs/independent_audit.json": "1b3d3d7f7714488a9d2b3b5f221f7c5fb8d79154e498b03fc80f0acb7006efe6",
+    "runs/confirmation.json": "cc0e878735fe04b88162ee6f5871b860e4730d0349ba51b99a19f7208754c1cd"
+  },
+  "failure_diagnostics": {
+    "optimizer_unsuccessful": 46,
+    "constraint_slack_below_tolerance": 46,
+    "published_user_requirements_failed": 41,
+    "target_user_requirements_failed": 0,
+    "actual_user_rule_but_failed_registered_fit_gate": [
+      {
+        "name": "lightgbm_raw_c576_exclude_none",
+        "coefficients": [
+          0.015103012770567924,
+          -0.0009260585407364694
+        ],
+        "family": "lightgbm",
+        "eligible_for_freeze": false,
+        "target": {
+          "mean_gain_percent": 1.1373340336633841,
+          "metric_gain_percent": {
+            "MAE": 0.6928587865026259,
+            "RMSE": 0.10209882448458663,
+            "MAPE": 2.729052214387606,
+            "M3": 1.5681568430705783,
+            "M6": 0.5945034998714682
+          },
+          "metric_wins": 5,
+          "fold_wins": 3,
+          "worst_single_deterioration_percent": 1.4308203226686134,
+          "eligible": true
+        },
+        "published": {
+          "mean_gain_percent": 0.02721574739084076,
+          "metric_gain_percent": {
+            "MAE": 0.017475047508896946,
+            "RMSE": 0.10137796561825452,
+            "MAPE": 0.004939085464183979,
+            "M3": 0.011403333041670738,
+            "M6": 0.0008833053211865227
+          },
+          "metric_wins": 5,
+          "fold_wins": 2,
+          "worst_single_deterioration_percent": 0.09749233751581432,
+          "eligible": true
+        }
+      },
+      {
+        "name": "lightgbm_raw_c576_exclude_MAE",
+        "coefficients": [
+          0.015103019062137199,
+          -0.0009260736259879399
+        ],
+        "family": "lightgbm",
+        "eligible_for_freeze": false,
+        "target": {
+          "mean_gain_percent": 1.1373341034365936,
+          "metric_gain_percent": {
+            "MAE": 0.692858531133167,
+            "RMSE": 0.1020984947472825,
+            "MAPE": 2.7290533672951867,
+            "M3": 1.5681573221173584,
+            "M6": 0.594502801889929
+          },
+          "metric_wins": 5,
+          "fold_wins": 3,
+          "worst_single_deterioration_percent": 1.4308204437989858,
+          "eligible": true
+        },
+        "published": {
+          "mean_gain_percent": 0.027215823375903447,
+          "metric_gain_percent": {
+            "MAE": 0.0174747898692984,
+            "RMSE": 0.10137763415757339,
+            "MAPE": 0.004940270854125739,
+            "M3": 0.01140381917328348,
+            "M6": 0.0008826028253250406
+          },
+          "metric_wins": 5,
+          "fold_wins": 2,
+          "worst_single_deterioration_percent": 0.09749122957212197,
+          "eligible": true
+        }
+      },
+      {
+        "name": "lightgbm_raw_c576_exclude_RMSE",
+        "coefficients": [
+          0.015121332802421937,
+          -0.0009086219126333262
+        ],
+        "family": "lightgbm",
+        "eligible_for_freeze": false,
+        "target": {
+          "mean_gain_percent": 1.1372890872927366,
+          "metric_gain_percent": {
+            "MAE": 0.6932061624674746,
+            "RMSE": 0.1026899096105538,
+            "MAPE": 2.7276015620239846,
+            "M3": 1.5675669991752739,
+            "M6": 0.5953808031863517
+          },
+          "metric_wins": 5,
+          "fold_wins": 3,
+          "worst_single_deterioration_percent": 1.430332686122382,
+          "eligible": true
+        },
+        "published": {
+          "mean_gain_percent": 0.02716304089073196,
+          "metric_gain_percent": {
+            "MAE": 0.017825453705222483,
+            "RMSE": 0.10196998513599675,
+            "MAPE": 0.003448404670824967,
+            "M3": 0.010804987149815037,
+            "M6": 0.0017663737918560685
+          },
+          "metric_wins": 5,
+          "fold_wins": 2,
+          "worst_single_deterioration_percent": 0.09906495986056196,
+          "eligible": true
+        }
+      },
+      {
+        "name": "lightgbm_raw_c576_exclude_M3",
+        "coefficients": [
+          0.015103020217067135,
+          -0.0009260764021010651
+        ],
+        "family": "lightgbm",
+        "eligible_for_freeze": false,
+        "target": {
+          "mean_gain_percent": 1.1373341162727368,
+          "metric_gain_percent": {
+            "MAE": 0.692858484131964,
+            "RMSE": 0.10209843404250796,
+            "MAPE": 2.729053579476126,
+            "M3": 1.5681574102795692,
+            "M6": 0.5945026734334946
+          },
+          "metric_wins": 5,
+          "fold_wins": 3,
+          "worst_single_deterioration_percent": 1.4308204661297674,
+          "eligible": true
+        },
+        "published": {
+          "mean_gain_percent": 0.027215837355298866,
+          "metric_gain_percent": {
+            "MAE": 0.017474742450263037,
+            "RMSE": 0.10137757313577467,
+            "MAPE": 0.004940489013016691,
+            "M3": 0.011403908639318061,
+            "M6": 0.000882473538066364
+          },
+          "metric_wins": 5,
+          "fold_wins": 2,
+          "worst_single_deterioration_percent": 0.09749102564615697,
+          "eligible": true
+        }
+      },
+      {
+        "name": "lightgbm_log1p_c576_exclude_M6",
+        "coefficients": [
+          0.016449031935611647,
+          -0.0008668980264424667
+        ],
+        "family": "lightgbm",
+        "eligible_for_freeze": false,
+        "target": {
+          "mean_gain_percent": 1.1213049907421224,
+          "metric_gain_percent": {
+            "MAE": 0.6768375364527124,
+            "RMSE": 0.07669946304819097,
+            "MAPE": 2.7331003523598074,
+            "M3": 1.5598729475291506,
+            "M6": 0.5600146543207174
+          },
+          "metric_wins": 5,
+          "fold_wins": 2,
+          "worst_single_deterioration_percent": 1.6375336287870246,
+          "eligible": true
+        },
+        "published": {
+          "mean_gain_percent": 0.011353750590592515,
+          "metric_gain_percent": {
+            "MAE": 0.0016250579613519278,
+            "RMSE": 0.07748412639368985,
+            "MAPE": 0.008546592008273901,
+            "M3": 0.002954994580595116,
+            "M6": -0.03384201799097042
+          },
+          "metric_wins": 4,
+          "fold_wins": 2,
+          "worst_single_deterioration_percent": 0.07688091223592153,
+          "eligible": true
+        }
+      }
+    ],
+    "counts_may_overlap": true,
+    "no_override_of_registered_selector": true
+  },
+  "native_experts_development": [
+    {
+      "name": "tabicl_raw_c576",
+      "coefficients": null,
+      "family": "tabicl",
+      "eligible_for_freeze": null,
+      "target": {
+        "mean_gain_percent": -214.17918725279944,
+        "metric_gain_percent": {
+          "MAE": -78.54159929124975,
+          "RMSE": -45.51385844380551,
+          "MAPE": -826.1130541991643,
+          "M3": -96.69252164078597,
+          "M6": -24.034902688991934
+        },
+        "metric_wins": 0,
+        "fold_wins": 0,
+        "worst_single_deterioration_percent": 1157.0695480983975,
+        "eligible": false
+      },
+      "published": {
+        "mean_gain_percent": -219.8120337125716,
+        "metric_gain_percent": {
+          "MAE": -79.77641110177058,
+          "RMSE": -45.531023664259365,
+          "MAPE": -849.2064301731464,
+          "M3": -99.76815826984861,
+          "M6": -24.778145353833004
+        },
+        "metric_wins": 0,
+        "fold_wins": 0,
+        "worst_single_deterioration_percent": 1166.9612831100862,
+        "eligible": false
+      }
+    },
+    {
+      "name": "tabicl_log1p_c576",
+      "coefficients": null,
+      "family": "tabicl",
+      "eligible_for_freeze": null,
+      "target": {
+        "mean_gain_percent": -29.144079945343137,
+        "metric_gain_percent": {
+          "MAE": -14.009580518265462,
+          "RMSE": -11.183854187718367,
+          "MAPE": -98.59046755477043,
+          "M3": -10.290888711892453,
+          "M6": -11.645608754068926
+        },
+        "metric_wins": 0,
+        "fold_wins": 0,
+        "worst_single_deterioration_percent": 114.9940815528046,
+        "eligible": false
+      },
+      "published": {
+        "mean_gain_percent": -30.766155770279035,
+        "metric_gain_percent": {
+          "MAE": -14.76370548557242,
+          "RMSE": -11.109304129678566,
+          "MAPE": -103.64297719910964,
+          "M3": -12.016007923739181,
+          "M6": -12.298784113295437
+        },
+        "metric_wins": 0,
+        "fold_wins": 0,
+        "worst_single_deterioration_percent": 116.48848237410326,
+        "eligible": false
+      }
+    },
+    {
+      "name": "tabicl_raw_fullprefix",
+      "coefficients": null,
+      "family": "tabicl",
+      "eligible_for_freeze": null,
+      "target": {
+        "mean_gain_percent": -107.5085936501977,
+        "metric_gain_percent": {
+          "MAE": -54.65166192891342,
+          "RMSE": -26.291338182148284,
+          "MAPE": -366.0975806717278,
+          "M3": -75.70537697182232,
+          "M6": -14.797010496376629
+        },
+        "metric_wins": 0,
+        "fold_wins": 0,
+        "worst_single_deterioration_percent": 401.8235866529644,
+        "eligible": false
+      },
+      "published": {
+        "mean_gain_percent": -110.90939884181306,
+        "metric_gain_percent": {
+          "MAE": -55.69332493343999,
+          "RMSE": -26.328613372438237,
+          "MAPE": -378.6472164449669,
+          "M3": -78.40218721546873,
+          "M6": -15.475652242751359
+        },
+        "metric_wins": 0,
+        "fold_wins": 0,
+        "worst_single_deterioration_percent": 405.3117086264851,
+        "eligible": false
+      }
+    },
+    {
+      "name": "tabicl_log1p_fullprefix",
+      "coefficients": null,
+      "family": "tabicl",
+      "eligible_for_freeze": null,
+      "target": {
+        "mean_gain_percent": -25.437807440436355,
+        "metric_gain_percent": {
+          "MAE": -11.74102260750647,
+          "RMSE": -8.854494133916567,
+          "MAPE": -90.26635948571399,
+          "M3": -7.139708451191784,
+          "M6": -9.187452523852935
+        },
+        "metric_wins": 0,
+        "fold_wins": 0,
+        "worst_single_deterioration_percent": 103.38606799012683,
+        "eligible": false
+      },
+      "published": {
+        "mean_gain_percent": -27.13139210892237,
+        "metric_gain_percent": {
+          "MAE": -12.510033685291667,
+          "RMSE": -8.841090569283395,
+          "MAPE": -95.60710181266768,
+          "M3": -8.857521150418357,
+          "M6": -9.841213326950871
+        },
+        "metric_wins": 0,
+        "fold_wins": 0,
+        "worst_single_deterioration_percent": 104.986489456601,
+        "eligible": false
+      }
+    },
+    {
+      "name": "lightgbm_raw_c576",
+      "coefficients": null,
+      "family": "lightgbm",
+      "eligible_for_freeze": null,
+      "target": {
+        "mean_gain_percent": -36.52188385815829,
+        "metric_gain_percent": {
+          "MAE": -14.659096449604903,
+          "RMSE": -2.9621346820007277,
+          "MAPE": -137.35167730742893,
+          "M3": -21.387560888341838,
+          "M6": -6.248949963415118
+        },
+        "metric_wins": 0,
+        "fold_wins": 0,
+        "worst_single_deterioration_percent": 203.98209336887993,
+        "eligible": false
+      },
+      "published": {
+        "mean_gain_percent": -38.34007696698758,
+        "metric_gain_percent": {
+          "MAE": -15.457257945310076,
+          "RMSE": -2.9875358475996094,
+          "MAPE": -143.09252839280987,
+          "M3": -23.28356681556416,
+          "M6": -6.8794958336543255
+        },
+        "metric_wins": 0,
+        "fold_wins": 0,
+        "worst_single_deterioration_percent": 206.0950403240219,
+        "eligible": false
+      }
+    },
+    {
+      "name": "lightgbm_log1p_c576",
+      "coefficients": null,
+      "family": "lightgbm",
+      "eligible_for_freeze": null,
+      "target": {
+        "mean_gain_percent": -25.791566332201054,
+        "metric_gain_percent": {
+          "MAE": -12.79718297054735,
+          "RMSE": -8.047532465435769,
+          "MAPE": -80.06182502445103,
+          "M3": -16.339296369743895,
+          "M6": -11.711994830827098
+        },
+        "metric_wins": 0,
+        "fold_wins": 0,
+        "worst_single_deterioration_percent": 107.67998318815782,
+        "eligible": false
+      },
+      "published": {
+        "mean_gain_percent": -27.319340979515427,
+        "metric_gain_percent": {
+          "MAE": -13.554100965764881,
+          "RMSE": -8.012095120439412,
+          "MAPE": -84.47119395338953,
+          "M3": -18.177205411122554,
+          "M6": -12.3821094468608
+        },
+        "metric_wins": 0,
+        "fold_wins": 0,
+        "worst_single_deterioration_percent": 109.12354449553013,
+        "eligible": false
+      }
+    },
+    {
+      "name": "lightgbm_raw_fullprefix",
+      "coefficients": null,
+      "family": "lightgbm",
+      "eligible_for_freeze": null,
+      "target": {
+        "mean_gain_percent": -30.758597873654068,
+        "metric_gain_percent": {
+          "MAE": -13.94156997139422,
+          "RMSE": -6.5034977173561215,
+          "MAPE": -100.45764216577706,
+          "M3": -22.570326506896986,
+          "M6": -10.319953006846095
+        },
+        "metric_wins": 0,
+        "fold_wins": 0,
+        "worst_single_deterioration_percent": 137.49248315561607,
+        "eligible": false
+      },
+      "published": {
+        "mean_gain_percent": -32.55902816699767,
+        "metric_gain_percent": {
+          "MAE": -14.725679483205155,
+          "RMSE": -6.4788476918510085,
+          "MAPE": -106.08603127098135,
+          "M3": -24.52306896314298,
+          "M6": -10.981513425807798
+        },
+        "metric_wins": 0,
+        "fold_wins": 0,
+        "worst_single_deterioration_percent": 139.14326795544255,
+        "eligible": false
+      }
+    },
+    {
+      "name": "lightgbm_log1p_fullprefix",
+      "coefficients": null,
+      "family": "lightgbm",
+      "eligible_for_freeze": null,
+      "target": {
+        "mean_gain_percent": -23.80796163961776,
+        "metric_gain_percent": {
+          "MAE": -11.784737729937444,
+          "RMSE": -5.62778024767745,
+          "MAPE": -76.52269284564464,
+          "M3": -14.834468711556559,
+          "M6": -10.270128663272793
+        },
+        "metric_wins": 0,
+        "fold_wins": 0,
+        "worst_single_deterioration_percent": 100.13640111420914,
+        "eligible": false
+      },
+      "published": {
+        "mean_gain_percent": -25.489601859683162,
+        "metric_gain_percent": {
+          "MAE": -12.562094840310124,
+          "RMSE": -5.598990059679498,
+          "MAPE": -81.67701572965467,
+          "M3": -16.67526521783771,
+          "M6": -10.934643450933734
+        },
+        "metric_wins": 0,
+        "fold_wins": 0,
+        "worst_single_deterioration_percent": 101.52752779098408,
+        "eligible": false
+      }
+    }
+  ],
+  "retained_name": null,
+  "confirmation_results": [
+    {
+      "name": "lightgbm_raw_c576_exclude_M6",
+      "coefficients": [
+        0.07944363081823488,
+        -0.004999999999999994
+      ],
+      "family": "lightgbm",
+      "eligible_for_freeze": true,
+      "target": {
+        "mean_gain_percent": 0.8477568798687107,
+        "metric_gain_percent": {
+          "MAE": 0.5974960908305516,
+          "RMSE": 0.5425912232772778,
+          "MAPE": 1.2559451560543056,
+          "M3": 1.2402979009270787,
+          "M6": 0.602454028254229
+        },
+        "metric_wins": 5,
+        "fold_wins": 6,
+        "worst_single_deterioration_percent": 0.8750744225234364,
+        "eligible": true
+      },
+      "published": {
+        "mean_gain_percent": -0.02353153475076475,
+        "metric_gain_percent": {
+          "MAE": -0.056162912942991916,
+          "RMSE": 0.22739603284599452,
+          "MAPE": -0.17168353172227757,
+          "M3": -0.015123157748897498,
+          "M6": -0.10208410418568459
+        },
+        "metric_wins": 1,
+        "fold_wins": 3,
+        "worst_single_deterioration_percent": 0.5482856432762251,
+        "eligible": false
+      }
+    },
+    {
+      "name": "lightgbm_raw_c576_exclude_MAPE",
+      "coefficients": [
+        0.037975349840047905,
+        -0.001981232477767312
+      ],
+      "family": "lightgbm",
+      "eligible_for_freeze": true,
+      "target": {
+        "mean_gain_percent": 0.8674857387439894,
+        "metric_gain_percent": {
+          "MAE": 0.6459898227027527,
+          "RMSE": 0.4395643403999894,
+          "MAPE": 1.32168322770575,
+          "M3": 1.245644121141487,
+          "M6": 0.6845471817698789
+        },
+        "metric_wins": 5,
+        "fold_wins": 6,
+        "worst_single_deterioration_percent": 1.1400521487693105,
+        "eligible": true
+      },
+      "published": {
+        "mean_gain_percent": -0.0034601353653629374,
+        "metric_gain_percent": {
+          "MAE": -0.007351582733350348,
+          "RMSE": 0.1261759678047647,
+          "MAPE": -0.10694013701615379,
+          "M3": -0.009804345720865193,
+          "M6": -0.01938057916113234
+        },
+        "metric_wins": 1,
+        "fold_wins": 3,
+        "worst_single_deterioration_percent": 0.28022018752458244,
+        "eligible": false
+      }
+    }
+  ],
+  "conclusion": "All frozen candidates failed ALL6 requirements; published default remains unchanged."
+}

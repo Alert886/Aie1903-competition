@@ -1,0 +1,15 @@
+{
+  "reason": "Confidence-gated 1m action improves all three relative errors but its >3m target cohort adds 3.4146e9 to pooled MSE; target this specific failure.",
+  "prior": "Not a new 1m-3m idea: old soft-band mixing was tried. Difference is a calibrated predictive probability gate around the current native conditional-risk action.",
+  "arms": [
+    "middle_confidence",
+    "model_mse_guard"
+  ],
+  "same_bound_and_blend": [
+    0.2,
+    0.25
+  ],
+  "middle_confidence": "Existing gate times max(1-2*P(Y>=3m),0)^2; 3m is the existing diagnostic flow boundary, no threshold/exponent sweep.",
+  "model_mse_guard": "Existing gated action is active only if its conditional model-distribution MSE is nonincreasing; no true target is used.",
+  "evaluation": "Reused same three windows. This adaptive follow-up is exploratory, never a fresh blind test."
+}

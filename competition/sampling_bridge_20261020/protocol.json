@@ -1,0 +1,31 @@
+{
+  "created_unix": 1792487151.6172652,
+  "methods": [
+    "paired_zero_step100",
+    "iid_zero_step100"
+  ],
+  "fits": 18,
+  "development": [
+    720,
+    864,
+    1008
+  ],
+  "confirmation": [
+    576,
+    1152,
+    1439
+  ],
+  "final": 1728,
+  "current": "calibration_loadshape_20261018/runs/final/load_shape_balanced_exclude_MAE",
+  "goal_reference": "accuracy_seed_next/runs/objective_blend/equal_average",
+  "goal": "Cumulative old-reference1%; retain only if incremental current>=4means/majority windows/mean decrease/worst<=2%.",
+  "observed": "In the prior origin-consistency DEV experiment, paired_zero100 and iid_zero100 improved the pure reference; consistency added no benefit over paired control. This new hybrid bridge is explicitly subsequent exploratory research.",
+  "mechanism": "Transfer a new-minus-old pure forecast difference, rather than adding the entire weaker pure expert. It is an additive intervention, not an exact algebraic removal of all old pure contributions.",
+  "pure_recipes": "Both fixed normal_peer_season seed42/1903/2026 step100. Old pure composition slot .525 replaced with new normal ensemble, same frozen volatility gate. No new seed/step/loss search.",
+  "formula": "g+alpha*clip(newpure-oldpure,-.5g,.5g)+cal*g; alpha[0,1],cal+/- .005; lower bound .495g.",
+  "objective": "Mean current DEV15error ratios+.001alpha²+.01cal². Same six protected subsets and calibration-only controls.",
+  "constraints": "Each current foldmetric<=1.02; protected metric means<=1; tolerance1e-8; >=4actual metric mean improvements, >=2/3DEV windows and overall improvement.",
+  "selection": "5metric means first, current mean gain rounded7 descending, squared coefficients, name. <=2 distinct fixed recipes. Parent global freeze before any CONF, fixed order for promotion.",
+  "attribution": "An improvement here supports sampling/training or ensemble complementarity, not the rejected consistency penalty.",
+  "exposure": "Six historical windows previously exposed and overlapping; not a blind test."
+}

@@ -1,0 +1,25 @@
+{
+  "created_unix": 1791882293.232023,
+  "source_sha256": "112c22094bdaa0aade1c6b687ae8546025c1dbdcdcddbda660baaac2cebe0c7f",
+  "audit_packet_sha256": "406ae63724c8a63f13e9ee534d4b400f8d1d2061c49be174907be31649c5ddc2",
+  "joint_frozen_sha256": "0ecb25cd2de91f13414d5de56c3b4fc36c58746da92db2ad56b3038f6c50c167",
+  "candidate_names": [
+    "joint_all_g5_weakest_pooled",
+    "joint_all_g5_mean_pooled"
+  ],
+  "weights": [
+    0.5,
+    0.5
+  ],
+  "number_of_additional_candidates": 1,
+  "motivation": "The two DEV-frozen objectives have complementary aggregate MAPE/M3 signs. Test their predetermined equal mean; no weight grid or fitted coefficients in this add-on.",
+  "confirmation_scores_already_read": true,
+  "independent_validation": false,
+  "selection_bias": "This hypothesis was proposed after seeing all6 confirmation results. It is exploratory historical evidence, not an independently validated improvement. Original audit and frozen outcomes preserved unchanged.",
+  "retention": "Use same all5 mean, majority-origin and <=2% single deterioration rule. Compare with original frozen-stage candidates; prefer5 over4 then highest mean.",
+  "automatic_submission": false,
+  "implementation_fix": {
+    "original_source_sha256": "48d5b7a1ac51753913295f0459ad1026df8ffbb166ac34a9fafc1c87bdef4411",
+    "reason": "Before any blended prediction/score was produced, execution failed because core adds previous-round directory first on sys.path. Pin local audit import. No coefficient or selection change."
+  }
+}

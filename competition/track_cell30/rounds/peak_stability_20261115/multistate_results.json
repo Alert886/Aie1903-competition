@@ -1,0 +1,326 @@
+{
+  "plan": {
+    "closest_old": "F24 binary hurdle and original native quantile probability shrinkage. This round gap-weighted binary classifier improves four losses but loses masked1m by0.01415% relative to previous candidate.",
+    "difference": "A supervised coherent four-state classifier learns [0,300k),[300k,1m),[1m,3m),[3m,infinity). This refines the heterogeneous binary non-event class instead of changing outer weights. Native per-state means and the existing learned tail mean remain fixed.",
+    "arms": [
+      "multistate_raw",
+      "multistate_prior_calibrated"
+    ],
+    "training": "Multiclass LightGBM,60rounds,depth2,4leaves,minleaf300,seed1903; earlier resolved causal features only. No Cell-ID overrides or extra data.",
+    "calibration": "From prior issued learned-state probabilities only, target<origin, cold336 excluded. Class ratio=(observed_count+predicted_mass)/(2*predicted_mass), apply normalized ratio to current class vector. This is a fixed50% prior shrink, not a calibration-weight sweep.",
+    "prediction": "middle+.25*same_flow_gate*clip(sum(class_probability*conditional_state_mean)-native_mean,+/- .2parent).",
+    "stop": "Two arms only. Require all five pooled metrics strictly better than previous candidate before export; report date regressions."
+  },
+  "fits": {
+    "625": {
+      "training_max_target": 624,
+      "training_points": 8670,
+      "calibration": {
+        "fitted": false
+      }
+    },
+    "861": {
+      "training_max_target": 860,
+      "training_points": 15750,
+      "calibration": {
+        "fitted": true,
+        "max_target": 860,
+        "ratios": [
+          0.9498908364248076,
+          0.9775741586314388,
+          1.0036386792007035,
+          1.1624009777751025
+        ],
+        "counts": [
+          775,
+          2045,
+          3623,
+          637
+        ],
+        "predicted_mass": [
+          861.3200550591004,
+          2141.028741861011,
+          3596.8246181467425,
+          480.82658493317734
+        ]
+      }
+    },
+    "1150": {
+      "training_max_target": 1149,
+      "training_points": 24420,
+      "calibration": {
+        "fitted": true,
+        "max_target": 1149,
+        "ratios": [
+          0.9595329702783248,
+          0.9694819637261406,
+          1.0320685984568152,
+          1.0071419058422635
+        ],
+        "counts": [
+          1994,
+          4728,
+          7703,
+          1325
+        ],
+        "predicted_mass": [
+          2169.5940541462082,
+          5035.337207073143,
+          7238.728260173019,
+          1306.3404786076928
+        ]
+      }
+    },
+    "1439": {
+      "training_max_target": 1438,
+      "training_points": 33090,
+      "calibration": {
+        "fitted": true,
+        "max_target": 1438,
+        "ratios": [
+          0.9769244216351574,
+          0.9768238272762438,
+          1.019604044221415,
+          1.0159607070524825
+        ],
+        "counts": [
+          3256,
+          7263,
+          11854,
+          2047
+        ],
+        "predicted_mass": [
+          3413.5387624276545,
+          7616.02040893003,
+          11406.76264150549,
+          1983.6781871374008
+        ]
+      }
+    },
+    "1728": {
+      "training_max_target": 1727,
+      "training_points": 41760,
+      "calibration": {
+        "fitted": true,
+        "max_target": 1727,
+        "ratios": [
+          0.9732368073384758,
+          0.9821555174512492,
+          1.016268522523387,
+          1.0202469062199855
+        ],
+        "counts": [
+          4461,
+          9781,
+          16101,
+          2747
+        ],
+        "predicted_mass": [
+          4713.285115214352,
+          10142.992920317412,
+          15593.629378470023,
+          2640.092585998422
+        ]
+      }
+    },
+    "336": {
+      "calibration": {
+        "fitted": false
+      }
+    }
+  },
+  "candidates": {
+    "multistate_raw": {
+      "861": {
+        "metrics": [
+          405977.2516916906,
+          780294.6421014697,
+          32.793940770220274,
+          29.869348191015888,
+          26.04049747154801
+        ],
+        "gain_parent_pct": [
+          0.020171184650807916,
+          -0.3906684644260805,
+          0.6209611258910064,
+          0.7958556836027864,
+          0.9970639522707381
+        ],
+        "gain_previous_pct": [
+          -0.2602013921618074,
+          -0.6365335502179326,
+          0.5644798830664932,
+          0.7222518366972963,
+          0.815498194405051
+        ]
+      },
+      "1150": {
+        "metrics": [
+          409642.06633343315,
+          791271.5725552372,
+          32.44918483603024,
+          29.35409247122883,
+          25.30402984852969
+        ],
+        "gain_parent_pct": [
+          -0.16642589448998546,
+          -0.35133847059698464,
+          0.381231696634754,
+          0.500088930534559,
+          0.7731617764663912
+        ],
+        "gain_previous_pct": [
+          -0.12405800538928258,
+          -0.2583156483591864,
+          0.217721628418166,
+          0.2862188217493178,
+          0.4836190383910921
+        ]
+      },
+      "1439": {
+        "metrics": [
+          434216.08895556076,
+          957764.9638163584,
+          32.01114201612625,
+          29.552784891214124,
+          26.71970660237465
+        ],
+        "gain_parent_pct": [
+          -0.059657278483915555,
+          -0.3158418087829018,
+          0.40541318961090367,
+          0.5136243355387649,
+          0.8918733295220971
+        ],
+        "gain_previous_pct": [
+          -0.15673806348595054,
+          -0.2606564256460109,
+          0.286300950659768,
+          0.3629663675857264,
+          0.4697985712167063
+        ]
+      },
+      "pooled": {
+        "metrics": [
+          416611.8023268949,
+          847011.2466668609,
+          32.41808920745892,
+          29.59250894154434,
+          26.02481614739331
+        ],
+        "gain_parent_pct": [
+          -0.06866397916951428,
+          -0.3473213607789738,
+          0.47014478786706615,
+          0.6044376314310984,
+          0.8878011518107076
+        ],
+        "gain_previous_pct": [
+          -0.17960142415975877,
+          -0.36587777587318016,
+          0.3574479609659731,
+          0.45910749402867657,
+          0.5876003294915999
+        ],
+        "all_five_better_than_previous": false,
+        "all_five_better_than_parent": false
+      }
+    },
+    "multistate_prior_calibrated": {
+      "861": {
+        "metrics": [
+          405778.25190096366,
+          779356.7526230629,
+          32.83872352494803,
+          29.92126997480155,
+          26.05977512180283
+        ],
+        "gain_parent_pct": [
+          0.06917877049031906,
+          -0.2700020563761285,
+          0.4852510825582246,
+          0.6234094655300781,
+          0.9237725730482982
+        ],
+        "gain_previous_pct": [
+          -0.21105637476945827,
+          -0.5155716201117766,
+          0.42869271006936716,
+          0.5496776733142195,
+          0.7420724029586379
+        ]
+      },
+      "1150": {
+        "metrics": [
+          409617.0916137362,
+          791130.6573426736,
+          32.45936672427927,
+          29.365913856823706,
+          25.29849547444917
+        ],
+        "gain_parent_pct": [
+          -0.1603190304363178,
+          -0.33346719772164857,
+          0.3499733716106901,
+          0.4600186467552003,
+          0.7948641869062967
+        ],
+        "gain_previous_pct": [
+          -0.11795372438614393,
+          -0.2404609416429615,
+          0.18641199729039215,
+          0.24606240888843667,
+          0.5053847762074848
+        ]
+      },
+      "1439": {
+        "metrics": [
+          434181.96881175094,
+          957635.4931791183,
+          32.01954253415709,
+          29.562490507078472,
+          26.718023886884666
+        ],
+        "gain_parent_pct": [
+          -0.051794718844266896,
+          -0.30228111648891165,
+          0.37927709856319103,
+          0.4809513895037365,
+          0.8981148194610933
+        ],
+        "gain_previous_pct": [
+          -0.1488678753626349,
+          -0.24710319331038288,
+          0.26013360160475063,
+          0.33024394302035853,
+          0.4760666419765358
+        ]
+      },
+      "pooled": {
+        "metrics": [
+          416525.77077548363,
+          846630.6559224492,
+          32.4392109277948,
+          29.617006991083013,
+          26.02869758679498
+        ],
+        "gain_parent_pct": [
+          -0.04799950840392864,
+          -0.30223192201803695,
+          0.40529698781913703,
+          0.5221533811960333,
+          0.8730191840297663
+        ],
+        "gain_previous_pct": [
+          -0.15891404448846735,
+          -0.3207799990885496,
+          0.29252673429364107,
+          0.37670293277461964,
+          0.5727735886258745
+        ],
+        "all_five_better_than_previous": false,
+        "all_five_better_than_parent": false
+      }
+    }
+  }
+}

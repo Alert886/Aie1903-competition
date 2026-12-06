@@ -1,0 +1,10 @@
+{
+  "reason":"Two-day warmup fixed historical non-regression but pooled gains remain small. Test larger steps along the frozen learned residual instead of adding parameters or changing source mappings.",
+  "fixed_scales":[1.0,2.0,3.0],
+  "source":"warmup_extended; original past-only meta coefficients retained unchanged. No extra model fitting for these scale checks.",
+  "bound":"Reject a scale if any checked historical/formal forecast absolute correction exceeds8%of its actual latest6origin parent; do not clip at evaluation to hide it.",
+  "acceptance":"All five pooled gains>0.0001%, each window non-regression, last1439five strict gains; source861/1150 are explicit inactive cold-start ties. Also verify scaled formal weights still do not regress any resolved day in their past training pool.",
+  "selection":"Maximum minimum-five pooled gain among only these three scales. This is development-window amplitude selection, not prospective validation or proof against overfitting. No official scores used.",
+  "stop":"After this finite scale check, verify/export best passing actual new candidate and accurately report gains plus one-active-day limitation. If none passes, retain scale1 result rather than silently export a failing scale.",
+  "no_official_submission":true
+}

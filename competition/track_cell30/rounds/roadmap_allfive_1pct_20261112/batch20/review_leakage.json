@@ -1,0 +1,110 @@
+{
+  "role": "independent_development_leakage_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    {
+      "id": "FIXED_OUTPUT_FIVE_RISK_GATE_FAILED",
+      "blocks": "promotion_or_official_submission",
+      "detail": "1439 source除RMSE改善0.2196587904216396%外，其余四项退步；pooled MAPE和MAPE>=300k亦退步。完整原五风险gate=false，accepted_upgrade/official_submission=false。固定候选关闭，部分RMSE信号仅作组件诊断，不能算升级。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "TRANSPARENT_NEW_STAGE_NOT_RETROACTIVE_PASS",
+      "status": "pass_with_limits",
+      "detail": "PROTOCOL_REVISION明确记录看过FIT后的数值准入修订：保留原Clarabel和SCS失败，不声明全局最优，实际三窗/legacy/官网性能门槛不变。register要求postfreeze不存在才登记合同；prepare先保存FREEZE再补建新老师。当前源batch12 selection的文件哈希及strict失败状态仍与合同一致，未被追认通过。该阶段是已曝光开发窗上的固定输出验证，不是新盲测。"
+    },
+    {
+      "id": "ONE_FIXED_VECTOR_AND_RULES",
+      "status": "pass",
+      "detail": "CONTRACT的source selection/fit_inputs/basis、修订协议、源/新pipeline哈希全部匹配实际文件；source、CONTRACT和FREEZE的19权重逐点相同，basis顺序完全一致。新路径没有组合求解或选权；原SCS不是第二候选。三个origin、三个parent的九个保存输出均与同一冻结向量、同一19方向和登记裁剪公式逐点精确一致，没有按结果换候选或缩放。"
+    },
+    {
+      "id": "LATE_LGB_PREFIX",
+      "status": "pass",
+      "detail": "1439补建的5个visible和5个state老师沿用已审配方。visible pool来自336/625/861/1150去重块，共1103个目标时刻、33090个Cell标签，最大1438；state的最大raw observation也是1438。旧训练样本仍按各自原预测起点构造state。新拟合确有10个LGB模型，协议明确它们是新教师拟合；只有19个组合权重没有重拟合。"
+    },
+    {
+      "id": "LATE_PFN_CONTEXT_AND_QUERY",
+      "status": "pass",
+      "detail": "1439 PFN32包恰含登记8键，无future target；context为2040×32、query为289×30×32。独立重建可见池与seed1903抽样，索引/label/source/Cell逐点一致、每Cell68点，所有source和标签<1439、最大标签1438。context_target与选中过去weekday真值减对应冻结base的物理残差一致，reference也匹配冻结parent。远程只做一次登记的late PFN fit，packet/输出/脚本/checkpoint哈希均匹配，未在远端评分当前真值。"
+    },
+    {
+      "id": "NO_NEW_SUNDAY_OR_HIDDEN_LABEL_PATH",
+      "status": "pass_with_limits",
+      "detail": "新教师/context只消费已验证weekday的过去可见行及原冻结预测，未访问Sunday或Grid raw观测。继承的native/LoRA/Cell父预测、旧选择和重复开发日期限制继续保留。local准备会整体加载weekday文件，但有效标签/状态统计严格限于1439前；当前窗口真值只用于后续比较，不回流到教师、context、权重或裁剪规则。"
+    },
+    {
+      "id": "ACTUAL_OUTPUT_REJECTION",
+      "status": "pass",
+      "detail": "实际输出按各parent正负15%规则裁剪后评分，报告保留全部五指标及pooled/逐窗结果；本次九个输出的部署clip计数均0。1439四项下降和pooled两项MAPE下降均被保留，gate如实为false，没有只凭RMSE或FIT准入接受候选。无CSV/官网提交，原固定候选应保持关闭。"
+    }
+  ],
+  "next_directions": [
+    "关闭这一固定候选，不修改权重、支持来源、clip或阈值来救回已观察的1439结果。",
+    "只保留RMSE改善为后续机制研究的诊断组件，不将它或原FIT可行性计为获准升级。",
+    "若未来有实质新机制，另行登记并继续按已曝光开发数据解释；原batch12两次失败和本次完整输出失败均保留。"
+  ],
+  "evidence": {
+    "review_method": "仅审新CONTRACT/PROTOCOL/register/late_pipeline、FREEZE、late教师/packet/运行元数据及实际输出。复用旧全链和decoder边界；独立核对固定身份、2040context来源和九个输出公式，不重训/求解，不读取Sunday观测、CONSULTATION或其他审查意见，只写本文件。真实weekday数值核对仅涉及context所需的1439前行。",
+    "key_locations": [
+      "PROTOCOL_REVISION.json:4-11",
+      "register.py:13-20,50-54",
+      "late_pipeline.py:23-43,46-86,89-129",
+      "postfreeze/FREEZE.json",
+      "postfreeze/teacher_metadata.json",
+      "postfreeze/inputs/1439.{json,npz}",
+      "postfreeze/results.json"
+    ],
+    "identity_checks": {
+      "source_selection_fit_inputs_basis_hashes_match_contract": true,
+      "protocol_and_pipeline_hashes_match_contract": true,
+      "source_contract_freeze_weights_exact": true,
+      "basis_order_exact": true,
+      "source_strict_failure_preserved": true,
+      "all_nine_saved_outputs_exactly_match_fixed_vector_and_registered_clips": true
+    },
+    "late_training_and_packet": {
+      "target_origin": 1439,
+      "past_origins": [336,625,861,1150],
+      "unique_visible_target_times": 1103,
+      "teacher_training_cell_values": 33090,
+      "maximum_training_label": 1438,
+      "maximum_state_raw_observation": 1438,
+      "new_LGB_model_files": 10,
+      "new_PFN_fits": 1,
+      "context_shape": [2040,32],
+      "future_shape": [289,30,32],
+      "no_future_target_key": true,
+      "context_indices_exact_seed1903": true,
+      "context_row_source_cell_provenance_exact": true,
+      "context_points_per_cell": 68,
+      "context_maximum_label": 1438,
+      "all_context_sources_and_labels_before1439": true,
+      "context_target_matches_past_weekday_residual": true,
+      "reference_matches_frozen_parent": true,
+      "packet_and_copied_recipe_hashes_match": true
+    },
+    "late_remote": {
+      "only_registered_remote_recipe_replacements": true,
+      "recipe_and_executed_source_hashes_match": true,
+      "checkpoint_matches_fixed_public_hash": true,
+      "input_output_hashes_match": true,
+      "remote_future_truth_scored": false,
+      "terminal_status": "complete",
+      "one_late_fit": true
+    },
+    "actual_performance": {
+      "source_1439_gain_pct": {"MAE":-0.04215748848304113,"RMSE":0.2196587904216396,"MAPE":-0.3897671336175357,"MAPE_ge_300000":-1.0470261437492523,"MAPE_ge_1000000":-0.4245658666461871},
+      "source_pooled_gain_pct": {"MAE":0.13098784579577138,"RMSE":0.1719749183190955,"MAPE":-0.03071710596398436,"MAPE_ge_300000":-0.2583499291180624,"MAPE_ge_1000000":0.006149823777823471},
+      "all_deployment_clip_counts_zero": true,
+      "all_nine_prediction_arrays_finite_nonnegative_shape": [289,30],
+      "performance_gate_pass": false,
+      "late1439_built_or_scored": true,
+      "accepted_upgrade": false,
+      "official_submission": false,
+      "csv_files": 0
+    }
+  }
+}

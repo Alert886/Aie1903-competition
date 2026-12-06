@@ -1,0 +1,343 @@
+{
+  "role": "data_integrity",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "review_finalized": true,
+  "blockers": [],
+  "scope": "只审45新增past-ratio empirical law、两种masked support、少支持回退、固定动作/15%cap与保存权重评分。复用07/父源和weekday评分证据，未训练、外层求解、GPU或读取Sunday/其他审查报告。",
+  "findings": [
+    {
+      "id": "D45-01",
+      "severity": "info",
+      "conclusion": "ratio为正确无量纲Y/P，历史时间/source/物理原值完整且边界准确。",
+      "detail": "独立按latest-issued规则重建861共525×30、1150共814×30历史；target恰336..860/1149，sources=[336,625]/[336,625,861]且source<=target<origin。保存ratio/old_y/old_p/history_times/issued均逐位相同，R>0有限；没有.15/asinh变换、插值或极端ratio删除，范围分别约[.08435,66.4]/[.06937,66.4]。物理预测支持为当前已知ParentP乘历史R，当前query真值不参与动作或mask。各Cell每个唯一历史时间等mass，前3动作共享同ratiolaw。",
+      "evidence": [
+        "run.py:history",
+        "fit_heads.npz:*_ratio/*_old_y/*_old_p/*_history_times/*_issued",
+        "causal_history.json"
+      ],
+      "limitation": "ratio law来自既有暴露历史与继承SourceS模型选择，不是新增独立日期或已校准条件概率；raw历史比率极端值保留不等于证明当前parent下分布不变。"
+    },
+    {
+      "id": "D45-02",
+      "severity": "info",
+      "conclusion": "lower median/mean/inverseR动作数学与实际轴正确，两masked机制及回退准确。",
+      "detail": "每Cell MAE为lower unweighted median R，RMSE为mean R，普通MAPE为权重1/R的lower median；公共mass1/N与当前1/P因子在weightedmedian中消去，未错误用1/max(R,1)。控制按oldY>=300000/1000000，主臂按R>=T/currentP，均只在各Cell历史轴选支持，输出为289×30×5，count为289×30×2。独立全部动作/count/delta重建逐位相同，前3动作两臂bitwise相同；实际masked动作改变16992/16803个。<20支持回退恰等对应MAE动作：主861分别305/1495次，1150分别216/1304次；控制支持最小89/167，没有实际回退。没有真queryY路由。四份动作减S后±15%S component cap也逐位重建。",
+      "evidence": [
+        "run.py:median",
+        "run.py:actions",
+        "run.py:delta",
+        "fit_heads.npz",
+        "causal_history.json"
+      ],
+      "limitation": "支持数20为既定原始历史点计数，不是有效独立样本量；mask/回退随currentP有离散跳变，已预登记，不保证条件校准或连续。"
+    },
+    {
+      "id": "D45-03",
+      "severity": "info",
+      "conclusion": "合成直接风险枚举与机制identity检查可独立复现。",
+      "detail": "未导入写文件或运行原main，独立复算合成正支持：14个直接枚举的5-risk动作case满足最小风险（RMSE等价最小MSE），相对risk gap最大1.6653345369377348e-16；1个<20 case准确回退。恒定old/currentP两臂全部5动作一致；heterogeneous oldP例中masked改变5项而前3不变，与preflight原记录一致，未使用outer真值。",
+      "evidence": [
+        "run.py:fixtures",
+        "preflight.json"
+      ]
+    },
+    {
+      "id": "D45-04",
+      "severity": "info",
+      "conclusion": "每窗口真实五项分数准确，主臂/相对控制门槛均失败，0晋级正确。",
+      "detail": "两臂保存signed/split关系、各split[0,.5]及L1约束正确。以真实动作cap delta与保存系数独立计算weekday五项，每窗记录误差<=5.56e-14pp。main minFIT记录=.0003213176839933496%、control=.02452169817750427%，冻结13direct=.05231915690124822%，主对max(control,13)增量=-.05199783921725487pp，未过main>=.1%及增量>=.01pp。chosenNone/eligiblefalse、control_not_fallback=true，无FREEZE/late_history/1439/CSV/提交。",
+      "evidence": [
+        "selection.json",
+        "fit_heads.npz",
+        "run.py:main"
+      ],
+      "limitation": "首3teacher动作相同不要求最终组合分数相同，因为各臂外层系数分别拟合；两臂仍只使用原两个暴露FIT窗口，不是新独立测试。"
+    }
+  ],
+  "next_directions": [
+    "保持45关闭、0晋级，无本批支持数/权重/recency/经验CDF变体、1439或CSV。"
+  ],
+  "evidence": {
+    "method": "只读本地源码/JSON/NPZ与已审weekday及冻结expected_prediction，CPU独立复原所有历史/动作/count/fallback/cap、合成枚举与保存固定系数评分。未执行原main、fit/solver/GPU/训练、新下载、Sunday或其他审查报告。",
+    "independently_recomputed": {
+      "preflight": {
+        "direct_enumeration_cases": 14,
+        "fallback_cases": 1,
+        "maximum_relative_gap": 1.6653345369377348e-16,
+        "constantP_all5_identity": true,
+        "heterogeneousP_masked_changed": 5,
+        "first3_identical": true
+      },
+      "origins": {
+        "861": {
+          "history_shape": [
+            525,
+            30
+          ],
+          "history_ratio_y_p_times_sources_exact": true,
+          "first_last_actual_target": [
+            336,
+            860
+          ],
+          "sources": [
+            336,
+            625
+          ],
+          "ratio_min_max": [
+            0.08435334045471746,
+            66.39999829638892
+          ],
+          "arms": {
+            "past_cohort": {
+              "action_shape": [
+                289,
+                30,
+                5
+              ],
+              "action_reconstruction_max_abs_error": 0,
+              "counts_reconstruction_exact": true,
+              "mask_support_count_min_max": [
+                89,
+                525
+              ],
+              "fallback_counts_by_threshold": [
+                0,
+                0
+              ],
+              "fallback_cell_count_by_threshold": [
+                0,
+                0
+              ],
+              "all_fallback_values_exact_MAE_action": true,
+              "head_reconstruction_max_abs_error": 0,
+              "cap_counts_by_head": [
+                2023,
+                5491,
+                3468,
+                2601,
+                2890
+              ],
+              "actual_metrics": [
+                405824.160449244,
+                777067.5427675548,
+                32.98164278942026,
+                30.08598678836548,
+                26.27899263405415
+              ],
+              "actual_gain_pct": [
+                0.057872893673072134,
+                0.024521698177493167,
+                0.05214731990390575,
+                0.07634059614483046,
+                0.09033314395625602
+              ],
+              "record_gain_error_pp": 4.440892098500626e-14,
+              "beta_L1": 0.7677663311707436,
+              "split_sum": 0.9528379973981866,
+              "source_ratio_min_max": [
+                0.9850691723089079,
+                1.0213477602763559
+              ]
+            },
+            "query_masked": {
+              "action_shape": [
+                289,
+                30,
+                5
+              ],
+              "action_reconstruction_max_abs_error": 0,
+              "counts_reconstruction_exact": true,
+              "mask_support_count_min_max": [
+                0,
+                525
+              ],
+              "fallback_counts_by_threshold": [
+                305,
+                1495
+              ],
+              "fallback_cell_count_by_threshold": [
+                8,
+                26
+              ],
+              "all_fallback_values_exact_MAE_action": true,
+              "head_reconstruction_max_abs_error": 0,
+              "cap_counts_by_head": [
+                2023,
+                5491,
+                3468,
+                3768,
+                4194
+              ],
+              "actual_metrics": [
+                406057.8538944858,
+                777250.3094850947,
+                32.998744774571364,
+                30.108875411751352,
+                26.30025631882494
+              ],
+              "actual_gain_pct": [
+                0.00032131768405996297,
+                0.0010074101676749159,
+                0.0003213176840377585,
+                0.0003213176840266563,
+                0.009491093000746353
+              ],
+              "record_gain_error_pp": 5.551115123125783e-14,
+              "beta_L1": 0.04781650853499361,
+              "split_sum": 0.047977623201675076,
+              "source_ratio_min_max": [
+                0.9983874982365462,
+                1.0025456176452754
+              ]
+            }
+          },
+          "first3_actions_bitwise_identical": true,
+          "changed_masked_actions": 16992
+        },
+        "1150": {
+          "history_shape": [
+            814,
+            30
+          ],
+          "history_ratio_y_p_times_sources_exact": true,
+          "first_last_actual_target": [
+            336,
+            1149
+          ],
+          "sources": [
+            336,
+            625,
+            861
+          ],
+          "ratio_min_max": [
+            0.069372914769069,
+            66.39999829638892
+          ],
+          "arms": {
+            "past_cohort": {
+              "action_shape": [
+                289,
+                30,
+                5
+              ],
+              "action_reconstruction_max_abs_error": 0,
+              "counts_reconstruction_exact": true,
+              "mask_support_count_min_max": [
+                167,
+                814
+              ],
+              "fallback_counts_by_threshold": [
+                0,
+                0
+              ],
+              "fallback_cell_count_by_threshold": [
+                0,
+                0
+              ],
+              "all_fallback_values_exact_MAE_action": true,
+              "head_reconstruction_max_abs_error": 0,
+              "cap_counts_by_head": [
+                1156,
+                6069,
+                3179,
+                2312,
+                3179
+              ],
+              "actual_metrics": [
+                408861.16429242265,
+                788163.5394559175,
+                32.565377285203574,
+                29.494392541498726,
+                25.494942017313626
+              ],
+              "actual_gain_pct": [
+                0.024521698177570883,
+                0.04283123339030581,
+                0.024521698177526474,
+                0.02452169817754868,
+                0.024521698177515372
+              ],
+              "record_gain_error_pp": 1.1102230246251565e-14,
+              "beta_L1": 0.7677663311707436,
+              "split_sum": 0.9528379973981866,
+              "source_ratio_min_max": [
+                0.9878058512305546,
+                1.0222507796513565
+              ]
+            },
+            "query_masked": {
+              "action_shape": [
+                289,
+                30,
+                5
+              ],
+              "action_reconstruction_max_abs_error": 0,
+              "counts_reconstruction_exact": true,
+              "mask_support_count_min_max": [
+                0,
+                814
+              ],
+              "fallback_counts_by_threshold": [
+                216,
+                1304
+              ],
+              "fallback_cell_count_by_threshold": [
+                8,
+                27
+              ],
+              "all_fallback_values_exact_MAE_action": true,
+              "head_reconstruction_max_abs_error": 0,
+              "cap_counts_by_head": [
+                1156,
+                6069,
+                3179,
+                3497,
+                3804
+              ],
+              "actual_metrics": [
+                408948.16892335285,
+                788498.7306787026,
+                32.57169142058834,
+                29.499098286000695,
+                25.501113403617136
+              ],
+              "actual_gain_pct": [
+                0.003247166988551431,
+                0.00032131768404886074,
+                0.005137347134220871,
+                0.00857090154090523,
+                0.0003213176840044518
+              ],
+              "record_gain_error_pp": 4.440892098500626e-14,
+              "beta_L1": 0.04781650853499361,
+              "split_sum": 0.047977623201675076,
+              "source_ratio_min_max": [
+                0.9985484579930543,
+                1.001770278919972
+              ]
+            }
+          },
+          "first3_actions_bitwise_identical": true,
+          "changed_masked_actions": 16803
+        }
+      },
+      "selection": {
+        "record_main_minFIT_pct": 0.0003213176839933496,
+        "record_control_minFIT_pct": 0.02452169817750427,
+        "actual_minFIT_pct": {
+          "past_cohort": 0.024521698177493167,
+          "query_masked": 0.0003213176840044518
+        },
+        "frozen13_direct_minFIT_pct": 0.05231915690124822,
+        "increment_pp": -0.05199783921725487,
+        "chosen": null,
+        "eligible": false,
+        "no1439": true,
+        "noCSV": true,
+        "noFREEZE_or_late_history": true
+      }
+    },
+    "metric_contract": "MAE/RMSE物理流量、MAPE三项百分比；实际score mask作用于真实y>=300000/1000000，动作所用预测支持mask另按R/P的正确量纲构造。"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "created_unix": 1792272353.9485917,
+  "reason": "Identical calendar inputs yield small nondeterministic CUDA differences; deterministic SDPA MATH pair is byte-identical. No scores read. Original outputs archived, all configs uniformly rerun.",
+  "previous_protocol_sha256": "f8bbce33f698c0f17681d9f208573cf47368e9aed4278da460bd0fe4ba2051c2",
+  "previous_source_registration_sha256": "7c1c4d5a4aad8b372df10b0d018854474ca374db1170f0665e401b82a8f60b01",
+  "previous_runtime_sha256": "8b576b24046999390b110dbe07f9c91d0a3af0a6a7077d07da2a05f64e013773",
+  "new_runtime_sha256": "675f008258a6946f520f51e826591f3e20119a31331564fa231046c660f00e36",
+  "fixed_settings": {
+    "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+    "deterministic_algorithms": true,
+    "matmul_TF32": false,
+    "cudnn_TF32": false,
+    "SDPA_backend": "MATH"
+  },
+  "unchanged": [
+    "model weights",
+    "contexts",
+    "calendar features",
+    "quantiles",
+    "search matrix",
+    "bounds",
+    "objectives",
+    "selection"
+  ],
+  "no_DEV_or_CONF_scores_read": true,
+  "numerical_diagnosis_sha256": "a830330a46fd248c4c9bb4b9680940b605bf6a3a2374cb786aa53c6e18cb3b36",
+  "mutation_diagnosis_sha256": "00d242ef351105d4c80a402b720bd00b9ef593ab522f4348b6e82a05fb26b526"
+}

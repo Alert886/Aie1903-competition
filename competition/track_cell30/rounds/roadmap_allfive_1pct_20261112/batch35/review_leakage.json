@@ -1,0 +1,163 @@
+{
+  "role": "independent_development_leakage_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    "future_prior主臂minFIT约-2.22e-14%（浮点零），未达0.1%；较unknown_future控制的增量=-0.005783373598933217个百分点，未达0.01个百分点。控制不可替补，应保持关闭。"
+  ],
+  "findings": [
+    {
+      "id": "L35-01",
+      "status": "pass",
+      "finding": "新historical_source_reference逐项等于visible_rows最新source起点去重的冻结expected_prediction字段：861用336/625的525时点，1150用336/625/861的814点，所有s<o、s+lead<o。历史reference前46个weekday行均NaN，source/lead为-1；未用真实y或当前SourceS(o)预测填补。后续已填reference值和source/lead映射、每个缓存预测SHA均精确核对。"
+    },
+    {
+      "id": "L35-02",
+      "status": "pass",
+      "finding": "actual30目标历史及时间与已审33 canonical前30列逐项相同；只有forecast-reference协变量在最初46行缺失，真实已见目标历史保留。reference_future逐位等于当前冻结SourceS(o) expected_prediction并匹配缓存SHA，是可用的未来时点模型预测，不是真实future traffic。整个输入无新Sunday或raw来源。"
+    },
+    {
+      "id": "L35-03",
+      "status": "pass",
+      "finding": "nativePreparedInput为30targets+30forecast-reference covariates+2clock，n_covariates/n_future_covariates均32。两臂prepared context完全相同，逐项匹配target历史、过去预测reference和sin/cos clock；未来target前30行全部NaN。control未来30reference行全NaN，仅clock两行有限；main对应30行全部精确等于已知SourceS未来预测，另两clock行与真实时间戳一致。没有真值写入未来协变量。"
+    },
+    {
+      "id": "L35-04",
+      "status": "pass",
+      "finding": "实际forward receipt每窗每臂均一次、单group_id0、group_counts=[62]；未因batch32截断。固定model源码先从context生成loc_scale，再以该loc_scale变换future covariates，未来prior未进入历史归一化统计。模型为原公共FP32冻结checkpoint，eval/无梯度、离线本地加载；四次推理没有训练、PEFT、下载或新依赖。"
+    },
+    {
+      "id": "L35-05",
+      "status": "pass",
+      "finding": "保存raw形状21×289×30、时间及负值/乱序计数一致。全部四份FIT方向可由已知预测支持、固定21Q decoder及15%SourceS裁剪精确重构；positive/300k/1m routing没有实际query y。主/control只改变未来reference可见性，没有以已见分数更换context或输入方案。"
+    },
+    {
+      "id": "L35-06",
+      "status": "inheritance_retained",
+      "finding": "历史及当前SourceS预测均保留旧Sunday数据和开发集选型继承，不把source起点映射称为全链纯净OOF。公共Chronos来源按既有证据继承，新路径不读取Sunday观测。两个旧暴露FIT日期、62variates及四次推理不增加独立日期或盲测。预声明的后续legacy父专属future prior规则尚未执行，不宣称本批已验证legacy非回退或精确历史Second。"
+    },
+    {
+      "id": "L35-07",
+      "status": "rejected_as_required",
+      "finding": "unknown_future控制minFIT0.0057833735989110124%，主future_prior为零，主臂绝对/增量双失败。chosen_before1439=null、control_not_fallback=true、eligible_before1439=false、selection_frozen=true、late1439_built_or_scored=false、accepted_upgrade=false、official_submission=false。没有1439、legacy父条件化输出或CSV，按固定recipe关闭。"
+    }
+  ],
+  "next_directions": [
+    "关闭本固定future-prior recipe；不按FIT成绩扫描prior特征、context、transform或decoder，不把控制改成替补，不建1439或提交。"
+  ],
+  "evidence": {
+    "scope": "只核35新historical/future预测reference、prepared掩码/顺序及实际输出，旧raw/canonical/父/decoder来源证据复用。未推理、训练、下载、重跑FIT，未读Sunday数值或其他审查员输出；唯一写入本review。",
+    "static_sources": [
+      "PREDECLARED.json与prepare.py：历史reference仅s<o冻结预测，最初46行保留NaN，future reference校验模型预测字段及SHA。",
+      "run_remote.py::infer：手工nativePreparedInput的target/reference/clock固定行序，main/control future掩码及单62group hook。",
+      "run_remote.py::main：固定33公共checkpoint/runtime，离线FP32 eval/no-grad，无训练/PEFT。",
+      "evaluate.py：预测支持decoder与固定15%cap，只有主臂双门槛、control不替补。",
+      "与35 reference匹配的冻结model源码：context先instance_norm生成loc_scale，future_covariates用同一loc_scale变换。"
+    ],
+    "past_reference_checks": {
+      "861": {
+        "history_shape": [
+          571,
+          30
+        ],
+        "reference_filled_time_rows": 525,
+        "source_origins": [
+          336,
+          625
+        ],
+        "max_used_original_target": 860
+      },
+      "1150": {
+        "history_shape": [
+          860,
+          30
+        ],
+        "reference_filled_time_rows": 814,
+        "source_origins": [
+          336,
+          625,
+          861
+        ],
+        "max_used_original_target": 1149
+      },
+      "all_actual_history_times_exact33_first30": true,
+      "all_latest_source_prediction_values_and_source_leads_exact": true,
+      "unavailable_initial_weekday_rows": 46,
+      "initial_reference_NaN_slots_each_origin": 1380,
+      "initial_source_and_lead_minus1": true,
+      "no_actual_y_or_current_forecast_history_imputation": true,
+      "all_historical_and_current_forecast_field_hashes_match": true,
+      "current_future_prior_exact_cached_SourceS": true
+    },
+    "prepared_and_runtime_checks": {
+      "n_targets": 30,
+      "n_covariates": 32,
+      "n_future_covariates": 32,
+      "context_row_order": [
+        "target30_original_Cell_order",
+        "historical_SourceS_reference30_same_Cell_order",
+        "sin_tod",
+        "cos_tod"
+      ],
+      "context_shapes": {
+        "861": [
+          62,
+          571
+        ],
+        "1150": [
+          62,
+          860
+        ]
+      },
+      "future_covariates_shape": [
+        62,
+        289
+      ],
+      "both_arms_context_exactly_equal": true,
+      "all_target_future_rows_NaN": true,
+      "target_future_NaN_slots_each_path": 8670,
+      "control_all_future_reference_rows_NaN": true,
+      "main_future_reference_exact_known_prediction": true,
+      "actual_finite_future_rows": {
+        "unknown_future": 2,
+        "future_prior": 32
+      },
+      "clock_rows_exact_known_timestamps": true,
+      "all_four_actual_group_counts": [
+        62
+      ],
+      "one_actual_group_each_path": true,
+      "source_reference_exact33": true,
+      "checkpoint_same33": true,
+      "worker_environment_hash_matches": true,
+      "known_future_prior_not_used_for_context_loc_scale": true,
+      "raw_shape_each_path": [
+        21,
+        289,
+        30
+      ],
+      "all_raw_hashes_times_finite_and_counts_match": true,
+      "all_four_saved_FIT_direction_arrays_exact_prediction_only_decode": true
+    },
+    "qualification": {
+      "control_minFIT_pct": 0.0057833735989110124,
+      "main_minFIT_pct": -2.220446049250313e-14,
+      "future_prior_increment_pp": -0.005783373598933217,
+      "chosen_before1439": null,
+      "control_not_fallback": true,
+      "eligible_before1439": false,
+      "selection_frozen": true,
+      "late1439_built_or_scored": false,
+      "accepted_upgrade": false,
+      "official_submission": false,
+      "numeric1439_artifacts_found": false,
+      "CSV_found": false
+    },
+    "terminal": {
+      "status": "complete",
+      "new_model_training": false,
+      "frozen_predict_calls": 4,
+      "official_submission": false
+    }
+  }
+}

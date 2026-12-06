@@ -1,0 +1,85 @@
+{
+  "study": "R65 7-family grand Pareto bridge & multi-family simplex capacity diagnostic",
+  "hypothesis": "Combining R64 toto2_r56_bridge (which improved all 5 pooled metrics simultaneously with MAE -0.574% and RMSE -0.419%) and R64 toto2_gated_r60 / toto2_gated_r61 (which incorporates RTX 5090 TimesFM asinh/totalshare/downsample3 representations and cell-level weekday scale calibration), plus a high-flow multi-family tail booster (Toto-2-1B q55, Toto-2-22M integral, T0-beta log q55, and TimesFM asinh q55/integral), should yield the strongest causal MAE+RMSE reduction while keeping all 5 metrics improved or tightly bounded.",
+  "reference": "R48 R45_style_causal_rebuild (frozen)",
+  "origins": [
+    336,
+    625,
+    861,
+    1150,
+    1439
+  ],
+  "outer": [
+    861,
+    1150,
+    1439
+  ],
+  "horizon": 289,
+  "reference_hashes": {
+    "336": "3b99a7c4a52ef08f0239dbf399ca56ac292213f50b92aa7a9b716539ed4d1f34",
+    "625": "1f46033487a6431e75aa91311fce79e64add016745a92e001bfb751852287b1d",
+    "861": "7e2cbd8616a9545e18ef1401de1b3ef5ce8c4b18eef5b65f0c994386b5af4991",
+    "1150": "bd5d0cfea3de26f8ef95944e5b1a900431c2d8b2a56fcfa9cb51b5cfe96b93e9",
+    "1439": "0b3eeded68b829f587705a4bc733b6244307e5abe7405a1ad071ff7d3106d079"
+  },
+  "r64_br_hashes": {
+    "336": "b669510cae22c8273651d58f79b540a8be9e5f9665870e21bec015544b8308ab",
+    "625": "767c2bf2cecb4ce47d55fcb595b3774199439d00e90111102ec2d4b498b5bf55",
+    "861": "69f921a17fa2f5aee272732074d0fe99e7cc2dd6e6eb1b25eb84b5036e9cd183",
+    "1150": "c2e2d6b8b2b013bd3555dec1a3c4b2634d9adde9fddc69d39e3d7e3f73a842e6",
+    "1439": "93115c9b9340b1f290b7ee0919cd9a43447f9d5f16d5e8c33167aab4f704f896"
+  },
+  "r64_g60_hashes": {
+    "336": "2e55e952d2e3a4d888fb2885ba3b00a928c1495b26c13c6450c091f2859962c7",
+    "625": "f7196c415a328dfeb00c9833df55202d148674bebd2cff43f802047f1ff51f6b",
+    "861": "272c2d69ac5e1ac88bacf77fbb752f9e1b6d5dff0aad40b65d6ae34abf906acf",
+    "1150": "fd1ed0c825d6adb150876c38d88233c73841d3003d9e035b83756c6dc62fca96",
+    "1439": "01d9c6052be7a45972d418558aeee0eb87b430785f18bda9de7c0cc3b4dc2f21"
+  },
+  "r64_g61_hashes": {
+    "336": "08e9e56366a9399c24ef75f280cce30e24168208198513882b4a1e980500d959",
+    "625": "ebd42b133c7d9256503f18af75cc46aa7fe0d34186f8baefdaa133b6cb78ba1b",
+    "861": "8c8e3dcf5d1657ee7db6e6dfc8fc18bb3498f4145439efb4017a5926d9584005",
+    "1150": "115cb5ac2b537252cc7438d4207e406fde54913caf0f47112d5d4a709ba2c709",
+    "1439": "c0312c224004fa616a5e7e1799f0a8381b53a85b63f991080fe2b95800964bde"
+  },
+  "prefix_hashes": {
+    "336": "c298724bcbcf304bd16e52374eec8e673157101dd274cec53ef0e235cb94ecae",
+    "625": "278ef0b0bdd6c8b8262564bcaabc3c02a9ae146f3ba8ebcc3856cddc009e3418",
+    "861": "dc06481673e1f7c08ab616a6695b622259e8939769a930223837f746fb9b5d04",
+    "1150": "43c98b61bcedfdee039c071e8a97801440d5ef30c9a9939c841e8d992b600ffe",
+    "1439": "8e7c3e271fc0a0a1aab90b90184ec7f057fe72561d03e33dfb4d561930f89148"
+  },
+  "families": [
+    "Chronos-2",
+    "TimesFM-3",
+    "T0-gamma",
+    "Timestral",
+    "Toto-2-1B",
+    "Toto-2-22M",
+    "T0-beta",
+    "Weekday-Fourier",
+    "R50-State-Trees"
+  ],
+  "candidates": [
+    "grand_pareto_br_g60",
+    "grand_pareto_br_g61",
+    "grand_pareto_tail_boost"
+  ],
+  "primary": "grand_pareto_br_g60",
+  "ablations": [
+    "grand_pareto_br_g61",
+    "grand_pareto_tail_boost"
+  ],
+  "selection_rule": "Before any completed non-cold past origin (origins <= 861), use primary grand_pareto_br_g60. Once mature non-cold past origins exist (origins 1150, 1439), evaluate candidates on completed disjoint past blocks ending strictly before origin; pick lowest 0.5*(MAE_ratio + RMSE_ratio) among candidates with >=4 improved metrics and max relative metric ratio <= 1.008; otherwise fall back to primary.",
+  "target_mae_ratio": 0.985,
+  "target_rmse_ratio": 0.985,
+  "max_other_metric_ratio": 1.008,
+  "no_current_or_future_labels": true,
+  "no_outer_hyperparameter_tuning": true,
+  "all_history_previously_exposed": true,
+  "chronological_weekday_validation": true,
+  "weekend_generalization_proven": false,
+  "official_scores_used_for_fit": false,
+  "automatic_submission": false
+}

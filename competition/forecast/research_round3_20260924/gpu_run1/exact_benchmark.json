@@ -1,0 +1,87 @@
+{
+  "records": [
+    {
+      "origin": 576,
+      "prepared_inputs_exact": true,
+      "dictionary_covariate_permutation_confirmed": true,
+      "predictions_exact": true,
+      "max_abs_difference": 0.0,
+      "cuda_synchronized": true,
+      "alternating_order": true,
+      "repetitions": 7,
+      "timings_seconds": {
+        "dataframe": [
+          0.6149390428327024,
+          0.5538474889472127,
+          0.5627859369851649,
+          0.6632645288482308,
+          0.5532801398076117,
+          0.5470454231835902,
+          0.5781132439151406
+        ],
+        "prepared_tensors": [
+          0.4897307571955025,
+          0.48447355069220066,
+          0.4981764741241932,
+          0.5004307827912271,
+          0.4813950969837606,
+          0.49394930386915803,
+          0.4848409336991608
+        ]
+      },
+      "median_seconds": {
+        "dataframe": 0.5627859369851649,
+        "prepared_tensors": 0.4897307571955025
+      },
+      "speedup": 1.149174171146654,
+      "fraction_time_saved": 0.1298098886070569
+    },
+    {
+      "origin": 1728,
+      "prepared_inputs_exact": true,
+      "dictionary_covariate_permutation_confirmed": true,
+      "predictions_exact": true,
+      "max_abs_difference": 0.0,
+      "cuda_synchronized": true,
+      "alternating_order": true,
+      "repetitions": 7,
+      "timings_seconds": {
+        "dataframe": [
+          1.0118125011213124,
+          0.8758569713681936,
+          0.8811392430216074,
+          0.8787448122166097,
+          0.8743852251209319,
+          0.8774739927612245,
+          0.8770946231670678
+        ],
+        "prepared_tensors": [
+          0.5441873427480459,
+          0.5416344972327352,
+          0.540739563293755,
+          0.5427622240968049,
+          0.548932190053165,
+          0.5436964239925146,
+          0.5429094228893518
+        ]
+      },
+      "median_seconds": {
+        "dataframe": 0.8774739927612245,
+        "prepared_tensors": 0.5429094228893518
+      },
+      "speedup": 1.616243807468523,
+      "fraction_time_saved": 0.38128146547006925
+    }
+  ],
+  "scope": "warm full Chronos inference including input and output conversion; excludes TimesFM and model loading",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "torch": "2.11.0+cu128",
+  "seed": 20260924,
+  "sources": {
+    "/root/aie1903/research_round3_20260924/gpu_exact_benchmark.py": "4fbb8040a418e7dd04078cb40e76228c6dc2432538aeff1733787decedae6b2a",
+    "/root/aie1903/research_round3_20260924/fast_io.py": "a9968e8f1f0857cb05b889d2321a55bd9a478988c4a0fe32f2e219a0fc0d3b3d",
+    "/root/aie1903/research_round3_20260924/fast_io_exact.py": "9020ffc0e01433cacf6e7f6af2a8d13849c0dfbb70376297c71dde821b466731",
+    "/root/aie1903/.venv/lib/python3.12/site-packages/chronos/chronos2/preprocess.py": "a6da6192bc3e51a24d7adee4398c7436ce56f532fbdcf8dcef4c0c366ee02246"
+  },
+  "data_sha256": "619d3b3cf92341b534169c07151bf4fad8719490bad6b14f665b31f0e651f727"
+}

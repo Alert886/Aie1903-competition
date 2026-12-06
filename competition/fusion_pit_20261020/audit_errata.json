@@ -1,0 +1,7 @@
+{
+  "original_audit_sha256": "7c5e11e35912ec4a4140ea7680d9d0624e1632205a2fccccff749cae29e0e4bf",
+  "failed_check": "Independent audit incorrectly collapsed flat-quantile knots to midrank before interpolating all non-equal values.",
+  "correction": "Midrank applies only when y equals the flat knot. Between unequal knots use last lower and first upper probability; preserves CDF jump of a point mass.",
+  "registered_prediction_sources_modified": false,
+  "old_failure_source": "archives/audit_first.txt"
+}

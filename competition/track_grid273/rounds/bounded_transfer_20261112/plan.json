@@ -1,0 +1,22 @@
+{
+  "task": "User-requested Grid273 research CSV informed by Cell30 transfer failures",
+  "registered_before_new_fit": true,
+  "seed": 1903,
+  "fit_origins": [861, 1150],
+  "audit_origin": 1439,
+  "formal_origin": 1728,
+  "audit_status": "Historically exposed window; new frozen-recipe check, not an untouched holdout",
+  "base": "Exact cached R70 predictions; formal CSV replay required",
+  "directions": ["bounded_GPU1", "R8_lowflow_downward", "empirical_mask1e4", "empirical_mask1e5", "causal_median_head", "causal_mean_head"],
+  "coefficient_caps": [0.65, 1.0, 0.5, 0.5, 0.65, 0.65],
+  "objective_weights": [0.30, 0.30, 0.10, 0.15, 0.15],
+  "regularization": 0.003,
+  "fit_guard": "Each metric no worse than R70 separately on each fitting window",
+  "optimizer": "One SLSQP run, six nonnegative coefficients, worst-window smooth objective; no recipe search on audit window",
+  "label_sources": ["Existing Monday-Friday weekday_train.csv, timestamp-aligned only"],
+  "sunday": "No new Sunday labels read or scored; inherited R70/teammate caches have legacy Sunday exposure",
+  "timegpt": "Excluded",
+  "fallback": "If frozen recipe fails audit, disclose failure and select strongest justified research candidate without modifying audit-frozen coefficients",
+  "official": "Read-only history verified 2026-11-12; no automatic submission",
+  "goal": "Paused Cell30 goal remains paused. Current deliverable is one research Grid273 CSV and estimates, not a claim of five record improvements."
+}

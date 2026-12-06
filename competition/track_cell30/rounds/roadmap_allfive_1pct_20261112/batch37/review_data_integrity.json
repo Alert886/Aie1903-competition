@@ -1,0 +1,367 @@
+{
+  "role": "data_integrity",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "review_finalized": true,
+  "blockers": [],
+  "scope": "仅审batch37新增PathFM源码/权重来源记录、实际输入契约、128条原生样本与经验分布解码、保存权重实际评分。复用已有效weekday/30Cell/父源和旧Chronos输入运行时证据；无新下载、训练、GPU、模型或优化器运行。",
+  "findings": [
+    {
+      "id": "D37-01",
+      "severity": "info",
+      "conclusion": "新资产的固定来源、配置与获取/加载记录一致，依赖差异已披露。",
+      "detail": "独立校验VENDOR_SOURCE所有本地文件SHA及7个源码Git blob，均吻合登记commit 8a3a42c05ce84981bc0fa292d5503b3f2ea22a8b；许可证和第三方notice保留。model_config.json字节数/Git blob与保存HF metadata吻合。plan/config/HF LFS metadata/SETUP/实际environment共同指向revision 7a365c501033584acae524dc5fb7331306cf7156、1179989948 bytes、权重SHA 6d0cef666247b6209ff896a6465559f3997ec898e2e0ef78496b80b613d38855。bootstrap只做无真实数据build后获取固定公开权重，SETUP记录没有安装/更新包；API_PROBE随机初始化未评分。固定vendor loader使用load_state_dict(strict=True)，主worker校验完整权重SHA后加载、本地only、冻结参数。既有Torch/Chronos/transformers及numpy/pandas区别于上游依赖已明确，未声称复现上游benchmark。",
+      "evidence": [
+        "VENDOR_SOURCE.json",
+        "vendor/src/pathfm/loading.py",
+        "vendor/LICENSE",
+        "vendor/THIRD_PARTY_NOTICES.txt",
+        "vendor/pyproject.txt",
+        "model_metadata.json",
+        "model_config.json",
+        "API_PROBE.json",
+        "bootstrap.py",
+        "SETUP_TERMINAL.json",
+        "trained/environment.json"
+      ],
+      "limitation": "权重只保留在原远程执行环境，本审未重新下载/遍历1.18GB权重；其完整SHA/strict加载为原运行源码断言和SETUP/environment记录证据。公开/ungated状态依保存HF metadata核对，未额外联网查询。"
+    },
+    {
+      "id": "D37-02",
+      "severity": "info",
+      "conclusion": "实际模型输入为正确32行单组，未来30target没有作为已知值进入。",
+      "detail": "两个输入NPZ与已审batch33逐字节相同；独立复原前30Cell真实过去值和实际分钟cos/sin（from_list字典排序为cos_tod、sin_tod），与保存Prepared逐位相同。actual_model_input保存context也逐位相同，group_ids全0共32行，requested_horizon289，两窗context571/860。模型未来协变量补齐至304步，数值为NaN->0、known_mask保留原可见性：前30行所有位置mask0，只有clock两行前289步mask1，尾部15位置全部mask0；与保存实际张量逐位一致。真实调用记录每窗一个prepare_static，未有时间递归或label填充。",
+      "evidence": [
+        "prepare.py",
+        "run_remote.py:infer",
+        "inputs/*.npz",
+        "trained/*_prepared.npz",
+        "trained/*_actual_model_input.npz",
+        "trained/861.json",
+        "trained/1150.json"
+      ]
+    },
+    {
+      "id": "D37-03",
+      "severity": "info",
+      "conclusion": "实际解码直接来自完整128条物理原生样本，不是21Q近似；经验质量/五头准确。",
+      "detail": "vendor predict_samples开启capture，_predict_step先对flow样本逐条反instance-normalization，再把原生paths独立保存；np.quantile只用于另一个常规predict返回摘要，capture不从摘要反推样本。drain_paths对超过原生horizon的unroll直接拒绝。实际requested289小于native480，保存raw_samples为有限FP32 [128,289,30]，没有levels字段；原负值7149/5604均保留且记录准确。固定128 stratified路径、1 parallel/euler step、seed42/各origin set_stream、ampFalse/token_budget32768；内部path_chunked只沿样本轴拼接，不是时间递归。独立以非负排序支持及uniform1/128（sum1）构造lower empirical median=第64个样本(index63)、物理均值、三inverse-positive-support/mask加权下中位数，再减S且±15%S cap，与两份fit_heads逐位相同。",
+      "evidence": [
+        "vendor/src/pathfm/pipeline.py:138",
+        "vendor/src/pathfm/pipeline.py:242",
+        "vendor/src/pathfm/pipeline.py:575",
+        "vendor/src/pathfm/sampling.py:353",
+        "run_remote.py",
+        "evaluate.py:decode",
+        "trained/*.npz",
+        "fit_heads.npz"
+      ],
+      "limitation": "1/128是固定分层采样经验测度，128条路径不是128个新增独立验证数据。median实现以total>1e-12判有质量；已检查当前所有非空masked质量均大于该值，因此本批实际fallback仅发生于空mask，没有非空质量被错误丢弃。"
+    },
+    {
+      "id": "D37-04",
+      "severity": "info",
+      "conclusion": "本次实际输出收益零且拒绝准确，无晋级或1439/CSV/官网。",
+      "detail": "新输出/输入/worker SHA和保存environment一致。固定06 fit的五signed/split权重全0，独立重建五头后按保存权重形成预测，两个窗口输出都逐位等于源S；独立五项actual gain全部精确为0，原记录min=-2.220446049250313e-14%是浮点误差，评分记录最大误差3.34e-14pp。相对冻结控制0.05135939104736%的增量为-0.05135939104738pp，未通过min>=0.1%和增量>=0.01pp。chosen=None/eligible=false，未构建1439/CSV或提交。same-stream replay记录max0/bitwise且未评分标签；原worker在861重置同stream并array_equal断言后继续。",
+      "evidence": [
+        "selection.json",
+        "fit_heads.npz",
+        "evaluate.py",
+        "trained/REPLAY.json",
+        "TERMINAL.json"
+      ],
+      "limitation": "独立replay第二份raw路径没有另存，bitwise是原运行断言/REPLAY证据，本审未谎称从两份保存路径再次逐点核验。一轮局部SLSQP零解不证明该模型无全局可行改进。"
+    }
+  ],
+  "next_directions": [
+    "保持batch37关闭、0晋级；不追加本批模型大小/采样数/seed/steps/context变体，不构建1439或CSV。"
+  ],
+  "evidence": {
+    "method": "只读本地源码/JSON/NPZ，用NumPy复原actual input、经验分布动作、保存signed输出及五项评分；没有GPU、fit、solver、训练、新下载或依赖变更，未读取Sunday/原始全周数据/其他审查报告。",
+    "independently_recomputed": {
+      "source_and_setup": {
+        "vendor_sha256_and_7_gitblobs_verified": true,
+        "license_notices_retained": true,
+        "HF_config_gitblob_verified": true,
+        "pinned_revision": "7a365c501033584acae524dc5fb7331306cf7156",
+        "recorded_remote_weight_bytes": 1179989948,
+        "recorded_remote_weight_sha256": "6d0cef666247b6209ff896a6465559f3997ec898e2e0ef78496b80b613d38855",
+        "weight_not_downloaded_for_review": true,
+        "setup_existing_runtime_unchanged": true,
+        "upstream_dependency_versions_differ_disclosed": true,
+        "strict_state_load_source": "vendor/src/pathfm/loading.py:62 model.load_state_dict(state,strict=True)",
+        "environment": {
+          "python": "3.12.16",
+          "torch": "2.14.1+cu130",
+          "numpy": "2.5.4",
+          "pandas": "3.1.1",
+          "chronos": "2.3.2",
+          "transformers": "4.57.6",
+          "sources": {
+            "chronos.chronos2.pipeline": {
+              "path": "/root/aie1903/aggregate_gls_20261111/env/lib/python3.12/site-packages/chronos/chronos2/pipeline.py",
+              "sha256": "9fad1e4fb7251471463a40408a32d25d31b23b7afb88069911f095071b9b0599"
+            },
+            "chronos.chronos2.model": {
+              "path": "/root/aie1903/aggregate_gls_20261111/env/lib/python3.12/site-packages/chronos/chronos2/model.py",
+              "sha256": "2aaab2f90cc9bb486d69483cb1f0d11b593643ce54c97f4902958a7776905782"
+            },
+            "chronos.chronos2.dataset": {
+              "path": "/root/aie1903/aggregate_gls_20261111/env/lib/python3.12/site-packages/chronos/chronos2/dataset.py",
+              "sha256": "90b34b05af99069972a33aa780019ab2fca7514e907b68921a2d5c9205584e0a"
+            },
+            "chronos.chronos2.preprocess": {
+              "path": "/root/aie1903/aggregate_gls_20261111/env/lib/python3.12/site-packages/chronos/chronos2/preprocess.py",
+              "sha256": "a6da6192bc3e51a24d7adee4398c7436ce56f532fbdcf8dcef4c0c366ee02246"
+            }
+          },
+          "official_vendor_commit": "8a3a42c05ce84981bc0fa292d5503b3f2ea22a8b",
+          "weight_sha256": "6d0cef666247b6209ff896a6465559f3997ec898e2e0ef78496b80b613d38855",
+          "gpu": "NVIDIA GeForce RTX 5090",
+          "amp": false,
+          "parameters_frozen": true,
+          "worker_sha256": "b0d673c122daa16ab4fc753c4c2fd332ff72d7106121a06610d6b23f617992f2",
+          "dependency_versions_differ_from_upstream": true,
+          "synthetic_API_probe_not_performance_evidence": true
+        }
+      },
+      "origins": {
+        "861": {
+          "input_sha256": "b8fda0590aa9a028dcd6be98c657fe588319794c8b294f3ef85c215225c8ce4d",
+          "input_bitwise_parent33": true,
+          "prepared_and_actual_input_exact": true,
+          "clock_order": [
+            "cos_tod",
+            "sin_tod"
+          ],
+          "context_shape": [
+            32,
+            571
+          ],
+          "actual_known_covariate_shape": [
+            32,
+            304
+          ],
+          "actual_group_counts": [
+            32
+          ],
+          "actual_target_future_known_values": 0,
+          "actual_trailing15_covariates_all_unknown": true,
+          "output_sha256": "fddd2e26f26b07790a085d43719361e054f947c5c262e23d2080cc004dc29996",
+          "raw_sample_shape": [
+            128,
+            289,
+            30
+          ],
+          "raw_dtype": "float32",
+          "raw_negative_values": 7149,
+          "raw_sample_count": 128,
+          "no_quantile_reconstruction": true,
+          "native_no_rollout_steps": 289,
+          "sampler_config": {
+            "num_samples": 128,
+            "ode_steps": 1,
+            "sampler_method": "parallel",
+            "max_output_patches": 30,
+            "source_sampling": "stratified",
+            "sampling_protocol": "global_strata_v1",
+            "final_step": "euler",
+            "model_evaluations_per_path": 1,
+            "amp": false,
+            "seed": 42,
+            "token_budget": 32768,
+            "path_chunked": true,
+            "packed_paths": true,
+            "history_cache": true,
+            "history_cache_min_tokens": 8192
+          },
+          "uniform_mass_sum": 1,
+          "lower_empirical_median_index": 63,
+          "decoded_heads_max_abs_error": 0,
+          "masked_nonempty_mass_below_fallback_epsilon_counts": [
+            0,
+            0,
+            0
+          ],
+          "empty_support_fallback_counts": [
+            0,
+            0,
+            195
+          ],
+          "cap_counts_by_head": [
+            2273,
+            3363,
+            5364,
+            4952,
+            4854
+          ],
+          "actual_metrics": [
+            406059.15863437025,
+            777258.1396626228,
+            32.99885080571453,
+            30.10897215720337,
+            26.302752737549017
+          ],
+          "actual_gain_pct": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "recorded_gain_max_error_pp": 3.3306690738754696e-14,
+          "actual_output_bitwise_source": true
+        },
+        "1150": {
+          "input_sha256": "10fc85ae6725c1413561399d184abb1265d3f39ae108739250c4edefd663c946",
+          "input_bitwise_parent33": true,
+          "prepared_and_actual_input_exact": true,
+          "clock_order": [
+            "cos_tod",
+            "sin_tod"
+          ],
+          "context_shape": [
+            32,
+            860
+          ],
+          "actual_known_covariate_shape": [
+            32,
+            304
+          ],
+          "actual_group_counts": [
+            32
+          ],
+          "actual_target_future_known_values": 0,
+          "actual_trailing15_covariates_all_unknown": true,
+          "output_sha256": "2553e4f43daebb25f78a8749294b4350fb3d17a146501ebf63918312bd4bedec",
+          "raw_sample_shape": [
+            128,
+            289,
+            30
+          ],
+          "raw_dtype": "float32",
+          "raw_negative_values": 5604,
+          "raw_sample_count": 128,
+          "no_quantile_reconstruction": true,
+          "native_no_rollout_steps": 289,
+          "sampler_config": {
+            "num_samples": 128,
+            "ode_steps": 1,
+            "sampler_method": "parallel",
+            "max_output_patches": 30,
+            "source_sampling": "stratified",
+            "sampling_protocol": "global_strata_v1",
+            "final_step": "euler",
+            "model_evaluations_per_path": 1,
+            "amp": false,
+            "seed": 42,
+            "token_budget": 32768,
+            "path_chunked": true,
+            "packed_paths": true,
+            "history_cache": true,
+            "history_cache_min_tokens": 8192
+          },
+          "uniform_mass_sum": 1,
+          "lower_empirical_median_index": 63,
+          "decoded_heads_max_abs_error": 0,
+          "masked_nonempty_mass_below_fallback_epsilon_counts": [
+            0,
+            0,
+            0
+          ],
+          "empty_support_fallback_counts": [
+            0,
+            2,
+            221
+          ],
+          "cap_counts_by_head": [
+            1893,
+            3611,
+            4462,
+            4112,
+            4550
+          ],
+          "actual_metrics": [
+            408961.44858450716,
+            788501.2642727037,
+            32.57336482741282,
+            29.501626841390237,
+            25.50119534346741
+          ],
+          "actual_gain_pct": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "recorded_gain_max_error_pp": 2.220446049250313e-14,
+          "actual_output_bitwise_source": true
+        }
+      },
+      "replay": {
+        "status": "passed",
+        "same_stream_bitwise": true,
+        "maximum_abs_difference": 0,
+        "performance_labels_scored": false,
+        "saved_field_replay": true,
+        "replay_trace": {
+          "actual_prepare_static_calls": [
+            {
+              "rows": 32,
+              "group_counts": [
+                32
+              ],
+              "requested_horizon": 289,
+              "context_length": 571,
+              "finite_known_target_future": 0
+            }
+          ],
+          "seconds": 1.9331938279792666,
+          "peak_gpu_bytes": 6412641792,
+          "sampler_config": {
+            "num_samples": 128,
+            "ode_steps": 1,
+            "sampler_method": "parallel",
+            "max_output_patches": 30,
+            "source_sampling": "stratified",
+            "sampling_protocol": "global_strata_v1",
+            "final_step": "euler",
+            "model_evaluations_per_path": 1,
+            "amp": false,
+            "seed": 42,
+            "token_budget": 32768,
+            "path_chunked": true,
+            "packed_paths": true,
+            "history_cache": true,
+            "history_cache_min_tokens": 8192
+          },
+          "raw_negative_values": 7149,
+          "raw_shape": [
+            128,
+            289,
+            30
+          ]
+        },
+        "separate_replay_paths_not_saved": true
+      },
+      "selection": {
+        "record_minFIT_gain_pct": -2.220446049250313e-14,
+        "actual_minFIT_gain_pct": 0,
+        "increment_over_frozen_control_pp": -0.05135939104737863,
+        "eligible": false,
+        "chosen": null,
+        "no1439": true,
+        "noCSV": true
+      },
+      "terminal": {
+        "status": "complete",
+        "distinct_FIT_paths": 2,
+        "unscored_same_stream_replays": 1,
+        "new_training": false,
+        "official_submission": false
+      }
+    },
+    "metric_contract": "五项顺序MAE/RMSE/MAPE/MAPE_ge_300000/MAPE_ge_1000000；前两项物理流量，后三项百分比，阈值作用于真实y。复用已审weekday数据和原30Cell顺序；冻结父预测legacy继承仍保留。"
+  }
+}

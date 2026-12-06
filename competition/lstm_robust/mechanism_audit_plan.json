@@ -1,0 +1,13 @@
+{
+  "purpose": "Post-freeze causal intervention on optimizer count and target transform within one exposed historical dataset; explanatory only.",
+  "origin": 1439,
+  "configurations": ["log_q40","sqrt_q40"],
+  "seeds": [42,1903,2026],
+  "updates": [300,652,978],
+  "controls": "Identical architecture, inputs, data, sampler, optimizer and quantile. Only transform and number of optimizer updates vary. Compare three-seed averages.",
+  "old_round4_reproduction": "The old 1439 log branch used 2x326=652 updates; its sqrt branch used 3x326=978 updates. Compare matching stored predictions.",
+  "never_used_to_change_selected_model_or_weight": true,
+  "candidate_already_frozen": true,
+  "exposed_historical_labels_are_allowed_only_for_explanation": true,
+  "maximum_additional_gpu_minutes": 10
+}

@@ -1,0 +1,584 @@
+{
+  "protocol_sha256": "cbd4cc8ac7e42dc1c5756ddd8e6f365b2390b80f5a4bc8d33f21edd1ee505387",
+  "rows": [
+    {
+      "origin": 720,
+      "baseline_metrics": {
+        "MAE": 330927.6819396439,
+        "RMSE": 822969.8055068025,
+        "MAPE": 53.081076040441786,
+        "M3": 35.533345380359535,
+        "M3_n": 39109,
+        "M6": 32.54663990931479,
+        "M6_n": 16690
+      },
+      "normalized_residual_rank_energy": {
+        "1": 0.4221642272240124,
+        "2": 0.5135025294332498,
+        "8": 0.6522791637804175,
+        "16": 0.7355272889658531
+      },
+      "normalized_residual_temporal_DCT_energy": {
+        "1": 0.26037004498297206,
+        "8": 0.4601190103972288,
+        "24": 0.6256181796003905,
+        "48": 0.7060130615521493
+      },
+      "prefix_group_counts": [
+        55,
+        4,
+        19,
+        29,
+        31,
+        31,
+        45,
+        3
+      ],
+      "prefix_group_labels_sha256": "e4bc6edb5cd7ef552ed808a059db316b95cd8acf0b82a3b551b60f9c96fd2143",
+      "prefix_group_invariance": true,
+      "aggregate_sanity": [
+        {
+          "grouping": "network",
+          "current_aggregate_MAPE": 18.576479657050676,
+          "arithmetic_seasonal_aggregate_MAPE": 5.010507135008589,
+          "current_aggregate_bias_percent": -16.863319971489716
+        },
+        {
+          "grouping": "profile8",
+          "current_aggregate_MAPE": 23.119239924411744,
+          "arithmetic_seasonal_aggregate_MAPE": 23.787839826305035,
+          "current_aggregate_bias_percent": -16.863319971489716
+        }
+      ],
+      "oracle_opportunity": {
+        "oracle_network_total_a0.25": {
+          "mean_gain_percent": -0.9665358253537715,
+          "metric_gain_percent": {
+            "MAE": 0.17291841180842038,
+            "RMSE": 0.7239526476371716,
+            "MAPE": -6.116321905090971,
+            "M3": -1.7204094886746901,
+            "M6": 2.107181207551212
+          }
+        },
+        "oracle_network_total_a1.0": {
+          "mean_gain_percent": -10.913188094520546,
+          "metric_gain_percent": {
+            "MAE": -7.843257256870806,
+            "RMSE": -2.2522088335103607,
+            "MAPE": -30.27758553551221,
+            "M3": -14.179921054120669,
+            "M6": -0.012967792588680638
+          }
+        },
+        "oracle_profile8_totals_a0.25": {
+          "mean_gain_percent": 0.3015493432944649,
+          "metric_gain_percent": {
+            "MAE": 0.6107722046336916,
+            "RMSE": 4.0478022858853375,
+            "MAPE": -5.703827398288097,
+            "M3": -0.3632769018600879,
+            "M6": 2.91627652610148
+          }
+        },
+        "oracle_profile8_totals_a1.0": {
+          "mean_gain_percent": -9.434016422184772,
+          "metric_gain_percent": {
+            "MAE": -7.476735401135204,
+            "RMSE": 3.441082962660569,
+            "MAPE": -32.85444803638491,
+            "M3": -11.868630049517837,
+            "M6": 1.5886484134535195
+          }
+        },
+        "oracle_hour_totals_a0.25": {
+          "mean_gain_percent": 11.860467907955185,
+          "metric_gain_percent": {
+            "MAE": 12.5285467825213,
+            "RMSE": 16.225512351985937,
+            "MAPE": 7.869582654612972,
+            "M3": 10.138159272024582,
+            "M6": 12.540538478631136
+          }
+        },
+        "oracle_hour_totals_a1.0": {
+          "mean_gain_percent": 28.470962419970682,
+          "metric_gain_percent": {
+            "MAE": 33.72287841421265,
+            "RMSE": 43.39652794898029,
+            "MAPE": 12.68636199105192,
+            "M3": 20.3689387798377,
+            "M6": 32.180104965770816
+          }
+        }
+      },
+      "conditional_distribution_diagnostic": [
+        {
+          "predicted_load_band": 0,
+          "count": 23998,
+          "true_over_prediction_quantiles": [
+            0.5390186051169576,
+            0.772479505079463,
+            1.149318766146432,
+            1.8436960353954785,
+            3.397808497494788
+          ],
+          "true_ge_300000_probability": 0.17305608800733394,
+          "true_ge_1000000_probability": 0.01929327443953663
+        },
+        {
+          "predicted_load_band": 1,
+          "count": 24242,
+          "true_over_prediction_quantiles": [
+            0.5816419401892626,
+            0.7496346230033417,
+            1.0052692164203738,
+            1.4168463142596195,
+            2.0169180311952033
+          ],
+          "true_ge_300000_probability": 0.8505898853229932,
+          "true_ge_1000000_probability": 0.16603415559772297
+        },
+        {
+          "predicted_load_band": 2,
+          "count": 14473,
+          "true_over_prediction_quantiles": [
+            0.6579700173585327,
+            0.8409471924557098,
+            1.0428997814531942,
+            1.3390626071686682,
+            1.7754989257665084
+          ],
+          "true_ge_300000_probability": 0.9905340979755407,
+          "true_ge_1000000_probability": 0.8430871277551303
+        }
+      ],
+      "scale_up_0_1_percent_metric_gain": {
+        "MAE": 0.01802490550479874,
+        "RMSE": 0.022951563262885166,
+        "MAPE": -0.08188276868696942,
+        "M3": -0.03031980155223657,
+        "M6": 0.05355904122269495
+      },
+      "scale_down_0_1_percent_metric_gain": {
+        "MAE": -0.018616913589553086,
+        "RMSE": -0.023198200426310933,
+        "MAPE": 0.08156086447167477,
+        "M3": 0.02978145824187317,
+        "M6": -0.054244100948386276
+      },
+      "matured_full289_vector_origin_count_step12_from288": 12,
+      "training_horizon_limit": "A complete label vector requires past_origin+289<=cutoff. Partial labels require per-step masking."
+    },
+    {
+      "origin": 864,
+      "baseline_metrics": {
+        "MAE": 314235.245917242,
+        "RMSE": 755656.5884072114,
+        "MAPE": 43.55933442781368,
+        "M3": 34.86022486615797,
+        "M3_n": 39424,
+        "M6": 32.37119065969264,
+        "M6_n": 16993
+      },
+      "normalized_residual_rank_energy": {
+        "1": 0.2542284941151785,
+        "2": 0.31405313409228647,
+        "8": 0.49204292008305595,
+        "16": 0.6116635813222964
+      },
+      "normalized_residual_temporal_DCT_energy": {
+        "1": 0.1708213066116207,
+        "8": 0.35619671861132063,
+        "24": 0.5021639747952027,
+        "48": 0.6115599922584435
+      },
+      "prefix_group_counts": [
+        45,
+        18,
+        7,
+        34,
+        59,
+        29,
+        21,
+        4
+      ],
+      "prefix_group_labels_sha256": "27669c969ce7eec6b381c64fe8649116b6efec4d5d3f2822debd9e44a222318a",
+      "prefix_group_invariance": true,
+      "aggregate_sanity": [
+        {
+          "grouping": "network",
+          "current_aggregate_MAPE": 17.442892105128145,
+          "arithmetic_seasonal_aggregate_MAPE": 4.881469344191433,
+          "current_aggregate_bias_percent": -15.24851184976193
+        },
+        {
+          "grouping": "profile8",
+          "current_aggregate_MAPE": 18.073440523293804,
+          "arithmetic_seasonal_aggregate_MAPE": 20.247007893832848,
+          "current_aggregate_bias_percent": -15.24851184976193
+        }
+      ],
+      "oracle_opportunity": {
+        "oracle_network_total_a0.25": {
+          "mean_gain_percent": -0.8303002528945402,
+          "metric_gain_percent": {
+            "MAE": 0.03201524886413676,
+            "RMSE": 1.416509445849945,
+            "MAPE": -5.02333039694598,
+            "M3": -1.802182000101582,
+            "M6": 1.2254864378607788
+          }
+        },
+        "oracle_network_total_a1.0": {
+          "mean_gain_percent": -10.10485234040762,
+          "metric_gain_percent": {
+            "MAE": -8.06425303902909,
+            "RMSE": 0.2189810371257428,
+            "MAPE": -26.699235424446456,
+            "M3": -13.522631380748006,
+            "M6": -2.457122894940289
+          }
+        },
+        "oracle_profile8_totals_a0.25": {
+          "mean_gain_percent": 0.06072900332639399,
+          "metric_gain_percent": {
+            "MAE": 0.9489880789501304,
+            "RMSE": 3.209934217232391,
+            "MAPE": -5.203665321393114,
+            "M3": -0.9253632153268132,
+            "M6": 2.2737512571693763
+          }
+        },
+        "oracle_profile8_totals_a1.0": {
+          "mean_gain_percent": -9.128099547886276,
+          "metric_gain_percent": {
+            "MAE": -5.726400337727977,
+            "RMSE": 3.5250671008083656,
+            "MAPE": -31.345589119272056,
+            "M3": -12.358639759296564,
+            "M6": 0.26506437605685607
+          }
+        },
+        "oracle_hour_totals_a0.25": {
+          "mean_gain_percent": 10.29761342607034,
+          "metric_gain_percent": {
+            "MAE": 11.437067047740301,
+            "RMSE": 14.22711019103663,
+            "MAPE": 4.2771133485101975,
+            "M3": 9.396262179908287,
+            "M6": 12.150514363156283
+          }
+        },
+        "oracle_hour_totals_a1.0": {
+          "mean_gain_percent": 21.940718038319282,
+          "metric_gain_percent": {
+            "MAE": 29.24568436462548,
+            "RMSE": 36.91025314213597,
+            "MAPE": -6.360865603200949,
+            "M3": 18.039488931282023,
+            "M6": 31.8690293567539
+          }
+        }
+      },
+      "conditional_distribution_diagnostic": [
+        {
+          "predicted_load_band": 0,
+          "count": 24022,
+          "true_over_prediction_quantiles": [
+            0.5663375296686028,
+            0.8024074240674284,
+            1.1921362743491866,
+            1.9529263966871595,
+            3.5418169783995257
+          ],
+          "true_ge_300000_probability": 0.17871118141703438,
+          "true_ge_1000000_probability": 0.022562650903338605
+        },
+        {
+          "predicted_load_band": 1,
+          "count": 23781,
+          "true_over_prediction_quantiles": [
+            0.5838325369230212,
+            0.7486641947903813,
+            0.9920551549664668,
+            1.39653692919909,
+            1.9696319720968578
+          ],
+          "true_ge_300000_probability": 0.8513098692233295,
+          "true_ge_1000000_probability": 0.16302930911231656
+        },
+        {
+          "predicted_load_band": 2,
+          "count": 14910,
+          "true_over_prediction_quantiles": [
+            0.643280819891129,
+            0.8218636589730494,
+            1.021783107274823,
+            1.2804809030945363,
+            1.652828825707718
+          ],
+          "true_ge_300000_probability": 0.9983903420523139,
+          "true_ge_1000000_probability": 0.8433266264252179
+        }
+      ],
+      "scale_up_0_1_percent_metric_gain": {
+        "MAE": 0.015097708842048974,
+        "RMSE": 0.02912619000553507,
+        "MAPE": -0.07815876472145877,
+        "M3": -0.03853996775540214,
+        "M6": 0.03896580221882662
+      },
+      "scale_down_0_1_percent_metric_gain": {
+        "MAE": -0.01565682069377683,
+        "RMSE": -0.02942563376648888,
+        "MAPE": 0.07774387151079365,
+        "M3": 0.03798832508716821,
+        "M6": -0.039575726284679646
+      },
+      "matured_full289_vector_origin_count_step12_from288": 24,
+      "training_horizon_limit": "A complete label vector requires past_origin+289<=cutoff. Partial labels require per-step masking."
+    },
+    {
+      "origin": 1008,
+      "baseline_metrics": {
+        "MAE": 324161.12881111423,
+        "RMSE": 807872.1400319617,
+        "MAPE": 50.06765184520066,
+        "M3": 35.41385382830639,
+        "M3_n": 39316,
+        "M6": 32.98549637306889,
+        "M6_n": 17181
+      },
+      "normalized_residual_rank_energy": {
+        "1": 0.2170289089637332,
+        "2": 0.3747048645387347,
+        "8": 0.6307960309209095,
+        "16": 0.7222103497325317
+      },
+      "normalized_residual_temporal_DCT_energy": {
+        "1": 0.1485101464686758,
+        "8": 0.3342012020912193,
+        "24": 0.5403140057467302,
+        "48": 0.6553852579463386
+      },
+      "prefix_group_counts": [
+        61,
+        1,
+        20,
+        34,
+        28,
+        61,
+        9,
+        3
+      ],
+      "prefix_group_labels_sha256": "a0292f4db043b0b2532d2a6631553cc45f5e636aeef8082df828560f7f979b27",
+      "prefix_group_invariance": true,
+      "aggregate_sanity": [
+        {
+          "grouping": "network",
+          "current_aggregate_MAPE": 16.8203765837054,
+          "arithmetic_seasonal_aggregate_MAPE": 4.656135426881031,
+          "current_aggregate_bias_percent": -14.759126062502913
+        },
+        {
+          "grouping": "profile8",
+          "current_aggregate_MAPE": 20.806736921210707,
+          "arithmetic_seasonal_aggregate_MAPE": 19.462707414621462,
+          "current_aggregate_bias_percent": -14.75912606250291
+        }
+      ],
+      "oracle_opportunity": {
+        "oracle_network_total_a0.25": {
+          "mean_gain_percent": -1.2779799128324676,
+          "metric_gain_percent": {
+            "MAE": -0.4597162073991301,
+            "RMSE": 0.13667305874314195,
+            "MAPE": -5.557574455445291,
+            "M3": -1.7417328793467801,
+            "M6": 1.2324509192857214
+          }
+        },
+        "oracle_network_total_a1.0": {
+          "mean_gain_percent": -11.164594870547063,
+          "metric_gain_percent": {
+            "MAE": -9.381303487082548,
+            "RMSE": -3.7151081692401444,
+            "MAPE": -27.468435099162235,
+            "M3": -12.979655516876566,
+            "M6": -2.2784720803738168
+          }
+        },
+        "oracle_profile8_totals_a0.25": {
+          "mean_gain_percent": 0.04163660802551474,
+          "metric_gain_percent": {
+            "MAE": 1.3274008593136988,
+            "RMSE": 3.761000616865262,
+            "MAPE": -6.500152346447763,
+            "M3": -1.1884132793157587,
+            "M6": 2.808347189712135
+          }
+        },
+        "oracle_profile8_totals_a1.0": {
+          "mean_gain_percent": -8.510723570285755,
+          "metric_gain_percent": {
+            "MAE": -3.8793004192671177,
+            "RMSE": 8.426882909413546,
+            "MAPE": -35.182499510919385,
+            "M3": -14.12866049079775,
+            "M6": 2.209959660141936
+          }
+        },
+        "oracle_hour_totals_a0.25": {
+          "mean_gain_percent": 10.391244239319422,
+          "metric_gain_percent": {
+            "MAE": 11.946820181411944,
+            "RMSE": 15.697197062174817,
+            "MAPE": 1.6444040771809831,
+            "M3": 9.950288153061527,
+            "M6": 12.717511722767838
+          }
+        },
+        "oracle_hour_totals_a1.0": {
+          "mean_gain_percent": 22.834253288903437,
+          "metric_gain_percent": {
+            "MAE": 31.369015430912363,
+            "RMSE": 41.4948481776872,
+            "MAPE": -12.869633849556482,
+            "M3": 20.227800285602115,
+            "M6": 33.949236399871985
+          }
+        }
+      },
+      "conditional_distribution_diagnostic": [
+        {
+          "predicted_load_band": 0,
+          "count": 24128,
+          "true_over_prediction_quantiles": [
+            0.5557873362383112,
+            0.7845466149693392,
+            1.1496231963643675,
+            1.8888861371044134,
+            3.430362879172018
+          ],
+          "true_ge_300000_probability": 0.1783405172413793,
+          "true_ge_1000000_probability": 0.02561339522546419
+        },
+        {
+          "predicted_load_band": 1,
+          "count": 23778,
+          "true_over_prediction_quantiles": [
+            0.5935234923668647,
+            0.753277318931468,
+            0.9977318936862454,
+            1.4153279333397486,
+            2.002736657787306
+          ],
+          "true_ge_300000_probability": 0.8532256707881235,
+          "true_ge_1000000_probability": 0.17015728824964252
+        },
+        {
+          "predicted_load_band": 2,
+          "count": 14807,
+          "true_over_prediction_quantiles": [
+            0.6372066452560317,
+            0.8247147209529284,
+            1.0246784759056287,
+            1.2698219543450557,
+            1.621510478207975
+          ],
+          "true_ge_300000_probability": 0.9944620787465388,
+          "true_ge_1000000_probability": 0.8453434186533396
+        }
+      ],
+      "scale_up_0_1_percent_metric_gain": {
+        "MAE": 0.011593921976660315,
+        "RMSE": 0.0112974417781464,
+        "MAPE": -0.08273020513709373,
+        "M3": -0.035950777667848044,
+        "M6": 0.042649968874330924
+      },
+      "scale_down_0_1_percent_metric_gain": {
+        "MAE": -0.01212240349435234,
+        "RMSE": -0.011581114524927827,
+        "MAPE": 0.08238442182922912,
+        "M3": 0.03544165905738916,
+        "M6": -0.043246505009864045
+      },
+      "matured_full289_vector_origin_count_step12_from288": 36,
+      "training_horizon_limit": "A complete label vector requires past_origin+289<=cutoff. Partial labels require per-step masking."
+    }
+  ],
+  "oracle_opportunity_summary": {
+    "oracle_network_total_a0.25": {
+      "mean_gain_percent": -1.0249386636935933,
+      "metric_gain_percent": {
+        "MAE": -0.08492751557552432,
+        "RMSE": 0.7590450507434195,
+        "MAPE": -5.56574225249408,
+        "M3": -1.7547747893743508,
+        "M6": 1.5217061882325709
+      },
+      "improved_origins": 0
+    },
+    "oracle_network_total_a1.0": {
+      "mean_gain_percent": -10.727545101825077,
+      "metric_gain_percent": {
+        "MAE": -8.42960459432748,
+        "RMSE": -1.9161119885415874,
+        "MAPE": -28.148418686373635,
+        "M3": -13.56073598391508,
+        "M6": -1.5828542559675955
+      },
+      "improved_origins": 0
+    },
+    "oracle_profile8_totals_a0.25": {
+      "mean_gain_percent": 0.13463831821545796,
+      "metric_gain_percent": {
+        "MAE": 0.9623870476325069,
+        "RMSE": 3.6729123733276636,
+        "MAPE": -5.802548355376325,
+        "M3": -0.8256844655008866,
+        "M6": 2.6661249909943305
+      },
+      "improved_origins": 3
+    },
+    "oracle_profile8_totals_a1.0": {
+      "mean_gain_percent": -9.0242798467856,
+      "metric_gain_percent": {
+        "MAE": -5.6941453860434335,
+        "RMSE": 5.131010990960827,
+        "MAPE": -33.12751222219212,
+        "M3": -12.785310099870715,
+        "M6": 1.3545574832174372
+      },
+      "improved_origins": 0
+    },
+    "oracle_hour_totals_a0.25": {
+      "mean_gain_percent": 10.849775191114983,
+      "metric_gain_percent": {
+        "MAE": 11.970811337224516,
+        "RMSE": 15.383273201732463,
+        "MAPE": 4.597033360101384,
+        "M3": 9.828236534998133,
+        "M6": 12.469521521518418
+      },
+      "improved_origins": 3
+    },
+    "oracle_hour_totals_a1.0": {
+      "mean_gain_percent": 24.41531124906447,
+      "metric_gain_percent": {
+        "MAE": 31.445859403250164,
+        "RMSE": 40.60054308960115,
+        "MAPE": -2.1813791539018372,
+        "M3": 19.545409332240613,
+        "M6": 32.66612357413223
+      },
+      "improved_origins": 3
+    }
+  },
+  "CONF_read": false,
+  "GPU_used": false,
+  "new_candidate_created": false,
+  "warning": "Oracle numbers are unattainable diagnostic directions using future DEV totals, not deployable results or a promised gain."
+}

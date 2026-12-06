@@ -1,0 +1,26 @@
+{
+  "parent_approved": true,
+  "first_DEV_scoring_has_not_run": true,
+  "CONF_read": false,
+  "registered_sources_modified": false,
+  "reason": "Match original multiplication p*(exp_factor*1.0045). Before fix max absolute difference3.725290298461914e-9 and max relative4.4177022167611356e-16 against Linux cache. After fix author vs v2 exact on local; Linux author vs saved original cache exact on all3 DEV. Windows original function itself differs from Linux cache up to1.862645149230957e-9 due float transcendental platform arithmetic.",
+  "method_unchanged": [
+    "training",
+    "weights",
+    "RNG",
+    "candidates",
+    "optimizer",
+    "gate parameters",
+    "baseline source arrays",
+    "selection rules"
+  ],
+  "local_verification_sha256": "15f9395f9c3846fab4c57c4eea5f5e7503c3b22184b1f4d37cfefec8d28a16d1",
+  "files": {
+    "evaluate.py": "fc61a6fe1c78e62395a7c4658eaf66baa93bffe4df20b3730a19896c7fda180b",
+    "evaluate_v2.py": "69ab8abab38b66a1aff9bd1226a452510c2127976cae6a1488810411dfb7f241",
+    "audit.py": "492c2146f397fc26b76d452b03cfc9bff38024bb32ccde3d696b946baca2fb1c",
+    "audit_v2.py": "e719bc13bcea532cb37025900470e79047f5214e5ca5190a1f757ebfffeb461d",
+    "verify_gate.py": "efec4619afeeb645c6d015a9bbe5cb8f3c9e10552150786c3dabe09063abe0e1"
+  },
+  "audit_policy": "Official Linux scoring/replay require bitwise exact formula; local optional independent audit permits relative1e-14, absolute1e-10 formula roundoff but verifies all saved array hashes and scores them directly. No change to selection EPS1e-8."
+}

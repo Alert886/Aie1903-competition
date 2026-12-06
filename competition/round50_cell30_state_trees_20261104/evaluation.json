@@ -1,0 +1,119 @@
+{
+  "pooled": [
+    {
+      "model": "reference",
+      "MAE": 420199.8762087707,
+      "RMSE": 846903.0579076598,
+      "MAPE": 34.53420773164165,
+      "MAPE_ge_300000": 30.154769872841484,
+      "MAPE_ge_1000000": 26.43329592963707
+    },
+    {
+      "model": "joint",
+      "MAE": 419943.6487525173,
+      "RMSE": 848993.0310072855,
+      "MAPE": 33.78988860381876,
+      "MAPE_ge_300000": 29.95918119752699,
+      "MAPE_ge_1000000": 26.389826641186286
+    },
+    {
+      "model": "mean",
+      "MAE": 422218.9708277781,
+      "RMSE": 840617.4711725671,
+      "MAPE": 37.33220511626001,
+      "MAPE_ge_300000": 31.05790031608092,
+      "MAPE_ge_1000000": 26.029315498747035
+    },
+    {
+      "model": "median",
+      "MAE": 419817.08601467113,
+      "RMSE": 846650.0463957685,
+      "MAPE": 34.43889513619502,
+      "MAPE_ge_300000": 30.164332225649304,
+      "MAPE_ge_1000000": 26.33725126299214
+    },
+    {
+      "model": "causal_selected",
+      "MAE": 419943.6487525173,
+      "RMSE": 848993.0310072855,
+      "MAPE": 33.78988860381876,
+      "MAPE_ge_300000": 29.95918119752699,
+      "MAPE_ge_1000000": 26.389826641186286
+    }
+  ],
+  "comparisons": [
+    {
+      "model": "reference",
+      "mean_ratio": 1.0,
+      "improved_metrics": 0,
+      "blocks": [
+        0,
+        0,
+        0
+      ],
+      "qualifies": false,
+      "reaches_target": false
+    },
+    {
+      "model": "joint",
+      "mean_ratio": 0.994434852132183,
+      "improved_metrics": 4,
+      "blocks": [
+        3,
+        4,
+        3
+      ],
+      "qualifies": false,
+      "reaches_target": false
+    },
+    {
+      "model": "mean",
+      "mean_ratio": 1.0186142188279124,
+      "improved_metrics": 2,
+      "blocks": [
+        2,
+        2,
+        2
+      ],
+      "qualifies": false,
+      "reaches_target": false
+    },
+    {
+      "model": "median",
+      "mean_ratio": 0.9985427936011199,
+      "improved_metrics": 4,
+      "blocks": [
+        3,
+        4,
+        5
+      ],
+      "qualifies": true,
+      "reaches_target": false
+    },
+    {
+      "model": "causal_selected",
+      "mean_ratio": 0.994434852132183,
+      "improved_metrics": 4,
+      "blocks": [
+        3,
+        4,
+        3
+      ],
+      "qualifies": false,
+      "reaches_target": false
+    }
+  ],
+  "primary": {
+    "model": "causal_selected",
+    "mean_ratio": 0.994434852132183,
+    "improved_metrics": 4,
+    "blocks": [
+      3,
+      4,
+      3
+    ],
+    "qualifies": false,
+    "reaches_target": false
+  },
+  "automatic_submission": false
+}

@@ -1,0 +1,181 @@
+{
+  "role": "independent_overfitting_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "verdict_scope": "四个预声明分布估计器/特征recipe完成，匹配上下文和实际FIT选择记录一致。PFN32/PFN44最弱FIT收益均未达到0.1%，同维树增量也不足0.01pp，tree两组为数值零；none eligible、无1439/CSV/官网，维持0晋级。",
+  "blockers": [
+    {
+      "scope": "performance_advancement",
+      "issue": "tree32/tree44最弱FIT约0；pfn32=0.0074045924319476875%、pfn44=0.0014655362589266474%，均<0.1%。PFN相对同维tree增量也均<0.01pp。",
+      "required_action": "保留chosen_before1439=null与0晋级；不以单路MAPE/掩码收益或861有利窗口替代最弱窗口五指标资格。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "OF1101",
+      "severity": "low",
+      "kind": "matched_visible_contexts",
+      "finding": "每个FIT起点先从既有visible规则构造过去目标池，再用固定seed1903为每Cell无放回选68点，共2040个唯一Cell×目标时间上下文。索引选择不使用目标值；32维是同一44维矩阵的前32列，PFN/tree共用相同索引、物理残差标签及reference。",
+      "causality": "context row和source均早于当前origin；每个训练forecast的state仍按该forecast起点的当时前缀生成。远端packet仅含过去context标签、当前预测特征/reference及来源，不含当前/未来真值。",
+      "implication": "本轮公平控制了上下文选择和标签预算；2040点不是2040独立日期，跨Cell重复目标时间也不增加独立验证窗口。"
+    },
+    {
+      "id": "OF1102",
+      "severity": "low",
+      "kind": "actual_resources_and_model_identity",
+      "finding": "固定既有public TabPFNv2 checkpoint，代码校验同一SHA，四次origin×维度fit/query作业各n_estimators=2，固定seed/FP32/MATH SDPA/分块且不编译；tree为四组各1 mean+21 quantile，共88个LightGBM模型。",
+      "execution": "native_job记录固定PID/离线环境，TERMINAL为complete且four_fits=true；只有四循环全部完成才写此终态。没有种子、checkpoint、context或超参数扫参。",
+      "implication": "四次PFN fit及八个内部ensemble成员不是新骨干训练或八个独立模型试验。终态complete表示计算任务完成，不表示竞赛目标完成。"
+    },
+    {
+      "id": "OF1103",
+      "severity": "medium",
+      "kind": "recipe_not_architecture_causation",
+      "finding": "匹配的是同一2040上下文、target和物理动作协议；PFN使用既有预训练分布recipe，tree分别训练mean与21个quantile模型并排序修复交叉。模型容量、预训练先验、分布估计损失/实现并不相同。",
+      "implication": "可比较完整分布估计器recipe在这些FIT数据上的返回表现，不能宣称架构本身的纯因果优势。也不能将本轮与此前全visible样本、五风险专训头或15D流量门控的minFIT直接拿来排架构优劣。",
+      "prior_scope": "PREDECLARED已承认旧F35/Trial09及F15试验；新reference/32或44维输入/物理尺度使本轮成为新上下文复制，不是新PFN模型的首次发现，也不改写旧拒绝。"
+    },
+    {
+      "id": "OF1104",
+      "severity": "low",
+      "kind": "common_actions_and_partial_risks",
+      "finding": "两估计器都转成同21级质量下的五个物理动作，支持排序；MAPE/掩码动作排除非正预测支持，无掩码质量时回退父预测，所有delta同15%逐点cap。真实评分仍使用完整共同weekday真值及原真值掩码。",
+      "support_note": "selection中的非正数是合成预测支持点，不是真实标签；数量差异不能被解读为删除了困难评分样本，也不单独证明某个posterior已校准。",
+      "partial_retention": "单路动作虽有数个百分点的目标风险收益，却同时带来其他指标明显损失。可保存分布与head作为研究材料，不能只挑有利动作/日期或把多个单项收益拼成合格五指标模型。"
+    },
+    {
+      "id": "OF1105",
+      "severity": "medium",
+      "kind": "selection_counts_and_weight_fitting",
+      "selection_accounting": {
+        "predeclared_estimator_feature_arms": 4,
+        "feature_dimensions": [
+          32,
+          44
+        ],
+        "FIT_origins": [
+          861,
+          1150
+        ],
+        "unique_context_points_per_origin": 2040,
+        "context_sampling_seeds": 1,
+        "GPU_fit_jobs": 4,
+        "internal_PFN_estimators_per_fit": 2,
+        "tree_models": 88,
+        "standalone_action_paths": 20,
+        "standalone_action_window_score_vectors": 40,
+        "signed_blend_solver_runs": 4,
+        "actual_signed_coefficients_per_arm": 5,
+        "split_variables_per_arm": 10,
+        "solver_iterations": {
+          "tree32": 1,
+          "tree44": 1,
+          "pfn32": 97,
+          "pfn44": 13
+        },
+        "new_1439_fit_jobs": 0,
+        "new_independent_validation_windows": 0
+      },
+      "finding": "没有系数网格/反复扫参，但确实进行了四次事前登记的连续五head signed组合拟合，不能笼统说完全无权重拟合。单路诊断也已预声明，不是四个混合之外的独立验证。",
+      "implication": "FIT标签用于权重与arm选择，所得增量不是泛化证据；内部迭代和两个PFN内部成员都不能扩大独立样本数。"
+    },
+    {
+      "id": "OF1106",
+      "severity": "low",
+      "kind": "eligibility_and_no_cherrypicking",
+      "returned_results": {
+        "tree32_min_fit_pct": -2.220446049250313e-14,
+        "tree44_min_fit_pct": -2.220446049250313e-14,
+        "pfn32_min_fit_pct": 0.0074045924319476875,
+        "pfn44_min_fit_pct": 0.0014655362589266474,
+        "pfn32_increment_pp": 0.007404592431969892,
+        "pfn44_increment_pp": 0.0014655362589488519,
+        "solver_success_all": true,
+        "chosen_before1439": null
+      },
+      "finding": "四个solver均成功且实际约束误差在1e-8容差内；失败来自FIT性能资格，不是本批求解状态。PFN32的861部分收益明显，但1150最弱仅0.0074046%，不能择窗宣称通过。",
+      "implication": "0.1%主资格及PFN+0.01pp增量均未满足；在tree数值0的当前对照下增量门槛被更强主门槛蕴含，不应宣传成两个独立容量证据。32优于44的本次FIT结果也不能证明状态特征普遍有害。"
+    },
+    {
+      "id": "OF1107",
+      "severity": "low",
+      "kind": "batch10_carry_forward_limit",
+      "source": "本轮任务给定上下文，未重新独立审查batch10文件。",
+      "finding": "batch10只作为pooled协议诊断保留；给定minFIT约0.00515%，未达到其advance门槛1%，无late/晋级。",
+      "implication": "不能把batch10 pooled表现当作本批逐窗门槛验证，或与本批PFN单项收益相加；两个未晋级试验不会合成官网达标证据。"
+    }
+  ],
+  "next_directions": [
+    {
+      "priority": "must_maintain",
+      "action": "维持四arm失败、chosen=null、未1439/无CSV/无官网；保留完整逐窗五指标，不能用单路或pooled收益降低原资格。",
+      "rationale": "当前已按预声明停止，没有需要训练重试解决的范围内阻塞。"
+    },
+    {
+      "priority": "must_report_recipe_and_fit_roles",
+      "action": "准确记录4次PFN作业、各2内部estimators、88树模型和4次连续signed拟合；对照结论限完整分布recipe，保持旧checkpoint复用及历史失败记录。",
+      "rationale": "避免无权重拟合、新模型或架构纯因果优势等超出证据的表述。"
+    },
+    {
+      "priority": "must_keep_batch10_limit",
+      "action": "batch10继续单列为未达advance门槛的pooled诊断，不能替代逐窗验证或为本批提供独立日期。",
+      "rationale": "评估协议不同，且两批均无后续合格候选。"
+    },
+    {
+      "priority": "research",
+      "action": "保存分布输出与失败证据，结束当前四arm固定试验；只有具体新输入/校准机制证据才开启另一次受限预声明，不扫描seed、context样本、内部estimators或checkpoint以追逐旧FIT窗口。",
+      "rationale": "本次可观察的PFN增量很小且未过门槛，没有支持扩大同窗自由度的证据。"
+    }
+  ],
+  "evidence": [
+    {
+      "source": "PREDECLARED.json",
+      "lines": "4-13",
+      "supports": "旧PFN试验承认、固定checkpoint与新上下文、2040匹配样本、四arm及0.1%/+0.01pp门槛、recipe归因和无新日期边界。"
+    },
+    {
+      "source": "prepare.py",
+      "lines": "16-31",
+      "supports": "visible来源、固定68/Cell、唯一索引与严格过去行、32/44同样本、当前真值不进入packet。"
+    },
+    {
+      "source": "run_remote.py",
+      "lines": "21-55",
+      "supports": "固定checkpoint、离线确定设置、4次fit/2内部estimators、远端无原始CSV/当前truth、终态只在全部完成后写。"
+    },
+    {
+      "source": "tree_control.py",
+      "lines": "11-30",
+      "supports": "同packet、每组22模型、同物理target、固定树参数及quantile排序。"
+    },
+    {
+      "source": "evaluate_fit.py",
+      "lines": "14-24,32-58",
+      "supports": "共同物理动作/预测支持排除/cap、预声明单路报告及四次signed拟合、同维PFN-tree增量与0晋级。"
+    },
+    {
+      "source": "selection.json",
+      "json_pointers": [
+        "/arms",
+        "/chosen_before1439",
+        "/standalone_fit_gains",
+        "/nonpositive_synthetic_support_points",
+        "/support_is_not_true_labels",
+        "/late1439_built_or_scored",
+        "/new_gpu_fits",
+        "/new_tree_control_models",
+        "/accepted_upgrade"
+      ],
+      "supports": "tree数值零、PFN两个最弱FIT与增量、全量单路权衡、无late/晋级/官网及作业计数。"
+    },
+    {
+      "source": "native_job.json; TERMINAL.json",
+      "supports": "既有离线解释器/PID与四次PFN作业完成终态；未再次启动或监控任务。"
+    },
+    {
+      "source": "prior reviewed visible/state boundary evidence; current task batch10 statement",
+      "supports": "复用前向可见采样、32/44特征与legacy继承边界；batch10仅保留任务给定pooled失败限制，不新审其数值。"
+    }
+  ],
+  "review_limits": "只静态读取本轮指定文件、native_job/TERMINAL，并复用既有边界；未读其他审查员，未训练/运行solver、读取Sunday或原始全周CSV、启动远端作业、构建1439或提交官网。batch10限制仅来自本轮任务上下文；只写batch11/review_overfitting.json。"
+}

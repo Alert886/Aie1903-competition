@@ -1,0 +1,81 @@
+{
+  "study": "R59 Pareto bridge ensemble & optimistic simplex capacity diagnostic",
+  "hypothesis": "R56 fourier_r54_bridge improved all 5 pooled metrics simultaneously, while R57 dual_regime_600k and R58 consensus_trim7_tail45 pushed RMSE and MAE further at a small percentage-error cost. Combining these complementary causal branches should achieve simultaneous 5-metric or 4-metric improvements with stronger MAE+RMSE gains, while an explicitly labeled post-hoc simplex capacity diagnostic quantifies the mathematical upper bound of the frozen 19-expert pool on the 3 forward windows.",
+  "reference": "R48 R45_style_causal_rebuild (frozen)",
+  "origins": [
+    336,
+    625,
+    861,
+    1150,
+    1439
+  ],
+  "outer": [
+    861,
+    1150,
+    1439
+  ],
+  "horizon": 289,
+  "reference_hashes": {
+    "336": "3b99a7c4a52ef08f0239dbf399ca56ac292213f50b92aa7a9b716539ed4d1f34",
+    "625": "1f46033487a6431e75aa91311fce79e64add016745a92e001bfb751852287b1d",
+    "861": "7e2cbd8616a9545e18ef1401de1b3ef5ce8c4b18eef5b65f0c994386b5af4991",
+    "1150": "bd5d0cfea3de26f8ef95944e5b1a900431c2d8b2a56fcfa9cb51b5cfe96b93e9",
+    "1439": "0b3eeded68b829f587705a4bc733b6244307e5abe7405a1ad071ff7d3106d079"
+  },
+  "r54_uh35_hashes": {
+    "336": "3a96b3381198cacab78ff818b3d9e506037c21bc81fea8ab9f92cbff6ebbf135",
+    "625": "11c6657d2e98cb13533d1c75b941c0733968dfd89d7c1b9bc01a8fc83113eda9",
+    "861": "cbfb09069e77fb7571be361b9168c84019f8e5e3c85faaa4ef428b3f34aebea7",
+    "1150": "c7e08d4299d54e375b31aa8b45dd271e00196a8ab618a9bba5787a731d6633c0",
+    "1439": "9d2783945e8d341bdaf1ef7c8d30a90d710bc28d56cf0b3fe83fab541731cc74"
+  },
+  "r56_bridge_hashes": {
+    "336": "7659ace059f16832b126a3250d48d47c178563750550fc99a93e0b6bfbb3819c",
+    "625": "6b259c93f876f13ca41ca0beff8b3da4699e17c4c1b9e5abed207eb0c5d8348c",
+    "861": "2d5a4b5a8c2a967f5a88872cdd5bc2fac161ee84615e09ffd0b94c24424e2b16",
+    "1150": "49323fe74b23eb891539fabb80a20b9bba9cf42ec20c376e19cb2b7195bf8976",
+    "1439": "5b9457ffe607f8707bc640390744dc4adb417e5ed8fc9ca146eba92d9cb4431c"
+  },
+  "r57_dual600_hashes": {
+    "336": "447900591caa408cd133482a40dc432c25e69894927f5084019a4f7b62187d64",
+    "625": "d6bca9d195c7bd111f1bd47cb6f23cb60cd22901829ebaa982daecc720f79114",
+    "861": "510da3c67e944c00f3fe4797b300ce01f329410469945b094507a6d6ec61a3ec",
+    "1150": "54de9f9710eef5f3d29b4beb217295160a3b3b13cf36f9732d3106f0b16ee97f",
+    "1439": "aa1bde272ecc71c2327d63f241d518508c58d5844faef86887c479978baa6150"
+  },
+  "r58_trim7_hashes": {
+    "336": "bd37a2f9e02205b09e45d17bccd120f8d4bacdb6b65b9d7704c58c9d44012db6",
+    "625": "f4b594af57cebc8e7066bd6c22a78c0fe1a2f17a43326306b828dbfbd326e4ea",
+    "861": "8599d87d205f9c67c3fe900d3b726c42107effdd6b6fa9285b115e5fc12b43cc",
+    "1150": "77e26e692dafa6a15dc082dcbfe82c5ce489f7118425c0f647a89385cb11909f",
+    "1439": "9228abd7111ce9880a2cc030629872c1a8399ed49d3ba5d8016b438fecc4c6c2"
+  },
+  "prefix_hashes": {
+    "336": "c298724bcbcf304bd16e52374eec8e673157101dd274cec53ef0e235cb94ecae",
+    "625": "278ef0b0bdd6c8b8262564bcaabc3c02a9ae146f3ba8ebcc3856cddc009e3418",
+    "861": "dc06481673e1f7c08ab616a6695b622259e8939769a930223837f746fb9b5d04",
+    "1150": "43c98b61bcedfdee039c071e8a97801440d5ef30c9a9939c841e8d992b600ffe",
+    "1439": "8e7c3e271fc0a0a1aab90b90184ec7f057fe72561d03e33dfb4d561930f89148"
+  },
+  "candidates": [
+    "pareto_bridge_50_50",
+    "pareto_tri_40_30_30",
+    "pareto_r54_r56_r57"
+  ],
+  "primary": "pareto_bridge_50_50",
+  "ablations": [
+    "pareto_tri_40_30_30",
+    "pareto_r54_r56_r57"
+  ],
+  "selection_rule": "Before any completed non-cold past origin (origins <= 861), use primary pareto_bridge_50_50. Once mature non-cold past origins exist (origins 1150, 1439), evaluate candidates on completed disjoint past blocks ending strictly before origin; pick lowest 0.5*(MAE_ratio + RMSE_ratio) among candidates with >=4 improved metrics and max relative metric ratio <= 1.005; otherwise fall back to primary.",
+  "target_mae_ratio": 0.985,
+  "target_rmse_ratio": 0.985,
+  "max_other_metric_ratio": 1.005,
+  "no_current_or_future_labels": true,
+  "no_outer_hyperparameter_tuning": true,
+  "all_history_previously_exposed": true,
+  "chronological_weekday_validation": true,
+  "weekend_generalization_proven": false,
+  "official_scores_used_for_fit": false,
+  "automatic_submission": false
+}

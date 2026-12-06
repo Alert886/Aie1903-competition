@@ -1,0 +1,8 @@
+{
+  "reason": "Conditional residual ablations improved percentage losses but worsened RMSE; the original calibration maps earlier event models with smaller training sets onto a newly refitted event model. Test this model-version mismatch directly.",
+  "arms": ["same_model_uncalibrated", "same_model_day_calibrated"],
+  "split": "At each origin, fit event classifier and raw tail-mean regressor only on resolved targets before origin-288. Freeze these exact models; predict the last288 observed targets using their original issued causal features and current formal features. Fit frequency and severity maps only on last288 targets, then average corrected predictions as before.",
+  "warmup": "If earlier fit has fewer than300 samples or fewer than20 events, return prior balanced candidate; do not claim improvement from warmup fallback.",
+  "fixed": "One day reserved, same capacity and all correction bounds; no calibration length search, no retuning on outer labels. Two fixed paired arms isolate calibration effect from reduced training data.",
+  "scope": "Calibration labels are already observed at forecast origin. This is chronological held-out calibration, not new independent outer validation. Preserve prior failures."
+}

@@ -1,0 +1,28 @@
+{
+  "repo": "Datadog/Toto-2.0-2.5B",
+  "revision": "51a2812bbe449437c01b79c0e425ed578f335f5b",
+  "source": "2a218124432285873f94c733d8bfb2886af9e5b0652cd0a08c1c93109bd2f7ce",
+  "native_source": "767d0dc2ec6ed427c16a9f83e6574b49c4cad91fa080780b338ed92d78bce16b",
+  "config": {
+    "name": "raw_joint_c1152",
+    "transform": "raw",
+    "group": "joint",
+    "context": 1152,
+    "calendar": false
+  },
+  "decision": "mean(q40,q50)",
+  "policies": [
+    "fixed_weight_0.1",
+    "past_visible_weight_cap_0.25"
+  ],
+  "residual_clip": 0.25,
+  "pretrained": true,
+  "finetuning": false,
+  "data": {
+    "grid_train.csv": "5be53de5fe390439b540a5285123e817b90163d10c7e9819d5937dbace2ddfff",
+    "grid_cell_membership.csv": "8081c0d4233ffcea78a8d4622e827f6319305daf94319eb333aa01ab7e214412",
+    "grid_test.csv": "5b300fbafad85766186f1c006e4dc4d19dc1d45df4d246ea249e8e305737103b"
+  },
+  "model_card": "https://huggingface.co/Datadog/Toto-2.0-2.5B",
+  "exposed_history": true
+}

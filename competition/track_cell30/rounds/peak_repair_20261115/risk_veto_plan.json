@@ -1,0 +1,15 @@
+{
+  "arms": [
+    "mse_veto",
+    "joint_veto"
+  ],
+  "prediction_rule": "Keep original middle action unless a learned risk veto cancels a negative correction; positive corrections are always retained.",
+  "learning_task": "Five conditional expected loss differences between retaining and cancelling the negative action, from already resolved forecasts. MSE target divided by2*reference RMSE^2; absolute-risk targets use their reference risks.",
+  "veto": {
+    "mse_veto": "predicted MSE difference>0",
+    "joint_veto": "all five predicted risk differences>0"
+  },
+  "capacity": "5 fixed depth2 four-leaf LightGBM regressors, 60 rounds, minleaf300, L2=20, seed1903",
+  "features": "Forecast quantiles, alternative forecasts, causal history levels, past relative-error summaries, correction size, known clock/horizon; no future actuals or fixed troublesome Cell IDs",
+  "validation": "Same three historical windows; no depth/threshold/round tuning. Training risk accuracy is not acceptance."
+}

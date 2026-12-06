@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/root/aie1903/roadmap_cell30_batch34_20261112/diagnose_reload.py", line 49, in <module>
+    try:main()
+        ^^^^^^
+  File "/root/aie1903/roadmap_cell30_batch34_20261112/diagnose_reload.py", line 23, in main
+    model=AutoPeftModel.from_pretrained(str(adapter),device_map='cuda',local_files_only=True,torch_dtype=torch.float32)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/aie1903/roadmap_cell30_batch34_20261112/env/lib/python3.12/site-packages/peft/auto.py", line 143, in from_pretrained
+    raise ValueError(
+ValueError: The auto mapping wants to import 'chronos.chronos2.model' which is not in the import allowlist. If you are sure that importing this library is safe, specify `import_allowlist=['chronos.chronos2.model']` in `from_pretrained()`.

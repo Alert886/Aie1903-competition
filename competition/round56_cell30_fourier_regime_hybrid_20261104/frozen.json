@@ -1,0 +1,166 @@
+{
+  "records": [
+    {
+      "origin": 336,
+      "last_observed_index": 335,
+      "weekday_start_index": 0,
+      "chosen": "fourier_regime_balanced",
+      "selection": {
+        "reason": "fixed_cold_start_primary",
+        "origins": []
+      }
+    },
+    {
+      "origin": 625,
+      "last_observed_index": 624,
+      "weekday_start_index": 290,
+      "chosen": "fourier_regime_balanced",
+      "selection": {
+        "reason": "fixed_cold_start_primary",
+        "origins": []
+      }
+    },
+    {
+      "origin": 861,
+      "last_observed_index": 860,
+      "weekday_start_index": 290,
+      "chosen": "fourier_regime_balanced",
+      "selection": {
+        "reason": "fixed_cold_start_primary",
+        "origins": []
+      }
+    },
+    {
+      "origin": 1150,
+      "last_observed_index": 1149,
+      "weekday_start_index": 290,
+      "chosen": "fourier_strong_tail",
+      "selection": {
+        "origins": [
+          625
+        ],
+        "last_label": 913,
+        "candidates": [
+          {
+            "candidate": "fourier_regime_balanced",
+            "mae_rmse_ratio": 0.9808339104781445,
+            "mean_ratio": 0.9849616814422181,
+            "qualifies": true,
+            "ratios": [
+              0.9769328692542223,
+              0.9847349517020666,
+              0.9815404786415344,
+              0.9928088524234199,
+              0.9887912551898473
+            ]
+          },
+          {
+            "candidate": "fourier_strong_tail",
+            "mae_rmse_ratio": 0.9800791949602762,
+            "mean_ratio": 0.9863745503814305,
+            "qualifies": true,
+            "ratios": [
+              0.9769348270039541,
+              0.9832235629165983,
+              0.9860857676704201,
+              0.9959971143030262,
+              0.9896314800131542
+            ]
+          },
+          {
+            "candidate": "fourier_r54_bridge",
+            "mae_rmse_ratio": 0.9828305694609387,
+            "mean_ratio": 0.9801482417265218,
+            "qualifies": true,
+            "ratios": [
+              0.9783464500681214,
+              0.9873146888537561,
+              0.967004015524526,
+              0.9876737861643399,
+              0.9804022680218661
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "origin": 1439,
+      "last_observed_index": 1438,
+      "weekday_start_index": 290,
+      "chosen": "fourier_strong_tail",
+      "selection": {
+        "origins": [
+          625,
+          1150
+        ],
+        "last_label": 1438,
+        "candidates": [
+          {
+            "candidate": "fourier_regime_balanced",
+            "mae_rmse_ratio": 0.9887606361224659,
+            "mean_ratio": 0.9923615050076002,
+            "qualifies": true,
+            "ratios": [
+              0.9869456712502965,
+              0.9905756009946354,
+              0.989521690801006,
+              0.9987275798586186,
+              0.9960369821334443
+            ]
+          },
+          {
+            "candidate": "fourier_strong_tail",
+            "mae_rmse_ratio": 0.9883232416352381,
+            "mean_ratio": 0.9938598053349443,
+            "qualifies": true,
+            "ratios": [
+              0.9871820531148532,
+              0.9894644301556231,
+              0.9938957441592552,
+              1.0017841478287082,
+              0.9969726514162817
+            ]
+          },
+          {
+            "candidate": "fourier_r54_bridge",
+            "mae_rmse_ratio": 0.9899366149887083,
+            "mean_ratio": 0.9852166863264692,
+            "qualifies": true,
+            "ratios": [
+              0.9866168812028528,
+              0.9932563487745638,
+              0.9686913618043856,
+              0.9898464501492574,
+              0.9876723897012863
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "prediction_hashes": {
+    "336/fourier_regime_balanced": "f29e1e03b52727167f502614c14727eb4dd5af10d58cc3b32e70b35e778b1fe3",
+    "336/fourier_strong_tail": "a9eb037684bf66bbd08bf4142923b03577ea5ab842b72a4f3530069c9c9ce673",
+    "336/fourier_r54_bridge": "7659ace059f16832b126a3250d48d47c178563750550fc99a93e0b6bfbb3819c",
+    "336/causal_selected": "f29e1e03b52727167f502614c14727eb4dd5af10d58cc3b32e70b35e778b1fe3",
+    "625/fourier_regime_balanced": "83b1eb159323499925a44614062e5da48872915a18091df318151481b1515349",
+    "625/fourier_strong_tail": "09cef8b48e4a743e09b0932af62e688f7eae838f5cde061c61e4ba3bc710ef73",
+    "625/fourier_r54_bridge": "6b259c93f876f13ca41ca0beff8b3da4699e17c4c1b9e5abed207eb0c5d8348c",
+    "625/causal_selected": "83b1eb159323499925a44614062e5da48872915a18091df318151481b1515349",
+    "861/fourier_regime_balanced": "3775e59d06faf3c5a1c5e12e4b11118540f4534aae2ddcdc9ed013c7d3f6fc1a",
+    "861/fourier_strong_tail": "a456f7440a08a31024d3aa772639c2f8e987e93618ffb91436ea3b070fc1485f",
+    "861/fourier_r54_bridge": "2d5a4b5a8c2a967f5a88872cdd5bc2fac161ee84615e09ffd0b94c24424e2b16",
+    "861/causal_selected": "3775e59d06faf3c5a1c5e12e4b11118540f4534aae2ddcdc9ed013c7d3f6fc1a",
+    "1150/fourier_regime_balanced": "e1b503e9d257c10febfeb821f85e683b3ed2a32779417c7470bc92e1345104d7",
+    "1150/fourier_strong_tail": "6409ad6fa1b79ff82d08e2b9de53da1782c7c80302678bdb67a6ff43c694e5f2",
+    "1150/fourier_r54_bridge": "49323fe74b23eb891539fabb80a20b9bba9cf42ec20c376e19cb2b7195bf8976",
+    "1150/causal_selected": "6409ad6fa1b79ff82d08e2b9de53da1782c7c80302678bdb67a6ff43c694e5f2",
+    "1439/fourier_regime_balanced": "8195e6d6b9e1919a2ed50f010f8c37a4a279e729db85a66b3ebdb60d22b482d6",
+    "1439/fourier_strong_tail": "fd6ceedbf5852d8be8be605f97349ea4c4df6c97748b464588ce40a0dc27982f",
+    "1439/fourier_r54_bridge": "5b9457ffe607f8707bc640390744dc4adb417e5ed8fc9ca146eba92d9cb4431c",
+    "1439/causal_selected": "fd6ceedbf5852d8be8be605f97349ea4c4df6c97748b464588ce40a0dc27982f"
+  },
+  "primary": "fourier_regime_balanced",
+  "outer_scores_read": false,
+  "automatic_submission": false
+}

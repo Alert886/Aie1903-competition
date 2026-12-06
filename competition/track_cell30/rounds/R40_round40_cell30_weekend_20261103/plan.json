@@ -1,0 +1,48 @@
+{
+  "baseline": "frozen R36 flow_worst_day",
+  "question": "Does emphasizing the single observed Sunday improve the forecast of the unseen Saturday?",
+  "weekday_training_weights": [
+    1.0,
+    0.05,
+    0.0
+  ],
+  "weekend_training_weight": 1.0,
+  "primary_retrained_model": "weekend_priority LSTM; weekday weight 0.05; two seeds averaged",
+  "model": "fresh shared LSTM hidden32, context48, cell embedding4, known-time and lead-conditioned head",
+  "training_steps": 400,
+  "batch_size": 256,
+  "seeds": [
+    42,
+    1903
+  ],
+  "origins": [
+    576,
+    1008,
+    1439,
+    1728
+  ],
+  "additional_sunday_probe": {
+    "origin": 146,
+    "scored_steps": 144,
+    "description": "train through Sunday 11:55; predict Sunday 12:00 to 23:55; not a full-day weekend backtest"
+  },
+  "training_examples": "one causal target per sample with lead 0..288 and 48 input steps; incomplete Sunday horizons are allowed only as individual observed pairs",
+  "simple_control": "per-cell log1p Fourier ridge, six harmonics, same weekday weights",
+  "stress_test": "existing three nonoverlapping weekday windows; descriptive only, cannot establish Saturday generalization",
+  "exports": "weekend-priority LSTM; Sunday-only LSTM; weekend-priority Fourier; R36 plus one-quarter of a clipped +/-20% weekend-LSTM residual",
+  "selection": "all settings fixed before scores; no held-out Sunday is simultaneously used as training data",
+  "limitations": "one complete Sunday, no complete training Saturday; two early Saturday points; Saturday-Sunday transfer remains unverified",
+  "no_external_model_training_targets": true,
+  "official_scores_used_in_fit": false,
+  "automatic_submission": false,
+  "duration_followup": {
+    "steps": 2000,
+    "all_three_weights_and_both_seeds": true,
+    "reason": "Check training sufficiency after the first controlled run; no selection using official scores",
+    "old_400_step_results": "runs",
+    "new_results": "runs2000"
+  },
+  "fourier_ridge": 0.01,
+  "fourier_upper_bound": "3 times each cell maximum in the training prefix",
+  "weekend_only_inference_fix": "Freeze weekend flag to 1: all positive-weight labels are weekend, flag0 is unseen. Preserve original predictions; no retraining or use of validation truth to set flag."
+}

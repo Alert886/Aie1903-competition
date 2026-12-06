@@ -1,0 +1,77 @@
+{
+  "created_unix": 1792282574.8246682,
+  "groups": {
+    "temporal": [
+      "raw_k3",
+      "asinh_k3",
+      "raw_k6",
+      "asinh_k6",
+      "raw_k12",
+      "asinh_k12"
+    ],
+    "distribution": [
+      "ecdf_absolute_h288",
+      "ecdf_absolute_h576",
+      "ecdf_anchored_h288",
+      "ecdf_anchored_h576",
+      "iqr_anchored_h288",
+      "iqr_anchored_h576"
+    ],
+    "joint": [
+      "raw_k3",
+      "asinh_k3",
+      "raw_k6",
+      "asinh_k6",
+      "raw_k12",
+      "asinh_k12",
+      "ecdf_absolute_h288",
+      "ecdf_absolute_h576",
+      "ecdf_anchored_h288",
+      "ecdf_anchored_h576",
+      "iqr_anchored_h288",
+      "iqr_anchored_h576"
+    ],
+    "raw_context_controls": [
+      "raw_fullprefix_control",
+      "raw5_control"
+    ]
+  },
+  "development": [
+    720,
+    864,
+    1008
+  ],
+  "confirmation": [
+    576,
+    1152,
+    1439
+  ],
+  "source_sha256": {
+    "temporal_round_20261018/joint.py": "591130236156244ca3a51d6ae6043f9296d96b949a31e72c5cf0f90c6dbe022d",
+    "foundation_temporal_20261018/temporal.py": "e7b8dd1454d6e4df03420b36b08f9e0e7c404b00e973fed612fc6bd6b2a5d52c",
+    "foundation_temporal_20261018/protocol.json": "139b2030aec359d65266754a388b92657f2f677a031c8109aa5efe7a44738c24",
+    "foundation_temporal_20261018/source_registration.json": "88f418660667ed06588e77ff24ebd658530a13cf100d112967a8c6920133b240",
+    "distribution_shape_20261018/experiment.py": "91f34bb3ed6944db64eb73bde1f95de4c5bd31e8d8d88bac6490b403d0a5be29",
+    "distribution_shape_20261018/protocol.json": "6a905cac7b0aeecc5d5ace132a5fb9416da7caf8b3ab32b255c2e705cf325589",
+    "distribution_shape_20261018/check_v2.py": "4c74a8fa6dc6aa085e8ffbf58d3dbf69904ff4affae3b569c6a512eef962753d",
+    "distribution_shape_20261018/check_protocol_v2.json": "a9f2844105b9a90429f9c8dc5d274da50e79e7b8be5d1aead3990b3afcb088ad",
+    "distribution_shape_20261018/frozen.json": "a23c78f49dc27042f80592b5b080cf3a1ede9a00cfa276d034be6ed03c4ebef7",
+    "branch_transfer_20261018/branch.py": "b430505bf9f1c1aadd82722c59d96c4aeab9abbb51ab949909c6e882a8e6d6c9",
+    "innovation_20261018/common.py": "ff1624e72a86e5518dff5c1a906b3ff10b313285e86b45e8fbe850310038d9b2",
+    "lstm_scratch/lstm_lab/core.py": "ae9cb7afa88ddec1b4a6e96a897c4a314aa84e54237650e63e99656eac212969"
+  },
+  "rationale": "Single distribution corrections improved only3 metrics; register complementary groups BEFORE reading any newToto forecasts or scores. Nonnegative bounded aggregation can offset different error directions. This is an adaptive exploratory extension, not a preplanned blind trial.",
+  "observed_before_registration": "Completed sixdistribution mapping experts/42fits,zeroeligible; no newToto predictions/scores read by root at registration.",
+  "fits": 54,
+  "objectives": [
+    "mean_target",
+    "max_protected_published_plus_.05mean_target"
+  ],
+  "equation": "p=g*(1+cal)+sum(alpha_j*d_j),alpha>=0,sum(alpha)<=.3,cal in[-.005,.005]; all d bounded±.5g; penalty .01sum(alpha²)+.01cal²",
+  "constraints": "Everyfoldmetric vs stableandfixedtarget<=1.02;protected stablemetricmeans<=1;balanced objective additionally allstablemean<=1 and epigraph z>=eachprotectedmean. Six subsets all5oreachoneexcluded. No artificial .9999 margin; strict actual gate tolerance1e-8.",
+  "solver": "SLSQP zeroalpha/cal,z1,maxiter400,ftol1e-11,analyticgradients. Fixed2objectives*4groups*6subsets48fits +6mean calonly controls. Feasible finite unsuccessful proposal may pass actual eligibility but is not convergence proof.",
+  "selection": "Both stable and target: >=4 strictmeanwins,meanlower,majorityfoldwins,worst<=2%+1e-6percentagepoints. Prefer5wins then fixedtargetmean then coefficientnorm. Freeze atmost2 distinct predictioncandidates. Controls can be selected onlyif their actual contribution nonzero, labelledcontext/control.",
+  "CONF_policy": "NoCONFuntilallbranchfreezes recorded in global_frozen.json. Frozen candidates only, no refitting onCONF. Allwindows previouslyexposed/overlapping.",
+  "no_new_GPU": true,
+  "no_official_submission": true
+}

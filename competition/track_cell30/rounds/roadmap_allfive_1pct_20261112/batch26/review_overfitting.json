@@ -1,0 +1,157 @@
+{
+  "role": "independent_overfitting_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "review_finalized": true,
+  "verdict_scope": "仅审 batch26 新增直接289步点风险头、两固定loss arm、历史逐头serve/fallback及两次冻结signed FIT。protocol_pass指已完成的训练—FIT拒绝分支遵守本轮预声明，不表示性能或官网资格。",
+  "blockers": [
+    {
+      "kind": "performance",
+      "finding": "joint、role均返回全零signed weights，minFIT=-2.220446049250313e-14%，等于浮点精度内零，均未达事前0.1%门槛；role增量0pp亦未达0.01pp。chosen_before1439=null，未触发后续阶段。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "info",
+      "topic": "真实新增机制与容量",
+      "finding": "这是冻结Cisco原生轨迹上的新直接点决策头，而非旧23/24分位数adapter重命名：H1280→4与15个预测/时钟/lead等已知query字段拼接，再经19→32→5，训练参数5120+640+165=5925。289位置共享同一小网络，并非289套独立参数。四个头为两arm×两origin独立训练；backbone保持冻结。",
+      "implication": "参数少于旧15360并不能单独证明过拟合更小。非线性query条件化、五种输出及内层gate仍增加学习与选择容量。只有joint25平均与role对角5平均在同架构、seed、采样、初始化、100步及学习率下对照；相对旧adapter同时改变输出形式、时域、反馈和目标，不能归因为单一因素。",
+      "evidence": [
+        "PREDECLARED.json:3-6",
+        "run_remote.py:15-40",
+        "run_remote.py:83-105",
+        "run_remote.py:124-138",
+        "trained/861_joint_head.npz",
+        "trained/1150_role_head.npz"
+      ]
+    },
+    {
+      "id": "F2",
+      "severity": "info",
+      "topic": "冻结轨迹与标签边界",
+      "finding": "新增训练continuation仅将原生control mean送入后续冻结body推理；学习残差不进入任何backbone context。两origin训练标签分别为原始行418–732、418–1021；仅target30的128行验证分别733–860、1022–1149，完全不重叠。H归一化、训练reference和训练权重只用训练population，验证仅在100步最终头完成后决定各head是否serve。",
+      "implication": "本轮未见训练偷用内层验证或当前forecast truth。使用自己预测的未来轨迹是因果输入，不等于使用未来实测。既有Cisco/217prefix来源与历史选择边界沿用旧有效证据，不能扩大成全链从未接触Sunday的主张。",
+      "evidence": [
+        "PREDECLARED.json:4-6",
+        "run_remote.py:60-78",
+        "run_remote.py:86-105",
+        "run_remote.py:118-138",
+        "selection.json:prefix_training",
+        "prepare.py:13-23"
+      ]
+    },
+    {
+      "id": "F3",
+      "severity": "info",
+      "topic": "部分289标签与样本数",
+      "finding": "每origin为32cuts×217实体=6944contexts，其中960 target、5984 aux。有效horizon为128–289；完整289的case在861仅1085个、1150为4557个。未知条目分别483910、201159，实核其target全零、label全-1、weight全零。已知训练目标均为正，故当前已知标签上MAE/MSE使用y>0 mask不改变目标样本集合。217实体逐一检查后逆timestamp重数总权重与1的最大误差5.21540641784668e-8。",
+      "implication": "未知后续的零是占位，不是伪标签，也未进入梯度；不得宣称每个case都有完整289监督。每origin唯一训练时刻仅315/604，32cuts高度重叠；inverse multiplicity消除重复计权，不产生独立数据。仍仅两真实FIT日期，217实体、6944contexts、25个risk矩阵项和100训练步均不能当独立验证次数。",
+      "evidence": [
+        "run_remote.py:60-80",
+        "run_remote.py:37-40",
+        "preflight.json",
+        "trained/861_training_actions.npz",
+        "trained/1150_training_actions.npz",
+        "本次最小只读NPZ统计：未加载模型、未执行训练或fit"
+      ]
+    },
+    {
+      "id": "F4",
+      "severity": "info",
+      "topic": "选择次数与内外角色",
+      "finding": "本轮4个100步NN训练，无best checkpoint、seed、rank或step sweep；训练曲线的五个记录点未被用于回调。每个origin/arm有5个事前ownrisk head-vs-zero gate，共20个二元选择，其中12个serve、8个fallback：861 joint[1,1,0,0,0]、role[1,1,1,1,1]；1150 joint[1,0,1,1,0]、role[1,0,0,1,0]。门控后只有两套arm进入各一次冻结06 signed FIT，共两次外层拟合。",
+      "implication": "这些gate是利用同一128行历史验证的真实内层选择，必须计入自适应容量；并非额外独立测试日期，也不是穷举2^20个候选。外层每arm最多5个共享signed系数、由10个非负部分变量表达，沿用旧L1/box等约束；joint的第5列两origin均回退为零。前缀gate对单头匹配风险的通过，不承诺source baseline上所有五项或未来289位置改善。",
+      "evidence": [
+        "PREDECLARED.json:6-8",
+        "run_remote.py:93-110",
+        "run_remote.py:128-133",
+        "evaluate.py:18-35",
+        "selection.json:prefix_training",
+        "selection.json:arms"
+      ]
+    },
+    {
+      "id": "F5",
+      "severity": "info",
+      "topic": "配对、风险归因与预案门槛",
+      "finding": "外层输入是同一固定原生轨迹上gated new direct action减native action的raw差，再按source15%cap处理；control被evaluate逐点断言等于旧24原生预测经旧23 decoder所得结果。不存在分别clip后相减、另选单个native-source head或重开39方向联合拟合。joint/role事前0.1%pilot与role额外0.01pp门槛按代码执行。",
+      "implication": "内部.15max(native_action,sigma)残差边界与外层.15source cap是不同层次，不应混称相同约束。joint归一化25项与role只优化对角5项是完整目标recipe比较；MSE与RMSE同最优点不代表训练loss数值为官方RMSE，更不代表一次有限训练已求得其最优。此前重复FIT曝光仍保留，未因新的头形式而重置。",
+      "evidence": [
+        "PREDECLARED.json:5-8",
+        "run_remote.py:35-40",
+        "run_remote.py:89-105",
+        "evaluate.py:24-38"
+      ]
+    },
+    {
+      "id": "F6",
+      "severity": "info",
+      "topic": "实际拒绝与部分收益",
+      "finding": "两次signed FIT均success=true、1 iteration、五个signed系数及十个split系数全零，约2.22e-14%的微小正负值仅为浮点误差。两arm最弱FIT均-2.220446049250313e-14%，role increment=0，eligible=false，selection_frozen=true，late1439_built_or_scored=false，accepted_upgrade=false，official_submission=false。",
+      "implication": "拒绝与关闭正确。原始训练头和历史ownrisk改善可作为可复核研究产物保留，不能保留为已证实的升级组件或晋级依据。固定局部SLSQP返回零也不是该函数类、所有signed组合或全部冻结backbone适配方法无改进的全局证明；结论限于本次两固定recipe及既定FIT流程。不得看分后换weight/group/cap、绕过fallback或重开同头1439。",
+      "evidence": [
+        "selection.json:arms",
+        "selection.json:role_increment_pp",
+        "selection.json:chosen_before1439",
+        "selection.json:eligible_before1439",
+        "selection.json:late1439_built_or_scored",
+        "TERMINAL.json"
+      ]
+    }
+  ],
+  "next_directions": [
+    {
+      "priority": "must",
+      "action": "按预案关闭该固定直接点风险头recipe；维持两arm失败记录，不建1439、不提交，不在同头上追加seed/rank/steps/学习率/cap/gate/权重扫描。无需为正确拒绝分支修改代码。"
+    },
+    {
+      "priority": "research",
+      "action": "若以后提出实质新机制，先登记新的比较、内外选择角色和日期证据；优先增加真实不同日期的验证信息。可复用冻结轨迹、未知horizon零权和逐timestamp重数处理，不把本次prefix单头改善当作已泛化的性能收益。"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "PREDECLARED.json",
+      "supports": "两arm、4训练、100步、128验证、0.1%/0.01pp门槛及失败关闭事前规定；输入packet保存当前计划SHA。"
+    },
+    {
+      "path": "prepare.py",
+      "supports": "沿用24的217prefix、H缓存、target raw与trace；不新增rawCSV/1439来源。"
+    },
+    {
+      "path": "run_remote.py",
+      "supports": "5925参数、原生mean-only continuation、部分289目标权重、train/val分隔、ownrisk gate、禁止body训练。"
+    },
+    {
+      "path": "evaluate.py",
+      "supports": "配对raw action差、原生control逐点相等断言、两次冻结signed FIT及实际拒绝逻辑。"
+    },
+    {
+      "path": "preflight.json",
+      "supports": "risk numpy误差1.3322676295501878e-15，autograd有限差分误差2.942093016372003e-14，未知零权位置梯度零。预存结果复用，未重跑。"
+    },
+    {
+      "path": "selection.json",
+      "supports": "四头metadata、20个gate、两零权FIT、全部未晋级/未late/未提交状态。"
+    },
+    {
+      "path": "trained/*_training_actions.npz and trained/*_*_head.npz",
+      "supports": "本审查仅最小只读统计训练标签/权重/保存参数shape；无模型推理、训练或重新拟合。"
+    },
+    {
+      "path": "frozen_core.py",
+      "supports": "本轮文件与24同名已审计core SHA相等；未把core中的旧unused train/rollout路径误当新执行路径，run_remote通过core.run=run替换入口。"
+    },
+    {
+      "path": "inputs/861.json; inputs/1150.json; trained/861.json; trained/1150.json",
+      "supports": "两packet计划SHA均d4f43f37c32cca895320b6da1f1a48f48e564b830b34fe55bfe93c99a9e418af；两输出worker SHA均e4374fb914b39dae744057a9d2d57742dcb7a7f0608593ae67435fcdc8147dec，与现文件相符。"
+    }
+  ],
+  "review_limits": [
+    "只审本轮新机制及实际拒绝路径，旧数据/public body/source/decoder/signed求解器的有效证据直接复用；未读其他审查员意见。",
+    "未训练、未重新运行FIT、未打开1439、未读取Sunday或全周原始CSV、未提交官网；仅写本review文件。",
+    "两FIT日期及1439历史开发曝光不能重置为独立盲测；本轮没有新增1439候选或统计上的新独立日期。",
+    "无范围内待修复的协议阻塞；performance_qualified=false由实际pilot未达标决定。原同CSV官网五项各降1%目标未达成。"
+  ]
+}

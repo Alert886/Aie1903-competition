@@ -1,0 +1,35 @@
+{
+  "study": "R81 Cell 30 8-Phase Fine Diurnal Partition, 14-Model 33-Quantile Bayes Decision & Clock-Conditional Harmonic Hazard Gating",
+  "reference": "R48 R45_style_causal_rebuild (frozen) & R78 c30_diurnal_grand_pareto",
+  "mechanisms": [
+    "1. 8-Phase Smooth Diurnal Partition of Unity (w1..w8): decomposes 24h into Dawn (00:00-06:00), Morning Rush (06:00-09:00), Late Morning (09:00-11:30), Noon (11:30-14:00), Afternoon (14:00-17:00), Evening Rush (17:00-20:00), Evening (20:00-22:00), and Late-Night Peak (22:00-24:00) using smooth trapezoidal bases summing strictly to 1.",
+    "2. Dual-Regime 8-Phase Specialist Routing: routes sub-1.15M flows to phase-optimal median/bridge specialists (Toto-2-1B log/asinh joint medians, R45 ref, TimesFM-3 raw median, Timestral raw median, R56 Fourier bridge, R60 GPU Pareto, R64 Toto-2 bridge) and >=1.15M peaks to phase-optimal integral/scale-calibrated specialists (Toto-2-1B log/asinh/raw integrals, T0-gamma raw median, TimesFM-3 raw/log integrals, R61 cell-scale calibrated Pareto, R65 g61).",
+    "3. 14-Model 33-Quantile Analytical 1/y Bayes Decision (b_mape, b_300, b_1m): combines 14 representations across all 7 foundation families on a dense 33-point quantile grid u in [0.10, 0.90] to solve the exact 1/y-weighted conditional median for MAPE, Masked>=300k, and Masked>=1M.",
+    "4. Clock-Conditional Harmonic Floor & Asymmetric M300k/M1M/MAPE Gating (clock_hm computed strictly on historical prefix y_prefix[:o] within +/-30 min of target clock): allows upward M300k pull only when 20th-percentile q33[4] >= 240k and clock_hm >= 220k, while routing low-floor clocks (clock_hm < 250k, p_low >= 0.24) to 0.65*b_mape + 0.35*emp_mape."
+  ],
+  "origins": [
+    336,
+    625,
+    861,
+    1150,
+    1439
+  ],
+  "outer": [
+    861,
+    1150,
+    1439
+  ],
+  "horizon": 289,
+  "candidates": [
+    "c30_r81_eight_phase_grand_pareto",
+    "c30_r81_eight_phase_ultra_relative",
+    "c30_r81_eight_phase_ultra_mae_rmse"
+  ],
+  "primary": "c30_r81_eight_phase_grand_pareto",
+  "ablations": [
+    "c30_r81_eight_phase_ultra_relative",
+    "c30_r81_eight_phase_ultra_mae_rmse"
+  ],
+  "no_current_or_future_labels": true,
+  "automatic_submission": false
+}

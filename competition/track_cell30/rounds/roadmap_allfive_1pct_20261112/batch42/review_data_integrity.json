@@ -1,0 +1,294 @@
+{
+  "role": "data_integrity",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "review_finalized": true,
+  "blockers": [],
+  "scope": "只审42新增aux187→warmbase→target30数据/权重路径、两阶段保存产物、复合smoke、原生21Q五头和实际评分。旧217来源、34修复/损失/weekday证据复用，未重GPU/solver/训练/public数据审查。",
+  "findings": [
+    {
+      "id": "D42-01",
+      "severity": "info",
+      "conclusion": "辅助目标切片准确且未混入30target，目标阶段实际数据与34完全匹配。",
+      "detail": "两输入NPZ与34repair01逐字节相同，normalizer及来源/末标签一致。独立核验辅助Prepared前187行恰为原history[:,30:217].T的FP32表示；末2clock行与target Prepared末2行逐位相同。辅助Prepared189×571/860、无target30特征，full未来矩阵NaN，训练Dataset只从历史cut后取187辅助标签并将clock目标及辅助future_known mask设NaN。target Prepared32×571/860所有字段与34target30逐位相同。两阶段各300条draw也与34target30完整字典相同；每条cut>=144、cut+289<=prefix，最大实际label859/1148，小于origin861/1150。已逐cut核辅助目标对应原187列。原同week217包没有新增独立日期，辅助实体不算额外目标验证。",
+      "evidence": [
+        "prepare.py",
+        "run_remote.py:fit_aux",
+        "inputs/*",
+        "models/*/auxiliary/prepared.npz",
+        "models/*/target/prepared.npz",
+        "models/*/*/fit.json"
+      ]
+    },
+    {
+      "id": "D42-02",
+      "severity": "info",
+      "conclusion": "两阶段初始化/PEFT基座指向和实际训练产物正确，复合smoke可完整复核。",
+      "detail": "target core与34repair01字节SHA相同。每次aux先将WEIGHTS恢复固定原Chronos基座，仅vanilla native quantile loss，无target30 smoothed-risk auxiliary；之后只把WEIGHTS指向本origin标准FP32合并的warmbase，再调用原34 target fit/normalizers/seed300-step配置。两辅助adapter PEFT base均指固定GENERAL，避免前origin warmbase串入；两target adapter PEFT base分别准确指42/warm_base/861或1150。四正式adapter各194个有限F32 LoRA张量、1206912参数、rank8/alpha16，日志到300且有限，callback step300与trainer final adapter/config逐字节一致、各SHA关联正确。复合smoke确有aux2和target2两次fit，正式adapter均非smoke复用；保存memory/reload1/reload2为21×289×30，原rtol1e-5/atol1通过，max0且两reload逐位相同。",
+      "evidence": [
+        "lora_core34.py",
+        "CORE_REUSE.json",
+        "run_remote.py:fit_aux",
+        "run_remote.py:export_base",
+        "models/*/*/step_300/*",
+        "models/*/*/trainable_parameters.json",
+        "models/*/*/training_log.json",
+        "trained/*_WARM_BASE.json",
+        "smoke/*",
+        "trained/environment.json",
+        "TERMINAL.json"
+      ],
+      "limitation": "两个大warmbase没有下载到本机；all_state_tensors_bitwise_reloaded和warmbase SHA为原运行export_base逐key torch.equal断言/保存记录，本审没有冒充独立本机重载。每origin共600正式更新且累积最多两组rank8 learned updates，额外容量/预算、训练group189和最终group32的区别已预登记，不是仅一组1.2M总学习参数或等总预算对照。"
+    },
+    {
+      "id": "D42-03",
+      "severity": "info",
+      "conclusion": "两份原生21Q五头和实际五项评分准确，失败拒绝正确。",
+      "detail": "两份有限FP32原生21×289×30及level/future timestamp、输入/adapter/warm SHA一致。独立按固定物理21Q中点mass五动作解码，先减源S再±15%S component cap，保存fit_heads两份逐位重建。signed/split关系与权重边界正确，signed L1=.5054404431215698、split sum=.6187173358673357；实际预测/source比值均在约[.9650,1.0517]内。按已有weekday真值的五指标独立复算，记录误差<=3.34e-14pp；记录minFIT=.02762517915050333%（独立值.02762517915049223%），对冻结34最佳控制增量=-.023734211896853097pp，未通过>=.1%及增量>=.01pp。chosenNone、eligiblefalse，无1439/CSV/官网，原失败均保留。",
+      "evidence": [
+        "evaluate.py",
+        "selection.json",
+        "fit_heads.npz",
+        "trained/861.npz",
+        "trained/1150.npz",
+        "trained/*.json"
+      ],
+      "limitation": "同两个已暴露FIT日期的正部分收益不算新独立证据或官网完成；原SourceS Sunday/开发选择继承保持，未作更强盲验证声明。"
+    }
+  ],
+  "next_directions": [
+    "保持42关闭、0晋级，无该curriculum的aux子集/步数/顺序/seed/混合变体或1439/CSV。"
+  ],
+  "evidence": {
+    "method": "只读现有JSON/源码/NPZ/safetensors，CPU核新slice/clock、matched prepared/draw、参数/基座身份、三smoke数组、五头与保存固定系数实际评分；未调用模型/GPU/训练/solver或新下载，未读taskSunday、其他审查报告或重审public corpus。",
+    "independently_recomputed": {
+      "source": {
+        "core_exact_bytecopy34": true,
+        "warmbase_not_downloaded": true,
+        "environment": {
+          "python": "3.12.16",
+          "torch": "2.14.1+cu130",
+          "numpy": "2.5.4",
+          "sources": {
+            "chronos.chronos2.pipeline": {
+              "path": "/root/aie1903/aggregate_gls_20261111/env/lib/python3.12/site-packages/chronos/chronos2/pipeline.py",
+              "sha256": "9fad1e4fb7251471463a40408a32d25d31b23b7afb88069911f095071b9b0599"
+            },
+            "chronos.chronos2.model": {
+              "path": "/root/aie1903/aggregate_gls_20261111/env/lib/python3.12/site-packages/chronos/chronos2/model.py",
+              "sha256": "2aaab2f90cc9bb486d69483cb1f0d11b593643ce54c97f4902958a7776905782"
+            },
+            "chronos.chronos2.dataset": {
+              "path": "/root/aie1903/aggregate_gls_20261111/env/lib/python3.12/site-packages/chronos/chronos2/dataset.py",
+              "sha256": "90b34b05af99069972a33aa780019ab2fca7514e907b68921a2d5c9205584e0a"
+            },
+            "chronos.chronos2.preprocess": {
+              "path": "/root/aie1903/aggregate_gls_20261111/env/lib/python3.12/site-packages/chronos/chronos2/preprocess.py",
+              "sha256": "a6da6192bc3e51a24d7adee4398c7436ce56f532fbdcf8dcef4c0c366ee02246"
+            }
+          },
+          "worker_sha256": "9c413bcead5eb2a9bb054fa9ead579248831f0765b151c652fb6d9e51b15b60d",
+          "target_core_sha256": "8c0ef03c8ce695f5c32824dd99cb3b41e2287a99911b0ebed858ca63f72cad24",
+          "no_new_public_data_or_task_sunday_access": true,
+          "extra_auxiliary_training_budget_explicit": true
+        }
+      },
+      "origins": {
+        "861": {
+          "input_bitwise34": true,
+          "normalizers_exact34": true,
+          "aux_prepared_shape": [
+            189,
+            571
+          ],
+          "aux187_points_exact_source_columns30to216": true,
+          "aux_clock_rows_exact_target_prepared": true,
+          "target_prepared_shape": [
+            32,
+            571
+          ],
+          "target_prepared_all_fields_exact34": true,
+          "all300_target_draws_exact34": true,
+          "auxiliary_draws_equal_target": true,
+          "max_auxiliary_label": 859,
+          "max_target_label": 859,
+          "auxiliary_adapter": {
+            "adapter_sha256": "23dd1e43e629eaeb251fcec404f46e3a72b442a8808028c9a0e1f78faa38b759",
+            "finite_F32_tensor_count": 194,
+            "LoRA_parameters": 1206912,
+            "callback_final_adapter_config_bitwise": true,
+            "base_model_path": "/root/aie1903/aggregate_gls_20261111/weights",
+            "steps": 300
+          },
+          "target_adapter": {
+            "adapter_sha256": "a8c95a02420669d3b7827104ca39143b5ae5fade2d903f3e5a0a3435d9b474ee",
+            "finite_F32_tensor_count": 194,
+            "LoRA_parameters": 1206912,
+            "callback_final_adapter_config_bitwise": true,
+            "base_model_path": "/root/aie1903/roadmap_cell30_batch42_20261112/warm_base/861",
+            "steps": 300
+          },
+          "warm_base_record": {
+            "auxiliary_adapter_sha256": "23dd1e43e629eaeb251fcec404f46e3a72b442a8808028c9a0e1f78faa38b759",
+            "warmbase_sha256": "4ac27ee2e95919b97001b90a6a2e4758761f79f69a3b7f777a102c466f76d296",
+            "all_state_tensors_bitwise_reloaded": true
+          },
+          "native_q_sha256": "dd9100bfcf1bfb0552ff4c80b1cff1443f5ee633d50c917ab679963b621de67a",
+          "native_q_shape": [
+            21,
+            289,
+            30
+          ],
+          "raw_negative": 363,
+          "raw_reordered_pairs": 232,
+          "head_reconstruction_max_abs_error": 0,
+          "cap_counts_by_head": [
+            1585,
+            3576,
+            3289,
+            3511,
+            4419
+          ],
+          "actual_metrics": [
+            405066.03919542575,
+            777043.4207090792,
+            32.90043871131775,
+            29.968518798589074,
+            26.29548655498099
+          ],
+          "actual_gain_pct": [
+            0.24457506198960477,
+            0.02762517915049223,
+            0.29822885341128647,
+            0.46648340528189225,
+            0.027625179161017144
+          ],
+          "record_gain_error_pp": 3.3306690738754696e-14,
+          "physical_source_ratio_min_max": [
+            0.9650220636927958,
+            1.0516757082359833
+          ]
+        },
+        "1150": {
+          "input_bitwise34": true,
+          "normalizers_exact34": true,
+          "aux_prepared_shape": [
+            189,
+            860
+          ],
+          "aux187_points_exact_source_columns30to216": true,
+          "aux_clock_rows_exact_target_prepared": true,
+          "target_prepared_shape": [
+            32,
+            860
+          ],
+          "target_prepared_all_fields_exact34": true,
+          "all300_target_draws_exact34": true,
+          "auxiliary_draws_equal_target": true,
+          "max_auxiliary_label": 1148,
+          "max_target_label": 1148,
+          "auxiliary_adapter": {
+            "adapter_sha256": "588428d07365b3e57a016a8adfc2a1c08991b490fcb805709333c8c073deee55",
+            "finite_F32_tensor_count": 194,
+            "LoRA_parameters": 1206912,
+            "callback_final_adapter_config_bitwise": true,
+            "base_model_path": "/root/aie1903/aggregate_gls_20261111/weights",
+            "steps": 300
+          },
+          "target_adapter": {
+            "adapter_sha256": "5340240d02c4a4371d1425dfc0ec3370c1cfa0d2dc6d03e92e855c5ef45422ec",
+            "finite_F32_tensor_count": 194,
+            "LoRA_parameters": 1206912,
+            "callback_final_adapter_config_bitwise": true,
+            "base_model_path": "/root/aie1903/roadmap_cell30_batch42_20261112/warm_base/1150",
+            "steps": 300
+          },
+          "warm_base_record": {
+            "auxiliary_adapter_sha256": "588428d07365b3e57a016a8adfc2a1c08991b490fcb805709333c8c073deee55",
+            "warmbase_sha256": "68eb02acac5190cbe0bda515d1e0e9b6260b2f11b62ec493afe4672a7c950837",
+            "all_state_tensors_bitwise_reloaded": true
+          },
+          "native_q_sha256": "12e1c76e8042e5c43e717a9adbe240996f3869f86dd01bf296bf8bbb9ef4cece",
+          "native_q_shape": [
+            21,
+            289,
+            30
+          ],
+          "raw_negative": 436,
+          "raw_reordered_pairs": 92,
+          "head_reconstruction_max_abs_error": 0,
+          "cap_counts_by_head": [
+            924,
+            3740,
+            2864,
+            3025,
+            4139
+          ],
+          "actual_metrics": [
+            408485.15037028544,
+            788063.5804939222,
+            32.56436637702048,
+            29.493476964119886,
+            25.494150592565575
+          ],
+          "actual_gain_pct": [
+            0.11646530886231243,
+            0.05550831667786582,
+            0.02762517916100604,
+            0.027625179161028246,
+            0.027625179161017144
+          ],
+          "record_gain_error_pp": 2.220446049250313e-14,
+          "physical_source_ratio_min_max": [
+            0.9671719518244204,
+            1.0516757082359833
+          ]
+        }
+      },
+      "smoke": {
+        "memory_shape": [
+          21,
+          289,
+          30
+        ],
+        "canonical_vs_reload_max_abs": 0,
+        "two_reloads_bitwise": true,
+        "aux_fit": {
+          "adapter_sha256": "bfbd3fcf680c508516cd012959d0bc6724b793262f6a10af3054cc8ed3faddd0",
+          "finite_F32_tensor_count": 194,
+          "LoRA_parameters": 1206912,
+          "callback_final_adapter_config_bitwise": true,
+          "base_model_path": "/root/aie1903/aggregate_gls_20261111/weights",
+          "steps": 2
+        },
+        "target_fit": {
+          "adapter_sha256": "ba87ccb046a624a961d9e5e938044377ed4ac97aa86329e9fda5456e2c3d4273",
+          "finite_F32_tensor_count": 194,
+          "LoRA_parameters": 1206912,
+          "callback_final_adapter_config_bitwise": true,
+          "base_model_path": "/root/aie1903/roadmap_cell30_batch42_20261112/smoke/warm_base",
+          "steps": 2
+        }
+      },
+      "selection": {
+        "actual_minFIT_pct": 0.02762517915049223,
+        "record_minFIT_pct": 0.02762517915050333,
+        "increment_pp": -0.023734211896853097,
+        "signed_beta_L1": 0.5054404431215698,
+        "split_sum": 0.6187173358673357,
+        "chosen": null,
+        "eligible": false,
+        "no1439": true,
+        "noCSV": true
+      },
+      "terminal": {
+        "status": "complete",
+        "auxiliary300step_fits": 2,
+        "target300step_fits": 2,
+        "unscored_compound_smoke_fits": 2,
+        "official_submission": false
+      }
+    },
+    "reused": "34修复后固定core/物理风险normalizer与输入源、217映射/顺序和weekday证据。私有五项MAE/RMSE原物理量、三MAPE百分比，真实y>=300000/1000000掩码不变。"
+  }
+}

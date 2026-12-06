@@ -1,0 +1,231 @@
+{
+  "name": "without_pure_g1_mean_fold_bagged",
+  "family": "without_pure",
+  "groups": 1,
+  "objective": "mean",
+  "policy": "fold_bagged",
+  "coefficients": [
+    0.2628047402523117,
+    0.230153144057994,
+    0.0438415128732216,
+    0.06320060281647284,
+    -0.009999999999999997,
+    -0.009263616210823451,
+    -0.007374852196537686,
+    0.003665125764526392,
+    -0.006779687870737107
+  ],
+  "feature_names": [
+    "fusion_diverse_volatility_mean_p0.03_g0",
+    "fusion_diverse_volatility_minimum_gain_p0.03_g0",
+    "seed_diverse_g5_weakest_pooled_g0",
+    "seed_diverse_g5_mean_pooled_g0",
+    "calibration0",
+    "calibration1",
+    "calibration2",
+    "calibration3",
+    "calibration4"
+  ],
+  "subfits": [
+    {
+      "coefficients": [
+        0.08841422075693556,
+        0.19045943217398115,
+        0.1315245386196648,
+        0.18960180844941854,
+        -0.009999999999999992,
+        -0.01,
+        -0.006773314765061642,
+        -0.0010237469444611689,
+        -0.005065918240203591
+      ],
+      "feature_names": [
+        "fusion_diverse_volatility_mean_p0.03_g0",
+        "fusion_diverse_volatility_minimum_gain_p0.03_g0",
+        "seed_diverse_g5_weakest_pooled_g0",
+        "seed_diverse_g5_mean_pooled_g0",
+        "calibration0",
+        "calibration1",
+        "calibration2",
+        "calibration3",
+        "calibration4"
+      ],
+      "feasible": true,
+      "optimizer_success": true,
+      "message": "Optimization terminated successfully",
+      "origins": [
+        864,
+        1008
+      ]
+    },
+    {
+      "coefficients": [
+        0.3499999999999998,
+        0.2500000000000004,
+        0.0,
+        0.0,
+        -0.01,
+        -0.007790848632470353,
+        -0.005351241824551416,
+        0.006981236411834697,
+        -0.008786374211901711
+      ],
+      "feature_names": [
+        "fusion_diverse_volatility_mean_p0.03_g0",
+        "fusion_diverse_volatility_minimum_gain_p0.03_g0",
+        "seed_diverse_g5_weakest_pooled_g0",
+        "seed_diverse_g5_mean_pooled_g0",
+        "calibration0",
+        "calibration1",
+        "calibration2",
+        "calibration3",
+        "calibration4"
+      ],
+      "feasible": true,
+      "optimizer_success": true,
+      "message": "Optimization terminated successfully",
+      "origins": [
+        720,
+        1008
+      ]
+    },
+    {
+      "coefficients": [
+        0.3499999999999998,
+        0.25000000000000044,
+        0.0,
+        0.0,
+        -0.01,
+        -0.01,
+        -0.01,
+        0.005037887826205649,
+        -0.006486771160106016
+      ],
+      "feature_names": [
+        "fusion_diverse_volatility_mean_p0.03_g0",
+        "fusion_diverse_volatility_minimum_gain_p0.03_g0",
+        "seed_diverse_g5_weakest_pooled_g0",
+        "seed_diverse_g5_mean_pooled_g0",
+        "calibration0",
+        "calibration1",
+        "calibration2",
+        "calibration3",
+        "calibration4"
+      ],
+      "feasible": true,
+      "optimizer_success": true,
+      "message": "Optimization terminated successfully",
+      "origins": [
+        720,
+        864
+      ]
+    }
+  ],
+  "feasible": true,
+  "folds": [
+    {
+      "origin": 720,
+      "metrics": {
+        "MAE": 331311.91382015013,
+        "RMSE": 824335.6059205593,
+        "MAPE": 53.021903434372305,
+        "M3": 35.58631597730299,
+        "M3_n": 39109,
+        "M6": 32.607102635054545,
+        "M6_n": 16690
+      },
+      "reference_metrics": {
+        "MAE": 331573.89788042585,
+        "RMSE": 828302.0267301516,
+        "MAPE": 53.93344735650061,
+        "M3": 35.686548733574895,
+        "M3_n": 39109,
+        "M6": 32.667168141292336,
+        "M6_n": 16690
+      },
+      "ratios": [
+        0.9992098773095517,
+        0.9952113834306908,
+        0.9830987269161011,
+        0.9971913014895272,
+        0.9981612882396786
+      ],
+      "mean_gain_percent": 0.5425484522890267
+    },
+    {
+      "origin": 864,
+      "metrics": {
+        "MAE": 314616.98181294184,
+        "RMSE": 756845.0086993413,
+        "MAPE": 43.45724899588752,
+        "M3": 34.90374288659057,
+        "M3_n": 39424,
+        "M6": 32.385479620203434,
+        "M6_n": 16993
+      },
+      "reference_metrics": {
+        "MAE": 314662.40188173694,
+        "RMSE": 756790.2344150675,
+        "MAPE": 43.68638676585328,
+        "M3": 34.843575714776925,
+        "M3_n": 39424,
+        "M6": 32.487625609881675,
+        "M6_n": 16993
+      },
+      "ratios": [
+        0.9998556546046701,
+        1.0000723771023765,
+        0.9947549388510001,
+        1.0017267794874487,
+        0.9968558493346102
+      ],
+      "mean_gain_percent": 0.13468801239788775
+    },
+    {
+      "origin": 1008,
+      "metrics": {
+        "MAE": 324479.76357661263,
+        "RMSE": 808292.798220331,
+        "MAPE": 49.96584992877931,
+        "M3": 35.46380591008341,
+        "M3_n": 39316,
+        "M6": 32.996936280750006,
+        "M6_n": 17181
+      },
+      "reference_metrics": {
+        "MAE": 324299.96346416976,
+        "RMSE": 808862.6864598271,
+        "MAPE": 50.238433546702446,
+        "M3": 35.39685975814384,
+        "M3_n": 39316,
+        "M6": 33.056546659028626,
+        "M6_n": 17181
+      },
+      "ratios": [
+        1.0005544253243888,
+        0.9992954450130586,
+        0.9945742014891898,
+        1.0018913020080593,
+        0.9981967148930139
+      ],
+      "mean_gain_percent": 0.1097582254457885
+    }
+  ],
+  "mean_gain_percent": 0.26233156337754915,
+  "metric_gain_percent": {
+    "MAE": 0.012668092046308477,
+    "RMSE": 0.18069314846247408,
+    "MAPE": 0.9190710914569689,
+    "M3": -0.02697943283449522,
+    "M6": 0.22620491775656726
+  },
+  "mean_metric_wins": 4,
+  "improved_origins": 3,
+  "weakest_mean_gain_percent": -0.02697943283449522,
+  "worst_single_deterioration_percent": 0.18913020080593146,
+  "worst_fold_gain_percent": 0.1097582254457885,
+  "eligible": true,
+  "preferred_five": false,
+  "fallback_four": true,
+  "seconds": 0.8019151999615133
+}

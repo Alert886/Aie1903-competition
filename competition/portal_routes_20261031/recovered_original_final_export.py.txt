@@ -1,0 +1,129 @@
+# Historical source recovered from chat 01a195f9-f8e0-7800-98f7-81a6b5535ec9.
+# Reference only; original mixed-track module state must be audited before replay.
+import os, dataclasses, json, numpy as np
+from pathlib import Path
+
+for track in ['grid273', 'cell30']:
+    os.environ['TRACK'] = track
+    import importlib, common, baseline, pure_routes as pure, fusion_routes.suite as suite, experts.base_variants as bv
+    importlib.reload(common)
+    importlib.reload(baseline)
+    importlib.reload(pure)
+    importlib.reload(suite)
+    importlib.reload(bv)
+    d = common.Data(track)
+    cfgs = {c.name: c for c in pure.configurations()}
+    cfgs.update({c.name: pure.Config(**dataclasses.asdict(c)) for c in baseline.configs()})
+    origins = [576, 720, 864, 1008, 1152, 1439, 1728]
+    if track == 'grid273':
+        # Pure finalist: r2_sqrt_balanced_step1000 (3 seeds)
+        # Fusion members: r2_sqrt_balanced (3 seeds), r2_mid_mq_balanced075_bias025 (3 seeds), single_residual (s42), mid_normal_mid075_asym040 (s42), asinh_point (s42)
+        for src in ['sqrt_balanced', 'mid_mq_balanced075_bias025']:
+            for seed in [42, 1903, 2026]:
+                c = dataclasses.replace(cfgs[src], name='r2_' + src, seed=seed)
+                for o in origins:
+                    pure.train(c, o, (100, 250, 500, 1000), 'pure_round2')
+        for src in ['single_residual', 'mid_normal_mid075_asym040', 'asinh_point']:
+            c = cfgs[src]
+            for o in origins:
+                pure.train(c, o, (100, 250, 500), 'pure_routes')
+    else:
+        # Pure finalist: r2_refine_smooth_1.0_step500 (3 seeds)
+        # Fusion members: r2_mid_mq_balanced075_bias025_step1000 (3 seeds), shape_daily_gate_1 (s42), shape_shrunk_gate_1 (s42), shape_recent_gate_1 (s42), timesfm log1p_c1152
+        for src in ['refine_smooth_1.0', 'mid_mq_balanced075_bias025']:
+            for seed in [42, 1903, 2026]:
+                c = dataclasses.replace(cfgs[src], name='r2_' + src, seed=seed)
+                for o in origins:
+                    pure.train(c, o, (100, 250, 500, 1000), 'pure_round2')
+        for src in ['shape_daily_gate_1', 'shape_shrunk_gate_1', 'shape_recent_gate_1']:
+            c = cfgs[src]
+            for o in origins:
+                pure.train(c, o, (100, 250, 500), 'pure_routes')
+        # Ensure timesfm log1p_c1152 exists for all origins
+        tf_model = bv.model_load('timesfm')
+        cfg = dict(name='log1p_c1152', transform='log1p', context=1152)
+        for o in origins:
+            pdir = common.RUN / 'experts/timesfm_variants/log1p_c1152' / str(o)
+            pdir.mkdir(parents=True, exist_ok=True)
+            if not (pdir / 'quantiles.npy').exists():
+                q, levels = bv.predict(tf_model, 'timesfm', d, o, cfg)
+                np.save(pdir / 'quantiles.npy', q)
+                common.write(pdir / 'complete.json', dict(quantiles=levels, shape=list(q.shape)))
+        del tf_model
+
+    # Now build finalist ensembles and evaluate Frozen Fusion & Pure Finalist on DEV, CHECK (576, 1152, 1439), and generate 1728 CSVs
+    rows = suite.read(suite.OUT / 'strict5_joint_search.json')
+    rows.sort(key=lambda r: -r['gain_percent'])
+    winner = rows[0]
+
+    def get_member(name, o):
+        if name == 'member_timesfm':
+            return suite.external('timesfm', o)
+        if name == 'member_exp_timesfm_variants_log1p_c1152_q45':
+            q = np.load(common.RUN / f'experts/timesfm_variants/log1p_c1152/{o}/quantiles.npy').astype('float64')
+            return np.maximum(0.5 * (q[3] + q[4]), 0.0)
+        if name.startswith('member_finalist_'):
+            rest = name[len('member_finalist_'):]
+            mname, step_str = rest.rsplit('_step', 1)
+            step = int(step_str)
+            return np.mean([np.load(common.RUN / f'pure_round2/{mname}/s{s}/{o}/prediction{step}.npy') for s in [42, 1903, 2026]], axis=0)
+        if name.startswith('member_pure_'):
+            rest = name[len('member_pure_'):]
+            mname, step_str = rest.rsplit('_', 1)
+            step = int(step_str)
+            return np.load(common.RUN / f'pure_routes/{mname}/s42/{o}/prediction{step}.npy')
+        raise ValueError(name)
+
+    fusion_preds = {}
+    pure_preds = {}
+    base_preds = {}
+    seas_preds = {}
+    pure_best_name = 'r2_sqrt_balanced' if track == 'grid273' else 'r2_refine_smooth_1.0'
+    pure_best_step = 1000 if track == 'grid273' else 500
+
+    for o in origins:
+        b = suite.baseline(d.values, o)
+        base_preds[o] = b
+        seas_preds[o] = common.seasonal(d.values, o)
+        pure_preds[o] = np.mean([np.load(common.RUN / f'pure_round2/{pure_best_name}/s{s}/{o}/prediction{pure_best_step}.npy') for s in [42, 1903, 2026]], axis=0)
+        clipped = lambda q: np.clip(q - b, -0.5 * b, 0.5 * b)
+        # Regimes use the core base members + pure finalist
+        reg_members = [suite.external('chronos', o), suite.external('timesfm', o), suite.rawbase(o), pure_preds[o]]
+        reg = suite.regimes(d.values, o, b, reg_members)
+        gates = suite.loadgates(b)
+        dirs = {}
+        for n in winner['names']:
+            if n == 'calibration_global': dirs[n] = b
+            elif n.startswith('calibration_load'): dirs[n] = b * gates[..., int(n[-1])]
+            elif n.startswith('calibration_'): dirs[n] = b * (2 * reg[n.split('_', 1)[1]] - 1)
+            else: dirs[n] = clipped(get_member(n, o))
+        mat = np.stack([dirs[n] for n in winner['names']], -1)
+        coef = np.array(winner['coefficients'], dtype='float64')
+        fusion_preds[o] = np.maximum(b + np.einsum('hck,k->hc', mat, coef), 0.0)
+
+    eval_summary = {
+        'track': track,
+        'fusion_winner': winner['name'],
+        'fusion_names': winner['names'],
+        'fusion_coefficients': winner['coefficients'],
+        'pure_winner': f'{pure_best_name}_step{pure_best_step}',
+        'fusion_vs_reference': {
+            'dev_3': common.compare([common.evaluate(d, o, fusion_preds[o]) for o in [720, 864, 1008]], [common.evaluate(d, o, base_preds[o]) for o in [720, 864, 1008]]),
+            'holdout_1439': common.compare([common.evaluate(d, 1439, fusion_preds[1439])], [common.evaluate(d, 1439, base_preds[1439])]),
+            'check_3': common.compare([common.evaluate(d, o, fusion_preds[o]) for o in [576, 1152, 1439]], [common.evaluate(d, o, base_preds[o]) for o in [576, 1152, 1439]]),
+            'all_6': common.compare([common.evaluate(d, o, fusion_preds[o]) for o in [576, 720, 864, 1008, 1152, 1439]], [common.evaluate(d, o, base_preds[o]) for o in [576, 720, 864, 1008, 1152, 1439]]),
+        },
+        'pure_vs_seasonal': {
+            'dev_3': common.compare([common.evaluate(d, o, pure_preds[o]) for o in [720, 864, 1008]], [common.evaluate(d, o, seas_preds[o]) for o in [720, 864, 1008]]),
+            'holdout_1439': common.compare([common.evaluate(d, 1439, pure_preds[1439])], [common.evaluate(d, 1439, seas_preds[1439])]),
+            'check_3': common.compare([common.evaluate(d, o, pure_preds[o]) for o in [576, 1152, 1439]], [common.evaluate(d, o, seas_preds[o]) for o in [576, 1152, 1439]]),
+            'all_6': common.compare([common.evaluate(d, o, pure_preds[o]) for o in [576, 720, 864, 1008, 1152, 1439]], [common.evaluate(d, o, seas_preds[o]) for o in [576, 720, 864, 1008, 1152, 1439]]),
+        }
+    }
+    common.write(common.RUN / 'final_evaluation_summary.json', eval_summary)
+    common.csv(d, fusion_preds[1728], common.RUN / f'{track}_final_fusion_candidate.csv')
+    common.csv(d, pure_preds[1728], common.RUN / f'{track}_final_pure_lstm_candidate.csv')
+    print('FINAL_EVAL_DONE', track, 'DEV:', round(eval_summary['fusion_vs_reference']['dev_3']['gain_percent'], 4),
+          'HOLDOUT_1439:', round(eval_summary['fusion_vs_reference']['holdout_1439']['gain_percent'], 4),
+          'ALL6:', round(eval_summary['fusion_vs_reference']['all_6']['gain_percent'], 4), flush=True)
+

@@ -1,0 +1,18 @@
+[
+  {
+    "incident": "Windows CRLF shell script failed at set -euo pipefail before training began.",
+    "resolution": "Write shell scripts with LF line endings.",
+    "resolved": true
+  },
+  {
+    "incident": "Legacy checkpoint smoke check initially differed under fresh-process default CUDA arithmetic (max relative difference about 0.00024037).",
+    "resolution": "Match training settings: disable TF32 and cuDNN benchmark; enable deterministic cuDNN. After alignment the old checkpoint GPU prediction had maximum absolute error 0.0 against the saved forecast. Fresh v3 CLI checkpoint loading sets the same flags.",
+    "resolved": true
+  },
+  {
+    "check": "CPU unit tests",
+    "local": "6 passed; 106.508 seconds",
+    "server": "6 passed; 12.481 seconds",
+    "scope": "Unknown-label gradient masking, future boundary, 289-step seasonal lag, learnability, exact resume, configuration variants."
+  }
+]

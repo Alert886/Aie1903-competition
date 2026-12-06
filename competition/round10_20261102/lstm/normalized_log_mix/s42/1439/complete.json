@@ -1,0 +1,81 @@
+{
+  "config": {
+    "cells": 273,
+    "name": "normalized_log_mix",
+    "lookback": 288,
+    "width": 64,
+    "patch": 12,
+    "transform": "log",
+    "seasonal": "smooth",
+    "quantile": 0.45,
+    "head": "point",
+    "peers": true,
+    "prior": 0.5,
+    "augment": 0.0,
+    "multiscale": true,
+    "short_anchor": 0.0,
+    "metric_weight": 3.0,
+    "lr": 0.0003,
+    "windows": 4,
+    "seed": 42,
+    "dropout": 0.2
+  },
+  "origin": 1439,
+  "seed": 42,
+  "steps": 1500,
+  "source": "014c35bfba7123a01f799032d5a1fc18bb00fb1f6a8605c0be5140cd25b15a9d",
+  "data": {
+    "grid_test.csv": "5b300fbafad85766186f1c006e4dc4d19dc1d45df4d246ea249e8e305737103b",
+    "grid_train.csv": "5be53de5fe390439b540a5285123e817b90163d10c7e9819d5937dbace2ddfff",
+    "grid_cell_membership.csv": "8081c0d4233ffcea78a8d4622e827f6319305daf94319eb333aa01ab7e214412"
+  },
+  "reload_exact": true,
+  "history": [
+    {
+      "step": 250,
+      "seconds": 3.31626380328089,
+      "loss": 1.9099631309509277,
+      "scores": {
+        "MAE": 321813.9440506097,
+        "RMSE": 1234091.679345462,
+        "MAPE": 102.58324616788614,
+        "MAPE_n": 72622,
+        "MAPE_ge_10000": 84.09337074792622,
+        "MAPE_ge_10000_n": 40988,
+        "MAPE_ge_100000": 67.65631514869933,
+        "MAPE_ge_100000_n": 13614
+      }
+    },
+    {
+      "step": 750,
+      "seconds": 9.795995438471437,
+      "loss": 1.4724832773208618,
+      "scores": {
+        "MAE": 217081.99696170975,
+        "RMSE": 869695.0733241005,
+        "MAPE": 102.27925546321899,
+        "MAPE_n": 72622,
+        "MAPE_ge_10000": 78.36661573179421,
+        "MAPE_ge_10000_n": 40988,
+        "MAPE_ge_100000": 55.984648893078884,
+        "MAPE_ge_100000_n": 13614
+      }
+    },
+    {
+      "step": 1500,
+      "seconds": 19.09571778587997,
+      "loss": 1.2227792739868164,
+      "scores": {
+        "MAE": 171776.377890077,
+        "RMSE": 717618.6505954328,
+        "MAPE": 94.5682515969551,
+        "MAPE_n": 72622,
+        "MAPE_ge_10000": 70.68404384966098,
+        "MAPE_ge_10000_n": 40988,
+        "MAPE_ge_100000": 48.27307621311783,
+        "MAPE_ge_100000_n": 13614
+      }
+    }
+  ],
+  "seconds": 19.096231738105416
+}

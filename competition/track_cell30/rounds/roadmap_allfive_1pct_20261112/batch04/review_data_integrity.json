@@ -1,0 +1,259 @@
+{
+  "role": "data_integrity",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    {
+      "id": "Q01",
+      "scope": "performance_promotion",
+      "detail": "E12、E13、E14与所有预声明迁移比较均未通过原逐窗五项至少下降0.01%的门槛；没有本批晋级候选。"
+    },
+    {
+      "id": "Q02",
+      "scope": "official_target_evidence",
+      "detail": "本批没有官网提交或同一CSV官网五项各下降1%的证据。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "D01",
+      "severity": "verified",
+      "detail": "复用前批已验证的weekday真值身份、Cell30单位、30万/100万掩码、三窗时间映射和原父模型。对保存数组独立重算E12/E13/E14六项主要比较的各窗及pool五指标，最大绝对差2.33e-10；没有发现评分口径或结果失真。",
+      "sources": [
+        "predictions.npz",
+        "results.json",
+        "../batch01/common.py:scores/comparison",
+        "../batch01/review_data_integrity.json:evidence"
+      ]
+    },
+    {
+      "id": "D02",
+      "severity": "verified",
+      "detail": "E12在全天288个5分钟时刻的八相权重均非负且和精确为1；只在23:30至00:30将dawn/night线性交叉，另外六个权重逐位不变，过渡区外全部权重逐位不变，午夜两权重各0.5。三窗保存的night预测在过渡区外改变点均为0，符合只更换圆周权重函数的预声明。",
+      "sources": [
+        "PREDECLARED.json:E12",
+        "gates.py:circular/main",
+        "../batch01/replay_r81.py:namespace",
+        "predictions.npz:*_night"
+      ]
+    },
+    {
+      "id": "D03",
+      "severity": "verified",
+      "detail": "21Q使用原LEVELS的midpoint-bin质量，各质量为正且和为1；四个教师分别积分后等权平均，所得p1/p3均在[0,1]。三个origin的四组数组均为21x289x30、有限且单调。3m和1m比较使用原流量单位；log_joint归档推理已对全部分位数执行expm1，未把log值直接与百万流量阈值比较。",
+      "sources": [
+        "gates.py:LEVELS/MASS/main",
+        "extracted/research_sources/train_substantial_20261106.py:predict",
+        "extracted/research_sources/evaluate_substantial_20261106.py:innovation_references",
+        "extracted/origins/*/*_quantiles.npy"
+      ]
+    },
+    {
+      "id": "D04",
+      "severity": "verified_with_limits",
+      "detail": "E13两侧使用完全相同的0.1倍absolute-mean差量及相同正负10% Substantial幅度裁剪，只从point-flow gate换成quantile概率gate；三窗从冻结输入按此式重建point_peak/prob_peak，与保存预测逐位相同。该shift有正也有负，不是普遍向上抬升。它是预声明的raw absolute-mean方向，并非恢复完整Substantial中经过theta和原参考幅度裁剪的最终专家贡献；配对gate效应仍成立。",
+      "sources": [
+        "PREDECLARED.json:E13",
+        "gates.py:main",
+        "predictions.npz:*_point_peak/*_prob_peak",
+        "extracted/research_sources/substantial_model.py:predict"
+      ]
+    },
+    {
+      "id": "D05",
+      "severity": "verified",
+      "detail": "E14固定使用batch02已审查E08 treatment-control差量，在同一Substantial父预测上仅乘估计high-mask gate，未更改shift、父模型或幅度。三窗plain_m1与guarded_m1均可由冻结输入逐位重建。truth只在预测固定后用于诊断与评分，不作为gate输入；没有实际真值门控或本批拟合。",
+      "sources": [
+        "PREDECLARED.json:E14",
+        "gates.py:main",
+        "../batch02/predictions.npz",
+        "predictions.npz:*_plain_m1/*_guarded_m1"
+      ]
+    },
+    {
+      "id": "D06",
+      "severity": "corrected_caveat",
+      "detail": "原gate_recovers_underpredicted_peak_points只计算gate激活且原预测<3m、真值>=3m的交集，不能证明误差降低或峰值成功修正。最终代码、结果和CLARIFICATIONS已统一更名gate_covers_underpredicted_peak_points，三窗282/239/233是覆盖数。active_true/nonpeak、低估点等其余计数经独立重算一致；active_nonpeak只表示激活的非峰值点，不等于这些点实际受损。",
+      "sources": [
+        "gates.py:diagnostics",
+        "results.json:diagnostics",
+        "CLARIFICATIONS.json"
+      ]
+    },
+    {
+      "id": "D07",
+      "severity": "verified_with_limits",
+      "detail": "E12/E13/E14汇总均存在五指标权衡；E13概率gate相对原模型的MAPE/两个掩码小幅降低伴随MAE/RMSE恶化，E14相对原模型的MAE/RMSE/1M改善伴随MAPE/300k恶化。报告保持0晋级，未将gate覆盖、旧窗合成干预或局部指标改善误称独立验证/全五项升级。旧教师/父预测的Sunday继承限制继续有效。",
+      "sources": [
+        "PREDECLARED.json:data/validation",
+        "results.json",
+        "gates.py:main"
+      ]
+    }
+  ],
+  "next_directions": [
+    "本批保持0晋级，不据局部指标收益组合gate、选择父模型或增加细胞自由度。",
+    "继续将量化gate称为冻结分位数的概率估计；诊断使用coverage/activation用语，若要声称实际修复，须直接检验最终误差或明确修复条件。",
+    "后续有有效修正再另行预声明新比较；保持原五指标逐窗门槛及同一CSV官网目标。"
+  ],
+  "evidence": {
+    "protocol_pass_scope": "最终诊断名称更正后，本角色的数据、单位、概率质量、单因素gate与数值报告通过；不表示性能晋级或官网目标完成。",
+    "reused_evidence": "复用前批真值、时序、Cell30指标和冻结父模型验证；不重跑完整R81模型链、Substantial重放或任何训练。",
+    "review_boundary": {
+      "raw_full_week_csv_read": false,
+      "sunday_labels_read": false,
+      "training_run": false,
+      "weight_search_run": false,
+      "official_submission": false,
+      "other_reviewer_outputs_read": false,
+      "full_experiment_rerun": false,
+      "writes": [
+        "review_data_integrity.json"
+      ]
+    },
+    "independent_checks": "全天纯时间权重检查；用保存npz和21Q缓存重建E13/E14的固定shift/gate预测；对六项主要比较独立评分，不调用common.scores。",
+    "circular": {
+      "time_points": 288,
+      "all_nonnegative": true,
+      "maximum_sum_error": 0.0,
+      "outside_2330_0030_exact_same": true,
+      "middle_six_weights_exact_same": true,
+      "midnight_dawn_night": [
+        0.5,
+        0.5
+      ]
+    },
+    "21Q": {
+      "mass_sum": 1.0,
+      "minimum_mass": 0.030000000000000002,
+      "all_four_teachers_shape_finite_monotonic": true,
+      "p1_p3_range_all_origins": [
+        0.0,
+        1.0
+      ],
+      "log_joint_physical_units_confirmed_in_source": true
+    },
+    "gate_prediction_reconstruction_max_abs_difference": {
+      "861": {
+        "point_peak": 0.0,
+        "prob_peak": 0.0,
+        "plain_m1": 0.0,
+        "guarded_m1": 0.0
+      },
+      "1150": {
+        "point_peak": 0.0,
+        "prob_peak": 0.0,
+        "plain_m1": 0.0,
+        "guarded_m1": 0.0
+      },
+      "1439": {
+        "point_peak": 0.0,
+        "prob_peak": 0.0,
+        "plain_m1": 0.0,
+        "guarded_m1": 0.0
+      }
+    },
+    "night_changed_points_outside_crossfade": {
+      "861": 0,
+      "1150": 0,
+      "1439": 0
+    },
+    "changed_prediction_points_vs_substantial": {
+      "861": {
+        "point_peak": 343,
+        "prob_peak": 1738,
+        "plain_m1": 2265,
+        "guarded_m1": 2011
+      },
+      "1150": {
+        "point_peak": 396,
+        "prob_peak": 1701,
+        "plain_m1": 2501,
+        "guarded_m1": 2241
+      },
+      "1439": {
+        "point_peak": 335,
+        "prob_peak": 1527,
+        "plain_m1": 2412,
+        "guarded_m1": 2177
+      }
+    },
+    "E13_shift_sign_counts": {
+      "861": {
+        "positive": 1149,
+        "negative": 7521
+      },
+      "1150": {
+        "positive": 1606,
+        "negative": 7064
+      },
+      "1439": {
+        "positive": 2584,
+        "negative": 6086
+      }
+    },
+    "diagnostic_counts_recomputed_match": true,
+    "gate_covers_underpredicted_peak_points": {
+      "861": 282,
+      "1150": 239,
+      "1439": 233
+    },
+    "maximum_metric_absolute_difference": 2.3283064365386963e-10,
+    "metric_order": [
+      "MAE",
+      "RMSE",
+      "MAPE",
+      "MAPE_ge_300000",
+      "MAPE_ge_1000000"
+    ],
+    "pooled_gain_pct": {
+      "E12_periodic_vs_control": [
+        -0.001955323727553804,
+        0.0017988684517300513,
+        -0.004772296377852925,
+        -0.0052489975962410895,
+        -0.0012907951685514618
+      ],
+      "E13_probability_vs_point_gate": [
+        -0.00033241538752726285,
+        -0.0023529509791231362,
+        0.0011226753055537664,
+        0.001401202312745209,
+        0.0021315115781406213
+      ],
+      "E13_probability_vs_original": [
+        -0.00031904530883863913,
+        -0.0023835183790010817,
+        0.0011919958060380154,
+        0.001489560758238806,
+        0.0022848233092509496
+      ],
+      "E14_guarded_vs_plain": [
+        -0.013029981144607738,
+        -0.03911974700097076,
+        0.07070852853887644,
+        0.0900937401691504,
+        -0.09712403646968681
+      ],
+      "E14_guarded_vs_original": [
+        0.023257604753579297,
+        0.048286693949817217,
+        -0.06755406158398536,
+        -0.08610711771570578,
+        0.04360086629090487
+      ]
+    },
+    "original_per_window_001pct_gate": {
+      "E12": false,
+      "E12_transfer_R81": false,
+      "E12_transfer_Substantial": false,
+      "E13_probability_vs_point": false,
+      "E13_point_vs_original": false,
+      "E13_probability_vs_original": false,
+      "E14_guarded_vs_plain": false,
+      "E14_guarded_vs_original": false
+    },
+    "accepted_upgrades": 0,
+    "official_submissions": 0
+  }
+}

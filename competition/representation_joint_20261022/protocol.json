@@ -1,0 +1,21 @@
+{
+  "date": "2026-10-22",
+  "stage": "Finite joint hypothesis registered after empty coordinate DEV freeze, before inspecting composition DEV scores",
+  "hypothesis": "Covariance-coordinate and time-varying composition signals may have complementary metric tradeoffs even if neither individually qualifies.",
+  "main_directions": ["pca", "raw_share", "clr"],
+  "control_directions": ["identity", "raw_joint_composition"],
+  "development": [720, 864, 1008],
+  "confirmation": [576, 1152, 1439],
+  "fits": 12,
+  "protected_subsets": [null, 0, 1, 2, 3, 4],
+  "coefficient_bounds": "Nonnegative directional coefficients with sum <= 1; calibration [-0.005,0.005]",
+  "regularization": "0.001 times squared directional coefficients plus 0.01 times squared calibration",
+  "optimizer": "SLSQP maxiter 300 ftol 1e-11, zero initialization, analytic derivatives",
+  "acceptance": ">=4 mean metric improvements, majority windows improve, mean ratio<1, every fold/metric ratio<=1.02; tolerance 1e-8",
+  "attribution": "Joint must exceed eligible matched joint control and eligible standalone new mechanisms in mean gain by >1e-7 percentage points",
+  "selection": "At most one, prefer five improved means then rounded mean gain then smaller coefficients then name",
+  "confirmation_policy": "Parent global freeze before any new CONF; no retuning or reordering after CONF",
+  "historical_exploration": true,
+  "blind_test": false,
+  "official_submission": false
+}

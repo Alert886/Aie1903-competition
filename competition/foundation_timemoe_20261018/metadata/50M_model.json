@@ -1,0 +1,100 @@
+{
+  "_id": "66ef056b6babd2a70592b2a2",
+  "id": "Maple728/TimeMoE-50M",
+  "private": false,
+  "pipeline_tag": "time-series-forecasting",
+  "tags": [
+    "safetensors",
+    "time_moe",
+    "time-series-forecasting",
+    "custom_code",
+    "arxiv:2409.16040",
+    "license:apache-2.0",
+    "region:us"
+  ],
+  "downloads": 23338,
+  "likes": 22,
+  "modelId": "Maple728/TimeMoE-50M",
+  "author": "Maple728",
+  "sha": "446753ee48ff3726d0606a81d0092d54acee995e",
+  "lastModified": "2024-10-22T06:39:52.000Z",
+  "gated": false,
+  "disabled": false,
+  "model-index": null,
+  "config": {
+    "architectures": [
+      "TimeMoeForPrediction"
+    ],
+    "auto_map": {
+      "AutoConfig": "configuration_time_moe.TimeMoeConfig",
+      "AutoModelForCausalLM": "modeling_time_moe.TimeMoeForPrediction"
+    },
+    "model_type": "time_moe",
+    "num_experts": 8,
+    "num_experts_per_tok": 2
+  },
+  "cardData": {
+    "license": "apache-2.0",
+    "pipeline_tag": "time-series-forecasting"
+  },
+  "siblings": [
+    {
+      "rfilename": ".gitattributes",
+      "blobId": "a6344aac8c09253b3b630fb776ae94478aa0275b",
+      "size": 1519
+    },
+    {
+      "rfilename": "README.md",
+      "blobId": "98c2745088232d9904f5ffb12a067e235b85e16c",
+      "size": 399
+    },
+    {
+      "rfilename": "config.json",
+      "blobId": "6134d935823fde137c40380b8486fec2cd1b48fa",
+      "size": 891
+    },
+    {
+      "rfilename": "configuration_time_moe.py",
+      "blobId": "1fa6c0b26ea3e638ca590a60b56c72680f1bf390",
+      "size": 2503
+    },
+    {
+      "rfilename": "generation_config.json",
+      "blobId": "b62b5fe29d4c8e667f2ef9a733903e0beba2bc86",
+      "size": 69
+    },
+    {
+      "rfilename": "model.safetensors",
+      "blobId": "9e409bf130f2f0196ed3739756f7a684fdafa26f",
+      "size": 226760264,
+      "lfs": {
+        "sha256": "0127209833663df6f5ae3cf1c3316f739a8dd1dae27e59036268bbfdb48f91a4",
+        "size": 226760264,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "modeling_time_moe.py",
+      "blobId": "7de402643b7bf70f0addc3f9337cb55bcaf645a1",
+      "size": 51921
+    },
+    {
+      "rfilename": "ts_generation_mixin.py",
+      "blobId": "800d3eb8c4c6c5969ca30794e761ae57ee5d5241",
+      "size": 11529
+    }
+  ],
+  "spaces": [
+    "thu-sail-lab/Time_RCD",
+    "TSFM-ai/future-ts",
+    "Silavon/Time_RCD"
+  ],
+  "createdAt": "2024-09-21T17:42:03.000Z",
+  "safetensors": {
+    "parameters": {
+      "BF16": 113352192
+    },
+    "total": 113352192
+  },
+  "usedStorage": 226760264
+}

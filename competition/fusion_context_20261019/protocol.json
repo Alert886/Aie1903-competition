@@ -1,0 +1,27 @@
+{
+  "created_unix": 1792411842.3117583,
+  "status": "registered_before_generation_and_any_target_read",
+  "motivation": "Backup named in the fusion research memo. The lagged-origin average failed D2 (Toto alone worse by 0.93%/1.41%), so diversity here comes from history length at the same origin, with no stale data.",
+  "members": "Pinned Toto-2 1B raw joint q0.5 at origin o with contexts 288, 416, 576 (oldest points dropped to a multiple of 32); arithmetic mean.",
+  "chain": "Same zero-fit frozen chain as ../fusion_lagged_20261019 (gate -> distribution -> load shape).",
+  "lag0": "The c576 member is the regenerated lag-0 member of ../fusion_lagged_20261019 when bitwise equal to a new forward; otherwise the new forward is used.",
+  "D1": "Label-free median over six windows of ||qbar - q576|| / ||q576 - b|| on b >= 3e5 points must be >= 0.08.",
+  "D2": "Toto alone on DEV truth: qbar vs q576. RMSE and M6 strictly lower in >= 2/3 DEV windows and mean of 15 ratios < 1.",
+  "D3": "Chain(qbar) on DEV vs current default and fixed target: >= 4 strict metric wins, positive gain, >= 2/3 folds, worst single <= 2%; DEV fixed-target gain above C2-C5.",
+  "controls": {
+    "C1": "chain(q576)",
+    "C2": "single c288 member",
+    "C3": "permuted difference within b deciles (seed 0)",
+    "C4": "q576 moving average matched in second-difference energy",
+    "C5": "calibration only on the gate cal, six protected subsets"
+  },
+  "freeze": "At most one.",
+  "acceptance": "Six windows vs both references: >= 4 strict metric wins, positive gain, >= 4/6 folds, every fold-metric <= 1.02. No change after CONF.",
+  "sources": {
+    "context.py": "eb3f9ab49ac8b888cf9bf95c841f0623ec8e2b2f52da8860ea3483bfe1c14e1e",
+    "lagged.py": "9b38fbb92bea8b12e25a5480ad824e51b1c32f906ed08974e19c9a9b533799d9",
+    "generate.py": "37fdaa1c1b56cafcd00a7dced6f56232c2e768ee14e18a2f32730c6f2fc7c730",
+    "lagged_protocol": "fd21e3d3aea8f20e43ec17e181631c4351454a1fa6313530b851094bcf0c09e3",
+    "train_csv": "619d3b3cf92341b534169c07151bf4fad8719490bad6b14f665b31f0e651f727"
+  }
+}

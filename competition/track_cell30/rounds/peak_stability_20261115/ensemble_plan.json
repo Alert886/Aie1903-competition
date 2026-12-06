@@ -1,0 +1,11 @@
+{
+  "reason": "Daily-clock input and gap-weighted fitting have complementary empirical error directions but no individual arm retains all5. Test variance reduction of fixed equal means, without solving mixture weights on validation outcomes.",
+  "arms": {
+    "factorial_equal4": ["previous", "gap_weighted_event", "daily_clock_event", "daily_clock_gap_weighted"],
+    "expanded_equal5": ["previous", "gap_weighted_event", "daily_clock_event", "daily_clock_gap_weighted", "daily_forecast_shape_event"]
+  },
+  "interpretation": "The first is the complete2x2 ablation grid: original/daily-clock features x unweighted/gap-weighted loss. The second adds the already tested forecast-shape representation once. Weights exactly1/n, no weight/strength sweep.",
+  "math": "MSE(mean(p_k)) = mean(MSE(p_k)) - mean((p_k-mean(p_k))^2). Absolute and masked absolute losses are convex, so cancellation may preserve losses, but there is no guarantee relative to the reference.",
+  "selection_caveat": "This integration follows observed exploratory results and has adaptive selection exposure. It is not an untouched validation, regardless of fixed weights.",
+  "stop": "Exactly two ensembles; freeze outputs before paired block uncertainty and causal model replay. Do not call subpercent pooled changes proof of official success."
+}

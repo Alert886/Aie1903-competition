@@ -1,0 +1,16 @@
+{
+  "arms": [
+    "global_bias",
+    "cell_bias"
+  ],
+  "parameters": [
+    1,
+    30
+  ],
+  "inference_delta": "theta_cell * parent * (parent/(parent+3m))^2",
+  "bounds": "theta in [-.05,.05]; forecast correction <=5% parent, no target-cohort routing",
+  "ridge_prior": "288 zero-bias pseudo-observations per Cell, weighted by that Cell historical squared feature scale; same prior for every Cell",
+  "objective": "convex normalized MSE + ridge; four observed prior losses <= min(parent,middle), RMSE<=parent",
+  "reason": "Signed expert correction improved the four held-out losses but again failed RMSE; isolate persistent conditional level bias with a strongly shrunk convex model instead of a high-capacity network.",
+  "selection": "All 30 Cells treated symmetrically; no problematic Cell/time chosen from diagnostic labels; one global control and one per-Cell model, no strength sweep"
+}

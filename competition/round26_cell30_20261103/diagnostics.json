@@ -1,0 +1,91 @@
+{
+  "representative": "cdf_equal_blocks",
+  "confusion": {
+    "middle_events": 15787,
+    "middle_predicted_above_1m_percent": 23.639703553556725,
+    "middle_predicted_below_300k_percent": 9.140432001013492
+  },
+  "clipped_direction_correlations": [
+    [
+      1.0,
+      0.990656959874321,
+      -0.026099433358701078
+    ],
+    [
+      0.990656959874321,
+      1.0,
+      -0.025891808814435327
+    ],
+    [
+      -0.026099433358701078,
+      -0.025891808814435327,
+      1.0
+    ]
+  ],
+  "official_vs_round11": {
+    "first": {
+      "MAE": 0.13300755260519104,
+      "RMSE": 0.828964558921863,
+      "MAPE": -0.3820078263641946,
+      "MAPE_ge_300000": -0.7541512539312789,
+      "MAPE_ge_1000000": -1.716509348339068
+    },
+    "anti": {
+      "MAE": 0.23788626240017763,
+      "RMSE": 0.8876922739021964,
+      "MAPE": -0.6601907782069372,
+      "MAPE_ge_300000": -0.7821793472061689,
+      "MAPE_ge_1000000": -1.5376353845222956
+    }
+  },
+  "official_snapshot_time": "2026-11-03T11:01:01.311102+00:00",
+  "early_replays": {
+    "first": {
+      "max_absolute": 9.313225746154785e-10,
+      "mean_relative": 5.860495474200317e-17
+    },
+    "anti": {
+      "max_absolute": 0.009120883711148053,
+      "mean_relative": 3.7840994754094954e-10
+    }
+  },
+  "source_subset_limitation": "Early final_fusion historical arrays unavailable; not included",
+  "forecast_windows": [
+    {
+      "origin": 576,
+      "start": "2024-12-02 23:50:00",
+      "end": "2024-12-03 23:50:00"
+    },
+    {
+      "origin": 720,
+      "start": "2024-12-03 11:50:00",
+      "end": "2024-12-04 11:50:00"
+    },
+    {
+      "origin": 864,
+      "start": "2024-12-03 23:50:00",
+      "end": "2024-12-04 23:50:00"
+    },
+    {
+      "origin": 1008,
+      "start": "2024-12-04 11:50:00",
+      "end": "2024-12-05 11:50:00"
+    },
+    {
+      "origin": 1152,
+      "start": "2024-12-04 23:50:00",
+      "end": "2024-12-05 23:50:00"
+    },
+    {
+      "origin": 1439,
+      "start": "2024-12-05 23:45:00",
+      "end": "2024-12-06 23:45:00"
+    },
+    {
+      "origin": 1728,
+      "start": "2024-12-06 23:50:00",
+      "end": "2024-12-07 23:50:00"
+    }
+  ],
+  "interpretation": "Historical selection reuse and weekday-to-Saturday shift are plausible causes, not established from hidden labels."
+}

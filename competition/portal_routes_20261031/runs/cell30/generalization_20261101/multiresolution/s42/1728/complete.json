@@ -1,0 +1,92 @@
+{
+  "identity": {
+    "config": {
+      "cells": 30,
+      "name": "multiresolution",
+      "lookback": 288,
+      "width": 64,
+      "patch": 12,
+      "transform": "log",
+      "seasonal": "smooth",
+      "quantile": 0.45,
+      "head": "point",
+      "peers": true,
+      "prior": 1.0,
+      "augment": 0.0,
+      "multiscale": true,
+      "short_anchor": 0.0,
+      "metric_weight": 3.0,
+      "lr": 0.0001,
+      "windows": 4,
+      "seed": 42,
+      "dropout": 0.1,
+      "kind": "refine",
+      "objective": "original",
+      "recipe": "none",
+      "strength": 0.0,
+      "layers": 1,
+      "recent": 288,
+      "revin": true,
+      "decomposition": true,
+      "spatial": true,
+      "attention": true,
+      "sampling": "iid",
+      "anchor": "daily",
+      "expert": "log",
+      "smoothing": 1,
+      "pretrain_steps": 0,
+      "mask_ratio": 0.4,
+      "supervised_mask": false,
+      "decoder": "smooth",
+      "bound": 1.0,
+      "trend": false,
+      "loss_recipe": "control",
+      "mid_weight": 0.0,
+      "bias_weight": 0.0,
+      "early": false,
+      "partial": true
+    },
+    "origin": 1728,
+    "registration": "f720cb9209d116ece826ec0cae12abbcc47a1f315845b8f6c7b894f78e6d0503"
+  },
+  "history": [
+    {
+      "step": 100,
+      "training_common_loss": 3.544200897216797,
+      "training_standardized_mse": 0.3251402676105499,
+      "batch_loss": 3.7530694007873535,
+      "gradient_norm": 0.7538688778877258,
+      "seconds": 0.6729185881558806,
+      "scores": null
+    },
+    {
+      "step": 250,
+      "training_common_loss": 3.465906858444214,
+      "training_standardized_mse": 0.31943121552467346,
+      "batch_loss": 3.486741065979004,
+      "gradient_norm": 0.5853381156921387,
+      "seconds": 1.6624266321305186,
+      "scores": null
+    },
+    {
+      "step": 500,
+      "training_common_loss": 3.3740768432617188,
+      "training_standardized_mse": 0.3028942942619324,
+      "batch_loss": 3.5453362464904785,
+      "gradient_norm": 2.1645750999450684,
+      "seconds": 3.3010457060299814,
+      "scores": null
+    },
+    {
+      "step": 1000,
+      "training_common_loss": 3.306950330734253,
+      "training_standardized_mse": 0.2926374673843384,
+      "batch_loss": 3.3795228004455566,
+      "gradient_norm": 0.687170147895813,
+      "seconds": 7.313364056171849,
+      "scores": null
+    }
+  ],
+  "reload_exact": true,
+  "parameters": 51753
+}

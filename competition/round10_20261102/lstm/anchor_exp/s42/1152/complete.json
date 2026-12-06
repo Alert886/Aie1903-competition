@@ -1,0 +1,84 @@
+{
+  "config": {
+    "cells": 273,
+    "name": "anchor_exp",
+    "lookback": 288,
+    "width": 64,
+    "patch": 12,
+    "transform": "log",
+    "seasonal": "smooth",
+    "quantile": 0.45,
+    "head": "point",
+    "peers": true,
+    "prior": 1.0,
+    "augment": 0.0,
+    "multiscale": true,
+    "short_anchor": 0.0,
+    "metric_weight": 3.0,
+    "lr": 0.0003,
+    "windows": 4,
+    "seed": 42,
+    "dropout": 0.2
+  },
+  "arm": "anchor_exp",
+  "origin": 1152,
+  "seed": 42,
+  "steps": 1500,
+  "source": "d396e8e30e5bbaa21a8ebb7ccfd87163a117e37915807097f238788471231f39",
+  "backbone": "6377c5ab86d738cae307c79ee61101c570618454c0fad586dc9b2342a44b4111",
+  "data": {
+    "grid_test.csv": "5b300fbafad85766186f1c006e4dc4d19dc1d45df4d246ea249e8e305737103b",
+    "grid_train.csv": "5be53de5fe390439b540a5285123e817b90163d10c7e9819d5937dbace2ddfff",
+    "grid_cell_membership.csv": "8081c0d4233ffcea78a8d4622e827f6319305daf94319eb333aa01ab7e214412"
+  },
+  "setup_seconds": 1.9942159038037062,
+  "seconds": 21.173056141473353,
+  "reload_exact": true,
+  "history": [
+    {
+      "step": 250,
+      "loss": 0.8531860113143921,
+      "seconds": 5.220268017612398,
+      "scores": {
+        "MAE": 162387.5545904654,
+        "RMSE": 665657.5278082085,
+        "MAPE": 90.3307608722214,
+        "MAPE_n": 72646,
+        "MAPE_ge_10000": 78.32448751695482,
+        "MAPE_ge_10000_n": 39971,
+        "MAPE_ge_100000": 52.26290695180259,
+        "MAPE_ge_100000_n": 13578
+      }
+    },
+    {
+      "step": 750,
+      "loss": 0.7797311544418335,
+      "seconds": 11.603566334582865,
+      "scores": {
+        "MAE": 142114.01445818736,
+        "RMSE": 614810.9704601325,
+        "MAPE": 85.59991711890245,
+        "MAPE_n": 72646,
+        "MAPE_ge_10000": 67.17122916788362,
+        "MAPE_ge_10000_n": 39971,
+        "MAPE_ge_100000": 46.24693813335267,
+        "MAPE_ge_100000_n": 13578
+      }
+    },
+    {
+      "step": 1500,
+      "loss": 0.7594106197357178,
+      "seconds": 21.172486369498074,
+      "scores": {
+        "MAE": 138714.00631350762,
+        "RMSE": 611183.0994489806,
+        "MAPE": 84.54162346746347,
+        "MAPE_n": 72646,
+        "MAPE_ge_10000": 64.16098055472135,
+        "MAPE_ge_10000_n": 39971,
+        "MAPE_ge_100000": 44.516804800378175,
+        "MAPE_ge_100000_n": 13578
+      }
+    }
+  ]
+}

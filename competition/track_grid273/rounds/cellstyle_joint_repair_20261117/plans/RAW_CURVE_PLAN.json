@@ -1,0 +1,37 @@
+{
+  "methods": [
+    "raw_five",
+    "raw_balanced",
+    "raw_loghuber",
+    "raw_mean"
+  ],
+  "training": "New raw 288-step context to 289-step curve convolution network, rolling origins every 24 steps, partial arrived targets masked, inverse target-overlap weighting. No inherited predictions fed to network.",
+  "development_origins": [
+    861,
+    1150
+  ],
+  "confirmation_origin": 1439,
+  "formal_origin": 1728,
+  "seeds": [
+    1903,
+    2026
+  ],
+  "steps_per_seed": 480,
+  "mix_strengths": [
+    0.05,
+    0.1,
+    0.25
+  ],
+  "per_point_proposal_cap_fraction": 0.1,
+  "development_gate": {
+    "min_mean_gain_each_day_pct": 0.15,
+    "max_single_metric_cost_pct": 0.25
+  },
+  "confirmation_gate": {
+    "min_pooled_mean_gain_pct": 0.25,
+    "min_pooled_each_metric_gain_pct": 0.0,
+    "max_single_day_metric_cost_pct": 0.25
+  },
+  "source_sha256": "0d1e1daf190fa15c32e3f1b3206da3a50a1b2a608354f993963ebac53eded880",
+  "old_stages": "stage1 and stage2 had no eligible selection; confirmation 1439 not evaluated by either new stage"
+}

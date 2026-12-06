@@ -1,0 +1,79 @@
+{
+  "selected": "trial02",
+  "csv": "grid273_GPU_GUARDED_BOUNDED_RESEARCH_20261112.csv",
+  "csv_sha256": "fc8c0405838e0a2be056eb7aaa749ccad2ac1a69f324b8a6e99ebdcf726e824f",
+  "status": "research_export_not_all_five_qualified",
+  "selection_reason": "Trial01 discarded for losing to GPU1 MAE/RMSE on all three windows. Trial02 preserves both absolute metrics in fitting windows and improves them in reused1439; keep tiny, bounded correction. Mask1e4 audit regression remains disclosed.",
+  "official_reference_verified_at": "2026-11-12 /submissions read-only; 16 Grid273 scored submissions",
+  "record_sources": {
+    "MAE": "R70 Seven Family",
+    "RMSE": "R70 GPU Guarded",
+    "MAPE": "MAPE_ONLY_LSTM_GEO_3SEEDS",
+    "MAPE_ge_10000": "R75 Bayes Consensus Balanced",
+    "MAPE_ge_100000": "R75 Bayes Consensus Balanced"
+  },
+  "estimate_method": "GPU1 official score multiplied by new/GPU1 pooled weekday metric ratio; retrospective descriptive transfer estimate only. Window range is sensitivity, not a confidence interval.",
+  "comparison": {
+    "MAE": {
+      "official_team_record": 127380.5978,
+      "GPU1_official_anchor": 127890.4981,
+      "rough_estimate": 127786.2993759061,
+      "estimated_improvement_vs_record_pct": -0.3184955816764923,
+      "historical_window_transfer_range": [
+        127665.61816799264,
+        127890.49810017504
+      ]
+    },
+    "RMSE": {
+      "official_team_record": 553327.6034,
+      "GPU1_official_anchor": 553327.6034,
+      "rough_estimate": 552821.0405832665,
+      "estimated_improvement_vs_record_pct": 0.09154844501174653,
+      "historical_window_transfer_range": [
+        551977.315703949,
+        553327.6033999694
+      ]
+    },
+    "MAPE": {
+      "official_team_record": 85.7258,
+      "GPU1_official_anchor": 512.4291,
+      "rough_estimate": 488.14598860613387,
+      "estimated_improvement_vs_record_pct": -469.4271603252858,
+      "historical_window_transfer_range": [
+        480.76754937777815,
+        494.1984595800702
+      ]
+    },
+    "MAPE_ge_10000": {
+      "official_team_record": 47.5835,
+      "GPU1_official_anchor": 49.413,
+      "rough_estimate": 49.41580985612723,
+      "estimated_improvement_vs_record_pct": -3.8507252642769663,
+      "historical_window_transfer_range": [
+        49.303194848768655,
+        49.52856673946447
+      ]
+    },
+    "MAPE_ge_100000": {
+      "official_team_record": 40.5929,
+      "GPU1_official_anchor": 41.5171,
+      "rough_estimate": 41.375937635164384,
+      "estimated_improvement_vs_record_pct": -1.929001463715041,
+      "historical_window_transfer_range": [
+        41.20701011302121,
+        41.51710000009566
+      ]
+    }
+  },
+  "five_record_improvements_proven": false,
+  "automatic_submissions": 0,
+  "sunday_labels_read_this_run": false,
+  "legacy_exposure": true,
+  "github_default_branch_check": {
+    "method": "gh api after connector404",
+    "latest_sha": "48620fb1fb504d2c54f68042f4ad0ff2680068d2",
+    "commit_utc": "2026-11-08T17:16:10Z",
+    "message": "Document official Grid273 V12 gain and four metric regressions",
+    "verified_on": "2026-11-12"
+  }
+}

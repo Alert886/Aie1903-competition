@@ -1,0 +1,238 @@
+{
+  "baseline": "Previously frozen fusion_frontier, not the weaker older original",
+  "candidate": "cycle_lstm_l144_q0.4_m0.25_k73@600_margin_MAPE_half",
+  "six_fold_gain_percent": 0.07403204861290424,
+  "mean_metric_gains_percent": {
+    "MAE": 0.154611523384914,
+    "RMSE": 0.155780053416917,
+    "MAPE": -0.6686059834956218,
+    "M3": 0.18207798305455344,
+    "M6": 0.5462966667037475
+  },
+  "maximum_metric_deterioration_percent": 0.9175290535098801,
+  "user_four_metrics_each_origin": true,
+  "registered_mean_positive_each_origin": false,
+  "folds": [
+    {
+      "origin": 576,
+      "start": "2024-12-02 23:00:00",
+      "MAE": 0.05860813195587289,
+      "RMSE": 0.054512922546934295,
+      "MAPE": -0.9077952416967072,
+      "M3": 0.08038633961771069,
+      "M6": 0.49487216363026665,
+      "mean_gain_percent": -0.0438831367891801,
+      "improved_metrics": 4
+    },
+    {
+      "origin": 720,
+      "start": "2024-12-03 11:00:00",
+      "MAE": 0.19844705612006575,
+      "RMSE": 0.13296596261800353,
+      "MAPE": -0.5656002852963748,
+      "M3": 0.25256947850335054,
+      "M6": 0.6038864034489277,
+      "mean_gain_percent": 0.12445372307879898,
+      "improved_metrics": 4
+    },
+    {
+      "origin": 864,
+      "start": "2024-12-03 23:00:00",
+      "MAE": 0.16053337338806095,
+      "RMSE": 0.19923126056969886,
+      "MAPE": -0.9175290535098801,
+      "M3": 0.20301591217475323,
+      "M6": 0.545800385475248,
+      "mean_gain_percent": 0.03821037561955176,
+      "improved_metrics": 4
+    },
+    {
+      "origin": 1008,
+      "start": "2024-12-04 11:00:00",
+      "MAE": 0.14876450199516889,
+      "RMSE": 0.15535778929509636,
+      "MAPE": -0.4074128351569728,
+      "M3": 0.16371251353194394,
+      "M6": 0.5447563417061096,
+      "mean_gain_percent": 0.12103566227427143,
+      "improved_metrics": 4
+    },
+    {
+      "origin": 1152,
+      "start": "2024-12-04 23:00:00",
+      "MAE": 0.09159249326851082,
+      "RMSE": 0.15829591923010033,
+      "MAPE": -0.6675192895204907,
+      "M3": 0.07251988945731203,
+      "M6": 0.48975643446936834,
+      "mean_gain_percent": 0.02892908938095795,
+      "improved_metrics": 4
+    },
+    {
+      "origin": 1439,
+      "start": "2024-12-05 22:55:00",
+      "MAE": 0.2697235835818046,
+      "RMSE": 0.23431646624166858,
+      "MAPE": -0.5457791957933056,
+      "M3": 0.3202637650422502,
+      "M6": 0.5987082714925651,
+      "mean_gain_percent": 0.17544657811299214,
+      "improved_metrics": 4
+    }
+  ],
+  "stability": [
+    {
+      "seed": 42,
+      "gain_percent": 0.07403204861290424,
+      "four_each_origin": true,
+      "strict_every_origin": false
+    },
+    {
+      "seed": 1903,
+      "gain_percent": 0.07055372714166452,
+      "four_each_origin": true,
+      "strict_every_origin": false
+    },
+    {
+      "seed": 2026,
+      "gain_percent": 0.05981625899074139,
+      "four_each_origin": true,
+      "strict_every_origin": false
+    },
+    {
+      "seed": "equal_average",
+      "gain_percent": 0.06827069045701739,
+      "four_each_origin": true,
+      "strict_every_origin": false
+    }
+  ],
+  "speed_unchanged": {
+    "origin": 1728,
+    "maximum_absolute_difference": 3.725290298461914e-09,
+    "cold_load_and_first_prediction_seconds": 0.16404249798506498,
+    "previous": {
+      "median_seconds": 0.09106268361210823,
+      "p95_seconds": 0.09305680869147182,
+      "samples": [
+        0.09137802291661501,
+        0.09125620871782303,
+        0.09157300926744938,
+        0.09473428037017584,
+        0.09296852070838213,
+        0.0914204427972436,
+        0.09102906566113234,
+        0.09099170379340649,
+        0.09086786676198244,
+        0.09129574336111546,
+        0.09164840541779995,
+        0.09086263924837112,
+        0.09109630156308413,
+        0.09095647372305393,
+        0.09095983672887087,
+        0.09081901703029871,
+        0.09089186135679483,
+        0.0928436927497387,
+        0.09001718740910292,
+        0.0908316457644105
+      ]
+    },
+    "accelerated": {
+      "median_seconds": 0.025303794536739588,
+      "p95_seconds": 0.025367492390796543,
+      "samples": [
+        0.025179913267493248,
+        0.025308886542916298,
+        0.025390753522515297,
+        0.025290501303970814,
+        0.02525511011481285,
+        0.02536626812070608,
+        0.025328503921628,
+        0.02530447021126747,
+        0.025312100537121296,
+        0.025283661670982838,
+        0.025295257568359375,
+        0.025333601981401443,
+        0.025270851328969002,
+        0.025303118862211704,
+        0.025267337448894978,
+        0.02535836771130562,
+        0.025189116597175598,
+        0.02534837368875742,
+        0.025356203317642212,
+        0.025265035219490528
+      ]
+    },
+    "median_time_reduction_percent": 72.21277307780215,
+    "peak_cuda_allocated_bytes": 428425216
+  },
+  "speed_tradeoff": {
+    "origin": 1728,
+    "maximum_absolute_difference": 0.04247847059741616,
+    "cold_seconds": 0.26610163412988186,
+    "previous": {
+      "median_seconds": 0.09680918138474226,
+      "p95_seconds": 0.09869444440118968,
+      "samples": [
+        0.09707237593829632,
+        0.09804826509207487,
+        0.09779028687626123,
+        0.09724932815879583,
+        0.09869075752794743,
+        0.09769416134804487,
+        0.0967938993126154,
+        0.09616279229521751,
+        0.09597760811448097,
+        0.09716566745191813,
+        0.09667902626097202,
+        0.09640873223543167,
+        0.09584330767393112,
+        0.0987644949927926,
+        0.09546098299324512,
+        0.09642796963453293,
+        0.09682446345686913,
+        0.0967750633135438,
+        0.09697928372770548,
+        0.0965812373906374
+      ]
+    },
+    "tradeoff": {
+      "median_seconds": 0.03288586577400565,
+      "p95_seconds": 0.033220805367454885,
+      "samples": [
+        0.033123948611319065,
+        0.032709759660065174,
+        0.032812186516821384,
+        0.03310795594006777,
+        0.03210657089948654,
+        0.033173058182001114,
+        0.03280115965753794,
+        0.03257374744862318,
+        0.0330672487616539,
+        0.03237687610089779,
+        0.03302694112062454,
+        0.032965813763439655,
+        0.03251025639474392,
+        0.03324207756668329,
+        0.03233609814196825,
+        0.03295954503118992,
+        0.03310138639062643,
+        0.032310341484844685,
+        0.03321968577802181,
+        0.03236590139567852
+      ]
+    },
+    "median_time_reduction_percent": 66.03022016753808,
+    "peak_cuda_allocated_bytes": 429455360
+  },
+  "runtime_scope": "Verified foundation forecast cache used. Full per-call fusion and feature construction timed; foundation-model inference excluded.",
+  "charged_gpu_stage_hours_total": 2.536481540144887,
+  "charged_gpu_stage_hours_new": 0.07857921127566225,
+  "budget_note": "Stage wall-time ledger, not physical GPU utilization or pretraining cost. A few short profiling calls were outside the stage ledger.",
+  "best_new_neural_alone": {
+    "member": "core_mlp_l288_q0.4_m0.25_k73@300",
+    "development_worse_percent": 8.314681091159848
+  },
+  "history_limitation": "Six overlapping windows repeatedly exposed during multiple exploratory rounds; not an independent blind holdout or proof of hidden-test improvement.",
+  "default_replaced": false,
+  "submitted": false
+}

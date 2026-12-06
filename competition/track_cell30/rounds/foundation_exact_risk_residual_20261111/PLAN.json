@@ -1,0 +1,18 @@
+{
+  "attempt": 7,
+  "accepted_improvements_before": 0,
+  "hypothesis": "Earlier pooled teachers lack foundation forecast features. Existing foundation residual heads clip large positive errors and approximate physical risk weights; an unclipped causal teacher with full seven-family quantiles and exact scale weights may improve tail forecasts.",
+  "inputs": "Verified weekday-only Cell30 table and existing seven-family prefix forecast bank. No Sunday labels or new external service.",
+  "feature_recipe": "Full63 decile forecasts normalized by prefix series mean; same-clock statistics, flow probabilities, history variability, clock harmonics. Fixed reference is the median of seven q50 forecasts, never a blend tuned on later validation labels.",
+  "training_origins": "Canonical288/576/864/1152, using only the prefix-released labels before each requested target571/860/1149/1438. Do not duplicate overlapping daily windows.",
+  "target": "Unclipped(y-fixed_reference)/prefix_scale; exact scale or scale^2 or scale/y loss weights. Truth masks only enter training losses.",
+  "model": {"library": "installed LightGBM", "trees": 90, "leaves": 7, "depth": 3, "min_leaf": 200, "learning_rate": 0.04, "l2": 20, "seeds": [1903, 42], "checkpoint": "fixed count; no Dev or1439 early stopping"},
+  "heads": ["MAE", "RMSE", "MAPE", "MAPE_ge_300000", "MAPE_ge_1000000"],
+  "blend": "Same five nonnegative seed-agreement directions and forecast-only flow gates as attempt6; sum coefficients<=0.5, each direction bounded18%, total<=9%.",
+  "fit": [861, 1150],
+  "diagnostic_after_freeze": 1439,
+  "stress_after_freeze": ["Frozen", "R65", "R81", "R83"],
+  "strict_order": "Fit loads no1439 truth or diagnostic score verifier; fixed legacy predictions load only during evaluate.",
+  "acceptance": "Unchanged0.01% primary per-window five-metric floor, no legacy regressions, and all three role reviews. Windows remain reused diagnostics, not new independent tests.",
+  "formal": "Keep official Second Guarded fixed as base; no official submission before five effective improvements and joint review; official five-percent targets unchanged."
+}

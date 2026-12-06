@@ -1,0 +1,210 @@
+{
+  "sources": {
+    "lstm_generalization_20261018/subspace.py": "ab98261a039087cee800e30d2c6fbc286c951478c15fe48742706ba435c2988c",
+    "lstm_generalization_20261018/evaluate.py": "a0d58c98dbfb1b9b17708876cd3cb5d43f7618c89737a1c3df7b90402c9f7933",
+    "lstm_generalization_20261018/protocol.json": "441e6be891b958dcf297b91a96f2ba67306680c9c2ab771782fcfb9885188bae",
+    "lstm_refine_20261018/reconstruction.py": "4419d1958a6ca39e9f09f96897d7fea89ce0098706ac77187e000a4224fef425",
+    "lstm_refine_20261018/ssl_protocol.json": "102e19482754826560010c50f43e029af7a7296884c4118600cda837deef634f",
+    "lstm_accuracy_next/accuracy.py": "12d966d7fd49848eede5db7b9fd81f2fe37b9748554fc87095784d46c93c3c54",
+    "lstm_pure_next/pure_lstm.py": "ca9a8c8d2a0aef1c3d13c726b16de6def897961bf36d84804596abd49d9a61e8",
+    "lstm_scratch/lstm_lab/core.py": "ae9cb7afa88ddec1b4a6e96a897c4a314aa84e54237650e63e99656eac212969"
+  },
+  "device": "cpu",
+  "no_dev_scoring_or_confirmation_values": true,
+  "checks": [
+    {
+      "start": "normal_supervised",
+      "mode": "full",
+      "trainable_parameters": 303762,
+      "total_parameters": 305310,
+      "trainable_names": [
+        "embedding.weight",
+        "context.weight",
+        "context.bias",
+        "projection.weight",
+        "projection.bias",
+        "lstm.weight_ih_l0",
+        "lstm.weight_hh_l0",
+        "lstm.bias_ih_l0",
+        "lstm.bias_hh_l0",
+        "encnorm.weight",
+        "encnorm.bias",
+        "ff.0.weight",
+        "ff.0.bias",
+        "ff.3.weight",
+        "ff.3.bias",
+        "future.weight",
+        "future.bias",
+        "attention.in_proj_weight",
+        "attention.in_proj_bias",
+        "attention.out_proj.weight",
+        "attention.out_proj.bias",
+        "norm.weight",
+        "norm.bias",
+        "head.0.weight",
+        "head.0.bias",
+        "head.3.weight",
+        "head.3.bias"
+      ],
+      "three_step_training_losses": [
+        2.529937267303467,
+        2.28045654296875,
+        2.5018563270568848
+      ],
+      "all_selected_have_finite_nonzero_grad_and_change": true,
+      "all_frozen_bitwise_unchanged": true,
+      "same_initial_dropout_forward_across_modes": true,
+      "all_training_and_prediction_prefix_tensors_equal": true,
+      "lag289_safe": true,
+      "fixed_weight_reload_exact": true
+    },
+    {
+      "start": "normal_supervised",
+      "mode": "head",
+      "trainable_parameters": 16770,
+      "total_parameters": 305310,
+      "trainable_names": [
+        "head.0.weight",
+        "head.0.bias",
+        "head.3.weight",
+        "head.3.bias"
+      ],
+      "three_step_training_losses": [
+        2.529937267303467,
+        2.268350839614868,
+        2.4956867694854736
+      ],
+      "all_selected_have_finite_nonzero_grad_and_change": true,
+      "all_frozen_bitwise_unchanged": true,
+      "same_initial_dropout_forward_across_modes": true,
+      "all_training_and_prediction_prefix_tensors_equal": true,
+      "lag289_safe": true,
+      "fixed_weight_reload_exact": true
+    },
+    {
+      "start": "normal_supervised",
+      "mode": "linear",
+      "trainable_parameters": 258,
+      "total_parameters": 305310,
+      "trainable_names": [
+        "head.3.weight",
+        "head.3.bias"
+      ],
+      "three_step_training_losses": [
+        2.529937267303467,
+        2.2676756381988525,
+        2.4965274333953857
+      ],
+      "all_selected_have_finite_nonzero_grad_and_change": true,
+      "all_frozen_bitwise_unchanged": true,
+      "same_initial_dropout_forward_across_modes": true,
+      "all_training_and_prediction_prefix_tensors_equal": true,
+      "lag289_safe": true,
+      "fixed_weight_reload_exact": true
+    },
+    {
+      "start": "point_pretrain600",
+      "mode": "full",
+      "trainable_parameters": 303633,
+      "total_parameters": 305181,
+      "trainable_names": [
+        "embedding.weight",
+        "context.weight",
+        "context.bias",
+        "projection.weight",
+        "projection.bias",
+        "lstm.weight_ih_l0",
+        "lstm.weight_hh_l0",
+        "lstm.bias_ih_l0",
+        "lstm.bias_hh_l0",
+        "encnorm.weight",
+        "encnorm.bias",
+        "ff.0.weight",
+        "ff.0.bias",
+        "ff.3.weight",
+        "ff.3.bias",
+        "future.weight",
+        "future.bias",
+        "attention.in_proj_weight",
+        "attention.in_proj_bias",
+        "attention.out_proj.weight",
+        "attention.out_proj.bias",
+        "norm.weight",
+        "norm.bias",
+        "head.0.weight",
+        "head.0.bias",
+        "head.3.weight",
+        "head.3.bias"
+      ],
+      "three_step_training_losses": [
+        3.2146756649017334,
+        2.8225584030151367,
+        3.127275228500366
+      ],
+      "all_selected_have_finite_nonzero_grad_and_change": true,
+      "all_frozen_bitwise_unchanged": true,
+      "same_initial_dropout_forward_across_modes": true,
+      "all_training_and_prediction_prefix_tensors_equal": true,
+      "lag289_safe": true,
+      "fixed_weight_reload_exact": true
+    },
+    {
+      "start": "point_pretrain600",
+      "mode": "head",
+      "trainable_parameters": 16641,
+      "total_parameters": 305181,
+      "trainable_names": [
+        "head.0.weight",
+        "head.0.bias",
+        "head.3.weight",
+        "head.3.bias"
+      ],
+      "three_step_training_losses": [
+        3.2146756649017334,
+        2.836087703704834,
+        3.118222713470459
+      ],
+      "all_selected_have_finite_nonzero_grad_and_change": true,
+      "all_frozen_bitwise_unchanged": true,
+      "same_initial_dropout_forward_across_modes": true,
+      "all_training_and_prediction_prefix_tensors_equal": true,
+      "lag289_safe": true,
+      "fixed_weight_reload_exact": true
+    },
+    {
+      "start": "point_pretrain600",
+      "mode": "linear",
+      "trainable_parameters": 129,
+      "total_parameters": 305181,
+      "trainable_names": [
+        "head.3.weight",
+        "head.3.bias"
+      ],
+      "three_step_training_losses": [
+        3.2146756649017334,
+        2.8378360271453857,
+        3.120053768157959
+      ],
+      "all_selected_have_finite_nonzero_grad_and_change": true,
+      "all_frozen_bitwise_unchanged": true,
+      "same_initial_dropout_forward_across_modes": true,
+      "all_training_and_prediction_prefix_tensors_equal": true,
+      "lag289_safe": true,
+      "fixed_weight_reload_exact": true
+    }
+  ],
+  "environment": {
+    "python": "3.13.5",
+    "torch": "2.11.0+cpu",
+    "numpy": "2.4.1",
+    "cuda": null,
+    "gpu": null,
+    "cudnn_deterministic": true,
+    "cudnn_benchmark": false,
+    "tf32_matmul": false,
+    "tf32_cudnn": false,
+    "strict_deterministic_algorithms": false,
+    "CUBLAS_WORKSPACE_CONFIG": null,
+    "source_hash": "3e237d9acafb5cac364b687101315c217bda109ca12077bf0ecbac0dbbc17fee"
+  }
+}

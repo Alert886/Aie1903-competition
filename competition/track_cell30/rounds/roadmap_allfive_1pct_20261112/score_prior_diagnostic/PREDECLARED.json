@@ -1,0 +1,7 @@
+{
+  "scope": "S0 fixed score-calibrator predictive-error diagnosis, not new calibration training or official candidate selection",
+  "inputs": "Seven saved pre-RelativeV2 synthetic-support probability models from old score-upgrade replay; nine canonical scored forecasts and Second exact output. These supports are latent hypotheses, never hidden pointwise labels.",
+  "checks": "Probability normalization and reproduction of8 old fitting scores; predictions for later RelativeV2/Second compared to actual archived scores; evaluate mathematical affine-RMSE reference under same fixed hypotheses to learn whether other-risk tradeoffs look promising.",
+  "policy": "No support/probability refit, no new affine coefficient fit, no official upload or CSV. Affine weights fixed by preceding known-score RMSE diagnostic. Hypothesis scores are not true competition scores or independent dates; wrong old ranges must remain visible.",
+  "data_boundary": "Only old synthetic support/parameters and public-to-team scored forecasts, no raw training/Sunday/hidden observations. Report actual zero-support mass because Cell30 rule says target has no zeros, but do not silently change models."
+}

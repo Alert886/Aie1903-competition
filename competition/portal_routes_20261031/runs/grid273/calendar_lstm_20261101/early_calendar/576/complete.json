@@ -1,0 +1,90 @@
+{
+  "identity": {
+    "config": {
+      "cells": 273,
+      "name": "early_calendar",
+      "lookback": 144,
+      "width": 128,
+      "patch": 12,
+      "transform": "sqrt",
+      "seasonal": "smooth",
+      "quantile": 0.45,
+      "head": "point",
+      "peers": true,
+      "prior": 0.5,
+      "augment": 0.0,
+      "multiscale": true,
+      "short_anchor": 0.0,
+      "metric_weight": 3.0,
+      "lr": 0.0001,
+      "windows": 4,
+      "seed": 42,
+      "dropout": 0.1,
+      "kind": "core",
+      "objective": "balanced",
+      "recipe": "none",
+      "strength": 0.0,
+      "layers": 1,
+      "recent": 288,
+      "revin": true,
+      "decomposition": true,
+      "spatial": true,
+      "attention": true,
+      "sampling": "iid",
+      "anchor": "daily",
+      "expert": "log",
+      "smoothing": 1,
+      "pretrain_steps": 0,
+      "mask_ratio": 0.4,
+      "supervised_mask": false,
+      "decoder": "segment",
+      "bound": 0.0,
+      "trend": false,
+      "loss_recipe": "control",
+      "mid_weight": 0.0,
+      "bias_weight": 0.0,
+      "early": true,
+      "partial": true
+    },
+    "origin": 576,
+    "source": "7c06125fb7e260a97953c9d92cf0befbfa66775313be295570c1799024482f74",
+    "data": {
+      "grid_train.csv": "5be53de5fe390439b540a5285123e817b90163d10c7e9819d5937dbace2ddfff",
+      "grid_cell_membership.csv": "8081c0d4233ffcea78a8d4622e827f6319305daf94319eb333aa01ab7e214412",
+      "grid_test.csv": "5b300fbafad85766186f1c006e4dc4d19dc1d45df4d246ea249e8e305737103b"
+    }
+  },
+  "history": [
+    {
+      "step": 250,
+      "training_batch_loss": 0.5575583577156067,
+      "seconds": 3.403665986843407,
+      "scores": {
+        "MAE": 125812.59084700585,
+        "RMSE": 495174.98549992096,
+        "MAPE": 189.3804160751848,
+        "MAPE_n": 72769,
+        "MAPE_ge_10000": 57.02670371760823,
+        "MAPE_ge_10000_n": 40256,
+        "MAPE_ge_100000": 42.78486076195318,
+        "MAPE_ge_100000_n": 13336
+      }
+    },
+    {
+      "step": 500,
+      "training_batch_loss": 0.5212846398353577,
+      "seconds": 6.843651172006503,
+      "scores": {
+        "MAE": 124859.26230600837,
+        "RMSE": 491583.96608515905,
+        "MAPE": 224.9727774027713,
+        "MAPE_n": 72769,
+        "MAPE_ge_10000": 56.07572125951683,
+        "MAPE_ge_10000_n": 40256,
+        "MAPE_ge_100000": 41.702260344714645,
+        "MAPE_ge_100000_n": 13336
+      }
+    }
+  ],
+  "reload_exact": true
+}

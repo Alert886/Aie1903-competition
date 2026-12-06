@@ -1,0 +1,153 @@
+{
+  "role": "independent_overfitting_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "review_finalized": true,
+  "verdict_scope": "固定membership协变量浅树对照完成，输入链、匹配维度及继承限制明确。matched与membership的signed FIT均为数值0，未达到0.1%/增量门槛，无1439/CSV/官网；关闭本recipe，不泛化为所有层级模型失败。",
+  "blockers": [
+    {
+      "scope": "performance_advancement",
+      "issue": "两arm最低FIT约-2.22e-14%，实质为0，membership增量0pp；均不符合0.1%资格和+0.01pp增量要求。",
+      "required_action": "维持chosen_before1439=null及0晋级，不再扫描Grid变体/子集、树参数或系数来挽救当前浅树recipe。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "OF1601",
+      "severity": "low",
+      "kind": "dimension_matching_and_actual_capacity",
+      "finding": "matched在原native32后加五零，membership加五个真实Grid预测汇总特征，两者接口均37维，LightGBM训练规则相同。计划已明确有效信息维度相差5，不把补零称为相同信息容量。",
+      "control_evidence": "matched head与batch07在861/1150逐点最大绝对差均0，补零未实际改变本次控制预测。",
+      "implication": "结构超参数/接口匹配成立，但真实特征增加了可选切分，不能声称学习容量完全相同。该差异正是预声明的新输入处理，不构成隐藏Cell或参数搜索。"
+    },
+    {
+      "id": "OF1602",
+      "severity": "low",
+      "kind": "actual_new_input_and_mapping",
+      "finding": "新增五协变量来自固定R70 grand_pareto_5m的Grid预测经已知membership映射：child sum/peak相对Cell parent、分散度、集中度及child数量。它们不是当前Grid真值或新基础模型。",
+      "mapping_evidence": "membership与空template检查273唯一Grid ID、30 Cell全覆盖及列顺序；按formal时间零点检查对应Cell forecast起点。receipt显示273 Grid恰好归属，27 Cell各10子Grid、3 Cell各1个。",
+      "implication": "已知层级映射的预测汇总可作为新covariates，但不证明实际测量Cell总量等于child之和，也不是首次建立整个层级模型family。child count是预先提供的结构信息，非根据FIT效果选出的Cell子集。"
+    },
+    {
+      "id": "OF1603",
+      "severity": "medium",
+      "kind": "legacy_Grid_inheritance",
+      "finding": "本轮只读旧Grid forecasts、无traffic的membership及全空Grid test模板；代码没有Grid raw train或未来Grid真值路径。当前Cell residual训练只用去重过去标签，max标签860/1149。",
+      "inheritance_limit": "当前读取时序不证明旧R70训练/调参已freshly purged；冻结Grid预测保留原训练/选择继承，正如既有Substantial/LoRA父预测。预声明与receipt均保留这一限制。",
+      "implication": "可说新增head的标签时间边界和本轮无新Grid真值访问成立，不能升级成全链Sunday-free或独立因果Grid数据证据。"
+    },
+    {
+      "id": "OF1604",
+      "severity": "medium",
+      "kind": "training_selection_and_exposure",
+      "selection_accounting": {
+        "fixed_arms": 2,
+        "input_dimensions_each": 37,
+        "informative_dimensions": {
+          "matched": 32,
+          "membership": 37
+        },
+        "added_covariates": 5,
+        "new_LightGBM_models": 20,
+        "FIT_origins": [
+          861,
+          1150
+        ],
+        "risk_models_per_arm_origin": 5,
+        "signed_solver_runs": 2,
+        "actual_shared_signed_coefficients_per_arm": 5,
+        "solver_iterations_each": 1,
+        "training_Cell_time_points": [
+          15750,
+          24420
+        ],
+        "new_1439_model_fits": 0,
+        "new_independent_validation_dates": 0,
+        "R70_variants_or_Grid_subsets_searched": 0
+      },
+      "finding": "20个浅树按旧visible样本规则训练，两个recipe再用861/1150真值拟合signed权重。四个旧Grid forecast起点和273个预测列没有增加真实验证日期。",
+      "implication": "因果head训练不等于FIT组合的独立验证；旧日期、跨Cell相关样本及旧源选择都不因新增membership信息而重置。"
+    },
+    {
+      "id": "OF1605",
+      "severity": "low",
+      "kind": "zero_result_and_stopping",
+      "finding": "两solver均success=true、各1迭代、约束误差约2.22e-16；所有权重为0、increment=0、chosen=null且未触发late分支。数值-2.22e-14%不应当作实质退步或微收益。",
+      "gate_integrity": "0.1%FIT、membership+0.01pp、原三窗0.01%及legacy各窗/pooled非退没有追改；官方同文件五项1%仍另列。",
+      "implication": "当前固定学习器/特征包没有找到合格组合，已足够按计划停止，不需要重跑solver或扩大参数。"
+    },
+    {
+      "id": "OF1606",
+      "severity": "low",
+      "kind": "limited_family_attribution",
+      "finding": "该试验区别于旧任意邻居迁移、共享Cell/Grid网络及Cell总量独立预测：本轮使用固定已知membership的冻结Grid预测条件特征。旧family尝试已被承认。",
+      "implication": "零结果只拒绝这次固定浅树membership-covariate recipe；不能说Grid信息无用、映射必错、所有层级模型失败，或未来更大模型理应有效。可保留输入链和失败模型证据，无接受升级。"
+    }
+  ],
+  "next_directions": [
+    {
+      "priority": "must_close_fixed_recipe",
+      "action": "保持双arm拒绝、无late/CSV/官网，关闭这次浅树recipe，不扩Grid变体/子集或树/系数搜索。",
+      "rationale": "固定试验已满足预声明停止条件。"
+    },
+    {
+      "priority": "must_report_capacity_precisely",
+      "action": "说明37维接口/超参数匹配与32vs37有效信息维度差异，保留matched逐点复现指纹。",
+      "rationale": "零填充控制数值接口，不等价于取消新增特征带来的切分选择容量。"
+    },
+    {
+      "priority": "must_preserve_legacy_limits",
+      "action": "保留旧R70训练/选择继承和零新增日期声明；聚合仅作covariates，不作真实总量相等或全链purged断言。",
+      "rationale": "本轮不读Grid raw不等于旧来源重建为严格因果。"
+    },
+    {
+      "priority": "research",
+      "action": "仅保留本次失败和输入证据，不推广为全部层级模型结论；后续若有不同机制，应重新给具体证据而不是本recipe增容。",
+      "rationale": "当前没有支持继续扩大同窗自由度的性能结果。"
+    }
+  ],
+  "evidence": [
+    {
+      "source": "PREDECLARED.json",
+      "lines": "2-10",
+      "supports": "旧family区别、固定R70/membership来源、37维与有效维度说明、20树、门槛及限定停止。"
+    },
+    {
+      "source": "run.py",
+      "lines": "17-45",
+      "supports": "空template/ID/归属/time-zero校验、固定五预测协变量与补零控制，无Grid truth路径。"
+    },
+    {
+      "source": "run.py",
+      "lines": "47-66",
+      "supports": "visible过去标签、同五损失与树参数/cap、训练源身份和metadata。"
+    },
+    {
+      "source": "run.py",
+      "lines": "79-91",
+      "supports": "20固定模型、matched指纹、两signed拟合、原资格/增量及无合格者即止。"
+    },
+    {
+      "source": "input_receipt.json",
+      "supports": "membership/template身份、273到30固定映射、time zero、无Grid真值读取及legacy继承声明。"
+    },
+    {
+      "source": "selection.json",
+      "json_pointers": [
+        "/arms",
+        "/membership_increment_pp",
+        "/matched_vs_batch07_max_abs",
+        "/training",
+        "/chosen_before1439",
+        "/late1439_built_or_scored",
+        "/accepted_upgrade"
+      ],
+      "supports": "零组合与增量、matched指纹0、37维及训练边界860/1149、无late/晋级。"
+    },
+    {
+      "source": "previously valid visible/signed/Cell-parent evidence",
+      "supports": "复用去重采样、risk/solver与父预测边界；未重审旧链、Grid数据或其他review。"
+    }
+  ],
+  "review_limits": "仅读本轮方案/run/selection/input_receipt，复用既有有效证据；未读其他审查员、未训练/执行solver/读取Sunday、Grid raw或原始全周CSV、未构建1439/导出CSV/提交官网。仅写batch16/review_overfitting.json。batch12另按新终态只更新SCS项。"
+}

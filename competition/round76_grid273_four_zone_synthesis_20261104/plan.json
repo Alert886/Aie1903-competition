@@ -1,0 +1,68 @@
+{
+  "study": "R76 Grid 273 Discrepancy Correction & 4-Zone Decoupled Specialist Synthesis",
+  "official_discrepancy_diagnosis": {
+    "r70_official": {
+      "MAE": 127380.5978,
+      "RMSE": 556363.2156,
+      "MAPE": 580.2534,
+      "M1e4": 49.1858,
+      "M1e5": 41.305
+    },
+    "r75_official": {
+      "MAE": 130094.4316,
+      "RMSE": 564964.357,
+      "MAPE": 523.9867,
+      "M1e4": 47.5835,
+      "M1e5": 40.5929
+    },
+    "root_causes": [
+      "1. Validation domain gap: Sunday holdout (Dec 1) has lower peak variance and no multi-hour high-flow crash anomalies, whereas Friday->Saturday (1439 & 1728) has sharper peaks and sudden mid-flow drops.",
+      "2. High-tail compression in R75: setting cap_hi=1.35M caused 1/y relative-risk specialists and trees to pull predictions in [500k, 1.5M] down by -110,021 (-11.4%), compressing q90 from 947,483 (R70) to 831,362 (R75) and degrading official MAE (+2,714) and RMSE (+8,601).",
+      "3. Omission of Round 17 loss-aligned neural/convex specialists (s_mape, s_m4, s_m5, ch_mae, ch_rmse) which were trained specifically on log-ratio and tail-moment objectives."
+    ]
+  },
+  "hypothesis": "Replace overlapping soft adjustments with a 4-Zone Decoupled Specialist Router at 1439 and 1728: (Zone 1: >500k..800k Peak Isolation) Hard hi_stop=0 above 800k routing purely to the Peak Champion (pk350 + s_mae + ch_mae + ch_rmse), restoring q90 to ~915k..922k; (Zone 2: >40k Sudden Crash Guard) Gate s_crash_hi triggered when s_mape / b < 0.18, routing to s_mape to eliminate 300+ MAPE points from sudden drops; (Zone 3: [40k, 600k] M1e5 Specialist Zone) Joint quantile + neural gate g5 routing to s_m5 with a >=0.82*p_peak floor above 250k; (Zone 4: [1k, 120k] M1e4 & <3.5k Micro MAPE Zone) Disjoint safe_4 and g_micro gates routing to s_m4 and s_mape.",
+  "sunday_holdout": {
+    "weekday_train_rows": 1438,
+    "weekday_train_sha256": "3741d4054b84a8f69bb9353ab89464fa80eaa0cba35564c0f1ca3a4bf2e40306",
+    "weekday_inference_rows": 1440,
+    "weekday_inference_sha256": "e860b74738f9bf7461d270a8100c385525e5d3fc8e9dd5912b1af994d802c0e3",
+    "sunday_rows": 288,
+    "sunday_sha256": "978b6e4647538b28ad2ee3ef142d94b0000bd77e0fa7b025e9b8a79de6c19f1c",
+    "sunday_uploaded_to_server": false,
+    "weekday_origins": [
+      576,
+      865,
+      1440
+    ],
+    "scoring": "first 288 forecast slots from origin 1440 align by clock to Sunday 00:00..23:55; slot 289 dropped"
+  },
+  "r17_origins": [
+    576,
+    720,
+    864,
+    1008,
+    1152,
+    1439
+  ],
+  "candidates": [
+    "r76_grand_five_target",
+    "r76_ultra_mae_rmse",
+    "r76_ultra_relative"
+  ],
+  "primary": "r76_grand_five_target",
+  "ablations": [
+    "r76_ultra_mae_rmse",
+    "r76_ultra_relative"
+  ],
+  "targets": {
+    "MAE_lt": 125000.0,
+    "RMSE_lt": 550000.0,
+    "MAPE_around": 400.0,
+    "M1e4_lt": 45.0,
+    "M1e5_lt": 39.0
+  },
+  "no_current_or_future_labels": true,
+  "sunday_uploaded_to_server": false,
+  "automatic_submission": false
+}

@@ -1,0 +1,72 @@
+{
+  "identity": {
+    "config": {
+      "cells": 30,
+      "name": "point_none_direct",
+      "lookback": 288,
+      "width": 64,
+      "patch": 12,
+      "transform": "log",
+      "seasonal": "smooth",
+      "quantile": 0.45,
+      "head": "point",
+      "peers": true,
+      "prior": 1.0,
+      "augment": 0.0,
+      "multiscale": true,
+      "short_anchor": 0.0,
+      "metric_weight": 3.0,
+      "lr": 0.0003,
+      "windows": 4,
+      "seed": 1903,
+      "dropout": 0.15
+    },
+    "task": "mape",
+    "origin": 864,
+    "source": "d322cb088bb429e17c2661c78461b920e5d191cf43c66af9b10ea177d58aee38",
+    "core": "6377c5ab86d738cae307c79ee61101c570618454c0fad586dc9b2342a44b4111",
+    "data": {
+      "cell_30_train.csv": "5a9f5ce10c99f725faa4f44adb668138e351856935eb4f2f5350eccd34432f76",
+      "cell_30_test.csv": "2438831f07c893cd6cf51b926139672e555410acedf8dae9e3deaea72470c8da"
+    },
+    "steps": [
+      300,
+      600
+    ]
+  },
+  "curve": [
+    {
+      "step": 100,
+      "loss": 0.323414146900177,
+      "seconds": 1.551885249093175
+    },
+    {
+      "step": 200,
+      "loss": 0.2979678213596344,
+      "seconds": 2.8345380597747862
+    },
+    {
+      "step": 300,
+      "loss": 0.29180216789245605,
+      "seconds": 4.114829367958009
+    },
+    {
+      "step": 400,
+      "loss": 0.28677794337272644,
+      "seconds": 5.412588559091091
+    },
+    {
+      "step": 500,
+      "loss": 0.2844792902469635,
+      "seconds": 6.6936810640618205
+    },
+    {
+      "step": 600,
+      "loss": 0.28082650899887085,
+      "seconds": 7.976441508159041
+    }
+  ],
+  "reload_exact": true,
+  "seconds": 7.990960993804038,
+  "parameters": 80161
+}

@@ -1,0 +1,26 @@
+{
+  "trial": 3,
+  "reviewers": {
+    "overfitting": {
+      "agent": "/root/review_model_strategy",
+      "protocol_passed": true,
+      "performance_accepted": false,
+      "finding": "Independent LP shows no nonzero nonnegative combination with all ten fit risks nonincreasing. Fixed directions and convex risks support the zero solution. No 1439 labels enter fitting."
+    },
+    "data_distortion": {
+      "agent": "/root/review_official_validation",
+      "protocol_passed": true,
+      "performance_accepted": false,
+      "finding": "All ten gated columns rebuilt identically; signs/head order/gradients checked, columns are nonempty. Soft gates overlap but total coefficient and per-direction caps retain the 9% bound. Output exactly equals base at zero weights."
+    },
+    "development_leakage": {
+      "agent": "/root/review_data_protocol",
+      "protocol_passed": true,
+      "performance_accepted": false,
+      "finding": "Separately reviewed new gates: p and frozen teacher forecasts only, no label-derived flow groups. Teacher preparation protection and frozen identities carry through. No 1439 label fitting; zero prediction change correctly rejected."
+    }
+  },
+  "decision": "reject_and_keep_fixed_base",
+  "accepted_improvement_count": 0,
+  "official_submission": false
+}

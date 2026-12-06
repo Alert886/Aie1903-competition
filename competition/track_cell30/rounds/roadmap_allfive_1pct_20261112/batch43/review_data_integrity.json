@@ -1,0 +1,285 @@
+{
+  "role": "data_integrity",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "review_finalized": true,
+  "blockers": [],
+  "scope": "只审43新增learned five-action branch/direct Trainer数据与数值路径、保存/重载、原生initializer及真实learnedpoint五头/评分；旧父源/34可见prefix与损失证据复用。未重训、GPU或solver。",
+  "findings": [
+    {
+      "id": "D43-01",
+      "severity": "info",
+      "conclusion": "新头轴/参数/读取位置与实际保存产物一致，五个动作确实各自训练对应风险。",
+      "detail": "线性头W=[80,768]、bias=[80]，80=16patch positions×5risk；H=[32,19,768]经H@W.T+b后按patch_position_then_risk reshape为[32,304,5]，前30target/前289query才评分。61520新head参数+1206912 LoRA=1268432，checkpoint196个有限F32张量完整，modules_to_save含risk_decision_head、basepath指原固定GENERAL。checkpoint head、models/head_weights和actual推理head逐位相同且非零。代码hook取output_patch_embedding的forecast hidden输入并保留graph；head-zero初始化在fork_rng内，训练compute_loss从action_k调用同core.risk_terms的第k分量再mean5，加原nativeQL，true-y风险mask各自应用，没有把5loss全作用于q50。保存HEAD_GRADIENT记录有限非零梯度和latent.requires_grad。",
+      "evidence": [
+        "run_remote.py:attach",
+        "run_remote.py:decisions",
+        "run_remote.py:DecisionTrainer",
+        "models/*/step_300/adapter_model.safetensors",
+        "models/*/step_300/adapter_config.json",
+        "models/*/head_weights.npz",
+        "models/*/trainable_parameters.json",
+        "smoke/HEAD_GRADIENT.json"
+      ],
+      "limitation": "梯度非零/zero-init和label-isolation为原运行断言/记录，本审没有重新GPU反传。额外参数与不同训练目标已预登记，不是纯容量或等模型架构归因；五point actions不是分位数或已校准分布。"
+    },
+    {
+      "id": "D43-02",
+      "severity": "info",
+      "conclusion": "可见训练边界和34匹配成立，direct Trainer保存/手工加载有有效数值证据。",
+      "detail": "两input NPZ逐字节等于34repair01，normalizers/所有Prepared字段和各300条draw完整相同，最大实际训练label859/1148<origin861/1150。所有正式训练日志有限并到300步，只有LoRA与modules_to_save新head可训。local loader先构造同固定native base+同head，再PeftModel.from_pretrained后按原canonical FP32 unwrap/merge推理，避免native pipeline.fit丢新head。保存smoke的nativeQ/head W/b memory-reload差0，point actions最大差0.25；四类字段均通过原rtol1e-5/atol1，两次freshreload全部逐位相同，未放宽阈值。LABEL_ISOLATION fixture仅用prefix cut144、标签最大722<861，记录改变future_target只改变loss而native/point预测不变，未评分外部FIT。",
+      "evidence": [
+        "inputs/*",
+        "models/*/prepared.npz",
+        "models/*/fit.json",
+        "models/*/training_log.json",
+        "run_remote.py:load",
+        "run_remote.py:canonical",
+        "smoke/replay_fields.npz",
+        "smoke/SMOKE.json",
+        "LABEL_ISOLATION.json"
+      ],
+      "limitation": "LABEL_ISOLATION保存通过记录而非两组预测字段，本审只核源码输入边界/原运行断言。首次本机evaluate因下载白名单漏该文件，在最前LABEL guard、任何外层FIT前终止；补回原文件解决传输缺失，依据调度记录及当前guard顺序，不归为看分改算法或额外模型训练。"
+    },
+    {
+      "id": "D43-03",
+      "severity": "info",
+      "conclusion": "实际learned actions重建正确，负值clamp和15%cap顺序准确，nativeQ未冒充候选。",
+      "detail": "独立NP线性投影误差分别1.11758709e-7/8.94069672e-8；本批为原生21支持点initializer，以排序非负support、F64中点质量积累再F32动作，CPU initializer最大物理差0.125/0.25，完整CPU learnedpoints最大差1.0/0.5，均通过原物理重放容差。scale逐位等于max(sorted nonnegative q50,1)。使用保存baseline+scale*保存linear_logits的raw formula以及clamp0与保存字段逐位相同；两窗实际目标query43350个point动作全部变化。raw负值总823/759包括clock/未评分位置，前30target前289query无负值。候选取实际point_actions[:30,:289]，转[289,30,5]，再减S后±15%S cap；两份fit_heads逐位相同。",
+      "evidence": [
+        "trained/861.npz",
+        "trained/1150.npz",
+        "trained/*.json",
+        "evaluate.py",
+        "fit_heads.npz"
+      ],
+      "limitation": "CPU与GPU求和/舍入次序可造成上述微小物理差，未声称所有CPU中间动作逐位一致；最终评分使用已保存真实推理point值，并对保存raw/clamp/cap进行逐位核验。native21Q仅作initializer/诊断，不是被评分候选。"
+    },
+    {
+      "id": "D43-04",
+      "severity": "info",
+      "conclusion": "实际五项分数吻合，虽然比34有正增量，两个晋级门槛仍均未过。",
+      "detail": "固定signed/split关系及边界正确，signed L1=.3145362135114694、split sum=.5644921189091484。以真实learnedpoint cap heads与保存系数独立计算weekday五项，记录误差<=4.45e-14pp；minFIT记录=.058813748669228616%（独立=.05881374866918421%），对34 .05135939104735643%增量=+.007454357621872187pp。min<.1%且增量<.01pp，chosenNone/eligiblefalse，无1439/CSV/官网，正确拒绝。实际source比值两窗约[.9624,1.0453]，物理边界有效。",
+      "evidence": [
+        "selection.json",
+        "evaluate.py",
+        "fit_heads.npz"
+      ],
+      "limitation": "两个旧暴露FIT日期与重叠训练目标不构成新独立日期；旧SourceS Sunday/开发选择继承保留，不以局部正FIT改写官网结果或原失败。"
+    }
+  ],
+  "next_directions": [
+    "保持43关闭、0晋级，不追加head宽度/尺度/损失/步数/seed/混合变体或1439/CSV。"
+  ],
+  "evidence": {
+    "method": "只读实际源码/JSON/NPZ/safetensors，CPU检查新head tensor/layout、checkpoint头、matched34数据/抽样、saved smoke、initializer/H投影/learnedpoint/clamp/cap和保存固定系数实际评分。未GPU、训练、fit、solver、新下载或读taskSunday/其他审查报告。",
+    "independently_recomputed": {
+      "label_isolation_record": {
+        "passed": true,
+        "native_and_point_predictions_bitwise_equal": true,
+        "labels_changed_loss_not_predictions": true,
+        "fixture_cut_weekday": 144,
+        "fixture_max_original_label": 722,
+        "fixture_is_allowed_past_only": true,
+        "externalFIT_labels_scored": false
+      },
+      "gradient_record": {
+        "finite_nonzero": true,
+        "head_gradient_norms": [
+          0.5118008852005005,
+          0.05821133404970169
+        ],
+        "forecast_hidden_requires_grad": true
+      },
+      "environment": {
+        "python": "3.12.16",
+        "torch": "2.14.1+cu130",
+        "numpy": "2.5.4",
+        "sources": {
+          "chronos.chronos2.pipeline": {
+            "path": "/root/aie1903/aggregate_gls_20261111/env/lib/python3.12/site-packages/chronos/chronos2/pipeline.py",
+            "sha256": "9fad1e4fb7251471463a40408a32d25d31b23b7afb88069911f095071b9b0599"
+          },
+          "chronos.chronos2.model": {
+            "path": "/root/aie1903/aggregate_gls_20261111/env/lib/python3.12/site-packages/chronos/chronos2/model.py",
+            "sha256": "2aaab2f90cc9bb486d69483cb1f0d11b593643ce54c97f4902958a7776905782"
+          },
+          "chronos.chronos2.dataset": {
+            "path": "/root/aie1903/aggregate_gls_20261111/env/lib/python3.12/site-packages/chronos/chronos2/dataset.py",
+            "sha256": "90b34b05af99069972a33aa780019ab2fca7514e907b68921a2d5c9205584e0a"
+          },
+          "chronos.chronos2.preprocess": {
+            "path": "/root/aie1903/aggregate_gls_20261111/env/lib/python3.12/site-packages/chronos/chronos2/preprocess.py",
+            "sha256": "a6da6192bc3e51a24d7adee4398c7436ce56f532fbdcf8dcef4c0c366ee02246"
+          }
+        },
+        "worker_sha256": "cf9d13a0a956669424fc3044666895e720d5f52fac1b7918073ca4d41f04beb3",
+        "model_format": "nativeChronos2 plusLinear5actionPEFTmodules_to_save",
+        "linear_layout": "patch_position_then_risk",
+        "decoder_weight_accumulation": "float64 thenF32points",
+        "new_packages_installed": false
+      },
+      "smoke": {
+        "native_quantiles": {
+          "shape": [
+            32,
+            21,
+            304
+          ],
+          "memory_vs_reload_max_abs": 0,
+          "two_fresh_reload_bitwise": true
+        },
+        "point_actions": {
+          "shape": [
+            32,
+            304,
+            5
+          ],
+          "memory_vs_reload_max_abs": 0.25,
+          "two_fresh_reload_bitwise": true
+        },
+        "head_weight": {
+          "shape": [
+            80,
+            768
+          ],
+          "memory_vs_reload_max_abs": 0,
+          "two_fresh_reload_bitwise": true
+        },
+        "head_bias": {
+          "shape": [
+            80
+          ],
+          "memory_vs_reload_max_abs": 0,
+          "two_fresh_reload_bitwise": true
+        }
+      },
+      "origins": {
+        "861": {
+          "input_prepared_normalizers_draws_exact34": true,
+          "maximum_training_label": 859,
+          "actual_steps": 300,
+          "adapter_sha256": "2e8ed9c732b371f04f6cbddc4a0d61bc8911ad784e869fbbf3dee5b713bd75b0",
+          "serialized_tensor_count": 196,
+          "trainable_parameters": 1268432,
+          "head_parameters": 61520,
+          "checkpoint_actual_head_and_saved_head_all_bitwise": true,
+          "patch_hidden_shape": [
+            32,
+            19,
+            768
+          ],
+          "linear_weight_shape": [
+            80,
+            768
+          ],
+          "linear_projection_max_abs_error": 1.1175870895385742e-07,
+          "native_initializer_max_abs_error": 0.125,
+          "CPU_learned_points_max_abs_error": 1,
+          "saved_raw_point_formula_bitwise": true,
+          "clamp0_formula_bitwise": true,
+          "raw_negative_all32_points": 823,
+          "raw_negative_first30_query_points": 0,
+          "all43350_target_query_actions_changed": 43350,
+          "candidate_is_actual_learned_points": true,
+          "cap_head_reconstruction_max_abs_error": 0,
+          "cap_counts_by_head": [
+            1583,
+            3485,
+            2135,
+            3731,
+            4343
+          ],
+          "actual_metrics": [
+            404617.9894981264,
+            776801.0050138509,
+            32.88825418854218,
+            29.93496739498942,
+            26.287283102520075
+          ],
+          "actual_gain_pct": [
+            0.35491605240248747,
+            0.05881374866918421,
+            0.335152935547689,
+            0.5779166465910812,
+            0.05881374920450044
+          ],
+          "record_gain_error_pp": 4.440892098500626e-14,
+          "actual_source_ratio_min_max": [
+            0.9623760002166583,
+            1.045060098975909
+          ]
+        },
+        "1150": {
+          "input_prepared_normalizers_draws_exact34": true,
+          "maximum_training_label": 1148,
+          "actual_steps": 300,
+          "adapter_sha256": "9e352f8802f8660f0414644cd27b1bdbd13456b68738cdfb461a55b6de563240",
+          "serialized_tensor_count": 196,
+          "trainable_parameters": 1268432,
+          "head_parameters": 61520,
+          "checkpoint_actual_head_and_saved_head_all_bitwise": true,
+          "patch_hidden_shape": [
+            32,
+            19,
+            768
+          ],
+          "linear_weight_shape": [
+            80,
+            768
+          ],
+          "linear_projection_max_abs_error": 8.940696716308594e-08,
+          "native_initializer_max_abs_error": 0.25,
+          "CPU_learned_points_max_abs_error": 0.5,
+          "saved_raw_point_formula_bitwise": true,
+          "clamp0_formula_bitwise": true,
+          "raw_negative_all32_points": 759,
+          "raw_negative_first30_query_points": 0,
+          "all43350_target_query_actions_changed": 43350,
+          "candidate_is_actual_learned_points": true,
+          "cap_head_reconstruction_max_abs_error": 0,
+          "cap_counts_by_head": [
+            1025,
+            3331,
+            1863,
+            3223,
+            4098
+          ],
+          "actual_metrics": [
+            408428.45387435483,
+            788037.5171189511,
+            32.554207210315745,
+            29.484275828568496,
+            25.483710504679628
+          ],
+          "actual_gain_pct": [
+            0.13032883955128582,
+            0.058813748913943975,
+            0.05881374920453375,
+            0.05881374920450044,
+            0.06856478118881792
+          ],
+          "record_gain_error_pp": 2.220446049250313e-14,
+          "actual_source_ratio_min_max": [
+            0.962438358737678,
+            1.045274687538766
+          ]
+        }
+      },
+      "selection": {
+        "actual_minFIT_pct": 0.05881374866918421,
+        "record_minFIT_pct": 0.058813748669228616,
+        "increment_pp": 0.007454357621872187,
+        "gate_minFIT_pass": false,
+        "gate_increment_pass": false,
+        "split_sum": 0.5644921189091484,
+        "beta_L1": 0.3145362135114694,
+        "chosen": null,
+        "eligible": false,
+        "no1439": true,
+        "noCSV": true
+      }
+    },
+    "metric_contract": "MAE/RMSE原物理流量，MAPE三项百分比；实际评分mask按真实y>=300000/1000000，新initializer的support mask只服务其预测风险动作。"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "attempt": 16,
+  "reviewers": {
+    "overfitting": {
+      "agent": "/root/review_model_strategy",
+      "protocol_passed": true,
+      "performance_accepted": false,
+      "finding": "Verified preregistered bacba059 blobs and full frozen native-control identity; same10D class/objective/budget, no control refit. First128 and all stages reproduce from observedprefix+own means. Frozen beta scores exact, L1=.5, maxperturb6.847%, RMSE gradient FD error<=2.41e-8. Main weakest0.1456305102% vs control0.1376320353%, +0.007998475pp<0.01pp. Two reused FITdayblocks and fullbudget limit generalization. Retain research only."
+    },
+    "data_distortion": {
+      "agent": "/root/review_official_validation",
+      "protocol_passed": true,
+      "performance_accepted": false,
+      "finding": "Preregistered blobs/identity, same checkpoint/config/7installed sources verified. Six context traces reproduce: lengths571/699/827 and860/988/1116, rightaligned60-point means in originalflow units. No shifted output times; rawmean feedback incl negative values preserved; final33 truncation correct. 15Q/q50index7 and inverseflow heads exact. All fourFITarrays/scores reproduce, risk gradient error<=3.17e-10, q/p in[.9315301,1.0556572]. Matched minimum margin0.0079984749pp<0.01pp; correct early-stop, no1439/legacy scores."
+    },
+    "development_leakage": {
+      "agent": "/root/review_data_protocol",
+      "protocol_passed": true,
+      "performance_accepted": false,
+      "finding": "Nine preregistered source/input blobs match; commit had no newteachers orselection. Stage replay uses observedprefix+0/128/256 ownrawmeans only; corrupting reference after128 doesnot affect predictions. Isolated select/evaluate reproduce with1439/legacy/rawCSV/Trial14evaluation/fit_gate forbidden; one fixedmain fitting path, frozencontrol only. Actual/mockedFIT/control failures block1439prepare beforelate reads; wrongselection/rollout identity rejects. NoSunday/newprotected labels. Retain partialcandidate, accepted0/noCSV/noofficial."
+    }
+  },
+  "decision": "retain_partial_research_but_reject_promotion_at_matched_control_gate",
+  "accepted_improvement_count": 0,
+  "official_submission": false,
+  "official_target_each_gain_pct": 1
+}

@@ -1,0 +1,178 @@
+{
+  "role": "data_integrity",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    {
+      "id": "Q01",
+      "scope": "fit_performance",
+      "detail": "direct最小FIT增益0.05231915690124822%、reliable为0.02567014027065051%，均未达0.1%；reliable相对direct增量为-0.02664901663059771pp，也未达+0.01pp。"
+    },
+    {
+      "id": "Q02",
+      "scope": "late_and_official_target",
+      "detail": "chosen_before1439=null，未构建/评分1439，无CSV或官网提交；没有同一CSV官网五项各降1%的证据。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "D01",
+      "severity": "verified",
+      "detail": "beta的五风险解析式正确。设比例a=1+beta，MAE为sum p*abs(y/p-a)，故使用权重p的ratio中位数；RMSE等价最小化平方误差，a=sum(p*y)/sum(p^2)；MAPE及两mask的比例损失权重为p/y，真值mask分母对a固定。对凸尺度风险将a-1裁剪至[-.15,.15]给出相应区间限制解，不是把风险权重误写成1/y。",
+      "sources": [
+        "PREDECLARED.json:heads",
+        "run.py:beta/median"
+      ]
+    },
+    {
+      "id": "D02",
+      "severity": "verified",
+      "detail": "风险mask使用过去真值的y>0、y>=300000、y>=1000000，单位为原流量；比例与beta为无量纲，再乘当前parent得到物理delta。每cell/head样本不足20时beta=0且supported=false；对两窗pooled、各block beta和supported独立重算均与metadata逐位一致。masked参数没有依据当前窗真值构造。",
+      "sources": [
+        "run.py:beta/heads",
+        "selection.json:causal_heads",
+        "fit_heads.npz"
+      ]
+    },
+    {
+      "id": "D03",
+      "severity": "verified",
+      "detail": "沿用已审查visible规则，861使用336/625两block、525唯一时刻，最大标签860；1150使用336/625/861三block、814时刻，最大1149，目标无重复。这里label_count是唯一时间行数，分别对应15750/24420个Cell观测，不是把重叠标签重复加权。将861当前及以后标签替换为正值哨兵，两arm的head仍逐位不变。",
+      "sources": [
+        "run.py:heads",
+        "../batch07/visible_training.py:visible_rows",
+        "selection.json:causal_heads"
+      ]
+    },
+    {
+      "id": "D04",
+      "severity": "verified_with_limits",
+      "detail": "reliability使用已裁剪block_beta的sample variance(ddof=1)/支持block数；mu为这些支持block beta的均值，signal=max(mu^2-v,0)，分母signal+v+1e-4。至少两个supported block、pooled支持且全部block严格同pooled符号时才非零。独立重算factor与metadata逐位相同，范围[0,0.99557522124]，不足两block却rho>0的情况为0。它是固定分块收缩启发式，不是独立日样本上的置信度或概率保证；这些block按已去重forecast来源分组。",
+      "sources": [
+        "PREDECLARED.json:reliability/material_difference",
+        "run.py:heads",
+        "selection.json:causal_heads.block_beta/block_supported/reliability"
+      ]
+    },
+    {
+      "id": "D05",
+      "severity": "verified",
+      "detail": "direct为当前parent乘每cell pooled beta；reliable只再乘同cell/head的factor，两组保存head均可独立逐位重建。可靠性收缩绝对幅度不大于direct，每个beta最大0.15；配合原signed五head的总L1<=1，继承15%-of-parent物理修正边界。control中的pooled是每cell跨全部可见block汇总，不是把30个Cell合并成一个全局ratio。",
+      "sources": [
+        "run.py:heads",
+        "fit_heads.npz",
+        "../batch06/signed_teacher.py:fit"
+      ]
+    },
+    {
+      "id": "D06",
+      "severity": "verified_with_limits",
+      "detail": "仅两个预声明arm使用原signed SLSQP各一次，固定旧目标/梯度/边界，未搜索shrink常数或Cell子集。独立用保存weights和head重算两窗五项增益，最大差3.33e-14个百分点；direct与reliable收益、负的增量均真实反映保存结果。solver成功不等于达FIT门槛，代码保持chosen为空，没有改用较低原逐窗门槛追认。",
+      "sources": [
+        "PREDECLARED.json:max_candidates/FIT/constraints",
+        "run.py:main",
+        "selection.json:arms/reliable_increment_pp/chosen_before1439",
+        "fit_heads.npz"
+      ]
+    },
+    {
+      "id": "D07",
+      "severity": "verified",
+      "detail": "head构造只使用已观测prefix；当前FIT标签只进入已声明的混合权重选择，不应把整个FIT流程称为未见当前标签验证。selection_frozen=true、late1439_built_or_scored=false，目录无predictions.npz或late results.json，与未晋级相符。旧parent的Sunday/旧窗选择继承仍存在，没有新独立日期或真实周末证据。",
+      "sources": [
+        "PREDECLARED.json:inputs/FIT/constraints",
+        "run.py:main",
+        "selection.json",
+        "fit_heads.npz"
+      ]
+    }
+  ],
+  "next_directions": [
+    "按预声明保留两arm失败并关闭本次perCell-scale reliability家族，不扫收缩常数或Cell子集。",
+    "把block方差/符号规则称为固定可靠性启发式，不将2/3个forecast来源块解释成独立日期或统计置信度。",
+    "本批不进入1439，不影响batch12原Clarabel拒绝或尚待终态的SCS复核。"
+  ],
+  "evidence": {
+    "protocol_pass_scope": "新增beta尺度公式、真实prefix分块/去重、可靠性及拒绝记录通过；不表示独立统计验证、性能晋级或官网目标完成。",
+    "reused_evidence": "复用weekday身份、30万/100万五指标、visible行规则、Substantial parent及signed风险/梯度；只复算新增经验ratio/variance与保存结果，不重跑SLSQP或模型训练。",
+    "review_boundary": {
+      "raw_full_week_csv_read": false,
+      "sunday_labels_read": false,
+      "new_teacher_training_run": false,
+      "empirical_ratio_statistics_recomputed_for_audit": true,
+      "optimizer_rerun": false,
+      "candidate_weight_search_run": false,
+      "1439_built_or_scored": false,
+      "official_submission": false,
+      "other_reviewer_outputs_read": false,
+      "batch12_files_modified": false,
+      "writes": [
+        "review_data_integrity.json"
+      ]
+    },
+    "targeted_checks": "直接按target-290取过去真值/对应source forecast，独立重算加权ratio中位数、平方风险scale、支持门槛、block variance及factor；核对保存head，固定返回weights下独立评分。",
+    "blocks": {
+      "861": {
+        "actual_blocks": [
+          336,
+          625
+        ],
+        "unique_times": 525,
+        "Cell_points": 15750,
+        "maximum_label": 860,
+        "duplicates": 0
+      },
+      "1150": {
+        "actual_blocks": [
+          336,
+          625,
+          861
+        ],
+        "unique_times": 814,
+        "Cell_points": 24420,
+        "maximum_label": 1149,
+        "duplicates": 0
+      }
+    },
+    "pooled_beta_metadata_max_abs_difference": 0.0,
+    "block_beta_metadata_max_abs_difference": 0.0,
+    "support_metadata_exact": true,
+    "reliability_metadata_max_abs_difference": 0.0,
+    "reliability_range": [
+      0.0,
+      0.995575221238938
+    ],
+    "nonzero_reliability_Cell_head_pairs": {
+      "861": 104,
+      "1150": 78
+    },
+    "nonzero_reliability_with_less_than2_supported_blocks": 0,
+    "direct_head_reconstruction_max_abs_difference": 0.0,
+    "reliable_head_reconstruction_max_abs_difference": 0.0,
+    "maximum_abs_beta": 0.15,
+    "reliable_abs_le_direct_all_points": true,
+    "future_positive_label_mutation_861_heads_unchanged": {
+      "direct": true,
+      "reliable": true
+    },
+    "minimum_fit_gain_pct_independent": {
+      "direct": 0.05231915690124822,
+      "reliable": 0.02567014027065051
+    },
+    "reliable_increment_pp_independent": -0.02664901663059771,
+    "fit_gain_pct_max_difference": 3.3306690738754696e-14,
+    "fit_head_keys": [
+      "861_direct",
+      "861_reliable",
+      "1150_direct",
+      "1150_reliable"
+    ],
+    "chosen_before1439": null,
+    "selection_frozen": true,
+    "late1439_built_or_scored": false,
+    "prediction_file_exists": false,
+    "late_results_file_exists": false,
+    "accepted_upgrade": false,
+    "official_submission": false
+  }
+}

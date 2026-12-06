@@ -1,0 +1,93 @@
+{
+  "role": "independent_development_leakage_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    {
+      "id": "PER_CELL_SCALE_FIT_GATE_FAILED",
+      "blocks": "1439_rebuild_or_scoring_and_promotion",
+      "detail": "direct最低FIT改善0.05231915690124822%，reliable为0.02567014027065051%，均低于登记的0.1%；reliable相对control增量为-0.02664901663059771pp，亦未达到+0.01pp。chosen_before1439=null，保持拒绝。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "VISIBLE_DEDUPLICATED_PREFIX_ONLY",
+      "status": "pass",
+      "detail": "heads(o)复用已验证的visible_rows，仅在s+max(rows)<o后选择对应y/p，再进入分块与池化beta计算。861使用336/625两个实际来源块、525个唯一目标，最大860；1150使用336/625/861三个块、814个唯一目标，最大1149。没有重复目标、当前窗口或未来标签进入估计。"
+    },
+    {
+      "id": "POOLED_AND_BLOCK_STATISTICS_CAUSAL",
+      "status": "pass",
+      "detail": "每块beta、池化beta、支持掩码、方差/符号可靠性均只由筛选后的历史y/p生成；当前origin仅提供冻结parent，将过去估计乘到当前预测。合成数据反事实检查表明，任意改变当前及未来行后，两个FIT起点的全部heads和池化/分块/可靠性元数据逐点不变。既有truth helper先物化完整片段再切rows，不等于未来行从未入内存；有效统计和学习数据流已排除它们。"
+    },
+    {
+      "id": "RISK_MASKS_AND_RELIABILITY",
+      "status": "pass",
+      "detail": "五项经验scale使用过去标签的风险权重和真实掩码，未将未来真实高流量状态作为门控。支持计数不足20的Cell/head不估计；reliable需要至少两个已支持来源块、符号一致，再用固定方差公式收缩。保存的beta均在正负15%内、reliability在[0,1]内，支持块不足2处可靠性为0；两窗保存heads与对应pooled/reliability乘冻结base完全一致。"
+    },
+    {
+      "id": "WEEKDAY_AND_LEGACY_BOUNDARY",
+      "status": "pass_with_limits",
+      "detail": "入口先核对已验证weekday文件SHA及非周末时间戳；新增路径只有weekday观测和冻结Substantial预测，未访问Sunday观测、原全周CSV或新日期。旧父模型可能继承Sunday及历史调参，此限制按计划保留，不能因新前缀估计而宣称旧父链严格外层OOF或全链Sunday-free。"
+    },
+    {
+      "id": "FIXED_FIT_AND_STOP_BEFORE_LATE",
+      "status": "pass",
+      "detail": "direct/reliable恰为两个登记候选，混合只用861/1150的已曝光FIT标签并调用原固定signed求解器，各一次，无可靠性常数/Cell子集扫描。selection在late前保存；chosen=None于line70返回，1439 heads/评分位于其后。仅有四个FIT头数组，无1439命名产物、results/predictions晚期产物或正式CSV。"
+    },
+    {
+      "id": "REAL_BLOCKS_NOT_INDEPENDENT_VALIDATION",
+      "status": "limitation",
+      "detail": "这里的实际块是可见去重后的旧预测来源块，不是新增独立日期；块间方差公式是固定可靠性启发式，不构成独立泛化或校准证明。两个当前窗口仍用于混合FIT选择，小幅正改善不能代替0.1%门槛。按登记，两个候选失败后关闭这一perCell-scale可靠性类，不再扫描收缩常数。"
+    }
+  ],
+  "next_directions": [
+    "保留两臂失败和未late状态，关闭本次perCell-scale可靠性类，不重建/评分1439或提交。",
+    "若以后引入不同机制，继续在各origin的可见去重前缀上估计统计；不要把当前FIT残差混入heads或可靠性。",
+    "报告保留旧父模型继承、实际来源块数量及重复开发数据限制，不将real-prefix或正FIT改善称为独立验证。"
+  ],
+  "evidence": {
+    "review_method": "只审新PREDECLARED、run.py、selection和FIT产物；复用旧评分/父来源/visible_rows边界。AST提取median/beta/heads，在seed1903合成数据与stub冻结base上做当前未来扰动检查；未用真实数据重训、运行FIT优化、读取Sunday观测或他人意见，只写本文件。",
+    "key_locations": [
+      "PREDECLARED.json:4-11",
+      "run.py:13-50,56-70",
+      "batch07/visible_training.py:14-24",
+      "selection.json:arms,causal_heads,reliable_increment_pp,chosen_before1439"
+    ],
+    "prefix_checks": {
+      "861": {"actual_blocks":[336,625],"unique_target_times":525,"maximum_visible_label":860},
+      "1150": {"actual_blocks":[336,625,861],"unique_target_times":814,"maximum_visible_label":1149},
+      "both_heads_invariant_to_current_future_value_changes": true,
+      "both_pooled_block_reliability_metadata_invariant": true,
+      "target_rows_deduplicated": true
+    },
+    "saved_head_checks": {
+      "arrays": 4,
+      "keys_exactly_two_origins_times_direct_reliable": true,
+      "all_shapes": [289,30,5],
+      "all_finite": true,
+      "both_direct_heads_match_saved_pooled_prefix_beta": true,
+      "both_reliable_heads_match_saved_prefix_reliability": true,
+      "beta_bounded_15pct": true,
+      "reliability_in_unit_interval": true,
+      "fewer_than_two_supported_blocks_zero_reliability": true,
+      "1439_named_artifacts": 0,
+      "late_results_json_exists": false,
+      "late_predictions_npz_exists": false
+    },
+    "qualification": {
+      "direct_solver_success": true,
+      "reliable_solver_success": true,
+      "direct_min_fit_gain_pct": 0.05231915690124822,
+      "reliable_min_fit_gain_pct": 0.02567014027065051,
+      "required_min_fit_gain_pct": 0.1,
+      "reliable_increment_pp": -0.02664901663059771,
+      "required_reliable_increment_pp": 0.01,
+      "chosen_before1439": null,
+      "selection_frozen": true,
+      "late1439_built_or_scored": false,
+      "accepted_upgrade": false,
+      "official_submission": false
+    }
+  }
+}

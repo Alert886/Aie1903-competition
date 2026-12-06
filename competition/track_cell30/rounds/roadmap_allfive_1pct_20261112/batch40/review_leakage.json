@@ -1,0 +1,99 @@
+{
+  "role": "independent_development_leakage_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    "paired_public_transfer minFIT=0.000005046523787743951%，未达0.1%；相对冻结控制增量=-0.051354344523568685个百分点，未达0.01个百分点。应关闭，无1439资格。"
+  ],
+  "findings": [
+    {
+      "id": "L40-01",
+      "status": "pass_preregistered_conditional_branch",
+      "finding": "PREDECLARED实际SHA与PREREGISTRATION一致，登记记录39selection不存在、raw未下载/评分，并预先限定仅39自身失败时执行。登记UTC00:37:00.629529；本地39raw861创建00:37:14.938873、39selection创建00:37:17.277956，时间与该记录一致。当前执行断言39chosenNone/未晋级/未late，未改39计划或追认其失败。"
+    },
+    {
+      "id": "L40-02",
+      "status": "pass",
+      "finding": "源只取39与34target30两窗已固定native raw21Q，实际SHA与来源记录相同；core、private input、normalizers和300draw的精确匹配已在39独立核实。40没有新GPU、NN训练或观测采集，只新增一次预登记5方向开发集signed FIT，增加选择次数而不增加日期。"
+    },
+    {
+      "id": "L40-03",
+      "status": "pass",
+      "finding": "独立重构先分别解码原生A39/A34，再作D=A39-A34，最后clip(D,±15%SourceS)，与raw_difference及paired两个保存数组逐项完全相同。没有减两个已分别裁剪的SourceS残差，没有混入38/25/30 bank或旧39组合系数。clip计数与metadata完全一致。"
+    },
+    {
+      "id": "L40-04",
+      "status": "pass",
+      "finding": "差分预测路由仅依赖缓存预测支持、固定midpoint质量、已知SourceS cap，不读取当前真实y或public held目标。39/34均在各origin已有prefix截止前训练，40完整继承这些有效时间边界，不构造新1439、legacy父或formalSecond历史标签。外FIT真实y只在差分bank固定后用于旧06拟合/评分。"
+    },
+    {
+      "id": "L40-05",
+      "status": "inheritance_retained",
+      "finding": "差分信息来自固定public38初始化经相同local-prefix训练后的输出变化；它不是新独立日期，也不把38/39绝对候选失败改为成功。基础模型及公共语料/开发选择曝光、原始公共held复制限制、最终SourceS旧Sunday继承全部保留。匹配本地训练不证明总成本相同或公开语料完全未被foundation见过。"
+    },
+    {
+      "id": "L40-06",
+      "status": "rejected_as_required",
+      "finding": "唯一paired bank绝对及增量门槛双失败，chosen_before1439=null、eligible_before1439=false、selection_frozen=true、late1439_built_or_scored=false、accepted_upgrade=false、official_submission=false。无新训练/数据获取、1439、CSV或官网提交，固定paired recipe关闭，39原失败保持。"
+    }
+  ],
+  "next_directions": [
+    "关闭40固定paired公共转移增量；不按已见分数改contrast、scale、cap、旧bank组合或再训NN，不生成1439或提交。"
+  ],
+  "evidence": {
+    "scope": "40复用39已核时间/初始化证据，仅查新增预登记、缓存差分和拒绝；未读新public raw/held或任务Sunday/他审，未GPU/训练/solver；只写本review。",
+    "static_sources": [
+      "PREDECLARED.json/PREREGISTRATION.json：39失败条件、固定raw-action差分及同原门槛。",
+      "evaluate.py：先验plan hash与39失败断言、source hash/匹配条件，解码后差分再cap，单06 FIT与关线。"
+    ],
+    "preregistration": {
+      "plan_sha256": "0e9d650613ac51b6392b13723f8f2fab06e55ec50e596f942bf67b7015879764",
+      "recorded_at_utc": "2026-11-12T00:37:00.629529+00:00",
+      "39selection_absent_record": true,
+      "39raw_not_downloaded_or_scored_record": true,
+      "local_raw861_creation_utc": "2026-11-12T00:37:14.938873+00:00",
+      "local39selection_creation_utc": "2026-11-12T00:37:17.277956+00:00",
+      "plan_hash_and_conditional_failure_checks_pass": true
+    },
+    "fixed_difference_checks": {
+      "all_raw_differences_exact_native_actions": true,
+      "all_paired_arrays_exact_difference_then_cap": true,
+      "source_output_SHAs_match39_and34": true,
+      "39_local_prepared_draws_core_match34": true,
+      "clip_counts": {
+        "861": [
+          86,
+          395,
+          280,
+          749,
+          1461
+        ],
+        "1150": [
+          0,
+          84,
+          129,
+          504,
+          1167
+        ]
+      },
+      "new_NN_fits": 0,
+      "new_data_acquisition": false,
+      "new_private_dates": 0,
+      "39failure_preserved": true,
+      "method": "只用已保存raw21Q重构NumPy动作、差分、cap和metadata，不重跑06求解。"
+    },
+    "qualification": {
+      "minFIT_pct": 5.046523787743951e-06,
+      "increment_pp": -0.051354344523568685,
+      "frozen_control_exact34_39": true,
+      "chosen_before1439": null,
+      "eligible_before1439": false,
+      "selection_frozen": true,
+      "late1439_built_or_scored": false,
+      "accepted_upgrade": false,
+      "official_submission": false,
+      "numeric1439_artifacts_found": false,
+      "CSV_found": false
+    }
+  }
+}

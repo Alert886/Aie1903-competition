@@ -1,0 +1,18 @@
+{
+  "registered_before_run_unix": 1791868461.578636,
+  "round": "Second exploratory round after first frozen candidates failed per-origin four-metric rule",
+  "data_exposure": "All six historical windows have been exposed repeatedly. This round is not independent confirmation or blind validation.",
+  "members": [
+    "log_l1_l7_n150",
+    "log_l1_l7_n300",
+    "linear_l1_l7_n150",
+    "cycle_lstm_l288_q0.4_m0.25_k73@600",
+    "cycle_lstm_l144_q0.4_m0.25_k73@600",
+    "cycle_lstm_l144_q0.4_m0.25_k73@300"
+  ],
+  "objective": "Maximize minimum improvement of four registered metric indices across all three development folds, plus small L2 shrinkage and mean error term",
+  "selection": "Freeze top two distinct recipes ranked by weakest-four development margin, then evaluate unchanged on all three reused confirmation origins. No using confirmation values in optimizer.",
+  "strict_rule": "Every origin mean relative error<1, >=4 strictly improved metrics, remaining metric worsens <=2%",
+  "maximum_recipes": 2,
+  "no_automatic_submission": true
+}

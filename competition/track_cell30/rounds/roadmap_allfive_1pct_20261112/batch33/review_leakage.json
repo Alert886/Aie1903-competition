@@ -1,0 +1,173 @@
+{
+  "role": "independent_development_leakage_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    "唯一主joint217臂minFIT约-2.22e-14%（浮点零），未达0.1%；相对joint30的增量=-0.0032457261937679505个百分点，未达0.01个百分点。joint30仅对照、不得替补；应保持关闭。"
+  ],
+  "findings": [
+    {
+      "id": "L33-01",
+      "status": "pass",
+      "finding": "两个输入包与已审batch24的217 canonical前缀文件逐字节相同，571/860历史行、max860/1149，没有新增raw217或Sunday观测读取。新任务直接使用前30/全部217列的转置target矩阵，prepared中每个target历史值都与相应原列逐项相同，目标/辅助列没有重排或用未来值补齐。"
+    },
+    {
+      "id": "L33-02",
+      "status": "pass",
+      "finding": "四份prepared的future_covariates前30/217个target行全部NaN，只有最后两行clock有限。实际preprocessor顺序为cos_tod、sin_tod，与历史context最后两行及未来时间戳独立计算值逐项一致。目标未来NaN数分别8670/62713；不存在未来aux真实流量、目标真值或隐藏target填充值。"
+    },
+    {
+      "id": "L33-03",
+      "status": "pass",
+      "finding": "每次输入只有一个prepared task，实际forward receipt也各只有一次、一个group_id0，group_counts分别[32]或[219]，均等于target数加两clock。batch_size32没有将219 variates截断为独立小组。保存raw输出形状确为21×289×30/217，保留全部217输出后只选择原顺序first30作目标评分。"
+    },
+    {
+      "id": "L33-04",
+      "status": "pass",
+      "finding": "四项运行时源码SHA与旧bank source_identity及本次environment逐项一致，worker与环境哈希匹配，checkpoint身份符合预登记固定SHA；源码在加载前逐项核验并强制本地离线加载、eval、参数无梯度。没有下载、PEFT、模型/head训练或按结果缩组重试。四次联合推理仍只对应两个旧开发日期。"
+    },
+    {
+      "id": "L33-05",
+      "status": "pass",
+      "finding": "raw负值及out-of-order计数与保存raw数组一致，未在保存前隐藏裁剪；排序非负支持发生在声明决策步骤。用已审纯NumPy decoder独立将first30 raw21Q、midpoint质量及已知父p重构全部四份FIT方向，与保存数组精确相同。positive/300k/1m路由只依据预测支持，没有实际query y或新标签校准。"
+    },
+    {
+      "id": "L33-06",
+      "status": "inheritance_retained",
+      "finding": "canonical217既有来源/映射选择、公共冻结Chronos预训练和旧Substantial父预测的训练调参及Sunday继承按原证据保留，不称全链净化。新增217个joint target、219 variates或四次forward不增加独立日期；861/1150仍为两个暴露FIT窗。"
+    },
+    {
+      "id": "L33-07",
+      "status": "rejected_as_required",
+      "finding": "joint30 minFIT0.003245726193745746%，主joint217为零，绝对及主臂增量门槛双失败。chosen_before1439=null、joint30_not_fallback=true、eligible_before1439=false、selection_frozen=true、late1439_built_or_scored=false、accepted_upgrade=false、official_submission=false。未发现1439数值产物或CSV，保持关闭。"
+    }
+  ],
+  "next_directions": [
+    "关闭此固定true-joint217 recipe；不根据FIT更改group数、transform、quantile、seed或控制臂用途，不建1439或生成提交。"
+  ],
+  "evidence": {
+    "scope": "只核新joint prepared矩阵、未来covariate掩码/列序、实际group receipt和保存输出，旧canonical来源/公共模型/decoder证据复用。未推理、训练、下载、重跑signed FIT、读取Sunday数值或其他审查员输出；唯一写入本review。",
+    "static_sources": [
+      "PREDECLARED.json与prepare.py：两个24封存217包直接复制，固定one-task30/217矩阵及clock，主217唯一可晋级、control不fallback。",
+      "run_remote.py::infer：target=history[:,:n].T，from_list_of_dicts只有一个task；未来target NaN/clock finite断言，保存prepared及真实group hook。",
+      "run_remote.py::main：四源码/版本/checkpoint guard、offline local_files_only、FP32 eval和无梯度，无训练或缩组retry。",
+      "evaluate.py：保持first30列序、raw预测支持解码、固定15%cap和仅两FIT日期的主臂双门槛。"
+    ],
+    "identity_checks": {
+      "both_input_packets_exact24": true,
+      "input_plan_and_output_hashes_match": true,
+      "worker_sha256": "a8fabbe99b5a72c6a5eb98c3d307eeed6e7c18d545079f97982e8ad72b6299f0",
+      "checkpoint_sha256": "ddcda3c7508bf2528087723e98a20707cc04b7f370ae275a9fd88078ddba4f42",
+      "four_runtime_source_SHA_exact_prior_identity_and_environment": true,
+      "chronos_version": "2.3.2",
+      "transformers_version": "4.57.6",
+      "worker_environment_hash_matches": true
+    },
+    "prepared_checks": {
+      "861": {
+        "history_rows": 571,
+        "max_observation_original": 860,
+        "joint30_context_shape": [
+          32,
+          571
+        ],
+        "joint217_context_shape": [
+          219,
+          571
+        ]
+      },
+      "1150": {
+        "history_rows": 860,
+        "max_observation_original": 1149,
+        "joint30_context_shape": [
+          32,
+          860
+        ],
+        "joint217_context_shape": [
+          219,
+          860
+        ]
+      },
+      "joint30_future_covariates_shape": [
+        32,
+        289
+      ],
+      "joint217_future_covariates_shape": [
+        219,
+        289
+      ],
+      "target_history_rows_exact_original_column_order": true,
+      "matched_first30_histories_identical": true,
+      "actual_clock_order": [
+        "cos_tod",
+        "sin_tod"
+      ],
+      "clock_past_future_rows_exact_known_timestamps": true,
+      "joint30_future_target_NaN_slots_each_origin": 8670,
+      "joint217_future_target_NaN_slots_each_origin": 62713,
+      "only_two_clock_rows_finite_future": true,
+      "each_model_forward_single_group": true,
+      "joint30_actual_group_counts": [
+        32
+      ],
+      "joint217_actual_group_counts": [
+        219
+      ],
+      "forward_calls_each_path": 1,
+      "raw_output_shapes": {
+        "joint30": [
+          21,
+          289,
+          30
+        ],
+        "joint217": [
+          21,
+          289,
+          217
+        ]
+      },
+      "all_output_future_timestamps_exact_input": true
+    },
+    "raw_and_decision_checks": {
+      "861_joint30": {
+        "negative_values": 1215,
+        "out_of_order_pairs": 26
+      },
+      "861_joint217": {
+        "negative_values": 19411,
+        "out_of_order_pairs": 168
+      },
+      "1150_joint30": {
+        "negative_values": 870,
+        "out_of_order_pairs": 5
+      },
+      "1150_joint217": {
+        "negative_values": 15335,
+        "out_of_order_pairs": 121
+      },
+      "all_raw_counts_match_and_values_finite": true,
+      "all_four_first30_prediction_only_FIT_direction_arrays_exact": true,
+      "method": "只重构保存prepared、clock、group/shape/身份信息及固定NumPy decoder前向；不重新运行预处理包、公共模型或FIT。"
+    },
+    "qualification": {
+      "joint30_minFIT_pct": 0.003245726193745746,
+      "joint217_minFIT_pct": -2.220446049250313e-14,
+      "joint217_increment_pp": -0.0032457261937679505,
+      "chosen_before1439": null,
+      "joint30_not_fallback": true,
+      "eligible_before1439": false,
+      "selection_frozen": true,
+      "late1439_built_or_scored": false,
+      "accepted_upgrade": false,
+      "official_submission": false,
+      "numeric1439_artifacts_found": false,
+      "CSV_found": false
+    },
+    "terminal": {
+      "status": "complete",
+      "new_model_training": false,
+      "true_joint_paths": 4,
+      "official_submission": false
+    }
+  }
+}

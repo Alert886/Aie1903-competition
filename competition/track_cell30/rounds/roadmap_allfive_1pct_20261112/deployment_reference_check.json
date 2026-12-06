@@ -1,0 +1,46 @@
+{
+  "checked_at_UTC": "2026-11-12T01:48:31.328599+00:00",
+  "purpose": "Resolve previously missing1728npy reference availability from genuine frozen CSVs, without model replay or new Sunday reads.",
+  "formal_references": [
+    {
+      "file": "数据竞赛\\cell30_R65_SEVEN_FAMILY_GRAND_PARETO_PURE_CAUSAL.csv",
+      "sha256": "4836dbeaef74a3e4e5939615f103d6cece9fe51e61bf8ab91ca4fd49a074145d",
+      "manifest": "数据竞赛\\round65_cell30_seven_family_grand_pareto_20261104\\submissions\\manifest.json",
+      "export_source": "数据竞赛\\track_cell30\\scripts\\round65_build_submissions.py",
+      "export_source_sha256": "9d9ce50b329321b7e0707affd10d6a9dc7b729c335491fde82fd72893236fae2",
+      "recipe": "causal_selected/grand_pareto_br_g61",
+      "shape": [
+        289,
+        30
+      ],
+      "timestamps_and_columns_verified": true,
+      "variant": "frozen exported variant; not WEEKEND_ADAPTED",
+      "export_precision": "%.10f per original exporter; round_trip parse, not a bitwise original-npy reconstruction",
+      "weekend_delta_not_applied_by_this_check": true,
+      "no_model_fit_or_new_truth_access": true
+    },
+    {
+      "file": "数据竞赛\\track_cell30\\submissions\\cell30_R81_EIGHT_PHASE_ULTRA_MAE_RMSE.csv",
+      "sha256": "8310454541099eac3f677bb7fc9c92f3368db014898ce7de913249c3a9d7ebc1",
+      "manifest": "数据竞赛\\round81_cell30_eight_phase_harmonic_bayes_20261104\\evaluation.json",
+      "export_source": "数据竞赛\\track_cell30\\scripts\\round81_cell30_eight_phase.py",
+      "export_source_sha256": "0def2e28cbaa0aeb3850ce01e785437c45246589ebc3c0776923658f627a1149",
+      "recipe": "c30_r81_eight_phase_ultra_mae_rmse",
+      "shape": [
+        289,
+        30
+      ],
+      "timestamps_and_columns_verified": true,
+      "variant": "frozen exported variant; not WEEKEND_ADAPTED",
+      "export_precision": "%.10f per original exporter; round_trip parse, not a bitwise original-npy reconstruction",
+      "weekend_delta_not_applied_by_this_check": true,
+      "no_model_fit_or_new_truth_access": true
+    }
+  ],
+  "can_recover_exported_numeric_parent_without_retraining": true,
+  "limitations": [
+    "Historical versus formal R81 upstream wiring discrepancy remains documented; no corrected model or causal performance equivalence claimed.",
+    "Frozen legacy parent data/selection inheritance remains.",
+    "No historical Second reconstructed, no performance admission, no new CSV or submission."
+  ]
+}

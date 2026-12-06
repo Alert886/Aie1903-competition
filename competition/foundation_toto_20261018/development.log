@@ -1,0 +1,27 @@
+/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/gluonts/json.py:102: UserWarning: Using `json`-module for json-handling. Consider installing one of `orjson`, `ujson` to speed up serialization and deserialization.
+  warnings.warn(
+FORECAST raw_uni_c288 864 2.618
+FORECAST raw_uni_c288 1008 2.109
+FORECAST raw_uni_c576 720 2.103
+FORECAST raw_uni_c576 864 2.092
+FORECAST raw_uni_c576 1008 2.102
+Traceback (most recent call last):
+  File "/ai/aiaiai/aie1903-next-20261013/foundation_toto_20261018/run.py", line 80, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/foundation_toto_20261018/run.py", line 78, in main
+    forecast(model,o,cfg)
+  File "/ai/aiaiai/aie1903-next-20261013/foundation_toto_20261018/run.py", line 48, in forecast
+    pred=model.forecast(dict(target=target,target_mask=torch.ones_like(target,dtype=torch.bool),
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/toto2/model.py", line 1204, in forecast
+    ctx_patch_obs = reduce(
+                    ^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/einops/einops.py", line 550, in reduce
+    raise EinopsError(message + f"\n {e}") from None
+einops.EinopsError:  Error while processing sum-reduction pattern "... (seq patch) -> ... seq".
+ Input tensor shape: torch.Size([8, 1, 720]). Additional info: {'patch': 32}.
+ Shape mismatch, can't divide axis of length 720 in chunks of 32

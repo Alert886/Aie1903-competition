@@ -1,0 +1,17 @@
+{
+  "file": "round17_grid273_specialists_20261103.tar.gz",
+  "size": 497812314,
+  "sha256": "4cd61ca55b25c6903fa75313281a329c8754311cbcda3bf9911f9267240c1238",
+  "files": 1570,
+  "omitted_rebuildable": [
+    "support/**/*.npy",
+    "fixed_controller/**/*.npy",
+    "neural_gate/**/weights_*.npy"
+  ],
+  "rebuild_commands": [
+    "round17_support.py",
+    "round17_fixed_controller.py",
+    "round17_fixed_controller.py --soft",
+    "round17_report.py"
+  ]
+}

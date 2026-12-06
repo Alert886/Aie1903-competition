@@ -1,0 +1,60 @@
+{
+  "hypothesis": "Linear state residuals miss interactions between historical burst risk and expert tail disagreement. Test shallow trees with fixed capacity, three fixed losses, no outer hyperparameter search.",
+  "origins": [
+    336,
+    625,
+    861,
+    1150,
+    1439
+  ],
+  "outer": [
+    861,
+    1150,
+    1439
+  ],
+  "experts": [
+    "chronos_raw_median",
+    "chronos_log_median",
+    "timesfm_raw_median",
+    "timesfm_log_median",
+    "timestral_raw_median",
+    "timestral_raw_integral",
+    "t0gamma_raw_median",
+    "t0gamma_raw_integral",
+    "t0gamma_log_median",
+    "lstm_simple",
+    "lstm_legacy_multiscale",
+    "clock_mean"
+  ],
+  "reference_hashes": {
+    "336": "3b99a7c4a52ef08f0239dbf399ca56ac292213f50b92aa7a9b716539ed4d1f34",
+    "625": "1f46033487a6431e75aa91311fce79e64add016745a92e001bfb751852287b1d",
+    "861": "7e2cbd8616a9545e18ef1401de1b3ef5ce8c4b18eef5b65f0c994386b5af4991",
+    "1150": "bd5d0cfea3de26f8ef95944e5b1a900431c2d8b2a56fcfa9cb51b5cfe96b93e9",
+    "1439": "0b3eeded68b829f587705a4bc733b6244307e5abe7405a1ad071ff7d3106d079"
+  },
+  "kinds": [
+    "joint",
+    "mean",
+    "median"
+  ],
+  "primary": "causal_selected",
+  "num_leaves": 8,
+  "max_depth": 3,
+  "num_boost_round": 64,
+  "learning_rate": 0.03,
+  "min_data_in_leaf": 512,
+  "lambda_l2": 10,
+  "seed": 42,
+  "feature_fraction": 1.0,
+  "bagging_fraction": 1.0,
+  "joint_objective": "four smooth absolute-risk terms plus fixed local quadratic RMSE surrogate, normalized by training reference errors; epsilon=.05*reference_MAE",
+  "output_rule": "quarter of learned absolute residual; capped at +/-0.15*reference; no target-flow routing",
+  "selection": "joint default before any mature noncold policy forecast; later choose lowest mean ratio among policies improving >=4 pooled metrics and >=4 on majority complete past blocks with max ratio1.02; otherwise keep reference",
+  "crossfit": "5 destination cell groups excluded; all complete calibration labels end before origin",
+  "no_current_or_future_labels": true,
+  "no_outer_hyperparameter_tuning": true,
+  "automatic_submission": false,
+  "historical_selection_exposed": true,
+  "weekend_validation": false
+}

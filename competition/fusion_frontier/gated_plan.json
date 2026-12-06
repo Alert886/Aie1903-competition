@@ -1,0 +1,13 @@
+{
+  "hypothesis": "Low-flow relative error and high-flow absolute error respond differently. Use predicted-load groups, never true future load, to gate complementary branches.",
+  "groups": [300000, 1000000],
+  "fit_origins": [720, 864, 1008],
+  "members": ["gbmr_p1.0_r0.0_leaf1000_n120", "previous_fixed300", "previous_sqrt600"],
+  "coefficient_count": 6,
+  "bounds": "tree [0,0.6], recurrent [0,0.3], sum <= 0.8 in each group",
+  "penalties": [0.002, 0.02],
+  "initial": [0.3, 0.1],
+  "constraints": "Each development metric <=1.02; each origin mean <=0.999; the three best initial metrics in each origin must remain below 1",
+  "selection": "development only; three-seed check required if the sqrt branch wins; freeze before confirmation",
+  "warning": "Six coefficients tuned on overlapping reused development labels; this is model selection and must be disclosed. No per-cell coefficients."
+}

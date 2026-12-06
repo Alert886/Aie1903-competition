@@ -1,0 +1,86 @@
+{
+  "role": "data_integrity",
+  "protocol_pass": true,
+  "csv_integrity_pass": true,
+  "research_export_deliverable": true,
+  "performance_qualified": false,
+  "formal_performance_evaluated": false,
+  "review_finalized": true,
+  "blockers": [],
+  "findings": [
+    {
+      "id": "EX30-D01",
+      "conclusion": "实际CSV格式与数值完整性通过。",
+      "evidence": "289行、1时间+30个按模板排序的Cell列；时间2024-12-06 23:50至2024-12-07 23:50，唯一且每5分钟。全部有限非负、无额外index列。CSV以round_trip读取与formal_prediction.npz逐位相同；csv_values.json也逐位相同。友好交付副本bytes/SHA一致。",
+      "csv_sha256": "6a2d70ecb0cdbcbba4b6939e6f092cd3be107c127015854d6c0a584c27bbbdb2"
+    },
+    {
+      "id": "EX30-D02",
+      "conclusion": "39→11层顺序、冻结权重、差分和各级cap正确。",
+      "evidence": "独立从CPU/PFN/Cisco/legacy/error保存字段解码，raw_d25、basis11、prediction全部逐位复现。39/11系数、列名及25/30原FREEZE SHA一致，无外层权重重拟合。Cisco fitted-control先在未cap物理动作上相减；错误的先分别cap再减会改变19829分量，当前已排除。PAVA-scalar、relative、component、composite和最终15%S裁剪顺序正确。三历史窗口861/1150/1439的basis11和candidate均逐位等原batch30。",
+      "limitation": "theta25 L1约7.6365，不能误称其L1<=1；实际依照原组合的显式component/composite/final cap核验。正式prediction/S范围约[.93657,1.05628]。"
+    },
+    {
+      "id": "EX30-D03",
+      "conclusion": "正式资产桥和已授权四父适配身份一致。",
+      "evidence": "R78/R65/R64/R81冻结CSV SHA、模板时间/列、R64去除冻结weekend delta、legacy方向SHA和adaptation SHA全部匹配。Cisco1438×217输入的Cell前30逐位等weekday数据，既有571/860行217前缀逐位等34；1392条relative history/source/lead逐位重建且最大目标1727。新5gate训练有效行计数与有限feature一致；15tree SHA均符receipt，加载已有树重建三个R50输出逐位相同。正式query features有限；cold336不可得特征仍NaN，过滤计数准确，没有零填。新R81 control/E08/E10/E14/clock方向在正确R60/R61槽位独立重算逐位相同。",
+      "limitation": "四父是事先登记的weekday-safe formal deployment adaptation，不是旧formal父预测精确恢复。保持原时间坐标、前290行NaN和冻结cold ref；没有读取新Sunday观测。本审仅加载已有模型推理与重算固定数组，未重解gate、重训练或GPU。"
+    },
+    {
+      "id": "EX30-D04",
+      "conclusion": "可按用户授权交付研究CSV，旧性能失败没有被改写。",
+      "evidence": "当前EXPORT_STATE已与真实CSV一致。保存原25/30权重，历史+.363%MAE/+.249%RMSE只属于原三窗口比较，不能当作此适配CSV的已验证成绩。本CSV没有正式真值分数/官网结果；performance_qualified=false，无自动提交。用户明确允许性能不合格研究导出，故该状态不是数据完整性交付阻塞。"
+    }
+  ],
+  "next_directions": [
+    "交付已授权研究CSV，由用户自行提交；本审不触发官网操作或后续优化。"
+  ],
+  "evidence": {
+    "csv_absolute_path": "Z:\\Allen's document\\大二\\AIE1903\\数据竞赛\\track_cell30\\rounds\\roadmap_allfive_1pct_20261112\\export_batch30_20261112\\cell30_BATCH30_PROTECTED_WEEKDAY_DEPLOYMENT_UNQUALIFIED_1728_20261112.csv",
+    "friendly_copy": "Z:/Allen's document/大二/AIE1903/数据竞赛/cell30_BATCH30_DEPLOYMENT_RESEARCH_20261112.csv",
+    "formal_prediction_shape": [
+      289,
+      30
+    ],
+    "raw_d25_shape": [
+      289,
+      30,
+      39
+    ],
+    "basis11_shape": [
+      289,
+      30,
+      11
+    ],
+    "csv_npz_max_abs_error": 0,
+    "formal_formula_max_abs_error": 0,
+    "original25freeze_sha256": "41c7940e023b68fc4bb37133fb5fe6162d55552f0e3124b85d741cb36e339013",
+    "original30freeze_sha256": "a85541aadbe2eb027f5936de40c3f985608997dd764ba60e3b3123b6e995b75d",
+    "core_worker_identity_checks": {
+      "legacy_asset_SHA_and_adaptation_identity_match": true,
+      "formal_R65_R81_bridges_template_SHA_valid": true,
+      "worker_changes_only_registered_origin_parser": true,
+      "formal_PFN_Cisco_Error_input_output_SHA_valid": true
+    },
+    "legacy_gate_count": 5,
+    "legacy_tree_count": 15,
+    "per_tree_valid_points": 21912,
+    "per_tree_unavailable_dropped": 5832,
+    "cold336_gate_valid_points": 1104,
+    "historical_windows_bitwise": {
+      "861": {
+        "basis11_bitwise": true,
+        "candidate_bitwise": true
+      },
+      "1150": {
+        "basis11_bitwise": true,
+        "candidate_bitwise": true
+      },
+      "1439": {
+        "basis11_bitwise": true,
+        "candidate_bitwise": true
+      }
+    },
+    "performed": "只读独立CPU复算、加载已有LGB树、检查实际JSON/NPZ/CSV和来源SHA；不读其他审查报告，不读取新Sunday、mixedtrain或正式未来真值，不训练/求解/外发。"
+  }
+}

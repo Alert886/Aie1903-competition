@@ -1,0 +1,75 @@
+{
+  "study": "R54 ultra-high-flow gated Bayesian quantile decision + causal state-tree hybrid",
+  "hypothesis": "R53 showed that a smooth gate c = ref / (ref + 1e6) is still ~0.23-0.50 in the 300k-1M mid-flow band, pulling mid-flow predictions upward toward the 2-metric (MAE/RMSE) decision and eroding Masked>=300k at origin 861, while R52 without high-flow protection achieved mean_ratio=0.989142 but missed pooled MAE by +286. Replacing c with a hinge-activated ultra-high-flow gate c_hi = clip((ref - 8e5) / (ref + 1e6), 0, 1) keeps the 300k-800k mid-flow band completely unperturbed while lifting only ultra-high-flow predictions toward the 2-metric decision.",
+  "reference": "R48 R45_style_causal_rebuild (frozen)",
+  "origins": [
+    336,
+    625,
+    861,
+    1150,
+    1439
+  ],
+  "outer": [
+    861,
+    1150,
+    1439
+  ],
+  "horizon": 289,
+  "reference_hashes": {
+    "336": "3b99a7c4a52ef08f0239dbf399ca56ac292213f50b92aa7a9b716539ed4d1f34",
+    "625": "1f46033487a6431e75aa91311fce79e64add016745a92e001bfb751852287b1d",
+    "861": "7e2cbd8616a9545e18ef1401de1b3ef5ce8c4b18eef5b65f0c994386b5af4991",
+    "1150": "bd5d0cfea3de26f8ef95944e5b1a900431c2d8b2a56fcfa9cb51b5cfe96b93e9",
+    "1439": "0b3eeded68b829f587705a4bc733b6244307e5abe7405a1ad071ff7d3106d079"
+  },
+  "r50_joint_hashes": {
+    "336": "3b99a7c4a52ef08f0239dbf399ca56ac292213f50b92aa7a9b716539ed4d1f34",
+    "625": "08f27c47b95ad86bd05a186320f551186eff59d404225e19b1e6478db345f03b",
+    "861": "3306b4eedb0b8ddd7cbe8c2e69b30b57ce335fbadcce7d7df9625c500099ee77",
+    "1150": "19fcd035e5cc3eee183d764805da96dd94b94b26c0b7fdde51cfd5a99c69d4eb",
+    "1439": "9e88718e81800bc621aa3866a7b1877fbee04934fe1b2534496e769b80a2d333"
+  },
+  "r50_median_hashes": {
+    "336": "3b99a7c4a52ef08f0239dbf399ca56ac292213f50b92aa7a9b716539ed4d1f34",
+    "625": "fde5e1074af76a9163a42ad2a15cca90fed284bbf38aaaca0af859c8d5e4eb54",
+    "861": "029620221c0f859ed5e737f8ad4ed72ff1cc19056398e104448d517e55854ed7",
+    "1150": "bc5392f44e407ab648b677e7597f402dcd9701bfd21984b54ffa8dd35bd4e3d3",
+    "1439": "5c4022ea7d44748d643a9e99d3a010ae97a3127a7a32c53fe8d136e251675121"
+  },
+  "prefix_hashes": {
+    "336": "c298724bcbcf304bd16e52374eec8e673157101dd274cec53ef0e235cb94ecae",
+    "625": "278ef0b0bdd6c8b8262564bcaabc3c02a9ae146f3ba8ebcc3856cddc009e3418",
+    "861": "dc06481673e1f7c08ab616a6695b622259e8939769a930223837f746fb9b5d04",
+    "1150": "43c98b61bcedfdee039c071e8a97801440d5ef30c9a9939c841e8d992b600ffe",
+    "1439": "8e7c3e271fc0a0a1aab90b90184ec7f057fe72561d03e33dfb4d561930f89148"
+  },
+  "scenario_weights": {
+    "timesfm_raw": 0.4,
+    "timesfm_log": 0.3,
+    "t0gamma_log": 0.3
+  },
+  "rmse_surrogate_multiplier": 2.0,
+  "ultra_high_gate": "c_hi = clip((ref - 8e5) / (ref + 1e6), 0, 1), strictly zero for ref <= 800k",
+  "candidates": [
+    "ultra_high_35",
+    "ultra_high_25",
+    "ultra_high_med_d2"
+  ],
+  "primary": "ultra_high_35",
+  "ablations": [
+    "ultra_high_25",
+    "ultra_high_med_d2"
+  ],
+  "selection_rule": "Before any completed non-cold past origin (origins <= 861), use primary ultra_high_35. Once mature non-cold past origins exist (origins 1150, 1439), evaluate candidates on completed disjoint past blocks ending strictly before origin; pick lowest mean_ratio among candidates with >=4 improved pooled metrics, >=4 improved metrics on majority of blocks, and max ratio <= 1.02; otherwise fall back to primary.",
+  "target_mean_ratio": 0.99,
+  "min_improved_metrics": 4,
+  "min_four_metric_winning_blocks": 2,
+  "max_single_metric_ratio": 1.02,
+  "no_current_or_future_labels": true,
+  "no_outer_hyperparameter_tuning": true,
+  "all_history_previously_exposed": true,
+  "chronological_weekday_validation": true,
+  "weekend_generalization_proven": false,
+  "official_scores_used_for_fit": false,
+  "automatic_submission": false
+}

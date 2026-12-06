@@ -1,0 +1,133 @@
+{
+  "arm": "larger",
+  "step": 250,
+  "seeds": [
+    {
+      "seed": 42,
+      "result": {
+        "gain_percent": 0.5297326400327984,
+        "metric_wins": 5,
+        "fold_wins": 6,
+        "metric_gains": {
+          "MAE": 0.44825820035107045,
+          "RMSE": 0.12543563547077197,
+          "MAPE": 0.2570863977278459,
+          "MAPE_ge_300000": 1.3029979228904476,
+          "MAPE_ge_1000000": 0.5148850437238894
+        },
+        "fold_gains": [
+          0.5548851511200992,
+          0.5857007392801705,
+          1.0308726557143877,
+          0.21736704114385663,
+          0.031501241947240466,
+          0.7580690109910804
+        ],
+        "worst_regression": 0.8870094785146998
+      }
+    },
+    {
+      "seed": 1903,
+      "result": {
+        "gain_percent": 0.37531118428143495,
+        "metric_wins": 3,
+        "fold_wins": 6,
+        "metric_gains": {
+          "MAE": 0.6604810486396384,
+          "RMSE": 0.6215208021662311,
+          "MAPE": -0.5321293780334857,
+          "MAPE_ge_300000": -0.2834466150708925,
+          "MAPE_ge_1000000": 1.4101300637056724
+        },
+        "fold_gains": [
+          1.0437785730436078,
+          0.5061451076138868,
+          0.057315556779236054,
+          0.026841208984440534,
+          0.2595197261747062,
+          0.3582669330927324
+        ],
+        "worst_regression": 1.8913935163194617
+      }
+    },
+    {
+      "seed": 2026,
+      "result": {
+        "gain_percent": 0.2304897375860815,
+        "metric_wins": 4,
+        "fold_wins": 5,
+        "metric_gains": {
+          "MAE": 0.07120541666850722,
+          "RMSE": 0.04401096000719029,
+          "MAPE": 0.8010685777942173,
+          "MAPE_ge_300000": -0.04247251585594025,
+          "MAPE_ge_1000000": 0.2786362493163108
+        },
+        "fold_gains": [
+          -0.6931764986294331,
+          0.7032609834930148,
+          0.44162308010760043,
+          0.010099595002477368,
+          0.5837112069137063,
+          0.33742005862901214
+        ],
+        "worst_regression": 1.4764915351532348
+      }
+    }
+  ],
+  "three_seed_comparison": {
+    "gain_percent": 0.23779424220485845,
+    "metric_wins": 5,
+    "fold_wins": 5,
+    "metric_gains": {
+      "MAE": 0.23953477301059678,
+      "RMSE": 0.2018663956373068,
+      "MAPE": 0.06420106869434727,
+      "MAPE_ge_300000": 0.17526205672669937,
+      "MAPE_ge_1000000": 0.5081069169553198
+    },
+    "fold_gains": [
+      0.20659379747882678,
+      0.4476004259591493,
+      0.3324186552107755,
+      -0.09586920799602439,
+      0.12058806809859268,
+      0.41543371447778643
+    ],
+    "worst_regression": 0.4215253689029419
+  },
+  "reference_component_replay": [
+    {
+      "origin": 576,
+      "equal": false,
+      "max_difference": 2.0
+    },
+    {
+      "origin": 720,
+      "equal": false,
+      "max_difference": 13.416666666511446
+    },
+    {
+      "origin": 864,
+      "equal": false,
+      "max_difference": 120.54166666674428
+    },
+    {
+      "origin": 1008,
+      "equal": false,
+      "max_difference": 112.16666666674428
+    },
+    {
+      "origin": 1152,
+      "equal": false,
+      "max_difference": 1.8333333330228925
+    },
+    {
+      "origin": 1439,
+      "equal": false,
+      "max_difference": 146.25
+    }
+  ],
+  "fresh_module_reload_exact": true,
+  "warning": "Architecture/checkpoint chosen after exploratory diagnostics. Seed replication measures optimization stability, not new independent temporal generalization."
+}

@@ -1,0 +1,23 @@
+{
+  "batch": 5,
+  "status_at_registration": "not_run",
+  "experiment": "E16: matched forward-only small residual-risk teachers, using recovered native21Q bank as genuinely different inputs from prior foundation9Q trials",
+  "prior_work": "F02/F23/F26/F31 have already trained risk teachers. This is a controlled replication on Substantial as base, with recovered native fine-tuned21Q uncertainty and strong-parent disagreement; not a new architecture claim or repeat of fixed15D/25D weight search.",
+  "fit_origins": [861,1150],
+  "diagnostic_origin": 1439,
+  "base": "Frozen Substantial expected_prediction.npy, verified in batch03",
+  "teacher_training": {
+    "past_origins": [336,625,861,1150],
+    "purge": "At each origin only complete earlier289-point target blocks; deterministic latest-first disjoint selection, then chronological order. No partial overlaps; all train labels strictly earlier than origin.",
+    "label": "Unclipped physical residual(y-base)/1e6; truth only from weekday_train indexed original_origin-290.",
+    "recipes": {"matched": "log base, R65/base and R81/base differences, actual clock sin/cos first/second harmonic and lead", "native21": "same shared features plus each of four frozen LoRA teachers' median/mean differences to reference, relative spread, and predicted masked/tail masses"},
+    "heads": ["MAE:L1 uniform", "RMSE:L2 uniform", "MAPE:L1 inverse y", "M3:L1 inverse y on true y>=300k", "M1:L1 inverse y on true y>=1m"],
+    "hyperparameters": "LightGBM fixed seed1903, 60 rounds, depth3/leaves7, learning_rate.04, min_leaf256, L2=20, deterministic4threads; no sweep or seed selection",
+    "output_bound": "Per-origin cap from75th percentile of completed-training absolute relative residual, clipped to[.02,.15] of current base; same for both feature recipes and five heads."
+  },
+  "blend": "For each recipe fit five nonnegative shared head weights sum<=1 on861/1150 only. SLSQP one run max250 ftol1e-11, exact physical five-risk gradients, maximize minimum per-window gain with small fixed L2 tie term. Require solver success and actual constraint violation<=1e-8. No solver retries based on performance.",
+  "advance": "Select highest minimum FIT gain among eligible recipes; require at least0.1% minimum gain at both FIT windows. If native21 wins, require minimum increment>=0.01pp over matched control to call native information useful. Freeze selection before building1439 teachers or scoring1439. If neither qualifies, stop before1439 and keep only partial heads.",
+  "postfreeze": "If eligible, build1439 forward-only teacher with same recipe/weights, compare all three windows and predeclared additive transfer to R65/R81. Original per-window0.01% and five-risk legacy requirements remain; exact historical Second absent. No automatic official submission.",
+  "data_boundary": "No full-week/Sunday observations. New residual training sees only completed weekday labels and frozen inherited legacy features; parent models' historical Sunday/selection inheritance remains explicit. Three windows already exposed, not independent blind validation.",
+  "resources": "Existing local LightGBM CPU pilot, no new dependency or weight download. GPU training only if later evidence identifies a base-model coverage defect."
+}

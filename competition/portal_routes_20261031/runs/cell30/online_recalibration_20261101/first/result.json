@@ -1,0 +1,279 @@
+{
+  "comparison": {
+    "gain_percent": 0.018450813266346344,
+    "metric_wins": 2,
+    "fold_wins": 4,
+    "metric_gains": {
+      "MAE": -0.04452831923786871,
+      "RMSE": -0.07360561181131153,
+      "MAPE": 0.10366725668350396,
+      "MAPE_ge_300000": 0.11264899626478586,
+      "MAPE_ge_1000000": -0.005928255567400065
+    },
+    "fold_gains": [
+      0.0,
+      -0.015665624743799178,
+      0.03809050484345766,
+      0.036785874677780495,
+      0.021789753488088426,
+      0.029704371332583968
+    ],
+    "worst_regression": 0.15785843109938913
+  },
+  "records": [
+    {
+      "origin": 576,
+      "beta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "visible_times": 0,
+      "max_label": null
+    },
+    {
+      "origin": 720,
+      "beta": [
+        -9.805987001447404e-05,
+        0.0023393958161653946,
+        0.0016899509843871245
+      ],
+      "visible_times": 144,
+      "max_label": 719,
+      "sources": [
+        576
+      ],
+      "known_leads": 144,
+      "solver_success": true,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "regularized_training_objective": 0.9999441520378295
+    },
+    {
+      "origin": 864,
+      "beta": [
+        -0.00046402925072530204,
+        8.547424615841138e-05,
+        -0.005111870108934989
+      ],
+      "visible_times": 288,
+      "max_label": 863,
+      "sources": [
+        576,
+        720
+      ],
+      "known_leads": 288,
+      "solver_success": true,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "regularized_training_objective": 0.9998242003860087
+    },
+    {
+      "origin": 1008,
+      "beta": [
+        -0.0005887014091093727,
+        0.00013564406548773972,
+        -0.0027950301984245455
+      ],
+      "visible_times": 432,
+      "max_label": 1007,
+      "sources": [
+        576,
+        720,
+        864
+      ],
+      "known_leads": 289,
+      "solver_success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "regularized_training_objective": 0.9999452756689543
+    },
+    {
+      "origin": 1152,
+      "beta": [
+        -0.0005618180012109387,
+        0.00017183934635067215,
+        -0.006272518515806816
+      ],
+      "visible_times": 576,
+      "max_label": 1151,
+      "sources": [
+        576,
+        720,
+        864,
+        1008
+      ],
+      "known_leads": 289,
+      "solver_success": true,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "regularized_training_objective": 0.9997359785252351
+    },
+    {
+      "origin": 1439,
+      "beta": [
+        -0.001511807835412912,
+        -0.0014014431507785178,
+        -0.005123470230649047
+      ],
+      "visible_times": 863,
+      "max_label": 1438,
+      "sources": [
+        576,
+        720,
+        864,
+        1008,
+        1152
+      ],
+      "known_leads": 289,
+      "solver_success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "regularized_training_objective": 0.9997948780498342
+    },
+    {
+      "origin": 1728,
+      "beta": [
+        -0.0017762753900982624,
+        -0.0008216270737968117,
+        -0.0050519042867799464
+      ],
+      "visible_times": 1152,
+      "max_label": 1727,
+      "sources": [
+        576,
+        720,
+        864,
+        1008,
+        1152,
+        1439
+      ],
+      "known_leads": 289,
+      "solver_success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "regularized_training_objective": 0.9998043746219437
+    }
+  ],
+  "scores": [
+    {
+      "MAE": 436428.61240339925,
+      "RMSE": 787475.8528297616,
+      "MAPE": 33.23382542485987,
+      "MAPE_n": 8670,
+      "MAPE_ge_300000": 31.872584219008743,
+      "MAPE_ge_300000_n": 7496,
+      "MAPE_ge_1000000": 27.989457766468107,
+      "MAPE_ge_1000000_n": 4782
+    },
+    {
+      "MAE": 406642.9421702165,
+      "RMSE": 752544.8518657173,
+      "MAPE": 33.7662080339455,
+      "MAPE_n": 8670,
+      "MAPE_ge_300000": 30.38989182834409,
+      "MAPE_ge_300000_n": 7448,
+      "MAPE_ge_1000000": 26.358440492925812,
+      "MAPE_ge_1000000_n": 4703
+    },
+    {
+      "MAE": 411825.3043130658,
+      "RMSE": 789980.9032509074,
+      "MAPE": 32.78694576499589,
+      "MAPE_n": 8670,
+      "MAPE_ge_300000": 29.930366295653997,
+      "MAPE_ge_300000_n": 7453,
+      "MAPE_ge_1000000": 26.905465917998093,
+      "MAPE_ge_1000000_n": 4771
+    },
+    {
+      "MAE": 399207.4208862978,
+      "RMSE": 762234.9719202224,
+      "MAPE": 32.51775462636867,
+      "MAPE_n": 8670,
+      "MAPE_ge_300000": 29.487837114875216,
+      "MAPE_ge_300000_n": 7412,
+      "MAPE_ge_1000000": 26.398352686883797,
+      "MAPE_ge_1000000_n": 4817
+    },
+    {
+      "MAE": 414245.8441580125,
+      "RMSE": 801146.1402737068,
+      "MAPE": 32.38649639369001,
+      "MAPE_n": 8670,
+      "MAPE_ge_300000": 29.23314742086084,
+      "MAPE_ge_300000_n": 7407,
+      "MAPE_ge_1000000": 26.243698188578147,
+      "MAPE_ge_1000000_n": 4874
+    },
+    {
+      "MAE": 437805.64138432173,
+      "RMSE": 962832.1951513084,
+      "MAPE": 32.01630380971743,
+      "MAPE_n": 8670,
+      "MAPE_ge_300000": 29.45583484351794,
+      "MAPE_ge_300000_n": 7465,
+      "MAPE_ge_1000000": 27.55577258052918,
+      "MAPE_ge_1000000_n": 4947
+    }
+  ],
+  "references": [
+    {
+      "MAE": 436428.61240339925,
+      "RMSE": 787475.8528297616,
+      "MAPE": 33.23382542485987,
+      "MAPE_n": 8670,
+      "MAPE_ge_300000": 31.872584219008743,
+      "MAPE_ge_300000_n": 7496,
+      "MAPE_ge_1000000": 27.989457766468107,
+      "MAPE_ge_1000000_n": 4782
+    },
+    {
+      "MAE": 406712.1202196811,
+      "RMSE": 752899.8220690376,
+      "MAPE": 33.74376186016498,
+      "MAPE_n": 8670,
+      "MAPE_ge_300000": 30.36409852071209,
+      "MAPE_ge_300000_n": 7448,
+      "MAPE_ge_1000000": 26.360808198264714,
+      "MAPE_ge_1000000_n": 4703
+    },
+    {
+      "MAE": 411558.2575191233,
+      "RMSE": 788935.9157536256,
+      "MAPE": 32.84294639918591,
+      "MAPE_n": 8670,
+      "MAPE_ge_300000": 29.991808700342325,
+      "MAPE_ge_300000_n": 7453,
+      "MAPE_ge_1000000": 26.908808059047857,
+      "MAPE_ge_1000000_n": 4771
+    },
+    {
+      "MAE": 399111.59253105486,
+      "RMSE": 761684.7456403523,
+      "MAPE": 32.55598537802082,
+      "MAPE_n": 8670,
+      "MAPE_ge_300000": 29.52692912670254,
+      "MAPE_ge_300000_n": 7412,
+      "MAPE_ge_1000000": 26.406367711043448,
+      "MAPE_ge_1000000_n": 4817
+    },
+    {
+      "MAE": 413824.6606576882,
+      "RMSE": 799883.4567981816,
+      "MAPE": 32.447802036033494,
+      "MAPE_n": 8670,
+      "MAPE_ge_300000": 29.29919056791351,
+      "MAPE_ge_300000_n": 7407,
+      "MAPE_ge_1000000": 26.231694511498958,
+      "MAPE_ge_1000000_n": 4874
+    },
+    {
+      "MAE": 437396.65980886057,
+      "RMSE": 961618.3544777154,
+      "MAPE": 32.08420864010931,
+      "MAPE_n": 8670,
+      "MAPE_ge_300000": 29.51432422223819,
+      "MAPE_ge_300000_n": 7465,
+      "MAPE_ge_1000000": 27.54432402688101,
+      "MAPE_ge_1000000_n": 4947
+    }
+  ],
+  "qualifies_historical": false,
+  "goal_1pct": false,
+  "warning": "Exploratory previously exposed intervals; not a hidden-test gain."
+}

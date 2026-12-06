@@ -1,0 +1,6 @@
+{
+  "stage": "Selected tree DEV retraining, before any confirmation scoring",
+  "failure": "LightGBM native model_file reader could not open the Unicode workspace path after the first model was trained and saved.",
+  "repair": "cpu_runner.py reads saved text through Python UTF-8 and passes model_str to the same LightGBM Booster. Prediction mathematics and frozen source, coefficients, selection are unchanged.",
+  "scope": "File I/O compatibility only. The original frozen diverse_run.py remains byte-for-byte unchanged."
+}

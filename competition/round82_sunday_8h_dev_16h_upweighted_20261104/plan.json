@@ -1,0 +1,62 @@
+{
+  "study": "R82 Stratified 8-Hour Sunday Dev Split (1h per Phase) & 16-Hour Sunday-Upweighted Training Study",
+  "reference_grid273": "R80 r80_eight_phase_grand_pareto & R75 weekday-only baseline",
+  "reference_cell30": "R81 c30_r81_eight_phase_grand_pareto & R41 weekday-only baseline",
+  "protocol": [
+    "1. Stratified 8-Hour Sunday Dev Set (96 steps): sample 1 central hour (12 steps) from each of the 8 diurnal phases on Sunday 2024-12-01 (02:30-03:25, 07:00-07:55, 09:45-10:40, 12:15-13:10, 15:00-15:55, 18:00-18:55, 20:30-21:25, 22:30-23:25). Strictly excluded from all training/calibration statistics.",
+    "2. 16-Hour Sunday-Upweighted Training Set (192 Sunday steps with weight W_sun in {1.0, 2.5, 4.0, 6.0} + 1440 Weekday steps with weight 1.0): used to compute Sunday-upweighted empirical quantiles, clock harmonic means (clock_hm_w), tiny-flow rates (clock_ptiny_w), and 8-phase Sunday ratio calibration.",
+    "3. Forward Benchmark & Formal Submission Comparison: compare R82 (with 16h Sunday upweighted W_sun=4.0) against R80 (Grid 273) and R81 (Cell 30)."
+  ],
+  "dev_windows_mins": [
+    [
+      "1_Dawn_02:30-03:25",
+      150,
+      210
+    ],
+    [
+      "2_MornRush_07:00-07:55",
+      420,
+      480
+    ],
+    [
+      "3_LateMorn_09:45-10:40",
+      585,
+      645
+    ],
+    [
+      "4_Noon_12:15-13:10",
+      735,
+      795
+    ],
+    [
+      "5_Afternoon_15:00-15:55",
+      900,
+      960
+    ],
+    [
+      "6_EveRush_18:00-18:55",
+      1080,
+      1140
+    ],
+    [
+      "7_Evening_20:30-21:25",
+      1230,
+      1290
+    ],
+    [
+      "8_LateNight_22:30-23:25",
+      1350,
+      1410
+    ]
+  ],
+  "sunday_dev_steps": 96,
+  "sunday_train_steps": 192,
+  "sunday_weights_tested": [
+    1.0,
+    2.5,
+    4.0,
+    6.0
+  ],
+  "no_dev_leakage": true,
+  "automatic_submission": false
+}

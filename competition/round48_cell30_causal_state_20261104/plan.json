@@ -1,0 +1,122 @@
+{
+  "study": "R48 causal state correction",
+  "origins": [
+    {
+      "origin": 336,
+      "sha256": "c298724bcbcf304bd16e52374eec8e673157101dd274cec53ef0e235cb94ecae",
+      "last_observed": "2024-12-02 03:45:00",
+      "forecast_start": "2024-12-02 03:50:00",
+      "forecast_end": "2024-12-03 03:50:00",
+      "mature_origins": []
+    },
+    {
+      "origin": 625,
+      "sha256": "278ef0b0bdd6c8b8262564bcaabc3c02a9ae146f3ba8ebcc3856cddc009e3418",
+      "last_observed": "2024-12-03 03:50:00",
+      "forecast_start": "2024-12-03 03:55:00",
+      "forecast_end": "2024-12-04 03:55:00",
+      "mature_origins": [
+        336
+      ]
+    },
+    {
+      "origin": 861,
+      "sha256": "dc06481673e1f7c08ab616a6695b622259e8939769a930223837f746fb9b5d04",
+      "last_observed": "2024-12-03 23:30:00",
+      "forecast_start": "2024-12-03 23:35:00",
+      "forecast_end": "2024-12-04 23:35:00",
+      "mature_origins": [
+        336
+      ]
+    },
+    {
+      "origin": 1150,
+      "sha256": "43c98b61bcedfdee039c071e8a97801440d5ef30c9a9939c841e8d992b600ffe",
+      "last_observed": "2024-12-04 23:35:00",
+      "forecast_start": "2024-12-04 23:40:00",
+      "forecast_end": "2024-12-05 23:40:00",
+      "mature_origins": [
+        336,
+        625
+      ]
+    },
+    {
+      "origin": 1439,
+      "sha256": "8e7c3e271fc0a0a1aab90b90184ec7f057fe72561d03e33dfb4d561930f89148",
+      "last_observed": "2024-12-05 23:40:00",
+      "forecast_start": "2024-12-05 23:45:00",
+      "forecast_end": "2024-12-06 23:45:00",
+      "mature_origins": [
+        336,
+        625,
+        1150
+      ]
+    }
+  ],
+  "outer": [
+    861,
+    1150,
+    1439
+  ],
+  "horizon": 289,
+  "reference": "R45_style_causal_rebuild; same R30/R36 weekday recipe, fresh prefix experts; NOT the original submitted weights",
+  "reference_limitation": "All complete forward outer windows are weekdays; R44/R45 weekend branches are inactive. This does not establish Saturday generalization.",
+  "foundations": [
+    "chronos",
+    "timesfm",
+    "timestral",
+    "t0gamma"
+  ],
+  "transforms": [
+    "raw",
+    "log"
+  ],
+  "expert_pool": [
+    "chronos_raw_median",
+    "chronos_log_median",
+    "timesfm_raw_median",
+    "timesfm_log_median",
+    "timestral_raw_median",
+    "timestral_raw_integral",
+    "t0gamma_raw_median",
+    "t0gamma_raw_integral",
+    "t0gamma_log_median",
+    "lstm_simple",
+    "lstm_legacy_multiscale",
+    "clock_mean"
+  ],
+  "neural_seeds": [
+    42,
+    1903
+  ],
+  "simple_steps": 2000,
+  "legacy_steps": 600,
+  "legacy_cold_start": "If no complete 144-input/289-label window exists, use simple LSTM as declared placeholder expert.",
+  "primary": "state_experts",
+  "ablations": [
+    "experts_only",
+    "state_only"
+  ],
+  "state_features": [
+    "same-clock median deviation",
+    "same-clock robust spread",
+    "same-clock burst frequency",
+    "recent momentum with 6h exponential decay",
+    "previous-day burst frequency",
+    "network momentum with decay",
+    "same-clock history count confidence",
+    "prediction horizon"
+  ],
+  "correction": "shared 14/6/11 coefficients; fixed 0.15 tanh relative cap, ridge0.03; five cell groups excluded; fit only mature disjoint forecast blocks",
+  "objective": "equal five training metric ratios; smooth absolute error epsilon1; no hyperparameter search, no winner switching based on outer scores",
+  "causal_checks": "only prefix CSV read by each model; complete labels end before origin; no backward fill, centered future rolling or target-flow routing; mutation tests",
+  "target_mean_ratio": 0.99,
+  "min_improved_metrics": 4,
+  "min_four_metric_winning_blocks": 2,
+  "max_single_metric_ratio": 1.02,
+  "all_history_previously_exposed": true,
+  "chronological_validation": true,
+  "weekend_validation_available": false,
+  "official_scores_used_for_fit": false,
+  "automatic_submission": false
+}

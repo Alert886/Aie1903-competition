@@ -1,0 +1,21 @@
+{
+  "candidate": "linear_l1_l7_n150_joint5",
+  "device": "cuda",
+  "records": [
+    {
+      "origin": 1728,
+      "cold_load_and_first_prediction_including_verification_seconds": 1.409208002500236,
+      "max_abs_difference": 0.03795752988662571
+    }
+  ],
+  "elapsed_seconds": 1.4106504349038005,
+  "source_sha256": "8d5b86997391f2ca9e046ef8cce6cc503820893aaa29c3315fc1248cbe527f8e",
+  "frozen_sha256": "08fd2ff068be50c54c4c1853958c0ded37f96c6fb373668df5c6b2c92777699b",
+  "scope": "Per-call past feature construction and complete fusion (two trees, three old pure LSTMs, one cycle LSTM, frozen load gates). Foundation forecasts and their past caches are preloaded; their inference excluded.",
+  "timing": "3 warmups, 20 synchronized repeats per method; single 5090, sequential methods.",
+  "output": {
+    "sha256": "bb4aa30c791ceba67fa0a8629ab3b4ce7d3878dbd869cb38bad7ea5d84fc80ad",
+    "file": "/ai/aiaiai/aie1903-next-20261013/fusion_review_20261013/runs/final/balanced_five_seed42.csv",
+    "submitted": false
+  }
+}

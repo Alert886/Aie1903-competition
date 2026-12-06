@@ -1,0 +1,6 @@
+{
+  "initial_validation_failed": true,
+  "cause": "The test harness used an unqualified import predict after prior model imports prepended sys.path; it resolved lstm_accuracy_next/predict.py and rebuilt the previous round, not this round.",
+  "fix": "Resolve this round predict.py explicitly by file path with importlib.util. No model, training source, frozen recipe, cache or tolerance changed.",
+  "passed_after_fix": true
+}

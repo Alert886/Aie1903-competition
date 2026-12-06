@@ -1,0 +1,55 @@
+{
+  "status": "awaiting_parent_protocol_review_no_new_scores",
+  "motivation": "After RACE additive residual consensus empty freeze, test probability-rank calibration of same-context native quantile distributions, not another residual mean.",
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/2608.06748",
+      "role": "Query-local empirical predictive distributions and PIT principle; not reproduction"
+    },
+    {
+      "url": "https://arxiv.org/abs/1605.02541",
+      "role": "MAPE optimal point as inverse-outcome-weighted absolute-error minimizer"
+    }
+  ],
+  "dedup": [
+    {
+      "path": "distribution_shape_20261018/protocol.json",
+      "difference": "Marginal historical amplitude rank mapping, no model conditional CDF"
+    },
+    {
+      "path": "fusion_innovation_20261018/conditional/protocol.json",
+      "difference": "Trained random-forest residual leaf distribution, no frozen model PIT recalibration"
+    },
+    {
+      "path": "quantile_decision_20261018/protocol.json",
+      "difference": "Fixed quantile expert coefficients, no matured local calibration"
+    }
+  ],
+  "native_source": "fusion_race_20261020/runs/native",
+  "current_baseline": "calibration_loadshape_20261018/runs/final/load_shape_balanced_exclude_MAE",
+  "development": [
+    720,
+    864,
+    1008
+  ],
+  "confirmation": [
+    576,
+    1152,
+    1439
+  ],
+  "prediction_before_truth": true,
+  "history_exposure": "New exploration after already-seen DEV results. All historical validation windows repeatedly exposed. No independent/blind validation claim.",
+  "planned_fits": 42,
+  "planned_main": [
+    "local_median",
+    "local_mape"
+  ],
+  "controls": [
+    "global_median",
+    "global_mape",
+    "shuffled_median",
+    "shuffled_mape",
+    "calibration-only"
+  ],
+  "new_GPU_required_for_DEV": false
+}

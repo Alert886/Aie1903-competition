@@ -1,0 +1,18 @@
+{
+  "round_id": "multifamily_6origin_20261115",
+  "track": "grid_273",
+  "goal": "Uniform balanced improvement on all 5 metrics (MAE, RMSE, MAPE, Masked>=1e4, Masked>=1e5) over BALANCED_NATIVE and GPU1, pushing monotonically toward +1% without overfitting or future leakage.",
+  "strict_causality": {
+    "training_origins": [336, 625, 861, 1150, 1439, 1728],
+    "evaluation_origins": [861, 1150, 1439],
+    "rule": "For every origin o, feature construction uses ONLY y[:o-290] (original rows [290 .. o-1]) and forecasts emitted at or before o; model fitting uses ONLY resolved target rows t < o with deduplicated latest-origin forecast.",
+    "sunday_policy": "No Sunday development labels read or used in any new feature, training, calibration, or selection."
+  },
+  "pre_registered_arms": {
+    "arm1_6origin_base_lgb": "Exact old 33-feature set + expanded_capacity_pooled (21 leaves, depth 5, 180 rounds) trained on 6 origins (adds 336..624 = 78,624 clean early samples), blended 0.25 within +/-10% of BALANCED_NATIVE.",
+    "arm2_multifamily_lgb": "56-feature multi-family causal feature bank (adds G1 asinh20k/pow25 quantiles, G2 Cell30->Grid273 top-down reconciliation, G4 HeavyGrid iTransformer, 13-family dispersion/consensus, parent-cell aggregate ratios, and recent 144/288-step consensus Y/R70 drift ratios), LightGBM 31 leaves depth 5, 220 rounds, five-risk normalized objective [0.30, 0.30, 0.10, 0.15, 0.15].",
+    "arm3_multifamily_mlp": "PyTorch Residual MLP (2x128 SiLU + LayerNorm + Dropout 0.15, AdamW cosine, 3 seeds 1903/42/2026) trained on exact same causal dataset with exact smooth five-metric risk loss directly anchored on BALANCED_NATIVE (or R70 at 336/625).",
+    "arm4_ensemble_lgb_mlp": "50/50 average of arm2_multifamily_lgb and arm3_multifamily_mlp before bounded parent-relative clipping.",
+    "arm5_dual_protected_coupling": "Couples arm4 learned residual with (a) high-flow (>1.5M) trimmed consensus Y/R70 drift & PIT-calibrated mean guard, (b) mid-flow (<1.2M) confident b100k correction, and (c) tiny-flow (<1e4) V12/b1 downward guard, total movement strictly bounded relative to BALANCED_NATIVE."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "scope": "Grid273 continuation; four core metrics each >=1% versus team official record, rank 1 except ordinary MAPE",
+  "ordinary_mape_reference": "GPU1 normal official 512.4291, not the 85.7258 specialist",
+  "official_targets": {"MAE":126106.791822,"RMSE":547794.327366,"MAPE_ge_1e4":43.532181,"MAPE_ge_1e5_team_1pct":40.186971,"MAPE_ge_1e5_rank1_exclusive":39.5217},
+  "experiments": [
+    "Native quantile distribution mixture (not averaged quantiles and not extrapolated tails); bounded regional convex blend against GPU1",
+    "Weekday-only chronological residual calibration; use earlier resolved forecast errors and exclude overlapping targets by deduplication"
+  ],
+  "selection": "Experiment 1 fit origins 861/1150 only, freeze coefficients before new candidate 1439 scoring. Experiment 2 rolling training ending strictly before each forecast origin. No further 1439-driven coefficient search in this batch.",
+  "safety": "Reject unsuccessful or infeasible optimization; score exact exported predictions including nonnegativity; verify numeric gradient. No automatic submission.",
+  "limitations": "1439 and other windows repeatedly exposed by legacy searches; not blind. Legacy foundation predictions include Sunday history, and prior Nov14 code accessed Sunday. No claim of sealed-Sunday provenance for inherited models. Continuation reads weekday labels only. No extra independent historical week exists.",
+  "recovered": "v2/v3 saved pairs recomputed; neither qualifies. Prior solver could retain failed first optimization. q index 16 is 0.55, not 0.50. Chronos2.fit installed source copies parent weights; this particular suspected cross-origin mutation is not present."
+}

@@ -1,0 +1,102 @@
+{
+  "created_unix": 1792413899.5789394,
+  "status": "registered_before_any_target_read_of_this_design",
+  "motivation": "Follow-up to the pure amplitude gate (../lstm_amplitude_20261019): within-day slope of bestpure on DEV truth was 0.906/0.908/0.919 and the prefix-only amplitude estimate 0.885/0.888/0.914. That gate only tested stretching (a > 1). This design was written after seeing those DEV slopes.",
+  "formula": "p_a = exp(m + a (log max(p,1) - m)) per cell, m = mean over the first 288 steps; rescaled per cell so the arithmetic mean of the first 288 steps is unchanged. Step 289 uses the same m and scale.",
+  "systems": {
+    "pure": {
+      "base": "volatility_subsets_20261019/runs/final/pure/gated_t300000_cell_block_exclude_M3/{o}.npy",
+      "references": {
+        "current": "volatility_subsets_20261019/runs/final/pure/gated_t300000_cell_block_exclude_M3/{o}.npy"
+      },
+      "mean_reference": "current"
+    },
+    "fusion": {
+      "base": "calibration_loadshape_20261018/runs/final/load_shape_balanced_exclude_MAE/{o}.npy",
+      "references": {
+        "current": "calibration_loadshape_20261018/runs/final/load_shape_balanced_exclude_MAE/{o}.npy",
+        "fixed_target": "accuracy_seed_next/runs/objective_blend/equal_average/{o}.npy"
+      },
+      "mean_reference": "fixed_target"
+    }
+  },
+  "grid": [
+    0.7,
+    0.71,
+    0.72,
+    0.73,
+    0.74,
+    0.75,
+    0.76,
+    0.77,
+    0.78,
+    0.79,
+    0.8,
+    0.81,
+    0.82,
+    0.83,
+    0.84,
+    0.85,
+    0.86,
+    0.87,
+    0.88,
+    0.89,
+    0.9,
+    0.91,
+    0.92,
+    0.93,
+    0.94,
+    0.95,
+    0.96,
+    0.97,
+    0.98,
+    0.99,
+    1.0,
+    1.01,
+    1.02,
+    1.03,
+    1.04,
+    1.05,
+    1.06,
+    1.07,
+    1.08,
+    1.09,
+    1.1
+  ],
+  "selection": "For each of six protected subsets (all five, or each four-metric subset): grid point minimising the DEV mean-reference ratio subject to every DEV fold-metric <= 1.02 vs every reference and DEV metric means vs current <= 1 on the subset. Identity points (a = 1, cal = 0, width 1) are allowed but never eligible.",
+  "controls": {
+    "calibration_only": "p (1 + c), c on 41-point grid in [-0.01, 0.01]",
+    "smoothing": "centred moving average along time, width in [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25]"
+  },
+  "dev_gate": "Non-identity; vs current: >= 4 strict metric wins, positive gain, >= 2/3 folds, worst single <= 2%; fusion also eligible vs fixed target. DEV mean-reference gain must exceed the best eligible-form row of each control (0 if none).",
+  "freeze": "At most one per system: 5 current metric wins first, then DEV mean-reference gain, then subset order.",
+  "acceptance": "Six windows vs every reference: >= 4 strict metric wins, positive gain, >= 4/6 folds, every fold-metric <= 1.02. No change after CONF.",
+  "limitations": "Six overlapping, repeatedly exposed windows; exploratory backtest.",
+  "sources": {
+    "damping.py": "f031391904a5bf16c9c9ddebe9d78f176c8eab2561df67801545594a9b3fb018",
+    "train_csv": "619d3b3cf92341b534169c07151bf4fad8719490bad6b14f665b31f0e651f727"
+  },
+  "input_sha256": {
+    "volatility_subsets_20261019/runs/final/pure/gated_t300000_cell_block_exclude_M3/576.npy": "91525488634634753435ef54918f5d11d0bda897f2bdbd437f9471b03eced07e",
+    "volatility_subsets_20261019/runs/final/pure/gated_t300000_cell_block_exclude_M3/720.npy": "f3f614db704ca41ac84594636af1ac9b5f9f515d1cbf370c5a0bf424882ac850",
+    "volatility_subsets_20261019/runs/final/pure/gated_t300000_cell_block_exclude_M3/864.npy": "639d0c7af12efeb21495e01227dd048d4f4ad04f8f76c732f10f36238f374f05",
+    "volatility_subsets_20261019/runs/final/pure/gated_t300000_cell_block_exclude_M3/1008.npy": "a0c1897e1baf640165d1f4f094b50da0109de20ac8841e8a0166f18e0abab4ec",
+    "volatility_subsets_20261019/runs/final/pure/gated_t300000_cell_block_exclude_M3/1152.npy": "fc95870abd5a4aab88cf31377b5d5e20dd31b76d9d09bb203985d0d4cc7fd4a5",
+    "volatility_subsets_20261019/runs/final/pure/gated_t300000_cell_block_exclude_M3/1439.npy": "af67efddf82fc9f7febf185f3134c2f3fa47b296adf85023387a68ef69e1cfe9",
+    "volatility_subsets_20261019/runs/final/pure/gated_t300000_cell_block_exclude_M3/1728.npy": "7da798af9b41c6280b634f7cf5fa0be8faad26d37a167eca8e51947f638bfa07",
+    "calibration_loadshape_20261018/runs/final/load_shape_balanced_exclude_MAE/576.npy": "270909b54794c652bbec99669f5357834ff30b2c87e53b42b605e0b1360a9867",
+    "calibration_loadshape_20261018/runs/final/load_shape_balanced_exclude_MAE/720.npy": "b7afa31bfa82c489f899cfabb14640684495f9078edc0b87beb3e58be74a546a",
+    "calibration_loadshape_20261018/runs/final/load_shape_balanced_exclude_MAE/864.npy": "5dcc5056584367b564f71eddc37321a329b06246e65fdd6b3a9772a6789f09c0",
+    "calibration_loadshape_20261018/runs/final/load_shape_balanced_exclude_MAE/1008.npy": "a484f400deedd6aa4060d0d14338bb96f8afac7a5ce506ad3e0a734b3e40adcd",
+    "calibration_loadshape_20261018/runs/final/load_shape_balanced_exclude_MAE/1152.npy": "8e69a55992249c5b0b8f0649a3c2ac08f0761e70eb680dd0bd4409a828192ed2",
+    "calibration_loadshape_20261018/runs/final/load_shape_balanced_exclude_MAE/1439.npy": "62759f6e173a023395eea02e1de0044df3dfaef6f0750f4fa6070757855b46be",
+    "calibration_loadshape_20261018/runs/final/load_shape_balanced_exclude_MAE/1728.npy": "14912d02816ad51b59d9f51cb090bdf6973e962db07c83a10286b7dc6968c961",
+    "accuracy_seed_next/runs/objective_blend/equal_average/576.npy": "11ccc9153ee905aff2677c60ecd5019b83d5b790ba08f09c92d6838361248211",
+    "accuracy_seed_next/runs/objective_blend/equal_average/720.npy": "1c71005b2d921f77c5f5f246b12cf55ee1f3d043f3ff0caba44418df47807dde",
+    "accuracy_seed_next/runs/objective_blend/equal_average/864.npy": "9d52b696e1e98857824dbd706e41e87cfe537d87e51136b1937a6faca3b8becb",
+    "accuracy_seed_next/runs/objective_blend/equal_average/1008.npy": "642c393dcd0d2e3b5eaa40956289511c7f3c62e45c13bd2471f30e5dbd06cdbe",
+    "accuracy_seed_next/runs/objective_blend/equal_average/1152.npy": "939a8c3ebd63cc28fe767e7f025fa465aeae6bdc351ba9d04984cdca30504a2c",
+    "accuracy_seed_next/runs/objective_blend/equal_average/1439.npy": "48d25a9efc6bfc136e0327a0238f9541408e5345973081a4fdec011f48a34744",
+    "accuracy_seed_next/runs/objective_blend/equal_average/1728.npy": "31c145d416889f1cb731700c5a3689c51b3e5d2e0dbb0da606d5c064bf65cee5"
+  }
+}

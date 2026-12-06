@@ -1,0 +1,232 @@
+{
+  "role": "data_integrity",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    {
+      "id": "Q01",
+      "scope": "fit_performance",
+      "detail": "conditional保存signed权重全零，实际FIT五风险收益为0，未达0.1%；相对冻结batch14 global控制增量约-0.001249467865pp，也未达+0.01pp。"
+    },
+    {
+      "id": "Q02",
+      "scope": "late_and_official_target",
+      "detail": "eligible_before1439=false，无1439、CSV或官网提交，不能证明同一CSV官网五项各降1%。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "D01",
+      "severity": "verified",
+      "detail": "同batch16的37维特征按visible source/time/Cell顺序展平；bin标签由同一source、同一可见目标和Cell生成。独立逐point searchsorted重建标签，与源标签顺序完全一致；八套training counts与metadata及batch14 global counts逐位相同，训练点15750/24420、最大标签860/1149，没有当前窗口标签进入classifier训练。",
+      "sources": [
+        "PREDECLARED.json:data/training",
+        "run.py:heads",
+        "selection.json:training",
+        "../batch16/run.py:features",
+        "../batch14/selection.json:calibration"
+      ]
+    },
+    {
+      "id": "D02",
+      "severity": "verified",
+      "detail": "8个已保存multiclass模型均37维、21类，每模型1260棵内部树(60轮x21类)，不是8棵单树。当前概率输出(8670,21)先转置再reshape为(21,289,30)，roundtrip逐位正确；class概率和误差<=6.67e-16，没有将Cell/time或类别轴错配。",
+      "sources": [
+        "run.py:heads",
+        "trained/*/*.txt",
+        "selection.json:training"
+      ]
+    },
+    {
+      "id": "D03",
+      "severity": "verified",
+      "detail": "conditional mass=(N*P+8670*native_mass)/(N+8670)，N为可见Cell点数而非时间行数。每teacher逐query质量为正且归一，min/max与metadata一致；四teacher仍等权1/4，joint和误差<=4.44e-16。原生21支持值及解码/cap保持固定，只将global bin比例替换为conditional比例，没有使用真实未来flow mask。",
+      "sources": [
+        "PREDECLARED.json:smoothing/actions",
+        "run.py:heads",
+        "selection.json:training"
+      ]
+    },
+    {
+      "id": "D04",
+      "severity": "verified",
+      "detail": "用已保存模型仅做query推断，独立重建当前mass、配对排序weighted median/mean及三个相对风险动作，两窗保存5head最大差0，cap最大15% parent。冻结global control字典与batch14原selection逐值一致，没有重拟合控制；新conditional权重全零，预测精确保持parent，数值微小增益为舍入。",
+      "sources": [
+        "run.py:heads/main",
+        "fit_heads.npz",
+        "selection.json:conditional/frozen_global_control",
+        "../batch14/run.py:weighted_median"
+      ]
+    },
+    {
+      "id": "D05",
+      "severity": "verified",
+      "detail": "solver success不等于性能合格。实际最小FIT增益0和负的global增量均未过门槛，selection_frozen=true、early return保留无1439/CSV/官网，没有按结果改条件分组、support、round或seed。softmax预测及平滑后的mass不是经过独立验证的置信度；旧Cell/Grid继承和暴露日期限制保持。",
+      "sources": [
+        "PREDECLARED.json:selection/postfreeze",
+        "run.py:main",
+        "selection.json"
+      ]
+    },
+    {
+      "id": "D06",
+      "severity": "posthoc_diagnostic_only",
+      "detail": "按追加授权，在重建head已得到的最终conditional mass上，用各当前teacher同一真实21-bin标签比较冻结batch14 global mass的NLL。861的mean teacher NLL略差、1150略好；八个teacher/window为4好4差，整体均值仅约-2.35e-5 nats。没有跨窗一致NLL改善，不能仅凭这两窗断定失败由时间泛化造成；未计算训练NLL，无法据此区分训练拟合不足和时变偏移。NLL与五个物理点风险也非同一目标。该诊断不参与资格、教师选择或调参。",
+      "sources": [
+        "trained/*/*.txt",
+        "../batch14/selection.json:calibration.masses",
+        "run.py:heads",
+        "review_data_integrity.json:posthoc_nll_diagnostic"
+      ]
+    }
+  ],
+  "next_directions": [
+    "按预声明关闭本次conditional-rank mass recipe，不按NLL或FIT结果新增条件组/温度/支持/seed变体。",
+    "保留概率质量合法、NLL表现和物理五风险资格三个不同结论；本批实际0晋级。",
+    "不进入1439或官网；旧有效输入/评分证据无需重复审查。"
+  ],
+  "evidence": {
+    "protocol_pass_scope": "新bin/context顺序、conditional概率质量、保存head与拒绝记录通过；不表示概率置信度、性能晋级或时间泛化因果结论。",
+    "reused_evidence": "复用batch16 native37/映射、batch14 bins/支持/decoder、visible去重及signed五风险；只加载8个已训练模型做必要head重建和顺带NLL。",
+    "review_boundary": {
+      "Grid_raw_observation_CSV_read": false,
+      "sunday_labels_read": false,
+      "training_run": false,
+      "optimizer_rerun": false,
+      "saved_model_query_inference_only": true,
+      "current_FIT_truth_used_for_posthoc_NLL_only_after_model_frozen": true,
+      "parameter_selection_from_NLL": false,
+      "1439_built_or_scored": false,
+      "official_submission": false,
+      "other_reviewer_outputs_read": false,
+      "writes": [
+        "review_data_integrity.json"
+      ]
+    },
+    "training_points": {
+      "861": 15750,
+      "1150": 24420
+    },
+    "max_training_label": {
+      "861": 860,
+      "1150": 1149
+    },
+    "all_bin_labels_exact_independent_searchsorted": true,
+    "training_counts_exact_metadata_and_global14": true,
+    "model_text_files": 8,
+    "model_feature_count_all": 37,
+    "classes": 21,
+    "internal_tree_count_each_model": 1260,
+    "raw_probability_shape": [
+      8670,
+      21
+    ],
+    "reshaped_probability_shape": [
+      21,
+      289,
+      30
+    ],
+    "probability_axis_roundtrip_exact": true,
+    "maximum_probability_sum_error": 6.661338147750939e-16,
+    "maximum_teacher_mass_sum_error": 5.551115123125783e-16,
+    "maximum_joint_mass_sum_error": 4.440892098500626e-16,
+    "minimum_teacher_mass": {
+      "861": 0.011409729031517744,
+      "1150": 0.009360784751851627
+    },
+    "mass_metadata_min_max_error": 0,
+    "head_reconstruction_max_error": 0,
+    "maximum_head_abs_over_parent": 0.15,
+    "frozen_control_selection_exact": true,
+    "saved_zero_weights_exact_parent": true,
+    "actual_minFIT_gain_pct": 0,
+    "reported_minFIT_gain_pct": -2.220446049250313e-14,
+    "reported_increment_pp": -0.001249467864750109,
+    "eligible_before1439": false,
+    "selection_frozen": true,
+    "late1439_built_or_scored": false,
+    "prediction_file_exists": false,
+    "late_results_file_exists": false,
+    "accepted_upgrade": false,
+    "official_submission": false
+  },
+  "posthoc_nll_diagnostic": {
+    "scope": "Additional diagnostic only; final smoothed conditional mass vs frozen global prefix mass on 8670 already-exposed FIT points perteacher. No retraining, no parameter or candidate selection.",
+    "metric": "Mean -log(probability of observed teacher-specific midpoint bin), nats; teacher averages are descriptive, not joint-density scores or independent replications.",
+    "origins": {
+      "861": {
+        "points_per_teacher": 8670,
+        "teacher_results": [
+          {
+            "teacher": "raw_risk",
+            "conditional_final_mass_NLL_nats": 3.0257138594564386,
+            "frozen_global_mass_NLL_nats": 3.0256518386373177,
+            "conditional_minus_global_NLL_nats": 6.20208191208782e-05
+          },
+          {
+            "teacher": "log_joint",
+            "conditional_final_mass_NLL_nats": 3.026548959692081,
+            "frozen_global_mass_NLL_nats": 3.0247408795427217,
+            "conditional_minus_global_NLL_nats": 0.0018080801493591814
+          },
+          {
+            "teacher": "raw_long",
+            "conditional_final_mass_NLL_nats": 3.024548207613553,
+            "frozen_global_mass_NLL_nats": 3.0258144552302277,
+            "conditional_minus_global_NLL_nats": -0.0012662476166749315
+          },
+          {
+            "teacher": "raw_risk_absolute",
+            "conditional_final_mass_NLL_nats": 3.026397835798951,
+            "frozen_global_mass_NLL_nats": 3.025798055208713,
+            "conditional_minus_global_NLL_nats": 0.0005997805902380193
+          }
+        ],
+        "mean_teacher_conditional_NLL_nats": 3.025802215640256,
+        "mean_teacher_global_NLL_nats": 3.0255013071547454,
+        "mean_teacher_delta_nats": 0.0003009084855105648
+      },
+      "1150": {
+        "points_per_teacher": 8670,
+        "teacher_results": [
+          {
+            "teacher": "raw_risk",
+            "conditional_final_mass_NLL_nats": 3.0319888891966857,
+            "frozen_global_mass_NLL_nats": 3.033002101404849,
+            "conditional_minus_global_NLL_nats": -0.0010132122081634165
+          },
+          {
+            "teacher": "log_joint",
+            "conditional_final_mass_NLL_nats": 3.0366947617429645,
+            "frozen_global_mass_NLL_nats": 3.0319234441615786,
+            "conditional_minus_global_NLL_nats": 0.0047713175813859365
+          },
+          {
+            "teacher": "raw_long",
+            "conditional_final_mass_NLL_nats": 3.029549806723935,
+            "frozen_global_mass_NLL_nats": 3.033056573122999,
+            "conditional_minus_global_NLL_nats": -0.0035067663990639986
+          },
+          {
+            "teacher": "raw_risk_absolute",
+            "conditional_final_mass_NLL_nats": 3.0294158197631558,
+            "frozen_global_mass_NLL_nats": 3.0310589678582365,
+            "conditional_minus_global_NLL_nats": -0.0016431480950807043
+          }
+        ],
+        "mean_teacher_conditional_NLL_nats": 3.0319123193566853,
+        "mean_teacher_global_NLL_nats": 3.0322602716369156,
+        "mean_teacher_delta_nats": -0.00034795228023032365
+      }
+    },
+    "aggregate": {
+      "teacher_window_pairs": 8,
+      "conditional_better": 4,
+      "conditional_worse": 4,
+      "mean_conditional_nll_nats": 3.028857267498471,
+      "mean_global_nll_nats": 3.0288807893958305,
+      "conditional_minus_global_nll_nats": -2.3521897359657373e-05
+    },
+    "interpretation": "Mean teacher NLL is slightly worse at861 and slightly better at1150; no consistent out-of-time improvement. Does not establish time-generalization failure as the cause, and does not override the exact five-risk rejection."
+  }
+}

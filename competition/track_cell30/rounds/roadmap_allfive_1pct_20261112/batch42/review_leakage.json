@@ -1,0 +1,181 @@
+{
+  "role": "independent_development_leakage_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    "minFIT=0.02762517915050333%，未达到预登记0.1%门槛。",
+    "相对冻结batch34较强控制的增量=-0.023734211896853097个百分点，未达到+0.01个百分点；控制不可替补。"
+  ],
+  "findings": [
+    {
+      "id": "F42-01",
+      "status": "pass",
+      "finding": "两个输入NPZ与已审batch34 repair01逐字节相同，为571/860行×217实体的weekday前缀，末观察分别860/1149。时间戳全为weekday，current forecast truth不在包中；本轮未重新读取任务raw CSV或Sunday。"
+    },
+    {
+      "id": "F42-02",
+      "status": "pass",
+      "finding": "辅助阶段实际Prepared前187行精确等于history[:,30:217].T，另两行为已知时钟cos/sin；无前30目标进入辅助模型输入。完整217包可先在内存中存在，不将模型输入排除误称为目标列未被加载。辅助future目标没有真值，native QL不套用前30风险损失。"
+    },
+    {
+      "id": "F42-03",
+      "status": "pass",
+      "finding": "每个origin辅助阶段均重置GENERAL公共基座与固定seed1903，辅助300步仅使用本origin过去切片；随后导出本origin独立FP32 merged warmbase，目标阶段PEFT指向对应warm_base/origin。没有把1150信息带回861，亦未将861的目标适配器续作1150辅助初值。"
+    },
+    {
+      "id": "F42-04",
+      "status": "pass",
+      "finding": "目标core与batch34 repair01字节相同，WEIGHTS仅绑定本origin warmbase；目标Prepared前30行、时钟、所有Prepared字段、300次随机切片和分组normalizers与原34匹配。实际每阶段300条draw中，cut>=144且cut+289<=history长度，最大监督标签分别859/1148，context止于cut-1，未来时钟target为NaN。"
+    },
+    {
+      "id": "F42-05",
+      "status": "pass_with_limitation",
+      "finding": "目标风险normalizers仍使用整个外层可见prefix的lag288误差，末标签860/1149，沿用34已审规则；不是每个mini-cut重新只用其前历史归一化。辅助阶段原生QL使用既有模型切片归一化，不读取当前查询或外层FIT标签选择辅助更新。"
+    },
+    {
+      "id": "F42-06",
+      "status": "pass",
+      "finding": "新增辅助分支使用原生Trainer；未修改core导入时的Trainer，core.fit在finally恢复原Trainer/Dataset，辅助Dataset也在finally恢复，避免下一origin辅助阶段沿用目标RiskTrainer。四个最终adapter各194个F32 LoRA tensors均finite，参数名单仅lora_且基础权重冻结；每阶段新训练1,206,912参数。"
+    },
+    {
+      "id": "F42-07",
+      "status": "pass_with_evidence_limit",
+      "finding": "warmbase导出源码执行FP32 unwrap+merge及所有state tensors逐位reload断言；两个服务器记录、warmbase hash、目标fit基座hash与PEFT路径相互一致。本地未下载约478MB/origin的warmbase，审查不谎称在本地独立重放全基座tensor；已保存复合smoke三预测数组在原容差内一致，两个reload逐位一致。无外层FIT评分选择checkpoint或phase weights。"
+    },
+    {
+      "id": "F42-08",
+      "status": "pass_with_inheritance",
+      "finding": "新增信息只来自同一两个日期prefix的187辅助实体和两阶段适配，不是新日期或独立数据。总预算每origin600步且累积两次rank8更新，不能归因成等算力的纯顺序效果或仅一套1.2M总学习参数。未新增公开raw数据/任务Sunday访问；foundation来源、旧SourceS的Sunday与开发集选型继承均不能因新阶段而洗白。"
+    },
+    {
+      "id": "F42-09",
+      "status": "pass_rejection",
+      "finding": "native quantiles只由纯prefix及已知未来clock推理，后续旧decoder/cap/06 signed FIT仍只在861/1150两个曝光窗进行；无当前真值入训练或推理路由。minFIT和相对控制增量均失败，chosen=null/eligible=false，无1439、CSV或官网提交，旧失败不追认。"
+    }
+  ],
+  "next_directions": [
+    "关闭此固定辅助先行curriculum recipe，不以控制替补或从现有FIT结果追加阶段比例、顺序或子集搜索。",
+    "保留旧34及38–41失败、SourceS历史继承与本批额外训练预算；新研究方向另行预登记。"
+  ],
+  "evidence": {
+    "scope": "仅审新增两阶段信息路径、列映射/时间隔离、warmbase连接与实际拒绝。复用canonical217、34模型/decoder/normalizer和06 signed FIT有效证据。未读其他审查输出、任务Sunday或任务raw CSV，未调用训练/GPU/solver/下载。",
+    "files": [
+      "PREDECLARED.json",
+      "prepare.py",
+      "run_remote.py",
+      "lora_core34.py",
+      "CORE_REUSE.json",
+      "evaluate.py",
+      "inputs/861.npz",
+      "inputs/1150.npz",
+      "models/*/auxiliary/prepared.npz",
+      "models/*/target/prepared.npz",
+      "models/*/*/fit.json",
+      "models/*/*/step_300/adapter_config.json",
+      "models/*/*/step_300/adapter_model.safetensors",
+      "trained/*.json",
+      "trained/861.npz",
+      "trained/1150.npz",
+      "smoke/replay_fields.npz",
+      "smoke/SMOKE.json",
+      "TERMINAL.json",
+      "selection.json"
+    ],
+    "plan_sha256": "26c71323303e5b6af62fc67d83f53d76994f95d7f1ca748c8adaba900837e2a5",
+    "worker_sha256": "9c413bcead5eb2a9bb054fa9ead579248831f0765b151c652fb6d9e51b15b60d",
+    "target_core_sha256": "8c0ef03c8ce695f5c32824dd99cb3b41e2287a99911b0ebed858ca63f72cad24",
+    "core_byte_identical_to34_repair01": true,
+    "CPU_actual_input_and_draw_checks": {
+      "861": {
+        "input_sha256": "b8fda0590aa9a028dcd6be98c657fe588319794c8b294f3ef85c215225c8ce4d",
+        "history_shape": [
+          571,
+          217
+        ],
+        "aux_prepared_shape": [
+          189,
+          571
+        ],
+        "target_prepared_shape": [
+          32,
+          571
+        ],
+        "max_label_each_phase": 859,
+        "normalizer_max_label": 860,
+        "draws_each_phase": 300,
+        "aux_target_draws_equal34": true,
+        "warmbase_sha256": "4ac27ee2e95919b97001b90a6a2e4758761f79f69a3b7f777a102c466f76d296"
+      },
+      "1150": {
+        "input_sha256": "10fc85ae6725c1413561399d184abb1265d3f39ae108739250c4edefd663c946",
+        "history_shape": [
+          860,
+          217
+        ],
+        "aux_prepared_shape": [
+          189,
+          860
+        ],
+        "target_prepared_shape": [
+          32,
+          860
+        ],
+        "max_label_each_phase": 1148,
+        "normalizer_max_label": 1149,
+        "draws_each_phase": 300,
+        "aux_target_draws_equal34": true,
+        "warmbase_sha256": "68eb02acac5190cbe0bda515d1e0e9b6260b2f11b62ec493afe4672a7c950837"
+      },
+      "aux_columns_30_to216_exact": true,
+      "clock_cos_sin_from_timestamps_exact": true,
+      "training_prepared_future_covariates_all_NaN": true,
+      "target_prepared_all_fields_equal34": true,
+      "all_draws_causal_within_outer_prefix": true,
+      "target_normalizers_equal34": true,
+      "all_four_adapter_hashes_verified": true,
+      "all_four_adapter_194_LoRA_tensors_F32_finite": true,
+      "per_origin_PEFΤ_base_path_and_warmbase_hash_chain_verified": true,
+      "raw_quantiles_shape_each": [
+        21,
+        289,
+        30
+      ],
+      "raw_quantiles_finite_and_future_timestamps_exact": true
+    },
+    "smoke": {
+      "unscored_aux_steps": 2,
+      "unscored_target_steps": 2,
+      "three_arrays_saved": true,
+      "memory_reload_original_rtol": 1e-05,
+      "memory_reload_original_atol": 1,
+      "memory_reload_max_abs": 0.0,
+      "two_reloads_bitwise_CPU_verified": true,
+      "fresh_restart_final": true
+    },
+    "completed_budget": {
+      "origins": [
+        861,
+        1150
+      ],
+      "auxiliary_final_fits": 2,
+      "target_final_fits": 2,
+      "steps_per_fit": 300,
+      "seed": 1903,
+      "same_two_exposed_FIT_windows": true,
+      "additional_dates": 0
+    },
+    "performance": {
+      "min_fit_gain_pct": 0.02762517915050333,
+      "frozen34_control_minFIT_gain_pct": 0.05135939104735643,
+      "increment_pp": -0.023734211896853097,
+      "min_fit_threshold_pct": 0.1,
+      "increment_threshold_pp": 0.01,
+      "chosen_before1439": null,
+      "eligible_before1439": false,
+      "late1439_built_or_scored": false,
+      "accepted_upgrade": false,
+      "official_submission": false
+    },
+    "no_1439_or_csv_artifacts_in_batch": true
+  }
+}

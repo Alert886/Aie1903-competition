@@ -1,0 +1,257 @@
+{
+  "selected": "log_quantile40_l15_n150_joint5",
+  "user_relaxed_interval_requirement": true,
+  "retroactive_shortlist_review": true,
+  "selection_reason": "Five metrics improve on average against both strong original and previous retained candidate; every interval mean improves, and smaller worst single-metric retreat than the higher-average older candidate.",
+  "main": {
+    "mean_gain_percent": 0.4840310277940407,
+    "metric_gain_percent": {
+      "MAE": 0.1825344805905016,
+      "RMSE": 0.2406632070958814,
+      "MAPE": 0.8900732566821223,
+      "M3": 0.19645144276810855,
+      "M6": 0.9104327518335786
+    },
+    "minimum_gain_percent": -0.037848736292933616,
+    "five_each": false,
+    "five_each_with_numerical_margin_1e_6": false,
+    "four_each": false,
+    "mean_improves_each": true,
+    "descriptive_shared_time_block_percentiles": {
+      "block_steps": 36,
+      "valid_resamples": 1000,
+      "mean_95_percentiles": [
+        0.16471208883411997,
+        0.753449362204927
+      ],
+      "metric_95_percentiles": {
+        "MAE": [
+          0.11532473332945381,
+          0.2649899487394969
+        ],
+        "RMSE": [
+          0.19719578928826337,
+          0.3060350750991994
+        ],
+        "MAPE": [
+          -0.5198277851921174,
+          1.9009834506328827
+        ],
+        "M3": [
+          0.026224028338160402,
+          0.4399920305765591
+        ],
+        "M6": [
+          0.8310334646351495,
+          1.0180938035728848
+        ]
+      }
+    }
+  },
+  "previous": {
+    "mean_gain_percent": 0.4084820897109265,
+    "metric_gain_percent": {
+      "MAE": 0.027998917788163435,
+      "RMSE": 0.08504978368568672,
+      "MAPE": 1.5487245525840354,
+      "M3": 0.014472479764082724,
+      "M6": 0.3661647147326863
+    },
+    "minimum_gain_percent": -0.1104487230421114,
+    "five_each": false,
+    "five_each_with_numerical_margin_1e_6": false,
+    "four_each": false,
+    "mean_improves_each": true,
+    "descriptive_shared_time_block_percentiles": {
+      "block_steps": 36,
+      "valid_resamples": 1000,
+      "mean_95_percentiles": [
+        0.17427156391794524,
+        0.59587590412906
+      ],
+      "metric_95_percentiles": {
+        "MAE": [
+          -0.01223452723022267,
+          0.07810690734068232
+        ],
+        "RMSE": [
+          0.05076400177678381,
+          0.12876285114590352
+        ],
+        "MAPE": [
+          0.4487885372937467,
+          2.3287732889754613
+        ],
+        "M3": [
+          -0.05228138054320097,
+          0.1101927308727257
+        ],
+        "M6": [
+          0.33067000350735065,
+          0.4153062349684994
+        ]
+      }
+    }
+  },
+  "seed_sensitivity": [
+    {
+      "seed": 42,
+      "mean_gain_percent": 0.4840310277940407,
+      "all_five_average": true,
+      "mean_improved_intervals": 6,
+      "worst_metric_deterioration_percent": 0.037848736292933616
+    },
+    {
+      "seed": 1903,
+      "mean_gain_percent": 0.47421939818801384,
+      "all_five_average": true,
+      "mean_improved_intervals": 6,
+      "worst_metric_deterioration_percent": 0.022042193318005943
+    },
+    {
+      "seed": 2026,
+      "mean_gain_percent": 0.455662891860098,
+      "all_five_average": true,
+      "mean_improved_intervals": 6,
+      "worst_metric_deterioration_percent": 0.03601194382738537
+    },
+    {
+      "seed": "equal_average_diagnostic_only",
+      "mean_gain_percent": 0.4731224906533993,
+      "all_five_average": true,
+      "mean_improved_intervals": 6,
+      "worst_metric_deterioration_percent": 0.02267224398471157
+    }
+  ],
+  "shortlist": [
+    {
+      "name": "prior_log_l1_l7_n300_spareM6",
+      "mean_gain_percent": 0.5095002064731124,
+      "five_average_metrics_improve": true,
+      "mean_improved_intervals": 6,
+      "five_improved_intervals": 4,
+      "worst_metric_deterioration_percent": 0.35629665072176575,
+      "relaxed_pass": true,
+      "five_average_metrics_improve_vs_previous": false
+    },
+    {
+      "name": "first_sign3_baseline_p0.001",
+      "mean_gain_percent": 0.4899587207785161,
+      "five_average_metrics_improve": true,
+      "mean_improved_intervals": 6,
+      "five_improved_intervals": 5,
+      "worst_metric_deterioration_percent": 0.29061222771027406,
+      "relaxed_pass": true,
+      "five_average_metrics_improve_vs_previous": false
+    },
+    {
+      "name": "log_quantile40_l15_n150_joint5",
+      "mean_gain_percent": 0.4840310277940407,
+      "five_average_metrics_improve": true,
+      "mean_improved_intervals": 6,
+      "five_improved_intervals": 4,
+      "worst_metric_deterioration_percent": 0.037848736292933616,
+      "relaxed_pass": true,
+      "five_average_metrics_improve_vs_previous": true
+    },
+    {
+      "name": "first_sign3_dual_minimum_p0.001",
+      "mean_gain_percent": 0.4804696079608095,
+      "five_average_metrics_improve": true,
+      "mean_improved_intervals": 6,
+      "five_improved_intervals": 5,
+      "worst_metric_deterioration_percent": 0.220906964400025,
+      "relaxed_pass": true,
+      "five_average_metrics_improve_vs_previous": true
+    },
+    {
+      "name": "first_volatility3_baseline_p0.001",
+      "mean_gain_percent": 0.4740099761239347,
+      "five_average_metrics_improve": true,
+      "mean_improved_intervals": 6,
+      "five_improved_intervals": 5,
+      "worst_metric_deterioration_percent": 0.15710791113161537,
+      "relaxed_pass": true,
+      "five_average_metrics_improve_vs_previous": false
+    },
+    {
+      "name": "log_quantile40_l7_n150_joint5",
+      "mean_gain_percent": 0.4046087664411946,
+      "five_average_metrics_improve": true,
+      "mean_improved_intervals": 6,
+      "five_improved_intervals": 4,
+      "worst_metric_deterioration_percent": 0.05896401037497334,
+      "relaxed_pass": true,
+      "five_average_metrics_improve_vs_previous": false
+    },
+    {
+      "name": "pure1_new_joint5",
+      "mean_gain_percent": 0.3913695494853653,
+      "five_average_metrics_improve": true,
+      "mean_improved_intervals": 6,
+      "five_improved_intervals": 5,
+      "worst_metric_deterioration_percent": 0.1323269379909897,
+      "relaxed_pass": true,
+      "five_average_metrics_improve_vs_previous": true
+    },
+    {
+      "name": "linear_l1_l7_n150_joint5",
+      "mean_gain_percent": 0.3782478336060935,
+      "five_average_metrics_improve": true,
+      "mean_improved_intervals": 6,
+      "five_improved_intervals": 6,
+      "worst_metric_deterioration_percent": 0,
+      "relaxed_pass": true,
+      "five_average_metrics_improve_vs_previous": true
+    },
+    {
+      "name": "pure0_new_joint5",
+      "mean_gain_percent": 0.3669493298689819,
+      "five_average_metrics_improve": true,
+      "mean_improved_intervals": 6,
+      "five_improved_intervals": 5,
+      "worst_metric_deterioration_percent": 0.19071872606262197,
+      "relaxed_pass": true,
+      "five_average_metrics_improve_vs_previous": true
+    },
+    {
+      "name": "prior_log_l1_l7_n300_spareMAE",
+      "mean_gain_percent": 0.5956086282966733,
+      "five_average_metrics_improve": false,
+      "mean_improved_intervals": 6,
+      "five_improved_intervals": 1,
+      "worst_metric_deterioration_percent": 0.28780604678251276,
+      "relaxed_pass": false,
+      "five_average_metrics_improve_vs_previous": false
+    }
+  ],
+  "pure_lstm": {
+    "selected": "direct_log_metric4_early@225",
+    "selection_uses_confirmation": false,
+    "all_history_exposed": true,
+    "baseline": "old pure LSTM log_metric25 300 steps seed42",
+    "development_gain_percent": -0.22402596999870905,
+    "six_fold_gain_percent": 0.1935244109792067,
+    "six_fold_fusion_gap_percent": 5.821166932392896,
+    "all_five_each_origin": false,
+    "all_four_each_origin": false,
+    "worst_metric_deterioration_percent": 3.588700228379227,
+    "charged_gpu_stage_hours": 0.09840850265696645,
+    "pure_inference_median_ms": 0.8017956279218197,
+    "note": "All stages use only raw competition data for learning. External predictions occur only in evaluation code. Same-model seed average is reported separately, never mixed with external models.",
+    "six_fold_old_pure_ensemble_gap_percent": 0.39585625174145544,
+    "six_fold_latest_light_cycle_gain_percent": 2.557690307645133
+  },
+  "budget": {
+    "previous_recorded_gpu_stage_hours": 2.536481540144887,
+    "new_pure_gpu_stage_hours": 0.09840850265696645,
+    "new_review_gpu_stage_seconds": 72.21781551092863,
+    "recorded_cumulative_hours": 2.6549505471104444,
+    "limit_hours": 48,
+    "note": "Stage wall time, not full-utilization GPU compute. Small profiling calls remain outside exact ledger; adding a conservative 60-second allowance still remains far below the limit."
+  },
+  "csv_sha256": "ceda83a2985afe755d831f741027b5911619dd3ce988d1451774f6a3eb1ae83f",
+  "submitted": false,
+  "blind_evaluation": false,
+  "source_sha256": "a1dd8b7c7d85e19fc5959f060cbaf7dbee4a02492719398fe9340006383af1cc"
+}

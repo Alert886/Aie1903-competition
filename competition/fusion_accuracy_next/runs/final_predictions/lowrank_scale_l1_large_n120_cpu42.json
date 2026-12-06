@@ -1,0 +1,50 @@
+{
+  "path": "数据竞赛\\fusion_accuracy_next\\runs\\final_predictions\\lowrank_scale_l1_large_n120_cpu42.csv",
+  "sha256": "e3730cef85e52329d86d21c8e64930a1acc9cc944d41c8e51b4fd6b474291a3a",
+  "rows": 289,
+  "target_columns": 217,
+  "finite_nonnegative": true,
+  "schema_valid": true,
+  "name": "lowrank_scale_l1_large_n120",
+  "seeds": [
+    42
+  ],
+  "tree_weights": [
+    {
+      "path": "fusion_accuracy_next\\runs\\experts\\lowrank_scale_l1_large\\seed42\\1728\\model.txt",
+      "sha256": "cad42fe2e0833baeceac95698a2107e336162beb2a8ed4ab3c9bd8f9ed9d9bd7",
+      "maximum_absolute_difference": 0.0
+    }
+  ],
+  "current_weights": {
+    "fusion_balanced\\followup_diverse\\runs\\trees\\linear_l1_l7_n150\\1728\\model.txt": "187ae06fa02037e4f701b78828294867b737685a4ffa6d150dc711dd9c971edb",
+    "fusion_balanced\\followup_diverse\\runs\\trees\\log_quantile40_l15_n150\\1728\\model.txt": "03c6bdc91d7d4ca12144ff43a94aa3c40ee34f7295f6db1bffcf814e4952948c",
+    "fusion_next\\runs\\selected_tree\\1728\\log_l1_l7_n300.txt": "e184152ea33fbc31c31df06e44b24adda868c35caa475e388f1606500a9a2b0d",
+    "fusion_next\\runs\\neural\\cycle_lstm_l144_q0.4_m0.25_k73\\seed42\\1728\\step0600.pt": "98ab9338fe33e5c8c0b4ee75fa6aa23ddf1225dc0f5b0491f72a9193a3e9a6ea"
+  },
+  "current_checks": [
+    {
+      "kind": "linear",
+      "maximum_absolute_difference": 0.0
+    },
+    {
+      "kind": "quantile",
+      "maximum_absolute_difference": 0.0
+    },
+    {
+      "kind": "log",
+      "maximum_absolute_difference": 0.0
+    },
+    {
+      "kind": "cycle_lstm",
+      "maximum_absolute_difference": 20.0,
+      "relative_tolerance": 0.0002,
+      "absolute_tolerance": 1
+    },
+    {
+      "kind": "current_quantile15",
+      "maximum_absolute_difference": 0.24591165431775153
+    }
+  ],
+  "maximum_current_cpu_rounding_difference": 0.24919145595049486
+}

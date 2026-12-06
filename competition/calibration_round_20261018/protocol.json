@@ -1,0 +1,15 @@
+{
+  "status": "registered_before_confirmation",
+  "development": [720,864,1008],
+  "confirmation": [576,1152,1439],
+  "final": 1728,
+  "current_reference": "temporal_round_20261018/runs/joint_final/distribution_balanced_exclude_none",
+  "fixed_target": "accuracy_seed_next/runs/objective_blend/equal_average",
+  "branches": ["calibration_continuation_20261018","calibration_loadshape_20261018","foundation_smoothclock_20261018","lstm_member_swap_20261018"],
+  "acceptance": "Against BOTH current and fixed target: at least4 strictly improved mean metric ratios; overall mean ratio below1; majority of six windows lower; every fold/metric ratio <=1.02+1e-8. Strict gain tolerance1e-8. Prefer5 improved means.",
+  "selection": "Freeze each branch first. Rank all fused candidates before confirmation by five current metric wins first, then fixed-target DEV mean gain, then name. Select the first frozen-ranked candidate that passes six-window acceptance. Never choose by confirmation gain or add parameters after confirmation. Pure LSTM is a separate comparison, not a new fusion input in this round.",
+  "source_binding": "global_frozen.json must hash all branch protocols, frozen records, audits and confirmation scripts before confirmation is authorized.",
+  "budget": "Finite registered searches only. Serial GPU for foundation branch; pure member branch uses cached DEV predictions unless a fixed candidate qualifies.",
+  "limitations": "All six intervals have been used historically and overlap. These are exploratory backtests, not independent blind validation. No official competition submission.",
+  "publication": "Publish verified source/results to existing GitHub repository. Keep previous default unless acceptance passes. Preserve frozen prior bytes and old releases."
+}

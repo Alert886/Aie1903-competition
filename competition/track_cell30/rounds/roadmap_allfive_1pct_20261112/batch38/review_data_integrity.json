@@ -1,0 +1,377 @@
+{
+  "role": "data_integrity",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "review_finalized": true,
+  "blockers": [],
+  "scope": "仅审batch38新增公开数据来源/质量/留出边界、public-only训练与保存数值、公开两风险筛选、私有五头及实际评分。复用旧有效源模型/父预测/weekday评分契约；未执行GPU、模型、fit或solver，未下载或重训。",
+  "findings": [
+    {
+      "id": "D38-01",
+      "severity": "info",
+      "conclusion": "公开corpus的来源列/单位处理符合原作者说明，本地数据质量与receipt准确。",
+      "detail": "原作者readme明确每2016×720周文件由144组每组5列组成，第一列realOD、其余四列gravity/tomogravity估计；acquire及resume均只取[:,::5]并×100换算bytes/5min，不按私有目标缩放、裁异常或填补零。15份来源receipt登记X06..X20、列0,5,...,715和gzip SHA/shape；保存readme SHA吻合。独立校验本机corpus SHA ae55c7c2e5b8c32e7a75dae49e442bc0939059327d3d45949e68ba3b6484022c，实际30240×144 FP32，train24192与held6048全部有限非负。独立profile与质量表逐值相同：零点131751/41341、全零行0、常数列0、train重复288、held内部重复0。每周零计数对应保存corpus，原receipt最大F32相对roundoff 5.960461280098467e-8。未添加不明时区/daystart的clock或跨数据时间对齐。",
+      "evidence": [
+        "public_source_readme.txt",
+        "acquire_public.py",
+        "acquire_public_resume01.py",
+        "PUBLIC_DATA_QUALITY.json",
+        "C:/Users/poror/AppData/Local/Temp/aie1903-abilene-domain-20261112/public_dataset.npz"
+      ],
+      "limitation": "本机只有已校验SHA的processed corpus，无原15个gz；本审依据readme+固定acquisition代码+原来源SHA/quality receipt核列选择/×100与舍入，未宣称重新解压所有raw源文件。零按原始记录保留，来源未提供missing sentinel，不能进一步保证零的采集含义。"
+    },
+    {
+      "id": "D38-02",
+      "severity": "info",
+      "conclusion": "原名义留出块的重复失败成立并保留；六个预定评分目标没有训练相等向量。",
+      "detail": "独立复核train行7776..8063与8064..8351逐位相等；train尾23904..24191与held首24192..24479逐位相等。所有held与train相同的144维向量恰为这288行。DUPLICATE_CHECK的original_partition_eligible=false和原failure原样保留。corpus/原计划六origin仍为24768,25632,26784,27648,28800,29664，未换分区、删值或移窗口；独立full-vector去重后各289步评分目标与train相等144维向量数全0，与VALIDATION_TARGET_CHECK一致。目标窗口均事先设在各周+576/+1440，允许已观察prefix context有重复，不能把整个三周rawblock称为全盲。训练内重复仍是原源值权重，不是新增独立观测。",
+      "evidence": [
+        "DUPLICATE_CHECK.json",
+        "VALIDATION_TARGET_CHECK.json",
+        "check_public_overlap.py",
+        "PREDECLARED.json",
+        "公开corpus"
+      ],
+      "limitation": "零144维向量相等只证明此次精确重复诊断未触及固定评分目标，不证明独立同分布、无部分OD重复或foundation预训练未见。公开六窗口只承担所登记finetune筛选，不能代替Cell30新盲日期。"
+    },
+    {
+      "id": "D38-03",
+      "severity": "info",
+      "conclusion": "public-only 300步训练与公开两风险筛选数值真实，smoke三数组可独立核验。",
+      "detail": "固定worker仅传公开series[:24192]给原生Chronos fit，无private packet/held labels训练、无旧task auxiliary；300个draw均cut>=576、context为前576、label_end<24192，最大实际label24047，group144无cov。实际adapter194个有限F32 LoRA张量、1206912参数，rank8 alpha16、300步日志有限；step300与trainer final adapter/config逐字节一致、SHA 822d6c9963461fdb8328e8ef43b1bd3612234893d17d7399da287aa4403a7668，冻结记录在筛选前且没有held/private评分声明。独立从12份保存21Q和真实公开目标复算：q50用于MAE，中点mass物理支持均值用于MSE，pooled先平均各等量窗口MSE再开方为RMSE；公开MAE+3.3708991826067236%、RMSE+0.7708677678491038%，最差窗口+0.4681982674173524%，全部与记录精确相同，public gate通过。三份保存smoke数组memory/reload1/reload2 shape21×289×144，原rtol1e-5/atol1通过且memory-reload max0、两个reload逐位相同。",
+      "evidence": [
+        "run_remote.py:fit",
+        "run_remote.py:public_risk",
+        "models/public_domain/*",
+        "trained/ADAPTER_FREEZE.json",
+        "trained/public_forecasts.npz",
+        "trained/PUBLIC_SCREEN.json",
+        "smoke/replay_fields.npz"
+      ],
+      "limitation": "公开MAE/RMSE来自两个不同固定动作，不是同一提交预测同时改善两项；21Q是模型预测，不能当作原公开观测。actual training slice correctness由原运行shadow-RNG断言/固定corpus/300draws支撑，未重跑训练。"
+    },
+    {
+      "id": "D38-04",
+      "severity": "info",
+      "conclusion": "同一公开adapter的私有五头与实际分数准确，未达标拒绝正确。",
+      "detail": "两份私有原输入NPZ与已审33逐字节一致，输出input/adapter SHA准确，两窗均同一固定public adapter、原生group32、未来30target无known值。独立对保存原生21Q作非负排序、固定mass五动作、先减源S再±15%S cap，fit_heads两份逐位相同；保存signed/split关系和L1约束成立。按weekday真值和真实300000/1000000掩码独立复算五项，记录最大差3.34e-14pp，actual minFIT=0.005146204411432542%、对冻结控制增量=-0.046213186635923886pp，均未过>=0.1%和增量>=0.01pp，chosen=None/eligible=false。无1439/CSV/官网。原本机TLS与远端DNS失败记录均保留，恢复只复用完整gzip/下载缺失公开源，不改列/scale/partition/窗口。",
+      "evidence": [
+        "evaluate.py",
+        "selection.json",
+        "fit_heads.npz",
+        "inputs/*",
+        "trained/861.npz",
+        "trained/1150.npz",
+        "LOCAL_ACQUISITION_FAILURE.json",
+        "acquisition01_TERMINAL.json",
+        "SETUP_TERMINAL.json"
+      ],
+      "limitation": "私有forecast使用手工Prepared clock顺序sin/cos，33的字典预处理是cos/sin；两条已知时钟语义/时间戳一致，但不能称Prepared矩阵与33逐位相同。本轮未另存私有Prepared/actual input矩阵，故核输入packet+固定forecast代码+actual group/mask运行断言；未重新运行GPU验证该协变量行置换的数值等价性。此差异没有已证实评分或泄漏问题，也不改变失败结论。"
+    }
+  ],
+  "next_directions": [
+    "保持batch38关闭、0晋级，无1439或CSV。保留公开整段留出重复失败及限定六固定目标的解释，不改写为整三周全盲或把公开收益计入官网目标。"
+  ],
+  "evidence": {
+    "method": "只读本地JSON/源码/NPZ/safetensors，NumPy检查公开corpus质量/重复/固定目标、saved smoke、adapter、12份公开预测和两份私有五头/实际评分。没有运行训练、模型、求解器或下载，没有访问Cell30 Sunday、原始私有全周CSV或其他审查报告。",
+    "public": {
+      "public_corpus": {
+        "sha256": "ae55c7c2e5b8c32e7a75dae49e442bc0939059327d3d45949e68ba3b6484022c",
+        "shape": [
+          30240,
+          144
+        ],
+        "dtype": "float32",
+        "profiles": {
+          "training": {
+            "shape": [
+              24192,
+              144
+            ],
+            "nonfinite": 0,
+            "negative": 0,
+            "zero_points": 131751,
+            "all_zero_rows": 0,
+            "constant_columns": 0,
+            "duplicate_value_rows": 288,
+            "physical_value_quantiles": [
+              0,
+              0,
+              332926000,
+              6790486809.599997,
+              243630899200
+            ]
+          },
+          "finetune_heldout": {
+            "shape": [
+              6048,
+              144
+            ],
+            "nonfinite": 0,
+            "negative": 0,
+            "zero_points": 41341,
+            "all_zero_rows": 0,
+            "constant_columns": 0,
+            "duplicate_value_rows": 0,
+            "physical_value_quantiles": [
+              0,
+              0,
+              308226064,
+              6266970859.520002,
+              193492402176
+            ]
+          }
+        },
+        "measured_column_indices_source_receipts_exact": true,
+        "reported_max_f32_roundoff": 5.960461280098467e-08,
+        "source_readme_multiply100_matches_acquisition_code": true,
+        "original288_cross_boundary_duplicate_preserved": true,
+        "original288_training_duplicate_preserved": true,
+        "all_shared_holdout_rows_first_last_count": [
+          24192,
+          24479,
+          288
+        ],
+        "frozen6_origins": [
+          24768,
+          25632,
+          26784,
+          27648,
+          28800,
+          29664
+        ],
+        "score_target144vector_matches_training": {
+          "24768": 0,
+          "25632": 0,
+          "26784": 0,
+          "27648": 0,
+          "28800": 0,
+          "29664": 0
+        },
+        "full_raw_holdout_independent": false,
+        "public_forecasts_are_predictions_not_raw_corpus": true
+      },
+      "public_screen": {
+        "pooled_base_mae_rmse": [
+          244701828.97845867,
+          1392752309.677029
+        ],
+        "pooled_domain_mae_rmse": [
+          236453177.0256001,
+          1382016031.0357547
+        ],
+        "pooled_gain_pct": [
+          3.3708991826067236,
+          0.7708677678491038
+        ],
+        "perwindow_gain_pct": [
+          [
+            1.6863340002815974,
+            1.6610378923194613
+          ],
+          [
+            3.6751768669989415,
+            3.1326771269682863
+          ],
+          [
+            3.406380560334321,
+            4.165372271358847
+          ],
+          [
+            4.068145588983874,
+            0.4681982674173524
+          ],
+          [
+            2.784923206429224,
+            2.607987835332426
+          ],
+          [
+            5.04293895112915,
+            3.802053889901824
+          ]
+        ],
+        "worst_perwindow_gain_pct": 0.4681982674173524,
+        "all_public_score_arrays_finite": true,
+        "public_raw_Q_negative_counts": {
+          "base_24768": 32372,
+          "base_25632": 23478,
+          "base_26784": 36237,
+          "base_27648": 31357,
+          "base_28800": 42764,
+          "base_29664": 23162,
+          "domain_24768": 23928,
+          "domain_25632": 19053,
+          "domain_26784": 26805,
+          "domain_27648": 24526,
+          "domain_28800": 33585,
+          "domain_29664": 18752
+        },
+        "passed": true
+      },
+      "smoke": {
+        "shape": [
+          21,
+          289,
+          144
+        ],
+        "canonical_vs_reload_max_abs": 0,
+        "two_reload_bitwise": true,
+        "three_fields_saved": true
+      },
+      "training": {
+        "actual_steps": 300,
+        "draw_count": 300,
+        "max_label": 24047,
+        "label_max_less_than_training_end": true,
+        "native_quantile_loss_only": true,
+        "no_private_or_public_holdout_labels": true,
+        "LoRA_finite_f32_tensors": 194,
+        "LoRA_parameter_count": 1206912,
+        "adapter_sha256": "822d6c9963461fdb8328e8ef43b1bd3612234893d17d7399da287aa4403a7668",
+        "callback_and_final_files_bitwise": true,
+        "canonical_core34_exactcopy": true,
+        "private_observations_in_training": false
+      },
+      "acquisition": {
+        "preserved_local_TLS_failure": {
+          "stage": "firstsourceREADMEbeforeanyrawdata",
+          "error": "Windows Python3.13 urllib SSLCertVerificationError unable to get local issuer certificate",
+          "new_training": false,
+          "source_files_downloaded": 0,
+          "TLS_verification_disabled": false
+        },
+        "preserved_DNS_failure": {
+          "status": "failed",
+          "error": "URLError(gaierror(-2, 'Name or service not known'))",
+          "new_training": false
+        },
+        "resume_setup": {
+          "status": "complete",
+          "corpus_sha256": "ae55c7c2e5b8c32e7a75dae49e442bc0939059327d3d45949e68ba3b6484022c",
+          "corpus_path": "/tmp/aie1903-abilene-domain-20261112/public_dataset.npz",
+          "new_packages_installed": [],
+          "private_data_accessed": false,
+          "resume_after_diagnosed_DNS_failure": true,
+          "original_failure_preserved": "acquisition01_TERMINAL.json"
+        },
+        "raw_gz_not_present_locally_for_redecoding": true
+      }
+    },
+    "private": {
+      "private": {
+        "861": {
+          "input_bitwise_parent33": true,
+          "same_frozen_adapter_sha256": "822d6c9963461fdb8328e8ef43b1bd3612234893d17d7399da287aa4403a7668",
+          "actual_group_counts": [
+            32
+          ],
+          "future_target_rows_all_unknown_recorded": true,
+          "native_q_shape": [
+            21,
+            289,
+            30
+          ],
+          "raw_q_dtype": "float32",
+          "output_sha256": "f1bc0e6822571f1979ce8d5aea8dd82c1170a833ca8f1b2bc9d3e48b79414aed",
+          "raw_negative_values": 660,
+          "raw_out_of_order_pairs": 37,
+          "decoded_heads_max_abs_error": 0,
+          "cap_counts_by_head": [
+            1657,
+            4211,
+            3164,
+            3424,
+            4481
+          ],
+          "actual_metrics": [
+            405966.09687621094,
+            777215.4610711681,
+            32.99715261739814,
+            30.10358671638918,
+            26.30139914412731
+          ],
+          "actual_gain_pct": [
+            0.022918275867067628,
+            0.005490915987482747,
+            0.005146204412953548,
+            0.01788649837023426,
+            0.005146204411432542
+          ],
+          "recorded_gain_error_pp": 3.3306690738754696e-14,
+          "actual_source_ratio_min_max": [
+            0.9752025405850859,
+            1.0193020571784543
+          ]
+        },
+        "1150": {
+          "input_bitwise_parent33": true,
+          "same_frozen_adapter_sha256": "822d6c9963461fdb8328e8ef43b1bd3612234893d17d7399da287aa4403a7668",
+          "actual_group_counts": [
+            32
+          ],
+          "future_target_rows_all_unknown_recorded": true,
+          "native_q_shape": [
+            21,
+            289,
+            30
+          ],
+          "raw_q_dtype": "float32",
+          "output_sha256": "230a1b509270219ca9b479060f4894bee597c8a1b2d7f12944991d1a3f25954b",
+          "raw_negative_values": 571,
+          "raw_out_of_order_pairs": 9,
+          "decoded_heads_max_abs_error": 0,
+          "cap_counts_by_head": [
+            1397,
+            4411,
+            2856,
+            3092,
+            4261
+          ],
+          "actual_metrics": [
+            408865.16015487304,
+            788460.6863858463,
+            32.55671093988276,
+            29.50010862736751,
+            25.488527135097232
+          ],
+          "actual_gain_pct": [
+            0.023544622596427534,
+            0.0051462044128425255,
+            0.05112731711413021,
+            0.005146204414052669,
+            0.04967691984454348
+          ],
+          "recorded_gain_error_pp": 1.1102230246251565e-14,
+          "actual_source_ratio_min_max": [
+            0.9766064461034729,
+            1.0193020571784543
+          ]
+        }
+      },
+      "selection": {
+        "record_minFIT_gain_pct": 0.005146204411432542,
+        "actual_minFIT_gain_pct": 0.005146204411432542,
+        "private_increment_pp": -0.046213186635923886,
+        "signed_weight_L1": 0.35426273961484983,
+        "split_weight_sum": 0.35677271056788606,
+        "public_gate_pass": true,
+        "private_gate_pass": false,
+        "chosen": null,
+        "no1439": true,
+        "noCSV": true
+      },
+      "artifacts": {
+        "no_raw_public_gz_in_batch": true,
+        "no_public_corpus_in_batch": true,
+        "public_forecasts_are_native_predictions": true,
+        "private_query_clock_manual_order": [
+          "sin",
+          "cos"
+        ],
+        "no_saved_private_prepared_matrix": true
+      }
+    },
+    "source_artifact_boundary": "原raw gz与processed public corpus不在batch38目录；public_forecasts.npz为预测而非raw observation。公开corpus仅使用已授权本机Temp cache，未写入项目。",
+    "metric_contract": "私有MAE/RMSE原物理流量、三MAPE百分比，threshold作用于真实y>=300000和y>=1000000；旧weekday/30Cell及父源继承证据复用。"
+  }
+}

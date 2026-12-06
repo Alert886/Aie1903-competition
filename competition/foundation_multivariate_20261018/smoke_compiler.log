@@ -1,0 +1,136 @@
+/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/triton/language/core.py:2625: UserWarning: tl.make_block_ptr is deprecated. Use TensorDescriptor or tl.make_tensor_descriptor instead.
+  warn("tl.make_block_ptr is deprecated. Use TensorDescriptor or tl.make_tensor_descriptor instead.")
+[1/8] c++ -MMD -MF flashrnn.o.d -DTORCH_EXTENSION_NAME=slstm_HS512BS8NH4NS4DbDBbDRbDWbDGbDSbDAbNGR4NGW4NGI4NGT4SA1UDB1GRCV0G -DTORCH_API_INCLUDE_EXTENSION_H -isystem /ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/torch/include -isystem /ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -isystem /root/.cache/aie1903-cuda13-20261018/nvidia/cu13/include -isystem /root/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/include/python3.12 -fPIC -std=c++20 -DFLASHRNN_HIDDEN_SIZE=512 -DFLASHRNN_BATCH_SIZE=8 -DFLASHRNN_NUM_HEADS=4 -DFLASHRNN_NUM_STATES=4 -DFLASHRNN_DTYPE=__nv_bfloat16 -DFLASHRNN_DTYPE_B=__nv_bfloat16 -DFLASHRNN_DTYPE_R=__nv_bfloat16 -DFLASHRNN_DTYPE_W=__nv_bfloat16 -DFLASHRNN_DTYPE_G=__nv_bfloat16 -DFLASHRNN_DTYPE_S=__nv_bfloat16 -DFLASHRNN_DTYPE_A=__nv_bfloat16 -DFLASHRNN_NUM_GATES_R=4 -DFLASHRNN_NUM_GATES_W=4 -DFLASHRNN_NUM_GATES_I=4 -DFLASHRNN_NUM_GATES_T=4 -DFLASHRNN_SIMPLE_AGG=true -DFLASHRNN_USE_DTYPE_BFLOAT16=1 -DFLASHRNN_GRADIENT_RECURRENT_CLIPVAL_VALID=false -DFLASHRNN_GRADIENT_RECURRENT_CLIPVAL=0.0 -DFLASHRNN_FORWARD_CLIPVAL_VALID=false -DFLASHRNN_FORWARD_CLIPVAL=0.0 -U__CUDA_NO_HALF_OPERATORS__ -U__CUDA_NO_HALF_CONVERSIONS__ -U__CUDA_NO_BFLOAT16_OPERATORS__ -U__CUDA_NO_BFLOAT16_CONVERSIONS__ -U__CUDA_NO_BFLOAT162_OPERATORS__ -U__CUDA_NO_BFLOAT162_CONVERSIONS__ -c /ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/flashrnn/flashrnn/alternating/flashrnn.cc -o flashrnn.o 
+FAILED: [code=1] flashrnn.o 
+c++ -MMD -MF flashrnn.o.d -DTORCH_EXTENSION_NAME=slstm_HS512BS8NH4NS4DbDBbDRbDWbDGbDSbDAbNGR4NGW4NGI4NGT4SA1UDB1GRCV0G -DTORCH_API_INCLUDE_EXTENSION_H -isystem /ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/torch/include -isystem /ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -isystem /root/.cache/aie1903-cuda13-20261018/nvidia/cu13/include -isystem /root/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/include/python3.12 -fPIC -std=c++20 -DFLASHRNN_HIDDEN_SIZE=512 -DFLASHRNN_BATCH_SIZE=8 -DFLASHRNN_NUM_HEADS=4 -DFLASHRNN_NUM_STATES=4 -DFLASHRNN_DTYPE=__nv_bfloat16 -DFLASHRNN_DTYPE_B=__nv_bfloat16 -DFLASHRNN_DTYPE_R=__nv_bfloat16 -DFLASHRNN_DTYPE_W=__nv_bfloat16 -DFLASHRNN_DTYPE_G=__nv_bfloat16 -DFLASHRNN_DTYPE_S=__nv_bfloat16 -DFLASHRNN_DTYPE_A=__nv_bfloat16 -DFLASHRNN_NUM_GATES_R=4 -DFLASHRNN_NUM_GATES_W=4 -DFLASHRNN_NUM_GATES_I=4 -DFLASHRNN_NUM_GATES_T=4 -DFLASHRNN_SIMPLE_AGG=true -DFLASHRNN_USE_DTYPE_BFLOAT16=1 -DFLASHRNN_GRADIENT_RECURRENT_CLIPVAL_VALID=false -DFLASHRNN_GRADIENT_RECURRENT_CLIPVAL=0.0 -DFLASHRNN_FORWARD_CLIPVAL_VALID=false -DFLASHRNN_FORWARD_CLIPVAL=0.0 -U__CUDA_NO_HALF_OPERATORS__ -U__CUDA_NO_HALF_CONVERSIONS__ -U__CUDA_NO_BFLOAT16_OPERATORS__ -U__CUDA_NO_BFLOAT16_CONVERSIONS__ -U__CUDA_NO_BFLOAT162_OPERATORS__ -U__CUDA_NO_BFLOAT162_CONVERSIONS__ -c /ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/flashrnn/flashrnn/alternating/flashrnn.cc -o flashrnn.o 
+c++: error: unrecognized command line option ‘-std=c++20’; did you mean ‘-std=c++2a’?
+[2/8] /root/.cache/aie1903-cuda13-20261018/nvidia/cu13/bin/nvcc -MD -MF flashrnn_backward.cuda.o.d -DTORCH_EXTENSION_NAME=slstm_HS512BS8NH4NS4DbDBbDRbDWbDGbDSbDAbNGR4NGW4NGI4NGT4SA1UDB1GRCV0G -DTORCH_API_INCLUDE_EXTENSION_H -isystem /ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/torch/include -isystem /ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -isystem /root/.cache/aie1903-cuda13-20261018/nvidia/cu13/include -isystem /root/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -Xptxas="-v" -gencode arch=compute_80,code=compute_80 -res-usage --use_fast_math -O3 -Xptxas -O3 --extra-device-vectorization -DFLASHRNN_HIDDEN_SIZE=512 -DFLASHRNN_BATCH_SIZE=8 -DFLASHRNN_NUM_HEADS=4 -DFLASHRNN_NUM_STATES=4 -DFLASHRNN_DTYPE=__nv_bfloat16 -DFLASHRNN_DTYPE_B=__nv_bfloat16 -DFLASHRNN_DTYPE_R=__nv_bfloat16 -DFLASHRNN_DTYPE_W=__nv_bfloat16 -DFLASHRNN_DTYPE_G=__nv_bfloat16 -DFLASHRNN_DTYPE_S=__nv_bfloat16 -DFLASHRNN_DTYPE_A=__nv_bfloat16 -DFLASHRNN_NUM_GATES_R=4 -DFLASHRNN_NUM_GATES_W=4 -DFLASHRNN_NUM_GATES_I=4 -DFLASHRNN_NUM_GATES_T=4 -DFLASHRNN_SIMPLE_AGG=true -DFLASHRNN_USE_DTYPE_BFLOAT16=1 -DFLASHRNN_GRADIENT_RECURRENT_CLIPVAL_VALID=false -DFLASHRNN_GRADIENT_RECURRENT_CLIPVAL=0.0 -DFLASHRNN_FORWARD_CLIPVAL_VALID=false -DFLASHRNN_FORWARD_CLIPVAL=0.0 -U__CUDA_NO_HALF_OPERATORS__ -U__CUDA_NO_HALF_CONVERSIONS__ -U__CUDA_NO_BFLOAT16_OPERATORS__ -U__CUDA_NO_BFLOAT16_CONVERSIONS__ -U__CUDA_NO_BFLOAT162_OPERATORS__ -U__CUDA_NO_BFLOAT162_CONVERSIONS__ -static-global-template-stub=false -std=c++20 -c /ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/flashrnn/flashrnn/alternating/flashrnn_backward.cu -o flashrnn_backward.cuda.o 
+FAILED: [code=1] flashrnn_backward.cuda.o 
+/root/.cache/aie1903-cuda13-20261018/nvidia/cu13/bin/nvcc -MD -MF flashrnn_backward.cuda.o.d -DTORCH_EXTENSION_NAME=slstm_HS512BS8NH4NS4DbDBbDRbDWbDGbDSbDAbNGR4NGW4NGI4NGT4SA1UDB1GRCV0G -DTORCH_API_INCLUDE_EXTENSION_H -isystem /ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/torch/include -isystem /ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -isystem /root/.cache/aie1903-cuda13-20261018/nvidia/cu13/include -isystem /root/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -Xptxas="-v" -gencode arch=compute_80,code=compute_80 -res-usage --use_fast_math -O3 -Xptxas -O3 --extra-device-vectorization -DFLASHRNN_HIDDEN_SIZE=512 -DFLASHRNN_BATCH_SIZE=8 -DFLASHRNN_NUM_HEADS=4 -DFLASHRNN_NUM_STATES=4 -DFLASHRNN_DTYPE=__nv_bfloat16 -DFLASHRNN_DTYPE_B=__nv_bfloat16 -DFLASHRNN_DTYPE_R=__nv_bfloat16 -DFLASHRNN_DTYPE_W=__nv_bfloat16 -DFLASHRNN_DTYPE_G=__nv_bfloat16 -DFLASHRNN_DTYPE_S=__nv_bfloat16 -DFLASHRNN_DTYPE_A=__nv_bfloat16 -DFLASHRNN_NUM_GATES_R=4 -DFLASHRNN_NUM_GATES_W=4 -DFLASHRNN_NUM_GATES_I=4 -DFLASHRNN_NUM_GATES_T=4 -DFLASHRNN_SIMPLE_AGG=true -DFLASHRNN_USE_DTYPE_BFLOAT16=1 -DFLASHRNN_GRADIENT_RECURRENT_CLIPVAL_VALID=false -DFLASHRNN_GRADIENT_RECURRENT_CLIPVAL=0.0 -DFLASHRNN_FORWARD_CLIPVAL_VALID=false -DFLASHRNN_FORWARD_CLIPVAL=0.0 -U__CUDA_NO_HALF_OPERATORS__ -U__CUDA_NO_HALF_CONVERSIONS__ -U__CUDA_NO_BFLOAT16_OPERATORS__ -U__CUDA_NO_BFLOAT16_CONVERSIONS__ -U__CUDA_NO_BFLOAT162_OPERATORS__ -U__CUDA_NO_BFLOAT162_CONVERSIONS__ -static-global-template-stub=false -std=c++20 -c /ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/flashrnn/flashrnn/alternating/flashrnn_backward.cu -o flashrnn_backward.cuda.o 
+nvcc warning : The -std=c++20 flag is not supported with the configured host compiler. Flag will be ignored.
+/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/flashrnn/flashrnn/alternating/flashrnn_backward.cu:22:10: fatal error: cublas_v2.h: No such file or directory
+   22 | #include <cublas_v2.h>
+      |          ^~~~~~~~~~~~~
+compilation terminated.
+[3/8] /root/.cache/aie1903-cuda13-20261018/nvidia/cu13/bin/nvcc -MD -MF flashrnn_forward.cuda.o.d -DTORCH_EXTENSION_NAME=slstm_HS512BS8NH4NS4DbDBbDRbDWbDGbDSbDAbNGR4NGW4NGI4NGT4SA1UDB1GRCV0G -DTORCH_API_INCLUDE_EXTENSION_H -isystem /ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/torch/include -isystem /ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -isystem /root/.cache/aie1903-cuda13-20261018/nvidia/cu13/include -isystem /root/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -Xptxas="-v" -gencode arch=compute_80,code=compute_80 -res-usage --use_fast_math -O3 -Xptxas -O3 --extra-device-vectorization -DFLASHRNN_HIDDEN_SIZE=512 -DFLASHRNN_BATCH_SIZE=8 -DFLASHRNN_NUM_HEADS=4 -DFLASHRNN_NUM_STATES=4 -DFLASHRNN_DTYPE=__nv_bfloat16 -DFLASHRNN_DTYPE_B=__nv_bfloat16 -DFLASHRNN_DTYPE_R=__nv_bfloat16 -DFLASHRNN_DTYPE_W=__nv_bfloat16 -DFLASHRNN_DTYPE_G=__nv_bfloat16 -DFLASHRNN_DTYPE_S=__nv_bfloat16 -DFLASHRNN_DTYPE_A=__nv_bfloat16 -DFLASHRNN_NUM_GATES_R=4 -DFLASHRNN_NUM_GATES_W=4 -DFLASHRNN_NUM_GATES_I=4 -DFLASHRNN_NUM_GATES_T=4 -DFLASHRNN_SIMPLE_AGG=true -DFLASHRNN_USE_DTYPE_BFLOAT16=1 -DFLASHRNN_GRADIENT_RECURRENT_CLIPVAL_VALID=false -DFLASHRNN_GRADIENT_RECURRENT_CLIPVAL=0.0 -DFLASHRNN_FORWARD_CLIPVAL_VALID=false -DFLASHRNN_FORWARD_CLIPVAL=0.0 -U__CUDA_NO_HALF_OPERATORS__ -U__CUDA_NO_HALF_CONVERSIONS__ -U__CUDA_NO_BFLOAT16_OPERATORS__ -U__CUDA_NO_BFLOAT16_CONVERSIONS__ -U__CUDA_NO_BFLOAT162_OPERATORS__ -U__CUDA_NO_BFLOAT162_CONVERSIONS__ -static-global-template-stub=false -std=c++20 -c /ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/flashrnn/flashrnn/alternating/flashrnn_forward.cu -o flashrnn_forward.cuda.o 
+FAILED: [code=1] flashrnn_forward.cuda.o 
+/root/.cache/aie1903-cuda13-20261018/nvidia/cu13/bin/nvcc -MD -MF flashrnn_forward.cuda.o.d -DTORCH_EXTENSION_NAME=slstm_HS512BS8NH4NS4DbDBbDRbDWbDGbDSbDAbNGR4NGW4NGI4NGT4SA1UDB1GRCV0G -DTORCH_API_INCLUDE_EXTENSION_H -isystem /ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/torch/include -isystem /ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -isystem /root/.cache/aie1903-cuda13-20261018/nvidia/cu13/include -isystem /root/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -Xptxas="-v" -gencode arch=compute_80,code=compute_80 -res-usage --use_fast_math -O3 -Xptxas -O3 --extra-device-vectorization -DFLASHRNN_HIDDEN_SIZE=512 -DFLASHRNN_BATCH_SIZE=8 -DFLASHRNN_NUM_HEADS=4 -DFLASHRNN_NUM_STATES=4 -DFLASHRNN_DTYPE=__nv_bfloat16 -DFLASHRNN_DTYPE_B=__nv_bfloat16 -DFLASHRNN_DTYPE_R=__nv_bfloat16 -DFLASHRNN_DTYPE_W=__nv_bfloat16 -DFLASHRNN_DTYPE_G=__nv_bfloat16 -DFLASHRNN_DTYPE_S=__nv_bfloat16 -DFLASHRNN_DTYPE_A=__nv_bfloat16 -DFLASHRNN_NUM_GATES_R=4 -DFLASHRNN_NUM_GATES_W=4 -DFLASHRNN_NUM_GATES_I=4 -DFLASHRNN_NUM_GATES_T=4 -DFLASHRNN_SIMPLE_AGG=true -DFLASHRNN_USE_DTYPE_BFLOAT16=1 -DFLASHRNN_GRADIENT_RECURRENT_CLIPVAL_VALID=false -DFLASHRNN_GRADIENT_RECURRENT_CLIPVAL=0.0 -DFLASHRNN_FORWARD_CLIPVAL_VALID=false -DFLASHRNN_FORWARD_CLIPVAL=0.0 -U__CUDA_NO_HALF_OPERATORS__ -U__CUDA_NO_HALF_CONVERSIONS__ -U__CUDA_NO_BFLOAT16_OPERATORS__ -U__CUDA_NO_BFLOAT16_CONVERSIONS__ -U__CUDA_NO_BFLOAT162_OPERATORS__ -U__CUDA_NO_BFLOAT162_CONVERSIONS__ -static-global-template-stub=false -std=c++20 -c /ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/flashrnn/flashrnn/alternating/flashrnn_forward.cu -o flashrnn_forward.cuda.o 
+nvcc warning : The -std=c++20 flag is not supported with the configured host compiler. Flag will be ignored.
+/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/flashrnn/flashrnn/alternating/flashrnn_forward.cu:22:10: fatal error: cublas_v2.h: No such file or directory
+   22 | #include <cublas_v2.h>
+      |          ^~~~~~~~~~~~~
+compilation terminated.
+[4/8] /root/.cache/aie1903-cuda13-20261018/nvidia/cu13/bin/nvcc -MD -MF flashrnn_backward_cut.cuda.o.d -DTORCH_EXTENSION_NAME=slstm_HS512BS8NH4NS4DbDBbDRbDWbDGbDSbDAbNGR4NGW4NGI4NGT4SA1UDB1GRCV0G -DTORCH_API_INCLUDE_EXTENSION_H -isystem /ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/torch/include -isystem /ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -isystem /root/.cache/aie1903-cuda13-20261018/nvidia/cu13/include -isystem /root/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -Xptxas="-v" -gencode arch=compute_80,code=compute_80 -res-usage --use_fast_math -O3 -Xptxas -O3 --extra-device-vectorization -DFLASHRNN_HIDDEN_SIZE=512 -DFLASHRNN_BATCH_SIZE=8 -DFLASHRNN_NUM_HEADS=4 -DFLASHRNN_NUM_STATES=4 -DFLASHRNN_DTYPE=__nv_bfloat16 -DFLASHRNN_DTYPE_B=__nv_bfloat16 -DFLASHRNN_DTYPE_R=__nv_bfloat16 -DFLASHRNN_DTYPE_W=__nv_bfloat16 -DFLASHRNN_DTYPE_G=__nv_bfloat16 -DFLASHRNN_DTYPE_S=__nv_bfloat16 -DFLASHRNN_DTYPE_A=__nv_bfloat16 -DFLASHRNN_NUM_GATES_R=4 -DFLASHRNN_NUM_GATES_W=4 -DFLASHRNN_NUM_GATES_I=4 -DFLASHRNN_NUM_GATES_T=4 -DFLASHRNN_SIMPLE_AGG=true -DFLASHRNN_USE_DTYPE_BFLOAT16=1 -DFLASHRNN_GRADIENT_RECURRENT_CLIPVAL_VALID=false -DFLASHRNN_GRADIENT_RECURRENT_CLIPVAL=0.0 -DFLASHRNN_FORWARD_CLIPVAL_VALID=false -DFLASHRNN_FORWARD_CLIPVAL=0.0 -U__CUDA_NO_HALF_OPERATORS__ -U__CUDA_NO_HALF_CONVERSIONS__ -U__CUDA_NO_BFLOAT16_OPERATORS__ -U__CUDA_NO_BFLOAT16_CONVERSIONS__ -U__CUDA_NO_BFLOAT162_OPERATORS__ -U__CUDA_NO_BFLOAT162_CONVERSIONS__ -static-global-template-stub=false -std=c++20 -c /ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/flashrnn/flashrnn/alternating/flashrnn_backward_cut.cu -o flashrnn_backward_cut.cuda.o 
+FAILED: [code=1] flashrnn_backward_cut.cuda.o 
+/root/.cache/aie1903-cuda13-20261018/nvidia/cu13/bin/nvcc -MD -MF flashrnn_backward_cut.cuda.o.d -DTORCH_EXTENSION_NAME=slstm_HS512BS8NH4NS4DbDBbDRbDWbDGbDSbDAbNGR4NGW4NGI4NGT4SA1UDB1GRCV0G -DTORCH_API_INCLUDE_EXTENSION_H -isystem /ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/torch/include -isystem /ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -isystem /root/.cache/aie1903-cuda13-20261018/nvidia/cu13/include -isystem /root/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -Xptxas="-v" -gencode arch=compute_80,code=compute_80 -res-usage --use_fast_math -O3 -Xptxas -O3 --extra-device-vectorization -DFLASHRNN_HIDDEN_SIZE=512 -DFLASHRNN_BATCH_SIZE=8 -DFLASHRNN_NUM_HEADS=4 -DFLASHRNN_NUM_STATES=4 -DFLASHRNN_DTYPE=__nv_bfloat16 -DFLASHRNN_DTYPE_B=__nv_bfloat16 -DFLASHRNN_DTYPE_R=__nv_bfloat16 -DFLASHRNN_DTYPE_W=__nv_bfloat16 -DFLASHRNN_DTYPE_G=__nv_bfloat16 -DFLASHRNN_DTYPE_S=__nv_bfloat16 -DFLASHRNN_DTYPE_A=__nv_bfloat16 -DFLASHRNN_NUM_GATES_R=4 -DFLASHRNN_NUM_GATES_W=4 -DFLASHRNN_NUM_GATES_I=4 -DFLASHRNN_NUM_GATES_T=4 -DFLASHRNN_SIMPLE_AGG=true -DFLASHRNN_USE_DTYPE_BFLOAT16=1 -DFLASHRNN_GRADIENT_RECURRENT_CLIPVAL_VALID=false -DFLASHRNN_GRADIENT_RECURRENT_CLIPVAL=0.0 -DFLASHRNN_FORWARD_CLIPVAL_VALID=false -DFLASHRNN_FORWARD_CLIPVAL=0.0 -U__CUDA_NO_HALF_OPERATORS__ -U__CUDA_NO_HALF_CONVERSIONS__ -U__CUDA_NO_BFLOAT16_OPERATORS__ -U__CUDA_NO_BFLOAT16_CONVERSIONS__ -U__CUDA_NO_BFLOAT162_OPERATORS__ -U__CUDA_NO_BFLOAT162_CONVERSIONS__ -static-global-template-stub=false -std=c++20 -c /ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/flashrnn/flashrnn/alternating/flashrnn_backward_cut.cu -o flashrnn_backward_cut.cuda.o 
+nvcc warning : The -std=c++20 flag is not supported with the configured host compiler. Flag will be ignored.
+/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/flashrnn/flashrnn/alternating/flashrnn_backward_cut.cu:22:10: fatal error: cublas_v2.h: No such file or directory
+   22 | #include <cublas_v2.h>
+      |          ^~~~~~~~~~~~~
+compilation terminated.
+ninja: build stopped: subcommand failed.
+Traceback (most recent call last):
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/torch/utils/cpp_extension.py", line 2906, in _run_ninja_build
+    subprocess.run(
+  File "/root/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['ninja', '-v', '-j', '4']' returned non-zero exit status 1.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/ai/aiaiai/aie1903-next-20261013/foundation_multivariate_20261018/run.py", line 229, in <module>
+    if __name__=='__main__': main()
+                             ^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/foundation_multivariate_20261018/run.py", line 226, in main
+    forecast(model,o,cfg)
+  File "/ai/aiaiai/aie1903-next-20261013/foundation_multivariate_20261018/run.py", line 88, in forecast
+    result=model.forecast(tasks,prediction_length=289,output_type='numpy',batch_size=16,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/tirex2/api_adapter/forecast.py", line 373, in forecast
+    return _gen_forecast(
+           ^^^^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/tirex2/api_adapter/forecast.py", line 300, in _gen_forecast
+    for formatted in batch_outputs:
+                     ^^^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/tirex2/api_adapter/forecast.py", line 103, in _predict_adaptive
+    forecasts = model.predict(timeseries[start:end], prediction_length, **predict_kwargs)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/tirex2/model/tirex2.py", line 337, in predict
+    forecasts = self._predict(timeseries, prediction_length, *args, tta_diff=tta_diff, **kwargs)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/tirex2/model/tirex2.py", line 478, in _predict
+    pred = self(batch)
+           ^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/tirex2/model/tirex2.py", line 229, in forward
+    for x in self._forward_layerwise(x, group_vector, target_mask, known_covariate_mask):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/tirex2/model/tirex2.py", line 251, in _forward_layerwise
+    x, new_block_state = block(
+                         ^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/tirex2/model/component/variate_mixing_block.py", line 167, in forward
+    self.time_mixer(x, target_mask=target_mask, known_covariate_mask=known_covariate_mask)
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/tirex2/model/component/bi_xlstm.py", line 113, in forward
+    x_fwd = self.fwd_cell(x_fwd) if x_fwd.shape[0] > 0 else x_fwd
+            ^^^^^^^^^^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/tirex2/model/component/flashrnn_slstm.py", line 314, in forward
+    y, _ = self.recurrence(Wx)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/tirex2/model/component/flashrnn_slstm.py", line 237, in recurrence
+    return self.slstm_flashrnn(Wx, self.get_R(), self.get_bias(), self.config, states)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/tirex2/model/component/flashrnn_slstm.py", line 249, in slstm_flashrnn
+    return flashrnn(Wx=Wx, R=R, b=b, states=states, config=config.flashrnn_config())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/flashrnn/flashrnn/flashrnn.py", line 1135, in flashrnn
+    h, last_h = kernel(Wx, states, R, b)
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/flashrnn/flashrnn/flashrnn.py", line 1036, in fn
+    states = FlashRNNFuncGenerator(
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/flashrnn/flashrnn/flashrnn.py", line 839, in FlashRNNFuncGenerator
+    flashrnn_cuda = _FlashRNNCUDA.instance(config=config)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/flashrnn/flashrnn/flashrnn.py", line 814, in instance
+    module = load(
+             ^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/flashrnn/flashrnn/cuda_init.py", line 168, in load
+    mod = _load(name + suffix, sources, **myargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/torch/utils/cpp_extension.py", line 1937, in load
+    return _jit_compile(
+           ^^^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/torch/utils/cpp_extension.py", line 2398, in _jit_compile
+    _write_ninja_file_and_build_library(
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/torch/utils/cpp_extension.py", line 2555, in _write_ninja_file_and_build_library
+    _run_ninja_build(
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/torch/utils/cpp_extension.py", line 2923, in _run_ninja_build
+    raise RuntimeError(message) from e
+RuntimeError: Error building extension 'slstm_HS512BS8NH4NS4DbDBbDRbDWbDGbDSbDAbNGR4NGW4NGI4NGT4SA1UDB1GRCV0G'

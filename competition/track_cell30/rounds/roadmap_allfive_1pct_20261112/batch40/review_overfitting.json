@@ -1,0 +1,114 @@
+{
+  "role": "independent_overfitting_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "review_finalized": true,
+  "verdict_scope": "仅审40评分前登记的条件paired teacher、先动作差分后cap、额外选择次数与实际拒绝；不重复39训练或38数据审查。",
+  "blockers": [
+    {
+      "kind": "performance",
+      "finding": "paired_public_transfer minFIT=.000005046523787743951% <.1%，较固定参考.05135939104735643%下降.051354344523568685pp，未达额外+.01pp。是极小正值而非浮点零，仍没有资格；chosen=None，无1439/CSV/官网。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "info",
+      "topic": "评分前预登记及条件触发",
+      "finding": "PREREGISTRATION UTC2026-11-12 00:37:00.629529、plan SHA与现文件相符，记录39 selection不存在、raw未下载/评分、39计划不改。本地文件顺序也一致：39两raw创建00:37:14.94/14.98，selection00:37:17.28。计划只允许39自身失败/None后执行，实际39资格失败且未建1439，条件满足。",
+      "implication": "现有登记/时序支持paired策略在39性能反馈前固定，而不是看39分数后临时选差分或改gate；允许39训练已完成不等于已用其性能选择。该条件设计仍增加一次真实候选/FIT，不是39的数值重算或无代价诊断。若39成功按计划应不执行40，不能把这条规则反向改成fallback选择。",
+      "evidence": [
+        "PREDECLARED.json:timing,execution_gate",
+        "PREREGISTRATION.json",
+        "evaluate.py:19-25",
+        "../batch39/selection.json",
+        "本次只读文件创建时间序列核对"
+      ]
+    },
+    {
+      "id": "F2",
+      "severity": "info",
+      "topic": "新paired teacher的正确非线性顺序",
+      "finding": "A39/A34分别由各自raw21Q经相同23 decoder及midpoint-support mean得到五action，再构造D=A39−A34，最后clip(D,±.15parent)。不是Q39−Q34后decode，也不是两套action−S分别clip后的差。实际保存raw_difference/paired形状均289×30×5，paired逐点等于saved raw差的cap；与旧已clip绝对输出差不同，最大差可达约222.8万/261.4万。",
+      "implication": "这是新的固定五方向动作增量，保留未先经强父绝对clip抹掉的配对变化。它测的是公共初始化经完整本地训练后的总预测效应，不是公共权重更新的线性量或独立公共收益证明。source组件clip计数861为86/395/280/749/1461，1150为0/84/129/504/1167，与记录一致。",
+      "evidence": [
+        "PREDECLARED.json:teacher",
+        "evaluate.py:13-17,27-39",
+        "fit_heads.npz",
+        "selection.json:source_sha256",
+        "../batch39/fit_heads.npz; ../batch34/fit_heads.npz（仅新配对顺序辨别）"
+      ]
+    },
+    {
+      "id": "F3",
+      "severity": "info",
+      "topic": "匹配门禁和未扩大银行",
+      "finding": "40要求39与34 inputs/norm/core/rank/seed/300steps/prepared/draws匹配后才FIT。39已独立核实实际prepared全部keys相等、300draws完全相同、相同LoRA活跃容量，仅初始化不同；40读固定raw输出身份并验证匹配标志。当前只有五个paired列，无39绝对action混合、38 public-only列或25/30旧银行，也无新NN/数据/forward。",
+      "implication": "仅新增一次五系数signed拟合，不是旧39/25/30大银行重调；但它仍用同两已曝光FIT的labels学习beta，所以真实选择总量增加。配对和L1≤1保证幅度构造与受控比较，不保证风险收益或引入新日期。38原块重叠、六固定target范围及预训练暴露unknown照常继承。",
+      "evidence": [
+        "PREDECLARED.json:execution_gate,teacher,limits",
+        "evaluate.py:23-45",
+        "selection.json:matched_local_inputs_draws_and_training,new_training_or_data_acquisition",
+        "本轮39已核匹配证据直接复用"
+      ]
+    },
+    {
+      "id": "F4",
+      "severity": "info",
+      "topic": "固定比较标准和实际失败",
+      "finding": "一次06 signed5 FIT，10次SLSQP迭代，success、violation3.54e-15；最弱gain约5.0465e-6%，不是数值失败。control事前固定max(34target30,39sequential_domain)=.0513593910%，main increment负。eligible=false、chosen=null、selection_frozen=true，39failure_preserved=true，未建1439/accepted/官网。",
+      "implication": "极小正值和十项FIT正不能代替.1%/+ .01pp，不能据此称配对验证公共迁移有效；其最弱值连原完整source .01%也未达。冻结controls不是fallback，39失败不追认。若只将小gain四舍五入成0也应注明量级，不能谎称它是浮点误差。",
+      "evidence": [
+        "PREDECLARED.json:selection,stop",
+        "evaluate.py:42-51",
+        "selection.json",
+        "../batch39/selection.json"
+      ]
+    },
+    {
+      "id": "F5",
+      "severity": "info",
+      "topic": "选择次数与停止",
+      "finding": "39绝对候选与条件40paired候选合计新增两次外FIT；40本身没有任何训练或额外资产选择。两者仍用861/1150同两窗口，配对源也来自同一任务历史；旧public/private失败均保留。40若晋级才构建matched1439，并按各parent重算cap(D,±.15P)，当前分支未触发。",
+      "implication": "paired输入来自固定新研究信息不等于独立重复试验。必须按预案关闭此对比，不再改缩放、contrast、head组合、group或weights，并不能把不同parent的未执行规则当legacy/同CSV达标。可保留差分实现和raw对比作研究记录，不构成接受的升级组件。",
+      "evidence": [
+        "PREDECLARED.json:execution_gate,selection,limits,stop",
+        "selection.json",
+        "evaluate.py"
+      ]
+    }
+  ],
+  "next_directions": [
+    {
+      "priority": "must",
+      "action": "关闭40paired public-transfer recipe，不建1439/候选CSV、不提交，不追加缩放、contrast、weights/groups、39绝对输出或旧bank混合；39/38/34失败均保留。"
+    },
+    {
+      "priority": "research",
+      "action": "保留评分前登记与先动作差分后cap的实现证据。若未来新机制另立计划，须计入同窗累计选择与继承限制，优先新增真实不同本地日期，不将paired形式当独立验证。"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "PREDECLARED.json; PREREGISTRATION.json",
+      "supports": "原raw/39FIT反馈前固定策略、计划SHA、条件39失败及只一paired候选。"
+    },
+    {
+      "path": "evaluate.py; fit_heads.npz",
+      "supports": "先各自decode动作再差分后clip，固定五列，无绝对输出或旧银行混合。"
+    },
+    {
+      "path": "selection.json; ../batch39/selection.json",
+      "supports": "唯一外FIT极小gain与负增量、正确条件触发、全部拒绝及原39失败保留。"
+    },
+    {
+      "path": "../batch39/models/*/prepared.npz; ../batch39/models/*/fit.json",
+      "supports": "复用39已核局部匹配，40不重做训练；同样两曝光FIT日期。"
+    }
+  ],
+  "review_limits": [
+    "仅新paired逻辑及预登记/选择；39训练和38数据证据直接复用，未读其他审查。",
+    "未重训、推理、重跑solver/FIT、下载，未读Sunday/全周原始CSV或1439，未提交；只写本review。",
+    "protocol_pass认可固定构造及正确拒绝，不表示独立因果泛化或性能资格；同CSV官网五项各降1%未达成。"
+  ]
+}

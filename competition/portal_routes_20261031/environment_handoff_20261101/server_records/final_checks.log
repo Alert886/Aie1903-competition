@@ -1,0 +1,21 @@
+LOAD_GATE cell30 {'policy': 'toto_low_load', 'comparison': {'gain_percent': 0.08527254836204756, 'metric_wins': 3, 'fold_wins': 6, 'metric_gains': {'MAE': 0.024943228835461184, 'RMSE': -0.0374518022304704, 'MAPE': 0.2985918437254931, 'MAPE_ge_300000': 0.16138346136398418, 'MAPE_ge_1000000': -0.021103989884219132}, 'fold_gains': [0.01823604965711656, 0.12079435920817616, 0.08847281099303439, 0.17128442063130134, 0.058948638246258955, 0.05389901143635356], 'worst_regression': 0.08463230242128361}, 'reference_reproduced': True, 'qualifies_historical': False, 'goal_1pct': False}
+LOAD_GATE cell30 {'policy': 'cross_track_high_load', 'comparison': {'gain_percent': 0.03584059386796401, 'metric_wins': 3, 'fold_wins': 4, 'metric_gains': {'MAE': -0.044586146265257476, 'RMSE': -0.11438074298497636, 'MAPE': 0.15827908092954646, 'MAPE_ge_300000': 0.16489712101287468, 'MAPE_ge_1000000': 0.014993656647621645}, 'fold_gains': [0.037873642637364924, 0.03892694089021598, 0.11236283874941355, 0.11666534511356463, -0.06866109961902733, -0.022124104563769897], 'worst_regression': 0.19473121509268054}, 'reference_reproduced': True, 'qualifies_historical': False, 'goal_1pct': False}
+LOAD_GATE grid273 {'policy': 'toto_low_load', 'comparison': {'gain_percent': -0.008944079245631897, 'metric_wins': 2, 'fold_wins': 3, 'metric_gains': {'MAE': 0.0038000819306382994, 'RMSE': -0.00011997954534326283, 'MAPE': -0.24498227663718453, 'MAPE_ge_10000': 0.29116758282303756, 'MAPE_ge_100000': -0.09458580479935197}, 'fold_gains': [-0.03052934131302365, 0.009298204456942294, 0.02754919009616552, -0.0355744791662449, -0.039353977202871704, 0.014945927655229951], 'worst_regression': 0.5016579232478557}, 'reference_reproduced': False, 'qualifies_historical': False, 'goal_1pct': False}
+LOAD_GATE grid273 {'policy': 'cross_track_high_load', 'comparison': {'gain_percent': 0.0711273231071563, 'metric_wins': 4, 'fold_wins': 3, 'metric_gains': {'MAE': 0.1684865849402417, 'RMSE': 0.04613951822617368, 'MAPE': -0.025519076272462193, 'MAPE_ge_10000': 0.06631792911978573, 'MAPE_ge_100000': 0.10021165952198707}, 'fold_gains': [0.30376243893439625, 0.17655622281346206, 0.04050253605741849, -0.04419754602338344, -0.022036758371735132, -0.027822954767264818], 'worst_regression': 0.2944717165536348}, 'reference_reproduced': False, 'qualifies_historical': False, 'goal_1pct': False}
+Traceback (most recent call last):
+  File "/root/aie1903/portal_routes_20261031/strict_replay_probe.py", line 30, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/root/aie1903/portal_routes_20261031/strict_replay_probe.py", line 20, in main
+    baseline.train(dataclasses.replace(cfg,name=name),576)
+  File "/root/aie1903/portal_routes_20261031/baseline.py", line 41, in train
+    opt.zero_grad(set_to_none=True);v=loss(model(batch),batch,cfg,bank.scales);assert torch.isfinite(v);v.backward()
+                                                                                                        ^^^^^^^^^^^^
+  File "/root/aie1903/.venv/lib/python3.12/site-packages/torch/_tensor.py", line 631, in backward
+    torch.autograd.backward(
+  File "/root/aie1903/.venv/lib/python3.12/site-packages/torch/autograd/__init__.py", line 381, in backward
+    _engine_run_backward(
+  File "/root/aie1903/.venv/lib/python3.12/site-packages/torch/autograd/graph.py", line 869, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: upsample_linear1d_backward_out_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True)'. You can turn off determinism just for this operation, or you can use the 'warn_only=True' option, if that's acceptable for your application. You can also file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation.

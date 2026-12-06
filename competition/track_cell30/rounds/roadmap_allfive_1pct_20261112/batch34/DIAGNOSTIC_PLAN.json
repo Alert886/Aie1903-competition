@@ -1,0 +1,7 @@
+{
+  "purpose": "Explain the failed2step reload comparison without retraining or performance evaluation",
+  "hypothesis": "Trainer/Accelerate retains BF16 autocast model.forward wrapper in returned pipeline; fresh merged checkpoint reload is FP32. eval() alone does not remove the wrapper. Verify rather than relax existing rtol1e-5/atol1.",
+  "fixed_artifact": "Reuse existing smoke/step_2 adapter unchanged. No optimizer/backprop, no currentforecast truth or official scoring. Sameknown861217history, predictions are diagnostic fields only.",
+  "controls": "Load unmerged FP32 PEFT model and forecast; apply standard Accelerator BF16 prepare_model wrapper thenforecast; remove wrapper with official unwrap_model keep_fp32_wrapperFalse thenforecast; compare fresh merged FP32 reloads twice. Record actualparameterdtype/wrappermetadata and compare against originalfailed5sample values. Preserve all originalTERMINAL/log/adapter files.",
+  "acceptance": "Require unwrapped output bitwise equal originalunmergedFP32, unmergedFP32 vsmerged sameoriginalallclose bound, twofreshmergedreloadsbitwiseequal. BF16wrapper must explain substantialdifferences. Ifnot, investigate actualcause; no tolerance/performance gate change. Any engineeringreplay getsseparate directory andrecorded minimalcodediff, same data/seed/steps/rank/learning objective."
+}

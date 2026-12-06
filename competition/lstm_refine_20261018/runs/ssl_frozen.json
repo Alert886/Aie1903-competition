@@ -1,0 +1,157 @@
+{
+  "identity": {
+    "training_source": "3e237d9acafb5cac364b687101315c217bda109ca12077bf0ecbac0dbbc17fee",
+    "evaluator": "e428612713cd8ed7bc81d3b45e6435c9598c7df8557c9a2c34cd374a4f4d2cb0",
+    "cache_evaluator": "70433540b45c1a85f294bd5d1073c3dcbf42a0e8988335b3736c25efda354789"
+  },
+  "development_only": true,
+  "candidates": [
+    {
+      "config_index": 4,
+      "config": {
+        "name": "normal_supervised",
+        "lookback": 288,
+        "width": 128,
+        "patch": 12,
+        "transform": "log",
+        "seasonal": "smooth",
+        "quantile": 0.45,
+        "head": "normal",
+        "peers": true,
+        "prior": 0.5,
+        "augment": 0.0,
+        "multiscale": true,
+        "short_anchor": 0.0,
+        "metric_weight": 3.0,
+        "lr": 0.0001,
+        "windows": 4,
+        "seed": 42,
+        "dropout": 0.1,
+        "mask_ratio": 0.4,
+        "pretrain_steps": 0,
+        "supervised_mask": false
+      },
+      "forecast_steps": 100,
+      "total_updates": 100,
+      "input_hashes": {
+        "runs/ssl_models/normal_supervised/42/720/prediction0100.npy": "8939a1a04e1b11400fe1e183e1449e85f6b7dad3cd4c1bcd96686640958c3d7f",
+        "runs/ssl_models/normal_supervised/42/720/step0100.pt": "2b68b1e8bd8d6388f1cddb64ead376d4c455f38e66f7fa631a0d3147025685a5",
+        "runs/ssl_models/normal_supervised/42/864/prediction0100.npy": "81daf56709b1b40d029db6a287d79468d38e59932a57161eb571b9ebb7e1d6e1",
+        "runs/ssl_models/normal_supervised/42/864/step0100.pt": "d9837b0e00a194b7391054b312e7489266903a6bf314128ff026fb831085efaf",
+        "runs/ssl_models/normal_supervised/42/1008/prediction0100.npy": "b82a70fd76ab3c65a7782b574920594f5440f0bea05bdd4e06f7f126da07615d",
+        "runs/ssl_models/normal_supervised/42/1008/step0100.pt": "56ad61f096a46af42e4927829b5b00dec36d52f855618b783cef0bfbe7ee629f"
+      },
+      "mean_ratio": 1.0011339549280345,
+      "mean_gain_percent": -0.11339549280344752,
+      "mean_metric_gain_percent": {
+        "MAE": -1.7271377015409373,
+        "RMSE": -2.270247707993822,
+        "MAPE": 5.37509597347241,
+        "M3": 0.1487848793499169,
+        "M6": -2.093472907304794
+      },
+      "improved_metrics": 2,
+      "winning_windows": 1,
+      "worst_metric_regression_percent": 3.564926740828578,
+      "ratios": [
+        [
+          1.02871701125034,
+          1.031115509059506,
+          0.954458099205503,
+          1.0179490799330428,
+          1.0356492674082858
+        ],
+        [
+          1.0186545267719265,
+          1.0228257301751855,
+          0.9687072821949239,
+          0.9921277997574003,
+          1.0174492413144567
+        ],
+        [
+          1.0044425930239613,
+          1.0141661920051235,
+          0.9155817393954009,
+          0.9854595739290594,
+          1.0097056784964011
+        ]
+      ],
+      "id": "candidate0"
+    },
+    {
+      "config_index": 3,
+      "config": {
+        "name": "point_pretrain600",
+        "lookback": 288,
+        "width": 128,
+        "patch": 12,
+        "transform": "log",
+        "seasonal": "smooth",
+        "quantile": 0.45,
+        "head": "point",
+        "peers": true,
+        "prior": 0.0,
+        "augment": 0.0,
+        "multiscale": true,
+        "short_anchor": 0.0,
+        "metric_weight": 3.0,
+        "lr": 0.0001,
+        "windows": 4,
+        "seed": 42,
+        "dropout": 0.1,
+        "mask_ratio": 0.4,
+        "pretrain_steps": 600,
+        "supervised_mask": false
+      },
+      "forecast_steps": 100,
+      "total_updates": 700,
+      "input_hashes": {
+        "runs/ssl_models/point_pretrain600/42/720/prediction0100.npy": "f9d71355e37a6f5adb9d4c0d0db648b8d3482c151ed38b464b93b766c6f93273",
+        "runs/ssl_models/point_pretrain600/42/720/step0100.pt": "d08222b0cea6e4ac9fbf3302dcf0eb051ac5caf5611d31d717d54bd6700eb2c3",
+        "runs/ssl_models/point_pretrain600/42/864/prediction0100.npy": "bb6337888b4a5fe46224f31372d57c213e8d29ad08bffd9c391af006d01d5310",
+        "runs/ssl_models/point_pretrain600/42/864/step0100.pt": "6af26dcba381641ceea35671055d36be6412071054b4a296d2625337c7cc6bc5",
+        "runs/ssl_models/point_pretrain600/42/1008/prediction0100.npy": "9a6f3b602e28dd79c6a7d57d7bd09d2a5b3c649a88866018a9411ade8bbc91e5",
+        "runs/ssl_models/point_pretrain600/42/1008/step0100.pt": "e26b9567bab7ca303a828a7b476dc40c2c0bd96defa1eee5b06d822139090062"
+      },
+      "mean_ratio": 1.0145942879073617,
+      "mean_gain_percent": -1.4594287907361725,
+      "mean_metric_gain_percent": {
+        "MAE": -1.4806792989408235,
+        "RMSE": -1.872657169574743,
+        "MAPE": -3.3206819829431744,
+        "M3": 1.3534395291045942,
+        "M6": -1.976565031326749
+      },
+      "improved_metrics": 1,
+      "winning_windows": 0,
+      "worst_metric_regression_percent": 6.010896180885461,
+      "ratios": [
+        [
+          1.0253783176011153,
+          1.0037178831183784,
+          1.0339989976091368,
+          0.995157744752384,
+          1.0429297040601884
+        ],
+        [
+          1.0088483222757405,
+          1.0028830564565498,
+          1.0601089618088546,
+          0.9887658749179635,
+          1.0142353224259377
+        ],
+        [
+          1.0101937390913691,
+          1.049578775512314,
+          1.005512500070304,
+          0.9754731944565147,
+          1.0021319244536762
+        ]
+      ],
+      "id": "candidate1"
+    }
+  ],
+  "references": {
+    "pure9": "lstm_accuracy_next/runs/final/ensemble/equal_average"
+  }
+}

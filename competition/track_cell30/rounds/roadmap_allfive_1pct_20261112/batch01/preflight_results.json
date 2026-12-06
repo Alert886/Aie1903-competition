@@ -1,0 +1,89 @@
+{
+  "source_contracts": [
+    {
+      "line": 362,
+      "arguments": {
+        "y_prefix": "y_full",
+        "o": "1728",
+        "sha_o": "sha_1728",
+        "timestamps": "test_template.iloc[:, 0]",
+        "r78": "r78_1728",
+        "ref": "up1728['ref']",
+        "r56": "up1728['r56']",
+        "r60": "up1728['r65_br']",
+        "r61": "up1728['r64_g61']",
+        "r64_br": "up1728['r64_br']",
+        "r65_g61": "r65_g61_1728",
+        "emp": "emp_cache[1728]"
+      }
+    },
+    {
+      "line": 264,
+      "arguments": {
+        "y_prefix": "y_full[:o]",
+        "o": "o",
+        "sha_o": "sha_o",
+        "timestamps": "ts_o",
+        "r78": "r78_all[o]",
+        "ref": "ref_all[o]",
+        "r56": "r56_o",
+        "r60": "r60_o",
+        "r61": "r61_o",
+        "r64_br": "r64_br_o",
+        "r65_g61": "r65_g61_o",
+        "emp": "emp_cache[o]"
+      }
+    }
+  ],
+  "historical_formal_r60_r61_mismatch_confirmed": true,
+  "midnight_weights": [
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "scoring_test": {
+    "scores": {
+      "MAE": 80000.2,
+      "RMSE": 130384.04810481994,
+      "MAPE": 35.0,
+      "MAPE_ge_300000": 25.0,
+      "MAPE_ge_1000000": 25.0
+    },
+    "expected_MAPE_and_masks": [
+      35.0,
+      25.0,
+      25.0
+    ],
+    "pass": true
+  },
+  "median_counterexample": {
+    "interpolated_action": 40.6,
+    "absolute_risk": 47.52,
+    "discrete_optimum_action": 1.0,
+    "optimal_risk": 39.6
+  },
+  "limitations": [
+    "Source mismatch does not establish the bytes of a scored file or the score of a fix.",
+    "Mathematical median counterexample is not a competition gain.",
+    "No raw Sunday values loaded; no legacy top-level code imported."
+  ],
+  "official_submissions_used": 0,
+  "new_training": false
+}

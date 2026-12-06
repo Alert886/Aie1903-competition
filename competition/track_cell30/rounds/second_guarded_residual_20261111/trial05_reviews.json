@@ -1,0 +1,26 @@
+{
+  "trial": 5,
+  "reviewers": {
+    "overfitting": {
+      "agent": "/root/review_model_strategy",
+      "protocol_passed": true,
+      "performance_accepted": false,
+      "finding": "Optimization risks only use861/1150. Five proxies share the same labels and are not independent samples;1439 is reused. Mask300000 regresses on primary and several legacy proxies. Tiny gains do not support official submission."
+    },
+    "data_distortion": {
+      "agent": "/root/review_official_validation",
+      "protocol_passed": false,
+      "performance_accepted": false,
+      "finding": "All15 predictions and75 metrics independently reproduce, gradient error3.25e-9, signed split and8% bound verified with actual maximum perturbation2.04522%. Strict freeze order fails because legacy verify scores1439 before selection. Numeric checks pass, isolation does not."
+    },
+    "development_leakage": {
+      "agent": "/root/review_data_protocol",
+      "protocol_passed": false,
+      "performance_accepted": false,
+      "finding": "New features and fit objectives exclude Sunday protected labels and1439 risks, but select->proxies->frozen_proxies->module.verify computes old1439 locked and pooled metrics before selection freezes. Strict postfreeze diagnostic isolation is not satisfied. Preserve this trial; next fitter must read a prevalidated fixed legacy-prediction cache instead."
+    }
+  },
+  "decision": "reject_and_keep_fixed_base",
+  "accepted_improvement_count": 0,
+  "official_submission": false
+}

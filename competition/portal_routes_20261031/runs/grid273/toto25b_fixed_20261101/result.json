@@ -1,0 +1,199 @@
+{
+  "standalone": {
+    "gain_percent": -3.6594815303576445,
+    "metric_wins": 1,
+    "fold_wins": 0,
+    "metric_gains": {
+      "MAE": -1.5267897552469822,
+      "RMSE": -2.607695213372341,
+      "MAPE": -15.157237858199867,
+      "MAPE_ge_10000": 2.323143565137231,
+      "MAPE_ge_100000": -1.3288283901063513
+    },
+    "fold_gains": [
+      -3.001865779737045,
+      -0.4544830684553691,
+      -1.499524414481046,
+      -3.1629287826192787,
+      -6.031792971971162,
+      -7.806294164882077
+    ],
+    "worst_regression": 25.19557864650741
+  },
+  "policies": [
+    {
+      "policy": "fixed_weight_0.1",
+      "comparison": {
+        "gain_percent": 0.19477321030343386,
+        "metric_wins": 4,
+        "fold_wins": 5,
+        "metric_gains": {
+          "MAE": 0.4500345529492633,
+          "RMSE": 0.16086967486289572,
+          "MAPE": -0.3719261435572774,
+          "MAPE_ge_10000": 0.46315302632585764,
+          "MAPE_ge_100000": 0.27173494093645223
+        },
+        "fold_gains": [
+          0.42757320618607153,
+          0.32365859915660655,
+          0.38415049600457607,
+          0.10898493693037858,
+          0.002972580201598962,
+          -0.078700556658573
+        ],
+        "worst_regression": 0.7207311943393302
+      },
+      "fits": [
+        {
+          "origin": 576,
+          "weight": 0.1
+        },
+        {
+          "origin": 720,
+          "weight": 0.1
+        },
+        {
+          "origin": 864,
+          "weight": 0.1
+        },
+        {
+          "origin": 1008,
+          "weight": 0.1
+        },
+        {
+          "origin": 1152,
+          "weight": 0.1
+        },
+        {
+          "origin": 1439,
+          "weight": 0.1
+        },
+        {
+          "origin": 1728,
+          "weight": 0.1
+        }
+      ],
+      "qualifies_historical": false,
+      "goal_1pct": false
+    },
+    {
+      "policy": "past_visible_weight_cap_0.25",
+      "comparison": {
+        "gain_percent": 0.11869637524913879,
+        "metric_wins": 3,
+        "fold_wins": 3,
+        "metric_gains": {
+          "MAE": 0.29507409020919084,
+          "RMSE": -0.029429428292626625,
+          "MAPE": -0.45504410693413266,
+          "MAPE_ge_10000": 0.5526091155568236,
+          "MAPE_ge_100000": 0.2302722057064499
+        },
+        "fold_gains": [
+          0.0,
+          0.07869898608084958,
+          0.5689313550516273,
+          0.16482223522100714,
+          -0.022128595714066,
+          -0.07814572914455198
+        ],
+        "worst_regression": 0.7558317256100011
+      },
+      "fits": [
+        {
+          "origin": 576,
+          "weight": 0.0,
+          "max_label": null
+        },
+        {
+          "origin": 720,
+          "weight": 0.24082883560444426,
+          "max_label": 719,
+          "success": true,
+          "accepted_fit": true,
+          "message": "Optimization terminated successfully",
+          "objective": 0.9914631444158739
+        },
+        {
+          "origin": 864,
+          "weight": 0.1529722778237672,
+          "max_label": 863,
+          "success": true,
+          "accepted_fit": true,
+          "message": "Optimization terminated successfully",
+          "objective": 0.9967527706895594
+        },
+        {
+          "origin": 1008,
+          "weight": 0.1923524175162763,
+          "max_label": 1007,
+          "success": true,
+          "accepted_fit": true,
+          "message": "Optimization terminated successfully",
+          "objective": 0.9949114607998707
+        },
+        {
+          "origin": 1152,
+          "weight": 0.15043673633222499,
+          "max_label": 1151,
+          "success": true,
+          "accepted_fit": true,
+          "message": "Optimization terminated successfully",
+          "objective": 0.9969653237641687
+        },
+        {
+          "origin": 1439,
+          "weight": 0.09948455741460688,
+          "max_label": 1438,
+          "success": true,
+          "accepted_fit": true,
+          "message": "Optimization terminated successfully",
+          "objective": 0.9986854383979992
+        },
+        {
+          "origin": 1728,
+          "weight": 0.06574915818705747,
+          "max_label": 1727,
+          "success": true,
+          "accepted_fit": true,
+          "message": "Optimization terminated successfully",
+          "objective": 0.9994228089931246
+        }
+      ],
+      "qualifies_historical": false,
+      "goal_1pct": false
+    }
+  ],
+  "inference_timing": [
+    {
+      "origin": 576,
+      "seconds": 1.3679157891310751
+    },
+    {
+      "origin": 720,
+      "seconds": 1.012642293004319
+    },
+    {
+      "origin": 864,
+      "seconds": 1.1920737361069769
+    },
+    {
+      "origin": 1008,
+      "seconds": 1.33537253504619
+    },
+    {
+      "origin": 1152,
+      "seconds": 1.4914804501459002
+    },
+    {
+      "origin": 1439,
+      "seconds": 1.49307108996436
+    },
+    {
+      "origin": 1728,
+      "seconds": 1.4942451987881213
+    }
+  ],
+  "warning": "Fixed model and policies, but exposed historical intervals; official improvement remains unverified."
+}

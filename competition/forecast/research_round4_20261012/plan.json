@@ -1,0 +1,19 @@
+{
+  "experiment_id": "foundation_adaptation_pilot_20261012",
+  "seed": 20261012,
+  "horizon": 289,
+  "tune_origin": 576,
+  "confirm_origin": 864,
+  "audit_origin": 1152,
+  "history_is_exposed": true,
+  "cache": "../../lstm_scratch/runs/main/reference",
+  "cache_note": "Use the newer complete aligned reference for every stage, validate manifest and reproduce old scores. No mixing different cache generations.",
+  "ranking_objective": "five balanced metrics; internal ratio is not official rank",
+  "gate": {"mean_ratio_lt": 1.0, "minimum_wins": 3, "maximum_metric_ratio": 1.02},
+  "candidates": ["cell_bias_shrink", "nonlinear_shared_head", "block15_shape_proxy"],
+  "cell_bias_shrink": {"prior_days": 4.0, "log_clip": 0.22314355131420976},
+  "nonlinear_shared_head": {"hidden": 16, "steps": 240, "batch_size": 2048, "learning_rate": 0.001, "weight_decay": 0.02, "huber_delta": 0.25, "output_penalty": 0.2, "mix": 0.25, "log_clip": 0.22314355131420976},
+  "block15_shape_proxy": {"block_steps": 3, "mix": 0.25, "historical_shape_mix": 0.5, "conserve_predicted_block_total": true},
+  "lora": {"model": "amazon/chronos-2", "rank": 8, "alpha": 16, "learning_rate": 0.00001, "num_steps": 100, "batch_size": 8, "context_length": 576, "prediction_length": 289, "min_past": 144, "mix_with_reference": 0.25, "status": "preflight_only_until_complete_local_checkpoint_and_runtime_available"},
+  "protocol": "Freeze settings before scores. Tune three fixed cheap mechanisms, confirm only one eligible winner. Stop on confirmation failure. No retuning on confirm. All histories exposed, therefore exploratory. Cache transformations are not backbone finetuning or aggregated backbone inference. No submission replacement."
+}

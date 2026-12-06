@@ -1,0 +1,31 @@
+{
+  "created_for": "model_round_20261027",
+  "scratch_models": [
+    "nbeats",
+    "timesnet"
+  ],
+  "foundation_models": [
+    "time-series-foundation-models/Lag-Llama"
+  ],
+  "updates": 4000,
+  "lagllama_context": 128,
+  "lagllama_native": 32,
+  "alphas": [
+    0.02,
+    0.05,
+    0.08
+  ],
+  "dev": [
+    720,
+    864,
+    1008
+  ],
+  "confirm": [
+    576,
+    1152,
+    1439
+  ],
+  "rule": "Choose fusion weights on DEV only. Replace the recommended CSV only after CONFIRM and ALL_SIX also pass.",
+  "created_unix": 1792593989.215981,
+  "matched_sha256": "43711dc459e0a6ce88a0d4bc5040ad003f4ea8565349f1822056c323538a8d6b"
+}

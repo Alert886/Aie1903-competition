@@ -1,0 +1,10 @@
+{
+  "closest_old": "F18 time bands and phase shifts are old methods. This is a controlled feature addition to the current causal event classifier, not a new family claim.",
+  "reason": "The14-candidate convex hull cannot improve all five by more than0.002995% even using outer labels, and its each-window-RMSE first-order feasible ceiling is zero. Stop weight tuning and add missing conditional inputs.",
+  "difference": "Original event model has past summary levels and clock but no aligned previous-day trajectory or forecast local slope. Add only prediction-time available daily lags and centered statistics of the already-issued future forecast curve; never center over actual future observations.",
+  "arms": ["daily_clock_event", "daily_forecast_shape_event"],
+  "causal_lags": "For each future target t, lag=t-288*k. If lag>=origin, step back additional288 until strict lag<origin. If lag<available first row290, fall back to the known prefix per-Cell mean. Use1day and2day features plus known coverage flags.",
+  "shape": "Parent and q90 prediction means over+/-6 and+/-18 steps, differences between+6 and-6 predicted points, parent ratio to maximum of its own issued horizon. Full forecast curve is already known at issue time.",
+  "fixed": "Replace only the event classifier probabilities. Same original conditional means,60round depth2 capacity, existing calibration, gates and bounds; no phase/lag/strength search.",
+  "stop": "Two arms then freeze; if no accepted improvement preserve previous CSV and document failures."
+}

@@ -1,0 +1,18 @@
+/ai/aiaiai/aie1903-next-20261013/fusion_next/neural.py:171: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  model.eval();first=float(loss(model(b),b,cfg,bank.scales));trajectory=[]
+Traceback (most recent call last):
+  File "/ai/aiaiai/aie1903-next-20261013/fusion_next/neural.py", line 188, in <module>
+    with Budget(ROOT/'runs/budget.json','verify'):verify()
+                                                  ^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/fusion_next/neural.py", line 173, in verify
+    opt.zero_grad();v=loss(model(b),b,cfg,bank.scales);v.backward();nn.utils.clip_grad_norm_(model.parameters(),1.);opt.step();trajectory.append(float(v.detach()))
+                                                       ^^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/.venv/lib/python3.12/site-packages/torch/_tensor.py", line 631, in backward
+    torch.autograd.backward(
+  File "/ai/aiaiai/aie1903-next-20261013/.venv/lib/python3.12/site-packages/torch/autograd/__init__.py", line 381, in backward
+    _engine_run_backward(
+  File "/ai/aiaiai/aie1903-next-20261013/.venv/lib/python3.12/site-packages/torch/autograd/graph.py", line 869, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: cudnn RNN backward can only be called in training mode

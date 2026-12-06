@@ -1,0 +1,18 @@
+{
+  "arms": [
+    "signed_all",
+    "signed_peak"
+  ],
+  "directions": [
+    "R65_pure-parent",
+    "learned-parent",
+    "native_mean-parent",
+    "native_median-parent",
+    "tail_corrected_mean-parent"
+  ],
+  "objective": "minimize normalized MSE + .001 coefficient squared norm",
+  "constraints": "Other four training metrics <= min(parent,middle); RMSE<=parent; signed coefficient L1<=.5 and each signed part<=.25",
+  "bound": "Each component delta clipped at .2parent; L1<=.5 => added correction <=.1parent. Existing middle correction retained.",
+  "reason": "A uniform positive mean shift is not selective enough; signed expert differences can correct correlated errors while the four absolute-loss risks are constrained.",
+  "selection": "Paired global versus predicted-peak gate, all coefficient fits strictly pre-origin, same formal construction. No official-score fitted coefficients."
+}

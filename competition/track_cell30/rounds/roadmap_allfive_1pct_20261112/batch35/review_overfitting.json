@@ -1,0 +1,130 @@
+{
+  "role": "independent_overfitting_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "review_finalized": true,
+  "verdict_scope": "仅审batch35 forecast-prior conditioning的新信息/缺失路径、同context消融、两日期外FIT及实际拒绝；parent-specific后续仅确认事前规则，未触发，不评价其性能。",
+  "blockers": [
+    {
+      "kind": "performance",
+      "finding": "future_prior minFIT=-2.220446049250313e-14%（浮点零），control unknown_future=.0057833735989110124%，main增量−.005783373598933217pp；未达.1%及+.01pp，control不得替补，无1439资格。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "info",
+      "topic": "真实新增信息与处理对照",
+      "finding": "Frozen Chronos直接读取已缓存SourceS未来289点预测作为30条known future covariate，而非新head/latent/LoRA训练。两臂同为30target+30历史预测reference+2clock的62变量单group，context逐位相同（含NaN），future clock相同；control仅把未来30reference行保持NaN，main填入缓存S预测。四路径各一次实际62组forward，无训练参数变化。",
+      "implication": "这是明确的未来预测输入消融，区别于34权重适配和31后接NN。main/control的native rawQ确有差异，说明新输入实际影响输出；差异幅度不能当准确率收益或校准证据。固定模型不等于整条candidate没有适配，后续signed FIT仍使用labels学习权重和比较arm。",
+      "evidence": [
+        "PREDECLARED.json:3,5-7",
+        "run_remote.py:20-47,59-67",
+        "trained/*_prepared.npz",
+        "trained/*json:actual_groups",
+        "TERMINAL.json"
+      ]
+    },
+    {
+      "id": "F2",
+      "severity": "info",
+      "topic": "预测来源与历史缺失核实",
+      "finding": "861/1150原始history为571/860×30。历史reference首46行全NaN，source origin/lead全−1，未拿实际流量填补；之后分别覆盖原始336..860/336..1149，source+lead与时刻逐点一致，均latest prior source且s<o。已仅以冻结expected_prediction.npy字段复核reference数值和meta SHA全部一致；current reference_future也与其对应缓存预测逐点、hash一致。",
+      "implication": "新信息确为预测，不是实际未来y。缺失显式保留而非伪造forecast历史，query future prior不回填历史流，也未用于历史预测scale构造。旧S预测仍继承其Sunday/开发选择，operational past-reference不能称此前从未曝光的纯OOF或全链无未来影响。",
+      "evidence": [
+        "PREDECLARED.json:4-5",
+        "prepare.py:14-27",
+        "inputs/*.npz; inputs/*.json",
+        "冻结S cache origins/{s}/expected_prediction.npy（仅本轮新路径的预测字段核实）"
+      ]
+    },
+    {
+      "id": "F3",
+      "severity": "info",
+      "topic": "future mask与独立证据数量",
+      "finding": "四prepared数组未来target前30行全部NaN；control future reference30行全NaN、仅2clock有限，main恰32行有限且reference=缓存S float32 cast。两臂历史target/reference匹配同一packet。62组变量、30prior曲线、21quantile及四forward均不增加日期；实际仍只有两个已反复曝光的FIT日期。",
+      "implication": "known future prediction在forecast时已可用，不等于known future traffic。未来mask仅反映何种预测输入可见；下游300k/1m风险mask仍来自模型support，不能当真实未来标签分组或风险保证。历史source切换/lead重置、实体与时间相关性也没有因增添prior流而消失。",
+      "evidence": [
+        "PREDECLARED.json:5-7,9",
+        "run_remote.py:21-28,33-47",
+        "trained/*_prepared.npz",
+        "evaluate.py:19-23"
+      ]
+    },
+    {
+      "id": "F4",
+      "severity": "info",
+      "topic": "固定选择与容量",
+      "finding": "一个future-prior recipe、两个事前固定arm、四冻结predict路径；无prior feature/context/representation/quantile/loss/seed扫描，也无NN/PEFT训练或新依赖。两arm各一次冻结06 signed5 FIT，control/main分别8/1次SLSQP迭代；迭代次数不是新候选。模型参数容量相同，main增加可见输入与mask覆盖，外部最多5个共享signed系数的label拟合仍存在。",
+      "implication": "比较只评价这一固定S预测输入形式；不能把main失败归因为所有forecast-prior conditioning均无效，也不能以模型冻结或路径数量声明新独立验证。旧源/公共模型有效边界直接复用，不因本轮换输入而重置历史选择次数。",
+      "evidence": [
+        "PREDECLARED.json:6-7",
+        "run_remote.py:50-67",
+        "evaluate.py:24-30",
+        "selection.json",
+        "source_reference.json"
+      ]
+    },
+    {
+      "id": "F5",
+      "severity": "info",
+      "topic": "parent-specific规则事前声明但未执行",
+      "finding": "计划在任何外FIT结果前明确F(raw history,historical SourceS reference,future prior P)：SourceS用P=S，若main晋级，R65/R81分别用自身已知baseline预测作为future prior，历史reference仍为S；各自decode后减P、cap15%P、应用同一冻结weights。当前资格失败，legacy/1439/正式Second分支均未触发。",
+      "implication": "该定义区别于把S-only delta直接搬给不同parent；历史S proxy与其他parent的分布不匹配限制已披露。只能确认规则事前存在，不能宣称已实现或验证全部后续行为、legacy nonreg或同CSV官网达标；不同parent条件输出也不能拼成同一CSV的证据。当前拒绝路径不需要为未触发分支新增工作。",
+      "evidence": [
+        "PREDECLARED.json:8-9",
+        "selection.json:chosen_before1439,eligible_before1439,late1439_built_or_scored"
+      ]
+    },
+    {
+      "id": "F6",
+      "severity": "info",
+      "topic": "真实失败与部分留存",
+      "finding": "main success=true、1 iteration、全零signed/split系数、minFIT浮点零；control十项FIT gain虽正，最弱仅.00578337%，低于.1%且非fallback。eligible=false、chosen=null、selection_frozen=true、late1439_built_or_scored=false、accepted_upgrade=false、official_submission=false。完整raw21Q与prepared masks已保存、有限且hash匹配。",
+      "implication": "按预案关闭正确。可保留输入/缺失schema和固定消融raw结果作为研究产物，不能称有效升级组件；特别不能以control局部正收益、main rawQ变化或单项较高收益替代最弱值门槛。一次局部signed求解零结果不是全类不可改进证明，但不授权在同日期上继续换prior/缺失填补/权重以追分。",
+      "evidence": [
+        "selection.json",
+        "TERMINAL.json",
+        "evaluate.py:17-30",
+        "trained/*npz; trained/*json"
+      ]
+    }
+  ],
+  "next_directions": [
+    {
+      "priority": "must",
+      "action": "保持本固定future-prior recipe关闭，不建1439/候选CSV、不提交；unknown-future控制不替补，不追加prior特征/填补/context/representation/quantile/seed/weight搜索。实际拒绝路径无修复阻塞。"
+    },
+    {
+      "priority": "research",
+      "action": "保留显式NaN历史reference与parent-specific输入定义作为有限研究实现。若未来另立实质新机制，先登记，并优先新增真实不同日期证据；不得以更多covariate流或父模型预测当新的独立日期。"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "PREDECLARED.json; prepare.py",
+      "supports": "固定新输入、缺失处理、缓存预测field身份、parent-specific后续规则及未变门槛。"
+    },
+    {
+      "path": "inputs/*.npz; inputs/*.json; trained/*_prepared.npz",
+      "supports": "最小只读确认past完全一致、首46缺失、来源时刻关系及future仅known预测/clock。"
+    },
+    {
+      "path": "run_remote.py; trained/*json; trained/environment.json",
+      "supports": "四冻结62组forward，无训练、raw21Q完整及输入/输出/worker身份。"
+    },
+    {
+      "path": "冻结S cache origins/{336,625,861,1150}/expected_prediction.npy",
+      "supports": "仅预测字段数值和hash核实新信息路径，未读取raw truth或重复旧source训练审计。"
+    },
+    {
+      "path": "selection.json; evaluate.py; TERMINAL.json",
+      "supports": "两次FIT、main零/负增量、control不替补、无1439/接受/官网。"
+    }
+  ],
+  "review_limits": [
+    "只审本轮新输入/缺失/曝光与拒绝，旧source/runtime/decoder/solver有效证据复用，未读其他审查员。",
+    "未forward/训练、未重跑FIT或旧检查，未读Sunday/全周原始CSV或1439，未提交，仅写本review。",
+    "protocol_pass仅认可已执行分支及正确关闭；performance_qualified=false，parent-specific后续未经测试，官网同CSV五项各降1%仍未达成。"
+  ]
+}

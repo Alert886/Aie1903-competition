@@ -1,0 +1,25 @@
+{
+  "registered_before_freeze": true,
+  "reason": "Same-recipe repeated seeded training showed material control drift, detected on DEV only; additional matched controls requested by root.",
+  "changes_original_search": false,
+  "changes_frozen_selection": false,
+  "heads": "Each of the three frozen heads, exactly its chosen training steps and architecture",
+  "seeds": [
+    42,
+    1903,
+    2026
+  ],
+  "origins": [
+    720,
+    864,
+    1008,
+    576,
+    1152,
+    1439,
+    1728
+  ],
+  "loss": "Original control loss; auxiliary middle loss/bias weights0. All weights random initialization; exact available caches may be reused.",
+  "outputs": "Paired same-head/same-seed/same-step comparison; frozen structure weights also applied to the matched control heads; seed averages separate.",
+  "uses_confirmation_for_reselection": false,
+  "warning": "Matching seed does not imply bitwise deterministic CUDA training; attribution must consider measured control drift and across-seed behavior."
+}

@@ -1,0 +1,94 @@
+{
+  "role": "independent_development_leakage_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    {
+      "id": "CONDITIONAL_MASS_FIT_GATE_FAILED",
+      "blocks": "1439_reconstruction_or_scoring_and_promotion",
+      "detail": "conditional最低FIT改善约浮点零，未达0.1%；相对冻结batch14 global控制增量-0.001249467864750109pp，也未达+0.01pp。eligible_before1439=false，保持拒绝。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "PAST_BIN_LABELS_ONLY",
+      "status": "pass",
+      "detail": "heads先按已验证visible_rows选取历史features(s)[rows]，逐组断言s+max(rows)<o；四教师bin标签仅由同一s/rows的旧支持和weekday真值形成。特征与标签均按相同组顺序及row/Cell顺序展开。八个保存training_bin_counts与batch14已验证过去前缀counts逐项完全一致；861/1150最大标签860/1149，训练点15750/24420，没有新增当前或未来标签。"
+    },
+    {
+      "id": "QUERY_PROBABILITIES_WITHOUT_TRUTH",
+      "status": "pass",
+      "detail": "当前query只由grid.features(o)的固定37维输入构造；模型调用为predict(query)，没有query label、eval_set或当前真值参与训练/早停。LGB Dataset仅含过去x/bin labels。当前支持来自冻结quantiles(o)，动作掩码为support>0、support>=300k、support>=1m，未使用真实未来流量掩码。"
+    },
+    {
+      "id": "FIXED_PRIOR_SUPPORT_AND_DECODER",
+      "status": "pass",
+      "detail": "仅把全局bin比例换为预测条件概率，仍使用固定8670 native prior、四教师等权、原native21支持、batch14 weighted decoder与15%parent cap。查询概率在源码中要求非负/和为1，保存mass范围处于[0,1]；每教师query为8670点。没有新支持、概率温度或prior强度扫描，也不把softmax预测称为已验证置信度。"
+    },
+    {
+      "id": "GRID_AND_SUNDAY_BOUNDARY",
+      "status": "pass_with_limits",
+      "detail": "input_receipt与已审batch16完全一致，新代码只调用其mapping/features及batch14 quantiles/decoder，导入不会执行旧main或重新训练控制。没有Grid raw/Sunday观测入口，weekday文件身份和非周末检查保留。旧Grid/Cell/LoRA预测的Sunday与历史训练/选型继承继续存在，不代表整链严格OOF或净化父模型。"
+    },
+    {
+      "id": "FROZEN_CONTROL_AND_FIT_LATE_SPLIT",
+      "status": "pass",
+      "detail": "只训练登记的4教师×2origin共8个multiclass21模型，并做一次新signed FIT。全局控制直接读取batch14 prefix_calibrated selection，保存副本与原记录完全一致，未重拟合。当前861/1150真值只在所有head生成后参与已登记共享组合选择。selection先冻结，eligible=false于line68返回；1439重建/评分在其后，无晚期或正式产物。"
+    },
+    {
+      "id": "DEVELOPMENT_AND_RECIPE_LIMIT",
+      "status": "limitation",
+      "detail": "条件bin训练改变了概率估计机制，未增加独立日期、隐藏目标或新骨干；旧开发窗和旧父继承限制仍有效。当前零FIT与负增量不能作泛化收益。应按登记关闭本固定conditional recipe，不追加条件组、round/seed/support扫描；batch14边际recipe的原失败保持不变。"
+    }
+  ],
+  "next_directions": [
+    "保留本次零FIT与负global增量，关闭固定conditional mass recipe，不重构/评分1439或提交CSV。",
+    "未来有实质不同机制时另行登记，继续让分类标签仅来自各origin前的可见去重行，查询只接收特征和冻结支持。",
+    "报告保留预测概率的未验证置信度属性、旧Grid/Cell继承及重复开发数据限制。"
+  ],
+  "evidence": {
+    "review_method": "仅审新PREDECLARED/run/selection、模型/头产物元数据和新增调用数据流；复用batch16固定输入封闭、batch14 prefix counts/decoder、batch07可见行证据。核对八个bin计数和冻结控制身份，不运行训练、FIT或真实校准，不读Sunday/Grid raw及他人意见，只写本文件。",
+    "key_locations": [
+      "PREDECLARED.json:4-9",
+      "run.py:15-47,53-70",
+      "selection.json:training,conditional,frozen_global_control,eligible_before1439"
+    ],
+    "training_provenance": {
+      "861": {"actual_origins":[336,625],"max_training_label":860,"training_points":15750},
+      "1150": {"actual_origins":[336,625,861],"max_training_label":1149,"training_points":24420},
+      "all_eight_bin_count_arrays_exactly_equal_verified_batch14_prefix_counts": true,
+      "all_bin_count_lengths": 21,
+      "all_bin_count_totals_match_training_points": true,
+      "truth_call_in_head_construction": "prior.t.truth(s, frame)[rows]",
+      "current_query_call": "model.predict(query, num_threads=4)",
+      "all_teacher_query_points": 8670,
+      "pseudo_count": 8670,
+      "all_saved_mass_bounds_in_unit_interval": true
+    },
+    "input_and_artifact_checks": {
+      "receipt_matches_reviewed_batch16": true,
+      "frozen_global_control_exactly_matches_batch14": true,
+      "trained_model_files": 8,
+      "trained_origins": [861,1150],
+      "FIT_head_keys": ["861","1150"],
+      "all_heads_finite_shape": [289,30,5],
+      "1439_named_artifacts": 0,
+      "late_results_or_predictions_present": false,
+      "csv_files": 0
+    },
+    "qualification": {
+      "optimizer_success": true,
+      "iterations": 1,
+      "actual_violation": 2.220446049250313e-16,
+      "minimum_fit_gain_pct": -2.220446049250313e-14,
+      "required_minimum_fit_gain_pct": 0.1,
+      "minimum_FIT_increment_pp": -0.001249467864750109,
+      "required_increment_pp": 0.01,
+      "eligible_before1439": false,
+      "selection_frozen": true,
+      "late1439_built_or_scored": false,
+      "accepted_upgrade": false,
+      "official_submission": false
+    }
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "selected": "refined_MAE_constrained",
+  "fit_and_selection": 1439,
+  "targets": {
+    "MAE": 120000.0,
+    "RMSE": 550000.0
+  },
+  "secondary_max_relative_increase": 0.010000000000000009,
+  "confirmed_1439": {
+    "previous": {
+      "MAE": 124474.87900170838,
+      "RMSE": 559356.0399423793,
+      "MAPE": 396.3548692537467,
+      "MAPE_ge_10000": 48.644584060783046,
+      "MAPE_ge_100000": 39.0932964357566
+    },
+    "candidate": {
+      "MAE": 119484.94412206646,
+      "RMSE": 540752.8606814543,
+      "MAPE": 400.3141220049816,
+      "MAPE_ge_10000": 48.68929555623254,
+      "MAPE_ge_100000": 38.694786341518544
+    },
+    "change_pct": {
+      "MAE": -4.008788696692312,
+      "RMSE": -3.325820753243569,
+      "MAPE": 0.9989161376241729,
+      "MAPE_ge_10000": 0.09191464232405355,
+      "MAPE_ge_100000": -1.0193821718077478
+    },
+    "passes_secondary": true,
+    "passes_targets": true
+  },
+  "same_time_grid_group_check": {
+    "scope": "Same 1439 timestamps, three parent-cell groups left out in turn",
+    "scores": {
+      "previous": {
+        "MAE": 124474.87900170838,
+        "RMSE": 559356.0399423793,
+        "MAPE": 396.3548692537467,
+        "MAPE_ge_10000": 48.644584060783046,
+        "MAPE_ge_100000": 39.0932964357566
+      },
+      "candidate": {
+        "MAE": 123850.20296509999,
+        "RMSE": 553323.208674654,
+        "MAPE": 447.74526641777936,
+        "MAPE_ge_10000": 49.14795940205902,
+        "MAPE_ge_100000": 39.96984972301889
+      },
+      "change_pct": {
+        "MAE": -0.5018490812108478,
+        "RMSE": -1.0785315321430677,
+        "MAPE": 12.965753962046689,
+        "MAPE_ge_10000": 1.034802436889981,
+        "MAPE_ge_100000": 2.2422086832783794
+      },
+      "passes_secondary": false,
+      "passes_targets": false
+    },
+    "folds": [
+      {
+        "fold": 0,
+        "grids": 91,
+        "optimizer_converged": true
+      },
+      {
+        "fold": 1,
+        "grids": 91,
+        "optimizer_converged": true
+      },
+      {
+        "fold": 2,
+        "grids": 91,
+        "optimizer_converged": true
+      }
+    ]
+  },
+  "six_fold_standalone_heads": {
+    "R70": {
+      "MAE": 119189.8314606535,
+      "RMSE": 521820.1444567031,
+      "MAPE": 570.3234574166643,
+      "MAPE_ge_10000": 48.88592619793226,
+      "MAPE_ge_100000": 39.797203233400225
+    },
+    "median_head": {
+      "MAE": 118555.54755498444,
+      "RMSE": 518720.95422217355,
+      "MAPE": 589.0659109599112,
+      "MAPE_ge_10000": 49.03578104673154,
+      "MAPE_ge_100000": 40.09262897139976
+    },
+    "mean_head": {
+      "MAE": 118677.47657814084,
+      "RMSE": 513654.99217622745,
+      "MAPE": 602.5699114148765,
+      "MAPE_ge_10000": 49.25680572263164,
+      "MAPE_ge_100000": 40.62663417443989
+    }
+  },
+  "official": {
+    "origin": 1728,
+    "scored": false,
+    "csv": "grid273_ABSOLUTE_TARGETS_RESEARCH_1728.csv",
+    "sha256": "7f14446d7fdef6c56e393357706eb8ad21bc82017cbc8c381c4c863e2d9f330c",
+    "conditional_MAPE_vs_R70": {
+      "max_upward_fraction": 1.0,
+      "max_downward_fraction": 1.0,
+      "MAPE_upper_bound": 451.6409,
+      "R70_MAPE_lower_bound": 580.2533500000001,
+      "passes": true,
+      "conditions": "Verified scored V12 CSV, unchanged target set, nonnegative traffic, same MAPE scorer."
+    }
+  }
+}

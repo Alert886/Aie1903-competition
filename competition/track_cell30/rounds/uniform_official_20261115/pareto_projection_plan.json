@@ -1,0 +1,15 @@
+{
+  "arms": [
+    "confident_mask1m",
+    "pareto_group",
+    "pareto_union"
+  ],
+  "same_parent": "Substantial",
+  "action_clip_relative": 0.2,
+  "blend": 0.25,
+  "confidence_gate": "max(2*P(Y>=1e6)-1,0)^2; probability uses forecast atoms and past-calibrated masses, never current target",
+  "pareto_projection": "clip parent to [min(a_j),max(a_j)] for median, mean, inverse-y median and two masked inverse-y medians",
+  "union_projection": "same interval over nominal and group-calibrated distributions, 10 actions in total",
+  "new_evidence": "Official 1m specialist scored 23.0055 but MAE 613391.2089 and MAPE 152.8972; no official-score fitting, numeric score not used by optimizer",
+  "selection": "Fixed three mechanisms after earlier failures; no confidence/strength/threshold sweep on reused outer windows."
+}

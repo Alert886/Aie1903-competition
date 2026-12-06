@@ -1,0 +1,9 @@
+{
+  "difference": "New relative4/5-loss heads and fixed native decision corrections are blended only using earlier issued predictions with targets already observed. No fitting on current evaluation window and no formal-only blending change.",
+  "arms": ["causal_pooled", "causal_day_guarded"],
+  "basis": "5 bounded candidate deltas x4 soft forecast-flow regions(log10 thresholds4,5,6,width.18),20 nonnegative weights, each region sum<=1, so final change remains<=2.5%parent.",
+  "objective": "Maximize the smallest normalized gain over5 metrics on prior resolved predictions, ridge .0001*sum(weights^2); guarded arm also requires no loss increase on each completed past source window.",
+  "warmup": "No prior compatible learned-head outputs before861, so861 returns exact balanced parent. Do not use a mismatched625 proxy.",
+  "solver": "SLSQP analytic derivatives; reject solver failure or constraint violation, record exact parent fallback. No outer-fitted weights are deployable.",
+  "stop": "Two finite causal blends only, inspect positive/negative evidence and retain source predictions."
+}

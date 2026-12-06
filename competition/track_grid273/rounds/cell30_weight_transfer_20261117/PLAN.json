@@ -1,0 +1,20 @@
+{
+  "objective": "Export one Grid273 formal forecast with the exact latest Cell30 aggressive outer weights, without fitting or changing them.",
+  "source_cell30_commit": "1b40be9f576f50a6b5626965a6dce1b9284dfa71",
+  "source_cell30_recipe": "aggressive_four_feedback_20261117/budget_0.02",
+  "mapping_is_analogy_not_same_models": true,
+  "components": [
+    {"cell30_role":"Second","grid_source":"all5_1pct_and_rank1_20261114/exports/grid273_BALANCED_NATIVE_20261114.csv","historical_bank":"balanced_transfer_20261115/inputs/balanced_parent.npz:p_{origin}","weight":0.42220342076496786},
+    {"cell30_role":"Clean7","grid_source":"multifamily_6origin_20261115/final_frozen_predictions.npz:final_{origin}","weight":0.45365914052661854},
+    {"cell30_role":"Chronos2_logjoint_FT_q50","grid_source":"all5_1pct_and_rank1_20261114/volume_predictions.npz:q_uniform_{origin},native_q50","weight":0.12413743870841354,"variant_difference":"Grid273 weekday-only raw/1e6 calendar-covariate full-FT cross-learning, not Cell30 logjoint FT"}
+  ],
+  "origin":1728,
+  "format":"289 rows, timestamp plus273Grid columns in original order",
+  "historical_diagnostics":[861,1150,1439],
+  "historical_use":"Score fixed weights once, do not select weights or source variants using these results. Reused dates are not independent validation.",
+  "no_new_model_training":true,
+  "new_layer_no_future_target_features":true,
+  "no_sunday_labels_for_new_layer":true,
+  "automatic_submission":false,
+  "official_score_estimate":"Unavailable: Cell30 scores do not determine Grid273 scores and Grid FT/multifamily source scores are not all known."
+}

@@ -1,0 +1,155 @@
+{
+  "role": "independent_development_leakage_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    "query_masked minFIT=0.0003213176839933496%，未达到预登记0.1%门槛。",
+    "相对past_cohort与冻结batch13 direct较强者的增量=-0.05199783921725487个百分点，未达到+0.01个百分点；控制不可替补。"
+  ],
+  "findings": [
+    {
+      "id": "F45-01",
+      "status": "pass",
+      "finding": "保存历史为861的target336..860共525行、1150的336..1149共814行，各目标时间唯一且递增，source取已issue的最近起点并满足source<=target、source<origin。oldY逐位等于已审canonical前缀对应行，oldP逐位等于各source冻结预测相应lead；ratio精确为oldY/oldP，未加入query未来标签。"
+    },
+    {
+      "id": "F45-02",
+      "status": "pass_with_materialization_limit",
+      "finding": "教师阶段读取weekday_train.csv前860行（原index290..1149），分别按各origin过去索引生成teacher，保存fit_heads/causal_history后才读前1149行并调用外层FIT。初次860行已包含861窗口真值，因其对1150是过去；不能称861未来值从未进RAM。有效861 teacher只使用截至860的行，无全frame统计或该窗口标签进入该teacher，CPU前缀缓存重构证明其依赖边界。 此物理读取/有效依赖区分已在CLARIFICATIONS.json明确，原计划、代码、动作、门槛及分数未改。"
+    },
+    {
+      "id": "F45-03",
+      "status": "pass",
+      "finding": "query_masked的阈值为ratio>=T/currentParentP，当前P是已知冻结预测，并非queryY；历史ratio赋予的physical support由P缩放。past_cohort仅用历史oldY>=T作控制。actions函数没有queryY输入，固定ratio时将oldY乘1.7不改变query主臂任何动作，未以当前真值mask路由。"
+    },
+    {
+      "id": "F45-04",
+      "status": "pass",
+      "finding": "两臂共享全部过去ratio与均匀时间质量，前3动作逐位一致；阈值动作仅改变预测support/历史cohort筛选。小于20点时固定回退未掩码MAE中位数，既不看外层风险表现也不选择备用模型。计数、fallback、五动作与15% SourceS cap后delta均从保存历史和已知queryP精确重构。"
+    },
+    {
+      "id": "F45-05",
+      "status": "pass",
+      "finding": "preflight仅合成正support、parent及异质历史P，无真实outer truth；审查在内存中重跑纯NumPy合成fixture，未写文件，14个直接risk枚举及1个显式fallback、常P一致性、异质P差异检查与保存记录完全一致。它们只验证计算语义，不提供新日期性能证据。"
+    },
+    {
+      "id": "F45-06",
+      "status": "pass_with_inheritance",
+      "finding": "这些是时间上已issue的旧预测与已见标签对；因SourceS的Sunday/历史开发集选型继承，不能把计划中的OOF字样解释成全链未曝光或严格纯因果OOF。新教师未读取任务Sunday/新公开raw数据，未以新经验law洗白冻结父预测的旧信息。"
+    },
+    {
+      "id": "F45-07",
+      "status": "pass_with_exposure",
+      "finding": "两臂仍只在861/1150两个已曝光窗口调用既有06 signed FIT。经验law的525/814相关历史点和自适应支持并非独立新日期或概率校准保证；新增两次系数选择如实计为开发曝光，未使用1439选择mask/count/fallback。"
+    },
+    {
+      "id": "F45-08",
+      "status": "pass_rejection",
+      "finding": "主臂minFIT及相对较强控制增量均失败，代码先保存false/null selection再立即return，后续FREEZE、late_history、truth_cases和1439/跨父评分分支未触发。没有1439产物、CSV或官网提交，past_cohort不作替补。"
+    }
+  ],
+  "next_directions": [
+    "关闭此固定query-conditioned empirical ratio recipe，保留主/控制失败，不按现有FIT追调count、recency、mask或旧bank混合。",
+    "后续表述继续区分有效前缀依赖与共享准备进程内存，也保留父预测Sunday/选型继承和同两窗曝光。"
+  ],
+  "evidence": {
+    "scope": "仅新增ratio教师的来源/时序、query阈值路由、读取与outer FIT顺序和拒绝。复用07 visible_rows、canonical217、29历史源映射、SourceS与06 signed FIT有效证据。未读其他review、任务Sunday或新的任务raw CSV；未调用优化/训练/GPU或提交。",
+    "files": [
+      "PREDECLARED.json",
+      "run.py",
+      "preflight.json",
+      "causal_history.json",
+      "fit_heads.npz",
+      "selection.json",
+      "CLARIFICATIONS.json"
+    ],
+    "plan_sha256": "71fff61535257d228f53b03205b676e66e0c778a89b6b3e52239b1d911e3c83b",
+    "source_sha256": "93ecdc81c9cb32f1d39316c112a633b5346186e629ea1662cb581b783f23401e",
+    "weekday_source_sha256_reused": "6c5cb04191f336a292aca51e75f6719239ca83d6e091b3bf640f70cf99ab70ae",
+    "read_call_order_static": {
+      "teacher_read_nrows": 860,
+      "teacher_max_original_row": 1149,
+      "teachers_saved_before_outer_FIT": true,
+      "FIT_read_nrows": 1149,
+      "FIT_max_original_row": 1438,
+      "late_read_behind_failed_gate_return": true,
+      "861_outer_labels_can_exist_in_shared_teacher_frame": true,
+      "861_effective_teacher_max_label": 860
+    },
+    "CPU_saved_history_and_action_checks": {
+      "861": {
+        "ratio_shape": [
+          525,
+          30
+        ],
+        "target_min": 336,
+        "target_max": 860,
+        "sources": [
+          336,
+          625
+        ],
+        "changed_masked_actions": 16992,
+        "main_lt20_fallback_count": 1800
+      },
+      "1150": {
+        "ratio_shape": [
+          814,
+          30
+        ],
+        "target_min": 336,
+        "target_max": 1149,
+        "sources": [
+          336,
+          625,
+          861
+        ],
+        "changed_masked_actions": 16803,
+        "main_lt20_fallback_count": 1520
+      },
+      "target_unique_latest_issue_mapping_exact": true,
+      "oldY_exact_canonical_prefix": true,
+      "oldP_exact_issued_source_cache": true,
+      "ratio_exact_Y_over_P": true,
+      "old29_time_source_maps_exact": true,
+      "relative_error_transform_matches29_rtol_atol": 1e-12,
+      "both_arms_actions_counts_and_deltas_exact": true,
+      "paired_first_three_actions_bitwise_identical": true,
+      "query_arm_fixed_ratio_invariant_to_oldY_perturbation": true,
+      "currentParentP_known_prediction_only": true
+    },
+    "synthetic_preflight_CPU_replayed_exact": true,
+    "preflight": {
+      "passed": true,
+      "direct_risk_enumeration_cases": 14,
+      "explicit_fallback_cases": 1,
+      "maximum_relative_risk_gap": 1.6653345369377348e-16,
+      "constant_P_paired_identity": true,
+      "heterogeneous_P_masked_changes": 5,
+      "first_three_paired_actions_bitwise_identical": true,
+      "outer_truth_used": false
+    },
+    "performance": {
+      "main_min_fit_gain_pct": 0.0003213176839933496,
+      "control_min_fit_gain_pct": 0.02452169817750427,
+      "frozen13_direct_minFIT_gain_pct": 0.05231915690124822,
+      "increment_pp": -0.05199783921725487,
+      "min_fit_threshold_pct": 0.1,
+      "increment_threshold_pp": 0.01,
+      "chosen_before1439": null,
+      "eligible_before1439": false,
+      "control_not_fallback": true,
+      "late1439_built_or_scored": false,
+      "accepted_upgrade": false,
+      "official_submission": false
+    },
+    "no_late_history_FREEZE_results_predictions_1439_or_csv_artifacts": true,
+    "clarification": {
+      "file": "CLARIFICATIONS.json",
+      "sha256": "f6101bf924191ac396a3957e668b9ebd4784327aaff4263ce3c8ca51180b5ebf",
+      "physical_read_scope_confirmed": "Initial shared weekday dataframe has860rows(original290..1149); it therefore already contains the861 outer truth as bytes/values. Do not claim those labels were not physically read.",
+      "not_retroactive_physical_isolation_pass": true,
+      "plan_code_input_threshold_results_unchanged": true,
+      "no_performance_rerun": true
+    }
+  }
+}

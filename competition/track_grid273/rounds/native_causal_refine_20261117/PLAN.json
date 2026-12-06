@@ -1,0 +1,19 @@
+{
+  "objective": "Improve all five Grid273 metrics versus the actual latest MULTIFAMILY_6ORIGIN_TRI_GUARDED, not versus an older parent or a renamed file.",
+  "baseline": "multifamily_6origin_20261115/final_frozen_predictions.npz:final_{origin}",
+  "predeclared_directions": ["tiny_inverse_down","confident_10k","confident_100k","highflow_mean_consensus","highflow_chronos_ft","middle_native_median","previous_exact_lgb","highflow_q60"],
+  "gating": "Forecast values and native tail probabilities only. Fixed smooth thresholds10000/100000/1000000 and established tiny-flow5000. No actual future target routing, no Grid-specific coefficients.",
+  "arms": [
+    {"id":"core_full","dimensions":6,"ridge":0.0001,"deployment_scale":1.0},
+    {"id":"core_half","dimensions":6,"ridge":0.0001,"deployment_scale":0.5},
+    {"id":"extended_guarded","dimensions":8,"ridge":0.0003,"deployment_scale":0.75}
+  ],
+  "causal_meta_fit": "At861 no earlier exact current-parent bank exists, so deploy unchanged baseline. At1150 fit only completed861 targets; at1439 fit861/1150; at1728 fit861/1150/1439. Enforce target<origin, no overlap. Each historical output generated without its own labels. Never substitute older baselines as if exact current-parent replay.",
+  "fit_objective": "Normalized five-loss maximin plus0.2 mean gain minus ridge; all past-day five-loss non-regression constraints; nonnegative coefficients<=1, total<=2. Shrink by n/(n+288) where n is unique closed target timestamps. No official scores enter fit.",
+  "amplitude": "Every direction bounded by<=6%baseline; nonnegative coeff sum<=2 implies <=12%baseline absolute correction. Final output nonnegative without clipping. Native forecast confidence is not a true-label mask and cannot prove zero harm.",
+  "acceptance": "Historical pooled five metrics strictly improve versus current-parent, with non-regression in each nontrivial history window and five strict gains at1439. Earliest861 tie is explicit cold-start, not improvement. Fixed threshold for each strict pooled gain0.0001% to exclude floating-point noise. Require genuinely different1728 forecast. If no arm passes, record failure and do not deliver a failed candidate as an upgrade.",
+  "selection": "Among passing fixed arms maximize minimum five pooled relative gains; this selection uses previously reused history and is not independent blind evidence. Report every arm and all window results.",
+  "labels": "Monday-Friday1438-row CSV only. No new Sunday labels, no hidden targets. All new fitting uses already resolved past labels.",
+  "verify": "Alter future labels and later forecast banks for1439 and repeat fit/features; require identical added-layer output. Check cached source metadata where available. Inherited model selection exposure remains.",
+  "automatic_submission": false
+}

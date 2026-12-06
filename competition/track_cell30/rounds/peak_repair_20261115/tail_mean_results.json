@@ -1,0 +1,371 @@
+{
+  "plan": {
+    "arms": [
+      "native_peak_mean",
+      "empirical_tail_mean"
+    ],
+    "anchor": "unchanged middle_confidence",
+    "peak_probability": "group-calibrated forecast P(Y>=3m), squared",
+    "correction": ".25 * Ppeak^2 * clip(max(mean - parent,0),0,.2*parent)",
+    "tail_mean": "Native atom mean plus a half-weight, prefix-estimated signed residual of the last quantile bin; flow groups use the existing min(.5,n/(n+4000)) shrinkage.",
+    "reason": "Dropping downward corrections helps RMSE but loses relative-error gains. Add independent positive peak information instead. Native finite atoms cannot represent arbitrarily large observed exceedances.",
+    "no_oracle": "Historical observed tails are calibration labels only; query gate and correction use predicted atoms and frozen past calibration.",
+    "selection": "Two predeclared mechanisms, unchanged cap/blend. No search of thresholds or strength on reused evaluation windows."
+  },
+  "provenance": {
+    "336": {
+      "max_target": null
+    },
+    "625": {
+      "max_target": 624,
+      "min_target": 336,
+      "groups": [
+        {
+          "band": 0,
+          "count": 1309,
+          "relative_tail_residual": 0.038799378565044715,
+          "shrink": 0.2465624411376907
+        },
+        {
+          "band": 1,
+          "count": 2987,
+          "relative_tail_residual": 0.015290066480976772,
+          "shrink": 0.4275082295691999
+        },
+        {
+          "band": 2,
+          "count": 4023,
+          "relative_tail_residual": 0.005934369717371695,
+          "shrink": 0.5
+        },
+        {
+          "band": 3,
+          "count": 351,
+          "relative_tail_residual": 0.0019319762087566836,
+          "shrink": 0.08067111008963457
+        }
+      ],
+      "global_relative": 0.013957544191762525
+    },
+    "861": {
+      "max_target": 860,
+      "min_target": 336,
+      "groups": [
+        {
+          "band": 0,
+          "count": 2045,
+          "relative_tail_residual": 0.08640567953297423,
+          "shrink": 0.33829611248966085
+        },
+        {
+          "band": 1,
+          "count": 5002,
+          "relative_tail_residual": 0.024989408495943017,
+          "shrink": 0.5
+        },
+        {
+          "band": 2,
+          "count": 8080,
+          "relative_tail_residual": 0.006921511488292238,
+          "shrink": 0.5
+        },
+        {
+          "band": 3,
+          "count": 623,
+          "relative_tail_residual": 0.0028203444160065537,
+          "shrink": 0.13476097772009518
+        }
+      ],
+      "global_relative": 0.022817747513537316
+    },
+    "1150": {
+      "max_target": 1149,
+      "min_target": 336,
+      "groups": [
+        {
+          "band": 0,
+          "count": 3181,
+          "relative_tail_residual": 0.062018735633428815,
+          "shrink": 0.44297451608411087
+        },
+        {
+          "band": 1,
+          "count": 7697,
+          "relative_tail_residual": 0.027231261458946995,
+          "shrink": 0.5
+        },
+        {
+          "band": 2,
+          "count": 12576,
+          "relative_tail_residual": 0.01065185655257094,
+          "shrink": 0.5
+        },
+        {
+          "band": 3,
+          "count": 966,
+          "relative_tail_residual": 0.0021050695391235815,
+          "shrink": 0.1945227547321788
+        }
+      ],
+      "global_relative": 0.022230625007345524
+    },
+    "1439": {
+      "max_target": 1438,
+      "min_target": 336,
+      "groups": [
+        {
+          "band": 0,
+          "count": 4305,
+          "relative_tail_residual": 0.14894455773861337,
+          "shrink": 0.5
+        },
+        {
+          "band": 1,
+          "count": 10228,
+          "relative_tail_residual": 0.02440391251665162,
+          "shrink": 0.5
+        },
+        {
+          "band": 2,
+          "count": 17195,
+          "relative_tail_residual": 0.013007813235201606,
+          "shrink": 0.5
+        },
+        {
+          "band": 3,
+          "count": 1362,
+          "relative_tail_residual": 0.002734747199412688,
+          "shrink": 0.25400969787392763
+        }
+      ],
+      "global_relative": 0.0337927957857339
+    },
+    "1728": {
+      "max_target": 1727,
+      "min_target": 336,
+      "groups": [
+        {
+          "band": 0,
+          "count": 5510,
+          "relative_tail_residual": 0.11879059686071504,
+          "shrink": 0.5
+        },
+        {
+          "band": 1,
+          "count": 12720,
+          "relative_tail_residual": 0.02416349323429309,
+          "shrink": 0.5
+        },
+        {
+          "band": 2,
+          "count": 21833,
+          "relative_tail_residual": 0.01635630445281302,
+          "shrink": 0.5
+        },
+        {
+          "band": 3,
+          "count": 1697,
+          "relative_tail_residual": 0.003540179801821334,
+          "shrink": 0.29787607512725994
+        }
+      ],
+      "global_relative": 0.03172918349819697
+    }
+  },
+  "candidates": {
+    "native_peak_mean": {
+      "861": {
+        "metrics": [
+          405802.6309989029,
+          777182.313714854,
+          32.99420655061238,
+          30.103114641671613,
+          26.26503581773616
+        ],
+        "gain_pct": [
+          0.06317494138787794,
+          0.009755568182523433,
+          0.014073990423157934,
+          0.01945438556048007,
+          0.1433953327592774
+        ]
+      },
+      "1150": {
+        "metrics": [
+          409255.82936652255,
+          788847.3431763258,
+          32.58886708113547,
+          29.519697551206146,
+          25.484900807377137
+        ],
+        "gain_pct": [
+          -0.07198252623425994,
+          -0.04389072272970029,
+          -0.04759180945779207,
+          -0.06125326549977217,
+          0.06389714627415
+        ]
+      },
+      "1439": {
+        "metrics": [
+          434096.5286237932,
+          954990.6215078251,
+          32.131697530849124,
+          29.69398383408976,
+          26.937971311684965
+        ],
+        "gain_pct": [
+          -0.03210609803470099,
+          -0.025258529313920697,
+          0.030335141146098366,
+          0.03829278468628905,
+          0.08229084495622319
+        ]
+      },
+      "pooled": {
+        "metrics": [
+          416384.9963297396,
+          844255.0102023723,
+          32.571590387532325,
+          29.772702740365098,
+          26.232640286003583
+        ],
+        "gain_pct": [
+          -0.014185990329473874,
+          -0.020783847449945547,
+          -0.0011337668258670774,
+          -0.0007987817604027114,
+          0.09632937983977685
+        ],
+        "increment_vs_middle_pct": [
+          -0.017857605429338896,
+          0.01438273018170566,
+          -0.07004703730044692,
+          -0.08865473516050937,
+          -0.14108742437752841
+        ],
+        "all_five_positive": false,
+        "preserves_four_middle_gains": false
+      },
+      "true_bands_diagnostic_only": {
+        "0": {
+          "count": 3686,
+          "MSE_change": 160939.74405012163,
+          "MAE_change": 0.3815431380470816
+        },
+        "300000": {
+          "count": 7736,
+          "MSE_change": -982400.6017756866,
+          "MAE_change": 102.162975736016
+        },
+        "1000000": {
+          "count": 12478,
+          "MSE_change": 846564424.4213318,
+          "MAE_change": 237.88105060815835
+        },
+        "3000000": {
+          "count": 2110,
+          "MSE_change": -549554692.421286,
+          "MAE_change": -281.36561240938073
+        }
+      }
+    },
+    "empirical_tail_mean": {
+      "861": {
+        "metrics": [
+          405795.6868698463,
+          777152.9324141276,
+          32.99542748838236,
+          30.10453532754811,
+          26.267207632637323
+        ],
+        "gain_pct": [
+          0.06488506881855427,
+          0.013535689512489402,
+          0.010374050152006653,
+          0.014735905404195115,
+          0.13513834565669347
+        ]
+      },
+      "1150": {
+        "metrics": [
+          409289.84531596967,
+          788870.592970055,
+          32.591385615953584,
+          29.522645134477344,
+          25.489339986507627
+        ],
+        "gain_pct": [
+          -0.08030016829194686,
+          -0.04683932849389727,
+          -0.055323693564512944,
+          -0.07124452220925725,
+          0.046489416672845785
+        ]
+      },
+      "1439": {
+        "metrics": [
+          434102.32799529965,
+          954951.9309976712,
+          32.13398295066921,
+          29.696638166285354,
+          26.94187711775858
+        ],
+        "gain_pct": [
+          -0.03344249053633952,
+          -0.021206103883120164,
+          0.023224634355845097,
+          0.029357251506556548,
+          0.06780351809837493
+        ]
+      },
+      "pooled": {
+        "metrics": [
+          416395.9533937052,
+          844238.6478022638,
+          32.57359868500172,
+          29.775042635418803,
+          26.236157516329733
+        ],
+        "gain_pct": [
+          -0.016817837881677455,
+          -0.018845357225183434,
+          -0.007299631663615358,
+          -0.008658040507469877,
+          0.08293445595228821
+        ],
+        "increment_vs_middle_pct": [
+          -0.020489549599145285,
+          0.01632053884743634,
+          -0.07621715118915073,
+          -0.09652089867913105,
+          -0.15451418072924827
+        ],
+        "all_five_positive": false,
+        "preserves_four_middle_gains": false
+      },
+      "true_bands_diagnostic_only": {
+        "0": {
+          "count": 3686,
+          "MSE_change": 160939.74405012163,
+          "MAE_change": 0.3815431380470816
+        },
+        "300000": {
+          "count": 7736,
+          "MSE_change": -484665.4081500014,
+          "MAE_change": 102.46810027423243
+        },
+        "1000000": {
+          "count": 12478,
+          "MSE_change": 976058247.5680606,
+          "MAE_change": 305.425509077042
+        },
+        "3000000": {
+          "count": 2110,
+          "MSE_change": -707174059.5745362,
+          "MAE_change": -338.25813145083293
+        }
+      }
+    }
+  }
+}

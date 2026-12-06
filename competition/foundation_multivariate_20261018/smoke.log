@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/ai/aiaiai/aie1903-next-20261013/foundation_multivariate_20261018/run.py", line 229, in <module>
+    if __name__=='__main__': main()
+                             ^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/foundation_multivariate_20261018/run.py", line 211, in main
+    model=load_model(ROOT/'checkpoint',device='cuda',use_flex_attention=False,compile=False)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/.venv-tirex2/lib/python3.12/site-packages/tirex2/base.py", line 113, in load_model
+    raise FileNotFoundError(f"Expected model config at {config_file}")
+FileNotFoundError: Expected model config at /ai/aiaiai/aie1903-next-20261013/foundation_multivariate_20261018/checkpoint/model-config.yaml

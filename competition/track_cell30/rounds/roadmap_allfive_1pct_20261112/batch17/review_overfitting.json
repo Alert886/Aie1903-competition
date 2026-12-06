@@ -1,0 +1,162 @@
+{
+  "role": "independent_overfitting_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "review_finalized": true,
+  "verdict_scope": "固定PFN37 membership增量试验的输入/控制/选择记录一致；2次新GPU fit与一次signed FIT完成，旧PFN32仅读不重拟合。最弱FIT0.00789507%、控制增量0.000490478pp均未达资格，正确拒绝，无1439/CSV/官网。",
+  "blockers": [
+    {
+      "scope": "performance_advancement",
+      "issue": "new_pfn37最低FIT=0.00789507080476426%<0.1%；相对冻结pfn32控制0.0074045924319476875%的增量仅0.0004904783728165718pp<0.01pp。",
+      "required_action": "保持eligible_before1439=false与0晋级，关闭这次固定PFN37 membership recipe，不继续扫seed/context/温度/分组或权重。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "OF1701",
+      "severity": "low",
+      "kind": "exact_context_and_frozen_control",
+      "finding": "prepare直接复用batch11 context_indices、targets、label/source rows、Cell顺序与reference，并对新context/query的前32维逐点相等作断言。只追加batch16固定五个membership预测输入；没有重抽2040样本。",
+      "control_role": "evaluate仅读旧selection中的pfn32权重和成绩，不重建旧GPU fit或再拟合控制。新PFN37使用同一物理decoder、五head cap及signed FIT函数。",
+      "implication": "匹配控制有效，未把旧控制重新调优以配合结果；当前控制仍是旧开发选择/失败recipe，不是独立盲测或正式已接受模型。"
+    },
+    {
+      "id": "OF1702",
+      "severity": "low",
+      "kind": "only_declared_remote_changes",
+      "finding": "REMOTE_RECIPE登记只把32/44维循环改为37单维，并替换终态计数/日志名称。本review将原batch11脚本按这三条替换后与实际新脚本比较，忽略换行风格，结果完全相同。",
+      "execution": {
+        "new_GPU_fits": 2,
+        "internal_estimators_per_fit": 2,
+        "context_points_each": 2040,
+        "seconds_861": 4.104062455997337,
+        "seconds_1150": 3.1340786939836107,
+        "terminal_status": "complete"
+      },
+      "implication": "checkpoint、seed1903、FP32/MATH SDPA、分块和其他PFN设置不变；两个内部estimators不是独立日期验证，也不是新基础模型训练。"
+    },
+    {
+      "id": "OF1703",
+      "severity": "medium",
+      "kind": "actual_capacity_and_information",
+      "finding": "32到37维是新增五个有信息协变量，改变输入/可用条件容量；计划没有把它说成相同统计容量。相同checkpoint和超参数也不使输入维度变化成为无容量处理。",
+      "attribution": "可把它解释为固定PFN recipe加入该Grid预测特征包的试验，不能单独证明真实Grid因果关系、层级一致性或某一个汇总特征有效；也不能按和浅树recipe的分数差宣称架构纯优势。",
+      "inheritance": "新输入来自旧R70预测与已知membership，不是当前Grid真值或新的观测日期。batch16已经确认的mapping和旧训练/选择继承直接保留，不能称fresh fully purged全链。"
+    },
+    {
+      "id": "OF1704",
+      "severity": "medium",
+      "kind": "selection_count_and_FIT_roles",
+      "selection_accounting": {
+        "comparative_recipes": 2,
+        "frozen_control_recipes": 1,
+        "new_recipes": 1,
+        "new_GPU_fit_jobs": 2,
+        "internal_PFN_members_per_job": 2,
+        "new_signed_solver_runs": 1,
+        "new_actual_shared_signed_coefficients": 5,
+        "split_variables": 10,
+        "new_solver_iterations": 19,
+        "refit_control_solver_runs": 0,
+        "FIT_origins": [
+          861,
+          1150
+        ],
+        "context_sampling_changes": 0,
+        "new_1439_fit_jobs": 0,
+        "new_independent_validation_dates": 0
+      },
+      "finding": "新context标签严格来自各origin的过去，当前两FIT标签仍用于五权重拟合。样本/seed/checkpoint没有搜索，但不是完全无参数拟合。",
+      "implication": "本轮两个旧窗口及2040相关Cell×time context不构成新独立日期；继承此前PFN32/44开发选择的曝光，不能因新trial重置为盲验证。"
+    },
+    {
+      "id": "OF1705",
+      "severity": "low",
+      "kind": "small_attained_increment_not_qualification",
+      "finding": "新signed solver success=true、19迭代、violation约3.72e-16，数值资格成立；性能主门槛及控制增量未达。最小FIT提高不等于每个指标均优于控制，结果包含跨指标权衡。",
+      "returned_values": {
+        "new_min_fit_pct": 0.00789507080476426,
+        "frozen_control_min_fit_pct": 0.0074045924319476875,
+        "increment_pp": 0.0004904783728165718,
+        "eligible_before1439": false
+      },
+      "implication": "这不是solver失败，也不是0收益；应准确称小幅attained FIT增量但不足接受。它不是条件类最优上界、泛化收益或官网五项达标证据。"
+    },
+    {
+      "id": "OF1706",
+      "severity": "low",
+      "kind": "stop_and_family_scope",
+      "finding": "代码保持0.1%与+0.01pp要求，结果selection_frozen=true且未late/accepted/official。浅树batch16的拒绝未改写，本轮转固定PFN recipe也没有新增模型下载或R70变体选择。",
+      "implication": "应关闭这次固定PFN37 membership recipe，不推论所有Grid信息或层级模型无效；也不能因两种估计器均失败就把旧日期当成更充分独立验证。原三窗0.01%、legacy各窗/pooled非退和官网同CSV五项1%均继续有效。"
+    }
+  ],
+  "next_directions": [
+    {
+      "priority": "must_close_fixed_recipe",
+      "action": "保持未eligible、无late/CSV/官网及0晋级，不做seed/context/分组/温度/权重扫描。",
+      "rationale": "预声明的主FIT与增量两项均未达，已经满足停止条件。"
+    },
+    {
+      "priority": "must_maintain_control_and_capacity",
+      "action": "报告旧pfn32直接复用、37维新增信息容量、仅2新GPU作业和1次新组合拟合；保持内部estimators与真实验证日期区别。",
+      "rationale": "避免把复用控制说成新增试验、把维度变化说成完全容量匹配。"
+    },
+    {
+      "priority": "must_limit_attribution",
+      "action": "增量只归于固定recipe的特征包试验，不宣称层级因果/架构优势、校准成功或官网达标；旧Grid继承继续显式。",
+      "rationale": "差值很小、只来自重复FIT窗口，且没有未见日期确认。"
+    },
+    {
+      "priority": "research",
+      "action": "保留已有预测与失败记录，结束当前固定PFN37方案；不同未来机制需另有具体证据，不重开已关闭浅树/PFN子族调参。",
+      "rationale": "当前证据不支持扩大同窗自由度。"
+    }
+  ],
+  "evidence": [
+    {
+      "source": "PREDECLARED.json",
+      "lines": "2-9",
+      "supports": "旧PFN/浅树结果保留、精确控制复用、2固定GPU fit、输入/容量边界、0.1%及0.01pp资格与停止。"
+    },
+    {
+      "source": "prepare.py",
+      "lines": "15-44",
+      "supports": "既有membership规则、原context_indices/targets复用、前32维逐点断言、无1439、三处受限远端脚本替换。"
+    },
+    {
+      "source": "REMOTE_RECIPE.json; run_remote.py",
+      "supports": "登记的source替换及固定PFN参数、同checkpoint、4.10/3.13秒两作业和complete终态。"
+    },
+    {
+      "source": "evaluate.py",
+      "lines": "18-31",
+      "supports": "仅新PFN37解码/拟合、旧pfn32仅读、增量和共同资格、无late/晋级。"
+    },
+    {
+      "source": "selection.json",
+      "json_pointers": [
+        "/new_pfn37",
+        "/frozen_pfn32_control",
+        "/minimum_FIT_increment_pp",
+        "/eligible_before1439",
+        "/selection_frozen",
+        "/late1439_built_or_scored",
+        "/accepted_upgrade"
+      ],
+      "supports": "实际小FIT增量、不达门槛、成功solver、冻结拒绝/无late。"
+    },
+    {
+      "source": "trained_pfn/861_37.json; trained_pfn/1150_37.json; native_job.json; TERMINAL.json",
+      "supports": "2040 context、37维、两个新GPU fit与时间，远端不评分未来真值、已完成。"
+    },
+    {
+      "source": "read-only source transformation comparison",
+      "supports": "batch11 source按REMOTE_RECIPE的三条替换后，与本轮run_remote逐字相等（仅规范换行）；未执行模型。"
+    },
+    {
+      "source": "batch11/batch16 previously valid context, decoder and legacy-boundary evidence",
+      "supports": "直接复用公共模型/物理动作和Grid source有效边界，不重审旧链或读取raw数据。"
+    }
+  ],
+  "review_limits": "仅读本轮方案/prepare/evaluate/run_remote/recipe/selection及两GPU metadata和终态，附一次受限文本替换核对；复用旧有效证据。未读其他review、未训练/执行solver/读取Sunday或raw Grid/全周CSV，未构建1439/导出CSV/提交官网。仅写batch17/review_overfitting.json。"
+}

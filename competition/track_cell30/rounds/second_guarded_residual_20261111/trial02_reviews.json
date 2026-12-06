@@ -1,0 +1,27 @@
+{
+  "trial": 2,
+  "selection_sha256": "2f288203585b73d7067460432aee09ce64820b98c202a453546925eb9c22e18e",
+  "reviewers": {
+    "overfitting": {
+      "agent": "/root/review_model_strategy",
+      "protocol_passed": true,
+      "performance_accepted": false,
+      "finding": "Independent LP and finite difference checks confirm the zero solution. All ten nonnegative directions increase 861 RMSE at zero; convexity rules out any feasible nonzero improvement. No 1439 fit-label access."
+    },
+    "data_distortion": {
+      "agent": "/root/review_official_validation",
+      "protocol_passed": true,
+      "performance_accepted": false,
+      "finding": "Sixteen teacher files, all three domains' training labels/weights, head order, identity and metric gradients independently checked. All forecasts equal the baseline at zero weights. Shared prepare source digest manually matched; enforce it in future loaders."
+    },
+    "development_leakage": {
+      "agent": "/root/review_data_protocol",
+      "protocol_passed": true,
+      "performance_accepted": false,
+      "finding": "All twelve domain-origin inputs rebuilt elementwise. Changing protected Sunday labels and data after each cutoff leaves features and training arrays unchanged. Sixteen teacher identities and 24-point Sunday visibility match. Selection uses only 861/1150; zero output is not an improvement."
+    }
+  },
+  "decision": "reject_and_keep_fixed_base",
+  "accepted_improvement_count": 0,
+  "official_submission": false
+}

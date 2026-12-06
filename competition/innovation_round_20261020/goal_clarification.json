@@ -1,0 +1,43 @@
+{
+  "created_unix": 1792486785.197686,
+  "authority": "Explicit latest human clarification: 相对旧固定基准累计达到1%",
+  "supersedes": "Initial interpretation of an additional1% versus newest reference, including the original goal-tool objective wording. Earlier frozen protocols remain unchanged for audit.",
+  "goal_reference": "accuracy_seed_next/runs/objective_blend/equal_average",
+  "goal_reference_predictions": {
+    "576": {
+      "path": "accuracy_seed_next/runs/objective_blend/equal_average/576.npy",
+      "sha256": "11ccc9153ee905aff2677c60ecd5019b83d5b790ba08f09c92d6838361248211"
+    },
+    "720": {
+      "path": "accuracy_seed_next/runs/objective_blend/equal_average/720.npy",
+      "sha256": "1c71005b2d921f77c5f5f246b12cf55ee1f3d043f3ff0caba44418df47807dde"
+    },
+    "864": {
+      "path": "accuracy_seed_next/runs/objective_blend/equal_average/864.npy",
+      "sha256": "9d52b696e1e98857824dbd706e41e87cfe537d87e51136b1937a6faca3b8becb"
+    },
+    "1008": {
+      "path": "accuracy_seed_next/runs/objective_blend/equal_average/1008.npy",
+      "sha256": "642c393dcd0d2e3b5eaa40956289511c7f3c62e45c13bd2471f30e5dbd06cdbe"
+    },
+    "1152": {
+      "path": "accuracy_seed_next/runs/objective_blend/equal_average/1152.npy",
+      "sha256": "939a8c3ebd63cc28fe767e7f025fa465aeae6bdc351ba9d04984cdca30504a2c"
+    },
+    "1439": {
+      "path": "accuracy_seed_next/runs/objective_blend/equal_average/1439.npy",
+      "sha256": "48d25a9efc6bfc136e0327a0238f9541408e5345973081a4fdec011f48a34744"
+    },
+    "1728": {
+      "path": "accuracy_seed_next/runs/objective_blend/equal_average/1728.npy",
+      "sha256": "31c145d416889f1cb731700c5a3689c51b3e5d2e0dbb0da606d5c064bf65cee5"
+    }
+  },
+  "goal_mean_gain_percent": 1.0,
+  "current_increment_reference": "calibration_loadshape_20261018/runs/final/load_shape_balanced_exclude_MAE",
+  "current_cumulative_gain_percent": 0.9338443034264787,
+  "remaining_cumulative_percentage_points": 0.06615569657352127,
+  "retention": "At least4 mean metrics improve, majoritywindows, aggregate improves, maxfoldmetric deterioration<=2%+1e-8 ratio tolerance versus current; also report same gate against old target.",
+  "comparison_formula": "Calculate each fold/metric new_error divided by old_reference_error and average all30 ratios. Do not add rounded improvements or multiply average ratios.",
+  "historical_windows": "Repeatedly exposed and overlapping; no claim of blind generalization."
+}

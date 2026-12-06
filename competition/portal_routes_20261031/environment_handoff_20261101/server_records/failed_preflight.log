@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/root/aie1903/portal_routes_20261031/generalization_round.py", line 210, in <module>
+    if args.mode=='verify':verify()
+                           ^^^^^^^^
+  File "/root/aie1903/portal_routes_20261031/generalization_round.py", line 93, in verify
+    loss.backward()
+  File "/root/aie1903/.venv/lib/python3.12/site-packages/torch/_tensor.py", line 631, in backward
+    torch.autograd.backward(
+  File "/root/aie1903/.venv/lib/python3.12/site-packages/torch/autograd/__init__.py", line 381, in backward
+    _engine_run_backward(
+  File "/root/aie1903/.venv/lib/python3.12/site-packages/torch/autograd/graph.py", line 869, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: cudnn RNN backward can only be called in training mode

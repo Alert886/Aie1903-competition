@@ -1,0 +1,14 @@
+{
+  "arms": [
+    "event_probability",
+    "event_probability_size"
+  ],
+  "threshold": 3000000.0,
+  "event_classifier": "LightGBM binary, no class reweighting, natural event probability, depth2 leaves4 minleaf300 60rounds lr.03 L2=20 seed1903",
+  "tail_regressor": "Same fixed capacity, trained only on earlier actual >=3m rows; conditional mean targets in millions; zero prior-event cases use unchanged native distribution",
+  "probability_control": "Replace native event probability only, retain native conditional means; missing native tail support uses the earlier observed tail mean",
+  "size_arm": "Replace event probability and tail conditional mean, retain native body mean",
+  "correction": "middle + .25*clip(new distribution mean-native distribution mean,-.2parent,.2parent)",
+  "reason": "99.9847% of the original peak-cohort added MSE occurs where parent forecast<3m, so predicted-high-only routing misses the relevant cases.",
+  "validation": "Same historical windows; assess event Brier/logloss and all five forecast metrics separately. No probability threshold/round/cap search; no official hidden-label access."
+}

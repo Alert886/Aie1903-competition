@@ -1,0 +1,21 @@
+{
+  "attempt": 10,
+  "accepted_improvements_before": 0,
+  "closest_prior": ["F15: original TabPFN-TS pipeline did not produce full predictions", "F35: attempt9 pooled tabular residual PFN"],
+  "substantive_difference": "Run the actual upstream TabPFN-TS time-series feature pipeline separately for eachCell, on its complete last576 visible time points, rather than sampling68 rows perCell into a pooled81-feature residual table. Native raw-volume targets replace normalized residual targets.",
+  "evidence_for_retry": "Attempt9 is correctly documented as tabular context calibration, not nativeTS. Its sparse perCell context and21Q approximations are audited limitations. The old nativeTS attempts stopped on token/socket infrastructure errors. Linux local publicv2 inference is now verified operational, so the original missing native pipeline can be tested without another token or model download.",
+  "model": {"tabpfn": "9.2.0", "tabpfn_time_series": "1.4.0", "checkpoint": "Same fixed publicv2 checkpoint used by attempt9", "max_context_length": 576, "n_estimators": 2, "seeds": [1903, 42], "mode": "LOCAL", "point_output": "mean", "compile": false, "precision": "float32", "gpu_workers": 1},
+  "features": "Official default running index, calendar and auto-seasonal features; no added future target covariates, no foundation forecast features, no Cell pooling. Preserve raw real timestamps.",
+  "input": "Verified weekday-only Cell30 table. Read only nrows571/860 for origins861/1150, then retain at most576 rows. Future rows contain only known timestamps/IDs and NaN targets.",
+  "quantiles": [0.01, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85, 0.90, 0.95, 0.99],
+  "heads": "RMSE uses native mean point output, MAE uses nativeq50. Percentage heads use the same explicitly approximate discrete21Q inverse-flow decisions as attempt9; no masked support falls back to nativeq50.",
+  "blend": "Same five prediction-gated nonnegative seed-agreement directions,18% per-direction clip, coefficient sum<=0.5,total<=9%.",
+  "fit": "One pooled fit of5coefficients using861/1150 only. FIT each metric must improve>=0.1%, everyFIT window regression<=1%.",
+  "postfreeze": "Only afterFIT passes, run1439 once. All5 metrics there and3-window pooled must improve>=0.05%; each fixedlegacy separately pooled must not regress, individuallegacy-window regression<=1%.",
+  "smoke": "One preselected firstCell at861 to verify schema/timestamps/checkpoint, with no metric scoring; no hyperparameter selection based on smoke output.",
+  "stop_condition": "Stop at dependency/model failure or failedFIT/diagnostic gate. No context, feature, seed, weight or threshold sweep. Do not call this a new family; it completes the previously missing nativeF15 execution.",
+  "sunday": "No newSunday observations/features/labels; current protection and fixed inherited-base exception unchanged.",
+  "official": "Second Guarded and same-file five-percent targets unchanged. Three role reviews required; do not submit before five effective improvements and joint audit.",
+  "resource": "New isolated nativeTS venv reuses existing Torch and localPFN packages using explicit parent paths. Do not replace attempt9 environment or download default3.5 weights.",
+  "primary_sources": ["https://github.com/PriorLabs/tabpfn-time-series/tree/v1.4.0", "https://github.com/PriorLabs/TabPFN/tree/v9.2.0", "https://huggingface.co/Prior-Labs/TabPFN-v2-reg/tree/02a44705ff7790b50cded404bc59adb94da456a1"]
+}

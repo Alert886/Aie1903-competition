@@ -1,0 +1,40 @@
+{
+  "data": {
+    "grid_train.csv": "5be53de5fe390439b540a5285123e817b90163d10c7e9819d5937dbace2ddfff",
+    "grid_cell_membership.csv": "8081c0d4233ffcea78a8d4622e827f6319305daf94319eb333aa01ab7e214412",
+    "grid_test.csv": "5b300fbafad85766186f1c006e4dc4d19dc1d45df4d246ea249e8e305737103b"
+  },
+  "repos": [
+    [
+      "amazon/chronos-2",
+      "chronos-2",
+      "29ec3766d36d6f73f0696f85560a422f50e8498c"
+    ],
+    [
+      "google/timesfm-3.0-pytorch",
+      "timesfm-3",
+      "43046b85ec22d584a13f8098c2ed39c889e129c2"
+    ]
+  ],
+  "timing": {
+    "chronos_load": 0.7411447148770094,
+    "chronos_288": 0.8062211519572884,
+    "chronos_576": 0.6187451989389956,
+    "chronos_720": 0.49860382196493447,
+    "chronos_864": 0.5244356149341911,
+    "chronos_1008": 0.6254508788697422,
+    "chronos_1152": 0.8052022999618202,
+    "chronos_1439": 0.7605204379651695,
+    "chronos_1728": 0.8772963278461248,
+    "timesfm_load": 1.6201122771017253,
+    "timesfm_288": 1.7541059150826186,
+    "timesfm_576": 1.7765951149631292,
+    "timesfm_720": 1.8540004547685385,
+    "timesfm_864": 1.881003012880683,
+    "timesfm_1008": 1.9191018361598253,
+    "timesfm_1152": 2.005525517044589,
+    "timesfm_1439": 2.0841918089427054,
+    "timesfm_1728": 2.1711016120389104
+  },
+  "recipe": "q40/q50 average, then equal-weight Chronos-2 and TimesFM-3"
+}

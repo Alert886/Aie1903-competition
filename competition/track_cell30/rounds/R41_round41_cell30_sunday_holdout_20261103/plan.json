@@ -1,0 +1,30 @@
+{
+  "mode": "reverse-day holdout transfer experiment, not chronological future forecasting",
+  "training_dates": [
+    "2024-12-02",
+    "2024-12-06"
+  ],
+  "training_real_rows": 1438,
+  "validation_date": "2024-12-01",
+  "validation_rows": 288,
+  "validation_source_sha256": "5086a7ef4a0dc47416f28df78ec610330bbe566290e64806f86e17aec13345a9",
+  "validation_not_uploaded_to_training_server": true,
+  "weekday_inputs_invariant_to_sunday_mutation": true,
+  "inference_bridge": "last two Friday slots unavailable: weekday same-clock mean, input only, excluded from all training targets",
+  "intermediate_origins": [
+    576,
+    865
+  ],
+  "final_training_cutoff": 1438,
+  "final_inference_origin": 1440,
+  "horizon": 289,
+  "scoring": "first 288 forecast slots correspond by clock to full Sunday; drop step289",
+  "experts": "weekday seasonal/clock mean, Fourier, fresh simple LSTM, legacy multiscale LSTM, available pinned foundation experts",
+  "comparisons": "standalone experts, rebuilt fusion-method baselines, R36-style gate, R38-style calibrations",
+  "fidelity": "R36/R30 original submitted weights and forecasts excluded; full legacy chain may be unavailable; label structural controls explicitly",
+  "training": "weekdays only; seeds42/1903; fixed 2000 simple-LSTM steps and 600 legacy-LSTM steps; no Sunday early stopping",
+  "gate_training": "complete disjoint weekday origin windows only, excluded destination cell groups",
+  "selection": "all recipes frozen before reading Sunday scores; no automatic portal submission",
+  "design_history_already_exposed": true,
+  "automatic_submission": false
+}

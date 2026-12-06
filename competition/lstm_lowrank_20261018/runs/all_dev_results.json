@@ -1,0 +1,4752 @@
+[
+  {
+    "id": "none_step100_three_seed_mean",
+    "config": {
+      "name": "none",
+      "lookback": 288,
+      "width": 128,
+      "patch": 12,
+      "transform": "log",
+      "seasonal": "smooth",
+      "quantile": 0.45,
+      "head": "normal",
+      "peers": true,
+      "prior": 0.5,
+      "augment": 0.0,
+      "multiscale": true,
+      "short_anchor": 0.0,
+      "metric_weight": 3.0,
+      "lr": 0.0001,
+      "windows": 4,
+      "seed": 42,
+      "dropout": 0.1,
+      "regularizer_kind": "none",
+      "strength": 0.0,
+      "rank": 8,
+      "diagnostic_only": true
+    },
+    "steps": 100,
+    "diagnostic_only": true,
+    "comparisons": {
+      "bestpure": {
+        "mean_ratio": 1.0069704058903424,
+        "mean_gain_percent": -0.6970405890342368,
+        "mean_metric_gain_percent": {
+          "MAE": -1.182070981953931,
+          "RMSE": -1.7996428698112465,
+          "MAPE": 1.943219225028614,
+          "M3": -1.7184525903308545,
+          "M6": -0.7282557281039326
+        },
+        "improved_metrics": 1,
+        "winning_windows": 1,
+        "worst_metric_regression_percent": 5.162702087850746,
+        "ratios": [
+          [
+            1.0235555233439053,
+            1.0516270208785075,
+            0.9866056324378925,
+            1.0279318978460765,
+            1.0183720145706263
+          ],
+          [
+            1.0072892003357516,
+            1.0002077504909939,
+            1.0131413862167564,
+            1.0151487535924235,
+            1.0041680179049308
+          ],
+          [
+            1.004617405778961,
+            1.002154514724836,
+            0.9419564045944925,
+            1.0084729262714256,
+            0.9993076393675605
+          ]
+        ]
+      },
+      "pure9": {
+        "mean_ratio": 1.002812667944308,
+        "mean_gain_percent": -0.28126679443079006,
+        "mean_metric_gain_percent": {
+          "MAE": -0.9204417937525244,
+          "RMSE": -1.2668738196863538,
+          "MAPE": 2.0957416580995147,
+          "M3": -0.6955207439724331,
+          "M6": -0.6192392728422424
+        },
+        "improved_metrics": 1,
+        "winning_windows": 1,
+        "worst_metric_regression_percent": 3.5817350709624662,
+        "ratios": [
+          [
+            1.021804079601412,
+            1.0358173507096247,
+            0.984002424107147,
+            1.017775299569475,
+            1.0177213481229488
+          ],
+          [
+            1.0079397066104678,
+            1.0068451232486795,
+            1.0159732974410873,
+            1.0075111568374382,
+            1.003802090145989
+          ],
+          [
+            0.997869467600696,
+            0.9953437406322863,
+            0.9371520287087801,
+            0.9955791659122597,
+            0.9970537399163298
+          ]
+        ]
+      },
+      "matched_no_regularizer": {
+        "mean_ratio": 1.0,
+        "mean_gain_percent": 0.0,
+        "mean_metric_gain_percent": {
+          "MAE": 0.0,
+          "RMSE": 0.0,
+          "MAPE": 0.0,
+          "M3": 0.0,
+          "M6": 0.0
+        },
+        "improved_metrics": 0,
+        "winning_windows": 0,
+        "worst_metric_regression_percent": 0.0,
+        "ratios": [
+          [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      },
+      "matched_isotropic": {
+        "mean_ratio": 1.0,
+        "mean_gain_percent": 0.0,
+        "mean_metric_gain_percent": {
+          "MAE": 0.0,
+          "RMSE": 0.0,
+          "MAPE": 0.0,
+          "M3": 0.0,
+          "M6": 0.0
+        },
+        "improved_metrics": 0,
+        "winning_windows": 0,
+        "worst_metric_regression_percent": 0.0,
+        "ratios": [
+          [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      },
+      "same_recipe_seed42": {
+        "mean_ratio": 0.9978089038317626,
+        "mean_gain_percent": 0.21910961682374275,
+        "mean_metric_gain_percent": {
+          "MAE": 0.14902330269593866,
+          "RMSE": 0.040388724969042666,
+          "MAPE": 0.661843048615518,
+          "M3": 0.2344481943401644,
+          "M6": 0.009844813498049998
+        },
+        "improved_metrics": 5,
+        "winning_windows": 2,
+        "worst_metric_regression_percent": 0.7586474375191887,
+        "ratios": [
+          [
+            0.994628930454342,
+            0.9959098802518646,
+            0.9951446669344377,
+            0.9917261389553693,
+            0.9943773639595147
+          ],
+          [
+            0.9992217030367311,
+            0.9972846087809484,
+            1.00432546753807,
+            1.005202885611612,
+            1.0075864743751919
+          ],
+          [
+            1.0016786674280487,
+            1.005593849218116,
+            0.9806745740690268,
+            0.9960375296028136,
+            0.9977408172603521
+          ]
+        ]
+      }
+    },
+    "input_hashes": {
+      "runs/models/none/42/720/step0100.pt": "8dccca9500fdc328dfe2e42418564d7fbe4a37a4a9d3cbcd2a74baa45aabf1b9",
+      "runs/models/none/42/720/step0100.npy": "478717a0aa5caeab47e5e991222b29350ed633901a74e5d0d92d822ab25887e3",
+      "runs/models/none/42/720/complete.json": "2bb845baaa3601fb3f788eb0cc9f75df97ff0ededd5a375b2a995de576867e2b",
+      "runs/models/none/1903/720/step0100.pt": "9e0d00f37dcb9e81f86e4782ff7e237effc94613f75c2b3e03e4eaf90cb8d4a3",
+      "runs/models/none/1903/720/step0100.npy": "4389e6c68f5343995de9c4f3c98a3f72234329ac170b976c52fcf2ceca76fcc8",
+      "runs/models/none/1903/720/complete.json": "34f4363ee06265ff43b1af2f70a20b5bbef5fdb9264fcf3d1bf48a0326f1de3a",
+      "runs/models/none/2026/720/step0100.pt": "344d0bbb79b4c64a7ec7c90cfeebed4b97653fece5dc013e179b6912cff15f82",
+      "runs/models/none/2026/720/step0100.npy": "31d7727195addbf685e183f14cdd9f57d3283634ccf5a859ea66e68692b58e20",
+      "runs/models/none/2026/720/complete.json": "69f27a5cb185f75c1bbb3d487d524e690230d9110781409f0fa50f370823be43",
+      "runs/models/none/42/864/step0100.pt": "177dec0c415477611454a78081dbb6581ac1b1d1e16f10be57408c54c896cebd",
+      "runs/models/none/42/864/step0100.npy": "7c7a867a8e113678481b9c3c490dc88a8a6611639987dd483533e51a50f0a23b",
+      "runs/models/none/42/864/complete.json": "a980a0f3f76bd6c0d0518758624b9e04ccffe8e9e7c66820f83bc2676a76cfc5",
+      "runs/models/none/1903/864/step0100.pt": "0ce314875a78848045d440b53a6b0f27d1b3bd5a1632c74b1e64690428ddc310",
+      "runs/models/none/1903/864/step0100.npy": "eb87c876c77ae162e255af8d33499bb7f5db91d89a8bb87b560390628199b016",
+      "runs/models/none/1903/864/complete.json": "8d8c23ebae3b2fd265a819ac32523aa395b5dc3df2181dc849be52c425873de1",
+      "runs/models/none/2026/864/step0100.pt": "e1be0d5cff77b2add04c65a4a01406319361646c815620ae9e480a6bbce20c36",
+      "runs/models/none/2026/864/step0100.npy": "bc67ecbc8e0e31288f5f5c4dd55de66f066a3830f214793a1c03e896009a8847",
+      "runs/models/none/2026/864/complete.json": "b90a27aa0cdb22366edfcf6d4c1ee0a2af39f6dc03f1a8971033c0e100d76749",
+      "runs/models/none/42/1008/step0100.pt": "0a8f4665b4011997bd1a5a63acc2133946dcd99b19ca9db20944943fac4e8412",
+      "runs/models/none/42/1008/step0100.npy": "9eb8e6a973b6a996fc0b10ec91f09277a532cbda15e32d647041d291865296b1",
+      "runs/models/none/42/1008/complete.json": "480a0e69645fc215755a4ade8d61e40423feb790bb5d10768493d1ce3e716149",
+      "runs/models/none/1903/1008/step0100.pt": "69daaf6aeda14eaf882873fdeb6599473320cda201dadf543def10ef4934acfd",
+      "runs/models/none/1903/1008/step0100.npy": "3aa0389b8b1bd271ac4748c73b1643d8e6ffbfdc9c30661ec3f7148361002713",
+      "runs/models/none/1903/1008/complete.json": "0596450a4130f13216d18164df63e49eaa9e55a1378715546d454bc5dc847a1b",
+      "runs/models/none/2026/1008/step0100.pt": "b8a3a15a8cad894edb49c141fb2e681eb375fdb83732d2b2fdeb59a9ea272ee2",
+      "runs/models/none/2026/1008/step0100.npy": "e484d8e7f32fb9d1d7bddab4238d1959a404529cfad5b9ebcb1b5d4dde48126d",
+      "runs/models/none/2026/1008/complete.json": "1bee7339f15e6275b35422030f98a8e53779d82f3925f68ed0055ee4cb698295"
+    },
+    "per_seed_pure_references": {
+      "42": {
+        "bestpure": {
+          "mean_ratio": 1.0091638937351948,
+          "mean_gain_percent": -0.9163893735194772,
+          "mean_metric_gain_percent": {
+            "MAE": -1.3363464391903834,
+            "RMSE": -1.8485621575660582,
+            "MAPE": 1.309463546583689,
+            "M3": -1.96290252373168,
+            "M6": -0.7435992936929425
+          },
+          "improved_metrics": 1,
+          "winning_windows": 1,
+          "worst_metric_regression_percent": 5.594596632835103,
+          "ratios": [
+            [
+              1.029082798623553,
+              1.055945966328351,
+              0.9914193033633492,
+              1.0365078195164288,
+              1.0241303266554331
+            ],
+            [
+              1.0080737810983313,
+              1.0029311007954074,
+              1.0087779499411653,
+              1.009894388608684,
+              0.9966072822956651
+            ],
+            [
+              1.0029338134538273,
+              0.9965797976032231,
+              0.9605188402979753,
+              1.0124848675868376,
+              1.0015703698596903
+            ]
+          ]
+        },
+        "pure9": {
+          "mean_ratio": 1.0049909082981503,
+          "mean_gain_percent": -0.49909082981502984,
+          "mean_metric_gain_percent": {
+            "MAE": -1.0747958282156356,
+            "RMSE": -1.3154940953384875,
+            "MAPE": 1.4659717784983428,
+            "M3": -0.9367540805309327,
+            "M6": -0.6343819234884807
+          },
+          "improved_metrics": 1,
+          "winning_windows": 1,
+          "worst_metric_regression_percent": 4.00713671478663,
+          "ratios": [
+            [
+              1.0273218969557387,
+              1.0400713671478663,
+              0.9888033939209918,
+              1.026266485868311,
+              1.0234759810606313
+            ],
+            [
+              1.0087247940544544,
+              1.009586545689718,
+              1.0115976645813534,
+              1.0022963237162037,
+              0.9962441097360406
+            ],
+            [
+              0.9961971838362761,
+              0.9898069100225708,
+              0.9556197881427042,
+              0.9995398128314135,
+              0.9993113669079823
+            ]
+          ]
+        }
+      },
+      "1903": {
+        "bestpure": {
+          "mean_ratio": 1.0120806588157811,
+          "mean_gain_percent": -1.2080658815781131,
+          "mean_metric_gain_percent": {
+            "MAE": -1.48224206447356,
+            "RMSE": -2.0019950249952956,
+            "MAPE": 0.5743452524012316,
+            "M3": -2.3320689803892902,
+            "M6": -0.7983685904337623
+          },
+          "improved_metrics": 1,
+          "winning_windows": 1,
+          "worst_metric_regression_percent": 4.561938506312768,
+          "ratios": [
+            [
+              1.023113049496491,
+              1.0456193850631277,
+              1.0034490117997192,
+              1.0312169185452795,
+              1.018978412334821
+            ],
+            [
+              1.0156628007174264,
+              1.0011566587174916,
+              1.038093878546147,
+              1.0316310736201197,
+              1.0131001763816598
+            ],
+            [
+              1.0056914117202893,
+              1.0132838069692396,
+              0.941226752082097,
+              1.007114077246279,
+              0.991872468996532
+            ]
+          ]
+        },
+        "pure9": {
+          "mean_ratio": 1.0079177868508702,
+          "mean_gain_percent": -0.791778685087019,
+          "mean_metric_gain_percent": {
+            "MAE": -1.2205779022647745,
+            "RMSE": -1.4699252018129716,
+            "MAPE": 0.7259001484019922,
+            "M3": -1.3045007567681566,
+            "M6": -0.6897897129911623
+          },
+          "improved_metrics": 1,
+          "winning_windows": 1,
+          "worst_metric_regression_percent": 4.099553644558562,
+          "ratios": [
+            [
+              1.021362362887376,
+              1.0299000308892223,
+              1.0008013613696882,
+              1.021027862247245,
+              1.0183273584426011
+            ],
+            [
+              1.0163187146542008,
+              1.0078003284245949,
+              1.0409955364455856,
+              1.0238694700991182,
+              1.0127309936647073
+            ],
+            [
+              0.9989362595263667,
+              1.0063973967405722,
+              0.9364260977326664,
+              0.994237690356681,
+              0.9896353392824263
+            ]
+          ]
+        }
+      },
+      "2026": {
+        "bestpure": {
+          "mean_ratio": 1.0142222859476548,
+          "mean_gain_percent": -1.4222285947654845,
+          "mean_metric_gain_percent": {
+            "MAE": -2.043296713795417,
+            "RMSE": -2.046344343760942,
+            "MAPE": 1.4700169516403405,
+            "M3": -2.5569745415074507,
+            "M6": -1.9345443264040307
+          },
+          "improved_metrics": 1,
+          "winning_windows": 1,
+          "worst_metric_regression_percent": 5.7358147650899305,
+          "ratios": [
+            [
+              1.0331738045437662,
+              1.0573581476508993,
+              0.9901994962457379,
+              1.0335576502864887,
+              1.0281776641832219
+            ],
+            [
+              1.0127168104221793,
+              1.0029780325830067,
+              1.0218430086051542,
+              1.0238391695646798,
+              1.0158216569945637
+            ],
+            [
+              1.0154082864479168,
+              1.0010541500789218,
+              0.943856986599898,
+              1.0193124163940552,
+              1.014037008614335
+            ]
+          ]
+        },
+        "pure9": {
+          "mean_ratio": 1.010034956282031,
+          "mean_gain_percent": -1.0034956282030993,
+          "mean_metric_gain_percent": {
+            "MAE": -1.7788197065500055,
+            "RMSE": -1.5115653840289456,
+            "MAPE": 1.622367843766026,
+            "M3": -1.5253908001568561,
+            "M6": -1.8240700940457488
+          },
+          "improved_metrics": 1,
+          "winning_windows": 1,
+          "worst_metric_regression_percent": 4.146231839503156,
+          "ratios": [
+            [
+              1.031405902604295,
+              1.0414623183950316,
+              0.9875868053254993,
+              1.0233454661216972,
+              1.0275207326309368
+            ],
+            [
+              1.0133708218416115,
+              1.009633788916384,
+              1.0246992424190533,
+              1.0161361893941168,
+              1.0154514825458651
+            ],
+            [
+              1.0085878667505936,
+              0.9942508542094531,
+              0.9390429169424664,
+              1.006280068488892,
+              1.0117498876445705
+            ]
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "none_step600_three_seed_mean",
+    "config": {
+      "name": "none",
+      "lookback": 288,
+      "width": 128,
+      "patch": 12,
+      "transform": "log",
+      "seasonal": "smooth",
+      "quantile": 0.45,
+      "head": "normal",
+      "peers": true,
+      "prior": 0.5,
+      "augment": 0.0,
+      "multiscale": true,
+      "short_anchor": 0.0,
+      "metric_weight": 3.0,
+      "lr": 0.0001,
+      "windows": 4,
+      "seed": 42,
+      "dropout": 0.1,
+      "regularizer_kind": "none",
+      "strength": 0.0,
+      "rank": 8,
+      "diagnostic_only": true
+    },
+    "steps": 600,
+    "diagnostic_only": true,
+    "comparisons": {
+      "bestpure": {
+        "mean_ratio": 1.0388335507194202,
+        "mean_gain_percent": -3.8833550719420185,
+        "mean_metric_gain_percent": {
+          "MAE": -1.7002319898588913,
+          "RMSE": -4.518552447032831,
+          "MAPE": -8.996079054931606,
+          "M3": -3.3301097947234126,
+          "M6": -0.8718020731633969
+        },
+        "improved_metrics": 0,
+        "winning_windows": 0,
+        "worst_metric_regression_percent": 20.556471342023297,
+        "ratios": [
+          [
+            1.0203238276843845,
+            1.0405409509437107,
+            1.0433198213567725,
+            1.0313715979780704,
+            1.0211247183956242
+          ],
+          [
+            1.0024922485444516,
+            1.016155798445995,
+            1.0209978368709427,
+            1.0186554882163183,
+            0.9931438368740727
+          ],
+          [
+            1.02819088346693,
+            1.078859824021279,
+            1.205564713420233,
+            1.0498762076473136,
+            1.0118855069252046
+          ]
+        ]
+      },
+      "pure9": {
+        "mean_ratio": 1.0345096294163731,
+        "mean_gain_percent": -3.4509629416373144,
+        "mean_metric_gain_percent": {
+          "MAE": -1.4334058271068706,
+          "RMSE": -3.9774898826236083,
+          "MAPE": -8.794483393188269,
+          "M3": -2.287520332710824,
+          "M6": -0.7619152725570011
+        },
+        "improved_metrics": 0,
+        "winning_windows": 0,
+        "worst_metric_regression_percent": 19.941582371623934,
+        "ratios": [
+          [
+            1.018577913815954,
+            1.0248979435798515,
+            1.0405669698005973,
+            1.0211810133522705,
+            1.0204722931682537
+          ],
+          [
+            1.0031396569528959,
+            1.0228990023562414,
+            1.0238517082788112,
+            1.0109915081112186,
+            0.992781926424771
+          ],
+          [
+            1.0212846040443564,
+            1.0715277505426155,
+            1.1994158237162393,
+            1.0364530885178358,
+            1.0096032385836853
+          ]
+        ]
+      },
+      "matched_no_regularizer": {
+        "mean_ratio": 1.0,
+        "mean_gain_percent": 0.0,
+        "mean_metric_gain_percent": {
+          "MAE": 0.0,
+          "RMSE": 0.0,
+          "MAPE": 0.0,
+          "M3": 0.0,
+          "M6": 0.0
+        },
+        "improved_metrics": 0,
+        "winning_windows": 0,
+        "worst_metric_regression_percent": 0.0,
+        "ratios": [
+          [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      },
+      "matched_isotropic": {
+        "mean_ratio": 1.0,
+        "mean_gain_percent": 0.0,
+        "mean_metric_gain_percent": {
+          "MAE": 0.0,
+          "RMSE": 0.0,
+          "MAPE": 0.0,
+          "M3": 0.0,
+          "M6": 0.0
+        },
+        "improved_metrics": 0,
+        "winning_windows": 0,
+        "worst_metric_regression_percent": 0.0,
+        "ratios": [
+          [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      },
+      "same_recipe_seed42": {
+        "mean_ratio": 0.9777419192547893,
+        "mean_gain_percent": 2.225808074521074,
+        "mean_metric_gain_percent": {
+          "MAE": 1.6099788023285488,
+          "RMSE": 2.8985587925675738,
+          "MAPE": 3.74358089875102,
+          "M3": 1.3602149576503852,
+          "M6": 1.5167069213078421
+        },
+        "improved_metrics": 5,
+        "winning_windows": 2,
+        "worst_metric_regression_percent": 1.9994969798169837,
+        "ratios": [
+          [
+            0.990419196060283,
+            1.0103744145817564,
+            1.015700820982265,
+            0.9922771226563687,
+            0.9861979914414316
+          ],
+          [
+            0.9981762157109759,
+            1.0199949697981698,
+            1.0162454930099907,
+            0.9928937241106527,
+            0.9895087695190723
+          ],
+          [
+            0.9631052241588843,
+            0.8826738518430463,
+            0.8557462590452138,
+            0.9740227045034667,
+            0.9787920314002607
+          ]
+        ]
+      }
+    },
+    "input_hashes": {
+      "runs/models/none/42/720/step0600.pt": "ba91571ad4c4ed15bc0c2518683ee6b1c2d4fef396a07f03e68b9f0227f954f3",
+      "runs/models/none/42/720/step0600.npy": "e74647540c4088d79d8fadf8e543cd2af0cb2119f677134a674ec13b562ef305",
+      "runs/models/none/42/720/complete.json": "2bb845baaa3601fb3f788eb0cc9f75df97ff0ededd5a375b2a995de576867e2b",
+      "runs/models/none/1903/720/step0600.pt": "4f2e8feef53ac74e232de79e501e1724e676fea46e49ec916901182ae732a638",
+      "runs/models/none/1903/720/step0600.npy": "e1c9500410b5bb663ccb84784d2cc9541b517fb34f5bf306904955f34447f3b7",
+      "runs/models/none/1903/720/complete.json": "34f4363ee06265ff43b1af2f70a20b5bbef5fdb9264fcf3d1bf48a0326f1de3a",
+      "runs/models/none/2026/720/step0600.pt": "287105a97a846ecd3cfd284ff7a1746a220fc8ca6719ea45562321abfdc7c1e8",
+      "runs/models/none/2026/720/step0600.npy": "8699650b0f1a5487281306a298f47d8cd1ea43857527cfbffdf151e3d8d7cc3a",
+      "runs/models/none/2026/720/complete.json": "69f27a5cb185f75c1bbb3d487d524e690230d9110781409f0fa50f370823be43",
+      "runs/models/none/42/864/step0600.pt": "4554a14c88f616c44bbf03a44a0c99883b7c7417d7c4db1285a5475d88e0131e",
+      "runs/models/none/42/864/step0600.npy": "d74e1ff37c0d0dd211ec3a0785476aec7a03b98771df9b171f8899b806e71710",
+      "runs/models/none/42/864/complete.json": "a980a0f3f76bd6c0d0518758624b9e04ccffe8e9e7c66820f83bc2676a76cfc5",
+      "runs/models/none/1903/864/step0600.pt": "5f8e29f276251ae050dcf750aca8bc5a50eb48f4bc8fd11f29f00e3949e48043",
+      "runs/models/none/1903/864/step0600.npy": "4ef3d9e2443ee9bdf254c614d2de9b5987442000c1f553aa9d567b6cc1cd7983",
+      "runs/models/none/1903/864/complete.json": "8d8c23ebae3b2fd265a819ac32523aa395b5dc3df2181dc849be52c425873de1",
+      "runs/models/none/2026/864/step0600.pt": "ed7ca17d86188cdeb3fe86c79e13f93fb65b1d065e2bc3a9591a20d3fc639529",
+      "runs/models/none/2026/864/step0600.npy": "92a4d0c043110edf592ec351adc089df715e4b7a593beb8d22a9f47e2091cbbd",
+      "runs/models/none/2026/864/complete.json": "b90a27aa0cdb22366edfcf6d4c1ee0a2af39f6dc03f1a8971033c0e100d76749",
+      "runs/models/none/42/1008/step0600.pt": "23059f0f4d4cfe49a0a1d4b8cce0c744e2fdb2771f48975249b1a14ad4970f67",
+      "runs/models/none/42/1008/step0600.npy": "5e349ce4ab2386f2434a1c241ac02d1c47a168578ac2f25bec9be816532333f8",
+      "runs/models/none/42/1008/complete.json": "480a0e69645fc215755a4ade8d61e40423feb790bb5d10768493d1ce3e716149",
+      "runs/models/none/1903/1008/step0600.pt": "c9d4c3d32ae7bbd1f12bf7823be69f760df194292f957f4dce468df7b5fb90cd",
+      "runs/models/none/1903/1008/step0600.npy": "72ae3187c1ba936ed806e07d2c1f88d7e1b582823210b4527221604a6c00191c",
+      "runs/models/none/1903/1008/complete.json": "0596450a4130f13216d18164df63e49eaa9e55a1378715546d454bc5dc847a1b",
+      "runs/models/none/2026/1008/step0600.pt": "2a11eab9be40d34ac3c3d4ef4bbd711bcca8019c3f40fdf9682967d9cb803a4f",
+      "runs/models/none/2026/1008/step0600.npy": "1580dcc00029b3b817c52767006a501ddef3d9e92f333485cea486c697481887",
+      "runs/models/none/2026/1008/complete.json": "1bee7339f15e6275b35422030f98a8e53779d82f3925f68ed0055ee4cb698295"
+    },
+    "per_seed_pure_references": {
+      "42": {
+        "bestpure": {
+          "mean_ratio": 1.0671486707029334,
+          "mean_gain_percent": -6.71486707029334,
+          "mean_metric_gain_percent": {
+            "MAE": -3.403226752884936,
+            "RMSE": -8.278538084423449,
+            "MAPE": -14.688534353498707,
+            "M3": -4.774047207205689,
+            "M6": -2.429988953453921
+          },
+          "improved_metrics": 0,
+          "winning_windows": 0,
+          "worst_metric_regression_percent": 40.87875940764545,
+          "ratios": [
+            [
+              1.0301939135903837,
+              1.029856789648065,
+              1.027192062666443,
+              1.0393987470123711,
+              1.0354155324359804
+            ],
+            [
+              1.0043239187285198,
+              0.9962360879554782,
+              1.0046763738620637,
+              1.0259461445672253,
+              1.0036736080234712
+            ],
+            [
+              1.067578970267644,
+              1.2222632649291596,
+              1.4087875940764545,
+              1.0778765246365742,
+              1.033810528144166
+            ]
+          ]
+        },
+        "pure9": {
+          "mean_ratio": 1.0626367094996378,
+          "mean_gain_percent": -6.263670949963784,
+          "mean_metric_gain_percent": {
+            "MAE": -3.1270581587561574,
+            "RMSE": -7.705937018070852,
+            "MAPE": -14.45228568797312,
+            "M3": -3.7150523646879208,
+            "M6": -2.3180215203308263
+          },
+          "improved_metrics": 0,
+          "winning_windows": 0,
+          "worst_metric_regression_percent": 40.16021817664384,
+          "ratios": [
+            [
+              1.0284311106526223,
+              1.0143744029821928,
+              1.0244817650086022,
+              1.0291288492256325,
+              1.0347539764066307
+            ],
+            [
+              1.0049725100275853,
+              1.0028471047839052,
+              1.007484623864153,
+              1.018227312310566,
+              1.0033078604318886
+            ],
+            [
+              1.0604081240824774,
+              1.213956602776028,
+              1.4016021817664384,
+              1.0640954094044395,
+              1.0314788087714057
+            ]
+          ]
+        }
+      },
+      "1903": {
+        "bestpure": {
+          "mean_ratio": 1.0418678814994533,
+          "mean_gain_percent": -4.186788149945331,
+          "mean_metric_gain_percent": {
+            "MAE": -3.05209842733003,
+            "RMSE": -4.689121368014804,
+            "MAPE": -6.242527017497235,
+            "M3": -4.623934147496556,
+            "M6": -2.3262597893880077
+          },
+          "improved_metrics": 0,
+          "winning_windows": 0,
+          "worst_metric_regression_percent": 9.523725975479746,
+          "ratios": [
+            [
+              1.041132639663875,
+              1.0670117941882291,
+              1.0880782995830347,
+              1.0468056528376388,
+              1.0250864528757373
+            ],
+            [
+              1.02383649456958,
+              1.0423040922658826,
+              1.0952372597547975,
+              1.0411599943748429,
+              1.0039275345294298
+            ],
+            [
+              1.0265938185864458,
+              1.0313577545863324,
+              1.0039602511870847,
+              1.050752377212415,
+              1.0407738062764729
+            ]
+          ]
+        },
+        "pure9": {
+          "mean_ratio": 1.0375973171747126,
+          "mean_gain_percent": -3.7597317174712597,
+          "mean_metric_gain_percent": {
+            "MAE": -2.784902422079849,
+            "RMSE": -4.151338801393734,
+            "MAPE": -6.078187454320871,
+            "M3": -3.570244166528802,
+            "M6": -2.21398574303302
+          },
+          "improved_metrics": 0,
+          "winning_windows": 0,
+          "worst_metric_regression_percent": 9.829864361632046,
+          "ratios": [
+            [
+              1.0393511190670366,
+              1.0509708365126345,
+              1.0852073505423538,
+              1.0364625702736816,
+              1.0244314963850718
+            ],
+            [
+              1.0244976870689921,
+              1.0492208161003398,
+              1.0982986436163205,
+              1.0333266988441954,
+              1.0035616944047694
+            ],
+            [
+              1.019698266526367,
+              1.0243485114288382,
+              0.9988396294709517,
+              1.0373180558779873,
+              1.038426381501149
+            ]
+          ]
+        }
+      },
+      "2026": {
+        "bestpure": {
+          "mean_ratio": 1.055166900129974,
+          "mean_gain_percent": -5.516690012997394,
+          "mean_metric_gain_percent": {
+            "MAE": -3.0765988222927865,
+            "RMSE": -6.485606875349759,
+            "MAPE": -10.982456119611438,
+            "M3": -5.266904687767493,
+            "M6": -1.7718835599655591
+          },
+          "improved_metrics": 0,
+          "winning_windows": 0,
+          "worst_metric_regression_percent": 23.699789083334966,
+          "ratios": [
+            [
+              1.057359941847918,
+              1.0764680118934826,
+              1.084443673267268,
+              1.0771436182151601,
+              1.060138688763361
+            ],
+            [
+              1.0070622764504422,
+              1.031068360857101,
+              1.008032119487726,
+              1.0252402964775527,
+              1.0000694481937724
+            ],
+            [
+              1.0278757463704231,
+              1.0870318335099085,
+              1.2369978908333497,
+              1.0556232259403118,
+              0.9929483698418334
+            ]
+          ]
+        },
+        "pure9": {
+          "mean_ratio": 1.050748306796092,
+          "mean_gain_percent": -5.07483067960921,
+          "mean_metric_gain_percent": {
+            "MAE": -2.8078291330405847,
+            "RMSE": -5.9279880091118065,
+            "MAPE": -10.770691413478172,
+            "M3": -4.205139379706346,
+            "M6": -1.6625054627091185
+          },
+          "improved_metrics": 0,
+          "winning_windows": 0,
+          "worst_metric_regression_percent": 23.068867863583264,
+          "ratios": [
+            [
+              1.0555506541136654,
+              1.0602848938511447,
+              1.0815823143699972,
+              1.0665007779264792,
+              1.059461336415895
+            ],
+            [
+              1.007712636177959,
+              1.0379105244439208,
+              1.0108497493985158,
+              1.0175267747559853,
+              0.9997050139900946
+            ],
+            [
+              1.0209715836995927,
+              1.0796442219782887,
+              1.2306886786358326,
+              1.042126628708726,
+              0.9907088134752842
+            ]
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "isotropic_0p03_step100_three_seed_mean",
+    "config": {
+      "name": "isotropic_0p03",
+      "lookback": 288,
+      "width": 128,
+      "patch": 12,
+      "transform": "log",
+      "seasonal": "smooth",
+      "quantile": 0.45,
+      "head": "normal",
+      "peers": true,
+      "prior": 0.5,
+      "augment": 0.0,
+      "multiscale": true,
+      "short_anchor": 0.0,
+      "metric_weight": 3.0,
+      "lr": 0.0001,
+      "windows": 4,
+      "seed": 42,
+      "dropout": 0.1,
+      "regularizer_kind": "isotropic",
+      "strength": 0.03,
+      "rank": 8,
+      "diagnostic_only": true
+    },
+    "steps": 100,
+    "diagnostic_only": true,
+    "comparisons": {
+      "bestpure": {
+        "mean_ratio": 1.0071181558005062,
+        "mean_gain_percent": -0.7118155800506232,
+        "mean_metric_gain_percent": {
+          "MAE": -1.1564508730655954,
+          "RMSE": -1.7483000041923047,
+          "MAPE": 1.7416719704835049,
+          "M3": -1.6929971576594705,
+          "M6": -0.7030018358191281
+        },
+        "improved_metrics": 1,
+        "winning_windows": 1,
+        "worst_metric_regression_percent": 5.097864200276403,
+        "ratios": [
+          [
+            1.023148773017682,
+            1.050978642002764,
+            0.9882653160573284,
+            1.0275744572776864,
+            1.0179466091244724
+          ],
+          [
+            1.0071555965181125,
+            1.000001530432076,
+            1.0150621318992359,
+            1.0149783494788056,
+            1.004014888483584
+          ],
+          [
+            1.0043891566561733,
+            1.0014688276909296,
+            0.9444223929289307,
+            1.008237107973292,
+            0.9991285574665175
+          ]
+        ]
+      },
+      "pure9": {
+        "mean_ratio": 1.0029612281382554,
+        "mean_gain_percent": -0.29612281382553896,
+        "mean_metric_gain_percent": {
+          "MAE": -0.8948931134047378,
+          "RMSE": -1.2159655863984042,
+          "MAPE": 1.8945806673506205,
+          "M3": -0.670326272202737,
+          "M6": -0.5940097644723918
+        },
+        "improved_metrics": 1,
+        "winning_windows": 1,
+        "worst_metric_regression_percent": 3.517871925950522,
+        "ratios": [
+          [
+            1.0213980252807278,
+            1.0351787192595052,
+            0.9856577285683028,
+            1.0174213907333607,
+            1.017296214480268
+          ],
+          [
+            1.007806016511628,
+            1.0066375347146619,
+            1.0178994119509892,
+            1.0073420347801696,
+            1.0036490165263656
+          ],
+          [
+            0.9976427516097861,
+            0.9946627136177855,
+            0.9396054394601894,
+            0.995346362652552,
+            0.9968750619275383
+          ]
+        ]
+      },
+      "matched_no_regularizer": {
+        "mean_ratio": 1.0001621979295123,
+        "mean_gain_percent": -0.016219792951233103,
+        "mean_metric_gain_percent": {
+          "MAE": 0.02524088846760364,
+          "RMSE": 0.0502312811761052,
+          "MAPE": -0.20653302764837012,
+          "M3": 0.02498087029011442,
+          "M6": 0.024981022958403543
+        },
+        "improved_metrics": 4,
+        "winning_windows": 1,
+        "worst_metric_regression_percent": 0.261794316850561,
+        "ratios": [
+          [
+            0.9996026103939193,
+            0.9993834516773812,
+            1.0016822158366712,
+            0.999652272130927,
+            0.9995822691118106
+          ],
+          [
+            0.9998673630000257,
+            0.9997938227745019,
+            1.0018958318242746,
+            0.9998321387747214,
+            0.9998475061756434
+          ],
+          [
+            0.999772799952027,
+            0.9993157871128339,
+            1.0026179431685056,
+            0.9997661629856484,
+            0.999820794023794
+          ]
+        ]
+      },
+      "matched_isotropic": {
+        "mean_ratio": 1.0,
+        "mean_gain_percent": 0.0,
+        "mean_metric_gain_percent": {
+          "MAE": 0.0,
+          "RMSE": 0.0,
+          "MAPE": 0.0,
+          "M3": 0.0,
+          "M6": 0.0
+        },
+        "improved_metrics": 0,
+        "winning_windows": 0,
+        "worst_metric_regression_percent": 0.0,
+        "ratios": [
+          [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      },
+      "same_recipe_seed42": {
+        "mean_ratio": 0.9978839878338879,
+        "mean_gain_percent": 0.21160121661121245,
+        "mean_metric_gain_percent": {
+          "MAE": 0.1416285550509322,
+          "RMSE": 0.033230986291421516,
+          "MAPE": 0.6492503489871404,
+          "M3": 0.22577402648035205,
+          "M6": 0.008122166246105067
+        },
+        "improved_metrics": 5,
+        "winning_windows": 2,
+        "worst_metric_regression_percent": 0.7535664216489435,
+        "ratios": [
+          [
+            0.9947854818271864,
+            0.9959757412326751,
+            0.9952128604085433,
+            0.9919347301757961,
+            0.9945510130947129
+          ],
+          [
+            0.9993183579976284,
+            0.9974669541325748,
+            1.0043719080331868,
+            1.005141997474835,
+            1.0075356642164894
+          ],
+          [
+            1.001647303523657,
+            1.0055603750460074,
+            0.9809377210886556,
+            0.9961500515549583,
+            0.9976696577014144
+          ]
+        ]
+      }
+    },
+    "input_hashes": {
+      "runs/models/isotropic_0p03/42/720/step0100.pt": "781501ce6ddb15687adf4a7a48e3cfe8a6f534e7d3c9ed6d7b65e13bf8d1f6cc",
+      "runs/models/isotropic_0p03/42/720/step0100.npy": "8072739c04661dc9760e40e3bf7dc95e561cd7e25911421489dc96797b7d4eda",
+      "runs/models/isotropic_0p03/42/720/complete.json": "771e8a23f9205f7c5e56907cf5650e65a055ea509edc1dc054b441f2fb884640",
+      "runs/models/isotropic_0p03/1903/720/step0100.pt": "fb83084ce40e746135ca42e70d8111514cc865f7d42001f4f3fb049eccf51958",
+      "runs/models/isotropic_0p03/1903/720/step0100.npy": "32897cdc777e9fe549cb39a6ecc2473a31805084b4eef29e6db0563d14181944",
+      "runs/models/isotropic_0p03/1903/720/complete.json": "7fb0364c49896be6a338ca2e63c2eeebd3d06fe5315043e746f71e3e76f9ebce",
+      "runs/models/isotropic_0p03/2026/720/step0100.pt": "8ecf1c8caafbeea22342717b66c38dc09955cc01c852e0976024355169b13e0e",
+      "runs/models/isotropic_0p03/2026/720/step0100.npy": "56c2cf8e3299ca379e349a6c69727af0413ea19bb3636b95f37e3f6c94bf75f9",
+      "runs/models/isotropic_0p03/2026/720/complete.json": "9da1e27dc573d2709be6916425d53d59c0a4237e1dcbcd3a5b19f15c261b6f69",
+      "runs/models/isotropic_0p03/42/864/step0100.pt": "8864e6b061fec31de0854e97ebf4ecb08b81726504b70b2c9d065cd237f1cfae",
+      "runs/models/isotropic_0p03/42/864/step0100.npy": "3bc211d2d9052ab704b7ef65b2b0324529bcf62eec819fc20613eb8f5f59a6d4",
+      "runs/models/isotropic_0p03/42/864/complete.json": "d9a2bac9a0e3e65ae4e72f8a3ff596dbf5896dee159d9e2515c2785a7d40605e",
+      "runs/models/isotropic_0p03/1903/864/step0100.pt": "5b38af88a776d6b9e06411e4765aa4b6eca0a393a9e28ea5611d9b90d775defb",
+      "runs/models/isotropic_0p03/1903/864/step0100.npy": "cb464177bf8a41041d5240d2a3f34fd3dfef3f94cea49546076bc94dc05efb6d",
+      "runs/models/isotropic_0p03/1903/864/complete.json": "a51995d028371acf79a0f506dfa7be0363614b4ae1f9011ce877f14595dc10cf",
+      "runs/models/isotropic_0p03/2026/864/step0100.pt": "e4856cf67178f0f7e809a5850c86e0616b075623f7b6b2e1244f04c0803222ba",
+      "runs/models/isotropic_0p03/2026/864/step0100.npy": "2bf4db9fa531171d4d272863f24dde1938be6d683b94798caa533969b3d8c675",
+      "runs/models/isotropic_0p03/2026/864/complete.json": "eb873dd5f9b1f287ecf1a59806598171ecfd8487c794f716fb89fa7269bfc73b",
+      "runs/models/isotropic_0p03/42/1008/step0100.pt": "b048629911b9007b442ffdbbb512f14696e7af868068b8df83f518eba7b4712b",
+      "runs/models/isotropic_0p03/42/1008/step0100.npy": "a8064f113b7a3cc056a7ac8c1920d663088d80741809a190f74a5b21171389bb",
+      "runs/models/isotropic_0p03/42/1008/complete.json": "f487a02d89a86bfd859056221abe5773ebdd72369879abc8d5a337038aac25ed",
+      "runs/models/isotropic_0p03/1903/1008/step0100.pt": "f6727fa28b9e62596ba8818c2c4093e5dc35f8026f434e3e24de64c79603f248",
+      "runs/models/isotropic_0p03/1903/1008/step0100.npy": "0cf0329d5e4fa0585f9da1d10ad732ad355ab7046f417a3fffb92f37a18f98db",
+      "runs/models/isotropic_0p03/1903/1008/complete.json": "fabbb503a11ebd7e15a2cac789455109263d0321d908197b44ee5787ea1d11c9",
+      "runs/models/isotropic_0p03/2026/1008/step0100.pt": "64d4a8d34aac24ef712fb41ef7475f76df2a99f6e7d1797371eae8b4c3a57b86",
+      "runs/models/isotropic_0p03/2026/1008/step0100.npy": "3ecc0a74d3523f51aadd5227f59fc1c3d76c21623f8d2b5bb2721a5ecb219ab6",
+      "runs/models/isotropic_0p03/2026/1008/complete.json": "24bcd3ae06e1f492917cd66c683c966259a6a37c07d0e8621ffec6b2a2b52201"
+    },
+    "per_seed_pure_references": {
+      "42": {
+        "bestpure": {
+          "mean_ratio": 1.0092378591380498,
+          "mean_gain_percent": -0.9237859138049753,
+          "mean_metric_gain_percent": {
+            "MAE": -1.3030631871369325,
+            "RMSE": -1.7899077070081093,
+            "MAPE": 1.1187397511205455,
+            "M3": -1.9283103780690425,
+            "M6": -0.7163880479314155
+          },
+          "improved_metrics": 1,
+          "winning_windows": 1,
+          "worst_metric_regression_percent": 5.522514102804776,
+          "ratios": [
+            [
+              1.0285119673624499,
+              1.0552251410280478,
+              0.9930190368034806,
+              1.0359295082808262,
+              1.0235237767814043
+            ],
+            [
+              1.007842584355388,
+              1.0025410128014771,
+              1.0106436906294831,
+              1.009786032250848,
+              0.9965055572145495
+            ],
+            [
+              1.0027373438962703,
+              0.9959310773807186,
+              0.9627750800334196,
+              1.0121337708103975,
+              1.0014623074419888
+            ]
+          ]
+        },
+        "pure9": {
+          "mean_ratio": 1.0050659388173921,
+          "mean_gain_percent": -0.5065938817392146,
+          "mean_metric_gain_percent": {
+            "MAE": -1.0415841473243814,
+            "RMSE": -1.257261535374976,
+            "MAPE": 1.2755984388551744,
+            "M3": -0.902529209064018,
+            "M6": -0.6071929557878386
+          },
+          "improved_metrics": 1,
+          "winning_windows": 1,
+          "worst_metric_regression_percent": 3.9361378398945934,
+          "ratios": [
+            [
+              1.0267520424651355,
+              1.039361378398946,
+              0.990398906384391,
+              1.0256938887027856,
+              1.022869818728332
+            ],
+            [
+              1.0084934480049046,
+              1.009193869074151,
+              1.0134686203483056,
+              1.0021887825907798,
+              0.9961424217244494
+            ],
+            [
+              0.9960020339496912,
+              0.9891625985881523,
+              0.957864520101648,
+              0.9991932049783547,
+              0.9992035482208542
+            ]
+          ]
+        }
+      },
+      "1903": {
+        "bestpure": {
+          "mean_ratio": 1.0121444505813895,
+          "mean_gain_percent": -1.2144450581389465,
+          "mean_metric_gain_percent": {
+            "MAE": -1.452674149506783,
+            "RMSE": -1.9541507837411265,
+            "MAPE": 0.3971620253781061,
+            "M3": -2.2983823434368444,
+            "M6": -0.7641800393880516
+          },
+          "improved_metrics": 1,
+          "winning_windows": 1,
+          "worst_metric_regression_percent": 4.515595597269839,
+          "ratios": [
+            [
+              1.0227770984048197,
+              1.0451559559726984,
+              1.0051792937437345,
+              1.0309721518196844,
+              1.0184999852306664
+            ],
+            [
+              1.0154305885743609,
+              1.0009277011517907,
+              1.0397578098688474,
+              1.0311797490144736,
+              1.012728818981068
+            ],
+            [
+              1.0053725375060232,
+              1.0125408663877447,
+              0.9431480356260755,
+              1.006799569468947,
+              0.9916965969699075
+            ]
+          ]
+        },
+        "pure9": {
+          "mean_ratio": 1.0079825134509524,
+          "mean_gain_percent": -0.7982513450952355,
+          "mean_metric_gain_percent": {
+            "MAE": -1.1910955456204908,
+            "RMSE": -1.4224308518189899,
+            "MAPE": 0.5490407149927212,
+            "M3": -1.271141958452504,
+            "M6": -0.6556290845768808
+          },
+          "improved_metrics": 1,
+          "winning_windows": 1,
+          "worst_metric_regression_percent": 4.266411875368004,
+          "ratios": [
+            [
+              1.0210269866540527,
+              1.0294435687756023,
+              1.0025270778782112,
+              1.0207855139671795,
+              1.0178492370189443
+            ],
+            [
+              1.0160863525487849,
+              1.007569851497833,
+              1.04266411875368,
+              1.0234215410897642,
+              1.0123597715900559
+            ],
+            [
+              0.9986195271657775,
+              1.0056595052811343,
+              0.9383375819183271,
+              0.9939272036966308,
+              0.9894598639283064
+            ]
+          ]
+        }
+      },
+      "2026": {
+        "bestpure": {
+          "mean_ratio": 1.0142308895346865,
+          "mean_gain_percent": -1.4230889534686542,
+          "mean_metric_gain_percent": {
+            "MAE": -2.0023138222733827,
+            "RMSE": -1.9868930042231003,
+            "MAPE": 1.2866174397095143,
+            "M3": -2.5162256272740935,
+            "M6": -1.8966297532822418
+          },
+          "improved_metrics": 1,
+          "winning_windows": 1,
+          "worst_metric_regression_percent": 5.6496957736623665,
+          "ratios": [
+            [
+              1.0325464122244252,
+              1.0564969577366237,
+              0.9912122002348412,
+              1.0329518582144201,
+              1.0276732788623293
+            ],
+            [
+              1.0124790196281814,
+              1.0027822327536877,
+              1.0235400001853756,
+              1.0235151840140115,
+              1.0155859123148778
+            ],
+            [
+              1.0150439828155944,
+              1.0003275996363814,
+              0.9466492763884978,
+              1.0190197265897911,
+              1.0136397014212597
+            ]
+          ]
+        },
+        "pure9": {
+          "mean_ratio": 1.0100449766144428,
+          "mean_gain_percent": -1.0044976614442813,
+          "mean_metric_gain_percent": {
+            "MAE": -1.7379490479873416,
+            "RMSE": -1.4526668822751887,
+            "MAPE": 1.4393740162959356,
+            "M3": -1.4850473961881328,
+            "M6": -1.7861989970668235
+          },
+          "improved_metrics": 1,
+          "winning_windows": 1,
+          "worst_metric_regression_percent": 4.061407520828131,
+          "ratios": [
+            [
+              1.0307795838391742,
+              1.0406140752082813,
+              0.9885968372444518,
+              1.0227456596472426,
+              1.027016669575975
+            ],
+            [
+              1.0131328774825763,
+              1.0094366897605478,
+              1.0264009773939964,
+              1.015814641388667,
+              1.0152158237736377
+            ],
+            [
+              1.0082260101178702,
+              0.9935292414994263,
+              0.9418209648726736,
+              1.0059911208497345,
+              1.0113534765623915
+            ]
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "isotropic_0p03_step600_three_seed_mean",
+    "config": {
+      "name": "isotropic_0p03",
+      "lookback": 288,
+      "width": 128,
+      "patch": 12,
+      "transform": "log",
+      "seasonal": "smooth",
+      "quantile": 0.45,
+      "head": "normal",
+      "peers": true,
+      "prior": 0.5,
+      "augment": 0.0,
+      "multiscale": true,
+      "short_anchor": 0.0,
+      "metric_weight": 3.0,
+      "lr": 0.0001,
+      "windows": 4,
+      "seed": 42,
+      "dropout": 0.1,
+      "regularizer_kind": "isotropic",
+      "strength": 0.03,
+      "rank": 8,
+      "diagnostic_only": true
+    },
+    "steps": 600,
+    "diagnostic_only": true,
+    "comparisons": {
+      "bestpure": {
+        "mean_ratio": 1.0377378060545979,
+        "mean_gain_percent": -3.7737806054597867,
+        "mean_metric_gain_percent": {
+          "MAE": -1.6167530662049012,
+          "RMSE": -4.38723227969724,
+          "MAPE": -8.927734603886606,
+          "M3": -3.148387438149247,
+          "M6": -0.7887956393609841
+        },
+        "improved_metrics": 0,
+        "winning_windows": 0,
+        "worst_metric_regression_percent": 20.19078072022118,
+        "ratios": [
+          [
+            1.0185691278993725,
+            1.0395700676237984,
+            1.0508995510358066,
+            1.0329171330786353,
+            1.0169256707797882
+          ],
+          [
+            1.0025716554596777,
+            1.0156619071394797,
+            1.0150246798785796,
+            1.015408067984056,
+            0.9944847247356929
+          ],
+          [
+            1.027361808627097,
+            1.076384993627639,
+            1.2019078072022118,
+            1.046126422081786,
+            1.0122534736653481
+          ]
+        ]
+      },
+      "pure9": {
+        "mean_ratio": 1.0334190304163429,
+        "mean_gain_percent": -3.3419030416342865,
+        "mean_metric_gain_percent": {
+          "MAE": -1.3502143249481735,
+          "RMSE": -3.847107635973823,
+          "MAPE": -8.725537483158497,
+          "M3": -2.107701447896404,
+          "M6": -0.6789543161946243
+        },
+        "improved_metrics": 0,
+        "winning_windows": 0,
+        "worst_metric_regression_percent": 19.57775692659267,
+        "ratios": [
+          [
+            1.0168262165626938,
+            1.0239416560669654,
+            1.0481266999835852,
+            1.0227112776171197,
+            1.0162759284417318
+          ],
+          [
+            1.0032191151490217,
+            1.022401833589917,
+            1.0178618552452425,
+            1.007768520245287,
+            0.9941223256549259
+          ],
+          [
+            1.02046109803673,
+            1.0690697394223319,
+            1.1957775692659267,
+            1.0327512455744854,
+            1.009970375389181
+          ]
+        ]
+      },
+      "matched_no_regularizer": {
+        "mean_ratio": 0.99897079834958,
+        "mean_gain_percent": 0.10292016504199752,
+        "mean_metric_gain_percent": {
+          "MAE": 0.08156272428802014,
+          "RMSE": 0.12376755525421723,
+          "MAPE": 0.053955258239124504,
+          "M3": 0.17536896477484687,
+          "M6": 0.07994632265373447
+        },
+        "improved_metrics": 5,
+        "winning_windows": 2,
+        "worst_metric_regression_percent": 0.7265010712800501,
+        "ratios": [
+          [
+            0.9982802520754668,
+            0.9990669436709514,
+            1.0072650107128005,
+            1.0014985240078307,
+            0.9958878210073755
+          ],
+          [
+            1.0000792095054514,
+            0.9995139610409441,
+            0.9941496869271839,
+            0.9968120524850373,
+            1.0013501446737472
+          ],
+          [
+            0.9991936566904411,
+            0.9977060686304775,
+            0.9969666446128417,
+            0.9964283545638866,
+            1.0003636446392652
+          ]
+        ]
+      },
+      "matched_isotropic": {
+        "mean_ratio": 1.0,
+        "mean_gain_percent": 0.0,
+        "mean_metric_gain_percent": {
+          "MAE": 0.0,
+          "RMSE": 0.0,
+          "MAPE": 0.0,
+          "M3": 0.0,
+          "M6": 0.0
+        },
+        "improved_metrics": 0,
+        "winning_windows": 0,
+        "worst_metric_regression_percent": 0.0,
+        "ratios": [
+          [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      },
+      "same_recipe_seed42": {
+        "mean_ratio": 0.9784543349668321,
+        "mean_gain_percent": 2.1545665033167904,
+        "mean_metric_gain_percent": {
+          "MAE": 1.617824609390217,
+          "RMSE": 3.226111416232824,
+          "MAPE": 3.100678484496777,
+          "M3": 1.2166903567010667,
+          "M6": 1.6115276497630115
+        },
+        "improved_metrics": 5,
+        "winning_windows": 1,
+        "worst_metric_regression_percent": 3.2216099508730167,
+        "ratios": [
+          [
+            0.9919051323993551,
+            1.010299867806012,
+            1.0254000745765433,
+            0.9953005784157518,
+            0.9863956190340827
+          ],
+          [
+            0.997969300859089,
+            1.0163091763554837,
+            1.0322160995087302,
+            0.997271506677187,
+            0.9862806496085831
+          ],
+          [
+            0.9615908284598493,
+            0.8766076133515196,
+            0.8493634713798229,
+            0.9709272042060291,
+            0.978977901864444
+          ]
+        ]
+      }
+    },
+    "input_hashes": {
+      "runs/models/isotropic_0p03/42/720/step0600.pt": "d7124c88716ba4dd62623a09ed3fc73abba005fe70bbad7ef08372a1da3a765d",
+      "runs/models/isotropic_0p03/42/720/step0600.npy": "b16a3e739c22103f0177777b1cf41174b1d2dd6ba7cd981850fd83b1e4347838",
+      "runs/models/isotropic_0p03/42/720/complete.json": "771e8a23f9205f7c5e56907cf5650e65a055ea509edc1dc054b441f2fb884640",
+      "runs/models/isotropic_0p03/1903/720/step0600.pt": "848c13fd9e0e554f51539a27f7031c9d4439513b87ab154e1e4cc464a65fe309",
+      "runs/models/isotropic_0p03/1903/720/step0600.npy": "b77c53ccc092c74e4c521bf42148825caf6125614cc8c3b9d964fa08c24addb3",
+      "runs/models/isotropic_0p03/1903/720/complete.json": "7fb0364c49896be6a338ca2e63c2eeebd3d06fe5315043e746f71e3e76f9ebce",
+      "runs/models/isotropic_0p03/2026/720/step0600.pt": "5accc1735d3635b33bdf827e079e46b900509edd0915eda4817e1d225a2ff92f",
+      "runs/models/isotropic_0p03/2026/720/step0600.npy": "a356397ac001ac66fb734fdec086a308f25651e58307fca79471e8c1dc475c94",
+      "runs/models/isotropic_0p03/2026/720/complete.json": "9da1e27dc573d2709be6916425d53d59c0a4237e1dcbcd3a5b19f15c261b6f69",
+      "runs/models/isotropic_0p03/42/864/step0600.pt": "3a713c5fd617e92bf8b637ca27f1bb2b3dc8b37655e7458ea0a6789212727e78",
+      "runs/models/isotropic_0p03/42/864/step0600.npy": "86db5266aaa386b315f03d185bd5164514c58fe78c614bb83487110202c8e450",
+      "runs/models/isotropic_0p03/42/864/complete.json": "d9a2bac9a0e3e65ae4e72f8a3ff596dbf5896dee159d9e2515c2785a7d40605e",
+      "runs/models/isotropic_0p03/1903/864/step0600.pt": "484ed3daef4b2a316163aa02045992b76d1fb2c5dd7c89afb6116ff98bbd1bbc",
+      "runs/models/isotropic_0p03/1903/864/step0600.npy": "9ac2cb124fb0aa96df1da26a14b96ebd3ef2a4451847b2cce5e33c5bb5518a6f",
+      "runs/models/isotropic_0p03/1903/864/complete.json": "a51995d028371acf79a0f506dfa7be0363614b4ae1f9011ce877f14595dc10cf",
+      "runs/models/isotropic_0p03/2026/864/step0600.pt": "6a421d28a248fc1c4adcc69a3222a310c95f6c30cda1022c4decc63e515f678f",
+      "runs/models/isotropic_0p03/2026/864/step0600.npy": "d521920b269d66a0a7085806c441575217f70c3b09832fd63c2608f5ef7e4bff",
+      "runs/models/isotropic_0p03/2026/864/complete.json": "eb873dd5f9b1f287ecf1a59806598171ecfd8487c794f716fb89fa7269bfc73b",
+      "runs/models/isotropic_0p03/42/1008/step0600.pt": "b2f7f59720e56e3c12b096d8620dfc1aeeaaec43bd3283c80c06aa45e78660d6",
+      "runs/models/isotropic_0p03/42/1008/step0600.npy": "1b5588c22319d639213763ae0c79b750ed83c487e6a8ce00d44616937951d458",
+      "runs/models/isotropic_0p03/42/1008/complete.json": "f487a02d89a86bfd859056221abe5773ebdd72369879abc8d5a337038aac25ed",
+      "runs/models/isotropic_0p03/1903/1008/step0600.pt": "983136dfc668580383b824813e940408fcf9abe37606b9a6a1eaa6e61724f20b",
+      "runs/models/isotropic_0p03/1903/1008/step0600.npy": "89904d05faf3e90f139bd1f71a64d85f9a334d6a29eaaac985008fbc21803a17",
+      "runs/models/isotropic_0p03/1903/1008/complete.json": "fabbb503a11ebd7e15a2cac789455109263d0321d908197b44ee5787ea1d11c9",
+      "runs/models/isotropic_0p03/2026/1008/step0600.pt": "cc99308b42822a6bd0ca8ceeb1856ecf9ea28d74cea19cdbd116114ec9e84bd4",
+      "runs/models/isotropic_0p03/2026/1008/step0600.npy": "8da6fbe13e1caf4ea9150c74170181155078cddfc17c30b442543a0ab6e9838a",
+      "runs/models/isotropic_0p03/2026/1008/complete.json": "24bcd3ae06e1f492917cd66c683c966259a6a37c07d0e8621ffec6b2a2b52201"
+    },
+    "per_seed_pure_references": {
+      "42": {
+        "bestpure": {
+          "mean_ratio": 1.0657398112907002,
+          "mean_gain_percent": -6.573981129070017,
+          "mean_metric_gain_percent": {
+            "MAE": -3.3297137466888893,
+            "RMSE": -8.541106891939432,
+            "MAPE": -14.109394542951904,
+            "M3": -4.447709353297147,
+            "M6": -2.4419811104726685
+          },
+          "improved_metrics": 0,
+          "winning_windows": 0,
+          "worst_metric_regression_percent": 41.50688694554609,
+          "ratios": [
+            [
+              1.0268815984806117,
+              1.0289717941677556,
+              1.0248678316800335,
+              1.0377941653794263,
+              1.0309511226090013
+            ],
+            [
+              1.0046117196156503,
+              0.9993631178079834,
+              0.9833451351530628,
+              1.0181861821835243,
+              1.008318195363932
+            ],
+            [
+              1.0683980943044051,
+              1.2278982947824442,
+              1.415068869455461,
+              1.077450933035964,
+              1.0339901153412467
+            ]
+          ]
+        },
+        "pure9": {
+          "mean_ratio": 1.061227251099224,
+          "mean_gain_percent": -6.1227251099224,
+          "mean_metric_gain_percent": {
+            "MAE": -3.0535568756623332,
+            "RMSE": -7.968364464115907,
+            "MAPE": -13.87029490461753,
+            "M3": -3.391370466006438,
+            "M6": -2.330038839209636
+          },
+          "improved_metrics": 0,
+          "winning_windows": 0,
+          "worst_metric_regression_percent": 40.78514199855348,
+          "ratios": [
+            [
+              1.0251244633678387,
+              1.0135027121111857,
+              1.0221636666219545,
+              1.0275401218443962,
+              1.0302924190163265
+            ],
+            [
+              1.005260496776217,
+              1.0059948855881455,
+              0.9860937605310368,
+              1.0105257329601998,
+              1.0079507552434035
+            ],
+            [
+              1.0612217461258144,
+              1.219553336224146,
+              1.4078514199855348,
+              1.0636752591755967,
+              1.0316579909165595
+            ]
+          ]
+        }
+      },
+      "1903": {
+        "bestpure": {
+          "mean_ratio": 1.040207281952924,
+          "mean_gain_percent": -4.0207281952924,
+          "mean_metric_gain_percent": {
+            "MAE": -2.8231393970779672,
+            "RMSE": -4.370108909553272,
+            "MAPE": -6.355609383212002,
+            "M3": -4.474070727182955,
+            "M6": -2.080712559435738
+          },
+          "improved_metrics": 0,
+          "winning_windows": 0,
+          "worst_metric_regression_percent": 9.640266698139621,
+          "ratios": [
+            [
+              1.0384659031893462,
+              1.06337528382631,
+              1.0932800718591864,
+              1.046264027640781,
+              1.0214154629027574
+            ],
+            [
+              1.0229711207118595,
+              1.0399667820741998,
+              1.0964026669813962,
+              1.0403574956751092,
+              1.003595709879333
+            ],
+            [
+              1.0232571580111336,
+              1.0277612013860886,
+              1.0009855426557772,
+              1.0476005984995986,
+              1.0374102040009816
+            ]
+          ]
+        },
+        "pure9": {
+          "mean_ratio": 1.0359471484244382,
+          "mean_gain_percent": -3.5947148424438247,
+          "mean_metric_gain_percent": {
+            "MAE": -2.5568239380792335,
+            "RMSE": -3.8344464053780447,
+            "MAPE": -6.1914266419060615,
+            "M3": -3.4221036173675445,
+            "M6": -1.9687736094882835
+          },
+          "improved_metrics": 0,
+          "winning_windows": 0,
+          "worst_metric_regression_percent": 9.946730836437755,
+          "ratios": [
+            [
+              1.0366889457439976,
+              1.0473889957514828,
+              1.0903953976820593,
+              1.0359262966663139,
+              1.0207628519105651
+            ],
+            [
+              1.0236317543537716,
+              1.0468679955319529,
+              1.0994673083643776,
+              1.0325302378423291,
+              1.003229990674527
+            ],
+            [
+              1.0163840180446082,
+              1.0207764008779054,
+              0.9958800932107443,
+              1.0342065740123838,
+              1.0350703656995566
+            ]
+          ]
+        }
+      },
+      "2026": {
+        "bestpure": {
+          "mean_ratio": 1.0546876538218675,
+          "mean_gain_percent": -5.468765382186747,
+          "mean_metric_gain_percent": {
+            "MAE": -3.073681928544758,
+            "RMSE": -6.231307011190723,
+            "MAPE": -11.179814471285066,
+            "M3": -5.152586350364974,
+            "M6": -1.70643714954819
+          },
+          "improved_metrics": 0,
+          "winning_windows": 0,
+          "worst_metric_regression_percent": 22.19389439171411,
+          "ratios": [
+            [
+              1.0566240700831124,
+              1.0793420207399793,
+              1.1027528284152237,
+              1.0831689885844327,
+              1.05436472960396
+            ],
+            [
+              1.0078147419947856,
+              1.0286153340546829,
+              1.010702661806187,
+              1.0237880695536954,
+              0.9993711430910687
+            ],
+            [
+              1.0277716457784447,
+              1.0789818555410595,
+              1.221938943917141,
+              1.0476205323728212,
+              0.9974572417914168
+            ]
+          ]
+        },
+        "pure9": {
+          "mean_ratio": 1.0502744680786888,
+          "mean_gain_percent": -5.027446807868885,
+          "mean_metric_gain_percent": {
+            "MAE": -2.8049937177776263,
+            "RMSE": -5.673528942640016,
+            "MAPE": -10.969248499037509,
+            "M3": -4.092611359996323,
+            "M6": -1.5968515198929945
+          },
+          "improved_metrics": 0,
+          "winning_windows": 0,
+          "worst_metric_regression_percent": 21.57065387152297,
+          "ratios": [
+            [
+              1.0548160415262746,
+              1.0631156961890378,
+              1.0998431598959086,
+              1.0724666139370684,
+              1.053691066400973
+            ],
+            [
+              1.008465587663736,
+              1.0354412193700495,
+              1.0135277563599867,
+              1.0160854738403626,
+              0.9990069633559826
+            ],
+            [
+              1.0208681823433183,
+              1.0716489527201127,
+              1.2157065387152297,
+              1.0342262530224586,
+              0.9952075158398345
+            ]
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "isotropic_0p3_step100_three_seed_mean",
+    "config": {
+      "name": "isotropic_0p3",
+      "lookback": 288,
+      "width": 128,
+      "patch": 12,
+      "transform": "log",
+      "seasonal": "smooth",
+      "quantile": 0.45,
+      "head": "normal",
+      "peers": true,
+      "prior": 0.5,
+      "augment": 0.0,
+      "multiscale": true,
+      "short_anchor": 0.0,
+      "metric_weight": 3.0,
+      "lr": 0.0001,
+      "windows": 4,
+      "seed": 42,
+      "dropout": 0.1,
+      "regularizer_kind": "isotropic",
+      "strength": 0.3,
+      "rank": 8,
+      "diagnostic_only": true
+    },
+    "steps": 100,
+    "diagnostic_only": true,
+    "comparisons": {
+      "bestpure": {
+        "mean_ratio": 1.009222411723256,
+        "mean_gain_percent": -0.9222411723255997,
+        "mean_metric_gain_percent": {
+          "MAE": -1.060940201044347,
+          "RMSE": -1.383410345631031,
+          "MAPE": 0.028918864491955798,
+          "M3": -1.595349147257008,
+          "M6": -0.6004250321876237
+        },
+        "improved_metrics": 1,
+        "winning_windows": 1,
+        "worst_metric_regression_percent": 4.606778726156446,
+        "ratios": [
+          [
+            1.021087009509537,
+            1.0460677872615645,
+            1.0021895421306917,
+            1.0261369879856217,
+            1.0155414491321746
+          ],
+          [
+            1.0070653922681574,
+            0.9986414796615322,
+            1.032522993845208,
+            1.0146098648118478,
+            1.0037709250350357
+          ],
+          [
+            1.003675804253636,
+            0.9967930434458345,
+            0.9644198980893415,
+            1.0071136216202405,
+            0.998700376798418
+          ]
+        ]
+      },
+      "pure9": {
+        "mean_ratio": 1.0050687402259855,
+        "mean_gain_percent": -0.5068740225985469,
+        "mean_metric_gain_percent": {
+          "MAE": -0.7996578160336165,
+          "RMSE": -0.8542952430558248,
+          "MAPE": 0.1848252036363962,
+          "M3": -0.5737229176502323,
+          "M6": -0.49151933988942353
+        },
+        "improved_metrics": 1,
+        "winning_windows": 1,
+        "worst_metric_regression_percent": 3.540908012638244,
+        "ratios": [
+          [
+            1.0193397897324368,
+            1.030341692018136,
+            0.999545214874406,
+            1.0159981245204737,
+            1.0148925912121594
+          ],
+          [
+            1.0077157540078658,
+            1.0052684586551928,
+            1.0354090801263824,
+            1.0069763224530157,
+            1.003405141980268
+          ],
+          [
+            0.9969341907407063,
+            0.9900187066183457,
+            0.95950094889012,
+            0.9942372405560174,
+            0.9964478470042554
+          ]
+        ]
+      },
+      "matched_no_regularizer": {
+        "mean_ratio": 1.0023728346203433,
+        "mean_gain_percent": -0.23728346203433226,
+        "mean_metric_gain_percent": {
+          "MAE": 0.11903890357992664,
+          "RMSE": 0.4067402358498562,
+          "MAPE": -1.9591130012550417,
+          "M3": 0.12082893928829774,
+          "M6": 0.12608761236533317
+        },
+        "improved_metrics": 4,
+        "winning_windows": 0,
+        "worst_metric_regression_percent": 2.3847699729287797,
+        "ratios": [
+          [
+            0.9975882951358576,
+            0.9947136831722916,
+            1.0157954801598807,
+            0.9982538630582278,
+            0.9972204995836957
+          ],
+          [
+            0.9997778115088303,
+            0.9984340544964855,
+            1.019130210148483,
+            0.9994691528914665,
+            0.9996045553504843
+          ],
+          [
+            0.9990627262479146,
+            0.994650055255727,
+            1.0238476997292878,
+            0.9986521158716568,
+            0.9993923166948601
+          ]
+        ]
+      },
+      "matched_isotropic": {
+        "mean_ratio": 1.0,
+        "mean_gain_percent": 0.0,
+        "mean_metric_gain_percent": {
+          "MAE": 0.0,
+          "RMSE": 0.0,
+          "MAPE": 0.0,
+          "M3": 0.0,
+          "M6": 0.0
+        },
+        "improved_metrics": 0,
+        "winning_windows": 0,
+        "worst_metric_regression_percent": 0.0,
+        "ratios": [
+          [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      },
+      "same_recipe_seed42": {
+        "mean_ratio": 0.9984167230965647,
+        "mean_gain_percent": 0.15832769034352934,
+        "mean_metric_gain_percent": {
+          "MAE": 0.08509328245894787,
+          "RMSE": -0.016952547010995467,
+          "MAPE": 0.573758683218939,
+          "M3": 0.17909543593735977,
+          "M6": -0.02935640288654895
+        },
+        "improved_metrics": 3,
+        "winning_windows": 2,
+        "worst_metric_regression_percent": 0.7283968761126802,
+        "ratios": [
+          [
+            0.9959609170985944,
+            0.9965354684112124,
+            0.9954955797741629,
+            0.9933226708779361,
+            0.9961054329640266
+          ],
+          [
+            1.0000995839713758,
+            0.9987157120843174,
+            1.0047823780991993,
+            1.0046221070742436,
+            1.0072839687611268
+          ],
+          [
+            1.0013867004562615,
+            1.0052573959148001,
+            0.9825092816300692,
+            0.9966823589696993,
+            0.997491290361443
+          ]
+        ]
+      }
+    },
+    "input_hashes": {
+      "runs/models/isotropic_0p3/42/720/step0100.pt": "c9f9edc2bc184ad80025842008a6156d1dcfe5a02ffa2e109091377d19685783",
+      "runs/models/isotropic_0p3/42/720/step0100.npy": "f3dfd86d6dba57afbad1b35ebe03f01f9be2c592c211fd4fd15d3831f5621159",
+      "runs/models/isotropic_0p3/42/720/complete.json": "39ff3eaa71603537330335a707929511cf890da16498031836acd24b9815c5a5",
+      "runs/models/isotropic_0p3/1903/720/step0100.pt": "216f2e74d0cfb89b3905b623d20f47880e2705b4971fdbc89b77cbc6f688b008",
+      "runs/models/isotropic_0p3/1903/720/step0100.npy": "a71b346d4b15d129e2ca56d7695a4de14e7dad5c9d3421de566cc18390b1d74e",
+      "runs/models/isotropic_0p3/1903/720/complete.json": "e74dda9e69200a14caf7bf81480a2e752c6731e94823c65165f66f5781fd85ff",
+      "runs/models/isotropic_0p3/2026/720/step0100.pt": "c403b90635a86de013a181ebcd016bb50a4a060ee3c9ef4a6885c009ec52341d",
+      "runs/models/isotropic_0p3/2026/720/step0100.npy": "8e6779619e1a287affd015cd920c46278dc097ffef8fc0222fb16a4d78cb543d",
+      "runs/models/isotropic_0p3/2026/720/complete.json": "7dabcb0b30db381d3ff561f20725bd59b2d7393a10b73cfd4923db8fba9ef1b5",
+      "runs/models/isotropic_0p3/42/864/step0100.pt": "8de36b638443431ca3a75f2779bdcd966cd695037bb7014877a78026d30db437",
+      "runs/models/isotropic_0p3/42/864/step0100.npy": "eb0f8c5411614d412eadd4f8b4f8be48dc01c21084a9aa1cbec57dc43cad95e7",
+      "runs/models/isotropic_0p3/42/864/complete.json": "1e76a6cd1849789ba1945ff89bf3019df1036959f91b63fbd35fb043c9d71bb4",
+      "runs/models/isotropic_0p3/1903/864/step0100.pt": "23ddbf9facd3af9fb23901bab566f8e15631fa8307fd965617f8959179ec3411",
+      "runs/models/isotropic_0p3/1903/864/step0100.npy": "97c9b6385be79d0cee3645011f45718d7e5f15bb4ccdfd0100fd395e1ec22c27",
+      "runs/models/isotropic_0p3/1903/864/complete.json": "4119500412797c4f84dd7e25770d1d04256e02ef190ed15b9cb9aebbc973a414",
+      "runs/models/isotropic_0p3/2026/864/step0100.pt": "46aadc7edbcd67ede58c8a8cb75acc1ccc40f87a9cd0354269eb945ac1a96b89",
+      "runs/models/isotropic_0p3/2026/864/step0100.npy": "ed9336d86148c5c221d7b0a4e8906ece0e3e03712fb69d9235dceb812e32222e",
+      "runs/models/isotropic_0p3/2026/864/complete.json": "56064353a593472b11938dd4fc1e9cc7f258633c0eecd6ed13fe04b2a9095297",
+      "runs/models/isotropic_0p3/42/1008/step0100.pt": "2bf3fc7cefa84ddbcc695afbaf9604a3d43d00c47493587d14a6f6c4b5fce516",
+      "runs/models/isotropic_0p3/42/1008/step0100.npy": "2e52df2b1f08ca8dc6393d8694c2c725a7fdd42408a3b29a229817384b8bdb3a",
+      "runs/models/isotropic_0p3/42/1008/complete.json": "44773299315c46589cc4261ae8589c70eabe22452d416d744c60252e21b0a4b8",
+      "runs/models/isotropic_0p3/1903/1008/step0100.pt": "b8aa750bc4f28edf88b50039a32431191dd1be98d485c38a04db976dada8bbb2",
+      "runs/models/isotropic_0p3/1903/1008/step0100.npy": "4bca08c2db4bec0f3d71ddd2e08b352a2f171c097867c442daf9ad2c9fbbe110",
+      "runs/models/isotropic_0p3/1903/1008/complete.json": "690140e3110bbd277d02d49fbf2e24c92cf131926de63f6dc3739c302db3e710",
+      "runs/models/isotropic_0p3/2026/1008/step0100.pt": "ccef20a7cf51b7268602e406261ec3e1f88c54ce98a670c1ed73caac4501dc30",
+      "runs/models/isotropic_0p3/2026/1008/step0100.npy": "f3ff6d88090bf6f8d6ff3ad320e103c202b05619fdf8e3f5f004a6d9d7607451",
+      "runs/models/isotropic_0p3/2026/1008/complete.json": "9f3a031edddd744ca0daf61fdeaf34656f09bdfd7ab9d159a487f02094b8fccd"
+    },
+    "per_seed_pure_references": {
+      "42": {
+        "bestpure": {
+          "mean_ratio": 1.01081931700547,
+          "mean_gain_percent": -1.0819317005470008,
+          "mean_metric_gain_percent": {
+            "MAE": -1.1493012976742767,
+            "RMSE": -1.373670303500929,
+            "MAPE": -0.5307139970982755,
+            "M3": -1.781423090009704,
+            "M6": -0.5745498144519523
+          },
+          "improved_metrics": 0,
+          "winning_windows": 1,
+          "worst_metric_regression_percent": 4.970452173601214,
+          "ratios": [
+            [
+              1.025227990355424,
+              1.0497045217360121,
+              1.0067242512096815,
+              1.0330349020209948,
+              1.0195120069873667
+            ],
+            [
+              1.0069651146830003,
+              0.9999256721188151,
+              1.0276085810725377,
+              1.0099418056473906,
+              0.9965123601337448
+            ],
+            [
+              1.0022859338918038,
+              0.9915799152502002,
+              0.9815885876307288,
+              1.0104659850319058,
+              1.0012121273124468
+            ]
+          ]
+        },
+        "pure9": {
+          "mean_ratio": 1.0066520948786668,
+          "mean_gain_percent": -0.6652094878666803,
+          "mean_metric_gain_percent": {
+            "MAE": -0.8880917495976304,
+            "RMSE": -0.8441978019109841,
+            "MAPE": -0.37103201483235093,
+            "M3": -0.7572669831923617,
+            "M6": -0.46545888980011885
+          },
+          "improved_metrics": 0,
+          "winning_windows": 1,
+          "worst_metric_regression_percent": 3.39237535226129,
+          "ratios": [
+            [
+              1.0234736847927215,
+              1.033923753522613,
+              1.0040679588965746,
+              1.0228278829300212,
+              1.0188606121665549
+            ],
+            [
+              1.007615411663553,
+              1.0065611730060797,
+              1.0304809306917995,
+              1.002343384006976,
+              0.9961492221646004
+            ],
+            [
+              0.9955536560316544,
+              0.9848410075286369,
+              0.9765820708565965,
+              0.9975467425587733,
+              0.9989539323628484
+            ]
+          ]
+        }
+      },
+      "1903": {
+        "bestpure": {
+          "mean_ratio": 1.0138085379486879,
+          "mean_gain_percent": -1.380853794868786,
+          "mean_metric_gain_percent": {
+            "MAE": -1.3290972210938001,
+            "RMSE": -1.5823164195508221,
+            "MAPE": -1.2807756754485533,
+            "M3": -2.1283702835694696,
+            "M6": -0.5837093746813515
+          },
+          "improved_metrics": 0,
+          "winning_windows": 1,
+          "worst_metric_regression_percent": 5.587322634096359,
+          "ratios": [
+            [
+              1.0212368053849914,
+              1.0414735837585114,
+              1.0208355151047823,
+              1.0301677465563648,
+              1.0155522552057599
+            ],
+            [
+              1.0148127130555513,
+              0.9993151070420337,
+              1.0558732263409636,
+              1.0286341927825675,
+              1.0109814330767901
+            ],
+            [
+              1.0038233981922715,
+              1.0066808017859792,
+              0.9617145288177111,
+              1.0050491691681518,
+              0.9909775929578909
+            ]
+          ]
+        },
+        "pure9": {
+          "mean_ratio": 1.0096505865391483,
+          "mean_gain_percent": -0.9650586539148298,
+          "mean_metric_gain_percent": {
+            "MAE": -1.0679400198472466,
+            "RMSE": -1.053412610041482,
+            "MAPE": -1.1258649451982405,
+            "M3": -1.1027792134199466,
+            "M6": -0.4752964810672111
+          },
+          "improved_metrics": 0,
+          "winning_windows": 1,
+          "worst_metric_regression_percent": 5.8824580694684325,
+          "ratios": [
+            [
+              1.019489329286624,
+              1.0258165556278804,
+              1.0181419895157635,
+              1.0199890567217476,
+              1.014903390381441
+            ],
+            [
+              1.0154680780066343,
+              1.005946556223035,
+              1.0588245806946843,
+              1.020895136663884,
+              1.0106130224487464
+            ],
+            [
+              0.9970807933021592,
+              0.9998392664503292,
+              0.9568093781454992,
+              0.9921991830169666,
+              0.9887424816018291
+            ]
+          ]
+        }
+      },
+      "2026": {
+        "bestpure": {
+          "mean_ratio": 1.0152358184550856,
+          "mean_gain_percent": -1.5235818455085592,
+          "mean_metric_gain_percent": {
+            "MAE": -1.8034209200314066,
+            "RMSE": -1.5924879311798756,
+            "MAPE": -0.1867179553832976,
+            "M3": -2.3062150241988766,
+            "M6": -1.7290673967493175
+          },
+          "improved_metrics": 0,
+          "winning_windows": 0,
+          "worst_metric_regression_percent": 5.027592488742227,
+          "ratios": [
+            [
+              1.0290707046106706,
+              1.0502759248874223,
+              0.9998265118435332,
+              1.0298303194863454,
+              1.0251151331726758
+            ],
+            [
+              1.0115728875069192,
+              1.001581397370222,
+              1.0391302854748123,
+              1.02223094374828,
+              1.01467518360785
+            ],
+            [
+              1.0134590354833521,
+              0.9959173156777522,
+              0.9666447413431536,
+              1.017125187491341,
+              1.0120817051219535
+            ]
+          ]
+        },
+        "pure9": {
+          "mean_ratio": 1.0110579460125295,
+          "mean_gain_percent": -1.1057946012529518,
+          "mean_metric_gain_percent": {
+            "MAE": -1.5395897525006808,
+            "RMSE": -1.0621127505866967,
+            "MAPE": -0.03125681268303371,
+            "M3": -1.2771943716723522,
+            "M6": -1.61881931882204
+          },
+          "improved_metrics": 0,
+          "winning_windows": 1,
+          "worst_metric_regression_percent": 4.203484031682403,
+          "ratios": [
+            [
+              1.0273098236373697,
+              1.0344865664655387,
+              0.9971884195609058,
+              1.019654963638352,
+              1.024460158357364
+            ],
+            [
+              1.0122261601821714,
+              1.0082278856405302,
+              1.042034840316824,
+              1.014540063262845,
+              1.0143054269442529
+            ],
+            [
+              1.0066517087554792,
+              0.989148930411532,
+              0.961714444502761,
+              1.0041208042489738,
+              1.0097989942630445
+            ]
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "isotropic_0p3_step600_three_seed_mean",
+    "config": {
+      "name": "isotropic_0p3",
+      "lookback": 288,
+      "width": 128,
+      "patch": 12,
+      "transform": "log",
+      "seasonal": "smooth",
+      "quantile": 0.45,
+      "head": "normal",
+      "peers": true,
+      "prior": 0.5,
+      "augment": 0.0,
+      "multiscale": true,
+      "short_anchor": 0.0,
+      "metric_weight": 3.0,
+      "lr": 0.0001,
+      "windows": 4,
+      "seed": 42,
+      "dropout": 0.1,
+      "regularizer_kind": "isotropic",
+      "strength": 0.3,
+      "rank": 8,
+      "diagnostic_only": true
+    },
+    "steps": 600,
+    "diagnostic_only": true,
+    "comparisons": {
+      "bestpure": {
+        "mean_ratio": 1.0398445884896623,
+        "mean_gain_percent": -3.9844588489662325,
+        "mean_metric_gain_percent": {
+          "MAE": -1.3199050089267805,
+          "RMSE": -4.098568072477637,
+          "MAPE": -11.186066150105468,
+          "M3": -2.912766880002615,
+          "M6": -0.40498813331872885
+        },
+        "improved_metrics": 0,
+        "winning_windows": 0,
+        "worst_metric_regression_percent": 24.921702214043794,
+        "ratios": [
+          [
+            1.008028301786151,
+            1.022407326595016,
+            1.0490756982956795,
+            1.0213552714120249,
+            1.0098076248753296
+          ],
+          [
+            1.0030108797074233,
+            1.0115369406733377,
+            1.0372892640670466,
+            1.018981718549794,
+            0.9932800841733452
+          ],
+          [
+            1.028557968774229,
+            1.0890127749059757,
+            1.249217022140438,
+            1.0470460164382591,
+            1.0090619349508874
+          ]
+        ]
+      },
+      "pure9": {
+        "mean_ratio": 1.0355303886816616,
+        "mean_gain_percent": -3.5530388681661584,
+        "mean_metric_gain_percent": {
+          "MAE": -1.0537091320756309,
+          "RMSE": -3.563270872952806,
+          "MAPE": -10.9780606567631,
+          "M3": -1.8746006924808212,
+          "M6": -0.2955529865584561
+        },
+        "improved_metrics": 0,
+        "winning_windows": 0,
+        "worst_metric_regression_percent": 24.284548720748454,
+        "ratios": [
+          [
+            1.0063034272471991,
+            1.007036931682366,
+            1.0463076595701781,
+            1.011263654242485,
+            1.0091624304564784
+          ],
+          [
+            1.003658623047311,
+            1.0182494938705329,
+            1.0401886729252303,
+            1.0113152840105757,
+            0.9929181240743157
+          ],
+          [
+            1.0216492236677586,
+            1.0816117006356853,
+            1.2428454872074846,
+            1.0336590825213634,
+            1.00678603506596
+          ]
+        ]
+      },
+      "matched_no_regularizer": {
+        "mean_ratio": 1.000541398829973,
+        "mean_gain_percent": -0.054139882997295,
+        "mean_metric_gain_percent": {
+          "MAE": 0.37254163164694987,
+          "RMSE": 0.4187239948987842,
+          "MAPE": -1.9227425821853439,
+          "M3": 0.40290462003113037,
+          "M6": 0.45787292062197116
+        },
+        "improved_metrics": 4,
+        "winning_windows": 1,
+        "worst_metric_regression_percent": 3.6209013281718994,
+        "ratios": [
+          [
+            0.9879493886503288,
+            0.9825728873695471,
+            1.0055168864053805,
+            0.9902883436138034,
+            0.9889170310771871
+          ],
+          [
+            1.0005173418185773,
+            0.9954545771625561,
+            1.0159563777784606,
+            1.0003202558050779,
+            1.0001371878817689
+          ],
+          [
+            1.0003570205816852,
+            1.0094108156209332,
+            1.036209013281719,
+            0.9973042619801847,
+            0.9972095934223851
+          ]
+        ]
+      },
+      "matched_isotropic": {
+        "mean_ratio": 1.0,
+        "mean_gain_percent": 0.0,
+        "mean_metric_gain_percent": {
+          "MAE": 0.0,
+          "RMSE": 0.0,
+          "MAPE": 0.0,
+          "M3": 0.0,
+          "M6": 0.0
+        },
+        "improved_metrics": 0,
+        "winning_windows": 0,
+        "worst_metric_regression_percent": 0.0,
+        "ratios": [
+          [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      },
+      "same_recipe_seed42": {
+        "mean_ratio": 0.9770330688667584,
+        "mean_gain_percent": 2.2966931133241553,
+        "mean_metric_gain_percent": {
+          "MAE": 1.6327808706206093,
+          "RMSE": 3.3289180384835415,
+          "MAPE": 3.4255834209943714,
+          "M3": 1.4200404697717328,
+          "M6": 1.6761427667505102
+        },
+        "improved_metrics": 5,
+        "winning_windows": 2,
+        "worst_metric_regression_percent": 2.7289171887385333,
+        "ratios": [
+          [
+            0.9946908956668792,
+            1.0126778565883756,
+            1.0272891718873853,
+            0.9957297955397431,
+            0.9827584747484469
+          ],
+          [
+            0.9946414350837739,
+            1.0080003751979623,
+            1.005979860898102,
+            0.9872515736921754,
+            0.9889464739343207
+          ],
+          [
+            0.9616842431307285,
+            0.8794542270591558,
+            0.8639634645846813,
+            0.9744174166749294,
+            0.978010768314717
+          ]
+        ]
+      }
+    },
+    "input_hashes": {
+      "runs/models/isotropic_0p3/42/720/step0600.pt": "2ab0753b1d306721a160e3e80a45f699984a84f75e6d0370717ce74e35e96fc1",
+      "runs/models/isotropic_0p3/42/720/step0600.npy": "36bfcbe10d29599bf75c97e5a2a78a18db29ed6e1e9ed1b5cf26b3117748742d",
+      "runs/models/isotropic_0p3/42/720/complete.json": "39ff3eaa71603537330335a707929511cf890da16498031836acd24b9815c5a5",
+      "runs/models/isotropic_0p3/1903/720/step0600.pt": "c2cbdb89d17141a1dea52b32128947aee13993f60ff5bfe0fa250a3259747b12",
+      "runs/models/isotropic_0p3/1903/720/step0600.npy": "91ce288f3e409064bc254ce664e172ee033dab984b96f8021308147ef4afc364",
+      "runs/models/isotropic_0p3/1903/720/complete.json": "e74dda9e69200a14caf7bf81480a2e752c6731e94823c65165f66f5781fd85ff",
+      "runs/models/isotropic_0p3/2026/720/step0600.pt": "dc275afaa5b599c01340e3bcee30b9b24965a5a99e45bda9a0d481de93bb1ad3",
+      "runs/models/isotropic_0p3/2026/720/step0600.npy": "46811cdd8ca7d1aa632944229d1b9dfd9ca4d51cc03cdd60550567859434dba7",
+      "runs/models/isotropic_0p3/2026/720/complete.json": "7dabcb0b30db381d3ff561f20725bd59b2d7393a10b73cfd4923db8fba9ef1b5",
+      "runs/models/isotropic_0p3/42/864/step0600.pt": "a3c1d17e42881ffa89022906ac0a0d58216caa1e5cd66a91fd781073e140ff5b",
+      "runs/models/isotropic_0p3/42/864/step0600.npy": "45d9ba43addd50cc9e34dead85d00781a72a4344e21a1d9ea40cb50b8f9b119c",
+      "runs/models/isotropic_0p3/42/864/complete.json": "1e76a6cd1849789ba1945ff89bf3019df1036959f91b63fbd35fb043c9d71bb4",
+      "runs/models/isotropic_0p3/1903/864/step0600.pt": "9db7c9d4dac208e487bf9ddc2ce5257dde01a3044bd91742bd1e7de0ad088e83",
+      "runs/models/isotropic_0p3/1903/864/step0600.npy": "4548a6d349a0c14c3c548d3c067688afaec333cf303c2edfabb2695a53927210",
+      "runs/models/isotropic_0p3/1903/864/complete.json": "4119500412797c4f84dd7e25770d1d04256e02ef190ed15b9cb9aebbc973a414",
+      "runs/models/isotropic_0p3/2026/864/step0600.pt": "cf96a24958746f6a63b9b8b07ee15deca18b43d1125b996f4b2ed7bdbe327831",
+      "runs/models/isotropic_0p3/2026/864/step0600.npy": "282572a9733bc69e3097031c29fff26f108ed9fa74fe785942a9d766d74c5b52",
+      "runs/models/isotropic_0p3/2026/864/complete.json": "56064353a593472b11938dd4fc1e9cc7f258633c0eecd6ed13fe04b2a9095297",
+      "runs/models/isotropic_0p3/42/1008/step0600.pt": "d7e3bf25dbb0c9c373bc3b054794d095e5db4a0e8a1ba3e77e7eb0d069a000b0",
+      "runs/models/isotropic_0p3/42/1008/step0600.npy": "733a8ec8a142c5f91b24659909f04ba7e85a1c7206efe75631c565b48bba3a74",
+      "runs/models/isotropic_0p3/42/1008/complete.json": "44773299315c46589cc4261ae8589c70eabe22452d416d744c60252e21b0a4b8",
+      "runs/models/isotropic_0p3/1903/1008/step0600.pt": "c2c73a924aceb3f10724788084270e3e8ed165af06bfee3ae58ea5e786bce2ea",
+      "runs/models/isotropic_0p3/1903/1008/step0600.npy": "2a08b6c2e02ebf116f1028e4629a0a37903ecadb71b73d0932d3ba0069ec4191",
+      "runs/models/isotropic_0p3/1903/1008/complete.json": "690140e3110bbd277d02d49fbf2e24c92cf131926de63f6dc3739c302db3e710",
+      "runs/models/isotropic_0p3/2026/1008/step0600.pt": "415dc773a92b026f3213f34212f68323cd083501284de2ce6f4a5212dd547e10",
+      "runs/models/isotropic_0p3/2026/1008/step0600.npy": "c30dacc01939b534f6bb0d19270119397c0989fbda2a03220bafc629075b0064",
+      "runs/models/isotropic_0p3/2026/1008/complete.json": "9f3a031edddd744ca0daf61fdeaf34656f09bdfd7ab9d159a487f02094b8fccd"
+    },
+    "per_seed_pure_references": {
+      "42": {
+        "bestpure": {
+          "mean_ratio": 1.0691380588435107,
+          "mean_gain_percent": -6.913805884351065,
+          "mean_metric_gain_percent": {
+            "MAE": -3.045375332988187,
+            "RMSE": -8.379955234320601,
+            "MAPE": -16.60817503709435,
+            "M3": -4.413688564658691,
+            "M6": -2.121835252693449
+          },
+          "improved_metrics": 0,
+          "winning_windows": 0,
+          "worst_metric_regression_percent": 44.591417733266425,
+          "ratios": [
+            [
+              1.0134085937424109,
+              1.0096076654025183,
+              1.0212077835574447,
+              1.0257353711690342,
+              1.0275237007076499
+            ],
+            [
+              1.0084145344527542,
+              1.003508496189479,
+              1.0311232902227214,
+              1.0321398777202782,
+              1.0043820473132223
+            ],
+            [
+              1.069538131794481,
+              1.238282495437621,
+              1.4459141773326643,
+              1.0745354080504486,
+              1.0317493095599315
+            ]
+          ]
+        },
+        "pure9": {
+          "mean_ratio": 1.0646462921271682,
+          "mean_gain_percent": -6.4646292127168214,
+          "mean_metric_gain_percent": {
+            "MAE": -2.7698135441714955,
+            "RMSE": -7.815481059556473,
+            "MAPE": -16.368604785133446,
+            "M3": -3.3590644168419947,
+            "M6": -2.0101822578808326
+          },
+          "improved_metrics": 0,
+          "winning_windows": 0,
+          "worst_metric_regression_percent": 43.8539403752376,
+          "ratios": [
+            [
+              1.0116745127867433,
+              0.994429694626667,
+              1.0185132757194852,
+              1.0156004759246176,
+              1.0268671869909745
+            ],
+            [
+              1.0090657674670245,
+              1.0101677726762333,
+              1.0340054640821417,
+              1.024374446148924,
+              1.0040160415600599
+            ],
+            [
+              1.062354126071377,
+              1.229866964483794,
+              1.438539403752376,
+              1.0607970104317184,
+              1.0294222391853904
+            ]
+          ]
+        }
+      },
+      "1903": {
+        "bestpure": {
+          "mean_ratio": 1.038709253864414,
+          "mean_gain_percent": -3.870925386441404,
+          "mean_metric_gain_percent": {
+            "MAE": -2.37374613364163,
+            "RMSE": -3.9781096571523955,
+            "MAPE": -7.5461754620624655,
+            "M3": -3.8441951026596977,
+            "M6": -1.6124005766907645
+          },
+          "improved_metrics": 0,
+          "winning_windows": 0,
+          "worst_metric_regression_percent": 10.018112963343718,
+          "ratios": [
+            [
+              1.036688015998557,
+              1.0688611316964556,
+              1.0963638734944166,
+              1.0395576763005623,
+              1.020001609637854
+            ],
+            [
+              1.0195448967173906,
+              1.031194469355185,
+              1.1001811296334372,
+              1.0364565933000478,
+              1.0022649619548305
+            ],
+            [
+              1.0149794712933011,
+              1.0192876886629316,
+              1.0298402607340205,
+              1.0393115834791813,
+              1.0261054457080387
+            ]
+          ]
+        },
+        "pure9": {
+          "mean_ratio": 1.0344529244794858,
+          "mean_gain_percent": -3.445292447948578,
+          "mean_metric_gain_percent": {
+            "MAE": -2.1093116794625777,
+            "RMSE": -3.439677233464189,
+            "MAPE": -7.377167835841791,
+            "M3": -2.7989476732699137,
+            "M6": -1.5013578177043962
+          },
+          "improved_metrics": 0,
+          "winning_windows": 0,
+          "worst_metric_regression_percent": 10.325633249474775,
+          "ratios": [
+            [
+              1.0349141007617884,
+              1.0527923719432655,
+              1.0934710625523618,
+              1.0292862081948775,
+              1.0193499019961743
+            ],
+            [
+              1.0202033177075576,
+              1.0380374697972576,
+              1.1032563324947477,
+              1.0286586843870356,
+              1.0018997276864068
+            ],
+            [
+              1.0081619319145316,
+              1.0123604752634026,
+              1.0245876400281437,
+              1.026023537616184,
+              1.0237911048485515
+            ]
+          ]
+        }
+      },
+      "2026": {
+        "bestpure": {
+          "mean_ratio": 1.0535248379360833,
+          "mean_gain_percent": -5.352483793608331,
+          "mean_metric_gain_percent": {
+            "MAE": -2.395555355490564,
+            "RMSE": -5.501463851412525,
+            "MAPE": -13.29152569914649,
+            "M3": -4.551049688354847,
+            "M6": -1.0228243736371656
+          },
+          "improved_metrics": 0,
+          "winning_windows": 0,
+          "worst_metric_regression_percent": 29.99621362602982,
+          "ratios": [
+            [
+              1.0288801995865098,
+              1.0289231837293373,
+              1.0810417285219427,
+              1.0564646958818666,
+              1.0335038390350604
+            ],
+            [
+              1.0051579483479636,
+              1.0177850404944677,
+              1.0177419061921538,
+              1.020139043192088,
+              0.9964962578389364
+            ],
+            [
+              1.0378285127302431,
+              1.1183356913185707,
+              1.2999621362602982,
+              1.059927751576691,
+              1.0006846343351183
+            ]
+          ]
+        },
+        "pure9": {
+          "mean_ratio": 1.0491261134841905,
+          "mean_gain_percent": -4.912611348419049,
+          "mean_metric_gain_percent": {
+            "MAE": -2.126140698194834,
+            "RMSE": -4.957640771684546,
+            "MAPE": -13.07026007701122,
+            "M3": -3.4955398850964103,
+            "M6": -0.9134753101081472
+          },
+          "improved_metrics": 0,
+          "winning_windows": 0,
+          "worst_metric_regression_percent": 29.33317797922863,
+          "ratios": [
+            [
+              1.027119644593407,
+              1.0134548324594275,
+              1.0781893458261151,
+              1.0460261760422083,
+              1.0328435044402517
+            ],
+            [
+              1.0058070782624542,
+              1.0245390560453789,
+              1.0205866766919356,
+              1.0124639013782943,
+              0.9961331257376116
+            ],
+            [
+              1.0308574980899838,
+              1.11073533464573,
+              1.2933317797922863,
+              1.0463761191323895,
+              0.9984276291253811
+            ]
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "orthogonal_0p03_step100_three_seed_mean",
+    "config": {
+      "name": "orthogonal_0p03",
+      "lookback": 288,
+      "width": 128,
+      "patch": 12,
+      "transform": "log",
+      "seasonal": "smooth",
+      "quantile": 0.45,
+      "head": "normal",
+      "peers": true,
+      "prior": 0.5,
+      "augment": 0.0,
+      "multiscale": true,
+      "short_anchor": 0.0,
+      "metric_weight": 3.0,
+      "lr": 0.0001,
+      "windows": 4,
+      "seed": 42,
+      "dropout": 0.1,
+      "regularizer_kind": "orthogonal",
+      "strength": 0.03,
+      "rank": 8,
+      "diagnostic_only": false
+    },
+    "steps": 100,
+    "diagnostic_only": false,
+    "comparisons": {
+      "bestpure": {
+        "mean_ratio": 1.0069158201549808,
+        "mean_gain_percent": -0.6915820154980823,
+        "mean_metric_gain_percent": {
+          "MAE": -1.1683590314784276,
+          "RMSE": -1.779228316155601,
+          "MAPE": 1.923965174710096,
+          "M3": -1.716425026995938,
+          "M6": -0.7178628775704299
+        },
+        "improved_metrics": 1,
+        "winning_windows": 1,
+        "worst_metric_regression_percent": 5.131521694516694,
+        "ratios": [
+          [
+            1.0233472408065567,
+            1.051315216945167,
+            0.9864922533700328,
+            1.0278308925103024,
+            1.0182279034993968
+          ],
+          [
+            1.0072198905204806,
+            1.0001087326337206,
+            1.0135693541532105,
+            1.0152155982248665,
+            1.0041134268692895
+          ],
+          [
+            1.0044836396173153,
+            1.0019528999057807,
+            0.9422194372354538,
+            1.0084462600747095,
+            0.9991945559584272
+          ]
+        ]
+      },
+      "pure9": {
+        "mean_ratio": 1.0027586133850268,
+        "mean_gain_percent": -0.2758613385026809,
+        "mean_metric_gain_percent": {
+          "MAE": -0.9067701811709794,
+          "RMSE": -1.2466392871594456,
+          "MAPE": 2.076482480263131,
+          "M3": -0.6935210479609433,
+          "M6": -0.6088586564850784
+        },
+        "improved_metrics": 1,
+        "winning_windows": 1,
+        "worst_metric_regression_percent": 3.5510234291197262,
+        "ratios": [
+          [
+            1.0215961534640225,
+            1.0355102342911973,
+            0.9838893441956313,
+            1.0176752922284331,
+            1.0175773291283252
+          ],
+          [
+            1.007870352034993,
+            1.0067454483094869,
+            1.0164024616244023,
+            1.0075774985560508,
+            1.0037475190038065
+          ],
+          [
+            0.9977365999361139,
+            0.9951434960140992,
+            0.9374137197720726,
+            0.9955528406543445,
+            0.9969409115624205
+          ]
+        ]
+      },
+      "matched_no_regularizer": {
+        "mean_ratio": 0.9999477814579275,
+        "mean_gain_percent": 0.005221854207249077,
+        "mean_metric_gain_percent": {
+          "MAE": 0.013514961589999874,
+          "RMSE": 0.019889178459264745,
+          "MAPE": -0.019557974928718913,
+          "M3": 0.001961858366150704,
+          "M6": 0.010301247549637793
+        },
+        "improved_metrics": 4,
+        "winning_windows": 2,
+        "worst_metric_regression_percent": 0.042241679421684,
+        "ratios": [
+          [
+            0.9997965107582358,
+            0.999703503307589,
+            0.9998850816738402,
+            0.9999017392728196,
+            0.9998584887750571
+          ],
+          [
+            0.9999311917419069,
+            0.9999010027094624,
+            1.0004224167942168,
+            1.0000658471304884,
+            0.9999456355563331
+          ],
+          [
+            0.9998668486521574,
+            0.9997988186291704,
+            1.000279240779805,
+            0.9999735578457077,
+            0.9998868382421204
+          ]
+        ]
+      },
+      "matched_isotropic": {
+        "mean_ratio": 0.9997864426426569,
+        "mean_gain_percent": 0.02135573573430749,
+        "mean_metric_gain_percent": {
+          "MAE": -0.011729491028389383,
+          "RMSE": -0.030360445194310692,
+          "MAPE": 0.1865779608836493,
+          "M3": -0.02302482932219352,
+          "M6": -0.014684516667151648
+        },
+        "improved_metrics": 1,
+        "winning_windows": 3,
+        "worst_metric_regression_percent": 0.04833622390096881,
+        "ratios": [
+          [
+            1.0001939774489386,
+            1.0003202490792404,
+            0.9982058839276388,
+            1.000249553918745,
+            1.000276335096952
+          ],
+          [
+            1.0000638372090571,
+            1.0001072020375792,
+            0.998529373031351,
+            1.0002337475929242,
+            1.0000981443470964
+          ],
+          [
+            1.0000940700728556,
+            1.0004833622390097,
+            0.997667404214501,
+            1.000207443367997,
+            1.0000660560559664
+          ]
+        ]
+      },
+      "same_recipe_seed42": {
+        "mean_ratio": 0.9978231071341503,
+        "mean_gain_percent": 0.21768928658496556,
+        "mean_metric_gain_percent": {
+          "MAE": 0.14805944972895446,
+          "RMSE": 0.04070965382080294,
+          "MAPE": 0.6599099990481694,
+          "M3": 0.2322512183550951,
+          "M6": 0.00751611197182811
+        },
+        "improved_metrics": 5,
+        "winning_windows": 2,
+        "worst_metric_regression_percent": 0.757898849297356,
+        "ratios": [
+          [
+            0.9946657468051839,
+            0.9958916855501309,
+            0.9950700874145544,
+            0.991799252979983,
+            0.9944420471430905
+          ],
+          [
+            0.9992380741404447,
+            0.997335235435789,
+            1.0044467467474956,
+            1.0052218866238245,
+            1.0075789884929736
+          ],
+          [
+            1.0016543955625024,
+            1.0055517893994563,
+            0.9806858658665051,
+            0.99601132384554,
+            0.9977534810047813
+          ]
+        ]
+      }
+    },
+    "input_hashes": {
+      "runs/models/orthogonal_0p03/42/720/step0100.pt": "f76ac6b4c28d63ab97225d9375bfcdc7c3751f33d31f98a88571c4fbc927f6b6",
+      "runs/models/orthogonal_0p03/42/720/step0100.npy": "a2b036eb1df3451c46d612dbad4cbbe7e12d699f6096b5cb8ab921c231810550",
+      "runs/models/orthogonal_0p03/42/720/complete.json": "49f7f2ca8407827e6322528454ec4eaf6382973e2ae37d2e8037655d593f0ee2",
+      "runs/models/orthogonal_0p03/1903/720/step0100.pt": "596a9b4bec759d7785d334e59cc94ac850aa314a13d2db2c41e6791695bd6fb4",
+      "runs/models/orthogonal_0p03/1903/720/step0100.npy": "cb0a057977a4723c457cc6ec834c127e447fcdfdc203acb842ce789d401d4e79",
+      "runs/models/orthogonal_0p03/1903/720/complete.json": "67df081586405a7de04ad51e3eca2ce846915b84b6db0615d22c6760beb6ef0d",
+      "runs/models/orthogonal_0p03/2026/720/step0100.pt": "5eb4535cff1b9885005fcb4032516beaee58c47ac0f11dad4ac8a566687f9ff7",
+      "runs/models/orthogonal_0p03/2026/720/step0100.npy": "afed687249fb322b7fa677e3c7d5319e44bb4a323ac02cdb6831f610756817eb",
+      "runs/models/orthogonal_0p03/2026/720/complete.json": "750714655dca66337d9248d2c369eed29f8978b5d2979b90d2f32453794d158e",
+      "runs/models/orthogonal_0p03/42/864/step0100.pt": "1bb40679dd09798bd1cb3bbae52ebd75dff9c5bd5e52366396c9128369fcaa7d",
+      "runs/models/orthogonal_0p03/42/864/step0100.npy": "a947a50714b4c983671c537dbd5ae98e15631ca38f3bb4fe7e94440e04704b15",
+      "runs/models/orthogonal_0p03/42/864/complete.json": "502646375fafd456625a12b91993c9bb7bd03e5e351b9aff7777dff44ddfd380",
+      "runs/models/orthogonal_0p03/1903/864/step0100.pt": "f4b4aa0d7832119fe7df7c538a4d9dca66b6b24def1e872e0c1488a1da97b10a",
+      "runs/models/orthogonal_0p03/1903/864/step0100.npy": "619095571e97c6b29dfad28c08ee42c2822e9f301622dfaabf999a40b2421d76",
+      "runs/models/orthogonal_0p03/1903/864/complete.json": "b97dee4b6a980b7c0462a4e3781cc48cac1b1115f081136c921f5138bc77685a",
+      "runs/models/orthogonal_0p03/2026/864/step0100.pt": "67211cd425f5db3d3c1ec57069a14349d6639f4513253d52763e8d31498879f1",
+      "runs/models/orthogonal_0p03/2026/864/step0100.npy": "3bb4b0ba6cfbc8bd57b8c74810ffed39d57015d847ccd9586214dcc68da8ecb9",
+      "runs/models/orthogonal_0p03/2026/864/complete.json": "debb16d1e1e6c13a9e41815c9551e6aa9a4ae3da799a2bfafe10242d0fd6631d",
+      "runs/models/orthogonal_0p03/42/1008/step0100.pt": "905a01746c52e23dfd78eff2496583e48c765d44d72a823cfa845786bd57a4e4",
+      "runs/models/orthogonal_0p03/42/1008/step0100.npy": "6440fc50921ebfa9241ea727b01435f7168798cf9d69769c37cd5f4c252f17a9",
+      "runs/models/orthogonal_0p03/42/1008/complete.json": "5eb3f1735d68051e6aa9ce8f1c968f7a34960b6f221f378875c974f5ee32187d",
+      "runs/models/orthogonal_0p03/1903/1008/step0100.pt": "cac1575d0a609af2dd100fc13d934d060d305bf123aa9a999e3caf6f8d9e63c5",
+      "runs/models/orthogonal_0p03/1903/1008/step0100.npy": "c538329e3c72112e9c4a9f89ec893bbb34ec0981ec914e3f9e3819dda9bd1972",
+      "runs/models/orthogonal_0p03/1903/1008/complete.json": "6b35e306b3450070e17cc639d5bea1576fc661a7068d33c2046e3f07648740b2",
+      "runs/models/orthogonal_0p03/2026/1008/step0100.pt": "4150a1abb3fd9bea51c09e84f8c8c9bd923c31eb046c6220c4ea8221a03be25d",
+      "runs/models/orthogonal_0p03/2026/1008/step0100.npy": "e1f160dd88514b2cf640a76b4e2ab617eef3e391ce817aaf27c22aac1c3665df",
+      "runs/models/orthogonal_0p03/2026/1008/complete.json": "d472ef1b15fc281d68f9124e983122618c927748629f88fc0020d169ce2a5198"
+    },
+    "per_seed_pure_references": {
+      "42": {
+        "bestpure": {
+          "mean_ratio": 1.009094629548214,
+          "mean_gain_percent": -0.9094629548213939,
+          "mean_metric_gain_percent": {
+            "MAE": -1.3215927502055136,
+            "RMSE": -1.828468537738126,
+            "MAPE": 1.2920705602549654,
+            "M3": -1.9585366530431747,
+            "M6": -0.7307873933750209
+          },
+          "improved_metrics": 1,
+          "winning_windows": 1,
+          "worst_metric_regression_percent": 5.565216800100092,
+          "ratios": [
+            [
+              1.0288353088396744,
+              1.055652168001001,
+              0.9913796684746006,
+              1.0363295691361512,
+              1.023918795896292
+            ],
+            [
+              1.007987902569567,
+              1.002780907662126,
+              1.0090822210687176,
+              1.009941796666015,
+              0.9965605062597946
+            ],
+            [
+              1.0028245710969241,
+              0.9964209804690168,
+              0.960775993649033,
+              1.012484733789129,
+              1.001444319645164
+            ]
+          ]
+        },
+        "pure9": {
+          "mean_ratio": 1.0049221166127063,
+          "mean_gain_percent": -0.4922116612706251,
+          "mean_metric_gain_percent": {
+            "MAE": -1.060078865937908,
+            "RMSE": -1.2955504584587274,
+            "MAPE": 1.4485906761693812,
+            "M3": -0.9324350849590379,
+            "M6": -0.6215845731668113
+          },
+          "improved_metrics": 1,
+          "winning_windows": 1,
+          "worst_metric_regression_percent": 3.978198564754676,
+          "ratios": [
+            [
+              1.02707483066079,
+              1.0397819856475468,
+              0.9887638636108804,
+              1.026089996711232,
+              1.0232645854544262
+            ],
+            [
+              1.0086388600654292,
+              1.0094353558756861,
+              1.011902786201081,
+              1.0023433750931727,
+              0.9961973507457738
+            ],
+            [
+              0.9960886752519182,
+              0.9896491722305291,
+              0.9558756299029572,
+              0.999539680744366,
+              0.9991856009948044
+            ]
+          ]
+        }
+      },
+      "1903": {
+        "bestpure": {
+          "mean_ratio": 1.0119975294460333,
+          "mean_gain_percent": -1.1997529446033273,
+          "mean_metric_gain_percent": {
+            "MAE": -1.4650107533696444,
+            "RMSE": -1.982910934537574,
+            "MAPE": 0.5603065919008721,
+            "M3": -2.327470789579511,
+            "M6": -0.7836788374308234
+          },
+          "improved_metrics": 1,
+          "winning_windows": 1,
+          "worst_metric_regression_percent": 4.534181927969239,
+          "ratios": [
+            [
+              1.0228958583307948,
+              1.0453418192796924,
+              1.0032069047766605,
+              1.0311363692376991,
+              1.0187777210749795
+            ],
+            [
+              1.0155409060029357,
+              1.0011182502714002,
+              1.0385629189851595,
+              1.0316406398756577,
+              1.0129755694137244
+            ],
+            [
+              1.005513558267359,
+              1.0130272584850342,
+              0.9414209784811539,
+              1.0070471145740287,
+              0.9917570746342209
+            ]
+          ]
+        },
+        "pure9": {
+          "mean_ratio": 1.0078353322934912,
+          "mean_gain_percent": -0.7835332293491204,
+          "mean_metric_gain_percent": {
+            "MAE": -1.2033961762405676,
+            "RMSE": -1.4510298264754473,
+            "MAPE": 0.7118295136818276,
+            "M3": -1.2999552343014864,
+            "M6": -0.6751144234099504
+          },
+          "improved_metrics": 1,
+          "winning_windows": 1,
+          "worst_metric_regression_percent": 4.146588793644335,
+          "ratios": [
+            [
+              1.0211455433655225,
+              1.0296266379003227,
+              1.0005598931581248,
+              1.0209481088162788,
+              1.0181267954100355
+            ],
+            [
+              1.0161967412202353,
+              1.007761665100281,
+              1.0414658879364433,
+              1.0238789643817536,
+              1.0126064321046595
+            ],
+            [
+              0.9987596007014594,
+              1.0061425917936597,
+              0.9366193334949767,
+              0.9941715838310128,
+              0.989520205187604
+            ]
+          ]
+        }
+      },
+      "2026": {
+        "bestpure": {
+          "mean_ratio": 1.0140774566658564,
+          "mean_gain_percent": -1.4077456665856358,
+          "mean_metric_gain_percent": {
+            "MAE": -2.0222285916745575,
+            "RMSE": -2.021533628308503,
+            "MAPE": 1.4711789181185098,
+            "M3": -2.54537364220917,
+            "M6": -1.9207713888544253
+          },
+          "improved_metrics": 1,
+          "winning_windows": 1,
+          "worst_metric_regression_percent": 5.6953641760165485,
+          "ratios": [
+            [
+              1.032849038948689,
+              1.0569536417601655,
+              0.9897859745320028,
+              1.0333177246334744,
+              1.02799179637195
+            ],
+            [
+              1.012600489353526,
+              1.0028499038998666,
+              1.0220745701090281,
+              1.0238398786699379,
+              1.0157428250723803
+            ],
+            [
+              1.0152173294480216,
+              1.0008424631892228,
+              0.9440040878154139,
+              1.019203605962863,
+              1.0138885202213022
+            ]
+          ]
+        },
+        "pure9": {
+          "mean_ratio": 1.0098910376482124,
+          "mean_gain_percent": -0.989103764821242,
+          "mean_metric_gain_percent": {
+            "MAE": -1.7578103591609606,
+            "RMSE": -1.486976986700017,
+            "MAPE": 1.6234968744065381,
+            "M3": -1.5139151163888753,
+            "M6": -1.8103132362627505
+          },
+          "improved_metrics": 1,
+          "winning_windows": 1,
+          "worst_metric_regression_percent": 4.106389365720364,
+          "ratios": [
+            [
+              1.0310816927276485,
+              1.0410638936572036,
+              0.9871743747094984,
+              1.0231079110814432,
+              1.0273349835758236
+            ],
+            [
+              1.013254425652938,
+              1.0095048099720552,
+              1.024931451178711,
+              1.016136893164334,
+              1.0153726793507354
+            ],
+            [
+              1.0083981923942427,
+              0.9940406059717413,
+              0.9391892678795944,
+              1.0061726492458893,
+              1.0116017341613235
+            ]
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "orthogonal_0p03_step600_three_seed_mean",
+    "config": {
+      "name": "orthogonal_0p03",
+      "lookback": 288,
+      "width": 128,
+      "patch": 12,
+      "transform": "log",
+      "seasonal": "smooth",
+      "quantile": 0.45,
+      "head": "normal",
+      "peers": true,
+      "prior": 0.5,
+      "augment": 0.0,
+      "multiscale": true,
+      "short_anchor": 0.0,
+      "metric_weight": 3.0,
+      "lr": 0.0001,
+      "windows": 4,
+      "seed": 42,
+      "dropout": 0.1,
+      "regularizer_kind": "orthogonal",
+      "strength": 0.03,
+      "rank": 8,
+      "diagnostic_only": false
+    },
+    "steps": 600,
+    "diagnostic_only": false,
+    "comparisons": {
+      "bestpure": {
+        "mean_ratio": 1.0382033515070495,
+        "mean_gain_percent": -3.8203351507049454,
+        "mean_metric_gain_percent": {
+          "MAE": -1.54946463819563,
+          "RMSE": -4.338342910190107,
+          "MAPE": -9.376296965301535,
+          "M3": -3.296263968087687,
+          "M6": -0.5413072717497469
+        },
+        "improved_metrics": 0,
+        "winning_windows": 0,
+        "worst_metric_regression_percent": 19.765324961319664,
+        "ratios": [
+          [
+            1.0175918763292946,
+            1.0391982377153444,
+            1.0634148248998294,
+            1.034197234296217,
+            1.0116614914826003
+          ],
+          [
+            1.0009572668581088,
+            1.0136611458021765,
+            1.02022083444602,
+            1.0178611100399604,
+            0.9911156869581481
+          ],
+          [
+            1.0279347959584655,
+            1.0772909037881826,
+            1.1976532496131966,
+            1.0468295747064533,
+            1.0134620397117442
+          ]
+        ]
+      },
+      "pure9": {
+        "mean_ratio": 1.0338811032270656,
+        "mean_gain_percent": -3.388110322706561,
+        "mean_metric_gain_percent": {
+          "MAE": -1.2828185945688908,
+          "RMSE": -3.797756806205399,
+          "MAPE": -9.17420657945971,
+          "M3": -2.2542415091978185,
+          "M6": -0.4315281241009217
+        },
+        "improved_metrics": 0,
+        "winning_windows": 0,
+        "worst_metric_regression_percent": 19.15447117192759,
+        "ratios": [
+          [
+            1.01585063720395,
+            1.0235754160759392,
+            1.0606089516712558,
+            1.0239787306487198,
+            1.0110151125763687
+          ],
+          [
+            1.0016036839770424,
+            1.0203877952121307,
+            1.0230725339932594,
+            1.01020310653697,
+            0.9907545155847185
+          ],
+          [
+            1.0210302366560742,
+            1.0699694928980918,
+            1.191544711719276,
+            1.0334454080902444,
+            1.0111762155619408
+          ]
+        ]
+      },
+      "matched_no_regularizer": {
+        "mean_ratio": 0.9994390756400053,
+        "mean_gain_percent": 0.05609243599946634,
+        "mean_metric_gain_percent": {
+          "MAE": 0.14859217929227286,
+          "RMSE": 0.1733209572952532,
+          "MAPE": -0.39790529788750195,
+          "M3": 0.031401314802559366,
+          "M6": 0.3250530264947593
+        },
+        "improved_metrics": 4,
+        "winning_windows": 2,
+        "worst_metric_regression_percent": 1.9260636222673044,
+        "ratios": [
+          [
+            0.9973224663768854,
+            0.9987096007829883,
+            1.019260636222673,
+            1.0027396879298267,
+            0.990732545454494
+          ],
+          [
+            0.9984688343589974,
+            0.9975450096848991,
+            0.9992389774034155,
+            0.9992201699342446,
+            0.9979578487620603
+          ],
+          [
+            0.9997509338853491,
+            0.9985457608132551,
+            0.9934375453105363,
+            0.9970981026918521,
+            1.001558014988603
+          ]
+        ]
+      },
+      "matched_isotropic": {
+        "mean_ratio": 1.0004631677140512,
+        "mean_gain_percent": -0.04631677140511936,
+        "mean_metric_gain_percent": {
+          "MAE": 0.0670652123791804,
+          "RMSE": 0.049532087371051414,
+          "MAPE": -0.4496169491448265,
+          "M3": -0.14424248498101644,
+          "M6": 0.24567827734989223
+        },
+        "improved_metrics": 3,
+        "winning_windows": 1,
+        "worst_metric_regression_percent": 1.1909105729170255,
+        "ratios": [
+          [
+            0.9990405643138888,
+            0.9996423233796025,
+            1.0119091057291703,
+            1.0012393067910166,
+            0.9948234374955336
+          ],
+          [
+            0.998389752400462,
+            0.9980300911915283,
+            1.0051192396307664,
+            1.0024158189532357,
+            0.9966122780031235
+          ],
+          [
+            1.0005577269142738,
+            1.0008416228077377,
+            0.9964601631144081,
+            1.000672148805178,
+            1.001193936180846
+          ]
+        ]
+      },
+      "same_recipe_seed42": {
+        "mean_ratio": 0.9783812018066169,
+        "mean_gain_percent": 2.161879819338308,
+        "mean_metric_gain_percent": {
+          "MAE": 1.6151780080804201,
+          "RMSE": 3.01414898599196,
+          "MAPE": 3.2317191409216406,
+          "M3": 1.3047329958831289,
+          "M6": 1.6436199658144024
+        },
+        "improved_metrics": 5,
+        "winning_windows": 1,
+        "worst_metric_regression_percent": 3.6418659068916615,
+        "ratios": [
+          [
+            0.9909407283764262,
+            1.0129202429803392,
+            1.0364186590689166,
+            0.996127388798407,
+            0.9810057493470548
+          ],
+          [
+            0.9982972125322852,
+            1.018958456023538,
+            1.0184533818949288,
+            0.9933807898592888,
+            0.9894941887326265
+          ],
+          [
+            0.962306718848876,
+            0.8776968314163639,
+            0.8481763848085057,
+            0.9713498314658103,
+            0.9801914629458867
+          ]
+        ]
+      }
+    },
+    "input_hashes": {
+      "runs/models/orthogonal_0p03/42/720/step0600.pt": "75acd8f96e85e6741e8344c3bfb3aae0fc069b8d731fcf76314dd5872390cfba",
+      "runs/models/orthogonal_0p03/42/720/step0600.npy": "9d99710babfe60ceb4ea06a88c012827ee354ca68e7f1aaa28da829caac759a2",
+      "runs/models/orthogonal_0p03/42/720/complete.json": "49f7f2ca8407827e6322528454ec4eaf6382973e2ae37d2e8037655d593f0ee2",
+      "runs/models/orthogonal_0p03/1903/720/step0600.pt": "52e802629cd0443e3ed77f93580547dad803500d1d61682997c1db5586ce56d2",
+      "runs/models/orthogonal_0p03/1903/720/step0600.npy": "6086854ffd86a41e381d9aaf2302f6c5fd590a9da6231f41ca90bbc86445d941",
+      "runs/models/orthogonal_0p03/1903/720/complete.json": "67df081586405a7de04ad51e3eca2ce846915b84b6db0615d22c6760beb6ef0d",
+      "runs/models/orthogonal_0p03/2026/720/step0600.pt": "f26c196343bf6d430061d5605a02037bf592030d1ca2e8d0552089659301fd59",
+      "runs/models/orthogonal_0p03/2026/720/step0600.npy": "4100663d3b3445551f89b46841dab1114833627019c1739a16e11552463c7e15",
+      "runs/models/orthogonal_0p03/2026/720/complete.json": "750714655dca66337d9248d2c369eed29f8978b5d2979b90d2f32453794d158e",
+      "runs/models/orthogonal_0p03/42/864/step0600.pt": "572d22e63fd2a19ce338276785700ea3fbdc6e2b95857293ef0c499049252fa3",
+      "runs/models/orthogonal_0p03/42/864/step0600.npy": "b20283e90f516eaf0489889f2127e5013366b08b939c134606d568d0ececeba0",
+      "runs/models/orthogonal_0p03/42/864/complete.json": "502646375fafd456625a12b91993c9bb7bd03e5e351b9aff7777dff44ddfd380",
+      "runs/models/orthogonal_0p03/1903/864/step0600.pt": "bb9475eeff11714936a71e30f3c8acb23f4db06dc8ab2e2854de363462924cbc",
+      "runs/models/orthogonal_0p03/1903/864/step0600.npy": "49f0f67752441cb329c2fff7db81b3a7d412bfd1f5abb5e02435f9ce18933d0d",
+      "runs/models/orthogonal_0p03/1903/864/complete.json": "b97dee4b6a980b7c0462a4e3781cc48cac1b1115f081136c921f5138bc77685a",
+      "runs/models/orthogonal_0p03/2026/864/step0600.pt": "528bdbd0363e39788ff9458fc1e2d2582c9a67f99e6304659e0e16d6a97433f0",
+      "runs/models/orthogonal_0p03/2026/864/step0600.npy": "33c72406cc2b68a5bc64e67b3f818f282003cb642a136a4d5ddc165c8e2f1470",
+      "runs/models/orthogonal_0p03/2026/864/complete.json": "debb16d1e1e6c13a9e41815c9551e6aa9a4ae3da799a2bfafe10242d0fd6631d",
+      "runs/models/orthogonal_0p03/42/1008/step0600.pt": "86866c5e3dffe62ef44d3dd58afee111df505b24b5da5a7904b64645ee77004e",
+      "runs/models/orthogonal_0p03/42/1008/step0600.npy": "ac328df231a1d1004f02ce166d9bf475baeaad59f6afb3af5fe9f4b283e4a30f",
+      "runs/models/orthogonal_0p03/42/1008/complete.json": "5eb3f1735d68051e6aa9ce8f1c968f7a34960b6f221f378875c974f5ee32187d",
+      "runs/models/orthogonal_0p03/1903/1008/step0600.pt": "dcd699d80959aee010a452da8d92278733c21ecaff4b735712f2b31658708fc5",
+      "runs/models/orthogonal_0p03/1903/1008/step0600.npy": "c3b8d72a35252b5a9dcfdca2c1560e8bba9433a2a4cfba289fdf4f81f8b265dd",
+      "runs/models/orthogonal_0p03/1903/1008/complete.json": "6b35e306b3450070e17cc639d5bea1576fc661a7068d33c2046e3f07648740b2",
+      "runs/models/orthogonal_0p03/2026/1008/step0600.pt": "57b2a9e56e6b83a5a32b4ca145e6d9a888eb13474f408ce783ded837aea1ecf5",
+      "runs/models/orthogonal_0p03/2026/1008/step0600.npy": "d5b0bebd19f968e1e38ee7592855c3bff0adffc5289706880a2e368e5dee360c",
+      "runs/models/orthogonal_0p03/2026/1008/complete.json": "d472ef1b15fc281d68f9124e983122618c927748629f88fc0020d169ce2a5198"
+    },
+    "per_seed_pure_references": {
+      "42": {
+        "bestpure": {
+          "mean_ratio": 1.066208217894519,
+          "mean_gain_percent": -6.620821789451892,
+          "mean_metric_gain_percent": {
+            "MAE": -3.2586032345597316,
+            "RMSE": -8.271689344064814,
+            "MAPE": -14.66054060321451,
+            "M3": -4.685577429104071,
+            "M6": -2.227698336316375
+          },
+          "improved_metrics": 0,
+          "winning_windows": 0,
+          "worst_metric_regression_percent": 41.203324103817486,
+          "ratios": [
+            [
+              1.0268947952079173,
+              1.0259428073603176,
+              1.0260475490234469,
+              1.038217848365491,
+              1.031249299156452
+            ],
+            [
+              1.0026645915589367,
+              0.9948012500509252,
+              1.0017354280348134,
+              1.0246434402905449,
+              1.0016387142481336
+            ],
+            [
+              1.0681987102699382,
+              1.2274066229107015,
+              1.4120332410381748,
+              1.0777060342170859,
+              1.0339429366849058
+            ]
+          ]
+        },
+        "pure9": {
+          "mean_ratio": 1.0616975749751674,
+          "mean_gain_percent": -6.169757497516737,
+          "mean_metric_gain_percent": {
+            "MAE": -2.982448337289534,
+            "RMSE": -7.699567093379733,
+            "MAPE": -14.423566778213681,
+            "M3": -3.627370881693981,
+            "M6": -2.115834397006733
+          },
+          "improved_metrics": 0,
+          "winning_windows": 0,
+          "worst_metric_regression_percent": 40.483127455652166,
+          "ratios": [
+            [
+              1.0251376375137358,
+              1.0105192616787368,
+              1.0233402712221245,
+              1.0279596185824273,
+              1.0305904050504164
+            ],
+            [
+              1.0033121112663133,
+              1.0014027453034449,
+              1.0045354575677643,
+              1.0169344090900572,
+              1.0012737081899452
+            ],
+            [
+              1.0610237013386377,
+              1.2190650058192098,
+              1.4048312745565217,
+              1.0639270987783351,
+              1.0316109186698401
+            ]
+          ]
+        }
+      },
+      "1903": {
+        "bestpure": {
+          "mean_ratio": 1.0405145249656813,
+          "mean_gain_percent": -4.051452496568131,
+          "mean_metric_gain_percent": {
+            "MAE": -2.880159058838516,
+            "RMSE": -4.428965889314274,
+            "MAPE": -6.225472383491604,
+            "M3": -4.624889314417513,
+            "M6": -2.097775836778748
+          },
+          "improved_metrics": 0,
+          "winning_windows": 0,
+          "worst_metric_regression_percent": 9.639135726414349,
+          "ratios": [
+            [
+              1.0377862685399797,
+              1.0604666446953164,
+              1.086319620770889,
+              1.0471272791525692,
+              1.0200380988566118
+            ],
+            [
+              1.02298817499304,
+              1.0401413782071376,
+              1.0963913572641435,
+              1.0409436623037318,
+              1.003236985626721
+            ],
+            [
+              1.0256303282321364,
+              1.0322609537769745,
+              1.0040531934697154,
+              1.0506757379762242,
+              1.0396581906200295
+            ]
+          ]
+        },
+        "pure9": {
+          "mean_ratio": 1.036250785433265,
+          "mean_gain_percent": -3.6250785433264987,
+          "mean_metric_gain_percent": {
+            "MAE": -2.6133513851401835,
+            "RMSE": -3.893780212908271,
+            "MAPE": -6.061379227845021,
+            "M3": -3.571180320154821,
+            "M6": -1.9857015705843084
+          },
+          "improved_metrics": 0,
+          "winning_windows": 0,
+          "worst_metric_regression_percent": 9.945596703444393,
+          "ratios": [
+            [
+              1.0360104740426361,
+              1.044524083744639,
+              1.083453312092258,
+              1.0367810187231494,
+              1.0193863679009467
+            ],
+            [
+              1.0236488196485884,
+              1.0470437502838033,
+              1.099455967034444,
+              1.0331119943740823,
+              1.0028713971442238
+            ],
+            [
+              1.0187412478629807,
+              1.0252455723588054,
+              0.9989320977086489,
+              1.0372423965074131,
+              1.0373132820723585
+            ]
+          ]
+        }
+      },
+      "2026": {
+        "bestpure": {
+          "mean_ratio": 1.0545812703539894,
+          "mean_gain_percent": -5.458127035398941,
+          "mean_metric_gain_percent": {
+            "MAE": -2.828779246637314,
+            "RMSE": -6.380613498840204,
+            "MAPE": -11.82816644335707,
+            "M3": -5.082653117577052,
+            "M6": -1.170422870583021
+          },
+          "improved_metrics": 0,
+          "winning_windows": 0,
+          "worst_metric_regression_percent": 20.91192912833002,
+          "ratios": [
+            [
+              1.0531575156820527,
+              1.0875267269200897,
+              1.138856897648688,
+              1.0826086901949064,
+              1.0399046565681789
+            ],
+            [
+              1.0046216476106482,
+              1.0279759331850822,
+              1.0068688043687235,
+              1.023794620944174,
+              0.9964281057952338
+            ],
+            [
+              1.0270842141064185,
+              1.0759157448600345,
+              1.2091192912833002,
+              1.0460762823882312,
+              0.9987799237540778
+            ]
+          ]
+        },
+        "pure9": {
+          "mean_ratio": 1.050161018107677,
+          "mean_gain_percent": -5.016101810767704,
+          "mean_metric_gain_percent": {
+            "MAE": -2.5603739384884916,
+            "RMSE": -5.819287082828617,
+            "MAPE": -11.616247369046583,
+            "M3": -4.023519150625954,
+            "M6": -1.0610815128488937
+          },
+          "improved_metrics": 0,
+          "winning_windows": 0,
+          "worst_metric_regression_percent": 20.295227172946873,
+          "ratios": [
+            [
+              1.0513554188747638,
+              1.07117735731366,
+              1.1358519667360594,
+              1.0719118516396406,
+              1.0392402323114913
+            ],
+            [
+              1.0052704311827034,
+              1.0347975754400334,
+              1.0096831826058696,
+              1.0160919759406475,
+              0.9960649985291199
+            ],
+            [
+              1.0201853680971875,
+              1.0686036797311647,
+              1.2029522717294687,
+              1.0327017469384905,
+              0.9965272145448555
+            ]
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "orthogonal_0p3_step100_three_seed_mean",
+    "config": {
+      "name": "orthogonal_0p3",
+      "lookback": 288,
+      "width": 128,
+      "patch": 12,
+      "transform": "log",
+      "seasonal": "smooth",
+      "quantile": 0.45,
+      "head": "normal",
+      "peers": true,
+      "prior": 0.5,
+      "augment": 0.0,
+      "multiscale": true,
+      "short_anchor": 0.0,
+      "metric_weight": 3.0,
+      "lr": 0.0001,
+      "windows": 4,
+      "seed": 42,
+      "dropout": 0.1,
+      "regularizer_kind": "orthogonal",
+      "strength": 0.3,
+      "rank": 8,
+      "diagnostic_only": false
+    },
+    "steps": 100,
+    "diagnostic_only": false,
+    "comparisons": {
+      "bestpure": {
+        "mean_ratio": 1.006539712187911,
+        "mean_gain_percent": -0.653971218791094,
+        "mean_metric_gain_percent": {
+          "MAE": -1.0573722495648363,
+          "RMSE": -1.6102904620476588,
+          "MAPE": 1.7405329241757972,
+          "M3": -1.7096767730212514,
+          "M6": -0.6330495334976094
+        },
+        "improved_metrics": 1,
+        "winning_windows": 1,
+        "worst_metric_regression_percent": 4.878553976026079,
+        "ratios": [
+          [
+            1.021635212136887,
+            1.0487855397602608,
+            0.9861004369344731,
+            1.0271632003007602,
+            1.0168593507776713
+          ],
+          [
+            1.0066625079232348,
+            0.9993027919181972,
+            1.0169795552670202,
+            1.0157990796342082,
+            1.0038063283758147
+          ],
+          [
+            1.0034234474268233,
+            1.0002203821829718,
+            0.9447040200732327,
+            1.0083280232556686,
+            0.9983258068514421
+          ]
+        ]
+      },
+      "pure9": {
+        "mean_ratio": 1.0023864191027074,
+        "mean_gain_percent": -0.23864191027074266,
+        "mean_metric_gain_percent": {
+          "MAE": -0.7961064255340711,
+          "RMSE": -1.0791833059782485,
+          "MAPE": 1.8931204455309825,
+          "M3": -0.6868967614295896,
+          "M6": -0.5241435039427644
+        },
+        "improved_metrics": 1,
+        "winning_windows": 1,
+        "worst_metric_regression_percent": 3.3018587093285534,
+        "ratios": [
+          [
+            1.0198870543099796,
+            1.0330185870932855,
+            0.9834985615873433,
+            1.0170141972278688,
+            1.0162096508133247
+          ],
+          [
+            1.0073126094806697,
+            1.0059341593761089,
+            1.019822194859733,
+            1.008156590071101,
+            1.003440532419755
+          ],
+          [
+            0.9966835289753729,
+            0.9934227527099534,
+            0.9398856301869946,
+            0.9954361155439183,
+            0.996074121885203
+          ]
+        ]
+      },
+      "matched_no_regularizer": {
+        "mean_ratio": 0.9995927218733772,
+        "mean_gain_percent": 0.040727812662277874,
+        "mean_metric_gain_percent": {
+          "MAE": 0.12289154476431419,
+          "RMSE": 0.18455768795467842,
+          "MAPE": -0.20644181774127635,
+          "M3": 0.008362465040068212,
+          "M6": 0.0942691832936493
+        },
+        "improved_metrics": 4,
+        "winning_windows": 2,
+        "worst_metric_regression_percent": 0.3788384427366287,
+        "ratios": [
+          [
+            0.9981238817404405,
+            0.9972980143512545,
+            0.9994879458551529,
+            0.9992521902015814,
+            0.9985146255284787
+          ],
+          [
+            0.9993778426172862,
+            0.999095229393741,
+            1.0037883844273663,
+            1.0006406214256611,
+            0.9996398117419925
+          ],
+          [
+            0.9988115292993437,
+            0.9980700256163638,
+            1.0029169242497196,
+            0.9998563144215555,
+            0.9990174872307194
+          ]
+        ]
+      },
+      "matched_isotropic": {
+        "mean_ratio": 0.9972912613168583,
+        "mean_gain_percent": 0.2708738683141698,
+        "mean_metric_gain_percent": {
+          "MAE": 0.0038202995152780694,
+          "RMSE": -0.2232880895443934,
+          "MAPE": 1.7183682635098396,
+          "M3": -0.11259960014635695,
+          "M6": -0.03193153176355157
+        },
+        "improved_metrics": 2,
+        "winning_windows": 3,
+        "worst_metric_regression_percent": 0.3438365425674661,
+        "ratios": [
+          [
+            1.0005368814040767,
+            1.0025980653756779,
+            0.9839460456132753,
+            1.0010000734084765,
+            1.0012977329941806
+          ],
+          [
+            0.9995999422202214,
+            1.0006622118849793,
+            0.9849461574503995,
+            1.0011720907351724,
+            1.000035270338975
+          ],
+          [
+            0.9997485673902435,
+            1.0034383654256747,
+            0.9795567490310301,
+            1.0012058238607422,
+            0.9996249426197508
+          ]
+        ]
+      },
+      "same_recipe_seed42": {
+        "mean_ratio": 0.9980362701386851,
+        "mean_gain_percent": 0.1963729861314878,
+        "mean_metric_gain_percent": {
+          "MAE": 0.1503061320145549,
+          "RMSE": 0.05288326449403025,
+          "MAPE": 0.55564032131038,
+          "M3": 0.20423931911910387,
+          "M6": 0.018795893719392165
+        },
+        "improved_metrics": 5,
+        "winning_windows": 2,
+        "worst_metric_regression_percent": 0.7151646975892989,
+        "ratios": [
+          [
+            0.9947885985367837,
+            0.9957404719359858,
+            0.995780849739037,
+            0.9922426865353916,
+            0.9945737096054776
+          ],
+          [
+            0.9992596605914634,
+            0.9975217176952538,
+            1.0063186861008206,
+            1.0056689736785867,
+            1.007151646975893
+          ],
+          [
+            1.0014425569113163,
+            1.0051513124339393,
+            0.9812312545208307,
+            0.9959611602124484,
+            0.9977107666070476
+          ]
+        ]
+      }
+    },
+    "input_hashes": {
+      "runs/models/orthogonal_0p3/42/720/step0100.pt": "59c967265a8b1a1f722c6f36deeb0bdc26587c83a241997b4e74f06ebb7c7578",
+      "runs/models/orthogonal_0p3/42/720/step0100.npy": "da6f9d1aa47673423fca3f2f817b1c0cfec0481a36fea839ccf7527222e48265",
+      "runs/models/orthogonal_0p3/42/720/complete.json": "316692a225ed7d792b26ecf17b9aff39c61cfcbb6aa2f704204efed2d46e5ed7",
+      "runs/models/orthogonal_0p3/1903/720/step0100.pt": "9a25de8a302a4af8b2aa865b59a924c60493e36453bcd4dd06a75de0d6bf3b1b",
+      "runs/models/orthogonal_0p3/1903/720/step0100.npy": "d7ceff0265099a1e93e5e117a8de7b6adc2f4ee8a5cb7870446fe2d43b9f66c0",
+      "runs/models/orthogonal_0p3/1903/720/complete.json": "af1e8725ffd218314aec3483eb8c8387b5aea5fe548ed1256a431efa3781321e",
+      "runs/models/orthogonal_0p3/2026/720/step0100.pt": "891c774f16a9b710de9d8e419508935c8e2ce7e38ec910636b6267bd4a73d126",
+      "runs/models/orthogonal_0p3/2026/720/step0100.npy": "0a5745c0f4f259f2e3d204e7d6c94bfb5c781d901ef597c66ab514b0829a9e81",
+      "runs/models/orthogonal_0p3/2026/720/complete.json": "2fda483cb5d066d6f0546a10bbd170d17c272ac1258a476d712bd12f34d493d4",
+      "runs/models/orthogonal_0p3/42/864/step0100.pt": "85acdcfbfe2a05f249a12fa298562dbad9675e9c8b09e60d02bd3fcc63de3e5c",
+      "runs/models/orthogonal_0p3/42/864/step0100.npy": "d16c53a73e4023399ceaf214abfeeb9911b10c7ded31d1ef79a2e509511f7dcc",
+      "runs/models/orthogonal_0p3/42/864/complete.json": "7ab2f22c1303468aff87e9cdc52fee30afd4f824f72a7a28dff78560a8714913",
+      "runs/models/orthogonal_0p3/1903/864/step0100.pt": "b605a4ac8928b92369ed600ae63493ec9470122a4b2547d4d5d48e58d2d59adc",
+      "runs/models/orthogonal_0p3/1903/864/step0100.npy": "ac2b6df8fae49ea09b88d15080b765efc6097e7998c084a2f8ffe66a7c134719",
+      "runs/models/orthogonal_0p3/1903/864/complete.json": "f1628e7e973a2a9e25e8c4ff2045d6dd82558de249a10fc07605f45b6f85ac71",
+      "runs/models/orthogonal_0p3/2026/864/step0100.pt": "6a5c1dcc574a65451566dd37b382949037a51a3c812c461618cab8c8603afaf7",
+      "runs/models/orthogonal_0p3/2026/864/step0100.npy": "d3fbfbc426c96feebf4c55f22808e44b9f4c0b7f8de73b191e5c8a46a09562a3",
+      "runs/models/orthogonal_0p3/2026/864/complete.json": "6ff3ece47240e0e07c7c4142cdaad914366f67d2ca761be54ef467727c83d126",
+      "runs/models/orthogonal_0p3/42/1008/step0100.pt": "806b63f0cfd29763a158e3183feca0986313808d866edbca3d21c7f53be0dafa",
+      "runs/models/orthogonal_0p3/42/1008/step0100.npy": "db6cc32cfe904b81a0c6cff3d32bd412e0a7f8ae7a6fbed7f5f66be218060f74",
+      "runs/models/orthogonal_0p3/42/1008/complete.json": "b7e601ec70e5e1893c740ce407f857f1039ae0010e8c096b90cc5dac8c1af884",
+      "runs/models/orthogonal_0p3/1903/1008/step0100.pt": "33e6aedf1b6de7ec0f1cd8843798e83ceda3154e751d852bd86d4a998ff13824",
+      "runs/models/orthogonal_0p3/1903/1008/step0100.npy": "94457475df2a84bb79423b47f85962ed1e8382fb03a1ed3f80a56e49f658aab7",
+      "runs/models/orthogonal_0p3/1903/1008/complete.json": "7d682163a0892fbac2729219b1979207bdba0fb1925805d727def0ec30cc772a",
+      "runs/models/orthogonal_0p3/2026/1008/step0100.pt": "a2fd37224a12cfc25c7dca8f728fbda9b3e5d442e8420981280e1741e127d851",
+      "runs/models/orthogonal_0p3/2026/1008/step0100.npy": "af64c36760f56c0c0f0c0e1bd982e246d540b93342efba3e615afaa8b79c8eb5",
+      "runs/models/orthogonal_0p3/2026/1008/complete.json": "d07b6a3fcaa78072fada8b6a85b9d1f839a38641f29e0e16d57a28646063ee27"
+    },
+    "per_seed_pure_references": {
+      "42": {
+        "bestpure": {
+          "mean_ratio": 1.0085038453798907,
+          "mean_gain_percent": -0.8503845379890684,
+          "mean_metric_gain_percent": {
+            "MAE": -1.212454137225194,
+            "RMSE": -1.6717273617470996,
+            "MAPE": 1.2117805918286817,
+            "M3": -1.922784556013446,
+            "M6": -0.656737226788362
+          },
+          "improved_metrics": 1,
+          "winning_windows": 1,
+          "worst_metric_regression_percent": 5.3271981323749,
+          "ratios": [
+            [
+              1.0269872550204047,
+              1.053271981323749,
+              0.9902785710258428,
+              1.0351935209392176,
+              1.0224072293053412
+            ],
+            [
+              1.0074083320119114,
+              1.0017854991940012,
+              1.010593929451422,
+              1.01007300237032,
+              0.9966784360526808
+            ],
+            [
+              1.00197803708444,
+              0.9950943403346633,
+              0.9627740817678748,
+              1.0124170133708652,
+              1.000616451445629
+            ]
+          ]
+        },
+        "pure9": {
+          "mean_ratio": 1.0043351658099862,
+          "mean_gain_percent": -0.43351658099861634,
+          "mean_metric_gain_percent": {
+            "MAE": -0.9512227226705638,
+            "RMSE": -1.1400823862270926,
+            "MAPE": 1.368402717687378,
+            "M3": -0.8970531061325282,
+            "M6": -0.5476274076503307
+          },
+          "improved_metrics": 1,
+          "winning_windows": 1,
+          "worst_metric_regression_percent": 3.7437581586717172,
+          "ratios": [
+            [
+              1.0252299391148156,
+              1.0374375815867172,
+              0.9876656714628399,
+              1.024965173367991,
+              1.021753984645773
+            ],
+            [
+              1.008058915221735,
+              1.0084333418828133,
+              1.0134187200788594,
+              1.0024735936551916,
+              0.9963152375639942
+            ],
+            [
+              0.995247827343566,
+              0.9883315481172824,
+              0.9578635269276795,
+              0.9994728261607931,
+              0.9983596000197428
+            ]
+          ]
+        }
+      },
+      "1903": {
+        "bestpure": {
+          "mean_ratio": 1.0114564869643088,
+          "mean_gain_percent": -1.1456486964308787,
+          "mean_metric_gain_percent": {
+            "MAE": -1.3261204945200555,
+            "RMSE": -1.8095622750509799,
+            "MAPE": 0.38096655262459533,
+            "M3": -2.310785885438693,
+            "M6": -0.6627413797692494
+          },
+          "improved_metrics": 1,
+          "winning_windows": 1,
+          "worst_metric_regression_percent": 4.298277676418416,
+          "ratios": [
+            [
+              1.0211822620280468,
+              1.0429827767641842,
+              1.0024614650482353,
+              1.030650220821329,
+              1.0170922624540952
+            ],
+            [
+              1.0144941233081504,
+              1.0005481404098986,
+              1.042525470457928,
+              1.0319711181013933,
+              1.0119269335362162
+            ],
+            [
+              1.0041072294994042,
+              1.0107559510774466,
+              0.9435840679150987,
+              1.0067022376404382,
+              0.9908630454027662
+            ]
+          ]
+        },
+        "pure9": {
+          "mean_ratio": 1.0072990252891276,
+          "mean_gain_percent": -0.7299025289127625,
+          "mean_metric_gain_percent": {
+            "MAE": -1.0648959970431138,
+            "RMSE": -1.2792517537754344,
+            "MAPE": 0.5324224661081511,
+            "M3": -1.2834945452004032,
+            "M6": -0.5542928146530457
+          },
+          "improved_metrics": 1,
+          "winning_windows": 1,
+          "worst_metric_regression_percent": 4.543951544869218,
+          "ratios": [
+            [
+              1.0194348792608365,
+              1.0273030601297708,
+              0.9998164203097246,
+              1.020466763844746,
+              1.0164424136759447
+            ],
+            [
+              1.0151492825143194,
+              1.0071877719930868,
+              1.0454395154486922,
+              1.0242069562138298,
+              1.0115581783593939
+            ],
+            [
+              0.9973627181361382,
+              1.0038867204904058,
+              0.9387713902583389,
+              0.9938311162974361,
+              0.9886281924042526
+            ]
+          ]
+        }
+      },
+      "2026": {
+        "bestpure": {
+          "mean_ratio": 1.0130446809321785,
+          "mean_gain_percent": -1.3044680932178476,
+          "mean_metric_gain_percent": {
+            "MAE": -1.8463320169928688,
+            "RMSE": -1.824418149164897,
+            "MAPE": 1.3997407179679011,
+            "M3": -2.465841281993808,
+            "M6": -1.7854897359055988
+          },
+          "improved_metrics": 1,
+          "winning_windows": 1,
+          "worst_metric_regression_percent": 5.3833656754304515,
+          "ratios": [
+            [
+              1.0301755398844161,
+              1.0538336567543045,
+              0.9877903943247539,
+              1.0316217847452256,
+              1.026031214018079
+            ],
+            [
+              1.0116101874866734,
+              1.0018745931070512,
+              1.024580884777134,
+              1.0239467138306568,
+              1.0150167913050743
+            ],
+            [
+              1.0136042331386963,
+              0.9990242946135913,
+              0.945636499359075,
+              1.0184067398839318,
+              1.0125166867540145
+            ]
+          ]
+        },
+        "pure9": {
+          "mean_ratio": 1.0088650790352698,
+          "mean_gain_percent": -0.8865079035269785,
+          "mean_metric_gain_percent": {
+            "MAE": -1.5824061255362398,
+            "RMSE": -1.2916211327534954,
+            "MAPE": 1.5519271727018613,
+            "M3": -1.4352541366940308,
+            "M6": -1.6751852953529989
+          },
+          "improved_metrics": 1,
+          "winning_windows": 1,
+          "worst_metric_regression_percent": 3.799081305080665,
+          "ratios": [
+            [
+              1.0284127683865831,
+              1.0379908130508066,
+              0.9851840599404847,
+              1.0214287281205574,
+              1.0253756538930172
+            ],
+            [
+              1.012263484250212,
+              1.0085230270225471,
+              1.0274447714441963,
+              1.016242924537555,
+              1.0146469101565931
+            ],
+            [
+              1.0067959311292918,
+              0.9922347939092512,
+              0.9408133534342633,
+              1.0053859714427087,
+              1.0102329948109796
+            ]
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "orthogonal_0p3_step600_three_seed_mean",
+    "config": {
+      "name": "orthogonal_0p3",
+      "lookback": 288,
+      "width": 128,
+      "patch": 12,
+      "transform": "log",
+      "seasonal": "smooth",
+      "quantile": 0.45,
+      "head": "normal",
+      "peers": true,
+      "prior": 0.5,
+      "augment": 0.0,
+      "multiscale": true,
+      "short_anchor": 0.0,
+      "metric_weight": 3.0,
+      "lr": 0.0001,
+      "windows": 4,
+      "seed": 42,
+      "dropout": 0.1,
+      "regularizer_kind": "orthogonal",
+      "strength": 0.3,
+      "rank": 8,
+      "diagnostic_only": false
+    },
+    "steps": 600,
+    "diagnostic_only": false,
+    "comparisons": {
+      "bestpure": {
+        "mean_ratio": 1.0357671066750052,
+        "mean_gain_percent": -3.5767106675005156,
+        "mean_metric_gain_percent": {
+          "MAE": -1.2829023744423296,
+          "RMSE": -3.831408351497867,
+          "MAPE": -9.132309458458089,
+          "M3": -3.137092907905803,
+          "M6": -0.49984024519833525
+        },
+        "improved_metrics": 0,
+        "winning_windows": 0,
+        "worst_metric_regression_percent": 22.176103451478426,
+        "ratios": [
+          [
+            1.00893892539483,
+            1.0119697087244226,
+            1.03369820479757,
+            1.0260106424439754,
+            1.0144055729143613
+          ],
+          [
+            0.9989066057698361,
+            1.0056409980399357,
+            1.0185100444413886,
+            1.016873544524223,
+            0.9903879396915656
+          ],
+          [
+            1.0306415400686035,
+            1.0973315437805777,
+            1.2217610345147842,
+            1.0512286002689757,
+            1.0102016947500232
+          ]
+        ]
+      },
+      "pure9": {
+        "mean_ratio": 1.0314584470102572,
+        "mean_gain_percent": -3.145844701025724,
+        "mean_metric_gain_percent": {
+          "MAE": -1.016099700049633,
+          "RMSE": -3.298152931618259,
+          "MAPE": -8.928574636967745,
+          "M3": -2.0961396220092743,
+          "M6": -0.3902566144836417
+        },
+        "improved_metrics": 0,
+        "winning_windows": 0,
+        "worst_metric_regression_percent": 21.552953672603792,
+        "ratios": [
+          [
+            1.0072124926541148,
+            0.9967562280908911,
+            1.0309707403581503,
+            1.0158730273503522,
+            1.0137574407375254
+          ],
+          [
+            0.9995516985740597,
+            1.0123144257964447,
+            1.0213569620248444,
+            1.0092229710920984,
+            0.9900270335157141
+          ],
+          [
+            1.0237187997733146,
+            1.0898739340612118,
+            1.215529536726038,
+            1.0377881902178272,
+            1.00792322418127
+          ]
+        ]
+      },
+      "matched_no_regularizer": {
+        "mean_ratio": 0.9968041449257292,
+        "mean_gain_percent": 0.31958550742707814,
+        "mean_metric_gain_percent": {
+          "MAE": 0.41171301666590443,
+          "RMSE": 0.6894724207869296,
+          "MAPE": -0.05919632332334057,
+          "M3": 0.18863513547385802,
+          "M6": 0.36730328753206143
+        },
+        "improved_metrics": 4,
+        "winning_windows": 2,
+        "worst_metric_regression_percent": 1.7121519726676082,
+        "ratios": [
+          [
+            0.988841873549702,
+            0.972541933891813,
+            0.9907778838643264,
+            0.994802110563637,
+            0.9934198581620666
+          ],
+          [
+            0.9964232713222256,
+            0.9896523737579026,
+            0.997563371498241,
+            0.998250690530107,
+            0.9972250774961446
+          ],
+          [
+            1.0023834646280954,
+            1.017121519726676,
+            1.0134346343371328,
+            1.0012881448420405,
+            0.998335965715827
+          ]
+        ]
+      },
+      "matched_isotropic": {
+        "mean_ratio": 0.9963301637868118,
+        "mean_gain_percent": 0.3669836213188171,
+        "mean_metric_gain_percent": {
+          "MAE": 0.038762055406460494,
+          "RMSE": 0.2799581732260026,
+          "MAPE": 1.8246940765569986,
+          "M3": -0.21612605662513218,
+          "M6": -0.09237014197023274
+        },
+        "improved_metrics": 3,
+        "winning_windows": 3,
+        "worst_metric_regression_percent": 0.7638816611054366,
+        "ratios": [
+          [
+            1.0009033710730793,
+            0.9897911354906321,
+            0.9853418647261665,
+            1.0045580330001278,
+            1.0045532910682857
+          ],
+          [
+            0.9959080464423433,
+            0.9941713027015334,
+            0.981895870056509,
+            0.9979310973031278,
+            0.9970882890658311
+          ],
+          [
+            1.0020257208223837,
+            1.0076388166110544,
+            0.9780214429206143,
+            1.0039946513954987,
+            1.0011295241249898
+          ]
+        ]
+      },
+      "same_recipe_seed42": {
+        "mean_ratio": 0.9773879033281848,
+        "mean_gain_percent": 2.2612096671815185,
+        "mean_metric_gain_percent": {
+          "MAE": 1.5146996148081349,
+          "RMSE": 3.454179640704369,
+          "MAPE": 3.699232165803179,
+          "M3": 1.2218142961822998,
+          "M6": 1.4161226184095654
+        },
+        "improved_metrics": 5,
+        "winning_windows": 2,
+        "worst_metric_regression_percent": 2.152237200378071,
+        "ratios": [
+          [
+            0.990311691033407,
+            1.0006623002527975,
+            1.0103396947902339,
+            0.992546169952614,
+            0.9839496332967083
+          ],
+          [
+            1.0002901907294215,
+            1.0171180938321887,
+            1.0215223720037807,
+            0.9952895071128427,
+            0.9942389127329563
+          ],
+          [
+            0.9639571297929279,
+            0.8785942166938832,
+            0.8571609682318903,
+            0.9755098940490743,
+            0.9793277754180485
+          ]
+        ]
+      }
+    },
+    "input_hashes": {
+      "runs/models/orthogonal_0p3/42/720/step0600.pt": "dbdeb66523071ad9d8d9f97bad44ce87058995123348b8838dd62646b9a695c4",
+      "runs/models/orthogonal_0p3/42/720/step0600.npy": "113d099f1111eb3f0e2a870f9ea52b0b153ddf9401ca818cdad3dfad40c04bd5",
+      "runs/models/orthogonal_0p3/42/720/complete.json": "316692a225ed7d792b26ecf17b9aff39c61cfcbb6aa2f704204efed2d46e5ed7",
+      "runs/models/orthogonal_0p3/1903/720/step0600.pt": "7196a5919d29f1e56f8806b961b6507329f80a81d4ba429e46515fb0954548e1",
+      "runs/models/orthogonal_0p3/1903/720/step0600.npy": "d4999efb9aa2b7c4ba11651060e5e7dc60fa5ec70edb759ad6453e7c5d565d0c",
+      "runs/models/orthogonal_0p3/1903/720/complete.json": "af1e8725ffd218314aec3483eb8c8387b5aea5fe548ed1256a431efa3781321e",
+      "runs/models/orthogonal_0p3/2026/720/step0600.pt": "f83455708539943f5338a40476608f492932554d5ecc51699e53ad128cc1560c",
+      "runs/models/orthogonal_0p3/2026/720/step0600.npy": "25d440c33d8f7146c9ad138143c3a5a095fc750ddc9e2f519f10c1fc24034125",
+      "runs/models/orthogonal_0p3/2026/720/complete.json": "2fda483cb5d066d6f0546a10bbd170d17c272ac1258a476d712bd12f34d493d4",
+      "runs/models/orthogonal_0p3/42/864/step0600.pt": "f618be77e79b5055b575dad112037d39b444f54336e64375709c7f257415724d",
+      "runs/models/orthogonal_0p3/42/864/step0600.npy": "88e9612fbdb9a15041548f78b88428f53e866f306d4b97efac758ec7d7e45838",
+      "runs/models/orthogonal_0p3/42/864/complete.json": "7ab2f22c1303468aff87e9cdc52fee30afd4f824f72a7a28dff78560a8714913",
+      "runs/models/orthogonal_0p3/1903/864/step0600.pt": "634fab79df3e8aa9f8c2caffc778f2fac992d3f45eb158f5d8e1bdd51a15085a",
+      "runs/models/orthogonal_0p3/1903/864/step0600.npy": "f3126871b64acaf6cc66532e11c28aeaed8821b7c191a7c5e20fd45bd2110766",
+      "runs/models/orthogonal_0p3/1903/864/complete.json": "f1628e7e973a2a9e25e8c4ff2045d6dd82558de249a10fc07605f45b6f85ac71",
+      "runs/models/orthogonal_0p3/2026/864/step0600.pt": "aebaef0e0332211ee73c7a29cf85fe116b297215f383a42f33e212acfdccfa93",
+      "runs/models/orthogonal_0p3/2026/864/step0600.npy": "b9fb334a9beea3fd0f72f6df1ccfae3a81578dd2162b80aa2e2bdf5b1d1d3506",
+      "runs/models/orthogonal_0p3/2026/864/complete.json": "6ff3ece47240e0e07c7c4142cdaad914366f67d2ca761be54ef467727c83d126",
+      "runs/models/orthogonal_0p3/42/1008/step0600.pt": "15ac21ac8d501aecd4557d5f11b3a3082b866e623438a455cca88fd7fddd60e3",
+      "runs/models/orthogonal_0p3/42/1008/step0600.npy": "157dbf98ae299975bbe150b18b00ee237a7b0d96d3075696d408a1510e778ceb",
+      "runs/models/orthogonal_0p3/42/1008/complete.json": "b7e601ec70e5e1893c740ce407f857f1039ae0010e8c096b90cc5dac8c1af884",
+      "runs/models/orthogonal_0p3/1903/1008/step0600.pt": "412af359d668650a14e61d758d01c668b0fab7cd712077aa2da2aabe023b95f3",
+      "runs/models/orthogonal_0p3/1903/1008/step0600.npy": "efda82e0c0ba2e54035e0c27f0fac4b0e1bb2f347f599e31d3ae38b5108a3b89",
+      "runs/models/orthogonal_0p3/1903/1008/complete.json": "7d682163a0892fbac2729219b1979207bdba0fb1925805d727def0ec30cc772a",
+      "runs/models/orthogonal_0p3/2026/1008/step0600.pt": "cca84e3232c0be08cddc7a8e0f731fedbfcf96b4f7e638335f5ca278392f9423",
+      "runs/models/orthogonal_0p3/2026/1008/step0600.npy": "320bf407950b5175a426590a9692287980ac86d8814fcc5b3ae7e277ec487f74",
+      "runs/models/orthogonal_0p3/2026/1008/complete.json": "d07b6a3fcaa78072fada8b6a85b9d1f839a38641f29e0e16d57a28646063ee27"
+    },
+    "per_seed_pure_references": {
+      "42": {
+        "bestpure": {
+          "mean_ratio": 1.0648491956106232,
+          "mean_gain_percent": -6.484919561062319,
+          "mean_metric_gain_percent": {
+            "MAE": -2.886801952746487,
+            "RMSE": -8.299294869210083,
+            "MAPE": -14.850945236894386,
+            "M3": -4.434053106103786,
+            "M6": -1.9535026403568745
+          },
+          "improved_metrics": 0,
+          "winning_windows": 0,
+          "worst_metric_regression_percent": 42.535775635581395,
+          "ratios": [
+            [
+              1.0188094662822622,
+              1.011299924528753,
+              1.0231194618283168,
+              1.033715784216828,
+              1.03095274248501
+            ],
+            [
+              0.9986168164274645,
+              0.9887160636883267,
+              0.9970511389227009,
+              1.0216861900553857,
+              0.9961267126119564
+            ],
+            [
+              1.0691777758726682,
+              1.248962857859223,
+              1.425357756355814,
+              1.0776196189108997,
+              1.03152562411374
+            ]
+          ]
+        },
+        "pure9": {
+          "mean_ratio": 1.0603412232293377,
+          "mean_gain_percent": -6.034122322933766,
+          "mean_metric_gain_percent": {
+            "MAE": -2.61080188041396,
+            "RMSE": -7.72828108512722,
+            "MAPE": -14.611527139167713,
+            "M3": -3.3781078004078813,
+            "M6": -1.8418937095519894
+          },
+          "improved_metrics": 0,
+          "winning_windows": 0,
+          "worst_metric_regression_percent": 41.80878292129575,
+          "ratios": [
+            [
+              1.0170661436936805,
+              0.996096513118442,
+              1.0204199099315796,
+              1.023502037591714,
+              1.0302940378573509
+            ],
+            [
+              0.9992617220860446,
+              0.9952771776798846,
+              0.999838075030494,
+              1.013999408091495,
+              0.9957637151761998
+            ],
+            [
+              1.0619961906326938,
+              1.24047474175549,
+              1.4180878292129575,
+              1.0638417883290274,
+              1.029199058253009
+            ]
+          ]
+        }
+      },
+      "1903": {
+        "bestpure": {
+          "mean_ratio": 1.0380462027082602,
+          "mean_gain_percent": -3.80462027082602,
+          "mean_metric_gain_percent": {
+            "MAE": -2.3810077165505206,
+            "RMSE": -4.111403587027174,
+            "MAPE": -6.342678624552023,
+            "M3": -4.5013935436358565,
+            "M6": -1.6866178823645939
+          },
+          "improved_metrics": 0,
+          "winning_windows": 0,
+          "worst_metric_regression_percent": 9.640957351516843,
+          "ratios": [
+            [
+              1.0318030476252082,
+              1.0509923877583438,
+              1.0902868768425522,
+              1.0464528717079038,
+              1.016385630327374
+            ],
+            [
+              1.0196876789622824,
+              1.0340083811827994,
+              1.0964095735151684,
+              1.037990474822405,
+              1.0023680565403303
+            ],
+            [
+              1.019939504909025,
+              1.0383413386696725,
+              1.0035839083788403,
+              1.0505984597787672,
+              1.0318448496032335
+            ]
+          ]
+        },
+        "pure9": {
+          "mean_ratio": 1.0337923872649795,
+          "mean_gain_percent": -3.379238726497946,
+          "mean_metric_gain_percent": {
+            "MAE": -2.1157444254672697,
+            "RMSE": -3.5782315749954163,
+            "MAPE": -6.178318024451124,
+            "M3": -3.4486802248599346,
+            "M6": -1.575219382716031
+          },
+          "improved_metrics": 0,
+          "winning_windows": 0,
+          "worst_metric_regression_percent": 9.947423420314582,
+          "ratios": [
+            [
+              1.0300374912386385,
+              1.0351922583678062,
+              1.0874101003602554,
+              1.0361132748381074,
+              1.015736233036312
+            ],
+            [
+              1.0203461921610684,
+              1.040870054727233,
+              1.0994742342031458,
+              1.030181025562723,
+              1.0020027847033224
+            ],
+            [
+              1.0130886493643116,
+              1.0312846341548236,
+              0.9984652061701325,
+              1.0371661063449673,
+              1.0295175637418466
+            ]
+          ]
+        }
+      },
+      "2026": {
+        "bestpure": {
+          "mean_ratio": 1.0468803072841082,
+          "mean_gain_percent": -4.688030728410819,
+          "mean_metric_gain_percent": {
+            "MAE": -2.338843256513168,
+            "RMSE": -4.81378530788048,
+            "MAPE": -10.428698539855063,
+            "M3": -4.610697838928934,
+            "M6": -1.2481286988763385
+          },
+          "improved_metrics": 0,
+          "winning_windows": 0,
+          "worst_metric_regression_percent": 26.42477002549086,
+          "ratios": [
+            [
+              1.034452265748906,
+              1.0123651884779936,
+              1.048378206720111,
+              1.0599819550555551,
+              1.0464301859375447
+            ],
+            [
+              1.0027985939669655,
+              1.0163565086352402,
+              1.0002350492206329,
+              1.0226733779178812,
+              0.996882498794257
+            ],
+            [
+              1.0329144379795239,
+              1.1156918621231804,
+              1.2642477002549086,
+              1.0556656021944317,
+              0.9941311762344882
+            ]
+          ]
+        },
+        "pure9": {
+          "mean_ratio": 1.0425153045269488,
+          "mean_gain_percent": -4.251530452694885,
+          "mean_metric_gain_percent": {
+            "MAE": -2.0701602401042907,
+            "RMSE": -4.278542670174379,
+            "MAPE": -10.214746526563378,
+            "M3": -3.555210480813087,
+            "M6": -1.1389923458192452
+          },
+          "improved_metrics": 0,
+          "winning_windows": 0,
+          "worst_metric_regression_percent": 25.779950250918947,
+          "ratios": [
+            [
+              1.0326821761871448,
+              0.9971457623862929,
+              1.045612008361034,
+              1.049508682535747,
+              1.0457615923370875
+            ],
+            [
+              1.0034462002129518,
+              1.0231010444571238,
+              1.003030884926678,
+              1.0149791687244454,
+              0.996519225943292
+            ],
+            [
+              1.025976430803032,
+              1.1081094732618146,
+              1.2577995025091895,
+              1.0421684631642005,
+              0.9918889520941981
+            ]
+          ]
+        }
+      }
+    }
+  }
+]

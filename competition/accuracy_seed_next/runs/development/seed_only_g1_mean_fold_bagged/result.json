@@ -1,0 +1,240 @@
+{
+  "folds": [
+    {
+      "origin": 720,
+      "metrics": {
+        "MAE": 331535.54535550805,
+        "RMSE": 828616.2624138228,
+        "MAPE": 53.84465650659555,
+        "M3": 35.69060822415173,
+        "M3_n": 39109,
+        "M6": 32.65806759398524,
+        "M6_n": 16690
+      },
+      "reference_metrics": {
+        "MAE": 331573.89788042585,
+        "RMSE": 828302.0267301516,
+        "MAPE": 53.93344735650061,
+        "M3": 35.686548733574895,
+        "M3_n": 39109,
+        "M6": 32.667168141292336,
+        "M6_n": 16690
+      },
+      "ratios": [
+        0.9998843318935448,
+        1.0003793733125483,
+        0.9983536960039259,
+        1.000113754081605,
+        0.9997214160937448
+      ],
+      "mean_gain_percent": 0.030948572292621712
+    },
+    {
+      "origin": 864,
+      "metrics": {
+        "MAE": 314873.5085345048,
+        "RMSE": 757724.9167497421,
+        "MAPE": 43.63898011958123,
+        "M3": 34.83787014142869,
+        "M3_n": 39424,
+        "M6": 32.48704972474072,
+        "M6_n": 16993
+      },
+      "reference_metrics": {
+        "MAE": 314662.40188173694,
+        "RMSE": 756790.2344150675,
+        "MAPE": 43.68638676585328,
+        "M3": 34.843575714776925,
+        "M3_n": 39424,
+        "M6": 32.487625609881675,
+        "M6_n": 16993
+      },
+      "ratios": [
+        1.0006708988792605,
+        1.001235061305194,
+        0.9989148416753681,
+        0.9998362517844052,
+        0.9999822737079075
+      ],
+      "mean_gain_percent": -0.012786547042709095
+    },
+    {
+      "origin": 1008,
+      "metrics": {
+        "MAE": 324292.9755534553,
+        "RMSE": 808522.1335889914,
+        "MAPE": 50.14061823038306,
+        "M3": 35.39062452020305,
+        "M3_n": 39316,
+        "M6": 33.04546983542679,
+        "M6_n": 17181
+      },
+      "reference_metrics": {
+        "MAE": 324299.96346416976,
+        "RMSE": 808862.6864598271,
+        "MAPE": 50.238433546702446,
+        "M3": 35.39685975814384,
+        "M3_n": 39316,
+        "M6": 33.056546659028626,
+        "M6_n": 17181
+      },
+      "ratios": [
+        0.9999784523234606,
+        0.9995789731971365,
+        0.9980529783790243,
+        0.9998238477089947,
+        0.9996649128623117
+      ],
+      "mean_gain_percent": 0.05801671058144331
+    }
+  ],
+  "mean_gain_percent": 0.02539291194378901,
+  "metric_gain_percent": {
+    "MAE": -0.01778943654218157,
+    "RMSE": -0.03978026049595851,
+    "MAPE": 0.15594946472271554,
+    "M3": 0.007538214166513679,
+    "M6": 0.02104657786786701
+  },
+  "mean_metric_wins": 3,
+  "improved_origins": 2,
+  "weakest_mean_gain_percent": -0.03978026049595851,
+  "worst_single_deterioration_percent": 0.12350613051939074,
+  "worst_fold_gain_percent": -0.012786547042709095,
+  "eligible": true,
+  "preferred_five": false,
+  "fallback_four": false,
+  "name": "seed_only_g1_mean_fold_bagged",
+  "family": "seed_only",
+  "groups": 1,
+  "objective": "mean",
+  "policy": "fold_bagged",
+  "coefficients": [
+    0.07087900052701289,
+    0.030383543987929352,
+    0.02412306495637141,
+    2.3693157266299242e-18,
+    -0.009999999999999988,
+    0.005874772597161425,
+    0.0015229075503337523,
+    0.0013810481571238612,
+    0.001752026213686162
+  ],
+  "feature_names": [
+    "previous_mean_g0",
+    "previous_weak_g0",
+    "mid_pure_g0",
+    "old_pure_g0",
+    "calibration0",
+    "calibration1",
+    "calibration2",
+    "calibration3",
+    "calibration4"
+  ],
+  "subfits": [
+    {
+      "coefficients": [
+        0.011576669075991633,
+        0.0,
+        0.0,
+        0.0,
+        -0.00999999999999997,
+        0.01,
+        -0.002554734786998063,
+        0.0007838189189803266,
+        5.131889844340589e-05
+      ],
+      "feature_names": [
+        "previous_mean_g0",
+        "previous_weak_g0",
+        "mid_pure_g0",
+        "old_pure_g0",
+        "calibration0",
+        "calibration1",
+        "calibration2",
+        "calibration3",
+        "calibration4"
+      ],
+      "feasible": true,
+      "optimizer_success": true,
+      "message": "Optimization terminated successfully",
+      "origins": [
+        864,
+        1008
+      ],
+      "seeds": [
+        "mean"
+      ]
+    },
+    {
+      "coefficients": [
+        0.08748440395964677,
+        0.04994060347949509,
+        0.07236919486911422,
+        2.1143868248030366e-18,
+        -0.009999999999999995,
+        0.009999999999999948,
+        0.0023842387594174277,
+        0.004091449073182886,
+        0.0030371929716557023
+      ],
+      "feature_names": [
+        "previous_mean_g0",
+        "previous_weak_g0",
+        "mid_pure_g0",
+        "old_pure_g0",
+        "calibration0",
+        "calibration1",
+        "calibration2",
+        "calibration3",
+        "calibration4"
+      ],
+      "feasible": true,
+      "optimizer_success": true,
+      "message": "Optimization terminated successfully",
+      "origins": [
+        720,
+        1008
+      ],
+      "seeds": [
+        "mean"
+      ]
+    },
+    {
+      "coefficients": [
+        0.11357592854540025,
+        0.041210028484292976,
+        0.0,
+        4.993560355086736e-18,
+        -0.01,
+        -0.002375682208515674,
+        0.004739218678581893,
+        -0.0007321235207916276,
+        0.0021675667709593776
+      ],
+      "feature_names": [
+        "previous_mean_g0",
+        "previous_weak_g0",
+        "mid_pure_g0",
+        "old_pure_g0",
+        "calibration0",
+        "calibration1",
+        "calibration2",
+        "calibration3",
+        "calibration4"
+      ],
+      "feasible": true,
+      "optimizer_success": true,
+      "message": "Optimization terminated successfully",
+      "origins": [
+        720,
+        864
+      ],
+      "seeds": [
+        "mean"
+      ]
+    }
+  ],
+  "feasible": true,
+  "seconds": 0.6415719999931753
+}

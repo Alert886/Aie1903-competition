@@ -1,0 +1,329 @@
+{
+  "role": "data_integrity",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "review_finalized": true,
+  "scope": "仅审batch35新增62行手工PreparedInput、预测先验信息路径、保存原生21Q/五头与FIT拒绝；复用已有效父源、Chronos运行时语义及五指标证据，未重训或重跑模型/优化器。",
+  "blockers": [],
+  "findings": [
+    {
+      "id": "D35-01",
+      "severity": "info",
+      "conclusion": "手工schema与TEST信息路径成立，未发现当前未来真值进入新输入。",
+      "detail": "n_targets=30、n_covariates=n_future_covariates=32；行0..29为真实过去30Cell，30..59为过去SourceS缓存预测，60..61为实际timestamp的sin/cos。已逐点复原过去reference及source/lead：861用336的289行和625的236行，1150再用861的289行；目标时间恰为336..o-1且source<o。最初46个weekday行无可得reference而保持NaN，未用真值填充。当前reference_future与缓存S(o)的expected_prediction完全一致，保存的future_prior矩阵为其显式FP32转换；两臂context相同，future_target前30行均NaN，仅main填未来30条预测先验，control为NaN。",
+      "evidence": [
+        "prepare.py",
+        "run_remote.py:infer",
+        "inputs/861.npz",
+        "inputs/1150.npz",
+        "trained/*_prepared.npz"
+      ],
+      "limitation": "预测先验是模型输出，不能作为新增真标签或独立验证日期；冻结父预测既有legacy/Sunday开发选择继承已预登记，不据此声称整条父链为从未暴露的OOF。"
+    },
+    {
+      "id": "D35-02",
+      "severity": "info",
+      "conclusion": "62行真实单组、时钟、21Q和五风险动作均与保存产物一致。",
+      "detail": "Pinned dataset TEST分支直接采用PreparedInput.future_covariates，允许标为未来协变量的行包含NaN，不触发from_list字典排序；32个未来协变量位于最后32行，与手工布局一致。逐点验证sin/cos与真实分钟、历史/未来连续5分钟、query从last_history+5分钟开始。四次forward记录均为group_ids=[0],group_counts=[62]，每份实际输出为21×289×30的有限FP32原生分位值；main/control全部182070个分位值均变化。四份输出SHA/输入SHA/脚本SHA和旧四runtime source SHA吻合；代码明确旧固定公共权重FP32/eval/math/noTF32、requires_grad=False，terminal为4次冻结推理、零训练。",
+      "evidence": [
+        "run_remote.py",
+        "source_reference.json",
+        "trained/environment.json",
+        "trained/*.json",
+        "TERMINAL.json",
+        "crossseries_forecast_risk_20261111/bank_chronos/runtime_source/chronos_chronos2_dataset.py"
+      ],
+      "limitation": "审查仅用本地保存张量、元数据和固定源码，未重新执行GPU模型；复用先前验证过的同源group/target返回语义与物理反归一化语义。"
+    },
+    {
+      "id": "D35-03",
+      "severity": "info",
+      "conclusion": "保存五头、物理cap和实际五项分数准确；主臂收益为零且拒绝正确。",
+      "detail": "按预定21级中点概率质量(sum=1)、非负排序支持、0.5分位中心、物理支持概率均值、三种逆支持权重/阈值300000与1000000的离散下中位数独立重建；无质量时回中心。四份先减SourceS再裁±15%SourceS的delta与fit_heads逐位相同。保存raw负值/乱序计数准确。使用weekday真值独立计算五指标，记录收益最大误差3.34e-14个百分点。main五signed/split权重全零，实际预测逐位等于SourceS，两窗五项实际收益精确为0；记录min=-2.220446049250313e-14%属于浮点计算。control min=0.0057833735989110124%，main-control增量=-0.005783373598933217pp，均不满足main>=0.1%且增量>=0.01pp。chosen=null、eligible=false，control不fallback，无1439/CSV/提交产物。",
+      "evidence": [
+        "evaluate.py",
+        "fit_heads.npz",
+        "selection.json",
+        "trained/861_unknown_future.npz",
+        "trained/861_future_prior.npz",
+        "trained/1150_unknown_future.npz",
+        "trained/1150_future_prior.npz"
+      ],
+      "limitation": "main的一步局部SLSQP零解只说明本次实际拟合结果，不证明该信息路径不存在其他可行/全局改进。"
+    }
+  ],
+  "next_directions": [
+    "保持batch35关闭且0晋级；不以control回退、不追加本批先验/表示变体或1439。"
+  ],
+  "evidence": {
+    "method": "只读针对性NumPy重构新输入、现有输出解码与保存权重的实际评分；未调用fit、模型推理、训练、搜索或solver，未读取Sunday或原始全周CSV，未读取其他审查员报告。",
+    "independently_recomputed": {
+      "inputs": {
+        "861": {
+          "input_sha256": "2784fba0f42ec5c4d6806737e2ad0491aff72eedcb8e0e85a33c7bbbfb2be2be",
+          "shape_history": [
+            571,
+            30
+          ],
+          "historical_source_counts": {
+            "336": 289,
+            "625": 236
+          },
+          "unavailable_initial_reference_rows": 46,
+          "ref_source_origins_max": 625,
+          "ref_target_original_max": 860,
+          "first_history_timestamp": "2024-12-02 00:00:00",
+          "last_history_timestamp": "2024-12-03 23:30:00",
+          "first_query_timestamp": "2024-12-03 23:35:00",
+          "last_query_timestamp": "2024-12-04 23:35:00",
+          "reference_history_exact_frozen_predictions": true,
+          "future_reference_exact_current_frozen_prediction": true,
+          "parent33_history_exact": true,
+          "main_vs_control_raw_changed_points": 182070
+        },
+        "1150": {
+          "input_sha256": "36c31568c80c3f037ea00a893621b202b503c02cbd586a0a26c08b024950ffe0",
+          "shape_history": [
+            860,
+            30
+          ],
+          "historical_source_counts": {
+            "336": 289,
+            "625": 236,
+            "861": 289
+          },
+          "unavailable_initial_reference_rows": 46,
+          "ref_source_origins_max": 861,
+          "ref_target_original_max": 1149,
+          "first_history_timestamp": "2024-12-02 00:00:00",
+          "last_history_timestamp": "2024-12-04 23:35:00",
+          "first_query_timestamp": "2024-12-04 23:40:00",
+          "last_query_timestamp": "2024-12-05 23:40:00",
+          "reference_history_exact_frozen_predictions": true,
+          "future_reference_exact_current_frozen_prediction": true,
+          "parent33_history_exact": true,
+          "main_vs_control_raw_changed_points": 182070
+        }
+      },
+      "outputs": {
+        "861_unknown_future": {
+          "raw_shape": [
+            21,
+            289,
+            30
+          ],
+          "raw_dtype": "float32",
+          "known_future_rows": 2,
+          "target_future_all_nan": true,
+          "single_group_62": true,
+          "raw_negative": 2971,
+          "raw_out_of_order": 29,
+          "positive_support_min": 12.875,
+          "head_reconstruction_max_abs": 0,
+          "cap_counts_by_head": [
+            1878,
+            4285,
+            4774,
+            4198,
+            4729
+          ],
+          "output_sha256": "9f48721251ca4390f88df12bf26e9336483359c8c3c7ff60b80f82dfe4e699d9"
+        },
+        "861_future_prior": {
+          "raw_shape": [
+            21,
+            289,
+            30
+          ],
+          "raw_dtype": "float32",
+          "known_future_rows": 32,
+          "target_future_all_nan": true,
+          "single_group_62": true,
+          "raw_negative": 1881,
+          "raw_out_of_order": 26,
+          "positive_support_min": 55.375,
+          "head_reconstruction_max_abs": 0,
+          "cap_counts_by_head": [
+            2324,
+            4238,
+            4105,
+            3922,
+            4542
+          ],
+          "output_sha256": "6b542681483885f3a0ea79f46bf66379f0bd3b7ca3ef0c4269962a3f9e2a8ab4"
+        },
+        "1150_unknown_future": {
+          "raw_shape": [
+            21,
+            289,
+            30
+          ],
+          "raw_dtype": "float32",
+          "known_future_rows": 2,
+          "target_future_all_nan": true,
+          "single_group_62": true,
+          "raw_negative": 1725,
+          "raw_out_of_order": 7,
+          "positive_support_min": 382.9375,
+          "head_reconstruction_max_abs": 0,
+          "cap_counts_by_head": [
+            1349,
+            4201,
+            4620,
+            3983,
+            4398
+          ],
+          "output_sha256": "260dd9f81801c5d8bd47f267d5215c1632450982577d970d3273c29b4769b043"
+        },
+        "1150_future_prior": {
+          "raw_shape": [
+            21,
+            289,
+            30
+          ],
+          "raw_dtype": "float32",
+          "known_future_rows": 32,
+          "target_future_all_nan": true,
+          "single_group_62": true,
+          "raw_negative": 1276,
+          "raw_out_of_order": 3,
+          "positive_support_min": 157,
+          "head_reconstruction_max_abs": 0,
+          "cap_counts_by_head": [
+            1874,
+            4610,
+            3462,
+            3297,
+            4393
+          ],
+          "output_sha256": "014141db1ec3ec6330f2a56edbeabd729b64664e424868d6f1492552959140e2"
+        }
+      },
+      "scores": {
+        "861_unknown_future": {
+          "actual_metrics": [
+            405892.5644842953,
+            777213.1879205782,
+            32.996942358839846,
+            30.107230842811784,
+            26.301231551052158
+          ],
+          "gain_pct": [
+            0.04102706379908172,
+            0.0057833735989110124,
+            0.005783373748147191,
+            0.005783373748180498,
+            0.005783373748136089
+          ],
+          "record_gain_max_abs_error_pp": 2.220446049250313e-14,
+          "actual_min_ratio_to_source": 0.9768988773692242,
+          "actual_max_ratio_to_source": 1.0142894059170693,
+          "weight_l1": 0.18541895151517296,
+          "split_weight_sum": 0.1871937546499811,
+          "main_output_exact_source": null
+        },
+        "861_future_prior": {
+          "actual_metrics": [
+            406059.15863437025,
+            777258.1396626228,
+            32.99885080571453,
+            30.10897215720337,
+            26.302752737549017
+          ],
+          "gain_pct": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "record_gain_max_abs_error_pp": 3.3306690738754696e-14,
+          "actual_min_ratio_to_source": 1,
+          "actual_max_ratio_to_source": 1,
+          "weight_l1": 0,
+          "split_weight_sum": 0,
+          "main_output_exact_source": true
+        },
+        "1150_unknown_future": {
+          "actual_metrics": [
+            408754.5475132298,
+            788455.6622984963,
+            32.50325617139059,
+            29.489646559997823,
+            25.492734101618414
+          ],
+          "gain_pct": [
+            0.0505918276633488,
+            0.005783373632173294,
+            0.21523307890877197,
+            0.04060888389926243,
+            0.03317978524156606
+          ],
+          "record_gain_max_abs_error_pp": 2.220446049250313e-14,
+          "actual_min_ratio_to_source": 0.9768988773692241,
+          "actual_max_ratio_to_source": 1.0142894059170695,
+          "weight_l1": 0.18541895151517296,
+          "split_weight_sum": 0.1871937546499811,
+          "main_output_exact_source": null
+        },
+        "1150_future_prior": {
+          "actual_metrics": [
+            408961.44858450716,
+            788501.2642727037,
+            32.57336482741282,
+            29.501626841390237,
+            25.50119534346741
+          ],
+          "gain_pct": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "record_gain_max_abs_error_pp": 2.220446049250313e-14,
+          "actual_min_ratio_to_source": 1,
+          "actual_max_ratio_to_source": 1,
+          "weight_l1": 0,
+          "split_weight_sum": 0,
+          "main_output_exact_source": true
+        }
+      },
+      "environment": {
+        "python": "3.12.16",
+        "torch": "2.14.1+cu130",
+        "numpy": "2.5.4",
+        "pandas": "3.1.1",
+        "chronos": "2.3.2",
+        "transformers": "4.57.6",
+        "checkpoint_sha256": "ddcda3c7508bf2528087723e98a20707cc04b7f370ae275a9fd88078ddba4f42",
+        "script_sha256": "09eb1d157996260fc7d82058452b7a2f24492765cf85575aed400f93b69c57e3"
+      },
+      "selection": {
+        "main_min_fit_gain_pct": -2.220446049250313e-14,
+        "control_min_fit_gain_pct": 0.0057833735989110124,
+        "main_increment_pp": -0.005783373598933217,
+        "main_weights_zero": true,
+        "eligible": false,
+        "no_late_artifact": true,
+        "no_csv_artifact": true
+      }
+    },
+    "preserved_metrics": "MAE/RMSE为原物理流量；三MAPE为百分比，阈值作用于真实流量y>=300000和y>=1000000。使用既有已审weekday数据和30Cell顺序。",
+    "files_read": [
+      "PREDECLARED.json",
+      "prepare.py",
+      "run_remote.py",
+      "evaluate.py",
+      "selection.json",
+      "TERMINAL.json",
+      "source_reference.json",
+      "inputs/*.npz",
+      "inputs/*.json",
+      "trained/*.npz",
+      "trained/*.json",
+      "fit_heads.npz",
+      "复用batch33已审inputs的前30列与timestamps；仅取Substantial缓存expected_prediction.npy字段；读取旧固定Chronos dataset TEST/schema相关源码。"
+    ]
+  }
+}

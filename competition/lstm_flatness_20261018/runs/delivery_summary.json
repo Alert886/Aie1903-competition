@@ -1,0 +1,256 @@
+{
+  "registered_sources": {
+    "lstm_flatness_20261018/flatness.py": "5c7e3da0f095c22c4555d8cdb7107f154bf28e1b059dda3ea72b86618d5bb625",
+    "lstm_flatness_20261018/evaluate.py": "557814bd8a1411cd222f84b1e5923e7752c0de32144af890fbd6a904bf521ae8",
+    "lstm_flatness_20261018/checks.py": "10afdbde457b4bd164e4679c13439f19f47103d357359825966ef886b83ae138",
+    "lstm_flatness_20261018/protocol.json": "cb2cd3d440b00fae04a6a6bcf5f58c048d1c6d1e7eb2f4199fbf94be33dc3468",
+    "lstm_accuracy_next/accuracy.py": "12d966d7fd49848eede5db7b9fd81f2fe37b9748554fc87095784d46c93c3c54",
+    "lstm_pure_next/pure_lstm.py": "ca9a8c8d2a0aef1c3d13c726b16de6def897961bf36d84804596abd49d9a61e8",
+    "lstm_scratch/lstm_lab/core.py": "ae9cb7afa88ddec1b4a6e96a897c4a314aa84e54237650e63e99656eac212969"
+  },
+  "candidate_count": 36,
+  "diagnostic_only_count": 4,
+  "development": [
+    720,
+    864,
+    1008
+  ],
+  "frozen_ids": [],
+  "decision": "No upgrade; empty freeze stops before CONF/seeds/1728",
+  "best_diagnostic_id": "normal_sam005_swa50_step600",
+  "best_comparisons": {
+    "bestpure": {
+      "mean_ratio": 1.00851984002087,
+      "mean_gain_percent": -0.8519840020869918,
+      "mean_metric_gain_percent": {
+        "MAE": -1.1499349115790425,
+        "RMSE": -1.3704231940224965,
+        "MAPE": 3.0450565692822007,
+        "M3": -3.4579060998878086,
+        "M6": -1.3267123742277898
+      },
+      "improved_metrics": 1,
+      "winning_windows": 1,
+      "worst_metric_regression_percent": 5.041962669366362,
+      "ratios": [
+        [
+          1.024286612741218,
+          1.0504196266936636,
+          0.9731135977741,
+          1.0379385003545865,
+          1.0189796740085586
+        ],
+        [
+          1.0083405152983753,
+          1.0036280409064107,
+          0.9919396446106988,
+          1.0281634174848622,
+          1.003805098890426
+        ],
+        [
+          1.0018709193077782,
+          0.9870650282206005,
+          0.9435950605367353,
+          1.037635265157186,
+          1.0170165983278494
+        ]
+      ]
+    },
+    "pure9": {
+      "mean_ratio": 1.004330062984137,
+      "mean_gain_percent": -0.4330062984136962,
+      "mean_metric_gain_percent": {
+        "MAE": -0.8889015861519356,
+        "RMSE": -0.8424340961023846,
+        "MAPE": 3.198646371887659,
+        "M3": -2.4159861916291048,
+        "M6": -1.216355990072704
+      },
+      "improved_metrics": 1,
+      "winning_windows": 1,
+      "worst_metric_regression_percent": 3.4628107925845475,
+      "ratios": [
+        [
+          1.022533918004596,
+          1.0346281079258455,
+          0.9705459888519538,
+          1.0276830307013836,
+          1.0183286193102201
+        ],
+        [
+          1.0089917005111557,
+          1.0102881106912045,
+          0.9947122931784584,
+          1.0204279033021495,
+          1.0034393033824014
+        ],
+        [
+          0.9951414290688065,
+          0.9803568042660215,
+          0.9387823268129579,
+          1.0243686517453399,
+          1.0147227570095598
+        ]
+      ]
+    },
+    "published_hybrid": {
+      "mean_ratio": 1.078607535285071,
+      "mean_gain_percent": -7.860753528507103,
+      "mean_metric_gain_percent": {
+        "MAE": -8.285039527270555,
+        "RMSE": -11.390404573023716,
+        "MAPE": -3.4504110337529648,
+        "M3": -8.523720217523056,
+        "M6": -7.654192290965267
+      },
+      "improved_metrics": 0,
+      "winning_windows": 0,
+      "worst_metric_regression_percent": 16.339405394694538,
+      "ratios": [
+        [
+          1.0771120490161552,
+          1.1633940539469454,
+          1.045895569129797,
+          1.1086760786921648,
+          1.0749154753508556
+        ],
+        [
+          1.1110805171454787,
+          1.1543195697570363,
+          1.095111877947386,
+          1.0799186413181099,
+          1.0746110008321235
+        ],
+        [
+          1.0603586196564823,
+          1.0239985134867295,
+          0.9625048839354055,
+          1.0671168865154173,
+          1.0800992925459787
+        ]
+      ]
+    },
+    "matched_same_updates": {
+      "mean_ratio": 0.9541346149671989,
+      "mean_gain_percent": 4.586538503280114,
+      "mean_metric_gain_percent": {
+        "MAE": 2.0721672282416392,
+        "RMSE": 5.530212828950454,
+        "MAPE": 13.044196874914881,
+        "M3": 1.3113269571882857,
+        "M6": 0.9747886271053496
+      },
+      "improved_metrics": 5,
+      "winning_windows": 2,
+      "worst_metric_regression_percent": 1.855077606852995,
+      "ratios": [
+        [
+          0.9949555522065782,
+          1.01855077606853,
+          0.9509454820344296,
+          0.9959151147504656,
+          0.9862642059640973
+        ],
+        [
+          1.0046754415803292,
+          1.007778801812037,
+          0.9880534865945868,
+          1.0025381526715667,
+          1.0012589016450628
+        ],
+        [
+          0.9382039893658437,
+          0.8077640372509195,
+          0.6696751251235372,
+          0.9622069238623191,
+          0.9832332335776794
+        ]
+      ]
+    },
+    "adamw_two_pass_diagnostic": {
+      "mean_ratio": 0.9764592674143697,
+      "mean_gain_percent": 2.3540732585630275,
+      "mean_metric_gain_percent": {
+        "MAE": 0.3582324958775529,
+        "RMSE": 0.3689393463506385,
+        "MAPE": 8.14380199601974,
+        "M3": 1.8353971811558623,
+        "M6": 1.0639952734113556
+      },
+      "improved_metrics": 5,
+      "winning_windows": 2,
+      "worst_metric_regression_percent": 6.450539568795177,
+      "ratios": [
+        [
+          1.0054885195203467,
+          1.0645053956879518,
+          0.8932650505152977,
+          0.9807730263772194,
+          0.9883152636916736
+        ],
+        [
+          1.0119775127155592,
+          1.0089641007724306,
+          1.0266774758179749,
+          0.9940381346680184,
+          0.9935310846234209
+        ],
+        [
+          0.9717869928877676,
+          0.9154623231490985,
+          0.8357434137861353,
+          0.9701269235200861,
+          0.9862337934825647
+        ]
+      ]
+    },
+    "same_trajectory_raw": {
+      "mean_ratio": 0.9676033435090845,
+      "mean_gain_percent": 3.23966564909155,
+      "mean_metric_gain_percent": {
+        "MAE": 2.0268837938572037,
+        "RMSE": 4.051197388050953,
+        "MAPE": 6.588784019643068,
+        "M3": 1.3376050628124858,
+        "M6": 2.193857981093983
+      },
+      "improved_metrics": 5,
+      "winning_windows": 2,
+      "worst_metric_regression_percent": 0.8880201039513036,
+      "ratios": [
+        [
+          0.9953649315433736,
+          1.0037476126562794,
+          0.949816075474509,
+          1.008880201039513,
+          0.9964852028547021
+        ],
+        [
+          1.0015324505573309,
+          1.0043977732011653,
+          0.9984566612313778,
+          1.0068555993937471,
+          1.001803820436074
+        ],
+        [
+          0.9422961040835794,
+          0.870318692501027,
+          0.8540637427048212,
+          0.9441360476823653,
+          0.9358952372764044
+        ]
+      ]
+    }
+  },
+  "matched_control_gains_are_not_bestpure_gains": true,
+  "confirmation_evaluated": false,
+  "official_candidate_csv_created": false,
+  "gpu_charged_seconds": 314.254234184511,
+  "gpu_hours": 0.08729284282903084,
+  "cuda_reload_count": 120,
+  "cuda_reload_max_abs_error": 0.0,
+  "canonical_comparison_count": 240,
+  "notebook_sha256": "4ba96f65967fd8285067e6c3bb7b1e6ed7ede43fe3010830dfd9a70fbc7c2b44",
+  "cpu_replay_max_abs_cuda_delta": 22.0,
+  "limits": "DEV only, historically exposed overlapping windows, one selection seed; no measured loss-landscape geometry or cross-platform training determinism claim"
+}

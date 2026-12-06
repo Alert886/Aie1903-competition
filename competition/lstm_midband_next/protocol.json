@@ -1,0 +1,47 @@
+{
+  "purpose": "Raw competition data only, all weights random initialization; no external forecasts, pretrained weights or teachers in training or features",
+  "development_origins": [
+    720,
+    864,
+    1008
+  ],
+  "confirmation_origins": [
+    576,
+    1152,
+    1439
+  ],
+  "final_origin": 1728,
+  "structures": "3 fixed previous LSTM heads (point/direct, MQ/half seasonal, normal/half seasonal), each 8 loss recipes =24",
+  "loss_recipes": {
+    "control": "Unchanged previous primary+3x five normalized metrics",
+    "mid025": "+.25 per-window/cell midband relative absolute error",
+    "mid075": "+.75 midband relative absolute error",
+    "mid150": "+1.5 midband relative absolute error",
+    "mid075_bias025": "+.75 mid absolute error and .25 squared per-window/cell mid relative bias",
+    "mid075_asym040": "+.75 middle relative pinball q=.4 (x2 scale)",
+    "mid075_smooth_bias025": "+.75 smooth middle relative error sqrt(r^2+.1^2)-.1 and .25 bias",
+    "balanced075_bias025": "+.75 equal average of separately normalized low/middle/high smooth relative errors and .25 middle bias"
+  },
+  "groups": "[0,300000), [300000,1000000), [1000000,infinity). Defined by visible training targets only, AND label mask. No target group is used at inference.",
+  "normalization": "Each window-cell/group loss and bias uses its own visible label count; empty groups skipped safely. All group error scales derived solely from seasonal baseline errors of the fold prefix.",
+  "checkpoints": [
+    100,
+    250,
+    500,
+    1000
+  ],
+  "seeds": [
+    42,
+    1903,
+    2026
+  ],
+  "selection": "DEV only against previous lstm_accuracy_next nine-network ensemble. Rank by all five mean metrics improved; then BOTH overall mean<1 and majority origins improved; then overall mean ratio, worst ratio. Select best checkpoint per head. Choose arithmetic ensemble weights on 3-simplex step .1 (66 combinations). Freeze three recipes and the weights before CONF; top2 ranked single/ensemble candidates exposed for root bridge. No confirmation reselection.",
+  "other_comparisons": "Old pure three seeds and current foundation_scale_next asinh_c288_q35_mean are evaluated only, no influence on training.",
+  "gpu_stage_cap_seconds": 7200,
+  "all_history_exposed": true,
+  "independent_blind_validation": false,
+  "automatic_submission": false,
+  "new_benchmarking": false,
+  "architecture": "Unchanged128-wide LSTM, historical top8 correlation peers, scales1/3/6, patch12, output73 interpolated knots, dropout.1, AdamWlr1e-4wd.01, batch4windowsx217cells, TF32off deterministiccudnn",
+  "inference": "Same network forward for every sample; no truth-dependent routing or calibration."
+}

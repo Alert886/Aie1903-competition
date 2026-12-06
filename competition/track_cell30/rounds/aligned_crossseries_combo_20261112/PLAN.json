@@ -1,0 +1,19 @@
+{
+  "attempt": 17,
+  "accepted_improvements_before": 0,
+  "closest_prior": [
+    "F26/Trial15 nativeCisco plus cross-series risk heads",
+    "F38/Trial16 alignedCisco plus Trial7 teachers"
+  ],
+  "substantive_difference": "Controlled reuse of retained partial candidates: replace only the nativeCisco five directions in Trial15 with Trial16 alignedCisco directions; keep the frozen 56feature risk teachers trained on217 vs30 series. This exact 15D combination is untested. No new backbone/teacher fit/seed or strength search.",
+  "evidence_for_retry": "Trial15 pooled217 helped MAE/MAPE but not weakest metrics vs target30 control; Trial16 improved all pooled FIT metrics vs nativecontrol, notably RMSE. Test complementarity rather than assume additive gains. Both are only reused FIT evidence, not independent validation.",
+  "data_and_resources": "Reuse exact frozen Trial7,15,16 FIT predictions, models and identities. No new CSV/rawdata, GPU, model download, training or API calls. Original861/1150 only for fitting, same30columns/289steps. No new independent dates.",
+  "blend": "Same Trial15 fifteen globally shared signed coefficients, same gates/per-direction18%clip/L1<=0.5 (9%total bound), same minimax objective plus utility[.3,.3,.1,.15,.15], L2=.0001/L1=.000001, SLSQP350/ftol1e-11, zero start. Main217head arm and target30control each fitted exactly once.",
+  "retained_reference": "Frozen Trial16 main beta and identity, recompute only FIT predictions. Do not read Trial16/15 evaluation reports or14 late scores in selection.",
+  "fit_gate": "Eachmain pooledFITgain>=0.1%,eachindividualwindow regression<=1%,both optimizer success. Main weakest gain>=matched target30 weakest+0.01percentagepoint. Main all pooled metrics nonregressing relative frozen16, and weakest gain>=frozen16 weakest+0.01pp. Do not count inherited gains as new progress.",
+  "freeze_boundary": "select locks two beta vectors, source/plan and parent source/model/forecast identities. evaluate_fit only scores already allowed FIT. If all gates pass, use a separate postfreeze validation phase with this unchanged lock; no late preparation or reads during selection/FIT evaluation.",
+  "postfreeze": "Only after all FIT gates pass, prepare isolated pureweekday864/1149 banks and fixed217teacher1149 plus alignedCisco1439, same recipes/seed/clock and first128exact native reference. Never relax parent15/16 failed gates or mutate their directories; activate new child underTrial17 lock. Verify recipe/input/teacher identities before1439truth. Each1439 and3windowpooledmetric>=0.05%gain; each legacy Frozen/R65/R81/R83 separately poolednonregressing andeachlegacywindow regression<=1%.",
+  "stop_condition": "On any identity/numerical/FIT/matched/reference failure stop before late data. No fitting another blend in this trial or changing clipping/gates. Preserve any partialcandidate honestly, noformalCSV/submission at failedgate.",
+  "sunday": "New components pureweekday only, noSundayobservations/labels or newsealedDEV access. Inherited oldbase/legacy Sunday exception remains; legacy postfreeze stress only.1439 reused diagnostic, not freshblindvalidation.",
+  "official": "Latestuser revision: sameSecondGuarded official CSV five metrics each>=1%improvement, not pooled acrossmetrics. Three independent reviewers eachoptimization; five genuineacceptedimprovements beforejointreview. Keep partialgains asresearch only."
+}

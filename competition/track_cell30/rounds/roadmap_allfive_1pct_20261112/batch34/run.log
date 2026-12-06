@@ -1,0 +1,37 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+`torch_dtype` is deprecated! Use `dtype` instead!
+LORA_RISK 217 {'step': 0, 'native_quantile_loss': 8.013440132141113, 'auxiliary_loss': 1.0613532066345215, 'target_risk_terms': [1.0788975954055786, 0.9824956655502319, 1.5957311391830444, 0.9474875330924988, 0.9471960067749023], 'aux_risk_terms': [0.9443298578262329, 0.88095623254776, 1.4375338554382324, 0.7822619676589966, 1.0166420936584473]}
+Could not estimate the number of tokens of the input, floating-point operations will not be computed
+{'loss': 9.0748, 'grad_norm': 3.7717044353485107, 'learning_rate': 1e-05, 'epoch': 0.5}
+LORA_SAVED /root/aie1903/roadmap_cell30_batch34_20261112/smoke/step_2
+{'loss': 8.6978, 'grad_norm': 5.261612892150879, 'learning_rate': 5e-06, 'epoch': 1.0}
+{'train_runtime': 1.4089, 'train_samples_per_second': 45.426, 'train_steps_per_second': 1.42, 'train_loss': 8.8862943649292, 'epoch': 1.0}
+Traceback (most recent call last):
+  File "/root/aie1903/roadmap_cell30_batch34_20261112/run_remote.py", line 180, in <module>
+    try:main()
+        ^^^^^^
+  File "/root/aie1903/roadmap_cell30_batch34_20261112/run_remote.py", line 158, in main
+    b=forecast(restored,h,t,f,217);np.testing.assert_allclose(a,b,rtol=1e-5,atol=1);del restored;free()
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/aie-train/lib/python3.12/site-packages/numpy/testing/_private/utils.py", line 1780, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+  File "/opt/aie-train/lib/python3.12/site-packages/numpy/testing/_private/utils.py", line 988, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Not equal to tolerance rtol=1e-05, atol=1
+
+Mismatched elements: 1310419 / 1316973 (99.5%)
+First 5 mismatches are at indices:
+ [0, 0, 0]: 1786451.625 (ACTUAL), 1788475.5 (DESIRED)
+ [0, 0, 1]: 1709170.0 (ACTUAL), 1710177.5 (DESIRED)
+ [0, 0, 2]: 708314.3125 (ACTUAL), 708530.5 (DESIRED)
+ [0, 0, 3]: 211544.1875 (ACTUAL), 212619.4375 (DESIRED)
+ [0, 0, 4]: 1669299.375 (ACTUAL), 1672308.125 (DESIRED)
+Max absolute difference among violations: 2.616864e+06
+Max relative difference among violations: 1884.3
+ ACTUAL: array([[[1.786452e+06, 1.709170e+06, 7.083143e+05, ..., 6.976761e+05,
+         1.953584e+05, 1.068601e+06],
+        [1.558358e+06, 1.524764e+06, 7.083143e+05, ..., 6.347791e+05,...
+ DESIRED: array([[[1.788476e+06, 1.710178e+06, 7.085305e+05, ..., 6.944614e+05,
+         1.956831e+05, 1.068605e+06],
+        [1.557984e+06, 1.524937e+06, 7.072997e+05, ..., 6.313864e+05,...

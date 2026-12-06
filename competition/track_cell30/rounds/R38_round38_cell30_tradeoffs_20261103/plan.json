@@ -1,0 +1,103 @@
+{
+  "specs": {
+    "protected_scale": {
+      "view": "scale",
+      "targets": [
+        4
+      ],
+      "protected": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "screen": true
+    },
+    "protected_consensus": {
+      "view": "compact",
+      "targets": [
+        4
+      ],
+      "protected": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "screen": true
+    },
+    "relative_compact": {
+      "view": "compact",
+      "targets": [
+        2,
+        3,
+        4
+      ],
+      "protected": [
+        2,
+        3,
+        4
+      ],
+      "screen": false
+    },
+    "magnitude_compact": {
+      "view": "compact",
+      "targets": [
+        0,
+        1,
+        4
+      ],
+      "protected": [
+        0,
+        1,
+        4
+      ],
+      "screen": false
+    },
+    "relative_experts": {
+      "view": "experts",
+      "targets": [
+        2,
+        3,
+        4
+      ],
+      "protected": [
+        2,
+        3,
+        4
+      ],
+      "screen": false
+    },
+    "magnitude_experts": {
+      "view": "experts",
+      "targets": [
+        0,
+        1,
+        4
+      ],
+      "protected": [
+        0,
+        1,
+        4
+      ],
+      "screen": false
+    }
+  },
+  "cap": 0.25,
+  "l2": 0.001,
+  "sacrificed_training_risk_cap": 1.05,
+  "primary_protected": "protected_consensus",
+  "primary_tradeoff": "magnitude_compact",
+  "high_membership": "50% prefix-only same-clock empirical probability, shrunk by two global pseudo-observations; 50% predicted-level membership",
+  "training": "mature complete disjoint blocks; five excluded destination cell groups; worst targeted metric across days",
+  "outer": [
+    576,
+    1008,
+    1439
+  ],
+  "historical_data_previously_exposed": true,
+  "official_scores_used_for_fit": false,
+  "submission": false
+}

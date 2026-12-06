@@ -1,0 +1,49 @@
+{
+  "created_unix": 1792411446.6300833,
+  "status": "registered_before_training",
+  "motivation": "Backup after ../lstm_amplitude_20261019 gate stopped (shape slope 0.91, member amplitude already above prefix estimate).",
+  "recipes": {
+    "R0": "normal_peer_season retrained through this code path (matched control)",
+    "G": "same, cell embedding zeroed after initialisation and frozen; RNG consumption unchanged"
+  },
+  "seeds": [
+    42,
+    1903,
+    2026
+  ],
+  "steps": [
+    100,
+    250
+  ],
+  "budget_seconds": 1200,
+  "candidate": "layer(bestpure + 0.525 * (mean_seeds(recipe@step) - old normal member)); layer = frozen {'structure': 'cell_block', 'threshold': 300000.0, 'kappa': 0.1, 'cal': 0.0045}",
+  "champion": "layer(bestpure)",
+  "dev_gate": "Candidates G@100, G@250. Vs champion: >=4 strict metric wins, positive gain, >=2/3 DEV folds, worst single <=2%. Vs matched R0 at the same step: gain >= 0.25% and >=2/3 folds. Mechanism: DEV gain of G@250 >= G@100 vs champion.",
+  "freeze": "At most one: 5 wins first, then 100 before 250, then DEV gain.",
+  "acceptance": "Six windows vs champion: >=4 metric wins, positive gain, >=4/6 folds, every fold-metric <= 1.02. No change after CONF.",
+  "training_runs": "DEV 18; CONF G and R0 18; FINAL G 3. Hard cap 42.",
+  "leakage": "Bank masks labels at the cutoff; prefix invariance checked by multiplying rows >= cutoff by 99.",
+  "limitations": "Six overlapping, repeatedly exposed windows; exploratory backtest.",
+  "sources": {
+    "noembed.py": "85ccfd6b58371ef926893fe89cdd57df1b417dbc271cb4ec37ccf852051e111f",
+    "accuracy.py": "12d966d7fd49848eede5db7b9fd81f2fe37b9748554fc87095784d46c93c3c54",
+    "pure_lstm.py": "ca9a8c8d2a0aef1c3d13c726b16de6def897961bf36d84804596abd49d9a61e8",
+    "train_csv": "619d3b3cf92341b534169c07151bf4fad8719490bad6b14f665b31f0e651f727"
+  },
+  "input_sha256": {
+    "lstm_refine_20261018/runs/cache_final/head09_alpha0p25/576.npy": "996893e4e50d093b742994b8dec5b9ce87fd065e406d8d1ccef86d14a5af36d8",
+    "lstm_refine_20261018/runs/cache_final/head09_alpha0p25/720.npy": "6052724bda99c66e689139152b2cd3504dfb49aeddb4f8dec17c4db18599b779",
+    "lstm_refine_20261018/runs/cache_final/head09_alpha0p25/864.npy": "18c31a1257e5bdb74822fd842f86f3f7c0c65452b5b1f33c0782010e1b2dc2e5",
+    "lstm_refine_20261018/runs/cache_final/head09_alpha0p25/1008.npy": "a4ac3bb5a69020245e94b717cee8223f292ea6379d359faa0fcd52212cd108ed",
+    "lstm_refine_20261018/runs/cache_final/head09_alpha0p25/1152.npy": "5bac97fc45e0dd6ff5bd0b46f536fd39da062345f9dbeea73984267ed06805b3",
+    "lstm_refine_20261018/runs/cache_final/head09_alpha0p25/1439.npy": "7562e9e949659f1488d841f1527d76dc4a8f434e8e5a9eadae07556a215da342",
+    "lstm_refine_20261018/runs/cache_final/head09_alpha0p25/1728.npy": "b49d42a52054008deca9a3ce3d648c6bf93bd0e0a128695a5106e772041aaa49",
+    "lstm_accuracy_next/runs/final/member2/equal_average/576.npy": "08a8b6a00c8a3485935ae4fe7d79f9c7a0bc755f7826f3a5468452cb768c527e",
+    "lstm_accuracy_next/runs/final/member2/equal_average/720.npy": "dcba641cd00c4eb42c297706edb4c85c4b59575ef94093be34df0449f05601d7",
+    "lstm_accuracy_next/runs/final/member2/equal_average/864.npy": "9fcd971e9c5f8a66b45d0464e8c0dcbe2206a7f34390d93dabbafeaef63ac221",
+    "lstm_accuracy_next/runs/final/member2/equal_average/1008.npy": "95e4bb8a18648de54e0d392c6fd4adecca8268c0f2dd0acc9dd3fff0d94d393e",
+    "lstm_accuracy_next/runs/final/member2/equal_average/1152.npy": "8ebf9bcdfbf7c79cb6372caa644dd8c0d60a5d9422451d4ea557d0a93175c646",
+    "lstm_accuracy_next/runs/final/member2/equal_average/1439.npy": "55a8608f729007c62a90a138de6daa89c442013bfded56ce4bee0bba6fa3c547",
+    "lstm_accuracy_next/runs/final/member2/equal_average/1728.npy": "20dfd88a21d486bcf9bc826c5f6a4f5c6b49f545a3a3435238eb0baccbbf3cdb"
+  }
+}

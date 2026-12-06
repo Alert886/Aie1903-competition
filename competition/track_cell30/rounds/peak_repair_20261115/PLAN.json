@@ -1,0 +1,20 @@
+{
+  "goal": "Repair middle_confidence RMSE while preserving its four pooled gains; export a CSV only after all five improve over the same Substantial parent and temporal/leakage checks pass.",
+  "parent_round": "uniform_official_20261115 at GitHub 26308c77b3b1a2d225ec8660d1018a918e58a83b",
+  "official_submission": "Manual user submission. No automated scoring or final-submission selection.",
+  "anatomy_only": "Actual >=3m cohorts, Cells and hours diagnose errors; never become oracle inference gates. Negative changes add 1.2349e9 to pooled MSE in true peaks while positive changes remove 2.7524e8.",
+  "first_pair": [
+    "up_only: keep existing middle_confidence positive changes and cancel negative ones, no learned parameters",
+    "asymmetric: only two global nonnegative coefficients for positive and negative changes, bounded [0,2], fitted on unique resolved prior targets; preserve the original four historical gains and require nonnegative RMSE gain"
+  ],
+  "validation": {
+    "origins": [336,625,861,1150,1439,1728],
+    "evaluation": [861,1150,1439],
+    "horizon": 289,
+    "new_labels": "Only Monday-Friday, original rows290..1727",
+    "fit": "Resolved targets strictly before each origin, latest forecast per target row; same method at formal1728",
+    "acceptance": "All five pooled gains positive; the four non-RMSE gains at least those of middle_confidence; inspect each window and block uncertainty; require formal change and causal/deployment replay checks.",
+    "limitations": "Reused historical windows are not blind; old parent has historical selection/Sunday exposure; new checks cannot erase it. No extra independent week exists."
+  },
+  "next_only_if_justified": "If the two-parameter repair fails, inspect prior-data conditional marginal MSE and empirical tail risk instead of sweeping outer-window thresholds or Cell IDs."
+}

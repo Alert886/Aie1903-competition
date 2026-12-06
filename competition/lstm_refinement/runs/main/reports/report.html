@@ -1,0 +1,778 @@
+<!doctype html><meta charset="utf-8"><style>body{font:16px system-ui;max-width:1200px;margin:36px auto;padding:0 16px;color:#172033}table{border-collapse:collapse;font-size:13px}td,th{padding:8px;border:1px solid #ddd}img{max-width:100%}pre{background:#f3f5f8;padding:16px}</style><h1>LSTM 定向优化结果</h1><p>本轮是在历史检验已公开后进行的探索性优化。只用开发折选型，以下历史结果为重复回测，不能解释为新的盲测。</p><p>开发折相对误差均值：1.0379 → 1.0366。重复历史回测：1.0801 → 1.0520。内部相对均值不是官方综合分。</p><h2>与原融合方案及上一版 LSTM 比较</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>model</th>
+      <th>MAE</th>
+      <th>RMSE</th>
+      <th>MAPE</th>
+      <th>M3</th>
+      <th>M6</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Fusion reference</td>
+      <td>308,756.6743</td>
+      <td>741,319.3308</td>
+      <td>46.5445</td>
+      <td>34.4479</td>
+      <td>33.7317</td>
+    </tr>
+    <tr>
+      <td>Previous LSTM</td>
+      <td>345,325.3445</td>
+      <td>843,570.9478</td>
+      <td>47.8257</td>
+      <td>35.7392</td>
+      <td>36.4071</td>
+    </tr>
+    <tr>
+      <td>This iteration</td>
+      <td>339,586.1375</td>
+      <td>829,433.2026</td>
+      <td>46.2807</td>
+      <td>34.3432</td>
+      <td>35.4169</td>
+    </tr>
+  </tbody>
+</table><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>metric</th>
+      <th>previous_vs_fusion_percent</th>
+      <th>current_vs_fusion_percent</th>
+      <th>current_vs_previous_percent</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>MAE</td>
+      <td>11.84</td>
+      <td>9.99</td>
+      <td>-1.66</td>
+    </tr>
+    <tr>
+      <td>RMSE</td>
+      <td>13.79</td>
+      <td>11.89</td>
+      <td>-1.68</td>
+    </tr>
+    <tr>
+      <td>MAPE</td>
+      <td>2.75</td>
+      <td>-0.57</td>
+      <td>-3.23</td>
+    </tr>
+    <tr>
+      <td>M3</td>
+      <td>3.75</td>
+      <td>-0.30</td>
+      <td>-3.91</td>
+    </tr>
+    <tr>
+      <td>M6</td>
+      <td>7.93</td>
+      <td>5.00</td>
+      <td>-2.72</td>
+    </tr>
+  </tbody>
+</table><img src="error_changes.png"><h2>固定成员与三种子诊断</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>members</th>
+      <th>role</th>
+      <th>MAE</th>
+      <th>RMSE</th>
+      <th>MAPE</th>
+      <th>M3</th>
+      <th>M6</th>
+      <th>relative_mean</th>
+      <th>worst_ratio</th>
+      <th>wins</th>
+      <th>passes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>fixed member/subset diagnostic; not reselected</td>
+      <td>349593.4268</td>
+      <td>853447.8279</td>
+      <td>45.1315</td>
+      <td>35.0432</td>
+      <td>36.6246</td>
+      <td>1.0712</td>
+      <td>1.1513</td>
+      <td>1</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>fixed member/subset diagnostic; not reselected</td>
+      <td>341905.2053</td>
+      <td>831379.1276</td>
+      <td>46.1047</td>
+      <td>34.4866</td>
+      <td>35.8816</td>
+      <td>1.0569</td>
+      <td>1.1215</td>
+      <td>1</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>frozen primary</td>
+      <td>339586.1375</td>
+      <td>829433.2026</td>
+      <td>46.2807</td>
+      <td>34.3432</td>
+      <td>35.4169</td>
+      <td>1.0520</td>
+      <td>1.1189</td>
+      <td>2</td>
+      <td>False</td>
+    </tr>
+  </tbody>
+</table><p>仅作固定成员/子集报告，不用这些重复历史分数重新选择主候选。最终六成员来自两套训练配置，LSTM 结构相同。</p><h2>开发折与选择</h2><img src="development.png"><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>phase</th>
+      <th>name</th>
+      <th>relative_mean</th>
+      <th>parameters</th>
+      <th>epochs</th>
+      <th>MAE</th>
+      <th>RMSE</th>
+      <th>MAPE</th>
+      <th>M3</th>
+      <th>M6</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>phase2</td>
+      <td>partial_stride3_lr5e5</td>
+      <td>1.0403</td>
+      <td>2059364</td>
+      <td>2,1,2</td>
+      <td>351603.6740</td>
+      <td>873078.1193</td>
+      <td>48.1498</td>
+      <td>36.4185</td>
+      <td>36.9418</td>
+    </tr>
+    <tr>
+      <td>phase2</td>
+      <td>partial_lr1e4</td>
+      <td>1.0416</td>
+      <td>2059364</td>
+      <td>3,2,2</td>
+      <td>351107.6425</td>
+      <td>873912.7057</td>
+      <td>48.5296</td>
+      <td>36.5354</td>
+      <td>36.7030</td>
+    </tr>
+    <tr>
+      <td>phase2</td>
+      <td>context_partial_lr1e4</td>
+      <td>1.0418</td>
+      <td>2060388</td>
+      <td>2,3,3</td>
+      <td>349702.9655</td>
+      <td>877179.6011</td>
+      <td>49.8601</td>
+      <td>36.3330</td>
+      <td>36.2482</td>
+    </tr>
+    <tr>
+      <td>main</td>
+      <td>without_multiscale</td>
+      <td>1.0418</td>
+      <td>2059364</td>
+      <td>4,2,3</td>
+      <td>350143.4919</td>
+      <td>865749.2390</td>
+      <td>49.1813</td>
+      <td>37.0918</td>
+      <td>36.3983</td>
+    </tr>
+    <tr>
+      <td>phase2</td>
+      <td>partial_batch512</td>
+      <td>1.0422</td>
+      <td>2059364</td>
+      <td>3,2,3</td>
+      <td>350597.6706</td>
+      <td>877245.7990</td>
+      <td>48.9082</td>
+      <td>36.4873</td>
+      <td>36.5634</td>
+    </tr>
+    <tr>
+      <td>main</td>
+      <td>context_partial_single_scale</td>
+      <td>1.0423</td>
+      <td>2060388</td>
+      <td>2,2,2</td>
+      <td>351311.3362</td>
+      <td>882542.6019</td>
+      <td>49.1140</td>
+      <td>36.1539</td>
+      <td>36.5863</td>
+    </tr>
+    <tr>
+      <td>phase2</td>
+      <td>partial_metric25_lr1e4</td>
+      <td>1.0427</td>
+      <td>2059364</td>
+      <td>4,2,2</td>
+      <td>349617.6180</td>
+      <td>876219.5939</td>
+      <td>49.5375</td>
+      <td>36.6302</td>
+      <td>36.2903</td>
+    </tr>
+    <tr>
+      <td>main</td>
+      <td>context_partial_dropout20</td>
+      <td>1.0438</td>
+      <td>2060388</td>
+      <td>2,2,2</td>
+      <td>352397.4804</td>
+      <td>883683.2879</td>
+      <td>48.8912</td>
+      <td>36.1492</td>
+      <td>36.8225</td>
+    </tr>
+    <tr>
+      <td>main</td>
+      <td>context_partial_width128</td>
+      <td>1.0447</td>
+      <td>541284</td>
+      <td>5,7,2</td>
+      <td>348943.3432</td>
+      <td>875663.5077</td>
+      <td>51.1036</td>
+      <td>36.6061</td>
+      <td>35.8789</td>
+    </tr>
+    <tr>
+      <td>main</td>
+      <td>dense_full_stride3</td>
+      <td>1.0449</td>
+      <td>2059364</td>
+      <td>2,1,1</td>
+      <td>354380.7744</td>
+      <td>881137.3448</td>
+      <td>47.5794</td>
+      <td>36.6034</td>
+      <td>37.2751</td>
+    </tr>
+    <tr>
+      <td>main</td>
+      <td>partial_metric25</td>
+      <td>1.0449</td>
+      <td>2059364</td>
+      <td>5,1,1</td>
+      <td>349868.1394</td>
+      <td>877425.0421</td>
+      <td>51.0216</td>
+      <td>36.4921</td>
+      <td>35.9281</td>
+    </tr>
+    <tr>
+      <td>main</td>
+      <td>control</td>
+      <td>1.0461</td>
+      <td>2059364</td>
+      <td>3,2,3</td>
+      <td>352944.1731</td>
+      <td>872684.6813</td>
+      <td>48.7161</td>
+      <td>37.1573</td>
+      <td>36.7805</td>
+    </tr>
+    <tr>
+      <td>main</td>
+      <td>metric25</td>
+      <td>1.0477</td>
+      <td>2059364</td>
+      <td>3,2,4</td>
+      <td>353087.8953</td>
+      <td>873478.6343</td>
+      <td>49.0835</td>
+      <td>37.2302</td>
+      <td>36.7030</td>
+    </tr>
+    <tr>
+      <td>main</td>
+      <td>partial</td>
+      <td>1.0480</td>
+      <td>2059364</td>
+      <td>2,1,2</td>
+      <td>351610.1429</td>
+      <td>873033.0656</td>
+      <td>50.1895</td>
+      <td>37.1331</td>
+      <td>36.2913</td>
+    </tr>
+    <tr>
+      <td>phase2</td>
+      <td>dense_full_lr15e5</td>
+      <td>1.0482</td>
+      <td>2059364</td>
+      <td>3,1,2</td>
+      <td>352714.3173</td>
+      <td>872752.4994</td>
+      <td>49.2220</td>
+      <td>36.9853</td>
+      <td>37.0185</td>
+    </tr>
+    <tr>
+      <td>main</td>
+      <td>partial_recency1</td>
+      <td>1.0491</td>
+      <td>2059364</td>
+      <td>2,1,2</td>
+      <td>352055.0971</td>
+      <td>876269.9020</td>
+      <td>50.1778</td>
+      <td>37.0825</td>
+      <td>36.3753</td>
+    </tr>
+    <tr>
+      <td>main</td>
+      <td>context_partial</td>
+      <td>1.0494</td>
+      <td>2060388</td>
+      <td>2,2,2</td>
+      <td>354827.2042</td>
+      <td>888386.4661</td>
+      <td>48.8215</td>
+      <td>36.3413</td>
+      <td>37.1875</td>
+    </tr>
+    <tr>
+      <td>main</td>
+      <td>partial_batch128</td>
+      <td>1.0495</td>
+      <td>2059364</td>
+      <td>1,1,1</td>
+      <td>353288.7653</td>
+      <td>887512.4201</td>
+      <td>49.1529</td>
+      <td>36.5032</td>
+      <td>36.9230</td>
+    </tr>
+    <tr>
+      <td>main</td>
+      <td>peak05</td>
+      <td>1.0501</td>
+      <td>2059364</td>
+      <td>3,2,4</td>
+      <td>352900.1729</td>
+      <td>876958.8680</td>
+      <td>49.7683</td>
+      <td>37.3405</td>
+      <td>36.4097</td>
+    </tr>
+    <tr>
+      <td>main</td>
+      <td>season_context</td>
+      <td>1.0545</td>
+      <td>2060388</td>
+      <td>2,3,4</td>
+      <td>356447.6760</td>
+      <td>883412.2492</td>
+      <td>49.3043</td>
+      <td>37.0647</td>
+      <td>37.0673</td>
+    </tr>
+    <tr>
+      <td>main</td>
+      <td>context_partial_history144</td>
+      <td>1.0550</td>
+      <td>2057316</td>
+      <td>8,16,4</td>
+      <td>354113.1594</td>
+      <td>881001.7547</td>
+      <td>49.6902</td>
+      <td>37.4696</td>
+      <td>36.9147</td>
+    </tr>
+    <tr>
+      <td>main</td>
+      <td>scale05</td>
+      <td>1.0576</td>
+      <td>2059364</td>
+      <td>15,2,3</td>
+      <td>351870.4040</td>
+      <td>881308.5235</td>
+      <td>51.8424</td>
+      <td>37.4708</td>
+      <td>36.1396</td>
+    </tr>
+    <tr>
+      <td>main</td>
+      <td>quantile50</td>
+      <td>1.0584</td>
+      <td>2059364</td>
+      <td>3,2,4</td>
+      <td>349800.2793</td>
+      <td>855295.0551</td>
+      <td>54.1170</td>
+      <td>38.0650</td>
+      <td>35.5032</td>
+    </tr>
+    <tr>
+      <td>main</td>
+      <td>metric75</td>
+      <td>1.0597</td>
+      <td>2059364</td>
+      <td>13,2,2</td>
+      <td>354415.3385</td>
+      <td>892038.2323</td>
+      <td>50.9734</td>
+      <td>37.2422</td>
+      <td>36.5992</td>
+    </tr>
+    <tr>
+      <td>main</td>
+      <td>context_metric25</td>
+      <td>1.0605</td>
+      <td>2060388</td>
+      <td>2,3,2</td>
+      <td>356207.8546</td>
+      <td>888345.9367</td>
+      <td>51.1818</td>
+      <td>37.1697</td>
+      <td>36.6587</td>
+    </tr>
+    <tr>
+      <td>main</td>
+      <td>partial_stride3</td>
+      <td>1.0629</td>
+      <td>2059364</td>
+      <td>1,1,1</td>
+      <td>356004.6278</td>
+      <td>900126.7331</td>
+      <td>49.6039</td>
+      <td>37.2109</td>
+      <td>37.4155</td>
+    </tr>
+    <tr>
+      <td>main</td>
+      <td>peak15</td>
+      <td>1.0653</td>
+      <td>2059364</td>
+      <td>3,1,4</td>
+      <td>354158.0269</td>
+      <td>868035.9718</td>
+      <td>53.4196</td>
+      <td>38.2791</td>
+      <td>36.1135</td>
+    </tr>
+    <tr>
+      <td>main</td>
+      <td>partial_q50</td>
+      <td>1.0672</td>
+      <td>2059364</td>
+      <td>1,1,1</td>
+      <td>349420.8948</td>
+      <td>855919.7166</td>
+      <td>57.7369</td>
+      <td>37.2662</td>
+      <td>35.4417</td>
+    </tr>
+    <tr>
+      <td>main</td>
+      <td>quantile30</td>
+      <td>1.0682</td>
+      <td>2059364</td>
+      <td>4,2,5</td>
+      <td>367253.0644</td>
+      <td>902898.4366</td>
+      <td>45.3064</td>
+      <td>37.7888</td>
+      <td>39.3880</td>
+    </tr>
+    <tr>
+      <td>main</td>
+      <td>quantile60</td>
+      <td>1.1585</td>
+      <td>2059364</td>
+      <td>6,1,1</td>
+      <td>366152.8162</td>
+      <td>880945.6768</td>
+      <td>70.3990</td>
+      <td>41.5963</td>
+      <td>35.7691</td>
+    </tr>
+  </tbody>
+</table><h2>训练样本利用</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>origin</th>
+      <th>partial_targets</th>
+      <th>window_origins</th>
+      <th>cell_windows</th>
+      <th>observed_labels</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>720</td>
+      <td>False</td>
+      <td>24</td>
+      <td>5208</td>
+      <td>1505112</td>
+    </tr>
+    <tr>
+      <td>864</td>
+      <td>False</td>
+      <td>48</td>
+      <td>10416</td>
+      <td>3010224</td>
+    </tr>
+    <tr>
+      <td>1008</td>
+      <td>False</td>
+      <td>72</td>
+      <td>15624</td>
+      <td>4515336</td>
+    </tr>
+    <tr>
+      <td>720</td>
+      <td>True</td>
+      <td>72</td>
+      <td>15624</td>
+      <td>3036264</td>
+    </tr>
+    <tr>
+      <td>864</td>
+      <td>True</td>
+      <td>96</td>
+      <td>20832</td>
+      <td>4541376</td>
+    </tr>
+    <tr>
+      <td>1008</td>
+      <td>True</td>
+      <td>120</td>
+      <td>26040</td>
+      <td>6046488</td>
+    </tr>
+  </tbody>
+</table><p>窗口高度重叠，样本条数不代表同等数量的独立观测。</p><h2>成本</h2><p>本轮新增占用 0.518 GPU 小时，累计 1.334 小时。最终完整预测中位数 0.0866 秒，融合参考 2.3405 秒。预训练的历史成本未知。</p><h2>固定配置</h2><pre>[
+  {
+    &quot;backend&quot;: &quot;v3&quot;,
+    &quot;config&quot;: {
+      &quot;name&quot;: &quot;partial_stride3_lr5e5&quot;,
+      &quot;kind&quot;: &quot;lstm&quot;,
+      &quot;lookback&quot;: 288,
+      &quot;hidden&quot;: 256,
+      &quot;layers&quot;: 2,
+      &quot;patch&quot;: 12,
+      &quot;output_patch&quot;: 12,
+      &quot;attention&quot;: true,
+      &quot;revin&quot;: true,
+      &quot;decomposition&quot;: true,
+      &quot;spatial&quot;: true,
+      &quot;multiscale&quot;: true,
+      &quot;seasonal&quot;: false,
+      &quot;dropout&quot;: 0.1,
+      &quot;input_mask&quot;: 0.0,
+      &quot;loss&quot;: &quot;pinball&quot;,
+      &quot;lr&quot;: 5e-05,
+      &quot;weight_decay&quot;: 0.0001,
+      &quot;batch_size&quot;: 256,
+      &quot;precision&quot;: &quot;fp32&quot;,
+      &quot;seed&quot;: 42,
+      &quot;stride&quot;: 3,
+      &quot;partial_targets&quot;: true,
+      &quot;quantile&quot;: 0.4,
+      &quot;metric_weight&quot;: 0.0,
+      &quot;peak_weight&quot;: 0.0,
+      &quot;recency_weight&quot;: 0.0,
+      &quot;seasonal_context&quot;: false,
+      &quot;scale_weight&quot;: 0.0
+    },
+    &quot;epochs&quot;: 2
+  },
+  {
+    &quot;backend&quot;: &quot;v3&quot;,
+    &quot;config&quot;: {
+      &quot;name&quot;: &quot;partial_stride3_lr5e5&quot;,
+      &quot;kind&quot;: &quot;lstm&quot;,
+      &quot;lookback&quot;: 288,
+      &quot;hidden&quot;: 256,
+      &quot;layers&quot;: 2,
+      &quot;patch&quot;: 12,
+      &quot;output_patch&quot;: 12,
+      &quot;attention&quot;: true,
+      &quot;revin&quot;: true,
+      &quot;decomposition&quot;: true,
+      &quot;spatial&quot;: true,
+      &quot;multiscale&quot;: true,
+      &quot;seasonal&quot;: false,
+      &quot;dropout&quot;: 0.1,
+      &quot;input_mask&quot;: 0.0,
+      &quot;loss&quot;: &quot;pinball&quot;,
+      &quot;lr&quot;: 5e-05,
+      &quot;weight_decay&quot;: 0.0001,
+      &quot;batch_size&quot;: 256,
+      &quot;precision&quot;: &quot;fp32&quot;,
+      &quot;seed&quot;: 1903,
+      &quot;stride&quot;: 3,
+      &quot;partial_targets&quot;: true,
+      &quot;quantile&quot;: 0.4,
+      &quot;metric_weight&quot;: 0.0,
+      &quot;peak_weight&quot;: 0.0,
+      &quot;recency_weight&quot;: 0.0,
+      &quot;seasonal_context&quot;: false,
+      &quot;scale_weight&quot;: 0.0
+    },
+    &quot;epochs&quot;: 2
+  },
+  {
+    &quot;backend&quot;: &quot;v3&quot;,
+    &quot;config&quot;: {
+      &quot;name&quot;: &quot;partial_stride3_lr5e5&quot;,
+      &quot;kind&quot;: &quot;lstm&quot;,
+      &quot;lookback&quot;: 288,
+      &quot;hidden&quot;: 256,
+      &quot;layers&quot;: 2,
+      &quot;patch&quot;: 12,
+      &quot;output_patch&quot;: 12,
+      &quot;attention&quot;: true,
+      &quot;revin&quot;: true,
+      &quot;decomposition&quot;: true,
+      &quot;spatial&quot;: true,
+      &quot;multiscale&quot;: true,
+      &quot;seasonal&quot;: false,
+      &quot;dropout&quot;: 0.1,
+      &quot;input_mask&quot;: 0.0,
+      &quot;loss&quot;: &quot;pinball&quot;,
+      &quot;lr&quot;: 5e-05,
+      &quot;weight_decay&quot;: 0.0001,
+      &quot;batch_size&quot;: 256,
+      &quot;precision&quot;: &quot;fp32&quot;,
+      &quot;seed&quot;: 2026,
+      &quot;stride&quot;: 3,
+      &quot;partial_targets&quot;: true,
+      &quot;quantile&quot;: 0.4,
+      &quot;metric_weight&quot;: 0.0,
+      &quot;peak_weight&quot;: 0.0,
+      &quot;recency_weight&quot;: 0.0,
+      &quot;seasonal_context&quot;: false,
+      &quot;scale_weight&quot;: 0.0
+    },
+    &quot;epochs&quot;: 2
+  },
+  {
+    &quot;backend&quot;: &quot;v3&quot;,
+    &quot;config&quot;: {
+      &quot;name&quot;: &quot;partial_lr1e4&quot;,
+      &quot;kind&quot;: &quot;lstm&quot;,
+      &quot;lookback&quot;: 288,
+      &quot;hidden&quot;: 256,
+      &quot;layers&quot;: 2,
+      &quot;patch&quot;: 12,
+      &quot;output_patch&quot;: 12,
+      &quot;attention&quot;: true,
+      &quot;revin&quot;: true,
+      &quot;decomposition&quot;: true,
+      &quot;spatial&quot;: true,
+      &quot;multiscale&quot;: true,
+      &quot;seasonal&quot;: false,
+      &quot;dropout&quot;: 0.1,
+      &quot;input_mask&quot;: 0.0,
+      &quot;loss&quot;: &quot;pinball&quot;,
+      &quot;lr&quot;: 0.0001,
+      &quot;weight_decay&quot;: 0.0001,
+      &quot;batch_size&quot;: 256,
+      &quot;precision&quot;: &quot;fp32&quot;,
+      &quot;seed&quot;: 42,
+      &quot;stride&quot;: 6,
+      &quot;partial_targets&quot;: true,
+      &quot;quantile&quot;: 0.4,
+      &quot;metric_weight&quot;: 0.0,
+      &quot;peak_weight&quot;: 0.0,
+      &quot;recency_weight&quot;: 0.0,
+      &quot;seasonal_context&quot;: false,
+      &quot;scale_weight&quot;: 0.0
+    },
+    &quot;epochs&quot;: 2
+  },
+  {
+    &quot;backend&quot;: &quot;v3&quot;,
+    &quot;config&quot;: {
+      &quot;name&quot;: &quot;partial_lr1e4&quot;,
+      &quot;kind&quot;: &quot;lstm&quot;,
+      &quot;lookback&quot;: 288,
+      &quot;hidden&quot;: 256,
+      &quot;layers&quot;: 2,
+      &quot;patch&quot;: 12,
+      &quot;output_patch&quot;: 12,
+      &quot;attention&quot;: true,
+      &quot;revin&quot;: true,
+      &quot;decomposition&quot;: true,
+      &quot;spatial&quot;: true,
+      &quot;multiscale&quot;: true,
+      &quot;seasonal&quot;: false,
+      &quot;dropout&quot;: 0.1,
+      &quot;input_mask&quot;: 0.0,
+      &quot;loss&quot;: &quot;pinball&quot;,
+      &quot;lr&quot;: 0.0001,
+      &quot;weight_decay&quot;: 0.0001,
+      &quot;batch_size&quot;: 256,
+      &quot;precision&quot;: &quot;fp32&quot;,
+      &quot;seed&quot;: 1903,
+      &quot;stride&quot;: 6,
+      &quot;partial_targets&quot;: true,
+      &quot;quantile&quot;: 0.4,
+      &quot;metric_weight&quot;: 0.0,
+      &quot;peak_weight&quot;: 0.0,
+      &quot;recency_weight&quot;: 0.0,
+      &quot;seasonal_context&quot;: false,
+      &quot;scale_weight&quot;: 0.0
+    },
+    &quot;epochs&quot;: 3
+  },
+  {
+    &quot;backend&quot;: &quot;v3&quot;,
+    &quot;config&quot;: {
+      &quot;name&quot;: &quot;partial_lr1e4&quot;,
+      &quot;kind&quot;: &quot;lstm&quot;,
+      &quot;lookback&quot;: 288,
+      &quot;hidden&quot;: 256,
+      &quot;layers&quot;: 2,
+      &quot;patch&quot;: 12,
+      &quot;output_patch&quot;: 12,
+      &quot;attention&quot;: true,
+      &quot;revin&quot;: true,
+      &quot;decomposition&quot;: true,
+      &quot;spatial&quot;: true,
+      &quot;multiscale&quot;: true,
+      &quot;seasonal&quot;: false,
+      &quot;dropout&quot;: 0.1,
+      &quot;input_mask&quot;: 0.0,
+      &quot;loss&quot;: &quot;pinball&quot;,
+      &quot;lr&quot;: 0.0001,
+      &quot;weight_decay&quot;: 0.0001,
+      &quot;batch_size&quot;: 256,
+      &quot;precision&quot;: &quot;fp32&quot;,
+      &quot;seed&quot;: 2026,
+      &quot;stride&quot;: 6,
+      &quot;partial_targets&quot;: true,
+      &quot;quantile&quot;: 0.4,
+      &quot;metric_weight&quot;: 0.0,
+      &quot;peak_weight&quot;: 0.0,
+      &quot;recency_weight&quot;: 0.0,
+      &quot;seasonal_context&quot;: false,
+      &quot;scale_weight&quot;: 0.0
+    },
+    &quot;epochs&quot;: 2
+  }
+]</pre><img src="learning_curves.png"><p>保留旧候选；未自动提交比赛。真正泛化结论仍需官方隐藏测试集验证。</p>

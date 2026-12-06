@@ -1,0 +1,268 @@
+{
+  "plan": {
+    "closest_old": "Unweighted binary peak_event classifier from peak_repair; this round residual means, frozen calibration and unconditional stoploss did not retain MAE/RMSE.",
+    "difference": "Weight binary classification by squared prediction-time body/tail gap, optionally also by squared existing action gate. The local MSE sensitivity of the conditional mean to probability error is gap^2; effective action sensitivity includes gate^2. Weights are known forecast features, not future test magnitude or a positive-class multiplier.",
+    "arms": [
+      "gap_weighted_event",
+      "action_weighted_event"
+    ],
+    "fixed": "Original conditional mean forecasts, same balanced frequency/severity calibration, same60round depth2 classifier, same bounds and windows. No depth, threshold, weight-mixture or seed search.",
+    "stop": "Evaluate these two loss-alignment alternatives; retain only if every pooled metric improves over the previous candidate, then inspect date stability."
+  },
+  "fits": {
+    "gap_weighted_event_625": {
+      "training_max_target": 624,
+      "training_points": 8670,
+      "effective_weight_sample_size": 7501.477868530402,
+      "max_weight": 5.416358043596447
+    },
+    "gap_weighted_event_861": {
+      "training_max_target": 860,
+      "training_points": 15750,
+      "effective_weight_sample_size": 13084.648428890205,
+      "max_weight": 5.044222500299007
+    },
+    "gap_weighted_event_1150": {
+      "training_max_target": 1149,
+      "training_points": 24420,
+      "effective_weight_sample_size": 19771.42398915196,
+      "max_weight": 4.716952310825211
+    },
+    "gap_weighted_event_1439": {
+      "training_max_target": 1438,
+      "training_points": 33090,
+      "effective_weight_sample_size": 26532.708756633554,
+      "max_weight": 4.446515688103232
+    },
+    "gap_weighted_event_1728": {
+      "training_max_target": 1727,
+      "training_points": 41760,
+      "effective_weight_sample_size": 33000.977293238604,
+      "max_weight": 4.315960418985095
+    },
+    "action_weighted_event_625": {
+      "training_max_target": 624,
+      "training_points": 8670,
+      "effective_weight_sample_size": 3314.9821027822145,
+      "max_weight": 8.069703223613677
+    },
+    "action_weighted_event_861": {
+      "training_max_target": 860,
+      "training_points": 15750,
+      "effective_weight_sample_size": 6883.521194829832,
+      "max_weight": 8.488558997888399
+    },
+    "action_weighted_event_1150": {
+      "training_max_target": 1149,
+      "training_points": 24420,
+      "effective_weight_sample_size": 11136.283917927607,
+      "max_weight": 9.02291913498411
+    },
+    "action_weighted_event_1439": {
+      "training_max_target": 1438,
+      "training_points": 33090,
+      "effective_weight_sample_size": 15791.999451465426,
+      "max_weight": 8.934407916099296
+    },
+    "action_weighted_event_1728": {
+      "training_max_target": 1727,
+      "training_points": 41760,
+      "effective_weight_sample_size": 20470.133755885436,
+      "max_weight": 9.13196605757446
+    }
+  },
+  "candidates": {
+    "gap_weighted_event": {
+      "861": {
+        "metrics": [
+          404796.13579682633,
+          775270.0717914262,
+          32.98066561862842,
+          30.087105048673525,
+          26.236012495256354
+        ],
+        "gain_parent_pct": [
+          0.31104404633838234,
+          0.2557796142295454,
+          0.05510854663751674,
+          0.07262655269557605,
+          0.25373862180358975
+        ],
+        "gain_previous_pct": [
+          0.03148716179812716,
+          0.011497733478071925,
+          -0.0016942937521857715,
+          -0.001513889193893725,
+          0.07080964752882446
+        ]
+      },
+      "1150": {
+        "metrics": [
+          409276.24736014433,
+          789392.327973837,
+          32.521007941908756,
+          29.439267161810744,
+          25.448301566769192
+        ],
+        "gain_parent_pct": [
+          -0.07697517130935694,
+          -0.11300726346397116,
+          0.16073526877394828,
+          0.2113770874899834,
+          0.20741685237027907
+        ],
+        "gain_previous_pct": [
+          -0.03464511762394373,
+          -0.020205367442538424,
+          -0.0031367130315596015,
+          -0.003113593038661655,
+          -0.08377672268933267
+        ]
+      },
+      "1439": {
+        "metrics": [
+          433455.7257852495,
+          955147.8026978505,
+          32.092976812120895,
+          29.648636568323354,
+          26.853687602261672
+        ],
+        "gain_parent_pct": [
+          0.11555888730010455,
+          -0.04172161158315646,
+          0.15080488198809805,
+          0.19094963695925893,
+          0.3949140587544919
+        ],
+        "gain_previous_pct": [
+          0.018648102109997122,
+          0.013312973555745788,
+          0.03138813888118319,
+          0.03980302406290104,
+          -0.02927711493623253
+        ]
+      },
+      "pooled": {
+        "metrics": [
+          415842.70298074005,
+          843897.951310459,
+          32.53155012421936,
+          29.72550541277971,
+          26.182346701442082
+        ],
+        "gain_parent_pct": [
+          0.11607093138056301,
+          0.021517719987984574,
+          0.12179764917130687,
+          0.1577279902314488,
+          0.28786609332187574
+        ],
+        "gain_previous_pct": [
+          0.005338285956557609,
+          0.003029511309204924,
+          0.008706391703550143,
+          0.011744701199445373,
+          -0.014151871589040965
+        ],
+        "all_five_better_than_previous": false,
+        "all_five_better_than_parent": true
+      }
+    },
+    "action_weighted_event": {
+      "861": {
+        "metrics": [
+          404316.99916657043,
+          776278.8128509658,
+          32.868629963902094,
+          29.95702315818566,
+          26.09033086935289
+        ],
+        "gain_parent_pct": [
+          0.4290408012613045,
+          0.12599762700230555,
+          0.39462235390902434,
+          0.5046635209742911,
+          0.8076031825097973
+        ],
+        "gain_previous_pct": [
+          0.14981481400928587,
+          -0.11860210061593879,
+          0.3380124733427303,
+          0.43084362600441795,
+          0.6256899643603875
+        ]
+      },
+      "1150": {
+        "metrics": [
+          409529.2126884775,
+          790030.6898936811,
+          32.50034074092334,
+          29.415053587812544,
+          25.426400889150997
+        ],
+        "gain_parent_pct": [
+          -0.13883071520199852,
+          -0.19396615963427344,
+          0.2241834298556067,
+          0.29345247312339007,
+          0.29329783686227184
+        ],
+        "gain_previous_pct": [
+          -0.09647449817091758,
+          -0.10108921703029239,
+          0.06041558920063528,
+          0.07913820955297579,
+          0.0023548614976998117
+        ]
+      },
+      "1439": {
+        "metrics": [
+          433643.7287678382,
+          955957.2216393962,
+          32.056310957746476,
+          29.605681067450345,
+          26.821326315936627
+        ],
+        "gain_parent_pct": [
+          0.07223595550730488,
+          -0.12649976234531124,
+          0.26488143116683016,
+          0.33555486155782965,
+          0.5149478043360078
+        ],
+        "gain_previous_pct": [
+          -0.024716862849238908,
+          -0.07141853936090126,
+          0.14560112030609362,
+          0.18462723270976644,
+          0.09126782196589023
+        ]
+      },
+      "pooled": {
+        "metrics": [
+          415829.98020762875,
+          844711.2910850476,
+          32.47509388752397,
+          29.659689379084103,
+          26.116441623447074
+        ],
+        "gain_parent_pct": [
+          0.11912689595057202,
+          -0.07484046658550181,
+          0.29512930447507246,
+          0.3787914254057334,
+          0.538857191908404
+        ],
+        "gain_previous_pct": [
+          0.008397638409329833,
+          -0.09334649400107864,
+          0.18223430899838577,
+          0.23313136186431382,
+          0.23759945364028034
+        ],
+        "all_five_better_than_previous": false,
+        "all_five_better_than_parent": false
+      }
+    }
+  }
+}

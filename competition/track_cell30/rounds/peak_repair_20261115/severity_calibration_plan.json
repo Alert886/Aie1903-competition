@@ -1,0 +1,19 @@
+{
+  "arm": "severity_mean_calibration",
+  "same_fixed_bins": [
+    0.0,
+    0.01,
+    0.03,
+    0.05,
+    0.1,
+    0.2,
+    0.4,
+    0.7,
+    1.000001
+  ],
+  "derivation": "Given known past forecast body m0 and tail m1, squared-loss calibration solves sum_i[m0_i+a(p_i)*(m1_i-m0_i)-y_i]^2. Per-bin unconstrained a=sum(gap*(y-m0))/sum(gap^2); use weighted isotonic regression and clip a to[0,1].",
+  "interpretation": "a is a conditional-mean mixture coefficient, NOT a calibrated probability. Larger event magnitudes affect squared loss via gap^2.",
+  "causality": "Only earlier issued event-model outputs with target<origin, cold336 excluded; same independent temporal replay as probability calibration.",
+  "inference": "unchanged flow protection, .25 blend, .2parent cap, and middle anchor",
+  "reason": "Frequency-calibrated positive pooled RMSE hides regressions on two later windows; compare loss-aligned tail severity calibration, not another mixture-prior sweep."
+}

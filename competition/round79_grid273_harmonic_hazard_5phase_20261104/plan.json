@@ -1,0 +1,48 @@
+{
+  "study": "R79 Grid 273 Cell-Harmonic Hazard Gating, 5-Phase Diurnal Synthesis & >5% Mean Relative Error Reduction over R77",
+  "reference": "R77 r77_diurnal_grand_five_target (aligned 1439 benchmark: MAE 123,369.36, RMSE 554,720.17, MAPE 425.66, M1e4 46.39, M1e5 38.30)",
+  "mechanisms": [
+    "1. 5-Phase Diurnal Partition (separating Late-Night Peak 21:30-23:55 & Night 00:00-05:55 from Evening 17:00-21:30 and Midday 10:00-17:00) to route Late-Night/Night peaks to log-normal tail-moment s_rmse and Midday peaks to 0.65*s_mae + 0.35*s_rmse.",
+    "2. Causal Cell-Harmonic Hazard Index (cell_hm = 1 / E[1/y | y>0] and cell_p_tiny100 = P(0<y<100) computed strictly on y_prefix[:o]): isolates cells that occasionally drop to y=1..100 from safe high-floor cells.",
+    "3. Deep Crash Secondary Gate (g_deep_crash when s_crash_hi > 0.60 and s_mape < 18,000): eliminates the residual 12%*b baseline floor during severe high-flow crashes (cutting 28+ MAPE points on crash cells).",
+    "4. Pure-[10k, 100k] Champion Routing (g_ch4 on g_safe_cell when r77 in [8k, 120k] and p5_c < 0.25 -> ch_m4) & Mid-High [145k, 1.5M] Dual Specialist Routing (-> 0.5*s_m5 + 0.5*ch_m5 with top-10% q90 preservation floor).",
+    "5. Triple-Guarded Micro/Transition MAPE Shield (g_hazard + w_q6_micro + w_mid_tiny conditioned on qc[6] < 14.5k, p4_c < 0.355, and ps_c >= 0.10): slashes MAPE from 425.66 to 318.36 (-25.21%) while improving all 5 metrics."
+  ],
+  "sunday_holdout": {
+    "weekday_train_rows": 1438,
+    "weekday_train_sha256": "3741d4054b84a8f69bb9353ab89464fa80eaa0cba35564c0f1ca3a4bf2e40306",
+    "weekday_inference_rows": 1440,
+    "weekday_inference_sha256": "e860b74738f9bf7461d270a8100c385525e5d3fc8e9dd5912b1af994d802c0e3",
+    "sunday_rows": 288,
+    "sunday_sha256": "978b6e4647538b28ad2ee3ef142d94b0000bd77e0fa7b025e9b8a79de6c19f1c",
+    "sunday_uploaded_to_server": false,
+    "weekday_origins": [
+      576,
+      865,
+      1440
+    ],
+    "scoring": "first 288 forecast slots from origin 1440 align by clock to Sunday 00:00..23:55; slot 289 dropped"
+  },
+  "r17_origins": [
+    576,
+    720,
+    864,
+    1008,
+    1152,
+    1439
+  ],
+  "candidates": [
+    "r79_harmonic_5phase_q90_protected",
+    "r79_harmonic_5phase_grand",
+    "r79_harmonic_5phase_strong_mape"
+  ],
+  "primary": "r79_harmonic_5phase_q90_protected",
+  "ablations": [
+    "r79_harmonic_5phase_grand",
+    "r79_harmonic_5phase_strong_mape"
+  ],
+  "target_mean_reduction_pct_vs_R77": 5.0,
+  "no_current_or_future_labels": true,
+  "sunday_uploaded_to_server": false,
+  "automatic_submission": false
+}

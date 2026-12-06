@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/ai/aiaiai/aie1903-next-20261013/fusion_next/margin_finalize.py", line 72, in <module>
+    {'freeze':freeze,'confirm':confirm,'final':final}[args.mode]()
+  File "/ai/aiaiai/aie1903-next-20261013/fusion_next/margin_finalize.py", line 44, in confirm
+    predictions={o:apply_recipe(recipe,current(o),auxiliary(recipe['member'],o),o) for o in CONFIRM}
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/ai/aiaiai/aie1903-next-20261013/fusion_next/margin_finalize.py", line 31, in auxiliary
+    from neural import configurations,train
+ImportError: cannot import name 'configurations' from 'neural' (/ai/aiaiai/aie1903-next-20261013/fusion_frontier/neural.py)

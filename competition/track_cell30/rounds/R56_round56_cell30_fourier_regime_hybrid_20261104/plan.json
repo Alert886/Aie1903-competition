@@ -1,0 +1,77 @@
+{
+  "study": "R56 weekday Fourier harmonic anchor + regime-quantile hybrid for MAE/RMSE optimization",
+  "hypothesis": "Foundation zero-shot models (Chronos, TimesFM, T0-gamma, Timestral) under-anchor cell-specific weekday diurnal amplitude when Sunday appears in early context, whereas per-cell 6-harmonic Fourier regressions in log1p and asinh spaces fitted strictly on weekday prefix rows (>=290 when available) capture cell-specific diurnal trajectories with zero cross-cell leakage. Combining the R55 regime-adaptive quantile-tree hybrid with causal weekday Fourier harmonic anchors should improve both MAE and RMSE while preserving percentage error stability.",
+  "reference": "R48 R45_style_causal_rebuild (frozen)",
+  "origins": [
+    336,
+    625,
+    861,
+    1150,
+    1439
+  ],
+  "outer": [
+    861,
+    1150,
+    1439
+  ],
+  "horizon": 289,
+  "reference_hashes": {
+    "336": "3b99a7c4a52ef08f0239dbf399ca56ac292213f50b92aa7a9b716539ed4d1f34",
+    "625": "1f46033487a6431e75aa91311fce79e64add016745a92e001bfb751852287b1d",
+    "861": "7e2cbd8616a9545e18ef1401de1b3ef5ce8c4b18eef5b65f0c994386b5af4991",
+    "1150": "bd5d0cfea3de26f8ef95944e5b1a900431c2d8b2a56fcfa9cb51b5cfe96b93e9",
+    "1439": "0b3eeded68b829f587705a4bc733b6244307e5abe7405a1ad071ff7d3106d079"
+  },
+  "r54_uh35_hashes": {
+    "336": "3a96b3381198cacab78ff818b3d9e506037c21bc81fea8ab9f92cbff6ebbf135",
+    "625": "11c6657d2e98cb13533d1c75b941c0733968dfd89d7c1b9bc01a8fc83113eda9",
+    "861": "cbfb09069e77fb7571be361b9168c84019f8e5e3c85faaa4ef428b3f34aebea7",
+    "1150": "c7e08d4299d54e375b31aa8b45dd271e00196a8ab618a9bba5787a731d6633c0",
+    "1439": "9d2783945e8d341bdaf1ef7c8d30a90d710bc28d56cf0b3fe83fab541731cc74"
+  },
+  "r55_ath_hashes": {
+    "336": "5caf0cc781e236a4230fec6c5b00ddd79272a6c79e7bd6d83967f42b6992b5df",
+    "625": "72a6d094b8dae7b490db78d90f7a7de1f834df02d2d017ffbba41944d14f2eaa",
+    "861": "2c5e15c1457f41a355727d17ee8d7892d5a863f68bc923cec21ac324c5c34de4",
+    "1150": "02c13b5a2390c3a580fe2b342230f27d53aa8bd7569c1eba2976b8e53ad48190",
+    "1439": "01e3e51b39ead988243f829f922011e1b5df088887d2e855706486b53c631cf0"
+  },
+  "r55_st_hashes": {
+    "336": "c326a971b35c76ff1cdf68be8a911092a6e373dfe7fe71a57023532ad04a2d84",
+    "625": "09ce4c06b99ef4b338c7f11fadbe8e45720d545617ac7619afac5a8e39b3f8d9",
+    "861": "06786ced36d8cff1fb976f41b8d415dd00207711afd9dd7e65e65dd7799121f1",
+    "1150": "af6d15e53bf9d57242ea6ef53d481e735e437b1ab0fefcdb82430fcec06060a1",
+    "1439": "5abee079e67a31173b782d36b3cb9871776dc1b23020e57baaab14a1f2d9aeb7"
+  },
+  "prefix_hashes": {
+    "336": "c298724bcbcf304bd16e52374eec8e673157101dd274cec53ef0e235cb94ecae",
+    "625": "278ef0b0bdd6c8b8262564bcaabc3c02a9ae146f3ba8ebcc3856cddc009e3418",
+    "861": "dc06481673e1f7c08ab616a6695b622259e8939769a930223837f746fb9b5d04",
+    "1150": "43c98b61bcedfdee039c071e8a97801440d5ef30c9a9939c841e8d992b600ffe",
+    "1439": "8e7c3e271fc0a0a1aab90b90184ec7f057fe72561d03e33dfb4d561930f89148"
+  },
+  "fourier_harmonics": 6,
+  "fourier_l2": 0.01,
+  "weekday_prefix_rule": "use rows [290:origin] when origin > 578 (at least 1 full weekday available), else [0:origin]",
+  "candidates": [
+    "fourier_regime_balanced",
+    "fourier_strong_tail",
+    "fourier_r54_bridge"
+  ],
+  "primary": "fourier_regime_balanced",
+  "ablations": [
+    "fourier_strong_tail",
+    "fourier_r54_bridge"
+  ],
+  "selection_rule": "Before any completed non-cold past origin (origins <= 861), use primary fourier_regime_balanced. Once mature non-cold past origins exist (origins 1150, 1439), evaluate candidates on completed disjoint past blocks ending strictly before origin; pick lowest 0.5*(MAE_ratio + RMSE_ratio) among candidates with max relative metric ratio <= 1.02; otherwise fall back to primary.",
+  "target_mae_ratio": 0.985,
+  "target_rmse_ratio": 0.985,
+  "max_other_metric_ratio": 1.02,
+  "no_current_or_future_labels": true,
+  "no_outer_hyperparameter_tuning": true,
+  "all_history_previously_exposed": true,
+  "chronological_weekday_validation": true,
+  "weekend_generalization_proven": false,
+  "official_scores_used_for_fit": false,
+  "automatic_submission": false
+}

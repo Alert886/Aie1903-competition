@@ -1,0 +1,127 @@
+{
+  "status": "registered_before_new_DEV_training",
+  "name": "coarse supervised shape and timing auxiliary for pure LSTM",
+  "directory": "lstm_shape_time_20261020",
+  "seeds": [
+    42,
+    1903,
+    2026
+  ],
+  "development_origins": [
+    720,
+    864,
+    1008
+  ],
+  "confirmation_origins_if_qualified": [
+    576,
+    1152,
+    1439
+  ],
+  "formal_origin_if_qualified": 1728,
+  "checkpoints": [
+    100,
+    250
+  ],
+  "training_count": 18,
+  "actual_candidate_count": 2,
+  "maximum_frozen_candidates": 1,
+  "recipes": [
+    {
+      "id": "iid_shape_zero",
+      "aux_gradient_ratio": 0.0,
+      "eligible": false
+    },
+    {
+      "id": "iid_dilate10",
+      "aux_gradient_ratio": 0.1,
+      "eligible": true
+    }
+  ],
+  "model": {
+    "source": "lstm_accuracy_next/accuracy.py",
+    "config": "normal_peer_season",
+    "initialization": "random from each registered seed; no reused trained weights",
+    "unchanged_parameters": true,
+    "optimizer": "AdamW",
+    "learning_rate": 0.0001,
+    "weight_decay": 0.01,
+    "gradient_clip": 1.0,
+    "windows_per_update": 4,
+    "sampler": "same IID two-plus-two absolute-origin sampler as the preceding registered IID winner",
+    "dropout": "corresponding two forwards share one dropout RNG state; recipe RNG streams are matched",
+    "main_loss": "unchanged normal-head likelihood plus existing five-metric normalized supervised loss"
+  },
+  "auxiliary": {
+    "type": "DILATE-inspired shape/time loss on same-origin prediction and visible true labels",
+    "source_paper": "https://arxiv.org/abs/1909.09020",
+    "official_code": "https://github.com/vincent-leguen/DILATE",
+    "label_transform": "log1p, divided by cell log SD fitted only on this fold's training prefix",
+    "block_size": 12,
+    "maximum_complete_blocks": 24,
+    "minimum_complete_blocks": 2,
+    "last_partial_block": "excluded before aggregation; never reads clamped placeholder labels",
+    "step289": "kept in main loss and final output, excluded from the coarse auxiliary",
+    "pairwise_cost": "squared difference of coarse standardized log levels",
+    "softmin_gamma": 0.01,
+    "shape_weight": 0.8,
+    "time_weight": 0.2,
+    "shape_term": "softDTW(D,gamma) / visible_block_count",
+    "time_term": "expected sum of ((i-j)/visible_block_count)^2 along Gibbs softDTW paths / visible_block_count",
+    "window_reduction": "mean over valid windows and all 217 cells",
+    "path_restriction": "standard monotone horizontal/vertical/diagonal paths, no additional band",
+    "implementation": "dynamic programming of log partition and expected timing cost; mathematically equivalent to path-gradient temporal loss, verified on tiny exhaustive paths and autograd",
+    "normalization_change_from_paper": "both terms divided by visible trajectory length so partial training windows have comparable scale",
+    "gradient_rule": "g = g_main + beta * ||g_main||2/(||g_aux||2+1e-12) * g_aux; zero auxiliary norm gives zero contribution; no cosine protection; coefficient detached before applying gradients",
+    "control_compute_match": "both recipes compute both full gradients; beta alone differs; both use identical optimizer/update/sample/RNG budgets",
+    "interpretation_limit": "auxiliary norm is bounded relative to main gradient before final clipping; this does not guarantee nonconflicting gradients or improved point metrics"
+  },
+  "composition": {
+    "normal_average": "equal prediction average of seeds 42/1903/2026 before nonlinear volatility gate",
+    "fixed_formula": "old75/25 + 0.525*(new_normal_average - original_normal_average), then unchanged registered volatility gate",
+    "current_pure_reference": "lstm_paired_sampling_20261020/runs/final/iid_zero/equal_average/{origin}.npy",
+    "historical_pure9_reference": "lstm_accuracy_next/runs/final/ensemble/equal_average/{origin}.npy",
+    "matched_control": "iid_shape_zero at the same checkpoint and three-seed average",
+    "external_model_use": "none in training, features or pure model selection; hybrid evaluation belongs to parent after freeze"
+  },
+  "selection": {
+    "metrics": [
+      "MAE",
+      "RMSE",
+      "MAPE",
+      "M3",
+      "M6"
+    ],
+    "tolerance": 1e-08,
+    "primary_requirements": "at least four mean metric ratios <1-eps, mean of all fold-metric ratios <1-eps, at least two of three fold mean ratios <1-eps, every fold-metric ratio <=1.02+eps versus current pure reference",
+    "attribution_requirements": "candidate must also improve overall mean and at least two DEV fold means versus matched zero-auxiliary control at the same checkpoint",
+    "sort": "five improved means before four; lower mean ratio; lower worst fold-metric ratio; lower update count",
+    "empty": "stop after DEV, no new CONF or full-data training",
+    "frozen": "only after parent coordination run fixed three-seed CONF and formal-origin training; no reselection"
+  },
+  "checks": [
+    "tiny exhaustive path enumeration matches DP objective and expected temporal cost",
+    "autograd gradient of softDTW equals expected path timing formulation",
+    "finite difference auxiliary gradient and zero norm handling",
+    "label mask removes all nonvisible and incomplete-block values before normalization",
+    "poison unavailable target placeholders leaves auxiliary and gradients unchanged",
+    "future replacement leaves Bank features, losses and inference unchanged",
+    "step289 seasonal lag remains before forecast origin",
+    "matched recipe initialization, sample and dropout RNG hashes",
+    "small CPU learning check and safe checkpoint reload",
+    "each of 36 DEV checkpoint predictions reloads exactly on CUDA and is invariant to post-origin replacement"
+  ],
+  "resource_plan": {
+    "new_weight_downloads": 0,
+    "CPU_preflight_only_until_parent_review": true,
+    "estimated_GPU_minutes": "5-20; measure first complete run before estimating remainder",
+    "GPU_stage_cap_seconds": 3600,
+    "no_result_dependent_expansion": true
+  },
+  "limitations": [
+    "This is an adaptation of a published loss, not an invented forecasting algorithm.",
+    "Existing DEV diagnostics use labels and are hypothesis generation, not unbiased validation.",
+    "A lower oracle alignment distance is guaranteed possible and is not realizable official-metric improvement.",
+    "All historical windows have prior project exposure and overlapping ranges.",
+    "Normalization and all model inputs use only the relevant training prefix; true future labels enter supervised losses only."
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "role": "independent_development_leakage_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    "动态主臂 minFIT=0.0026552243280630883%，未达到预登记 0.1% 门槛。",
+    "相对 static 与 batch13 direct 较强者的增量为 -0.04966393257318513 个百分点，未达到 +0.01 个百分点；static 不可替补。"
+  ],
+  "findings": [
+    {
+      "id": "F41-01",
+      "status": "pass",
+      "finding": "历史误差使用 visible_rows 的最新已发布 source：861 为 target336..860 共525行，1150为336..1149共814行。保存的 source、lead、target 与 batch29 relative_history 元数据逐位一致，source<origin、source<=target、source+age=target，且每个目标时间仅一行。无当前 query 残差或未来 target 进入新模型。"
+    },
+    {
+      "id": "F41-02",
+      "status": "pass",
+      "finding": "perCell mu/sigma 与 shared age beta 只由上述过去误差计算；phi/kappa 的 NLL 仅接收归一化过去 u。固定保存参数重算 moments、NLL、末状态均精确一致。本次审查未调用 fit、minimize 或 signed FIT；不将 plug-in moments 误称全参数联合 MLE。"
+    },
+    {
+      "id": "F41-03",
+      "status": "pass_with_limitation",
+      "finding": "状态按目标时间逐行递推，跨 source issue 沿用 latent state；age 仍使用各行所属 source 的真实 lead，当前查询则重置为已知 lead0..288。跨 issue carry 已预声明为建模假设，不构成额外标签，也不证明误差过程平稳或概率校准。"
+    },
+    {
+      "id": "F41-04",
+      "status": "pass",
+      "finding": "未来状态预测从最后已见 target 的下一步 h=1..289 开始，无 query residual 更新。当前 frozen SourceS(o) 仅在 prefix fit 完成后用于将 z 分布映射为物理预测 support；其值不是当前真值。static 与 phi=0 dynamic 精确相同。"
+    },
+    {
+      "id": "F41-05",
+      "status": "pass",
+      "finding": "31点固定 Gauss-Hermite 支持、非负裁剪及五风险 action 的阈值 mask 均由预测 support 决定；未使用当前真实 y 路由。保存 mean/variance、15% SourceS cap 后 heads 和 quadrature trace 在两个 origin、两个 arm 上均固定参数精确重构。"
+    },
+    {
+      "id": "F41-06",
+      "status": "pass_with_inheritance",
+      "finding": "新增 CPU residual Kalman 路径未读取公开 raw corpus 或任务 Sunday。运行入口物化 weekday frame，再按过去行索引构造历史；这不等于未来 weekday 数值从未进入内存，但新 moments/NLL/state 的有效输入仅为审定前缀。旧 SourceS 的 Sunday 训练与历史选型继承继续保留，不称全链纯因果 OOF 或洗净历史曝光。"
+    },
+    {
+      "id": "F41-07",
+      "status": "pass_with_exposure",
+      "finding": "static/dynamic 仍在同一两个已曝光的861/1150开发窗使用既有06 signed FIT；这是新增模型/选择曝光，不是新日期或新盲测。未改变 .1% 主门槛与相对既有 scalar 的 .01pp 增量门槛。"
+    },
+    {
+      "id": "F41-08",
+      "status": "pass_rejection",
+      "finding": "selection 保存 chosen_before1439=null、eligible=false、static_not_fallback=true；实际动态主臂性能与增量均失败。无1439建模/评分、无CSV、无官网提交，拒绝状态与源码判断一致。"
+    }
+  ],
+  "next_directions": [
+    "关闭本批动态主臂；保留 static 为已曝光诊断，不作为替补或晋级。",
+    "后续若提出新模型，另行预登记并继续保留 SourceS 的 Sunday/历史选型继承及本批失败。"
+  ],
+  "evidence": {
+    "scope": "仅审 batch41 新历史误差/age映射、prefix统计和状态递推、预测support路由及拒绝边界；旧 visible_rows/SourceS/06 signed FIT/batch29误差来源证据复用。未读其他审查文件、任务Sunday或任务raw CSV；未训练、重MLE、重solver或提交。",
+    "files": [
+      "PREDECLARED.json",
+      "state_model.py",
+      "models.json",
+      "selection.json",
+      "fit_heads.npz"
+    ],
+    "plan_sha256": "f2f6bbe6484770ca630700be631c78e78bb13060bf445581559932452ad11161",
+    "plan_hash_verified": true,
+    "source_sha256": "72847bfe53de885828d9cd66f148194eb022ec3e28663303deeee629113f7689",
+    "history_checks": {
+      "861": {
+        "shape": [
+          525,
+          30
+        ],
+        "target_min": 336,
+        "target_max": 860,
+        "source_origins": [
+          336,
+          625
+        ],
+        "last_source_age": 235,
+        "old29_history_and_mapping_exact": true
+      },
+      "1150": {
+        "shape": [
+          814,
+          30
+        ],
+        "target_min": 336,
+        "target_max": 1149,
+        "source_origins": [
+          336,
+          625,
+          861
+        ],
+        "last_source_age": 288,
+        "old29_history_and_mapping_exact": true
+      }
+    },
+    "fixed_parameter_cpu_reconstruction": {
+      "method": "AST提取 moments/kalman/distribution/median/decode 纯NumPy函数；只用已保存历史、参数及冻结预测重构，不执行fit/main。",
+      "moments_nll_last_state_exact_both_origins": true,
+      "distribution_heads_trace_exact_both_arms_origins": true,
+      "phi_zero_static_identity_exact": true,
+      "models_json_matches_selection": true,
+      "MLE_saved_success_both": true,
+      "phi_kappa_bounds_verified": true,
+      "861": {
+        "phi": 0.8331082467866016,
+        "kappa": 0.7575594215286532,
+        "nll_per_point": 0.2203368936112469
+      },
+      "1150": {
+        "phi": 0.8148770304204954,
+        "kappa": 0.7646505718784292,
+        "nll_per_point": 0.23291445336620328
+      }
+    },
+    "performance": {
+      "static_min_fit_gain_pct": 0.00037380955828503204,
+      "dynamic_min_fit_gain_pct": 0.0026552243280630883,
+      "batch13_direct_min_fit_gain_pct": 0.05231915690124822,
+      "dynamic_increment_over_static_and_old_scalar_pp": -0.04966393257318513,
+      "min_fit_threshold_pct": 0.1,
+      "increment_threshold_pp": 0.01,
+      "chosen_before1439": null,
+      "eligible_before1439": false,
+      "static_not_fallback": true,
+      "late1439_built_or_scored": false,
+      "accepted_upgrade": false,
+      "official_submission": false
+    },
+    "no_1439_or_csv_artifacts_in_batch": true
+  }
+}

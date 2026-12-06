@@ -1,0 +1,243 @@
+{
+  "role": "independent_development_leakage_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    "本CSV为用户明确授权的研究导出例外；batch30原三窗逐项性能验收失败仍保留，不能计为晋级或长期目标完成。",
+    "R48/R56/R60/R61为前瞻登记的weekday-safe正式部署适配，不是旧formal数值的精确恢复；旧pooled MAE/RMSE改善不构成此适配CSV的验证成绩，尚无本CSV官网结果。"
+  ],
+  "findings": [
+    {
+      "id": "E30-01",
+      "status": "pass_authorized_research_exception",
+      "finding": "当前用户明确要求导出供其手工官网测试，允许未通过旧性能门槛；PREDECLARED/DEPLOYMENT_ADAPTATION将例外限于本次CSV。原batch30/25失败不追认，外层权重不再选择，长期搜索不恢复，agent未提交官网。protocol_pass仅表示此授权导出及新增数据边界通过，不表示性能通过。"
+    },
+    {
+      "id": "E30-02",
+      "status": "pass_with_adaptation_disclosure",
+      "finding": "四个缺失formal父R48/R56/R60/R61被明确登记为新weekday部署适配；本地metadata显示DEPLOYMENT_ADAPTATION创建/修改早于新upstream、legacy方向及CSV产物。原PREDECLARED中的精确旧formal恢复表述由这一前瞻适配明确限定，未把新父伪称旧值。时间戳是本地顺序证据，不是外部不可篡改登记。"
+    },
+    {
+      "id": "E30-03",
+      "status": "pass",
+      "finding": "新legacy入口只解析weekday1438行，映射到原坐标290..1727，0..289保持NaN。clock/profile仅有限观察，lag288 scale仅两端有效pair，Fourier与R61 anchor仅已见weekday。冷source336使用真实冻结R48 ref而非生成Sunday伪历史；source336训练缺clock特征的行按有限性过滤，不依赖其风险表现筛样本。"
+    },
+    {
+      "id": "E30-04",
+      "status": "pass_with_new_internal_fits",
+      "finding": "新增5个原内部gate及15个原state tree只用mature source336/625/1150/1439的已见标签，最大target1727；每个历史特征在其原source起点前构造。实际保存design/features的有限行计数与receipt一致：gate冷块每组1104、其余各6936；每tree21912有效、5832 unavailable被滤。内部拟合属于已声明部署适配，不能与外层39/11权重重拟合混称。"
+    },
+    {
+      "id": "E30-05",
+      "status": "pass_with_legacy_inheritance",
+      "finding": "冻结R78 GRAND、R65 PURE、原R81 ULTRA_MAE_RMSE和R64 adapted CSV均按既有manifest hash继承；R64仅减去已知冻结weekend delta回到bridge，保留旧CSV精度限制。新R81 weekday head明确使用新upstream真实r60/r61正确插槽，未调用会读取mixed train的原R81主入口。所有旧foundation、point forecast与SourceS的Sunday/历史选型曝光继续继承，不宣称全链净化。"
+    },
+    {
+      "id": "E30-06",
+      "status": "pass",
+      "finding": "05未来clock视图由1438行历史加289行空模板构造，未来流量全NaN；09历史统计仍只取[:origin-290]。正式CPU teachers的有效训练/状态截止1727，07 visible_rows latest-source去重共1392时点。R65/R81正式特征来自匹配模板的冻结原CSV，不以1439改时间戳凑。"
+    },
+    {
+      "id": "E30-07",
+      "status": "pass",
+      "finding": "217输入使用已审load_prefix(1438)，辅助原文件先skip初始290数据行再解析，维持+50分钟对齐与旧30/187映射；未来只取空模板时钟。实际包1438×217、时间均weekday，未来起点紧随历史末点。辅助Sunday观测未解析入模型；原文件SHA校验不等于其数值被当作新观测使用。"
+    },
+    {
+      "id": "E30-08",
+      "status": "pass",
+      "finding": "正式PFN实际2040个context的indices严格复现seed1903每Cell68条，标签/issued/cell映射及residual target精确等于past缓存，最大标签1727；query仅32个预测/clock特征及reference。误差forecast输入1392行精确为target336..1727的已issue SourceS误差，三段rollout只反馈自身预测，无未来误差标签。"
+    },
+    {
+      "id": "E30-09",
+      "status": "pass",
+      "finding": "正式Cisco训练indices为6944×128，context cuts128..1182，实际训练最大原label1599；仅target的最后128标签1600..1727独立用于既定serve flag，没有validation后refit或未来1728标签。目标+aux分组和原100步recipe沿用25 worker；error worker沿用30，frozen cores仅允许1728的main parser变动。三实际GPU阶段均complete；Cisco确有新小head训练、PFN有context fit、error为冻结推理，不误称均无训练。"
+    },
+    {
+      "id": "E30-10",
+      "status": "pass",
+      "finding": "theta25(39维)与theta30(11维)精确等于原FREEZE向量；实际formal保存raw39、11basis与最终预测按固定cap/拼接/内外权重顺序精确重构。历史assemble只复用旧缓存预测进行bitwise回放，不重新读取旧真值评分或选择候选。"
+    },
+    {
+      "id": "E30-11",
+      "status": "pass_research_only_export",
+      "finding": "实际CSV为289行×30有序Cell，索引/列与空模板完全一致、有限非负；按round_trip解析与保存预测数值逐位一致，序列化误差0。新状态已从旧waiting记录修正为csv_exported_research_unqualified/newCSV_created=true，保留旧性能失败与无官网提交，不用研究导出例外冒充性能晋级。"
+    }
+  ],
+  "next_directions": [
+    "可向用户交付此明确标注UNQUALIFIED的研究CSV供其自行测试；agent不提交官网、不恢复暂停搜索。",
+    "若用户以后提供官网结果，应绑定本CSV的SHA记录；不得据此追改旧batch30失败、历史预测身份或原权重。"
+  ],
+  "evidence": {
+    "scope": "仅本次实际1728导出的新数据/阶段边界、冻结权重与CSV定向核验；复用已审07/09/13/22/24/25/27/29/30及canonical217证据。不读其他review，不解析mixed Sunday观测，不新训练/重solver/GPU或重新风险评分。",
+    "files": [
+      "PREDECLARED.json",
+      "DEPLOYMENT_ADAPTATION.json",
+      "prepare_native.py",
+      "prepare_cpu.py",
+      "build_weekday_legacy.py",
+      "assemble.py",
+      "run_gpu_stages.py",
+      "weekday_upstream_receipt.json",
+      "legacy_feature_evidence.npz",
+      "LEGACY_IDENTITY.json",
+      "FROZEN_WEIGHTS.json",
+      "HISTORICAL_REPLAY.json",
+      "local_metadata.json",
+      "local_heads.npz",
+      "cisco/inputs/1728.npz",
+      "cisco/trained/1728.json",
+      "cisco/trained/1728_training_indices.npz",
+      "pfn/inputs/1728.npz",
+      "pfn/inputs/1728.json",
+      "pfn/trained_pfn/1728_32.json",
+      "error/inputs/1728.npz",
+      "error/trained/1728.json",
+      "STAGES.json",
+      "TERMINAL.json",
+      "EXPORT_STATE.json",
+      "formal_prediction.npz",
+      "cell30_BATCH30_PROTECTED_WEEKDAY_DEPLOYMENT_UNQUALIFIED_1728_20261112.csv"
+    ],
+    "plan_sha256": "d3988f035ee08439cf66630f0873bae8adb2ad16ac38334435aa09a0ee1285be",
+    "adaptation_sha256": "bbd93ee62fa860fc14456b6a94cb34459ffb37eef0af21dd6de4161666c60fec",
+    "adaptation_modified_utc": "2026-11-12T02:36:53.824445+00:00",
+    "builder_sha256": "1e93972e22c5d480784e496a52fe8061122bd0f01a67549058acb68b14db5a59",
+    "assembly_sha256": "9eca3fba3121b2bbc0a7d224c227af72d675e09db959cade001e382efb1078cc",
+    "adaptation_precedes_new_legacy_outputs_and_CSV_by_file_metadata": true,
+    "new_internal_model_counts": {
+      "legacy_gates": 5,
+      "legacy_state_trees": 15,
+      "outer39_refit": false,
+      "outer11_refit": false
+    },
+    "legacy_finite_row_counts_CPU_verified": true,
+    "formal_boundaries": {
+      "origin": 1728,
+      "weekday_history_rows": 1438,
+      "maximum_new_observation_original": 1727,
+      "initial_original_rows_0_to289": "NaN only",
+      "Cisco_history_shape": [
+        1438,
+        217
+      ],
+      "auxiliary_data_rows_skipped_before_parse": 290,
+      "auxiliary_timestamp_shift_minutes": 50,
+      "future_known_timestamp_first": "2024-12-06 23:50:00",
+      "future_known_timestamp_last": "2024-12-07 23:50:00",
+      "future_traffic_template_all_NaN": true,
+      "error_history_rows": 1392,
+      "error_target_range": [
+        336,
+        1727
+      ],
+      "error_ratio_and_issue_mapping_CPU_exact": true,
+      "PFN_context_rows": 2040,
+      "PFN_context_indices_seed1903_CPU_exact": true,
+      "PFN_context_target_and_label_mapping_CPU_exact": true,
+      "PFN_max_label": 1727,
+      "PFN_future_features_shape": [
+        289,
+        30,
+        32
+      ]
+    },
+    "Cisco_actual_indices_CPU_verified": {
+      "training_label_array_shape": [
+        6944,
+        128
+      ],
+      "context_cuts": [
+        128,
+        1182
+      ],
+      "max_training_label_weekday": 1309,
+      "max_training_label_original": 1599,
+      "validation_label_weekday": [
+        1310,
+        1437
+      ],
+      "validation_label_original": [
+        1600,
+        1727
+      ],
+      "train_and_validation_labels_disjoint": true,
+      "validation_target_only": true,
+      "serve_head": true,
+      "validation_after_fixed100_steps_no_refit": true
+    },
+    "worker_reuse": {
+      "Cisco_worker_byte_identical25": true,
+      "error_worker_byte_identical30": true,
+      "Cisco_error_core_differences_only_main_origin_parser": true
+    },
+    "actual_stages": [
+      {
+        "stage": "cisco",
+        "returncode": 0,
+        "seconds": 30.84586737799691,
+        "terminal": {
+          "status": "complete",
+          "origins": [
+            1728
+          ],
+          "new_backbone_training": false,
+          "new_small_head_training": true,
+          "official_submission": false
+        }
+      },
+      {
+        "stage": "error",
+        "returncode": 0,
+        "seconds": 10.701512538013048,
+        "terminal": {
+          "status": "complete",
+          "origins": [
+            1728
+          ],
+          "new_backbone_training": false,
+          "new_small_head_training": false,
+          "official_submission": false
+        }
+      },
+      {
+        "stage": "pfn",
+        "returncode": 0,
+        "seconds": 8.788317544967867,
+        "terminal": {
+          "status": "complete",
+          "one_late_fit": true,
+          "official_submission": false
+        }
+      }
+    ],
+    "weights_and_output_CPU_checks": {
+      "theta25_exact_original39": true,
+      "theta30_exact_original11": true,
+      "formal11basis_exact": true,
+      "final_prediction_formula_exact": true,
+      "historical_replay_saved_receipt_all3_bitwise": true,
+      "new_truth_risk_scoring_in_replay": false
+    },
+    "CSV": {
+      "path": "Z:\\Allen's document\\大二\\AIE1903\\数据竞赛\\track_cell30\\rounds\\roadmap_allfive_1pct_20261112\\export_batch30_20261112\\cell30_BATCH30_PROTECTED_WEEKDAY_DEPLOYMENT_UNQUALIFIED_1728_20261112.csv",
+      "sha256": "6a2d70ecb0cdbcbba4b6939e6f092cd3be107c127015854d6c0a584c27bbbdb2",
+      "numeric_shape": [
+        289,
+        30
+      ],
+      "template_timestamps_and_column_order_exact": true,
+      "finite_nonnegative": true,
+      "saved_prediction_round_trip_bitwise_equal": true,
+      "maximum_serialization_abs_error": 0.0
+    },
+    "final_state": {
+      "status": "csv_exported_research_unqualified",
+      "newCSV_created": true,
+      "performance_qualified": false,
+      "accepted_upgrade": false,
+      "official_submission": false,
+      "newCSV_official_score_available": false,
+      "paused_optimization_goal_resumed": false
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "records": [
+    {
+      "origin": 1728,
+      "maximum_absolute_difference": 3.725290298461914e-09,
+      "cold_load_and_first_prediction_seconds": 1.1582085639238358
+    }
+  ],
+  "device": "cuda",
+  "status": "Unchanged accuracy, runtime optimization only",
+  "scope": "Per-call history feature construction, tree + three old LSTMs + full fusion. Verified foundation forecast cache preloaded; foundation model inference excluded.",
+  "timing": "3 warmups, 20 synchronized repetitions per method; cold time includes loading reference implementation for comparison",
+  "source_sha256": {
+    "inference.py": "32151f1ecce12e03cc64f23321ed9beefd78ccdaaef5a5588af7841956e0a1b1",
+    "fast_pipeline.py": "32718580f5112cf5488dd1a66193f16e222584021c4e5d297ba3c5207b5bc13f",
+    "gpu_tree.py": "08fc3386756faf0e61a9aa2dd3a1af002e8e3d50e374fa4deca2bf3a9801cf5d",
+    "speed.py": "f0e605cc1c038beeff2090d2469f64dca6b9ed2320600ef10c05db2b8ca18d19"
+  },
+  "output": {
+    "file": "runs/accelerated_final/candidate.csv",
+    "sha256": "9855ce73cb3641a7ab27770758baf472dc981825d3336db0cb74b60f26ad3f0f",
+    "submitted": false
+  }
+}

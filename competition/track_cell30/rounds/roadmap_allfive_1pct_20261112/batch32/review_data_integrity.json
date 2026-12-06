@@ -1,0 +1,163 @@
+{
+  "role": "data_integrity",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "review_finalized": true,
+  "blockers": [
+    {
+      "scope": "performance",
+      "detail": "cross_cell and frozen22 own_only actual signed5 FIT outputs equal source (all coefficients zero), minimum five-risk gain0%, below0.1%; increment0pp below0.01pp. No1439 qualifies."
+    }
+  ],
+  "findings": [
+    {
+      "id": "D01",
+      "severity": "info",
+      "title": "30预测列own-first重排正确，无future truth特征",
+      "detail": "每Cell indices精确为[j]+原Cell序中除j外的29列，覆盖0..29无重复。raw/query矩阵均来自冻结Substantial同一source/horizon的全30Cell点预测，其他Cell当前真实y从未拼入feature。训练沿用525/814个visible去重past时间，maxlabel860/1149；raw mean/std floor1、intercept、own target scale mean(p_j)、epsilon=.01median(y_j)/scale与保存参数逐位一致。31维为1截距+30预测，不是31条独立数据或新日期。祖先source旧数据继承未改变。"
+    },
+    {
+      "id": "D02",
+      "severity": "info",
+      "title": "31维损失/梯度/Hessian与22同目标一致",
+      "detail": "复用22已验证的half MSE或smooth-abs+.05||beta||²，risk权重1/1/1y/true300k/y/true1m/y按有效样本mean1。300个保存31系数均finite/success，独立重算objective及g∞元数据误差0，最大g∞9.999943516195278e-6<=1e-5。独立31×31 full Hessian与22 generic函数最大差2.85e-14，最小实际特征值.10000046435>=ridge .1；用新31维实际MSE及MAPE目标的第0/30列梯度有限差分核Hessian，最大差2.97e-8。无hardcoded12维错误。"
+    },
+    {
+      "id": "D03",
+      "severity": "info",
+      "title": "预设一次Newton规则与最终参数可验",
+      "detail": "仅两组使用预登记single Newton：861/Cell23/MAPE g∞1.23854555438e-5→2.48395827344e-10，1150/Cell2/MAPE 1.08372040167e-5→3.19120112280e-10，均恰1步，最终参数独立达原阈值。实现用同目标analytic Hessian且objective不增(+1e-12)断言，若仍失败写ABORTED并在FIT前停止；最终无ABORTED。修正前完整beta和前后objective未序列化，不能独立逐值重放那两步或下降量；最终objective/gradient/Hessian/head充分可复核，未为补记录重跑optimizer。"
+    },
+    {
+      "id": "D04",
+      "severity": "info",
+      "title": "保存参数重建head和frozen控制准确",
+      "detail": "按31维query标准化、保存beta乘own physical scale、±15%own source cap独立重建两个289×30×5 head，与fit_heads逐位一致，最大点幅度15%。冻结22 own_only结果字典逐位/逐字段相同，未refit控制。扩展信息与有效容量同时变化已在计划明示，不能称等活跃容量因果对照。300小头仍是两个开发时间窗，审查没有重训/读取旧Grid源。"
+    },
+    {
+      "id": "D05",
+      "severity": "info",
+      "title": "真实零收益和拒绝准确",
+      "detail": "新cross_cell split/signed权重全0，合成输出与原source逐位相同，因此MAE/RMSE和truth300k/1m百分比五项gain全部恰0；reported -2.22e-14%等为共享risk浮点噪声。increment0、eligible=false、late=false、accepted=false、official=false及无1439/results/predictions一致。零组合终态不是其他跨Cell模型不存在可行方向的全局证明。"
+    }
+  ],
+  "next_directions": [
+    "关闭固定31维dense crossCell ridge配方，保持0晋级、无1439/CSV/官网，不据FIT改Cells、正则、solver或head。",
+    "保留两次Newton修正前状态未序列化的限制，不为补审计重训；最终参数/导数/输出证据已充分。",
+    "复用22损失和旧visible来源证据，无需重复旧bank或数据审计。"
+  ],
+  "evidence": {
+    "scope": "仅新增32 own-first预测向量/31维保存参数、实际loss/gradient/Hessian、参数推理、frozen22控制与零最终输出；既有22数学及visible来源证据复用，无训练/真实数据optimizer调用、无Sunday/原始全周/GridCSV、无其他审查员输出。",
+    "files": [
+      "batch32/PREDECLARED.json",
+      "batch32/run.py",
+      "batch32/trained/{861,1150}.json",
+      "batch32/fit_heads.npz",
+      "batch32/selection.json",
+      "既有22 loss/Hessian/own_only frozen selection、Substantial预测与许可weekday_train"
+    ],
+    "independent_new31dim_parameter_data_Hessian_and_output_checks": {
+      "records": {
+        "861": {
+          "training_unique_times": 525,
+          "max_training_label": 860,
+          "all30_ownfirst_originalother_order_exact": true,
+          "feature_source": "frozen30Cell forecast vectors, not truth",
+          "normalization_target_scale_epsilon_exact": true,
+          "dimension_with_intercept": 31,
+          "models": 150,
+          "max_final_gradient": 9.694907832846175e-06,
+          "max_objective_relative_error": 0,
+          "saved_heads_exact": true,
+          "max_physical_head_fraction": 0.15,
+          "actual_FIT_gain_pct": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "1150": {
+          "training_unique_times": 814,
+          "max_training_label": 1149,
+          "all30_ownfirst_originalother_order_exact": true,
+          "feature_source": "frozen30Cell forecast vectors, not truth",
+          "normalization_target_scale_epsilon_exact": true,
+          "dimension_with_intercept": 31,
+          "models": 150,
+          "max_final_gradient": 9.999943516195278e-06,
+          "max_objective_relative_error": 0,
+          "saved_heads_exact": true,
+          "max_physical_head_fraction": 0.15,
+          "actual_FIT_gain_pct": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "models_checked": 300,
+      "maximum_final_gradient": 9.999943516195278e-06,
+      "maximum_gradient_metadata_error": 0,
+      "max_objective_relative_error": 0,
+      "minimum_actual31Hessian_eigenvalue": 0.10000046435315181,
+      "max_Hessian_formula_absolute_error": 2.842170943040401e-14,
+      "new31dim_finite_difference_Hessian_checks": [
+        {
+          "origin": 861,
+          "cell": 0,
+          "head": 1,
+          "Hessian_columns": [
+            0,
+            30
+          ],
+          "gradient_finite_difference_max_error": 1.063371612985975e-11
+        },
+        {
+          "origin": 861,
+          "cell": 23,
+          "head": 2,
+          "Hessian_columns": [
+            0,
+            30
+          ],
+          "gradient_finite_difference_max_error": 2.9664196432577228e-08
+        }
+      ],
+      "one_Newton_saved_records": [
+        {
+          "origin": 861,
+          "cell": 23,
+          "head": 2,
+          "steps": 1,
+          "before_gradient": 1.2385455543807494e-05,
+          "recomputed_final_gradient": 2.4839582734442756e-10
+        },
+        {
+          "origin": 1150,
+          "cell": 2,
+          "head": 2,
+          "steps": 1,
+          "before_gradient": 1.0837204016705092e-05,
+          "recomputed_final_gradient": 3.1912011227985815e-10
+        }
+      ],
+      "frozen22control_exact": true,
+      "both_actual_minFIT_gain_pct": 0,
+      "cross_cell_increment_pp": 0,
+      "late_built": false,
+      "repair_replay_limit": "Pre-Newton full beta/objective not serialized; final parameter, gradient, Hessian, objective and prediction verified; no optimizer rerun."
+    },
+    "precision_limit": "Head replay exact; objective and gradient metadata errors0; Hessian finite differences only necessary new31dim columns, no refit. Pre-Newton beta/objective state absent.",
+    "terminal": {
+      "eligible_before1439": false,
+      "late1439_built_or_scored": false,
+      "accepted_upgrade": false,
+      "official_submission": false
+    },
+    "runtime": "py -3.13 -X utf8; NumPy CPU; sys.dont_write_bytecode=True"
+  }
+}

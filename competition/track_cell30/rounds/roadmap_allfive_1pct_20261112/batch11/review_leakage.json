@@ -1,0 +1,108 @@
+{
+  "role": "independent_development_leakage_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    {
+      "id": "MATCHED_ESTIMATOR_FIT_GATE_FAILED",
+      "blocks": "1439_teacher_or_scoring_and_promotion",
+      "detail": "四个固定臂最低FIT改善均小于0.1%；pfn32/pfn44对匹配树控制的增量分别约0.00740459pp/0.00146554pp，也均低于0.01pp。eligible全部false、chosen_before1439=null，无晋级资格。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "PAST_CONTEXT_LABEL_PROVENANCE",
+      "status": "pass",
+      "detail": "两个输入包的context均为2040个唯一(target,Cell)点，每Cell恰68个。独立重建batch07可见去重池及seed1903抽样，context_indices、target行、source origin和Cell逐点一致；标签最大原行分别860/1149，严格早于861/1150。context_target也与对应已选weekday真值减该source冻结base、再除1e6一致，无按标签结果选择context。"
+    },
+    {
+      "id": "FUTURE_PACKET_HAS_NO_TARGET",
+      "status": "pass",
+      "detail": "每个NPZ恰含登记的10个键：context32/44、过去context_target及其行来源、future32/44、reference和context_indices。future仅为当前预测的32/44维特征与冻结reference，无current/future truth数组；context32与context44前32维、future32与future44前32维逐点一致。新增state仍使用已审查的各origin自身前缀函数，未改其依赖边界。"
+    },
+    {
+      "id": "REMOTE_DATA_AND_CHECKPOINT_BOUNDARY",
+      "status": "pass",
+      "detail": "远程运行代码的数据入口只有inputs/{861,1150}.npz及其元数据/PREDECLARED和已存在的本地checkpoint，没有原始traffic CSV路径或读取调用。两个数值包合计3459239字节，packet/plan哈希均匹配；四个PFN输出的input/output哈希均匹配，记录的远程脚本哈希与当前源码一致。代码设置HF离线默认值、明确本地model_path并验证固定checkpoint SHA；环境记录也匹配该SHA，无新checkpoint、seed或外部API搜索路径。"
+    },
+    {
+      "id": "MATCHED_ESTIMATOR_CONTEXTS",
+      "status": "pass",
+      "detail": "PFN/tree都读取同一个输入包和同一个context_target，没有各自重采样或头特定标签选择。32/44是预声明四臂；PFN固定seed1903、2个内部estimators和256查询块，tree固定60轮并拟合mean+21 quantiles。日志与TERMINAL记录四个GPU fit完成，88个树模型文件一致。比较应按完整分布估计recipe解释，不能称只改变架构的因果证明。"
+    },
+    {
+      "id": "FIT_EVALUATION_AND_NO_LATE_BRANCH",
+      "status": "pass",
+      "detail": "evaluate_fit先仅由预测分布/reference构造共同物理风险动作和15%delta cap，再在861/1150真值上记录standalone及固定signed混合拟合。该真值是登记过的FIT标签，不是盲测；local评估虽加载完整weekday文件，但没有调用1439 truth切片、训练或评分。selection在FIT后冻结，全部臂不合格；无1439命名产物、正式CSV或提交路径。"
+    },
+    {
+      "id": "SUNDAY_AND_LEGACY_INHERITANCE",
+      "status": "pass_with_limits",
+      "detail": "新包标签只来自已验证weekday观测，remote仅见过去context标签；旧Substantial、native21/LoRA及R65/R81特征可能继承Sunday和旧超参数选择，计划及输入metadata均已标明legacy_parent_inheritance。没有新Sunday观测读取；这不撤销旧父链完整OOF或已曝光开发窗限制。"
+    },
+    {
+      "id": "FIXED_REJECTION_AND_INTERPRETATION",
+      "status": "limitation",
+      "detail": "四臂及匹配增量门槛预先列明，实际结果按原门槛拒绝。小幅PFN FIT改善不增加独立日期，不证明1439泛化或官方收益；本批也未重构精确历史Second。batch10未late的既有记录无需因本次新路径重审或改写。"
+    }
+  ],
+  "next_directions": [
+    "保留四臂失败结果及远程完成记录，不构建/评分1439，不导出正式CSV或提交。",
+    "继续以固定的context行来源、相同抽样和物理残差尺度进行任何新对照；如更改context、模型或动作规则，先另行预声明。",
+    "报告同时保留过去标签边界和旧父模型继承说明，不将本次context拟合或已曝光FIT窗口称为独立验证。"
+  ],
+  "evidence": {
+    "review_method": "只审PREDECLARED、prepare、run_remote、tree_control、evaluate_fit、selection、输入/运行元数据及必要产物。用纯visible_rows和固定seed重建抽样，用已选weekday行核对物理残差；未导入或运行训练/求解入口、未读Sunday观测或他人审查、未连接服务器重训/提交。复用此前state与标签边界，只写本文件。",
+    "key_locations": [
+      "PREDECLARED.json:6-13",
+      "prepare.py:16-31",
+      "run_remote.py:2-6,21-55",
+      "tree_control.py:11-30",
+      "evaluate_fit.py:14-24,29-58",
+      "inputs/{861,1150}.json",
+      "trained_pfn/environment.json",
+      "TERMINAL.json",
+      "run.log"
+    ],
+    "packet_checks": {
+      "861": {"context_points":2040,"per_cell":68,"unique_target_cell_points":2040,"min_label":336,"max_label":860,"all_labels_before_origin":true},
+      "1150": {"context_points":2040,"per_cell":68,"unique_target_cell_points":2040,"min_label":337,"max_label":1149,"all_labels_before_origin":true},
+      "both_seed1903_indices_exact": true,
+      "both_row_source_cell_provenance_exact": true,
+      "both_selected_weekday_residual_targets_match": true,
+      "both_context_shapes": [[2040,32],[2040,44]],
+      "both_future_shapes": [[289,30,32],[289,30,44]],
+      "both_reference_shapes": [289,30],
+      "both_32_feature_blocks_equal_44_prefix": true,
+      "no_future_target_key": true,
+      "both_reference_match_frozen_substantial": true,
+      "both_packet_and_plan_hashes_match": true,
+      "two_packet_total_bytes": 3459239
+    },
+    "run_checks": {
+      "four_PFN_input_output_metadata_hashes_match": true,
+      "remote_script_hash_matches_recorded_execution": true,
+      "checkpoint_sha256": "2ab5a07d5c41dfe6db9aa7ae106fc6de898326c2765be66505a07e2868c10736",
+      "terminal_status": "complete",
+      "completed_GPU_fits": 4,
+      "tree_model_files": 88,
+      "1439_named_artifacts": 0
+    },
+    "qualification": {
+      "tree32_min_fit_gain_pct": -2.220446049250313e-14,
+      "tree44_min_fit_gain_pct": -2.220446049250313e-14,
+      "pfn32_min_fit_gain_pct": 0.0074045924319476875,
+      "pfn44_min_fit_gain_pct": 0.0014655362589266474,
+      "pfn32_matched_increment_pp": 0.007404592431969892,
+      "pfn44_matched_increment_pp": 0.0014655362589488519,
+      "required_min_fit_gain_pct": 0.1,
+      "required_PFN_matched_increment_pp": 0.01,
+      "eligible_arms": [],
+      "chosen_before1439": null,
+      "selection_frozen": true,
+      "late1439_built_or_scored": false,
+      "accepted_upgrade": false,
+      "official_submission": false
+    }
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "sources": {
+    "lstm_flatness_seeds_20261018/seeds.py": "fc6dc1f05e3906c334a55b91206442996bb9e81ab4402003bd478e3425be345a",
+    "lstm_flatness_seeds_20261018/evaluate.py": "656faa61439c2057a447f6f7b79137763d763e089f4ff9b72a833bfcb49f8140",
+    "lstm_flatness_seeds_20261018/checks.py": "dc48c049607531975bffa08c626cf8aad83b2d1d0aacda734d5a64301df178c6",
+    "lstm_flatness_seeds_20261018/protocol.json": "70a3c54d8de5fc42ba29d591c8ffaca44f6742c251d30a1e040728150833b6f7",
+    "lstm_flatness_20261018/flatness.py": "5c7e3da0f095c22c4555d8cdb7107f154bf28e1b059dda3ea72b86618d5bb625",
+    "lstm_flatness_20261018/evaluate.py": "557814bd8a1411cd222f84b1e5923e7752c0de32144af890fbd6a904bf521ae8",
+    "lstm_flatness_20261018/checks.py": "10afdbde457b4bd164e4679c13439f19f47103d357359825966ef886b83ae138",
+    "lstm_flatness_20261018/protocol.json": "cb2cd3d440b00fae04a6a6bcf5f58c048d1c6d1e7eb2f4199fbf94be33dc3468",
+    "lstm_accuracy_next/accuracy.py": "12d966d7fd49848eede5db7b9fd81f2fe37b9748554fc87095784d46c93c3c54",
+    "lstm_pure_next/pure_lstm.py": "ca9a8c8d2a0aef1c3d13c726b16de6def897961bf36d84804596abd49d9a61e8",
+    "lstm_scratch/lstm_lab/core.py": "ae9cb7afa88ddec1b4a6e96a897c4a314aa84e54237650e63e99656eac212969",
+    "lstm_flatness_20261018/runs/registration.json": "078a6483c82e65676b635d729e1945d205718aca3a8a52c3f4d3df87fb1c8520",
+    "lstm_flatness_20261018/runs/frozen.json": "9a7674c1c09a81899ab5de514d591badc4db8d3429e991179d2aa06de30d2f53"
+  },
+  "checks": [
+    {
+      "role": "candidate",
+      "seed": 1903,
+      "short_step_bitwise_old_runner_equivalence": true,
+      "same_next_rng": true,
+      "same_rho_loss_dropout": true,
+      "prefix_prediction_invariance": true,
+      "reload_exact": true
+    },
+    {
+      "role": "control",
+      "seed": 1903,
+      "short_step_bitwise_old_runner_equivalence": true,
+      "same_next_rng": true,
+      "same_rho_loss_dropout": true,
+      "prefix_prediction_invariance": true,
+      "reload_exact": true
+    },
+    {
+      "role": "candidate",
+      "seed": 2026,
+      "short_step_bitwise_old_runner_equivalence": true,
+      "same_next_rng": true,
+      "same_rho_loss_dropout": true,
+      "prefix_prediction_invariance": true,
+      "reload_exact": true
+    },
+    {
+      "role": "control",
+      "seed": 2026,
+      "short_step_bitwise_old_runner_equivalence": true,
+      "same_next_rng": true,
+      "same_rho_loss_dropout": true,
+      "prefix_prediction_invariance": true,
+      "reload_exact": true
+    }
+  ],
+  "matched_initial_state_sha256": {
+    "candidate/42": "9d25ad8e6707ad12ab2b1efe5081621942b909007cd129b75e8e2b2e977384c5",
+    "control/42": "9d25ad8e6707ad12ab2b1efe5081621942b909007cd129b75e8e2b2e977384c5",
+    "candidate/1903": "5488d3a298faafc8bfbb4847bb0d9564d60acec14807a8abc14e416a2021d030",
+    "control/1903": "5488d3a298faafc8bfbb4847bb0d9564d60acec14807a8abc14e416a2021d030",
+    "candidate/2026": "c7e273347cb75211fe7eaeae6d7f5d5ce0e7f09ff2ed96fa7f6e31a6c0065a60",
+    "control/2026": "c7e273347cb75211fe7eaeae6d7f5d5ce0e7f09ff2ed96fa7f6e31a6c0065a60"
+  },
+  "swa_samples": 56,
+  "swa_final_integer": 600,
+  "old_initial_state_sha256": {
+    "candidate/720": "66f012a6a181cbf5021f8599ccb7ebec6fb6815e59f7fc6efd94a038c9b9dafd",
+    "candidate/864": "66f012a6a181cbf5021f8599ccb7ebec6fb6815e59f7fc6efd94a038c9b9dafd",
+    "candidate/1008": "66f012a6a181cbf5021f8599ccb7ebec6fb6815e59f7fc6efd94a038c9b9dafd",
+    "control/720": "66f012a6a181cbf5021f8599ccb7ebec6fb6815e59f7fc6efd94a038c9b9dafd",
+    "control/864": "66f012a6a181cbf5021f8599ccb7ebec6fb6815e59f7fc6efd94a038c9b9dafd",
+    "control/1008": "66f012a6a181cbf5021f8599ccb7ebec6fb6815e59f7fc6efd94a038c9b9dafd"
+  },
+  "old_cpu_cross_build_initial_hash_equal": false,
+  "cross_build_initial_bitwise_equality_not_required": true,
+  "sampler_shape": [
+    600,
+    4
+  ],
+  "seed42_reused_files": 18,
+  "step289_prefix_checked": true,
+  "equal_prediction_mean_float64": true,
+  "selection_epsilon_checked": true,
+  "cpu_only": true,
+  "new_development_scores_read": false,
+  "gpu_started": false,
+  "environment": {
+    "torch": "2.11.0+cpu",
+    "numpy": "2.4.1"
+  }
+}

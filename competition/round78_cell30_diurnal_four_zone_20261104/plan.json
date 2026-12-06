@@ -1,0 +1,35 @@
+{
+  "study": "R78 Cell 30 Diurnal-Phase Conditioned 4-Zone Synthesis & Multi-Family Relative-Risk Tree",
+  "reference": "R48 R45_style_causal_rebuild (frozen) & R64/R65 7-family Pareto baselines",
+  "diurnal_findings": [
+    "1. Night Trough (00:00-05:55): median flow drops to 395,767 (4.4x lower than Evening Peak 1,730,514), while sub-300k fraction jumps to 41.7% (vs 0.0% in Evening Peak).",
+    "2. Morning Rush (06:00-09:55): scale-calibrated r64_g61 overshoots morning ramp-up; routing Morning Rush to 0.65*r64_br + 0.35*r65_br eliminates morning overshoot.",
+    "3. Midday (10:00-16:55) & Evening/Late-Night Peak (17:00-23:55): 99.9%-100.0% of flows are >=300k and 83.2%-87.2% are >=1M; routing above 1.25M to 0.60*r64_g61 + 0.40*r65_tb cuts peak RMSE and MAE."
+  ],
+  "hypothesis": "Transfer the Diurnal-Phase 4-Zone Decoupled Architecture from Grid 273 (R76/R77) to Cell 30: (1) Diurnal Backbone conditioned on smooth partition of unity (w_night, w_morn, w_mid, w_eve) with hard high-peak isolation above 1.65M; (2) 5-group cell-cross-fitted LightGBM relative-risk log-ratio residual tree trained strictly on completed past weekday blocks; (3) Disjoint Zone M300k ([150k, 900k] when j_300 >= 0.28 and q20 < 650k) and Zone M1M ([800k, 1.65M] when q20 >= 600k and j_1m >= 0.35) routing to hybrid empirical + 8-model quantile specialists; (4) Night/Morning low-flow (<260k) MAPE guard.",
+  "origins": [
+    336,
+    625,
+    861,
+    1150,
+    1439
+  ],
+  "outer": [
+    861,
+    1150,
+    1439
+  ],
+  "horizon": 289,
+  "candidates": [
+    "c30_diurnal_grand_pareto",
+    "c30_diurnal_strong_relative",
+    "c30_diurnal_peak_mae_rmse"
+  ],
+  "primary": "c30_diurnal_grand_pareto",
+  "ablations": [
+    "c30_diurnal_strong_relative",
+    "c30_diurnal_peak_mae_rmse"
+  ],
+  "no_current_or_future_labels": true,
+  "automatic_submission": false
+}

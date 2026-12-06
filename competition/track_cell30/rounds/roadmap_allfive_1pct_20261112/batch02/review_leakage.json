@@ -1,0 +1,85 @@
+{
+  "role": "independent_development_leakage_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    {
+      "id": "PERFORMANCE_GATE_FAILED",
+      "blocks": "promotion_or_formal_export",
+      "detail": "E07/E08/E09/E10 的全部配对与 R65/R81 跨父比较均未通过原逐窗五指标至少改善 0.01% 门槛；accepted_upgrades=0。协议通过仅适用于开发集机制诊断的数据隔离与固定比较，不代表性能合格。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "NO_NEW_SUNDAY_OR_TRAINING",
+      "status": "pass",
+      "detail": "新增入口只调用已审查的 batch01 replay/quantile 包装器，读取 weekday_train.csv、已验证的 weekday truth、冻结预测和冻结分位数。没有旧全周 CSV 入口、新教师、新训练或权重优化调用。旧冻结父预测/分位数可继承 Sunday，但新增时钟与经验统计仍只使用已观察 weekday 前缀。"
+    },
+    {
+      "id": "PREFIX_AND_CONTROL",
+      "status": "pass",
+      "detail": "每个原 origin o 使用 frame.iloc[:o-290] 填入 prefix[290:o]，empirical_weekday 也只用该前缀；目标时间戳仅提供日历时钟。predictions.npz 内三个 control 与 batch01 的 correct-slot 预测逐点完全相同。复用 batch01 已有效的输入哈希、缓存截止和安全 AST 提取证据；本批无 conditional/OOF 重训练路径。"
+    },
+    {
+      "id": "FIXED_PREDECLARED_CONTRASTS",
+      "status": "pass",
+      "detail": "结果只包含登记的四种模式和固定 ultra_mae_rmse 头。E07 只替换低风险阈值，E08 只替换高风险阈值，E09 只去掉 10000 逆权重下限；E10 使用原 14 个模型及总和为 1 的原权重、每模型 33 点支持，并保留原 barycenter q33 给下游门控。factory 不接收 truth；评分位于预测生成之后，无按标签选择处理、窗口或父模型的分支。跨父 additive delta 已在本批预先登记。"
+    },
+    {
+      "id": "E10_ASSERTION_REPAIR",
+      "status": "pass_with_recorded_provenance",
+      "detail": "当前 E10 先累加各模型未裁剪的 raw quantile barycenter，再最终裁剪并断言与原 q33 一致；各混合支持独立裁剪到 1。这与原头的 q33 运算顺序相符。batch01/CLARIFICATIONS.json 记录此前未完成运行由此断言发现顺序错误，并在首次保存处理成绩前修正。当前源码未见按成绩调整该逻辑；该修复按重构一致性纠错处理。"
+    },
+    {
+      "id": "E11_NATIVE_LEVEL_CLAIM",
+      "status": "resolved_reporting_issue",
+      "detail": "PREDECLARED.json:13 将原生缓存概括为 0.10–0.90 不完整。最小 complete.json 检查显示 14 个规格中 10 个为 0.1–0.9，t0beta/asinh、t0beta/log、timestral/raw、t0gamma/log 四个实际为 0.01–0.99、21 个 levels，三个 origin 一致。最终 batch02/CLARIFICATIONS.json 已保留原登记并纠正为 30/42 个窄尾、12/42 个宽尾，说明初查仅覆盖两项。本批 E07–E10 仍只在 0.1–0.9 上重采样 33 点，数值未改，E11 未运行；不能再因假定原生缓存全部缺尾部阻塞 E11，另行预声明其使用方式即可。"
+    },
+    {
+      "id": "REUSED_WINDOWS_AND_INHERITANCE",
+      "status": "limitation",
+      "detail": "861/1150/1439 仍是复用的三个旧开发窗，不是新盲测。batch01 已记录的冻结父规则选择、完整外层 OOF 限制和非精确历史 Second 限制继续适用。E09 在这三个窗口逐点等于 control，只能说明本次处理未改变当前输出，不能泛化为所有场景的理论等价。"
+    }
+  ],
+  "next_directions": [
+    "保留全部四种固定比较及失败门槛，不晋级、不提交；局部风险改善只作后续假设来源。",
+    "沿用最终 E11 来源澄清，区分当前头使用的 0.1–0.9 支持和部分缓存实际存在的原生尾部。推进 E11 前另行登记只使用实际可用尾部的匹配比较，继续遵守现有 weekday/冻结输入边界。",
+    "后续仍将三个窗口标为旧开发证据；不得将跨父诊断、原生缓存尾部元数据或本批 control 复现称为独立泛化验证。"
+  ],
+  "evidence": {
+    "review_method": "只读审查 PREDECLARED.json、risk_experiment.py、results.json、predictions.npz 及最终 CLARIFICATIONS.json；沿用 batch01 已有效边界证据，只追加必要的预测数组与 complete.json 元数据检查。未读 Sunday 数值、训练、提交或其他审查员输出；只写本文件。",
+    "reused_boundary_evidence": "batch01/review_leakage.json：weekday 文件/代理/bank 哈希、逐 origin 截止、AST 提取与冻结继承说明。",
+    "key_locations": [
+      "PREDECLARED.json:4-14",
+      "risk_experiment.py:4-6,11-41,44-82",
+      "batch01/replay_r81.py:20-27,47-65,72-100",
+      "batch01/common.py:32-48",
+      "batch01/CLARIFICATIONS.json:batch02_preperformance_failure",
+      "batch02/CLARIFICATIONS.json:native_tail_source_correction,impact_on_completed_E07_to_E10,preperformance_error"
+    ],
+    "prediction_inventory": {
+      "keys_count": 15,
+      "keys_exactly_three_origins_times_control_plus_four_modes": true,
+      "all_arrays_shape": [289, 30],
+      "all_arrays_finite_and_ge_1": true,
+      "controls_exactly_match_batch01": {"861": true, "1150": true, "1439": true},
+      "changed_points": {
+        "E07_mask300": {"861": 449, "1150": 393, "1439": 385},
+        "E08_mask1m": {"861": 2265, "1150": 2501, "1439": 2412},
+        "E09_inverse": {"861": 0, "1150": 0, "1439": 0},
+        "E10_mixture": {"861": 5235, "1150": 5306, "1439": 5267}
+      }
+    },
+    "E10_specs": {"models": 14, "original_weights_sum": 1.0, "points_per_model": 33, "used_probability_range": [0.1, 0.9]},
+    "native_metadata_ranges_across_three_origins": {"0.1_to_0.9": 30, "0.01_to_0.99": 12},
+    "gate_summary": {
+      "paired_gate_passes": 0,
+      "paired_gate_comparisons": 4,
+      "cross_parent_gate_passes": 0,
+      "cross_parent_gate_comparisons": 8,
+      "accepted_upgrades": 0,
+      "official_submissions": 0,
+      "E11_executed": false
+    }
+  }
+}

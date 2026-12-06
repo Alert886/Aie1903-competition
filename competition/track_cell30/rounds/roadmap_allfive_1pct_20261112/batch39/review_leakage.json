@@ -1,0 +1,112 @@
+{
+  "role": "independent_development_leakage_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    "sequential_domain minFIT=0.0423007941563025%，未达0.1%；相对冻结控制增量=-0.009058596891053927个百分点，未达0.01个百分点。应关闭，不进入1439。"
+  ],
+  "findings": [
+    {
+      "id": "L39-01",
+      "status": "pass",
+      "finding": "新初始化只载38固定step300 public-domain adapter及其原公共base，adapter SHA与38 ADAPTER_FREEZE和实际文件完全相同。39没有重新采样或训练公共语料，也没有读取公共raw/held目标或39外FIT真实标签来计算派生参数。prepare读取38的来源/筛选状态元数据作为既有父来源记录，不把这些数值作为训练特征。38失败未被追认。"
+    },
+    {
+      "id": "L39-02",
+      "status": "pass",
+      "finding": "先canonical FP32 merge导出domain_base，再由服务器逐state tensor断言reload bitwise相同，DOMAIN_BASE receipt保留模型/config SHA。随后只重绑定core.WEIGHTS。两个local fit均记录该派生模型SHA，smoke及两个step300 adapter_config均指向实际domain_base路径；没有误加载原公共base或38adapter路径作为新PEFT基座。"
+    },
+    {
+      "id": "L39-03",
+      "status": "pass",
+      "finding": "复用34repair01 core逐字节同SHA。两个输入NPZ、target/aux normalizers、实际prepared矩阵和各300draw均与34target30相同。861实际训练最大原行859<861；1150为1148<1150，cut/289标签窗口边界未变化。历史全217包仍只由同一core选first30+clock参与模型，未加入新数值特征、当前真实y或Sunday观测。"
+    },
+    {
+      "id": "L39-04",
+      "status": "pass",
+      "finding": "1次未评分2step smoke的三预测字段保留并通过原rtol1e-5/atol1，两个fresh reload bitwise一致；正式两模型重新从同一domain_base初始化，seed1903、300步。仅新lora_*可训练，实际adapter只有有限LoRA张量各1,206,912参数；派生base被冻结，没有privateFIT后refit或checkpoint选择。"
+    },
+    {
+      "id": "L39-05",
+      "status": "pass",
+      "finding": "两个raw21Q文件、adapter和输入SHA匹配，时间/target顺序正确；保存FIT方向由原native支持decoder、已知SourceS及固定15%cap逐项精确重构。真实外FIT标签只在模型固定后的06 signed拟合中使用，不进入预测支持路由或派生基座。"
+    },
+    {
+      "id": "L39-06",
+      "status": "inheritance_retained",
+      "finding": "公共38语料的train内/跨原始held复制、固定六目标检查、foundation预训练曝光未知等既有解释继续继承；本次不重审或重读公共raw。采用该父权重的实验选择已暴露38开发结果，总公共训练计算更多，不称等总成本或新独立盲测。最终SourceS旧Sunday/开发选择继承保留，新weekday更新不洗白旧父。"
+    },
+    {
+      "id": "L39-07",
+      "status": "rejected_as_required",
+      "finding": "绝对及增量门槛双失败，chosen_before1439=null、eligible_before1439=false、selection_frozen=true、late1439_built_or_scored=false、accepted_upgrade=false、official_submission=false。无1439或CSV，固定sequential-transfer recipe关闭。"
+    }
+  ],
+  "next_directions": [
+    "保持39绝对输出候选拒绝；不按该FIT改公共/本地步数、loss、rank、seed或初始化。后续预登记40的独立缓存差分不追认39成功。"
+  ],
+  "evidence": {
+    "scope": "只审39新初始化/PEFT路径及相同本地prefix训练，不重复38公共数据全审；未读公共raw/held目标、39外FIT真值、任务Sunday或他审报告，未GPU/训练/solver；只写本review。",
+    "static_sources": [
+      "PREDECLARED.json与PUBLIC_PARENT.json：固定38权重作为唯一初始化差异，旧失败保留。",
+      "run_remote.py：导出state并逐tensor reload断言，然后core.WEIGHTS=domain_base；新训练仅调用未改34core。",
+      "prepare.py、CORE_REUSE.json和evaluate.py：匹配34 input/norm/prepared/draw、实际PEFT路径，旧06双门槛和拒绝。"
+    ],
+    "initialization": {
+      "parent_adapter_sha256": "822d6c9963461fdb8328e8ef43b1bd3612234893d17d7399da287aa4403a7668",
+      "derived_model_sha256": "765eb255bbbdfe7bbcaca7897cc92d73dbffccff3463f43e6bb17cbcc6b15541",
+      "derived_config_sha256": "26207068f4631569b58893cc097c81f9f8685d9cc1c5b532c5ddf60b767b8c7a",
+      "server_state_tensor_reload_bitwise_receipt": true,
+      "public_training_repeated": false,
+      "same_derived_base_hash_in_both_local_fits": true,
+      "smoke_and_final_PEFT_base_path": "/root/aie1903/roadmap_cell30_batch39_20261112/domain_base"
+    },
+    "matched_local_training": {
+      "core34_sha256": "8c0ef03c8ce695f5c32824dd99cb3b41e2287a99911b0ebed858ca63f72cad24",
+      "worker_sha256": "9c34884f6a69614cd5aa295d812cb3aaff93e97c53b1021e6795373f52b2c458",
+      "sources_worker_and_core_hashes_match": true,
+      "inputs_normalizers_prepared_exact34": true,
+      "all300draws_exact34": true,
+      "maximum_actual_local_labels": {
+        "861": 859,
+        "1150": 1148
+      },
+      "local_fits": 2,
+      "steps_per_fit": 300,
+      "seed": 1903,
+      "trainable_LoRA_each": 1206912,
+      "actual_adapter_tensors_finite_and_only_LoRA": true,
+      "no_additional_public_or_current_labels": true
+    },
+    "replay_and_decode": {
+      "three_smoke_fields_checked": true,
+      "original_allclose_tolerance": {
+        "rtol": 1e-05,
+        "atol": 1
+      },
+      "two_reload_fields_bitwise": true,
+      "all_native_raw_input_adapter_hashes_match": true,
+      "all_two_FIT_directions_exact_raw_decode": true,
+      "method": "CPU只比对固定artifact/NumPy decoder；派生大基座逐tensor identity复用服务器源断言/receipt，未重复加载478MB模型。"
+    },
+    "qualification": {
+      "minFIT_pct": 0.0423007941563025,
+      "increment_pp": -0.009058596891053927,
+      "chosen_before1439": null,
+      "eligible_before1439": false,
+      "selection_frozen": true,
+      "late1439_built_or_scored": false,
+      "accepted_upgrade": false,
+      "official_submission": false,
+      "numeric1439_artifacts_found": false,
+      "CSV_found": false
+    },
+    "terminal": {
+      "status": "complete",
+      "new_local300step_fits": 2,
+      "unscored2step_smoke": 1,
+      "public_training_repeated": false,
+      "official_submission": false
+    }
+  }
+}

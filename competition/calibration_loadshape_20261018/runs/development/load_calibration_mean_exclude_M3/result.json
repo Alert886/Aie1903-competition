@@ -1,0 +1,111 @@
+{
+  "name": "load_calibration_mean_exclude_M3",
+  "group": "load_calibration",
+  "excluded": 3,
+  "balanced": false,
+  "coefficients": [
+    -0.005,
+    -0.00035989302555486564,
+    0.0022962795958541347
+  ],
+  "directions": [
+    "cal_band0",
+    "cal_band1",
+    "cal_band2"
+  ],
+  "nshape": 0,
+  "solver_success": true,
+  "solver_message": "Optimization terminated successfully",
+  "iterations": 6,
+  "min_constraint": -2.220446049250313e-16,
+  "feasible": true,
+  "eligible": false,
+  "current": {
+    "mean_gain_percent": 0.015353409828500197,
+    "metric_gain_percent": {
+      "MAE": 0.02860489075723338,
+      "RMSE": 0.03453342139625448,
+      "MAPE": 0.12096705297016674,
+      "M3": -0.10733831598126464,
+      "M6": 5.551115123125783e-14
+    },
+    "metric_wins": 3,
+    "fold_wins": 3,
+    "worst_single_deterioration_percent": 0.10972640547461943,
+    "ratios": [
+      [
+        0.9996133391843954,
+        0.9995072898208748,
+        0.9988201621607431,
+        1.001032653931037,
+        0.9998101205009261
+      ],
+      [
+        0.9996794373737005,
+        0.9995316095449317,
+        0.9987737438477599,
+        1.0010902314936545,
+        1.000088804114345
+      ],
+      [
+        0.999849076719187,
+        0.9999250979923061,
+        0.9987770824023918,
+        1.0010972640547462,
+        1.0001010753847275
+      ]
+    ],
+    "eligible": false
+  },
+  "target": {
+    "mean_gain_percent": 1.165370022904777,
+    "metric_gain_percent": {
+      "MAE": 0.7467061369600736,
+      "RMSE": 0.04630951114275028,
+      "MAPE": 2.964695614548074,
+      "M3": 1.4634563708803672,
+      "M6": 0.6056824809927641
+    },
+    "metric_wins": 5,
+    "fold_wins": 2,
+    "worst_single_deterioration_percent": 1.6249343370400293,
+    "ratios": [
+      [
+        0.9842817836218624,
+        0.9903477800703986,
+        0.9310470168374512,
+        0.9726294442246163,
+        0.9885091440960392
+      ],
+      [
+        0.9902689067288548,
+        0.9920135912249186,
+        0.9903925464564807,
+        0.9893932099609715,
+        0.995798304518984
+      ],
+      [
+        1.0030481255404806,
+        1.0162493433704003,
+        0.9896195682696258,
+        0.9940736546880015,
+        0.997522076955194
+      ]
+    ],
+    "eligible": true
+  },
+  "predictions": {
+    "720": {
+      "path": "calibration_loadshape_20261018/runs/development/load_calibration_mean_exclude_M3/720.npy",
+      "sha256": "d73d9ca259d0abd75e7b3c3f41facfa35294e70858e5f1723519528188e31d08"
+    },
+    "864": {
+      "path": "calibration_loadshape_20261018/runs/development/load_calibration_mean_exclude_M3/864.npy",
+      "sha256": "f35411a3db1f7fe74a67624b8787e55f8f846152a8c50730855e9c8315d879c2"
+    },
+    "1008": {
+      "path": "calibration_loadshape_20261018/runs/development/load_calibration_mean_exclude_M3/1008.npy",
+      "sha256": "ef3e41941ecb8bc62fb982ad9e8ba65d1e19072473ef79afe2a46fc32ba071f8"
+    }
+  }
+}

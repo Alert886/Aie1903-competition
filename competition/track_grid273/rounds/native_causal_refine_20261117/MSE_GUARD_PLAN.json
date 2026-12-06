@@ -1,0 +1,14 @@
+{
+  "objective":"Repair intermediate-window RMSE transfer failure without touching future labels or sacrificing five-risk goals.",
+  "diagnosis":"Chronos high-flow median correction increased MSE in the first resolved training day as well as the next day; q60 correction decreased it. Convex MSE with nonnegative initial directional derivative cannot improve along that direction alone for any positive step.",
+  "change":"Before fitting each origin, disable high-flow and whole-forecast expert directions3,4,6,7 when their initial MSE derivative is positive on ANY already resolved past day. Keep low-flow/masked experts so they can trade small MSE costs against peak gains. This is learned eligibility from strictly past labels, not a mask on future truth.",
+  "arms":[
+    {"id":"core_full_mseguard","dimensions":6,"ridge":0.0001,"deployment_scale":1.0,"mse_sign_guard":true},
+    {"id":"core_half_mseguard","dimensions":6,"ridge":0.0001,"deployment_scale":0.5,"mse_sign_guard":true},
+    {"id":"extended_mseguard","dimensions":8,"ridge":0.0003,"deployment_scale":0.75,"mse_sign_guard":true}
+  ],
+  "causal_meta_fit":"Same exact current-parent forecast bank and target<origin cutoff as PLAN.json. Cold-start861 tie. No new official feedback or model training.",
+  "acceptance":"Same original gate: pooled all5strict, each historical window non-regression,1439all5strict. Baseline remains latest6origin. Do not accept noise-level ties as gains.",
+  "selection":"Highest minimum five pooled gain among passing arms. Previously used windows remain development evidence, not independent blind test.",
+  "verify":"Future-label and later-forecast mutation for1439, temporal target bounds, original baseline identity and exact export reproduction."
+}

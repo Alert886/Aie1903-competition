@@ -1,0 +1,2621 @@
+[
+  {
+    "backend": "v2",
+    "id": "without_seasonal_3fa53c4df9",
+    "config": {
+      "name": "without_seasonal",
+      "kind": "lstm",
+      "lookback": 288,
+      "hidden": 256,
+      "layers": 2,
+      "patch": 12,
+      "output_patch": 12,
+      "attention": true,
+      "revin": true,
+      "decomposition": true,
+      "spatial": true,
+      "multiscale": true,
+      "seasonal": false,
+      "dropout": 0.1,
+      "input_mask": 0.0,
+      "loss": "log_mse",
+      "lr": 0.0003,
+      "weight_decay": 0.0001,
+      "batch_size": 256,
+      "precision": "fp32",
+      "seed": 42
+    },
+    "folds": [
+      {
+        "origin": 720,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/without_seasonal_3fa53c4df9/720",
+        "scores": {
+          "MAE": 354675.9739021563,
+          "RMSE": 902821.2119226115,
+          "MAPE": 58.93413891164801,
+          "M3": 38.504394178128656,
+          "M3_n": 39109,
+          "M6": 35.611152056989624,
+          "M6_n": 16690
+        },
+        "best_epoch": 4,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.0524802833707667,
+          "worst_ratio": 1.0704691768450372,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 864,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/without_seasonal_3fa53c4df9/864",
+        "scores": {
+          "MAE": 355177.4435749947,
+          "RMSE": 844771.1828120502,
+          "MAPE": 62.11075055091775,
+          "M3": 39.61768139378525,
+          "M3_n": 39424,
+          "M6": 35.16021878875805,
+          "M6_n": 16993
+        },
+        "best_epoch": 2,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.1496429979977687,
+          "worst_ratio": 1.344568307676255,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 1008,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/without_seasonal_3fa53c4df9/1008",
+        "scores": {
+          "MAE": 345671.0106691746,
+          "RMSE": 784366.1356433432,
+          "MAPE": 54.098158982698095,
+          "M3": 39.90746018555883,
+          "M3_n": 39316,
+          "M6": 35.61221561414793,
+          "M6_n": 17181
+        },
+        "best_epoch": 4,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.0402150034033908,
+          "worst_ratio": 1.1103275996960882,
+          "wins": 1,
+          "passes": false
+        }
+      }
+    ],
+    "rank_key": [
+      1.0807794282573087,
+      1.344568307676255,
+      2059364
+    ]
+  },
+  {
+    "backend": "v2",
+    "id": "loss_pinball_7a2245cfc4",
+    "config": {
+      "name": "loss_pinball",
+      "kind": "lstm",
+      "lookback": 288,
+      "hidden": 256,
+      "layers": 2,
+      "patch": 12,
+      "output_patch": 12,
+      "attention": true,
+      "revin": true,
+      "decomposition": true,
+      "spatial": true,
+      "multiscale": true,
+      "seasonal": true,
+      "dropout": 0.1,
+      "input_mask": 0.0,
+      "loss": "pinball",
+      "lr": 0.0003,
+      "weight_decay": 0.0001,
+      "batch_size": 256,
+      "precision": "fp32",
+      "seed": 42
+    },
+    "folds": [
+      {
+        "origin": 720,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/loss_pinball_7a2245cfc4/720",
+        "scores": {
+          "MAE": 381493.12631709484,
+          "RMSE": 951795.6351731478,
+          "MAPE": 61.26729831483825,
+          "M3": 41.967356604280035,
+          "M3_n": 39109,
+          "M6": 38.64096586356142,
+          "M6_n": 16690
+        },
+        "best_epoch": 1,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.1251054606109907,
+          "worst_ratio": 1.1531718715453154,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 864,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/loss_pinball_7a2245cfc4/864",
+        "scores": {
+          "MAE": 378413.50239850633,
+          "RMSE": 927118.1372846918,
+          "MAPE": 57.07497967076487,
+          "M3": 40.07248146101855,
+          "M3_n": 39424,
+          "M6": 38.79249311074937,
+          "M6_n": 16993
+        },
+        "best_epoch": 1,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.1884738483647976,
+          "worst_ratio": 1.2355543629063912,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 1008,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/loss_pinball_7a2245cfc4/1008",
+        "scores": {
+          "MAE": 365476.1813830083,
+          "RMSE": 855975.3759289267,
+          "MAPE": 54.81557135013808,
+          "M3": 39.48369674330788,
+          "M3_n": 39316,
+          "M6": 38.31631747835927,
+          "M6_n": 17181
+        },
+        "best_epoch": 1,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.0864294819973663,
+          "worst_ratio": 1.1368280377469395,
+          "wins": 0,
+          "passes": false
+        }
+      }
+    ],
+    "rank_key": [
+      1.1333362636577182,
+      1.2355543629063912,
+      2059364
+    ]
+  },
+  {
+    "backend": "v2",
+    "id": "without_attention_ae6220857a",
+    "config": {
+      "name": "without_attention",
+      "kind": "lstm",
+      "lookback": 288,
+      "hidden": 256,
+      "layers": 2,
+      "patch": 12,
+      "output_patch": 12,
+      "attention": false,
+      "revin": true,
+      "decomposition": true,
+      "spatial": true,
+      "multiscale": true,
+      "seasonal": true,
+      "dropout": 0.1,
+      "input_mask": 0.0,
+      "loss": "log_mse",
+      "lr": 0.0003,
+      "weight_decay": 0.0001,
+      "batch_size": 256,
+      "precision": "fp32",
+      "seed": 42
+    },
+    "folds": [
+      {
+        "origin": 720,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/without_attention_ae6220857a/720",
+        "scores": {
+          "MAE": 381714.8199833167,
+          "RMSE": 927627.9499295681,
+          "MAPE": 67.78189113835653,
+          "M3": 42.99799144030308,
+          "M3_n": 39109,
+          "M6": 37.00679327318453,
+          "M6_n": 16690
+        },
+        "best_epoch": 2,
+        "parameters": 1930361,
+        "decision": {
+          "relative_mean": 1.1380576623930563,
+          "worst_ratio": 1.1806308804099703,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 864,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/without_attention_ae6220857a/864",
+        "scores": {
+          "MAE": 368887.1610200296,
+          "RMSE": 891304.6220363546,
+          "MAPE": 58.972353008086564,
+          "M3": 40.1661537619802,
+          "M3_n": 39424,
+          "M6": 37.08815616175605,
+          "M6_n": 16993
+        },
+        "best_epoch": 3,
+        "parameters": 1930361,
+        "decision": {
+          "relative_mean": 1.1715865918826485,
+          "worst_ratio": 1.2766285414433465,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 1008,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/without_attention_ae6220857a/1008",
+        "scores": {
+          "MAE": 369457.6548417734,
+          "RMSE": 875869.6118812462,
+          "MAPE": 56.36889599614855,
+          "M3": 41.31841744416581,
+          "M3_n": 39316,
+          "M6": 37.791110456573044,
+          "M6_n": 17181
+        },
+        "best_epoch": 4,
+        "parameters": 1930361,
+        "decision": {
+          "relative_mean": 1.1066505860156888,
+          "worst_ratio": 1.149584038941745,
+          "wins": 0,
+          "passes": false
+        }
+      }
+    ],
+    "rank_key": [
+      1.138764946763798,
+      1.2766285414433465,
+      1930361
+    ]
+  },
+  {
+    "backend": "v2",
+    "id": "loss_balanced_0cd54c42d5",
+    "config": {
+      "name": "loss_balanced",
+      "kind": "lstm",
+      "lookback": 288,
+      "hidden": 256,
+      "layers": 2,
+      "patch": 12,
+      "output_patch": 12,
+      "attention": true,
+      "revin": true,
+      "decomposition": true,
+      "spatial": true,
+      "multiscale": true,
+      "seasonal": true,
+      "dropout": 0.1,
+      "input_mask": 0.0,
+      "loss": "balanced",
+      "lr": 0.0003,
+      "weight_decay": 0.0001,
+      "batch_size": 256,
+      "precision": "fp32",
+      "seed": 42
+    },
+    "folds": [
+      {
+        "origin": 720,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/loss_balanced_0cd54c42d5/720",
+        "scores": {
+          "MAE": 391026.2989696259,
+          "RMSE": 1004479.8428348398,
+          "MAPE": 61.44105242239573,
+          "M3": 43.88038181182146,
+          "M3_n": 39109,
+          "M6": 38.59214707911109,
+          "M6_n": 16690
+        },
+        "best_epoch": 5,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.153996527607694,
+          "worst_ratio": 1.1944543097598457,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 864,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/loss_balanced_0cd54c42d5/864",
+        "scores": {
+          "MAE": 379628.3524875234,
+          "RMSE": 936732.3397317292,
+          "MAPE": 56.653179401386566,
+          "M3": 41.01272742724803,
+          "M3_n": 39424,
+          "M6": 38.790538793489624,
+          "M6_n": 16993
+        },
+        "best_epoch": 1,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.1952535782201585,
+          "worst_ratio": 1.2341674913981053,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 1008,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/loss_balanced_0cd54c42d5/1008",
+        "scores": {
+          "MAE": 367080.01122995804,
+          "RMSE": 864381.719761201,
+          "MAPE": 49.69048445543031,
+          "M3": 40.15447115482906,
+          "M3_n": 39316,
+          "M6": 38.38487700979643,
+          "M6_n": 17181
+        },
+        "best_epoch": 2,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.074613702615323,
+          "worst_ratio": 1.1388621684443005,
+          "wins": 1,
+          "passes": false
+        }
+      }
+    ],
+    "rank_key": [
+      1.1412879361477253,
+      1.2341674913981053,
+      2059364
+    ]
+  },
+  {
+    "backend": "v2",
+    "id": "patch_mixer_control_3edb98e573",
+    "config": {
+      "name": "patch_mixer_control",
+      "kind": "mixer",
+      "lookback": 288,
+      "hidden": 256,
+      "layers": 2,
+      "patch": 12,
+      "output_patch": 12,
+      "attention": true,
+      "revin": true,
+      "decomposition": true,
+      "spatial": true,
+      "multiscale": false,
+      "seasonal": true,
+      "dropout": 0.1,
+      "input_mask": 0.0,
+      "loss": "log_mse",
+      "lr": 0.0003,
+      "weight_decay": 0.0001,
+      "batch_size": 256,
+      "precision": "fp32",
+      "seed": 42
+    },
+    "folds": [
+      {
+        "origin": 720,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/patch_mixer_control_3edb98e573/720",
+        "scores": {
+          "MAE": 378331.4746046611,
+          "RMSE": 960250.9045570163,
+          "MAPE": 67.30915531093538,
+          "M3": 42.84100322184797,
+          "M3_n": 39109,
+          "M6": 37.042702613434585,
+          "M6_n": 16690
+        },
+        "best_epoch": 1,
+        "parameters": 1009092,
+        "decision": {
+          "relative_mean": 1.1414947482212505,
+          "worst_ratio": 1.1723967266152597,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 864,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/patch_mixer_control_3edb98e573/864",
+        "scores": {
+          "MAE": 375829.2410676733,
+          "RMSE": 911303.5107217914,
+          "MAPE": 65.33653335655517,
+          "M3": 41.88287314265683,
+          "M3_n": 39424,
+          "M6": 36.69555535370435,
+          "M6_n": 16993
+        },
+        "best_epoch": 1,
+        "parameters": 1009092,
+        "decision": {
+          "relative_mean": 1.2161450811251813,
+          "worst_ratio": 1.4143997827338843,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 1008,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/patch_mixer_control_3edb98e573/1008",
+        "scores": {
+          "MAE": 365183.78385876166,
+          "RMSE": 854577.1250310296,
+          "MAPE": 57.42901115366282,
+          "M3": 40.569460926393205,
+          "M3_n": 39316,
+          "M6": 37.776552633968194,
+          "M6_n": 17181
+        },
+        "best_epoch": 1,
+        "parameters": 1009092,
+        "decision": {
+          "relative_mean": 1.0984412329651951,
+          "worst_ratio": 1.128746153273538,
+          "wins": 0,
+          "passes": false
+        }
+      }
+    ],
+    "rank_key": [
+      1.1520270207705423,
+      1.4143997827338843,
+      1009092
+    ]
+  },
+  {
+    "backend": "v2",
+    "id": "large_raw_256_55c64ab068",
+    "config": {
+      "name": "large_raw_256",
+      "kind": "lstm",
+      "lookback": 144,
+      "hidden": 256,
+      "layers": 2,
+      "patch": 1,
+      "output_patch": 12,
+      "attention": false,
+      "revin": false,
+      "decomposition": false,
+      "spatial": false,
+      "multiscale": false,
+      "seasonal": true,
+      "dropout": 0.1,
+      "input_mask": 0.0,
+      "loss": "log_mse",
+      "lr": 0.0003,
+      "weight_decay": 0.0001,
+      "batch_size": 256,
+      "precision": "fp32",
+      "seed": 42
+    },
+    "folds": [
+      {
+        "origin": 720,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/large_raw_256_55c64ab068/720",
+        "scores": {
+          "MAE": 378773.64382433885,
+          "RMSE": 944966.1306994637,
+          "MAPE": 67.22755695402363,
+          "M3": 43.34479165551129,
+          "M3_n": 39109,
+          "M6": 36.80937728180613,
+          "M6_n": 16690
+        },
+        "best_epoch": 1,
+        "parameters": 1908401,
+        "decision": {
+          "relative_mean": 1.139198873109033,
+          "worst_ratio": 1.179875175667232,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 864,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/large_raw_256_55c64ab068/864",
+        "scores": {
+          "MAE": 376737.6115897096,
+          "RMSE": 900395.043706986,
+          "MAPE": 66.43421657791627,
+          "M3": 41.93593589302954,
+          "M3_n": 39424,
+          "M6": 37.11914949057588,
+          "M6_n": 16993
+        },
+        "best_epoch": 8,
+        "parameters": 1908401,
+        "decision": {
+          "relative_mean": 1.2214295747578794,
+          "worst_ratio": 1.4381623368524374,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 1008,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/large_raw_256_55c64ab068/1008",
+        "scores": {
+          "MAE": 363668.16219341283,
+          "RMSE": 855196.7679662227,
+          "MAPE": 58.26223441068677,
+          "M3": 40.51641817880671,
+          "M3_n": 39316,
+          "M6": 37.11197904275239,
+          "M6_n": 17181
+        },
+        "best_epoch": 1,
+        "parameters": 1908401,
+        "decision": {
+          "relative_mean": 1.0965182676077518,
+          "worst_ratio": 1.127270368386824,
+          "wins": 0,
+          "passes": false
+        }
+      }
+    ],
+    "rank_key": [
+      1.1523822384915547,
+      1.4381623368524374,
+      1908401
+    ]
+  },
+  {
+    "backend": "v2",
+    "id": "patch_direct_570170dcd5",
+    "config": {
+      "name": "patch_direct",
+      "kind": "lstm",
+      "lookback": 144,
+      "hidden": 256,
+      "layers": 2,
+      "patch": 12,
+      "output_patch": 12,
+      "attention": false,
+      "revin": false,
+      "decomposition": false,
+      "spatial": false,
+      "multiscale": false,
+      "seasonal": true,
+      "dropout": 0.1,
+      "input_mask": 0.0,
+      "loss": "log_mse",
+      "lr": 0.0003,
+      "weight_decay": 0.0001,
+      "batch_size": 256,
+      "precision": "fp32",
+      "seed": 42
+    },
+    "folds": [
+      {
+        "origin": 720,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/patch_direct_570170dcd5/720",
+        "scores": {
+          "MAE": 380974.53362174815,
+          "RMSE": 958500.4498935023,
+          "MAPE": 67.93937930402342,
+          "M3": 43.61151919116823,
+          "M3_n": 39109,
+          "M6": 36.91545829564683,
+          "M6_n": 16690
+        },
+        "best_epoch": 1,
+        "parameters": 1888689,
+        "decision": {
+          "relative_mean": 1.1482821256906828,
+          "worst_ratio": 1.187135683469177,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 864,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/patch_direct_570170dcd5/864",
+        "scores": {
+          "MAE": 377795.70017839724,
+          "RMSE": 940307.9381774305,
+          "MAPE": 66.00859679589206,
+          "M3": 41.30005573579708,
+          "M3_n": 39424,
+          "M6": 37.568886050696584,
+          "M6_n": 16993
+        },
+        "best_epoch": 1,
+        "parameters": 1888689,
+        "decision": {
+          "relative_mean": 1.2298635558876927,
+          "worst_ratio": 1.4289485555834334,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 1008,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/patch_direct_570170dcd5/1008",
+        "scores": {
+          "MAE": 361787.1893551615,
+          "RMSE": 830906.7174340906,
+          "MAPE": 58.02631912100723,
+          "M3": 40.791897872979305,
+          "M3_n": 39316,
+          "M6": 37.05261995681386,
+          "M6_n": 17181
+        },
+        "best_epoch": 1,
+        "parameters": 1888689,
+        "decision": {
+          "relative_mean": 1.089660161985877,
+          "worst_ratio": 1.134934917976636,
+          "wins": 0,
+          "passes": false
+        }
+      }
+    ],
+    "rank_key": [
+      1.155935281188084,
+      1.4289485555834334,
+      1888689
+    ]
+  },
+  {
+    "backend": "v2",
+    "id": "batch_512_6755e8cf99",
+    "config": {
+      "name": "batch_512",
+      "kind": "lstm",
+      "lookback": 288,
+      "hidden": 256,
+      "layers": 2,
+      "patch": 12,
+      "output_patch": 12,
+      "attention": true,
+      "revin": true,
+      "decomposition": true,
+      "spatial": true,
+      "multiscale": true,
+      "seasonal": true,
+      "dropout": 0.1,
+      "input_mask": 0.0,
+      "loss": "log_mse",
+      "lr": 0.0003,
+      "weight_decay": 0.0001,
+      "batch_size": 512,
+      "precision": "fp32",
+      "seed": 42
+    },
+    "folds": [
+      {
+        "origin": 720,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/batch_512_6755e8cf99/720",
+        "scores": {
+          "MAE": 378286.59871998755,
+          "RMSE": 964150.0277873025,
+          "MAPE": 68.33951683019498,
+          "M3": 42.98394876581933,
+          "M3_n": 39109,
+          "M6": 36.95550696273141,
+          "M6_n": 16690
+        },
+        "best_epoch": 1,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.146239856009661,
+          "worst_ratio": 1.1903436532529503,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 864,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/batch_512_6755e8cf99/864",
+        "scores": {
+          "MAE": 374632.5485837464,
+          "RMSE": 930746.0050256642,
+          "MAPE": 64.40800661796503,
+          "M3": 40.96139721958462,
+          "M3_n": 39424,
+          "M6": 37.27749635275027,
+          "M6_n": 16993
+        },
+        "best_epoch": 1,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.2147631102871672,
+          "worst_ratio": 1.394299113937187,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 1008,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/batch_512_6755e8cf99/1008",
+        "scores": {
+          "MAE": 369555.8310260303,
+          "RMSE": 863760.3572473018,
+          "MAPE": 60.731062481651534,
+          "M3": 41.87869069946169,
+          "M3_n": 39316,
+          "M6": 37.37311860470939,
+          "M6_n": 17181
+        },
+        "best_epoch": 1,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.1205397004877207,
+          "worst_ratio": 1.165172273718753,
+          "wins": 0,
+          "passes": false
+        }
+      }
+    ],
+    "rank_key": [
+      1.1605142222615163,
+      1.394299113937187,
+      2059364
+    ]
+  },
+  {
+    "backend": "v2",
+    "id": "width_128_009e19e3b4",
+    "config": {
+      "name": "width_128",
+      "kind": "lstm",
+      "lookback": 288,
+      "hidden": 128,
+      "layers": 2,
+      "patch": 12,
+      "output_patch": 12,
+      "attention": true,
+      "revin": true,
+      "decomposition": true,
+      "spatial": true,
+      "multiscale": true,
+      "seasonal": true,
+      "dropout": 0.1,
+      "input_mask": 0.0,
+      "loss": "log_mse",
+      "lr": 0.0003,
+      "weight_decay": 0.0001,
+      "batch_size": 256,
+      "precision": "fp32",
+      "seed": 42
+    },
+    "folds": [
+      {
+        "origin": 720,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/width_128_009e19e3b4/720",
+        "scores": {
+          "MAE": 378562.634450636,
+          "RMSE": 962631.0729946804,
+          "MAPE": 69.56525504446797,
+          "M3": 43.1184334595567,
+          "M3_n": 39109,
+          "M6": 36.80582899425779,
+          "M6_n": 16690
+        },
+        "best_epoch": 1,
+        "parameters": 540772,
+        "decision": {
+          "relative_mean": 1.1501525791694251,
+          "worst_ratio": 1.2116936681723536,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 864,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/width_128_009e19e3b4/864",
+        "scores": {
+          "MAE": 374655.8122783355,
+          "RMSE": 922627.8224036031,
+          "MAPE": 64.04869535730025,
+          "M3": 41.25550411452756,
+          "M3_n": 39424,
+          "M6": 37.19430046055449,
+          "M6_n": 16993
+        },
+        "best_epoch": 1,
+        "parameters": 540772,
+        "decision": {
+          "relative_mean": 1.2122490380880755,
+          "worst_ratio": 1.3865207739655099,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 1008,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/width_128_009e19e3b4/1008",
+        "scores": {
+          "MAE": 370522.78585996793,
+          "RMSE": 914254.6833077944,
+          "MAPE": 57.113818357884206,
+          "M3": 41.46755535245857,
+          "M3_n": 39316,
+          "M6": 37.70473133626878,
+          "M6_n": 17181
+        },
+        "best_epoch": 2,
+        "parameters": 540772,
+        "decision": {
+          "relative_mean": 1.119882434710358,
+          "worst_ratio": 1.153733436948244,
+          "wins": 0,
+          "passes": false
+        }
+      }
+    ],
+    "rank_key": [
+      1.1607613506559529,
+      1.3865207739655099,
+      540772
+    ]
+  },
+  {
+    "backend": "v2",
+    "id": "batch_1024_2dccd1ad22",
+    "config": {
+      "name": "batch_1024",
+      "kind": "lstm",
+      "lookback": 288,
+      "hidden": 256,
+      "layers": 2,
+      "patch": 12,
+      "output_patch": 12,
+      "attention": true,
+      "revin": true,
+      "decomposition": true,
+      "spatial": true,
+      "multiscale": true,
+      "seasonal": true,
+      "dropout": 0.1,
+      "input_mask": 0.0,
+      "loss": "log_mse",
+      "lr": 0.0003,
+      "weight_decay": 0.0001,
+      "batch_size": 1024,
+      "precision": "fp32",
+      "seed": 42
+    },
+    "folds": [
+      {
+        "origin": 720,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/batch_1024_2dccd1ad22/720",
+        "scores": {
+          "MAE": 377935.396568569,
+          "RMSE": 957691.826527288,
+          "MAPE": 68.05144166684246,
+          "M3": 42.6389469621731,
+          "M3_n": 39109,
+          "M6": 36.951013980018274,
+          "M6_n": 16690
+        },
+        "best_epoch": 1,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.1415909254487775,
+          "worst_ratio": 1.1853259349801024,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 864,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/batch_1024_2dccd1ad22/864",
+        "scores": {
+          "MAE": 373251.1446859508,
+          "RMSE": 925354.380624385,
+          "MAPE": 66.2980422580196,
+          "M3": 40.965321873732954,
+          "M3_n": 39424,
+          "M6": 36.878707947736515,
+          "M6_n": 16993
+        },
+        "best_epoch": 1,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.218291993630706,
+          "worst_ratio": 1.4352144466204182,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 1008,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/batch_1024_2dccd1ad22/1008",
+        "scores": {
+          "MAE": 367493.4917864362,
+          "RMSE": 852753.8248731318,
+          "MAPE": 64.08344638789625,
+          "M3": 41.353041471998694,
+          "M3_n": 39316,
+          "M6": 36.926616210061894,
+          "M6_n": 17181
+        },
+        "best_epoch": 1,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.123417492687166,
+          "worst_ratio": 1.189035154771723,
+          "wins": 0,
+          "passes": false
+        }
+      }
+    ],
+    "rank_key": [
+      1.1611001372555498,
+      1.4352144466204182,
+      2059364
+    ]
+  },
+  {
+    "backend": "v2",
+    "id": "large_raw_512_e11d5b56d1",
+    "config": {
+      "name": "large_raw_512",
+      "kind": "lstm",
+      "lookback": 144,
+      "hidden": 512,
+      "layers": 2,
+      "patch": 1,
+      "output_patch": 12,
+      "attention": false,
+      "revin": false,
+      "decomposition": false,
+      "spatial": false,
+      "multiscale": false,
+      "seasonal": true,
+      "dropout": 0.1,
+      "input_mask": 0.0,
+      "loss": "log_mse",
+      "lr": 0.0003,
+      "weight_decay": 0.0001,
+      "batch_size": 256,
+      "precision": "fp32",
+      "seed": 42
+    },
+    "folds": [
+      {
+        "origin": 720,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/large_raw_512_e11d5b56d1/720",
+        "scores": {
+          "MAE": 379591.22835010046,
+          "RMSE": 950142.7070620446,
+          "MAPE": 67.32812310902023,
+          "M3": 43.626783020676704,
+          "M3_n": 39109,
+          "M6": 36.86983643226099,
+          "M6_n": 16690
+        },
+        "best_epoch": 1,
+        "parameters": 7220913,
+        "decision": {
+          "relative_mean": 1.1431590112312524,
+          "worst_ratio": 1.1875511754541381,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 864,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/large_raw_512_e11d5b56d1/864",
+        "scores": {
+          "MAE": 377454.8624784391,
+          "RMSE": 930123.7349433404,
+          "MAPE": 66.11741241391309,
+          "M3": 41.78570124590501,
+          "M3_n": 39424,
+          "M6": 37.22875677276896,
+          "M6_n": 16993
+        },
+        "best_epoch": 1,
+        "parameters": 7220913,
+        "decision": {
+          "relative_mean": 1.2281490463754314,
+          "worst_ratio": 1.4313041869366776,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 1008,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/large_raw_512_e11d5b56d1/1008",
+        "scores": {
+          "MAE": 366917.01106148603,
+          "RMSE": 853768.9997106293,
+          "MAPE": 61.85045586994518,
+          "M3": 41.69000757573382,
+          "M3_n": 39316,
+          "M6": 36.98433539253935,
+          "M6_n": 17181
+        },
+        "best_epoch": 1,
+        "parameters": 7220913,
+        "decision": {
+          "relative_mean": 1.1172462324684074,
+          "worst_ratio": 1.1599226266879021,
+          "wins": 0,
+          "passes": false
+        }
+      }
+    ],
+    "rank_key": [
+      1.1628514300250303,
+      1.4313041869366776,
+      7220913
+    ]
+  },
+  {
+    "backend": "v2",
+    "id": "history_144_06b96ca6f9",
+    "config": {
+      "name": "history_144",
+      "kind": "lstm",
+      "lookback": 144,
+      "hidden": 256,
+      "layers": 2,
+      "patch": 12,
+      "output_patch": 12,
+      "attention": true,
+      "revin": true,
+      "decomposition": true,
+      "spatial": true,
+      "multiscale": true,
+      "seasonal": true,
+      "dropout": 0.1,
+      "input_mask": 0.0,
+      "loss": "log_mse",
+      "lr": 0.0003,
+      "weight_decay": 0.0001,
+      "batch_size": 256,
+      "precision": "fp32",
+      "seed": 42
+    },
+    "folds": [
+      {
+        "origin": 720,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/history_144_06b96ca6f9/720",
+        "scores": {
+          "MAE": 378594.4522758855,
+          "RMSE": 951072.7836306288,
+          "MAPE": 68.25787114269478,
+          "M3": 43.08872966661077,
+          "M3_n": 39109,
+          "M6": 36.704100571268754,
+          "M6_n": 16690
+        },
+        "best_epoch": 1,
+        "parameters": 2056292,
+        "decision": {
+          "relative_mean": 1.1421072639960428,
+          "worst_ratio": 1.188921541560636,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 864,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/history_144_06b96ca6f9/864",
+        "scores": {
+          "MAE": 376170.18115448125,
+          "RMSE": 957794.0860246533,
+          "MAPE": 65.45526606118229,
+          "M3": 41.221458123756236,
+          "M3_n": 39424,
+          "M6": 37.15147035323646,
+          "M6_n": 16993
+        },
+        "best_epoch": 1,
+        "parameters": 2056292,
+        "decision": {
+          "relative_mean": 1.228110074341239,
+          "worst_ratio": 1.4169700983444717,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 1008,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/history_144_06b96ca6f9/1008",
+        "scores": {
+          "MAE": 370898.6315269904,
+          "RMSE": 846388.4607694404,
+          "MAPE": 62.57777057961944,
+          "M3": 42.08884887526448,
+          "M3_n": 39316,
+          "M6": 37.28380069021128,
+          "M6_n": 17181
+        },
+        "best_epoch": 2,
+        "parameters": 2056292,
+        "decision": {
+          "relative_mean": 1.1245576582640624,
+          "worst_ratio": 1.1710194116175479,
+          "wins": 0,
+          "passes": false
+        }
+      }
+    ],
+    "rank_key": [
+      1.1649249988671146,
+      1.4169700983444717,
+      2056292
+    ]
+  },
+  {
+    "backend": "v2",
+    "id": "loss_huber_6142400ef0",
+    "config": {
+      "name": "loss_huber",
+      "kind": "lstm",
+      "lookback": 288,
+      "hidden": 256,
+      "layers": 2,
+      "patch": 12,
+      "output_patch": 12,
+      "attention": true,
+      "revin": true,
+      "decomposition": true,
+      "spatial": true,
+      "multiscale": true,
+      "seasonal": true,
+      "dropout": 0.1,
+      "input_mask": 0.0,
+      "loss": "huber",
+      "lr": 0.0003,
+      "weight_decay": 0.0001,
+      "batch_size": 256,
+      "precision": "fp32",
+      "seed": 42
+    },
+    "folds": [
+      {
+        "origin": 720,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/loss_huber_6142400ef0/720",
+        "scores": {
+          "MAE": 382397.4508429384,
+          "RMSE": 964780.4255916921,
+          "MAPE": 68.77328603635706,
+          "M3": 43.778438510473286,
+          "M3_n": 39109,
+          "M6": 37.18430399781557,
+          "M6_n": 16690
+        },
+        "best_epoch": 1,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.1560358808399434,
+          "worst_ratio": 1.1978990830464409,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 864,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/loss_huber_6142400ef0/864",
+        "scores": {
+          "MAE": 382587.31421827426,
+          "RMSE": 1007231.805636148,
+          "MAPE": 68.85784074696006,
+          "M3": 41.54335366251976,
+          "M3_n": 39424,
+          "M6": 37.280621297195104,
+          "M6_n": 16993
+        },
+        "best_epoch": 1,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.2625032707479231,
+          "worst_ratio": 1.4906287491644736,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 1008,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/loss_huber_6142400ef0/1008",
+        "scores": {
+          "MAE": 368835.47244535445,
+          "RMSE": 890836.6127961072,
+          "MAPE": 59.5670123637996,
+          "M3": 40.61759889267752,
+          "M3_n": 39316,
+          "M6": 37.69376647736551,
+          "M6_n": 17181
+        },
+        "best_epoch": 1,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.1173625178945392,
+          "worst_ratio": 1.1311182815829743,
+          "wins": 0,
+          "passes": false
+        }
+      }
+    ],
+    "rank_key": [
+      1.1786338898274686,
+      1.4906287491644736,
+      2059364
+    ]
+  },
+  {
+    "backend": "v2",
+    "id": "patch_24_c76ceff4e0",
+    "config": {
+      "name": "patch_24",
+      "kind": "lstm",
+      "lookback": 288,
+      "hidden": 256,
+      "layers": 2,
+      "patch": 24,
+      "output_patch": 12,
+      "attention": true,
+      "revin": true,
+      "decomposition": true,
+      "spatial": true,
+      "multiscale": true,
+      "seasonal": true,
+      "dropout": 0.1,
+      "input_mask": 0.0,
+      "loss": "log_mse",
+      "lr": 0.0003,
+      "weight_decay": 0.0001,
+      "batch_size": 256,
+      "precision": "fp32",
+      "seed": 42
+    },
+    "folds": [
+      {
+        "origin": 720,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/patch_24_c76ceff4e0/720",
+        "scores": {
+          "MAE": 380325.01584809273,
+          "RMSE": 969615.887752903,
+          "MAPE": 69.5431275525168,
+          "M3": 43.14361695810623,
+          "M3_n": 39109,
+          "M6": 37.06081713613468,
+          "M6_n": 16690
+        },
+        "best_epoch": 1,
+        "parameters": 2108516,
+        "decision": {
+          "relative_mean": 1.1544389058991977,
+          "worst_ratio": 1.2113082495913012,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 864,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/patch_24_c76ceff4e0/864",
+        "scores": {
+          "MAE": 384829.0993874519,
+          "RMSE": 1036369.4427319989,
+          "MAPE": 68.17421984864322,
+          "M3": 41.675873008612704,
+          "M3_n": 39424,
+          "M6": 37.972695295010155,
+          "M6_n": 16993
+        },
+        "best_epoch": 1,
+        "parameters": 2108516,
+        "decision": {
+          "relative_mean": 1.273523164111389,
+          "worst_ratio": 1.4758297814143018,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 1008,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/patch_24_c76ceff4e0/1008",
+        "scores": {
+          "MAE": 364717.5967043447,
+          "RMSE": 839202.0281759062,
+          "MAPE": 62.377851169865984,
+          "M3": 40.65822772925131,
+          "M3_n": 39316,
+          "M6": 37.26803836186339,
+          "M6_n": 17181
+        },
+        "best_epoch": 1,
+        "parameters": 2108516,
+        "decision": {
+          "relative_mean": 1.110192420036101,
+          "worst_ratio": 1.1573887189390903,
+          "wins": 0,
+          "passes": false
+        }
+      }
+    ],
+    "rank_key": [
+      1.1793848300155625,
+      1.4758297814143018,
+      2108516
+    ]
+  },
+  {
+    "backend": "v2",
+    "id": "patch_transformer_control_731b4dd864",
+    "config": {
+      "name": "patch_transformer_control",
+      "kind": "transformer",
+      "lookback": 288,
+      "hidden": 256,
+      "layers": 2,
+      "patch": 12,
+      "output_patch": 12,
+      "attention": true,
+      "revin": true,
+      "decomposition": true,
+      "spatial": true,
+      "multiscale": true,
+      "seasonal": true,
+      "dropout": 0.1,
+      "input_mask": 0.0,
+      "loss": "log_mse",
+      "lr": 0.0003,
+      "weight_decay": 0.0001,
+      "batch_size": 256,
+      "precision": "fp32",
+      "seed": 42
+    },
+    "folds": [
+      {
+        "origin": 720,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/patch_transformer_control_731b4dd864/720",
+        "scores": {
+          "MAE": 386107.3953505506,
+          "RMSE": 1020595.6800758131,
+          "MAPE": 71.87312585348184,
+          "M3": 44.05918522630643,
+          "M3_n": 39109,
+          "M6": 37.43470068971402,
+          "M6_n": 16690
+        },
+        "best_epoch": 1,
+        "parameters": 1533028,
+        "decision": {
+          "relative_mean": 1.185299572308042,
+          "worst_ratio": 1.2518923628289655,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 864,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/patch_transformer_control_731b4dd864/864",
+        "scores": {
+          "MAE": 386207.26423065766,
+          "RMSE": 989838.3806213799,
+          "MAPE": 64.0651327049398,
+          "M3": 41.563129834178596,
+          "M3_n": 39424,
+          "M6": 38.17682053059726,
+          "M6_n": 16993
+        },
+        "best_epoch": 1,
+        "parameters": 1533028,
+        "decision": {
+          "relative_mean": 1.2449225499370353,
+          "worst_ratio": 1.3868766082856938,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 1008,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/patch_transformer_control_731b4dd864/1008",
+        "scores": {
+          "MAE": 367676.3391442686,
+          "RMSE": 867105.328598014,
+          "MAPE": 58.55000938864811,
+          "M3": 40.60231118553799,
+          "M3_n": 39316,
+          "M6": 37.90080187843252,
+          "M6_n": 17181
+        },
+        "best_epoch": 1,
+        "parameters": 1533028,
+        "decision": {
+          "relative_mean": 1.1081496418106944,
+          "worst_ratio": 1.1296601314925485,
+          "wins": 0,
+          "passes": false
+        }
+      }
+    ],
+    "rank_key": [
+      1.1794572546852573,
+      1.3868766082856938,
+      1533028
+    ]
+  },
+  {
+    "backend": "v2",
+    "id": "matrix_memory_ee95ea6b87",
+    "config": {
+      "name": "matrix_memory",
+      "kind": "mlstm",
+      "lookback": 288,
+      "hidden": 256,
+      "layers": 2,
+      "patch": 12,
+      "output_patch": 12,
+      "attention": true,
+      "revin": true,
+      "decomposition": true,
+      "spatial": true,
+      "multiscale": true,
+      "seasonal": true,
+      "dropout": 0.1,
+      "input_mask": 0.0,
+      "loss": "log_mse",
+      "lr": 0.0003,
+      "weight_decay": 0.0001,
+      "batch_size": 256,
+      "precision": "fp32",
+      "seed": 42
+    },
+    "folds": [
+      {
+        "origin": 720,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/matrix_memory_ee95ea6b87/720",
+        "scores": {
+          "MAE": 381738.8237499916,
+          "RMSE": 983121.1712620291,
+          "MAPE": 69.74332410046519,
+          "M3": 43.70797486952996,
+          "M3_n": 39109,
+          "M6": 37.19558895650911,
+          "M6_n": 16690
+        },
+        "best_epoch": 1,
+        "parameters": 1668724,
+        "decision": {
+          "relative_mean": 1.1630565109702373,
+          "worst_ratio": 1.2147952904910142,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 864,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/matrix_memory_ee95ea6b87/864",
+        "scores": {
+          "MAE": 382914.89032791357,
+          "RMSE": 970295.4811221188,
+          "MAPE": 67.94686103499026,
+          "M3": 42.441565355370635,
+          "M3_n": 39424,
+          "M6": 37.13134277234811,
+          "M6_n": 16993
+        },
+        "best_epoch": 1,
+        "parameters": 1668724,
+        "decision": {
+          "relative_mean": 1.2532208793056934,
+          "worst_ratio": 1.4709079369252702,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 1008,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/matrix_memory_ee95ea6b87/1008",
+        "scores": {
+          "MAE": 378465.7698625039,
+          "RMSE": 930463.9537774712,
+          "MAPE": 63.50318391442647,
+          "M3": 40.88073378649424,
+          "M3_n": 39316,
+          "M6": 38.143765435120535,
+          "M6_n": 17181
+        },
+        "best_epoch": 1,
+        "parameters": 1668724,
+        "decision": {
+          "relative_mean": 1.151814678904154,
+          "worst_ratio": 1.1782686851319026,
+          "wins": 0,
+          "passes": false
+        }
+      }
+    ],
+    "rank_key": [
+      1.1893640230600282,
+      1.4709079369252702,
+      1668724
+    ]
+  },
+  {
+    "backend": "v2",
+    "id": "without_decomposition_94b51502eb",
+    "config": {
+      "name": "without_decomposition",
+      "kind": "lstm",
+      "lookback": 288,
+      "hidden": 256,
+      "layers": 2,
+      "patch": 12,
+      "output_patch": 12,
+      "attention": true,
+      "revin": true,
+      "decomposition": false,
+      "spatial": true,
+      "multiscale": true,
+      "seasonal": true,
+      "dropout": 0.1,
+      "input_mask": 0.0,
+      "loss": "log_mse",
+      "lr": 0.0003,
+      "weight_decay": 0.0001,
+      "batch_size": 256,
+      "precision": "fp32",
+      "seed": 42
+    },
+    "folds": [
+      {
+        "origin": 720,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/without_decomposition_94b51502eb/720",
+        "scores": {
+          "MAE": 379734.2584274458,
+          "RMSE": 962555.1156937768,
+          "MAPE": 67.88210736075614,
+          "M3": 43.04005291835121,
+          "M3_n": 39109,
+          "M6": 37.229165897862536,
+          "M6_n": 16690
+        },
+        "best_epoch": 1,
+        "parameters": 2047076,
+        "decision": {
+          "relative_mean": 1.1470678676025603,
+          "worst_ratio": 1.1823764552957685,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 864,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/without_decomposition_94b51502eb/864",
+        "scores": {
+          "MAE": 385514.3377433435,
+          "RMSE": 1018551.490375287,
+          "MAPE": 69.30255306023682,
+          "M3": 42.55189155163162,
+          "M3_n": 39424,
+          "M6": 37.47276049862159,
+          "M6_n": 16993
+        },
+        "best_epoch": 1,
+        "parameters": 2047076,
+        "decision": {
+          "relative_mean": 1.276109697696861,
+          "worst_ratio": 1.5002558439453542,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 1008,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/without_decomposition_94b51502eb/1008",
+        "scores": {
+          "MAE": 381970.5279274434,
+          "RMSE": 949266.3914012535,
+          "MAPE": 63.535968887937,
+          "M3": 41.799614748710844,
+          "M3_n": 39316,
+          "M6": 38.33112507374209,
+          "M6_n": 17181
+        },
+        "best_epoch": 1,
+        "parameters": 2047076,
+        "decision": {
+          "relative_mean": 1.1649628090273285,
+          "worst_ratio": 1.1788769933339354,
+          "wins": 0,
+          "passes": false
+        }
+      }
+    ],
+    "rank_key": [
+      1.1960467914422501,
+      1.5002558439453542,
+      2047076
+    ]
+  },
+  {
+    "backend": "v2",
+    "id": "strong_regularization_796a666643",
+    "config": {
+      "name": "strong_regularization",
+      "kind": "lstm",
+      "lookback": 288,
+      "hidden": 256,
+      "layers": 2,
+      "patch": 12,
+      "output_patch": 12,
+      "attention": true,
+      "revin": true,
+      "decomposition": true,
+      "spatial": true,
+      "multiscale": true,
+      "seasonal": true,
+      "dropout": 0.25,
+      "input_mask": 0.0,
+      "loss": "log_mse",
+      "lr": 0.0003,
+      "weight_decay": 0.001,
+      "batch_size": 256,
+      "precision": "fp32",
+      "seed": 42
+    },
+    "folds": [
+      {
+        "origin": 720,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/strong_regularization_796a666643/720",
+        "scores": {
+          "MAE": 383987.9888589793,
+          "RMSE": 985889.3331614336,
+          "MAPE": 70.23466073692313,
+          "M3": 44.00191557674893,
+          "M3_n": 39109,
+          "M6": 37.432659245015785,
+          "M6_n": 16690
+        },
+        "best_epoch": 1,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.169777291608717,
+          "worst_ratio": 1.223353434796769,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 864,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/strong_regularization_796a666643/864",
+        "scores": {
+          "MAE": 399337.8229599314,
+          "RMSE": 1184655.7389512826,
+          "MAPE": 76.5342341931706,
+          "M3": 43.37546095168921,
+          "M3_n": 39424,
+          "M6": 38.17810720590762,
+          "M6_n": 16993
+        },
+        "best_epoch": 1,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.3687724098005423,
+          "worst_ratio": 1.6568066693067682,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 1008,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/strong_regularization_796a666643/1008",
+        "scores": {
+          "MAE": 384584.7290645706,
+          "RMSE": 985209.4681877098,
+          "MAPE": 64.54471869332431,
+          "M3": 42.097438918205455,
+          "M3_n": 39316,
+          "M6": 38.37937517336197,
+          "M6_n": 17181
+        },
+        "best_epoch": 1,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.1811458759386917,
+          "worst_ratio": 1.2187612393851501,
+          "wins": 0,
+          "passes": false
+        }
+      }
+    ],
+    "rank_key": [
+      1.2398985257826503,
+      1.6568066693067682,
+      2059364
+    ]
+  },
+  {
+    "backend": "v2",
+    "id": "bf16_full_e3244f0677",
+    "config": {
+      "name": "bf16_full",
+      "kind": "lstm",
+      "lookback": 288,
+      "hidden": 256,
+      "layers": 2,
+      "patch": 12,
+      "output_patch": 12,
+      "attention": true,
+      "revin": true,
+      "decomposition": true,
+      "spatial": true,
+      "multiscale": true,
+      "seasonal": true,
+      "dropout": 0.1,
+      "input_mask": 0.0,
+      "loss": "log_mse",
+      "lr": 0.0003,
+      "weight_decay": 0.0001,
+      "batch_size": 256,
+      "precision": "bf16",
+      "seed": 42
+    },
+    "folds": [
+      {
+        "origin": 720,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/bf16_full_e3244f0677/720",
+        "scores": {
+          "MAE": 383505.6833278233,
+          "RMSE": 981864.5890411142,
+          "MAPE": 69.13280730466023,
+          "M3": 43.85288954543397,
+          "M3_n": 39109,
+          "M6": 37.47103961745293,
+          "M6_n": 16690
+        },
+        "best_epoch": 1,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.1641153900639316,
+          "worst_ratio": 1.2041612557948593,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 864,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/bf16_full_e3244f0677/864",
+        "scores": {
+          "MAE": 396112.76094747934,
+          "RMSE": 1155175.287153188,
+          "MAPE": 74.60894234156463,
+          "M3": 42.91236050755548,
+          "M3_n": 39424,
+          "M6": 38.19582595626826,
+          "M6_n": 16993
+        },
+        "best_epoch": 1,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.348123836195006,
+          "worst_ratio": 1.615128113119067,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 1008,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/bf16_full_e3244f0677/1008",
+        "scores": {
+          "MAE": 395321.20677953557,
+          "RMSE": 1115369.1703217346,
+          "MAPE": 62.73882894054654,
+          "M3": 42.90407820035821,
+          "M3_n": 39316,
+          "M6": 39.193593236562776,
+          "M6_n": 17181
+        },
+        "best_epoch": 1,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.2225526493456689,
+          "worst_ratio": 1.3797763382175559,
+          "wins": 0,
+          "passes": false
+        }
+      }
+    ],
+    "rank_key": [
+      1.2449306252015357,
+      1.615128113119067,
+      2059364
+    ]
+  },
+  {
+    "backend": "v2",
+    "id": "loss_frequency_526ac72cb6",
+    "config": {
+      "name": "loss_frequency",
+      "kind": "lstm",
+      "lookback": 288,
+      "hidden": 256,
+      "layers": 2,
+      "patch": 12,
+      "output_patch": 12,
+      "attention": true,
+      "revin": true,
+      "decomposition": true,
+      "spatial": true,
+      "multiscale": true,
+      "seasonal": true,
+      "dropout": 0.1,
+      "input_mask": 0.0,
+      "loss": "frequency",
+      "lr": 0.0003,
+      "weight_decay": 0.0001,
+      "batch_size": 256,
+      "precision": "fp32",
+      "seed": 42
+    },
+    "folds": [
+      {
+        "origin": 720,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/loss_frequency_526ac72cb6/720",
+        "scores": {
+          "MAE": 382971.08002600475,
+          "RMSE": 983743.142876615,
+          "MAPE": 69.02128532338291,
+          "M3": 43.6248964849178,
+          "M3_n": 39109,
+          "M6": 37.51281136499951,
+          "M6_n": 16690
+        },
+        "best_epoch": 1,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.1628625602632474,
+          "worst_ratio": 1.2022187562167383,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 864,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/loss_frequency_526ac72cb6/864",
+        "scores": {
+          "MAE": 399065.6012411593,
+          "RMSE": 1192475.8214161925,
+          "MAPE": 76.07889362931583,
+          "M3": 43.175500412942434,
+          "M3_n": 39424,
+          "M6": 38.17509672786324,
+          "M6_n": 16993
+        },
+        "best_epoch": 1,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.3675409375977337,
+          "worst_ratio": 1.646949495050652,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 1008,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/loss_frequency_526ac72cb6/1008",
+        "scores": {
+          "MAE": 391793.8231742929,
+          "RMSE": 1070058.254591609,
+          "MAPE": 62.747828945887406,
+          "M3": 42.53223708793591,
+          "M3_n": 39316,
+          "M6": 39.200526182687724,
+          "M6_n": 17181
+        },
+        "best_epoch": 1,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.2071841211433463,
+          "worst_ratio": 1.3237241081121072,
+          "wins": 0,
+          "passes": false
+        }
+      }
+    ],
+    "rank_key": [
+      1.2458625396681091,
+      1.646949495050652,
+      2059364
+    ]
+  },
+  {
+    "backend": "v2",
+    "id": "without_multiscale_5e5b34b5d4",
+    "config": {
+      "name": "without_multiscale",
+      "kind": "lstm",
+      "lookback": 288,
+      "hidden": 256,
+      "layers": 2,
+      "patch": 12,
+      "output_patch": 12,
+      "attention": true,
+      "revin": true,
+      "decomposition": true,
+      "spatial": true,
+      "multiscale": false,
+      "seasonal": true,
+      "dropout": 0.1,
+      "input_mask": 0.0,
+      "loss": "log_mse",
+      "lr": 0.0003,
+      "weight_decay": 0.0001,
+      "batch_size": 256,
+      "precision": "fp32",
+      "seed": 42
+    },
+    "folds": [
+      {
+        "origin": 720,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/without_multiscale_5e5b34b5d4/720",
+        "scores": {
+          "MAE": 383225.91088714584,
+          "RMSE": 986523.083295447,
+          "MAPE": 69.14404597374927,
+          "M3": 43.680475050093825,
+          "M3_n": 39109,
+          "M6": 37.5178675519194,
+          "M6_n": 16690
+        },
+        "best_epoch": 1,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.1644337344647577,
+          "worst_ratio": 1.2043570119114029,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 864,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/without_multiscale_5e5b34b5d4/864",
+        "scores": {
+          "MAE": 396475.0634916001,
+          "RMSE": 1137912.0808690647,
+          "MAPE": 72.36376223119994,
+          "M3": 42.99018990038825,
+          "M3_n": 39424,
+          "M6": 38.312665436042764,
+          "M6_n": 16993
+        },
+        "best_epoch": 1,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.3352216614246002,
+          "worst_ratio": 1.5665246427915485,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 1008,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/without_multiscale_5e5b34b5d4/1008",
+        "scores": {
+          "MAE": 399966.3967669997,
+          "RMSE": 1130381.3598976715,
+          "MAPE": 66.32413115367811,
+          "M3": 43.107935874702335,
+          "M3_n": 39316,
+          "M6": 39.03789033541163,
+          "M6_n": 17181
+        },
+        "best_epoch": 1,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.242631072865541,
+          "worst_ratio": 1.3983472872027596,
+          "wins": 0,
+          "passes": false
+        }
+      }
+    ],
+    "rank_key": [
+      1.2474288229182997,
+      1.5665246427915485,
+      2059364
+    ]
+  },
+  {
+    "backend": "v2",
+    "id": "without_spatial_81a0e1e31d",
+    "config": {
+      "name": "without_spatial",
+      "kind": "lstm",
+      "lookback": 288,
+      "hidden": 256,
+      "layers": 2,
+      "patch": 12,
+      "output_patch": 12,
+      "attention": true,
+      "revin": true,
+      "decomposition": true,
+      "spatial": false,
+      "multiscale": true,
+      "seasonal": true,
+      "dropout": 0.1,
+      "input_mask": 0.0,
+      "loss": "log_mse",
+      "lr": 0.0003,
+      "weight_decay": 0.0001,
+      "batch_size": 256,
+      "precision": "fp32",
+      "seed": 42
+    },
+    "folds": [
+      {
+        "origin": 720,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/without_spatial_81a0e1e31d/720",
+        "scores": {
+          "MAE": 388916.22831738164,
+          "RMSE": 1028629.3242230552,
+          "MAPE": 69.95551262399087,
+          "M3": 43.94965007769506,
+          "M3_n": 39109,
+          "M6": 38.13585934196286,
+          "M6_n": 16690
+        },
+        "best_epoch": 1,
+        "parameters": 2033052,
+        "decision": {
+          "relative_mean": 1.1857833527169794,
+          "worst_ratio": 1.2196390286785894,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 864,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/without_spatial_81a0e1e31d/864",
+        "scores": {
+          "MAE": 405857.3433904541,
+          "RMSE": 1211793.9432689776,
+          "MAPE": 77.19726338368721,
+          "M3": 44.11257087172311,
+          "M3_n": 39424,
+          "M6": 39.04728060099391,
+          "M6_n": 16993
+        },
+        "best_epoch": 1,
+        "parameters": 2033052,
+        "decision": {
+          "relative_mean": 1.3922693337792442,
+          "worst_ratio": 1.6711598694971612,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 1008,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/without_spatial_81a0e1e31d/1008",
+        "scores": {
+          "MAE": 383411.3795561786,
+          "RMSE": 953838.1840660637,
+          "MAPE": 61.68446517955434,
+          "M3": 43.89030282309251,
+          "M3_n": 39316,
+          "M6": 38.981901467705384,
+          "M6_n": 17181
+        },
+        "best_epoch": 2,
+        "parameters": 2033052,
+        "decision": {
+          "relative_mean": 1.1756022320630624,
+          "worst_ratio": 1.2211404673939499,
+          "wins": 0,
+          "passes": false
+        }
+      }
+    ],
+    "rank_key": [
+      1.2512183061864288,
+      1.6711598694971612,
+      2033052
+    ]
+  },
+  {
+    "backend": "v2",
+    "id": "full_5211834cb9",
+    "config": {
+      "name": "full",
+      "kind": "lstm",
+      "lookback": 288,
+      "hidden": 256,
+      "layers": 2,
+      "patch": 12,
+      "output_patch": 12,
+      "attention": true,
+      "revin": true,
+      "decomposition": true,
+      "spatial": true,
+      "multiscale": true,
+      "seasonal": true,
+      "dropout": 0.1,
+      "input_mask": 0.0,
+      "loss": "log_mse",
+      "lr": 0.0003,
+      "weight_decay": 0.0001,
+      "batch_size": 256,
+      "precision": "fp32",
+      "seed": 42
+    },
+    "folds": [
+      {
+        "origin": 720,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/full_5211834cb9/720",
+        "scores": {
+          "MAE": 383452.7974280673,
+          "RMSE": 986107.631513145,
+          "MAPE": 69.25414320494767,
+          "M3": 43.708258264660074,
+          "M3_n": 39109,
+          "M6": 37.546518116349375,
+          "M6_n": 16690
+        },
+        "best_epoch": 1,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.165175930745828,
+          "worst_ratio": 1.2062746950686218,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 864,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/full_5211834cb9/864",
+        "scores": {
+          "MAE": 399671.2365677953,
+          "RMSE": 1202844.8736518852,
+          "MAPE": 76.28448689797818,
+          "M3": 43.324822741879764,
+          "M3_n": 39424,
+          "M6": 38.23979385595918,
+          "M6_n": 16993
+        },
+        "best_epoch": 1,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.3727765482435352,
+          "worst_ratio": 1.6514001608510653,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 1008,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/full_5211834cb9/1008",
+        "scores": {
+          "MAE": 403129.7696642985,
+          "RMSE": 1170466.915794655,
+          "MAPE": 65.82541565664005,
+          "M3": 43.403640633442905,
+          "M3_n": 39316,
+          "M6": 39.57552545272089,
+          "M6_n": 17181
+        },
+        "best_epoch": 1,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.257473995243809,
+          "worst_ratio": 1.4479354442028323,
+          "wins": 0,
+          "passes": false
+        }
+      }
+    ],
+    "rank_key": [
+      1.2651421580777242,
+      1.6514001608510653,
+      2059364
+    ]
+  },
+  {
+    "backend": "v2",
+    "id": "matrix_memory_wide_e88479dfca",
+    "config": {
+      "name": "matrix_memory_wide",
+      "kind": "mlstm",
+      "lookback": 288,
+      "hidden": 512,
+      "layers": 3,
+      "patch": 12,
+      "output_patch": 12,
+      "attention": true,
+      "revin": true,
+      "decomposition": true,
+      "spatial": true,
+      "multiscale": true,
+      "seasonal": true,
+      "dropout": 0.1,
+      "input_mask": 0.0,
+      "loss": "log_mse",
+      "lr": 0.0003,
+      "weight_decay": 0.0001,
+      "batch_size": 256,
+      "precision": "fp32",
+      "seed": 42
+    },
+    "folds": [
+      {
+        "origin": 720,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/matrix_memory_wide_e88479dfca/720",
+        "scores": {
+          "MAE": 382424.36822442245,
+          "RMSE": 950724.7511022408,
+          "MAPE": 61.97383376462948,
+          "M3": 42.40379077720547,
+          "M3_n": 39109,
+          "M6": 38.849996613439224,
+          "M6_n": 16690
+        },
+        "best_epoch": 1,
+        "parameters": 8847484,
+        "decision": {
+          "relative_mean": 1.1314902157009512,
+          "worst_ratio": 1.1594100277523376,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 864,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/matrix_memory_wide_e88479dfca/864",
+        "scores": {
+          "MAE": 407996.4343625599,
+          "RMSE": 1533879.8241394986,
+          "MAPE": 89.73028641542139,
+          "M3": 44.0449772431212,
+          "M3_n": 39424,
+          "M6": 37.52661773822491,
+          "M6_n": 16993
+        },
+        "best_epoch": 1,
+        "parameters": 8847484,
+        "decision": {
+          "relative_mean": 1.5232700597244941,
+          "worst_ratio": 2.0209237306855092,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 1008,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/matrix_memory_wide_e88479dfca/1008",
+        "scores": {
+          "MAE": 378068.3273232704,
+          "RMSE": 892344.7887786217,
+          "MAPE": 69.5088252449331,
+          "M3": 42.15640903246693,
+          "M3_n": 39316,
+          "M6": 37.990466567400034,
+          "M6_n": 17181
+        },
+        "best_epoch": 3,
+        "parameters": 8847484,
+        "decision": {
+          "relative_mean": 1.17061494631556,
+          "worst_ratio": 1.2897002493099359,
+          "wins": 0,
+          "passes": false
+        }
+      }
+    ],
+    "rank_key": [
+      1.2751250739136684,
+      2.0209237306855092,
+      8847484
+    ]
+  },
+  {
+    "backend": "v2",
+    "id": "width_512_depth_3_d7379f23e1",
+    "config": {
+      "name": "width_512_depth_3",
+      "kind": "lstm",
+      "lookback": 288,
+      "hidden": 512,
+      "layers": 3,
+      "patch": 12,
+      "output_patch": 12,
+      "attention": true,
+      "revin": true,
+      "decomposition": true,
+      "spatial": true,
+      "multiscale": true,
+      "seasonal": true,
+      "dropout": 0.1,
+      "input_mask": 0.0,
+      "loss": "log_mse",
+      "lr": 0.0003,
+      "weight_decay": 0.0001,
+      "batch_size": 256,
+      "precision": "fp32",
+      "seed": 42
+    },
+    "folds": [
+      {
+        "origin": 720,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/width_512_depth_3_d7379f23e1/720",
+        "scores": {
+          "MAE": 382896.8616932663,
+          "RMSE": 977880.8775144505,
+          "MAPE": 66.41198894675028,
+          "M3": 43.107538512650414,
+          "M3_n": 39109,
+          "M6": 38.03453605428896,
+          "M6_n": 16690
+        },
+        "best_epoch": 1,
+        "parameters": 11199076,
+        "decision": {
+          "relative_mean": 1.1526358894222637,
+          "worst_ratio": 1.1734169812009776,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 864,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/width_512_depth_3_d7379f23e1/864",
+        "scores": {
+          "MAE": 409009.1573998064,
+          "RMSE": 1542312.4139212498,
+          "MAPE": 92.90949065687467,
+          "M3": 44.698112762539395,
+          "M3_n": 39424,
+          "M6": 36.90828925375882,
+          "M6_n": 16993
+        },
+        "best_epoch": 1,
+        "parameters": 11199076,
+        "decision": {
+          "relative_mean": 1.539890112552202,
+          "worst_ratio": 2.032033871475474,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 1008,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/width_512_depth_3_d7379f23e1/1008",
+        "scores": {
+          "MAE": 385114.2510161001,
+          "RMSE": 923879.2808236253,
+          "MAPE": 66.91450965985999,
+          "M3": 42.744197048928214,
+          "M3_n": 39316,
+          "M6": 37.79645624220574,
+          "M6_n": 17181
+        },
+        "best_epoch": 7,
+        "parameters": 11199076,
+        "decision": {
+          "relative_mean": 1.175230809277571,
+          "worst_ratio": 1.2415640673924986,
+          "wins": 0,
+          "passes": false
+        }
+      }
+    ],
+    "rank_key": [
+      1.2892522704173457,
+      2.032033871475474,
+      11199076
+    ]
+  },
+  {
+    "backend": "v2",
+    "id": "masked_history_b8a1f2e2cb",
+    "config": {
+      "name": "masked_history",
+      "kind": "lstm",
+      "lookback": 288,
+      "hidden": 256,
+      "layers": 2,
+      "patch": 12,
+      "output_patch": 12,
+      "attention": true,
+      "revin": true,
+      "decomposition": true,
+      "spatial": true,
+      "multiscale": true,
+      "seasonal": true,
+      "dropout": 0.1,
+      "input_mask": 0.05,
+      "loss": "log_mse",
+      "lr": 0.0003,
+      "weight_decay": 0.0001,
+      "batch_size": 256,
+      "precision": "fp32",
+      "seed": 42
+    },
+    "folds": [
+      {
+        "origin": 720,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/masked_history_b8a1f2e2cb/720",
+        "scores": {
+          "MAE": 383669.8351006849,
+          "RMSE": 987102.0901092951,
+          "MAPE": 69.05733886072288,
+          "M3": 43.68965801433468,
+          "M3_n": 39109,
+          "M6": 37.573160550106884,
+          "M6_n": 16690
+        },
+        "best_epoch": 1,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.1649129831812455,
+          "worst_ratio": 1.202846739868665,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 864,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/masked_history_b8a1f2e2cb/864",
+        "scores": {
+          "MAE": 400585.8535666542,
+          "RMSE": 1213909.0688781063,
+          "MAPE": 77.63344786550968,
+          "M3": 43.4977050768948,
+          "M3_n": 39424,
+          "M6": 38.159876496224946,
+          "M6_n": 16993
+        },
+        "best_epoch": 1,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.3826082887568876,
+          "worst_ratio": 1.6806023544994617,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 1008,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/masked_history_b8a1f2e2cb/1008",
+        "scores": {
+          "MAE": 422095.8497200574,
+          "RMSE": 1346295.6372705242,
+          "MAPE": 71.99890106650244,
+          "M3": 44.42051804985876,
+          "M3_n": 39316,
+          "M6": 40.09147174137189,
+          "M6_n": 17181
+        },
+        "best_epoch": 1,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.3442379940315496,
+          "worst_ratio": 1.6654457680729717,
+          "wins": 0,
+          "passes": false
+        }
+      }
+    ],
+    "rank_key": [
+      1.297253088656561,
+      1.6806023544994617,
+      2059364
+    ]
+  },
+  {
+    "backend": "v2",
+    "id": "without_revin_09918d5f9f",
+    "config": {
+      "name": "without_revin",
+      "kind": "lstm",
+      "lookback": 288,
+      "hidden": 256,
+      "layers": 2,
+      "patch": 12,
+      "output_patch": 12,
+      "attention": true,
+      "revin": false,
+      "decomposition": true,
+      "spatial": true,
+      "multiscale": true,
+      "seasonal": true,
+      "dropout": 0.1,
+      "input_mask": 0.0,
+      "loss": "log_mse",
+      "lr": 0.0003,
+      "weight_decay": 0.0001,
+      "batch_size": 256,
+      "precision": "fp32",
+      "seed": 42
+    },
+    "folds": [
+      {
+        "origin": 720,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/without_revin_09918d5f9f/720",
+        "scores": {
+          "MAE": 407521.0194754543,
+          "RMSE": 1048189.5574314842,
+          "MAPE": 72.94196821223461,
+          "M3": 46.61770274455433,
+          "M3_n": 39109,
+          "M6": 39.45807443975715,
+          "M6_n": 16690
+        },
+        "best_epoch": 1,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.2343059690666567,
+          "worst_ratio": 1.2705095520787895,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 864,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/without_revin_09918d5f9f/864",
+        "scores": {
+          "MAE": 426175.736841448,
+          "RMSE": 1471668.1793040289,
+          "MAPE": 89.2053411229287,
+          "M3": 45.78914540820174,
+          "M3_n": 39424,
+          "M6": 39.617763728239915,
+          "M6_n": 16993
+        },
+        "best_epoch": 1,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.5384292029753273,
+          "worst_ratio": 1.9389583854254848,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 1008,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/without_revin_09918d5f9f/1008",
+        "scores": {
+          "MAE": 391235.7415945119,
+          "RMSE": 985931.0240413971,
+          "MAPE": 69.48764193010011,
+          "M3": 43.3472454647843,
+          "M3_n": 39316,
+          "M6": 38.61244888013118,
+          "M6_n": 17181
+        },
+        "best_epoch": 1,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.2120840447697117,
+          "worst_ratio": 1.2893072038754165,
+          "wins": 0,
+          "passes": false
+        }
+      }
+    ],
+    "rank_key": [
+      1.3282730722705651,
+      1.9389583854254848,
+      2059364
+    ]
+  }
+]

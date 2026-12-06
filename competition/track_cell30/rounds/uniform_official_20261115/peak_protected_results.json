@@ -1,0 +1,279 @@
+{
+  "plan": {
+    "reason": "Confidence-gated 1m action improves all three relative errors but its >3m target cohort adds 3.4146e9 to pooled MSE; target this specific failure.",
+    "prior": "Not a new 1m-3m idea: old soft-band mixing was tried. Difference is a calibrated predictive probability gate around the current native conditional-risk action.",
+    "arms": [
+      "middle_confidence",
+      "model_mse_guard"
+    ],
+    "same_bound_and_blend": [
+      0.2,
+      0.25
+    ],
+    "middle_confidence": "Existing gate times max(1-2*P(Y>=3m),0)^2; 3m is the existing diagnostic flow boundary, no threshold/exponent sweep.",
+    "model_mse_guard": "Existing gated action is active only if its conditional model-distribution MSE is nonincreasing; no true target is used.",
+    "evaluation": "Reused same three windows. This adaptive follow-up is exploratory, never a fresh blind test."
+  },
+  "activation": {
+    "625": {
+      "middle_confidence": {
+        "changed_fraction": 0.518800461361015
+      },
+      "model_mse_guard": {
+        "changed_fraction": 0.33391003460207613
+      }
+    },
+    "861": {
+      "middle_confidence": {
+        "changed_fraction": 0.5213379469434832
+      },
+      "model_mse_guard": {
+        "changed_fraction": 0.3217993079584775
+      }
+    },
+    "1150": {
+      "middle_confidence": {
+        "changed_fraction": 0.5448673587081891
+      },
+      "model_mse_guard": {
+        "changed_fraction": 0.30311418685121105
+      }
+    },
+    "1439": {
+      "middle_confidence": {
+        "changed_fraction": 0.5182237600922722
+      },
+      "model_mse_guard": {
+        "changed_fraction": 0.257439446366782
+      }
+    },
+    "1728": {
+      "middle_confidence": {
+        "changed_fraction": 0.5321799307958478
+      },
+      "model_mse_guard": {
+        "changed_fraction": 0.25928489042675895
+      }
+    }
+  },
+  "candidates": {
+    "middle_confidence": {
+      "861": {
+        "metrics": [
+          405697.01297768054,
+          777168.1505109728,
+          32.96464614105483,
+          30.06917153411927,
+          26.21569500300605
+        ],
+        "gain_pct": [
+          0.08918544231526493,
+          0.011577768962212076,
+          0.10365410862666069,
+          0.1321885811189305,
+          0.3309833590865452
+        ],
+        "initial_loss_directional_derivative": [
+          -414.2827376130095,
+          -142.57572680322318,
+          -0.03726396684253762,
+          -0.0433604338377132,
+          -0.0926206854500843
+        ]
+      },
+      "1150": {
+        "metrics": [
+          409177.0983438052,
+          788877.7458646719,
+          32.567502495441204,
+          29.49476582381546,
+          25.451558220731663
+        ],
+        "gain_pct": [
+          -0.05273107282959266,
+          -0.04774647917851205,
+          0.017997317755391595,
+          0.023256404169391676,
+          0.19464625899766608
+        ],
+        "initial_loss_directional_derivative": [
+          149.82346901772442,
+          322.88892896508753,
+          -0.009642897561832632,
+          -0.011285626601118915,
+          -0.05630507876022343
+        ]
+      },
+      "1439": {
+        "metrics": [
+          434057.8483262984,
+          955299.0940571974,
+          32.114224134943214,
+          29.673740869509995,
+          26.909384344973564
+        ],
+        "gain_pct": [
+          -0.023192708113883853,
+          -0.0575677958190246,
+          0.08469920115203866,
+          0.10643861886598938,
+          0.18832497026006756
+        ],
+        "initial_loss_directional_derivative": [
+          54.1574538935933,
+          512.0054940581967,
+          -0.02994550391900548,
+          -0.034779305958175154,
+          -0.055543143458608286
+        ]
+      },
+      "pooled": {
+        "metrics": [
+          416310.653215928,
+          844376.4545895538,
+          32.54879092381308,
+          29.7463312092116,
+          26.195681473714178
+        ],
+        "gain_pct": [
+          0.003670959554391562,
+          -0.0351716362731791,
+          0.06886503255952858,
+          0.08777813392795153,
+          0.23708231089121234
+        ]
+      },
+      "true_bands_diagnostic_only": {
+        "0": {
+          "count": 3686,
+          "MAE_change_contribution": 0.0,
+          "MSE_change_contribution": 0.0
+        },
+        "300000": {
+          "count": 7736,
+          "MAE_change_contribution": 87.5317435560792,
+          "MSE_change_contribution": -18610632.753324706
+        },
+        "1000000": {
+          "count": 12478,
+          "MAE_change_contribution": -402.4298507419089,
+          "MSE_change_contribution": -439797491.13478523
+        },
+        "3000000": {
+          "count": 2110,
+          "MAE_change_contribution": 299.61495044713433,
+          "MSE_change_contribution": 959671208.4472681
+        }
+      }
+    },
+    "model_mse_guard": {
+      "861": {
+        "metrics": [
+          406335.6184638023,
+          777581.4332924973,
+          33.04229839847789,
+          30.159527871772994,
+          26.318867752336594
+        ],
+        "gain_pct": [
+          -0.06808363351828994,
+          -0.04159411312369965,
+          -0.1316639570849265,
+          -0.16790913454522993,
+          -0.06126740781990936
+        ],
+        "initial_loss_directional_derivative": [
+          231.80334824211724,
+          232.804942671624,
+          0.0409219527682748,
+          0.047616874312299357,
+          0.011522460518008591
+        ]
+      },
+      "1150": {
+        "metrics": [
+          409007.2965739983,
+          788170.506509721,
+          32.60530223039741,
+          29.539004984462107,
+          25.48687717241232
+        ],
+        "gain_pct": [
+          -0.011210834089570021,
+          0.041947651572593614,
+          -0.09804760163345527,
+          -0.12669858266740608,
+          0.05614705845056189
+        ],
+        "initial_loss_directional_derivative": [
+          -6.127078632861397,
+          -379.60992250453876,
+          0.029735823344538993,
+          0.03480151031279065,
+          -0.01817680875658192
+        ]
+      },
+      "1439": {
+        "metrics": [
+          433966.73583622463,
+          954549.5572915499,
+          32.16174775018725,
+          29.72893574481687,
+          26.9605025883923
+        ],
+        "gain_pct": [
+          -0.0021969763516205276,
+          0.020938324631403216,
+          -0.06315852980869341,
+          -0.07936918637965196,
+          -0.001281653020224205
+        ],
+        "initial_loss_directional_derivative": [
+          -1.3247498497562409,
+          -233.66978256482628,
+          0.01963773725943352,
+          0.02280766001865889,
+          -0.0008152463404224737
+        ]
+      },
+      "pooled": {
+        "metrics": [
+          416436.55029134185,
+          844000.4917175698,
+          32.60311612635419,
+          29.80962625123337,
+          26.258535797167724
+        ],
+        "gain_pct": [
+          -0.026569067408788172,
+          0.009369528065727994,
+          -0.09792393235090735,
+          -0.12481777368245073,
+          -0.0022903774426596968
+        ]
+      },
+      "true_bands_diagnostic_only": {
+        "0": {
+          "count": 3686,
+          "MAE_change_contribution": 0.0,
+          "MSE_change_contribution": 0.0
+        },
+        "300000": {
+          "count": 7736,
+          "MAE_change_contribution": 252.038606744503,
+          "MSE_change_contribution": 211148799.4383045
+        },
+        "1000000": {
+          "count": 12478,
+          "MAE_change_contribution": -94.3611015145764,
+          "MSE_change_contribution": -7654900.540378437
+        },
+        "3000000": {
+          "count": 2110,
+          "MAE_change_contribution": -47.063586554868316,
+          "MSE_change_contribution": -336997860.0638742
+        }
+      }
+    }
+  }
+}

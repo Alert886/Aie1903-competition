@@ -1,0 +1,79 @@
+{
+  "role": "independent_overfitting_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "export_integrity_pass": true,
+  "review_finalized": true,
+  "verdict_scope": "仅验收用户明确授权的batch30冻结外层权重、weekday-safe正式部署适配研究CSV导出；不追认batch25/30性能，不验收官网1%主目标。",
+  "blockers": [],
+  "findings": [
+    {
+      "id": "OE30-1",
+      "topic": "身份与冻结系数",
+      "finding": "theta25的39项及theta30 protected的11项与各自原FREEZE逐位一致，方向顺序和逐层clip未变。实际底座与Substantial/SourceS origins/1728/expected_prediction.npy逐位一致，不是Second Guarded，也不是1439预测改时间戳。"
+    },
+    {
+      "id": "OE30-2",
+      "topic": "前瞻部署适配",
+      "finding": "DEPLOYMENT_ADAPTATION在新上游计算前登记，LEGACY_IDENTITY保存的声明哈希相符。R48/R56/R60/R61为weekday-safe首次formal拟合/计算，明确不是旧正式点预测精确恢复。0:290只置缺失，保持原始时钟；过滤无效训练样本，cold336复用真实冻结reference，正式查询全finite。旧R78/R65/R64/R81导出桥及旧foundation数据/选择继承、CSV精度差异仍披露，不能称全链重新无污染或同源纯因果比较。"
+    },
+    {
+      "id": "OE30-3",
+      "topic": "新增拟合容量与选择数",
+      "finding": "本次不只导出11个常数：新正式教师含10个LGB、150 child ridge、150 direct scalar、150 PAVA、1个PFN32 contextual fit(2内部estimators)、1个15360参数Cisco小head；缺失上游另有5个R48内部gate和15棵R50树。R50使用原计划seed42，其余按各自原配方，不作seed/超参/步数或候选搜索。1条relative误差预测及Cisco骨干均冻结，无新LoRA/foundation训练；这些内部教师参数拟合不等于重选39/11外层权重。"
+    },
+    {
+      "id": "OE30-4",
+      "topic": "过去标签和内部验证",
+      "finding": "正式origin1728只允许原始行<=1727；复用已审的1438行weekday/217映射及1392条latest-issued去重误差历史。Cisco训练最大标签1599、内部验证1600..1727，固定100步，原前缀gate放行；5个R48 gate的accepted和树reload成功也是内部教师/工程检查。均不是正式未知289步标签评分、官网分数或五项1%验收，未观察到按新官网结果改型或回调融合。"
+    },
+    {
+      "id": "OE30-5",
+      "topic": "最小重放与成品核对",
+      "finding": "assemble.replay复用已审冻结39方向，在861/1150/1439重新组装11方向和SourceS候选，三窗均逐位复现；这不是重训旧教师或重新求解FIT。本次独立只读代数组装也逐位复现正式basis11、prediction和CSV round-trip；Cisco控制mean/quantiles逐位等于已有aligned1438，scalar在两处复用同一输出。"
+    },
+    {
+      "id": "OE30-6",
+      "topic": "过拟合与历史收益解释",
+      "finding": "theta30名义L1约1，但内部theta25的L1=7.6364865161761015，且有signed、paired差分及多层clip，不能据此称底层gross容量低或泛化已获保障。频繁复用两个FIT起点/一个已曝光late及旧选择污染仍在；本次新教师拟合没有增加独立验证日期。历史pooled MAE+.3632405%、RMSE+.2487680%只描述保存的batch30历史SourceS候选，其1439四项退步/性能gate失败不变，不能当本适配CSV官网预期。"
+    },
+    {
+      "id": "OE30-7",
+      "topic": "授权例外与终态记录",
+      "finding": "用户例外仅允许导出未合格研究CSV并由用户自行试官网；没有自动官网提交或恢复paused优化goal的授权。曾发现EXPORT_STATE仍记等待选择/未生成CSV，已仅修正为csv_exported_research_unqualified且newCSV_created=true；算法及数值未改。旧性能失败、未有官网成绩/受理升级的状态保留。"
+    }
+  ],
+  "actual_export": {
+    "csv": "cell30_BATCH30_PROTECTED_WEEKDAY_DEPLOYMENT_UNQUALIFIED_1728_20261112.csv",
+    "sha256": "6a2d70ecb0cdbcbba4b6939e6f092cd3be107c127015854d6c0a584c27bbbdb2",
+    "shape": [
+      289,
+      31
+    ],
+    "theta25_exact_frozen": true,
+    "theta30_exact_frozen": true,
+    "source_exact_Substantial1728": true,
+    "independent_basis11_and_prediction_replay_bitwise": true,
+    "csv_round_trip_bitwise": true,
+    "cisco_control_aligned1438_bitwise": true,
+    "maximum_relative_change_to_SourceS": 0.06343419198328404,
+    "minimum_prediction": 23169.70093466112,
+    "new_official_performance_evaluated": false,
+    "accepted_upgrade": false
+  },
+  "next_directions": {
+    "required": "可交付这份已标UNQUALIFIED的真实formal研究候选；保留来源适配说明、旧拒绝和原三审，不扩大为性能通过或主目标完成。",
+    "scope": "本次审查结束；不追加算法搜索/重训/重解FIT，不操作官网或恢复paused goal。"
+  },
+  "evidence": [
+    "batch25/FREEZE.json、batch30/FREEZE.json与FROZEN_WEIGHTS.json：39/11逐位核对。",
+    "PREDECLARED.json、DEPLOYMENT_ADAPTATION.json、LEGACY_IDENTITY.json：用户例外、计算前适配声明及来源边界。",
+    "build_weekday_legacy.py、weekday_upstream_receipt.json：原CAP=.20/REG=.003、原R50计划、5gate/15tree；336每group有效1104样本，其余历史块各6936；每tree有效21912、缺失过滤5832；查询finite、reload逐位。",
+    "prepare_cpu.py、prepare_native.py与新教师metadata：仅formal前缀扩展；复用旧源有效证据，未重复全链审计。",
+    "assemble.py、HISTORICAL_REPLAY.json：三历史11方向/候选逐位复现及固定组装。",
+    "formal_prediction.npz、local_heads.npz、实际CSV：本次只读矩阵/clip/CSV回放；未训练或调用优化器。",
+    "cisco/trained/1728.json、1728.npz及旧aligned1438.npz：固定100步、过去验证gate与原生控制逐位一致。",
+    "TERMINAL.json、更新后的EXPORT_STATE.json：作业完成、研究导出终态及无官网提交。"
+  ],
+  "review_limits": "只审此次导出身份、容量/选择及实际成品。未读Sunday、其他审查报告或新官方标签，未重训/重解优化/重跑旧评分；其他已有效输入与边界证据直接复用。"
+}

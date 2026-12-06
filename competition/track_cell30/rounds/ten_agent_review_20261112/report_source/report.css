@@ -1,0 +1,29 @@
+.report-page:has(.cell-review-report) { --data-app-layout-intent: authored-report; --data-app-content-width: 1120px; }
+.cell-review-report { color: var(--text); }
+.cell-review-report .report-hero { margin-bottom: 32px; }
+.cell-review-report .report-hero h1 { font-size: clamp(28px, 4vw, 42px); line-height: 1.3; letter-spacing: -.04em; max-width: 1000px; }
+.cell-review-report > section, .cell-review-report > [data-component-id], .cell-review-report > .report-section { margin-top: 32px; }
+.cell-review-report .review-filters { display: flex; gap: 14px; align-items: flex-end; flex-wrap: wrap; margin: 16px 0 20px; }
+.cell-review-report .review-filters label { display: grid; gap: 6px; font-size: 13px; color: var(--secondary); }
+.cell-review-report .review-filters select { min-width: 148px; max-width: 270px; padding: 9px 28px 9px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--background); color: var(--text); font: inherit; }
+.cell-review-report .review-reset { border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; background: var(--background); color: var(--text); cursor: pointer; font: inherit; font-size: 13px; }
+.cell-review-report .review-scope-count { margin-left: auto; font-size: 13px; color: var(--secondary); padding: 11px 0; }
+.cell-review-report .review-pending { color: var(--secondary); padding: 16px 0; }
+.cell-review-report .review-detail { font-size: 15px; line-height: 1.75; overflow-wrap: anywhere; }
+.cell-review-report .review-detail-meta { font-size: 13px; color: var(--secondary); }
+.cell-review-report .review-field { display: grid; grid-template-columns: 135px 1fr; gap: 16px; border-top: 1px solid var(--border); padding: 12px 0; }
+.cell-review-report .review-field dt { font-weight: 600; }
+.cell-review-report .review-field dd { margin: 0; white-space: pre-wrap; }
+.cell-review-report details { padding: 12px 0; border-top: 1px solid var(--border); }
+.cell-review-report details summary { cursor: pointer; font-weight: 600; line-height: 1.6; }
+.cell-review-report code { font-size: 12px; overflow-wrap: anywhere; white-space: normal; }
+.cell-review-report .review-theme-section { margin-top: 36px; }
+@media (max-width: 650px) {
+  .cell-review-report .review-filters label { flex: 1; min-width: 135px; }
+  .cell-review-report .review-filters select { width: 100%; min-width: 0; }
+  .cell-review-report .review-scope-count { margin-left: 0; }
+  .cell-review-report .review-field { grid-template-columns: 1fr; gap: 4px; }
+}
+@media print {
+  .cell-review-report .review-filters, .cell-review-report .review-reset { display: none; }
+}

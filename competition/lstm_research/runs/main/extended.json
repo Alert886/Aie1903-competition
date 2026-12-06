@@ -1,0 +1,978 @@
+[
+  {
+    "backend": "v2",
+    "id": "refine_loss_pinball_929236e000",
+    "config": {
+      "name": "refine_loss_pinball",
+      "kind": "lstm",
+      "lookback": 288,
+      "hidden": 256,
+      "layers": 2,
+      "patch": 12,
+      "output_patch": 12,
+      "attention": true,
+      "revin": true,
+      "decomposition": true,
+      "spatial": true,
+      "multiscale": true,
+      "seasonal": false,
+      "dropout": 0.1,
+      "input_mask": 0.0,
+      "loss": "pinball",
+      "lr": 0.0003,
+      "weight_decay": 0.0001,
+      "batch_size": 256,
+      "precision": "fp32",
+      "seed": 42
+    },
+    "folds": [
+      {
+        "origin": 720,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/refine_loss_pinball_929236e000/720",
+        "scores": {
+          "MAE": 365664.43602664815,
+          "RMSE": 918047.9593981738,
+          "MAPE": 49.82028656318445,
+          "M3": 38.399278794052144,
+          "M3_n": 39109,
+          "M6": 38.69885561326667,
+          "M6_n": 16690
+        },
+        "best_epoch": 3,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.0487334262338512,
+          "worst_ratio": 1.15489948961901,
+          "wins": 1,
+          "passes": false
+        }
+      },
+      {
+        "origin": 864,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/refine_loss_pinball_929236e000/864",
+        "scores": {
+          "MAE": 350558.62267914874,
+          "RMSE": 867367.0176304567,
+          "MAPE": 48.08531429343879,
+          "M3": 36.5139226603172,
+          "M3_n": 39424,
+          "M6": 36.01596751921111,
+          "M6_n": 16993
+        },
+        "best_epoch": 2,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.079525169801974,
+          "worst_ratio": 1.14277700348961,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 1008,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/refine_loss_pinball_929236e000/1008",
+        "scores": {
+          "MAE": 342609.4606465044,
+          "RMSE": 832639.0668274338,
+          "MAPE": 48.24268652962583,
+          "M3": 36.55867949906417,
+          "M3_n": 39316,
+          "M6": 35.626732075085236,
+          "M6_n": 17181
+        },
+        "best_epoch": 3,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.0100032569677297,
+          "worst_ratio": 1.0570292392824543,
+          "wins": 1,
+          "passes": false
+        }
+      }
+    ],
+    "rank_key": [
+      1.0460872843345184,
+      1.15489948961901,
+      2059364
+    ],
+    "stage": "winner_refinement"
+  },
+  {
+    "backend": "v2",
+    "id": "refine_lr_0.0001_ec6b2cd8ec",
+    "config": {
+      "name": "refine_lr_0.0001",
+      "kind": "lstm",
+      "lookback": 288,
+      "hidden": 256,
+      "layers": 2,
+      "patch": 12,
+      "output_patch": 12,
+      "attention": true,
+      "revin": true,
+      "decomposition": true,
+      "spatial": true,
+      "multiscale": true,
+      "seasonal": false,
+      "dropout": 0.1,
+      "input_mask": 0.0,
+      "loss": "log_mse",
+      "lr": 0.0001,
+      "weight_decay": 0.0001,
+      "batch_size": 256,
+      "precision": "fp32",
+      "seed": 42
+    },
+    "folds": [
+      {
+        "origin": 720,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/refine_lr_0.0001_ec6b2cd8ec/720",
+        "scores": {
+          "MAE": 357428.44979566085,
+          "RMSE": 910215.754859528,
+          "MAPE": 58.655664156511655,
+          "M3": 38.93020983032993,
+          "M3_n": 39109,
+          "M6": 35.79892968180077,
+          "M6_n": 16690
+        },
+        "best_epoch": 6,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.0583394590645707,
+          "worst_ratio": 1.0792368378019277,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 864,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/refine_lr_0.0001_ec6b2cd8ec/864",
+        "scores": {
+          "MAE": 351620.5501927653,
+          "RMSE": 837879.8159678589,
+          "MAPE": 56.11824581694804,
+          "M3": 38.53416925093767,
+          "M3_n": 39424,
+          "M6": 35.70817193968111,
+          "M6_n": 16993
+        },
+        "best_epoch": 3,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.1167908442675147,
+          "worst_ratio": 1.2148430688500025,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 1008,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/refine_lr_0.0001_ec6b2cd8ec/1008",
+        "scores": {
+          "MAE": 342896.2070052235,
+          "RMSE": 796997.5625813635,
+          "MAPE": 55.989331812239385,
+          "M3": 37.138393364868186,
+          "M3_n": 39316,
+          "M6": 35.28706700383386,
+          "M6_n": 17181
+        },
+        "best_epoch": 3,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.0313182905236102,
+          "worst_ratio": 1.0515695951303379,
+          "wins": 1,
+          "passes": false
+        }
+      }
+    ],
+    "rank_key": [
+      1.0688161979518986,
+      1.2148430688500025,
+      2059364
+    ],
+    "stage": "winner_refinement"
+  },
+  {
+    "backend": "v2",
+    "id": "refine_loss_balanced_a8b961632c",
+    "config": {
+      "name": "refine_loss_balanced",
+      "kind": "lstm",
+      "lookback": 288,
+      "hidden": 256,
+      "layers": 2,
+      "patch": 12,
+      "output_patch": 12,
+      "attention": true,
+      "revin": true,
+      "decomposition": true,
+      "spatial": true,
+      "multiscale": true,
+      "seasonal": false,
+      "dropout": 0.1,
+      "input_mask": 0.0,
+      "loss": "balanced",
+      "lr": 0.0003,
+      "weight_decay": 0.0001,
+      "batch_size": 256,
+      "precision": "fp32",
+      "seed": 42
+    },
+    "folds": [
+      {
+        "origin": 720,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/refine_loss_balanced_a8b961632c/720",
+        "scores": {
+          "MAE": 363513.6857899733,
+          "RMSE": 955479.4775314219,
+          "MAPE": 57.62571490436521,
+          "M3": 39.60243566518487,
+          "M3_n": 39109,
+          "M6": 36.08736676095988,
+          "M6_n": 16690
+        },
+        "best_epoch": 6,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.0744851567461047,
+          "worst_ratio": 1.1329057362611694,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 864,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/refine_loss_balanced_a8b961632c/864",
+        "scores": {
+          "MAE": 357650.14470888,
+          "RMSE": 880461.798410164,
+          "MAPE": 52.3164875204966,
+          "M3": 38.228167679806354,
+          "M3_n": 39424,
+          "M6": 35.84510837681042,
+          "M6_n": 16993
+        },
+        "best_epoch": 2,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.1144360842443066,
+          "worst_ratio": 1.1600296935696044,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 1008,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/refine_loss_balanced_a8b961632c/1008",
+        "scores": {
+          "MAE": 352789.40411482233,
+          "RMSE": 830493.2028068779,
+          "MAPE": 47.48187768965473,
+          "M3": 37.58080049050111,
+          "M3_n": 39316,
+          "M6": 36.219173362256754,
+          "M6_n": 17181
+        },
+        "best_epoch": 2,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.022095984924578,
+          "worst_ratio": 1.0819093453712234,
+          "wins": 1,
+          "passes": false
+        }
+      }
+    ],
+    "rank_key": [
+      1.0703390753049964,
+      1.1600296935696044,
+      2059364
+    ],
+    "stage": "winner_refinement"
+  },
+  {
+    "backend": "v2",
+    "id": "refine_loss_huber_93142788e4",
+    "config": {
+      "name": "refine_loss_huber",
+      "kind": "lstm",
+      "lookback": 288,
+      "hidden": 256,
+      "layers": 2,
+      "patch": 12,
+      "output_patch": 12,
+      "attention": true,
+      "revin": true,
+      "decomposition": true,
+      "spatial": true,
+      "multiscale": true,
+      "seasonal": false,
+      "dropout": 0.1,
+      "input_mask": 0.0,
+      "loss": "huber",
+      "lr": 0.0003,
+      "weight_decay": 0.0001,
+      "batch_size": 256,
+      "precision": "fp32",
+      "seed": 42
+    },
+    "folds": [
+      {
+        "origin": 720,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/refine_loss_huber_93142788e4/720",
+        "scores": {
+          "MAE": 354851.2822793436,
+          "RMSE": 905151.6150168903,
+          "MAPE": 58.12394264511441,
+          "M3": 37.91211699928462,
+          "M3_n": 39109,
+          "M6": 35.95305719483936,
+          "M6_n": 16690
+        },
+        "best_epoch": 4,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.0491310187968612,
+          "worst_ratio": 1.0732323204764738,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 864,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/refine_loss_huber_93142788e4/864",
+        "scores": {
+          "MAE": 359352.5432833015,
+          "RMSE": 837726.9068951162,
+          "MAPE": 63.37329416598821,
+          "M3": 40.65634457882886,
+          "M3_n": 39424,
+          "M6": 35.13524495140556,
+          "M6_n": 16993
+        },
+        "best_epoch": 2,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.1616086675778743,
+          "worst_ratio": 1.3718997457417328,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 1008,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/refine_loss_huber_93142788e4/1008",
+        "scores": {
+          "MAE": 338022.2013632112,
+          "RMSE": 784514.0355595613,
+          "MAPE": 51.08381134280108,
+          "M3": 37.86294119388336,
+          "M3_n": 39316,
+          "M6": 35.117672328420156,
+          "M6_n": 17181
+        },
+        "best_epoch": 4,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.0100629742327072,
+          "worst_ratio": 1.053443852797518,
+          "wins": 2,
+          "passes": false
+        }
+      }
+    ],
+    "rank_key": [
+      1.0736008868691476,
+      1.3718997457417328,
+      2059364
+    ],
+    "stage": "winner_refinement"
+  },
+  {
+    "backend": "v2",
+    "id": "refine_loss_frequency_2952099c98",
+    "config": {
+      "name": "refine_loss_frequency",
+      "kind": "lstm",
+      "lookback": 288,
+      "hidden": 256,
+      "layers": 2,
+      "patch": 12,
+      "output_patch": 12,
+      "attention": true,
+      "revin": true,
+      "decomposition": true,
+      "spatial": true,
+      "multiscale": true,
+      "seasonal": false,
+      "dropout": 0.1,
+      "input_mask": 0.0,
+      "loss": "frequency",
+      "lr": 0.0003,
+      "weight_decay": 0.0001,
+      "batch_size": 256,
+      "precision": "fp32",
+      "seed": 42
+    },
+    "folds": [
+      {
+        "origin": 720,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/refine_loss_frequency_2952099c98/720",
+        "scores": {
+          "MAE": 354651.162592607,
+          "RMSE": 900543.8733468332,
+          "MAPE": 59.87562448891892,
+          "M3": 38.50950413636347,
+          "M3_n": 39109,
+          "M6": 35.5347427336363,
+          "M6_n": 16690
+        },
+        "best_epoch": 4,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.0547770186148795,
+          "worst_ratio": 1.0677689514644002,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 864,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/refine_loss_frequency_2952099c98/864",
+        "scores": {
+          "MAE": 355087.7571808324,
+          "RMSE": 843418.4089999369,
+          "MAPE": 61.5854855785263,
+          "M3": 39.62270601472441,
+          "M3_n": 39424,
+          "M6": 35.18805812105874,
+          "M6_n": 16993
+        },
+        "best_epoch": 2,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.1471508665080854,
+          "worst_ratio": 1.3331974157011048,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 1008,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/refine_loss_frequency_2952099c98/1008",
+        "scores": {
+          "MAE": 343097.863764376,
+          "RMSE": 783853.0421663218,
+          "MAPE": 53.66392446840883,
+          "M3": 39.005093749030316,
+          "M3_n": 39316,
+          "M6": 35.385418646472324,
+          "M6_n": 17181
+        },
+        "best_epoch": 4,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.030531408854585,
+          "worst_ratio": 1.0852214577652726,
+          "wins": 2,
+          "passes": false
+        }
+      }
+    ],
+    "rank_key": [
+      1.0774864313258499,
+      1.3331974157011048,
+      2059364
+    ],
+    "stage": "winner_refinement"
+  },
+  {
+    "backend": "v2",
+    "id": "without_seasonal_3fa53c4df9",
+    "config": {
+      "name": "without_seasonal",
+      "kind": "lstm",
+      "lookback": 288,
+      "hidden": 256,
+      "layers": 2,
+      "patch": 12,
+      "output_patch": 12,
+      "attention": true,
+      "revin": true,
+      "decomposition": true,
+      "spatial": true,
+      "multiscale": true,
+      "seasonal": false,
+      "dropout": 0.1,
+      "input_mask": 0.0,
+      "loss": "log_mse",
+      "lr": 0.0003,
+      "weight_decay": 0.0001,
+      "batch_size": 256,
+      "precision": "fp32",
+      "seed": 42
+    },
+    "folds": [
+      {
+        "origin": 720,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/without_seasonal_3fa53c4df9/720",
+        "scores": {
+          "MAE": 354675.9739021563,
+          "RMSE": 902821.2119226115,
+          "MAPE": 58.93413891164801,
+          "M3": 38.504394178128656,
+          "M3_n": 39109,
+          "M6": 35.611152056989624,
+          "M6_n": 16690
+        },
+        "best_epoch": 4,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.0524802833707667,
+          "worst_ratio": 1.0704691768450372,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 864,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/without_seasonal_3fa53c4df9/864",
+        "scores": {
+          "MAE": 355177.4435749947,
+          "RMSE": 844771.1828120502,
+          "MAPE": 62.11075055091775,
+          "M3": 39.61768139378525,
+          "M3_n": 39424,
+          "M6": 35.16021878875805,
+          "M6_n": 16993
+        },
+        "best_epoch": 2,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.1496429979977687,
+          "worst_ratio": 1.344568307676255,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 1008,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/without_seasonal_3fa53c4df9/1008",
+        "scores": {
+          "MAE": 345671.0106691746,
+          "RMSE": 784366.1356433432,
+          "MAPE": 54.098158982698095,
+          "M3": 39.90746018555883,
+          "M3_n": 39316,
+          "M6": 35.61221561414793,
+          "M6_n": 17181
+        },
+        "best_epoch": 4,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.0402150034033908,
+          "worst_ratio": 1.1103275996960882,
+          "wins": 1,
+          "passes": false
+        }
+      }
+    ],
+    "rank_key": [
+      1.0807794282573087,
+      1.344568307676255,
+      2059364
+    ]
+  },
+  {
+    "backend": "v2",
+    "id": "refine_lr_0.001_c8146c0771",
+    "config": {
+      "name": "refine_lr_0.001",
+      "kind": "lstm",
+      "lookback": 288,
+      "hidden": 256,
+      "layers": 2,
+      "patch": 12,
+      "output_patch": 12,
+      "attention": true,
+      "revin": true,
+      "decomposition": true,
+      "spatial": true,
+      "multiscale": true,
+      "seasonal": false,
+      "dropout": 0.1,
+      "input_mask": 0.0,
+      "loss": "log_mse",
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "batch_size": 256,
+      "precision": "fp32",
+      "seed": 42
+    },
+    "folds": [
+      {
+        "origin": 720,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/refine_lr_0.001_c8146c0771/720",
+        "scores": {
+          "MAE": 358531.38587018877,
+          "RMSE": 949739.8171196369,
+          "MAPE": 57.849127207634965,
+          "M3": 38.222068034685925,
+          "M3_n": 39109,
+          "M6": 36.01683260829415,
+          "M6_n": 16690
+        },
+        "best_epoch": 4,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.0630037044516123,
+          "worst_ratio": 1.1261002586369904,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 864,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/refine_lr_0.001_c8146c0771/864",
+        "scores": {
+          "MAE": 366768.99968683487,
+          "RMSE": 854144.6470790778,
+          "MAPE": 58.00023781647139,
+          "M3": 39.893320916751804,
+          "M3_n": 39424,
+          "M6": 37.75318113092182,
+          "M6_n": 16993
+        },
+        "best_epoch": 1,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.158687336313108,
+          "worst_ratio": 1.2555842734790612,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 1008,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/refine_lr_0.001_c8146c0771/1008",
+        "scores": {
+          "MAE": 344338.22555748955,
+          "RMSE": 811668.2154388772,
+          "MAPE": 54.65173069897244,
+          "M3": 36.1638287153564,
+          "M3_n": 39316,
+          "M6": 35.621478005474586,
+          "M6_n": 17181
+        },
+        "best_epoch": 1,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.0274301257709886,
+          "worst_ratio": 1.0568733533821708,
+          "wins": 0,
+          "passes": false
+        }
+      }
+    ],
+    "rank_key": [
+      1.0830403888452362,
+      1.2555842734790612,
+      2059364
+    ],
+    "stage": "winner_refinement"
+  },
+  {
+    "backend": "v2",
+    "id": "loss_pinball_7a2245cfc4",
+    "config": {
+      "name": "loss_pinball",
+      "kind": "lstm",
+      "lookback": 288,
+      "hidden": 256,
+      "layers": 2,
+      "patch": 12,
+      "output_patch": 12,
+      "attention": true,
+      "revin": true,
+      "decomposition": true,
+      "spatial": true,
+      "multiscale": true,
+      "seasonal": true,
+      "dropout": 0.1,
+      "input_mask": 0.0,
+      "loss": "pinball",
+      "lr": 0.0003,
+      "weight_decay": 0.0001,
+      "batch_size": 256,
+      "precision": "fp32",
+      "seed": 42
+    },
+    "folds": [
+      {
+        "origin": 720,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/loss_pinball_7a2245cfc4/720",
+        "scores": {
+          "MAE": 381493.12631709484,
+          "RMSE": 951795.6351731478,
+          "MAPE": 61.26729831483825,
+          "M3": 41.967356604280035,
+          "M3_n": 39109,
+          "M6": 38.64096586356142,
+          "M6_n": 16690
+        },
+        "best_epoch": 1,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.1251054606109907,
+          "worst_ratio": 1.1531718715453154,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 864,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/loss_pinball_7a2245cfc4/864",
+        "scores": {
+          "MAE": 378413.50239850633,
+          "RMSE": 927118.1372846918,
+          "MAPE": 57.07497967076487,
+          "M3": 40.07248146101855,
+          "M3_n": 39424,
+          "M6": 38.79249311074937,
+          "M6_n": 16993
+        },
+        "best_epoch": 1,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.1884738483647976,
+          "worst_ratio": 1.2355543629063912,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 1008,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/loss_pinball_7a2245cfc4/1008",
+        "scores": {
+          "MAE": 365476.1813830083,
+          "RMSE": 855975.3759289267,
+          "MAPE": 54.81557135013808,
+          "M3": 39.48369674330788,
+          "M3_n": 39316,
+          "M6": 38.31631747835927,
+          "M6_n": 17181
+        },
+        "best_epoch": 1,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.0864294819973663,
+          "worst_ratio": 1.1368280377469395,
+          "wins": 0,
+          "passes": false
+        }
+      }
+    ],
+    "rank_key": [
+      1.1333362636577182,
+      1.2355543629063912,
+      2059364
+    ]
+  },
+  {
+    "backend": "v2",
+    "id": "without_attention_ae6220857a",
+    "config": {
+      "name": "without_attention",
+      "kind": "lstm",
+      "lookback": 288,
+      "hidden": 256,
+      "layers": 2,
+      "patch": 12,
+      "output_patch": 12,
+      "attention": false,
+      "revin": true,
+      "decomposition": true,
+      "spatial": true,
+      "multiscale": true,
+      "seasonal": true,
+      "dropout": 0.1,
+      "input_mask": 0.0,
+      "loss": "log_mse",
+      "lr": 0.0003,
+      "weight_decay": 0.0001,
+      "batch_size": 256,
+      "precision": "fp32",
+      "seed": 42
+    },
+    "folds": [
+      {
+        "origin": 720,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/without_attention_ae6220857a/720",
+        "scores": {
+          "MAE": 381714.8199833167,
+          "RMSE": 927627.9499295681,
+          "MAPE": 67.78189113835653,
+          "M3": 42.99799144030308,
+          "M3_n": 39109,
+          "M6": 37.00679327318453,
+          "M6_n": 16690
+        },
+        "best_epoch": 2,
+        "parameters": 1930361,
+        "decision": {
+          "relative_mean": 1.1380576623930563,
+          "worst_ratio": 1.1806308804099703,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 864,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/without_attention_ae6220857a/864",
+        "scores": {
+          "MAE": 368887.1610200296,
+          "RMSE": 891304.6220363546,
+          "MAPE": 58.972353008086564,
+          "M3": 40.1661537619802,
+          "M3_n": 39424,
+          "M6": 37.08815616175605,
+          "M6_n": 16993
+        },
+        "best_epoch": 3,
+        "parameters": 1930361,
+        "decision": {
+          "relative_mean": 1.1715865918826485,
+          "worst_ratio": 1.2766285414433465,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 1008,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/without_attention_ae6220857a/1008",
+        "scores": {
+          "MAE": 369457.6548417734,
+          "RMSE": 875869.6118812462,
+          "MAPE": 56.36889599614855,
+          "M3": 41.31841744416581,
+          "M3_n": 39316,
+          "M6": 37.791110456573044,
+          "M6_n": 17181
+        },
+        "best_epoch": 4,
+        "parameters": 1930361,
+        "decision": {
+          "relative_mean": 1.1066505860156888,
+          "worst_ratio": 1.149584038941745,
+          "wins": 0,
+          "passes": false
+        }
+      }
+    ],
+    "rank_key": [
+      1.138764946763798,
+      1.2766285414433465,
+      1930361
+    ]
+  },
+  {
+    "backend": "v2",
+    "id": "loss_balanced_0cd54c42d5",
+    "config": {
+      "name": "loss_balanced",
+      "kind": "lstm",
+      "lookback": 288,
+      "hidden": 256,
+      "layers": 2,
+      "patch": 12,
+      "output_patch": 12,
+      "attention": true,
+      "revin": true,
+      "decomposition": true,
+      "spatial": true,
+      "multiscale": true,
+      "seasonal": true,
+      "dropout": 0.1,
+      "input_mask": 0.0,
+      "loss": "balanced",
+      "lr": 0.0003,
+      "weight_decay": 0.0001,
+      "batch_size": 256,
+      "precision": "fp32",
+      "seed": 42
+    },
+    "folds": [
+      {
+        "origin": 720,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/loss_balanced_0cd54c42d5/720",
+        "scores": {
+          "MAE": 391026.2989696259,
+          "RMSE": 1004479.8428348398,
+          "MAPE": 61.44105242239573,
+          "M3": 43.88038181182146,
+          "M3_n": 39109,
+          "M6": 38.59214707911109,
+          "M6_n": 16690
+        },
+        "best_epoch": 5,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.153996527607694,
+          "worst_ratio": 1.1944543097598457,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 864,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/loss_balanced_0cd54c42d5/864",
+        "scores": {
+          "MAE": 379628.3524875234,
+          "RMSE": 936732.3397317292,
+          "MAPE": 56.653179401386566,
+          "M3": 41.01272742724803,
+          "M3_n": 39424,
+          "M6": 38.790538793489624,
+          "M6_n": 16993
+        },
+        "best_epoch": 1,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.1952535782201585,
+          "worst_ratio": 1.2341674913981053,
+          "wins": 0,
+          "passes": false
+        }
+      },
+      {
+        "origin": 1008,
+        "directory": "/root/aie1903_lstm_research_20261012/runs/main/search/loss_balanced_0cd54c42d5/1008",
+        "scores": {
+          "MAE": 367080.01122995804,
+          "RMSE": 864381.719761201,
+          "MAPE": 49.69048445543031,
+          "M3": 40.15447115482906,
+          "M3_n": 39316,
+          "M6": 38.38487700979643,
+          "M6_n": 17181
+        },
+        "best_epoch": 2,
+        "parameters": 2059364,
+        "decision": {
+          "relative_mean": 1.074613702615323,
+          "worst_ratio": 1.1388621684443005,
+          "wins": 1,
+          "passes": false
+        }
+      }
+    ],
+    "rank_key": [
+      1.1412879361477253,
+      1.2341674913981053,
+      2059364
+    ]
+  }
+]

@@ -1,0 +1,40 @@
+{
+  "purpose": "Existing DEV diagnostic before new training registration",
+  "no_new_model": true,
+  "no_new_CONF": true,
+  "block": 12,
+  "band": 1,
+  "caveat": "Oracle warping is guaranteed no worse because the diagonal path is available; it is not an attainable forecast improvement or official metric.",
+  "rows": [
+    {
+      "origin": 720,
+      "source_prediction": "lstm_paired_sampling_20261020/runs/final/iid_zero/normal/equal_average/720.npy",
+      "source_prediction_sha256": "80d26b156275e62eec77cd54dcf79b7bc8061a79218f2f293a8d8c18c699016b",
+      "coarse_diagonal_MSE": 0.2893311092393041,
+      "oracle_band1_MSE": 0.224882332734366,
+      "oracle_cost_reduction_percent": 22.27509398294011,
+      "cells_reduced_more_than_10percent": 198,
+      "total_cells": 217
+    },
+    {
+      "origin": 864,
+      "source_prediction": "lstm_paired_sampling_20261020/runs/final/iid_zero/normal/equal_average/864.npy",
+      "source_prediction_sha256": "c633a9538fd14880c2869547bc3ee359c3239d4084325c92850cdfb82573f7e9",
+      "coarse_diagonal_MSE": 0.29031471059735464,
+      "oracle_band1_MSE": 0.2258122957661496,
+      "oracle_cost_reduction_percent": 22.218100728855294,
+      "cells_reduced_more_than_10percent": 202,
+      "total_cells": 217
+    },
+    {
+      "origin": 1008,
+      "source_prediction": "lstm_paired_sampling_20261020/runs/final/iid_zero/normal/equal_average/1008.npy",
+      "source_prediction_sha256": "3211d20aecf6ccd6c6043a5cd13928e8e2277eccc21fd8012c59557efd3275ca",
+      "coarse_diagonal_MSE": 0.2421254133115096,
+      "oracle_band1_MSE": 0.18307969962975143,
+      "oracle_cost_reduction_percent": 24.386417300934916,
+      "cells_reduced_more_than_10percent": 200,
+      "total_cells": 217
+    }
+  ]
+}

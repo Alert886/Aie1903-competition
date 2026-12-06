@@ -1,0 +1,126 @@
+{
+  "purpose": "User requested a current Cell30 CSV for their own official exploratory test; export only, no blend optimization or portal action.",
+  "candidate_status": "Research only: Trial23 failed 1439/legacy validation, accepted improvements remains zero; not an approved upgrade.",
+  "weights": "Exactly frozen Trial23 25 coefficients; no fitting, scaling or searching new blend weights.",
+  "formula": "Exactly Trial23 postfreeze.formula on immutable Second Guarded official base; clip additive correction pointwise to +/-9% of base.",
+  "final_training": "Extend the same causal daily cross-series recipe to n=1438: anchors 288/576/864/1152, first min(288,n-anchor) released labels only. Original seven-family teacher1728 is reused. Same 90 trees, 2 seeds, risk losses and hyperparameters. No current/future target labels.",
+  "native_banks": "Reuse completed 288/576/864 banks; generate only1152/1438 for Chronos/Cisco and aligned Cisco1438 using existing frozen weights. Native30 stage0 is computed and compared exactly with aligned stage0.",
+  "peer_graph": "Same target29, top8 log-Pearson and ridge.1 constrained NNLS, fitted on visible prefix1438 only.",
+  "data_boundary": "Original rows290..1727 only for new inputs/labels/stats; Sunday DEV/reserve never read. Existing Second Guarded has declared historical Sunday inheritance.",
+  "output": "cell30_TRIAL23_REGULARIZED_RESEARCH_1728_20261112.csv",
+  "official_scored": false,
+  "official_upload": false,
+  "historical_result": {
+    "windows": {
+      "861": {
+        "before": [
+          406481.4069095177,
+          777622.1486703409,
+          35.15015885572722,
+          30.24183744807792,
+          25.923527894608895
+        ],
+        "after": [
+          404376.0657849078,
+          774667.6760059886,
+          35.014311608258076,
+          30.15860052725226,
+          25.861337729282685
+        ],
+        "gain_pct": [
+          0.5179427862683439,
+          0.37993679441925554,
+          0.3864769090424991,
+          0.27523764377269666,
+          0.23989854150655576
+        ]
+      },
+      "1150": {
+        "before": [
+          409949.968182126,
+          790753.2629445577,
+          34.109489244527325,
+          29.431440676704124,
+          25.119204057895832
+        ],
+        "after": [
+          408701.4043795693,
+          789009.7577997266,
+          34.03835750990257,
+          29.336305571018144,
+          25.029184854737572
+        ],
+        "gain_pct": [
+          0.3045649224204916,
+          0.22048662035725197,
+          0.20853943052274726,
+          0.3232431151808379,
+          0.3583680555752422
+        ]
+      },
+      "1439": {
+        "before": [
+          434865.9225498668,
+          954424.8625534694,
+          33.63267338813877,
+          29.739455722367904,
+          26.803807958959712
+        ],
+        "after": [
+          435581.3670153787,
+          956087.6218921557,
+          33.68357796851601,
+          29.692294680122007,
+          26.790880889554806
+        ],
+        "gain_pct": [
+          -0.16452070130417162,
+          -0.17421584494747844,
+          -0.15135454678185667,
+          0.15858071743534152,
+          0.04822848091099452
+        ]
+      }
+    },
+    "pooled": {
+      "before": [
+        417099.0992138368,
+        844770.925008737,
+        34.2974404961311,
+        29.804922071587935,
+        25.953365803989257
+      ],
+      "after": [
+        416219.61239328526,
+        843949.0401059178,
+        34.24541569555888,
+        29.72980039355715,
+        25.898585402452944
+      ],
+      "gain_pct": [
+        0.21085800046301006,
+        0.09729086057390646,
+        0.15168712247809468,
+        0.252044537645002,
+        0.21107243642323192
+      ]
+    }
+  },
+  "frozen_sources": {
+    "export.py": "603b287d40445cb4c1fe096560185d243c6aad0a0d953ff9a7e105befa1d7394",
+    "../guarded_affine_weekday_20261109/references/CELL30_20261108_SECOND_GUARDED.csv": "22c197a4ec2404bfd94e8bd6fd55cdebe80af8bf792f45ffcb9daa3debb08862",
+    "../regularized_maximin_20261112/selection.json": "7953ca1662ddbb644c90cc50dcc26ade44fe8871a26882e99b4c26abf87f1793",
+    "../regularized_maximin_20261112/study.py": "623af731846ac41edf8cd251c8a7f32a98f9171a24277c17213f7c8ccdbcbd9f",
+    "../regularized_maximin_20261112/postfreeze.py": "56f1ff117f28a3d58ed26804d607aecf180f742baa84a38bc1bdc1c74cbca6dc",
+    "../regularized_maximin_20261112/post_evaluation.json": "0bef76889c4b04ad1a364a7fd520b1a792c1e4d4fd434118ca559f7206ffa4c7",
+    "../crossseries_forecast_risk_20261111/prepare.py": "dc5c02244c39cdd88b1ac0e4ab78f1cccecd50cf589faf25f8c1168248d669be",
+    "../crossseries_forecast_risk_20261111/common.py": "40f5fd4beff388f089954a7fb08fa4914ffb5737474ca5fbceabda01cc9b10a1",
+    "../crossseries_forecast_risk_20261111/run_bank.py": "d19cc140044a90d0080b0385329f198f51cde1c404973145c963f28ff7fcf5c2",
+    "../crossseries_forecast_risk_20261111/train_teachers.py": "613eaaa9d074c54e2700f706f8b5437ea1062f2634cf67c58fff4518e85f4ff0",
+    "../crossseries_forecast_risk_20261111/PLAN.json": "0ecec91498de685e99c9408b29f2e0bb4f3ff544e3f9a2460ac55a1cb76d83d3",
+    "../cisco_aligned_rollout_20261111/rollout.py": "0e38d3ed2ae75c4a540c7e1d7a33f2ed4a27abcb4bb85daeffb29439da52ce0c",
+    "../cisco_aligned_rollout_20261111/run_cisco.py": "9425d3699274c266adb9227c9ce0ee25f75912791f9f48a030ae09fdfdc44291",
+    "aligned_final.py": "b1e002d3e7d5ced88c241902b9472aa0072d95b96084359dede35929113c77a4",
+    "train_final.py": "71879aa1811f3791ac260d25dc882d1f2c372fa5e64fa047b46002b15bc6a4f2"
+  }
+}

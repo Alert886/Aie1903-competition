@@ -1,0 +1,171 @@
+{
+  "role": "independent_development_leakage_reviewer",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    "control与latent外层signed FIT均为全零系数，最差增益约-2.22e-14%（浮点零），未达0.1%；latent增量0个百分点，未达0.01个百分点。应保持关闭，不进入1439。"
+  ],
+  "findings": [
+    {
+      "id": "L31-01",
+      "status": "pass",
+      "finding": "整段最新source的已见部分被留作验证：861训练仅336的289时间点、max624，验证625的236已见时间点625–860；1150训练336/625的525点、max860，验证861的289点861–1149。实际packet的source、label、真值、weight及冻结p逐项匹配该划分，训练/验证source完全不交叠，没有把尚未可见的预测包尾部算入验证标签。"
+    },
+    {
+      "id": "L31-02",
+      "status": "pass",
+      "finding": "训练/验证所有不支持位置均为y0、weight0、label-1。861验证和1150训练分别有1590个此类Cell位置，其余相应split无未知位置。packet先从零初始化，仅向支持行写入已见标签，真实未来值未写入未知槽位；替换训练未知槽位为合成正标签不改变refs风险。query只有native32、已知冻结p和当前纯前缀H，没有query y/weight/labels。本地整表及旧truth helper的中间物化边界见L31-06。"
+    },
+    {
+      "id": "L31-03",
+      "status": "pass",
+      "finding": "H28的来源文件实际哈希与packet latent_refs一致；train/validation/query H逐项匹配各自source的已审纯历史编码。H归一化只按训练H及其真实支持行数cw加权，Q归一化只用训练x的weight>0行；四个保存head的buffers均由这些训练支持重构。validation H及query H没有进入归一化或训练refs。"
+    },
+    {
+      "id": "L31-04",
+      "status": "pass",
+      "finding": "risk_reference.py逐字等于26已审risks函数的AST源码段加import torch。五项source训练risk参考由训练p/y/weight独立重算，与四个记录一致；归一化、refs和optimizer都在validation/query前向之前确定。固定100步完成后才用整段验证source的五个匹配风险决定serve flags，无挑epoch或final refit。"
+    },
+    {
+      "id": "L31-05",
+      "status": "pass",
+      "finding": "保存权重的NumPy纯前向独立重算验证risk与当前残差，均在浮点容差内匹配。四组flag均为MAE false，其余四项true；关闭角色当前残差逐位为0。部署只用当前known native32/p和相应prefix H，不递推learned残差或读当前真实目标。外层FIT方向也逐项等于该gated残差经固定15%source裁剪。"
+    },
+    {
+      "id": "L31-06",
+      "status": "pass_with_inheritance",
+      "finding": "新远程脚本只装载小NN和packet，未装载或更新公共backbone；共4个6469名义参数head fit，latent为监督rank4投影，control的历史坐标恒零、有效容量更低，计划已明确，不称等有效容量对照。旧H公共预训练来源和native32/Substantial历史训练、调参、Sunday继承保留，无新增Sunday观测。prepare物化weekday整表，旧truth helper也可先物化整段再取支持行；只有所选过去值写入packet，不声称未来工作日行从未进入本地内存；实际FIT只有两个旧暴露窗。"
+    },
+    {
+      "id": "L31-07",
+      "status": "rejected_as_required",
+      "finding": "两臂都完成预声明一次signed FIT后取零系数，绝对及latent增量门槛失败。chosen_before1439=null、eligible_before1439=false、selection_frozen=true、late1439_built_or_scored=false、accepted_upgrade=false、official_submission=false；未发现1439数值产物或CSV。零组合系数不等于NN训练没有产生非零残差；本固定recipe仍应关闭。"
+    }
+  ],
+  "next_directions": [
+    "按PREDECLARED关闭此固定小NN recipe；不根据FIT追加epoch/width/lr/rank/seed或验证划分重试，不建1439/CSV或提交。"
+  ],
+  "evidence": {
+    "scope": "只核batch31新整source留验证、packet support、训练统计/refs与serve行为；复用28H及旧native32/父来源/评分证据。未训练、GPU推理、重跑signed FIT、读取Sunday数值或其他审查员输出；唯一写入本review。",
+    "static_sources": [
+      "PREDECLARED.json：最新source整段已见行验证、train-only H/Q统计和refs、固定4fit及控制历史分支容量说明。",
+      "prepare.py::bank/main：仅支持行填y/weight/labels，按最后source分离训练/验证，query只x/p/H，引用28冻结H。",
+      "run_remote.py::fit：train_h/x/p/y/weight先确定统计/refs；100步后才验证与query前向；无public body装载。",
+      "risk_reference.py：原26纯风险函数，零weight位置不影响loss或reference。",
+      "evaluate.py：actual gated residual固定15%clip后只861/1150 signed FIT，原0.1%/0.01pp门槛与关闭状态。"
+    ],
+    "identity_checks": {
+      "plan_sha256": "430861808145bbee9e2fe2caa39a0324649a80ae3c964eef309b6f4d8ccf7b08",
+      "worker_sha256": "a4384af17f66a8c8a05f9e2bb47a4f7366609433e7be788e43fcc5e6bb9a7c1f",
+      "risk_function_sha256": "d85572fc610f70afe590f83dd39a2237337fa19d6a28090b5c942593cba9319f",
+      "risk_function_source_exact26": true,
+      "input_plan_worker_output_hashes_match": true,
+      "all_H28_reference_hashes_and_arrays_exact": true,
+      "public_backbone_loaded_or_updated": false,
+      "environment_worker_hash_matches": true
+    },
+    "split_and_support_checks": {
+      "861": {
+        "train_sources": [
+          336
+        ],
+        "training_time_rows": 289,
+        "training_cases": 30,
+        "training_max_original": 624,
+        "validation_source": 625,
+        "validation_time_rows": 236,
+        "validation_first_original": 625,
+        "validation_last_original": 860,
+        "train_unknown_slots": 0,
+        "validation_unknown_slots": 1590
+      },
+      "1150": {
+        "train_sources": [
+          336,
+          625
+        ],
+        "training_time_rows": 525,
+        "training_cases": 60,
+        "training_max_original": 860,
+        "validation_source": 861,
+        "validation_time_rows": 289,
+        "validation_first_original": 861,
+        "validation_last_original": 1149,
+        "train_unknown_slots": 1590,
+        "validation_unknown_slots": 0
+      },
+      "all_y_labels_weight_source_p_exact": true,
+      "whole_latest_visible_source_heldout": true,
+      "query_fields_only": [
+        "query_x",
+        "query_p",
+        "query_h"
+      ],
+      "unknown_y0_w0_label_minus1": true,
+      "unknown_synthetic_label_reference_invariant": true,
+      "all_native32_fields_finite_and_clipped30": true
+    },
+    "fixed_parameter_verification": {
+      "861": {
+        "H_mean_max_abs_error": 3.377596535791838e-07,
+        "H_std_max_abs_error": 3.979562523959146e-08,
+        "Q_mean_max_abs_error": 3.2152134110674524e-07,
+        "Q_std_max_abs_error": 6.455626144763471e-08,
+        "training_reference_scaled_error": 8.024091779344444e-08,
+        "control_current_delta_max_abs_error": 0.203125,
+        "latent_current_delta_max_abs_error": 0.78125
+      },
+      "1150": {
+        "H_mean_max_abs_error": 2.1353978940652496e-07,
+        "H_std_max_abs_error": 3.4882788491064076e-08,
+        "Q_mean_max_abs_error": 1.0046126330820471e-07,
+        "Q_std_max_abs_error": 4.0154479297171974e-08,
+        "training_reference_scaled_error": 6.710182740048932e-08,
+        "control_current_delta_max_abs_error": 0.125,
+        "latent_current_delta_max_abs_error": 0.3671875
+      },
+      "all_four_serve_flags": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "maximum_validation_head_matching_risk_abs_error": 4.640014150680827e-09,
+      "normalizer_tolerance": {
+        "absolute": 2e-05,
+        "relative": 1e-05
+      },
+      "current_numpy_float32_forward_tolerance": {
+        "absolute": 2.0,
+        "relative": 2e-06
+      },
+      "closed_role_current_delta_exact_zero": true,
+      "actual_gated_FIT_directions_exact": true,
+      "method": "NumPy重算固定参数统计、refs及纯前向，不重新训练。只读所需weekday前860行和既有缓存/新packet。"
+    },
+    "qualification": {
+      "control_minFIT_pct": -2.220446049250313e-14,
+      "latent_minFIT_pct": -2.220446049250313e-14,
+      "both_signed_coefficients_all_zero": true,
+      "latent_increment_pp": 0.0,
+      "chosen_before1439": null,
+      "eligible_before1439": false,
+      "selection_frozen": true,
+      "late1439_built_or_scored": false,
+      "accepted_upgrade": false,
+      "official_submission": false,
+      "numeric1439_artifacts_found": false,
+      "CSV_found": false
+    },
+    "terminal": {
+      "status": "complete",
+      "new_small_head_fits": 4,
+      "parameters_per_head": 6469,
+      "steps_per_head": 100,
+      "seed": 1903,
+      "public_backbone_loaded_or_updated": false,
+      "official_submission": false
+    }
+  }
+}

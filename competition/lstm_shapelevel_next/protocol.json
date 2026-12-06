@@ -1,0 +1,64 @@
+{
+  "purpose": "Original competition CSVs only; random initialization; no pretrained weights, external forecasts, teachers or distillation in training/features",
+  "development_origins": [
+    720,
+    864,
+    1008
+  ],
+  "confirmation_origins": [
+    576,
+    1152,
+    1439
+  ],
+  "final_origin": 1728,
+  "matrix": {
+    "anchors": [
+      "daily",
+      "recent",
+      "shrunk"
+    ],
+    "experts": [
+      "log",
+      "mean",
+      "gate"
+    ],
+    "shape_smoothing": [
+      1,
+      13
+    ]
+  },
+  "checkpoints": [
+    100,
+    250,
+    500,
+    1000
+  ],
+  "seeds": [
+    42,
+    1903,
+    2026
+  ],
+  "selection": "72 DEV checkpoint rows, best checkpoint per config, rank all five means improved first; then BOTH mean<1 and majority folds improved; then mean ratio, worst ratio. Freeze top2 distinct configs. No CONF-based selection or seed choice. Each recipe three-seed equal mean reported separately; no coefficient search.",
+  "primary_reference": "lstm_accuracy_next nine-network pure ensemble",
+  "evaluation_only_references": [
+    "lstm_robust old_three and old_single",
+    "accuracy_shape_next/runs/joint_final/all_g5_weakest"
+  ],
+  "causal_decomposition": "Up to5 complete288-point blocks ending at each window origin, weights .5**age. Remove each day log1p mean, average shapes, optionally circular smooth13 using past-visible profile. Level: last-day log mean, last24 deseasonalized mean, or equal average. Input includes recent-vs-daily and recent-vs-previous24 changes. Future289 copies phase0 of observed shape; no future raw value used.",
+  "model": "Separate width64 slow LSTM (12-point average tokens) and fast LSTM (6-point patches). Slow outputs25 interpolated level knots; fast outputs73 interpolated shape knots centered by their own predicted mean only. Raw expert predicts positive multiplier of level+seasonal anchor. All networks random.",
+  "expert_gate": "log single; mean50/50; or raw fraction .15+.7*sigmoid((past-derived anchor_log-log(1e6))/.5), no future truth routing",
+  "objective": "Fixed log pinballq.45 +3 times equal normalized official5metrics; dual heads add.25 raw MSE normalized per-cell rawmean fitted from fold training prefix, and training seasonal baseline normalized MSE. No middle-band reweighting.",
+  "training": "AdamWlr3e-4wd.01,batch4windows*217cells,FP32,clip1,cuDNN deterministic andTF32off; strict deterministic_algorithms not enabled; repeat training may drift",
+  "controls": "18 matrix includes log-only, daily-level and unsmoothed ablations at every checkpoint. All raw ingredients causal. Any extra diagnostic must be registered without reselection.",
+  "gpu_stage_cap_seconds": 7200,
+  "all_history_exposed": true,
+  "independent_blind_validation": false,
+  "automatic_submission": false,
+  "sources": [
+    "https://arxiv.org/abs/2112.02663",
+    "https://arxiv.org/abs/2201.12886",
+    "https://github.com/slaweks17/ES_RNN"
+  ],
+  "paper_claim": "Uses decomposition and multirate principles only; not a reproduction of the papers or a novel algorithm claim",
+  "matched_controls": "After DEV freeze, for each selected recipe train log-only expert with same anchor/smoothing/steps/seeds, all7origins; existing exact cache reusable. Diagnostics only, no reselection. If already log-only, reuse itself and state identity."
+}

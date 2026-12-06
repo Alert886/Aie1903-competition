@@ -1,0 +1,279 @@
+{
+  "role": "data_integrity",
+  "protocol_pass": true,
+  "performance_qualified": false,
+  "blockers": [
+    {
+      "id": "Q01",
+      "scope": "performance_promotion",
+      "detail": "E02和E06均未通过原逐窗五指标至少下降0.01%的门槛，更未证明同一CSV官网五项各下降1%；本批不得晋级。"
+    },
+    {
+      "id": "Q02",
+      "scope": "official_target_evidence",
+      "detail": "所有本批性能数字来自三个weekday代理窗；无Saturday真值、无本批官网提交或官网五指标增益证据。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "D01",
+      "severity": "verified",
+      "detail": "Cell30的五项计算正确：MAE/RMSE使用原流量单位，MAPE乘100，掩码按真值y>=300000和y>=1000000筛选；没有混入Grid273的1万/10万阈值。pool按全部有效点重算，没有对分窗RMSE或掩码MAPE做简单平均。",
+      "sources": [
+        "common.py:scores/comparison",
+        "preflight.py:main",
+        "track_cell30/scripts/round33_protocol.py:metrics",
+        "track_grid273/rounds/eight_phase_sealed_20261109/segment_experiment.py:CELL30"
+      ]
+    },
+    {
+      "id": "D02",
+      "severity": "verified",
+      "detail": "冻结proxy三窗真值与weekday_train.csv的571/860/1149起点逐值一致；各289x30，时间和minutes一致，窗内5分钟连续，三个窗不重叠。weekday数据1438x30且周末行数为0。冻结proxy和weekday文件哈希均匹配已声明身份。",
+      "sources": [
+        "weekday_proxies.json",
+        "weekday_proxies.npz",
+        "round41_cell30_sunday_holdout_20261103/weekday_train.csv",
+        "replay_r81.py:main"
+      ]
+    },
+    {
+      "id": "D03",
+      "severity": "corrected_caveat",
+      "detail": "median_predictions.npz三窗old与冻结proxy的p逐位完全相同，最大绝对差0。该证据只证明保存的probability_shrunk研究代理复现；原selection实际chosen为probability，evaluation实际release为incumbent。最终median_results及CLARIFICATIONS已正确说明，不能把该研究代理称为历史已选择或已发布模型。原HEAD_PLAN中的selected/released措辞只能连同更正说明读取。",
+      "sources": [
+        "median_predictions.npz",
+        "median_results.json:source_clarification",
+        "CLARIFICATIONS.json:proxy_source",
+        "flow_band_training_weekday_20261109/results/conditional/selection.json",
+        "flow_band_training_weekday_20261109/results/conditional/evaluation.json"
+      ]
+    },
+    {
+      "id": "D04",
+      "severity": "verified_with_limits",
+      "detail": "E02在同一次weekday特征重放中仅联合替换R60/R61两个预声明槽位；r65_br确实映射grand_pareto_br_g60，r64_g61映射toto2_gated_r61。配对的五项小幅混合变化与保存预测一致，不能归因为单个R60或R61的独立效应，也不能推断正式历史CSV修复收益。相对原缓存R81的比较另含clock/empirical变化，已单列且exact_original_replay=false。",
+      "sources": [
+        "HEAD_PLAN.json:E02",
+        "replay_r81.py:main",
+        "track_cell30/scripts/round81_cell30_eight_phase.py:build_r81_for_origin/run",
+        "track_cell30/scripts/round78_cell30_diurnal_four_zone.py:build_1728_upstream",
+        "wiring_results.json"
+      ]
+    },
+    {
+      "id": "D05",
+      "severity": "verified_clarification",
+      "detail": "内部index%288编号相对实际分钟有常量10分钟差，但历史观测位置和未来目标位置共同平移；圆周距离对同移不变。三个origin全历史位置和289个目标位置的圆周距离矩阵已逐值验证相等，因此没有已证实的评分行错位或clock匹配错位，不能把此编号差列为待修复的提分bug。",
+      "sources": [
+        "replay_r81.py:empirical_weekday/main",
+        "track_cell30/scripts/round81_cell30_eight_phase.py:build_r81_for_origin",
+        "weekday_proxies.npz:minutes"
+      ]
+    },
+    {
+      "id": "D06",
+      "severity": "verified_with_limits",
+      "detail": "旧median按概率质量的CDF中心位置作插值，不是一般的加权均值；两点例子恰好与均值相等。新discrete_median是给定有限support/weights的加权L1最优决策，并正确处理半质量并列和零总质量fallback。E06在同一次conditional.predict中同时计算新旧决策，保持支持点、概率、均值头、信任模式、blend权重及clip/gate不变；只有四个median决策被替换。该最优性针对模型提供的离散/逆流量权重，不能推出真实比赛误差必降。",
+      "sources": [
+        "median_experiment.py:discrete_median/main",
+        "flow_band_training_weekday_20261109/conditional.py:median/predict",
+        "flow_band_training_weekday_20261109/experiment.py:decorate/predict"
+      ]
+    },
+    {
+      "id": "D07",
+      "severity": "caveat",
+      "detail": "conditional模型的当前拟合样本由completed_rows限制为origin更早且整窗完成的weekday预测；读取当前窗truth用于评分不进入当前拟合。E06本身会以固定确定性参数重算历史条件模型，并非只从文件加载已缓存分布；本审查未运行训练。冻结R65/R81等历史输出可继承Sunday信息，报告已标明，不能将它们称为完整无Sunday重建。",
+      "sources": [
+        "flow_band_training_weekday_20261109/flow_heads.py:completed_rows",
+        "flow_band_training_weekday_20261109/conditional.py:PARAMS/predict",
+        "median_experiment.py:main",
+        "replay_r81.py:legacy_inheritance",
+        "cache_benchmark_results.json:scope"
+      ]
+    },
+    {
+      "id": "D08",
+      "severity": "corrected_caveat",
+      "detail": "跨父additive-delta诊断未在原HEAD_PLAN明确列举，最终已标为post-hoc exploratory且selection_allowed=false。保留数值可作描述，但不能恢复事前注册地位或据此选择父模型、候选或晋级。正式pure/adapted对只有预测差与初始两行不变的证据，无真值性能贡献证据。",
+      "sources": [
+        "CLARIFICATIONS.json:cross_parent_diagnostics",
+        "median_results.json:cross_parent_scope",
+        "cache_benchmark.py:formal_pair",
+        "cache_benchmark_results.json:formal_pairs"
+      ]
+    }
+  ],
+  "next_directions": [
+    "本批保留为机制诊断：R60/R61槽位修正与离散median均无全五项晋级证据；不要按局部收益合并、选窗或选指标。",
+    "后续分布/时钟实验须重新事前声明独立因素和固定父模型；继续保留三个对齐weekday窗的五指标及原逐窗门槛。",
+    "对外使用最终来源更正：probability_shrunk称研究代理，跨父加法称探索性；直到同一最终CSV取得官网五项证据，不声称完成各降1%目标。"
+  ],
+  "evidence": {
+    "protocol_pass_scope": "最终已更正的数据读取、配对计算与数值报告在本角色范围通过；不表示所有原始预声明均无偏差，不表示额外探索性行拥有预注册地位，也不表示性能晋级。",
+    "review_boundary": {
+      "raw_full_week_csv_read": false,
+      "sunday_labels_read": false,
+      "training_run": false,
+      "weight_search_run": false,
+      "official_submission": false,
+      "other_reviewer_outputs_read": false,
+      "experiment_rerun": false,
+      "writes": [
+        "review_data_integrity.json"
+      ]
+    },
+    "runtime_for_independent_checks": {
+      "python": "3.13",
+      "numpy": "2.4.1",
+      "pandas": "2.3.3"
+    },
+    "proxy_sha256_verified": "8cd876b4a8548f3d0886ac1b2120dbab4cc2b816f5d2f206e9a46faf73d9b8ab",
+    "weekday_sha256_verified": "6c5cb04191f336a292aca51e75f6719239ca83d6e091b3bf640f70cf99ab70ae",
+    "window_alignment": {
+      "861": {
+        "weekday_origin": 571,
+        "first": "2024-12-03 23:35:00",
+        "last": "2024-12-04 23:35:00",
+        "points": 8670,
+        "mask300k": 7451,
+        "mask1m": 4768
+      },
+      "1150": {
+        "weekday_origin": 860,
+        "first": "2024-12-04 23:40:00",
+        "last": "2024-12-05 23:40:00",
+        "points": 8670,
+        "mask300k": 7408,
+        "mask1m": 4873
+      },
+      "1439": {
+        "weekday_origin": 1149,
+        "first": "2024-12-05 23:45:00",
+        "last": "2024-12-06 23:45:00",
+        "points": 8670,
+        "mask300k": 7465,
+        "mask1m": 4947
+      }
+    },
+    "independent_scoring_method": "直接读取已保存npz预测，用独立误差公式重算三个窗和pool；RMSE用向量范数/sqrt(N)交叉验证，不调用common.scores，不重跑模型。",
+    "max_metric_absolute_difference": {
+      "wiring_saved_predictions_vs_report": 2.3283064365386963e-10,
+      "median_saved_predictions_vs_report": 3.4924596548080444e-10,
+      "R81_cached_vs_inventory": 0.0,
+      "R65_cached_vs_inventory": 1.1641532182693481e-10
+    },
+    "median_old_proxy_max_abs_difference": {
+      "861": 0.0,
+      "1150": 0.0,
+      "1439": 0.0
+    },
+    "wiring_changed_points": {
+      "861": 3046,
+      "1150": 3154,
+      "1439": 3152
+    },
+    "wiring_changed_points_before_13_30": {
+      "861": 0,
+      "1150": 0,
+      "1439": 0
+    },
+    "metric_order": [
+      "MAE",
+      "RMSE",
+      "MAPE",
+      "MAPE_ge_300000",
+      "MAPE_ge_1000000"
+    ],
+    "wiring_within_pair_pooled_gain_pct": [
+      0.0065050900726769875,
+      0.008468282210527077,
+      -0.007886644123438724,
+      -0.010129335131861015,
+      -0.0022783536056922775
+    ],
+    "median_single_factor_pooled_gain_pct": [
+      -0.03176975161099576,
+      0.003551100893841927,
+      -0.11108786698208879,
+      -0.05710989403143974,
+      -0.07054503160836044
+    ],
+    "original_per_window_001pct_gate": {
+      "E02": false,
+      "E06": false
+    },
+    "median_small_array_checks": [
+      {
+        "values": [
+          1,
+          100
+        ],
+        "weights": [
+          0.6,
+          0.4
+        ],
+        "old": 40.6,
+        "discrete": 1.0,
+        "old_L1": 47.52,
+        "discrete_L1": 39.6
+      },
+      {
+        "values": [
+          1,
+          10,
+          100
+        ],
+        "weights": [
+          0.2,
+          0.6,
+          0.2
+        ],
+        "old": 10.0,
+        "discrete": 10.0,
+        "weighted_mean": 26.2
+      },
+      {
+        "values": [
+          1,
+          10,
+          100
+        ],
+        "weights": [
+          0,
+          0.5,
+          0.5
+        ],
+        "old": 55.0,
+        "discrete": 10.0,
+        "both_L1": 45.0
+      },
+      {
+        "values": [
+          1,
+          10,
+          100
+        ],
+        "weights": [
+          0,
+          0,
+          0
+        ],
+        "fallback": 7.0,
+        "old": 7.0,
+        "discrete": 7.0
+      }
+    ],
+    "clock_common_shift_distance_check": {
+      "origins": [
+        861,
+        1150,
+        1439
+      ],
+      "comparison": "min circular distances from original positions and from both positions minus290",
+      "all_exact_equal": true,
+      "labels_used": false
+    }
+  }
+}
