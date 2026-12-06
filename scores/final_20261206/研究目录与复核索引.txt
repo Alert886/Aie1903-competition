@@ -1,0 +1,797 @@
+﻿项目相对根目录：数据竞赛/rank20_research_20261127
+回执与实验目录可按正文文件名、轮号或日期交叉查找。脚本名称对应本地归档，不代表官网实测。
+
+Cell30_1128_复核
+anchor.py — Cell 30 only. Build single-submission cohort and exact measured or day/night endpoints.
+freeze.py — Maximize joint protected improvement under separate absolute- and masked-loss caps; evaluate a locked choice.
+history_guard.py — Guard two replay risks using only the first two origins while three fixed-test bounds remain enforced.
+limits.py — Compute certified endpoints at actual leaderboard cuts and explicit MAE budgets.
+rearrange.py — Reassign existing forecasts at the same timestamp and site; bound changes from the matched complements.
+signed_loss.py — Convex search over signed forecasts with coordinatewise loss envelopes and positive label masks.
+validate_delivery.py — Verify final bytes from scored parents and independently rerank the same 47-row cohort.
+复核文件：delivery_check.json；verified.json
+
+Cell30_AFTER_CROSSCOV_20261130
+balanced_cell.py — Final selection. Treat alternate reconstructions of one origin as paired sensitivity checks.
+cell30_rank_checks.py — Can a deeper RMSE rank keep the previously frozen five-metric development margin?
+cell30_tricks_fit.py — Second round. Fit only on two nonoverlapping early days, then write a frozen recipe.
+cell30_tricks_replay.py — Cell30 teacher-trick replay. Freeze directions and weights on the two early days.
+verify_cell30.py — Apply the frozen recipe, audit unseen origins and verify the real evaluation period RMSE.
+复核文件：final_recipe.json；rank_checks.json；verification.json；verification_r16.json
+
+Cell30_DEC02_BALANCED
+calibrate.py
+certified.py — Simultaneously bound the team rank and replay the five fitted losses on the scored affine span.
+direction.py — Compute the balanced direction; freeze it before rank certification and time-split validation.
+export_one.py — Export and independently recompute one balanced candidate from the team ledger and fixed CSVs.
+finite_fit.py — Finite, convex smoothing removes the artificial atom at exactly the latest forecast.
+frontier_final.py — Use the exact RMSE frontier and rank guarantees together with paired conditional loss estimates.
+historical.py — Causal rolling controls and chronological calibration checks.
+joint_refit.py — Joint research candidate, with a never-fitted archive partition and an exact squared-error check.
+optimize.py — Optimize full finite errors over archived prediction directions. No target-day labels are read.
+protected.py — Cell30 rank-protected regional corrections around one convex measured reference.
+select_one.py — Select one file within the rank-20 guard while maximizing the weakest modeled improvement.
+study.py — Cell30, December 2: pair the immutable scored CSVs with the newest receipt.
+tight.py — Search a distribution-free score comparison; every saved upper bound is checked over all rows.
+verify_final.py — Re-evaluate the full 8,670-row proof, and use any verified slack before final export.
+复核文件：historical_checks.json；joint_checks.json；last_selection.json；local_checks.json；release.json；validated.json
+
+Cell30_DEC02_FRONTIER
+cut_frontier.py — Find the convex performance frontier with supporting planes and bounded signed archive weights.
+families.py — Chronologically assess each score law and calibrate low-information archive subsets.
+frontier_study.py — Cell30 offline frontier, starting at the most recent unscored candidate.
+innovation.py — Add causal time/level corrections outside the archive span under a verified RMSE budget.
+portfolio.py — Continuous search on the archive portfolio, scored after blending and checked against recent holdouts.
+select_final.py — Compare the actual blended forecasts, then export exactly one verified submission.
+validation.py — Validate enlargement of the search on historical forecast windows and dropped archive families.
+复核文件：selection.json
+
+Cell30_DEC02_RECEIPT_REFIT
+combined.py — Refit the loss frontier in the measured span with a safety margin from chronological score errors.
+envelope.py — Use the measured high-mask losses to build permission intervals for every row, then check RMSE.
+finish.py — Final candidate choice; prefer simultaneous improvements and verify the actual CSV after writing.
+high_bound.py — Distribution-free bound for the million-traffic masked loss on the same scored rows.
+measured_probes.py
+protected_refit.py — Joint guard against the observed rebound and the old-family failures; allow a bounded non-affine correction.
+regional.py — Use low-, medium- and high-volume historical groups for bounded complementary corrections.
+release.py — Use actual nonlinear losses after blending. Freeze the choice before checking additional omitted families.
+replay.py — Chronological calibration checks including the newly observed masked-MAPE rebound.
+robust.py — Search measured directions with finite nonlinear score losses and exact squared error.
+safe_groups.py — Use only upward changes below one million around a convex measured reference.
+study_receipt.py — Re-fit to the measured Cell30 receipt; every score variant is evaluated as a change from that receipt.
+time_check.py — Historical pseudo-leaderboards: source recipes use prefix-only traffic and candidate truth is held until selection.
+复核文件：initial_selection.json；release.json；replay.json；time_replay.json
+
+Cell30_DEC02_RETUNED
+finite.py — Refine joint candidates against finite absolute losses, then mix complementary directions.
+past.py — Replay aggregate-score fitting on three non-overlapping historical traffic windows.
+protected_fit.py — Constrain every finite sensitivity law during optimization, not just after it.
+release.py — Select and verify one candidate on disk. History is only read through the last training timestamp.
+residuals.py — Select the scale of the archive residual correction before checking newer submissions.
+search.py — Search within measured proposal directions with exact quadratic RMSE and nonlinear sensitivity checks.
+tune.py — Walk-forward parameter selection for score changes on the measured Cell30 archive.
+复核文件：release.json；residual_check.json
+
+Cell30_DEC03_DUAL_RECEIPT
+bounded.py
+clockrisk.py
+explore.py
+finish.py — Freeze one Pareto-efficient forecast before reading the reserved temporal stress tests.
+guarded.py — Optimize the two magnitude errors subject to separate guard margins for the three percentage losses.
+model.py — Two successive official Cell30 receipts constrain local traffic and the error moments.
+replay.py — Past-day replay of the two-receipt procedure. Each optimizer receives historical features and the simulated official aggregates only.
+复核文件：final.json；replay.json
+
+Cell30_DEC03_MAE_MAPE
+checks.py
+common.py
+cone.py — Linear, per-scenario upper bounds for paired MAE/MAPE changes and an optional certified squared-error change.
+deliver.py
+local.py — Threshold-monotone local calibration, with independent affine bounds on the change in squared error.
+monotone.py — Optimize physically monotone patches using paired forecast losses and enforce absolute risks at the measured submission.
+pairwise.py
+sensitivity.py
+traffic.py — Distribution-free lower bound on the traffic weighted by an upward correction; actual MAE/RMSE receipts only.
+复核文件：final.json；final_trials.json
+
+Cell30_DEC03_PAIRED_STEP
+continuous.py — Continuous refinement of the localized candidate with an affine lower witness for the RMSE.
+finish.py — Optimize the weakest calibrated loss and choose a single convex blend before external stress checks.
+local_step.py — Budget localized corrections against score moments; a positive traffic correction admits a one-sided bound.
+paired.py — Trust-region fit of same-row loss changes, anchored to the previous deliverable.
+physical.py — Time-ordered residual calibration. The inputs are forecasts from fixed 24h ridge and 25% daily median.
+复核文件：final.json
+
+Cell30_DEC03_RECEIPT_ADVANCE
+day_replay.py — Replay the ridge-and-local fit on two old forecast days, giving it only the earlier submission-style aggregate scores.
+joint.py — Jointly refine the measured span and a nonnegative, clock-smoothed Cell30 forecast correction.
+moment.py — Calibrate a small historical distribution to the actual mean traffic and losses revealed by the last receipt.
+protect.py — Resolve ordinary-MAPE disagreement with conservative dated priors. Freeze against four untouched, predefined temporal stress tests.
+receipt.py — Use the new official receipt as a common anchor for physical and archive-based loss models.
+refine.py — Warm-start three objectives from the last round; test different receipt shrinkage and a constrained squared-error witness.
+release.py — Protect the weakest family, then verify the final CSV and its RMSE on the original score archive.
+复核文件：final.json；historical_replay.json；round4_selection.json
+
+Cell30_DEC03_RIDGE_TRANSFER
+fine.py — Jointly budget shifts orthogonal to earlier submissions using directional RMSE bounds.
+guard.py — Refine three percentage losses jointly, with an explicit measured-span RMSE budget.
+publish_cell.py — Choose one balanced mixture; report independent frozen score models only after selection.
+rolling.py — Transfer the full-stride Grid ridge to Cell, then freeze calendar pooling before the last replay.
+select_final.py — Fine-tune the physical residual under the known RMSE headroom and reread the exported predictions.
+transfer.py — Calibrate the physical ridge signals on earlier team receipts and move in the measured forecast span.
+复核文件：final.json；result.json
+
+Cell30_DEC04_GUARDED_RECEIPT
+calibration.py — Multi-metric reweighting of plausible histories, plus forward receipt and physical checks.
+choose.py — Freeze one physically gated proposal, compare on unused traffic draws and historical receipts.
+fit.py — Recalibrate on the newly scored Saturday CSV, then test bounded traffic adjustments offline.
+tail.py — Final tail-risk check: candidates must improve both earlier time blocks before fresh tests.
+validate.py — Post-freeze validation. Replay the dominant physical correction on real, chronologically held-out traffic.
+复核文件：result.json；selection.json
+
+Cell30_DEC04_RETRAIN
+combine.py — Fine tune complementary bands, then freeze a single proposal before the last temporal checks.
+experiment.py — Tune bands, retain a small shared search space, and construct a balanced joint correction.
+guard.py — Balance model families, treating weekday/holiday histories as a separate validation source.
+learn.py — Train direct, seasonal-residual and traffic-weighted ridge learners on strict history prefixes.
+release.py — Evaluate a fixed equal blend of the two complementary frozen fits, including unseen-origin stress.
+scores.py — Train archive-to-score ridge models and build corrections shared by real rolling and target predictions.
+verify.py — Locked comparisons with measured and prior forecasts and a chronological physical replay.
+复核文件：final.json；release.json；score_replay.json；selection.json；verification.json
+
+Cell30_DEC04_WEEKEND
+fine_budget.py — Combine stable block corrections with a joint conservative RMSE budget.
+fine_cell.py — Offline comparison of shape-preserving, two-day-supported Cell30 corrections.
+fine_pair.py — Pool neighboring clock slots and pair percentage improvements across the one-million cut.
+fine_search.py — Guarded traffic-band search, with one candidate frozen before the fresh stress replay.
+finish_weekend.py
+fit_cell.py
+pair.py
+receipt_replay.py — Check historical receipt forecasting accuracy before interpreting Saturday stress cases.
+weekend.py
+weekend_robust.py
+weekend_tuning.py
+复核文件：budget_final.json；fine_result.json；fine_selection.json；peak_replay.json；receipt_replay.json；verification.json
+
+Cell30_DEC05_MULTIPASS
+boost.py — Direct, pooled multi-horizon forecasting. Every example uses an observation prefix ending before its origin.
+bounded.py
+conditional.py
+cone.py
+continuous_check.py
+crossgrid.py
+direct.py
+directions.py
+finish.py
+free_rows.py
+hierarchy.py
+independent.py
+mask_certificate.py — Distribution-free quadratic-error upper bound with historical MAEs and both masked percentage errors.
+minimax.py
+pooled_risk.py
+protect_masks.py
+protect_release.py
+release_minimax.py
+replay.py
+secants.py
+strengthen.py
+targeted.py
+transfer.py
+verify_release.py
+work.py
+复核文件：checked_submission.json；final_audit.json；final_selection.json；masked_rm_check.json；result.json；secant_replay.json
+
+Cell30_DEC05_TARGET
+cell_affine_guard.py
+cell_affine_polish.py — Support corrections by scored affine directions; solve the actual five-metric minimax problem.
+cell_bounded.py — Jensen-bounded convex mixtures of small per-cell moves, shared across neighboring timestamps.
+cell_check.py — Single locked forecast evaluation and submission-format round trip.
+cell_consensus.py — Optimize calibrated mixtures over an explicit per-cell traffic grid with an entropy-regularized convex dual.
+cell_data.py — Cell30 archive, historical distributions, and exact scored directions in squared error.
+cell_final_check.py
+cell_final_fit.py
+cell_freeze.py
+cell_fresh.py
+cell_guard.py
+cell_joint_search.py — Alternative causal forecast distributions calibrated to multiple aggregate observations.
+cell_limit.py — Compute a global lower bound on the worst standardized target gap for deliberately differing evaluation models.
+cell_measured_step.py
+cell_minimax.py — Fully corrective minimax: solve a finite row problem for the hardest metric and ensemble whole feasible moves.
+cell_moments.py — Fit one nonnegative conditional traffic law to the measured quadratic and absolute-error scores.
+cell_paired_polish.py
+cell_portfolio.py
+cell_quadrature.py — Deterministic clock quadrature eliminates row-wise Monte Carlo tuning; hold out source mixtures for final evaluation.
+cell_refine.py
+cell_release.py — Final forecast checks use new source/seed combinations after locking the submitted values.
+cell_reliability.py
+cell_rm_bound.py — Distribution-free RMSE upper bound from score rounding, archive RMSE/MAE and nonnegative true traffic.
+cell_row_dominance.py
+cell_rows.py — Full-row multi-objective optimization and chronological score replay.
+cell_short.py — Validate a short-horizon cell and grid state update at genuine prior forecast origins.
+cell_transfer.py — Causal cross-track transfer, calibrated on synchronized labeled prefixes.
+cell_unified.py
+paired_search.py — Use measured RMSE geometry with regularized, multi-scenario absolute losses.
+复核文件：final_verification.json；joint_distribution_replay.json；release_verification.json；verification.json
+
+Cell30_FINAL_DEC05
+cone_final.py
+continuous.py
+deliver_final.py
+final_choice.py
+gates.py
+ideal_check.py
+lattice.py
+portfolio.py
+rank_cone.py
+rank_search.py
+replay_final.py
+study.py
+复核文件：final_validation.json；ideal_check.json；replay.json
+
+Cell30_GRID_TRANSFER_20261201
+empirical.py — Independent paired-score fit, using target support from past clock-matched traffic.
+optimize.py — Apply threshold-aware, bounded Grid-style calibration to the latest scored Cell forecast.
+select_release.py — Strengthen the percentage-error guards; use an independent timed-traffic law before release.
+复核文件：comparison.json；release.json
+
+Cell30_HARMONIC_20261130
+balance_harmonic.py — Constrained, nonnegative power-mean ensembles fitted without the two later archive days.
+harmonic_cell.py — Cell30. Calibrate loss estimates on measured submissions and combine the aligned positive forecasts.
+select_harmonic.py
+specialist_harmonic.py — Harmonic and mixed pools with positive weights; split development and later verification.
+verify_release.py — Evaluate one frozen recipe on later days and deliver the verified official-format CSV.
+复核文件：selection.json；verification.json
+
+Cell30_MAE414_20261129
+certificate.py — Prediction-space minimax absolute error and distribution-free score checks; never fits test labels.
+development_replay.py — Rebuild scored recipes from development archives and compare new mixtures on rolling origins.
+export_research.py — Export the development-only shortlist using physical scored parents and check both certified improvements.
+guard_search.py — Separate convex forecast witnesses for each percentage metric; four-guard feasibility tests.
+independent_window.py — Retrospective check on 285 time slots outside all three optimization windows; weights are read-only.
+joint_bounds.py — Cross-metric upper bounds on one frozen candidate. Optimize aggregate multipliers, not test labels.
+prefix_covariates.py — Recompute Cell rolling experts with Grid covariates available at each forecast origin.
+rank_targets.py — Optimize on two earlier origins, with released endpoint scores and independently replayed ensemble curvature.
+research.py — Offline Cell30 feasibility study. All fits use two chronological development windows.
+verify.py — Independent template, scored-family backcheck and chronology checks.
+复核文件：
+
+Cell30_MAPE313_DEC01
+frontier.py — A shared cutting-plane search on identifiable, exactly paired RMSE directions.
+mse_guard.py — Certify a candidate's squared error difference using multiple reported absolute losses.
+release.py — Anchor all new moves on the actual previous CSV, then test on unseen score subsets.
+search.py — Paired constrained search for lower ordinary and masked Cell30 errors.
+structured.py — Joint optimization in the scored affine space and cross-model, pooled local directions.
+复核文件：comparison.json；selection.json
+
+Cell30_MEASURED_DEC01
+refit.py — Re-anchor Cell30 at the 2026-12-01 00:24 official result and compare incremental forecasts.
+复核文件：comparison.json；historical_replay.json
+
+Cell30_NEXT_BALANCED_DEC01
+finite_steps.py — Use full finite movements against the parent with a paired squared-error constraint.
+paired_search.py — Second pass: optimize finite step sizes after a simultaneous local descent search.
+research.py — Cell30 paired optimization with rolling out-of-fold calibration and verified RMSE.
+复核文件：final_study.json
+
+Cell30_PEER_RIDGE_20261130
+combine.py — Transfer the peer ridge forecast into the space spanned by measured team submissions.
+peer.py — Reproduce the shared direct multi-horizon ridge specification for Cell30.
+protected.py — Test selective, signed transfer of the peer forecasts against the prior scored ensemble.
+step_check.py — Vary only the amplitude of the previously chosen peer correction; freeze before group omission checks.
+verify.py — Release one Cell30 file and re-evaluate the frozen coefficients.
+复核文件：ridge_replay.json；step_selection.json；verification.json
+
+Cell30_PEER_ROUTE_20261201
+routes.py — Fixed-origin replay of the eight routes in the shared 30 November PDF for Cell30.
+transfer.py — Transfer validated ridge/seasonal contrasts into the previous Cell30 submission.
+复核文件：comparison.json；replay.json
+
+Cell30_PERCENT_FIRST_DEC05
+ball.py
+choose_submission.py
+envelope.py
+exact_fit.py
+folds.py
+four_gap.py
+joint.py
+lock_priority.py
+masked_mae.py
+percent_bank.py
+priorities.py
+release.py
+risk_center.py
+start.py
+复核文件：priority_validation.json；selection.json；validation.json
+
+Cell30_POST_RECEIPT
+absolute_guards.py
+audit_mae.py — Bound true MAE without imputing any hidden outcomes; only aggregate MAE and RMSE enter the dual.
+certified_fit.py
+clipped_fit.py — Fit archive directions before clipping, using the exact RMSE inequality for nonnegative traffic.
+final_blend.py — Finalize the fixed three-specialist blend and check it against the original measured CSVs.
+masked_refit.py — Reconcile the two masked-loss failures found by the first audit; evaluate a fresh panel after freezing.
+moment_guard.py — Jointly optimize a flow forecast and a distribution-free quadratic-error witness.
+positive_fit.py — Nonnegative local corrections with a measured RMSE upper bound.
+receipt_fit.py — Recover RMSE from past submissions and estimate the four absolute losses from historical secants.
+refine_prob.py — Improve the constrained MAE at fixed RMSE by guarding each percentage threshold explicitly.
+select_candidate.py — Freeze one candidate using development models, then audit the serialized file separately.
+复核文件：final_check.json；historical_replay.json；release.json；validation.json；validation_final.json
+
+Cell30_R16_ATTACK_20261130
+cell30_band_search.py
+cell30_certify.py — Distribution-free percentage bounds with separate signed score witnesses for the three losses.
+cell30_clipped.py — Three distribution-free percentage certificates for a common, freely clipped forecast.
+cell30_final_refit.py — Refit on all completed historical days after the chronological experiment, without calling them untouched.
+cell30_fixed_bounds.py — Recompute absolute and masked loss envelopes for the frozen forecast over every coordinate.
+cell30_frozen_stress.py — Replay the committed CSV recipe at unused forecast origins and inspect disaggregated transfer scenarios.
+cell30_measured_path.py — Recalibrate curvature using the actual R16 receipt; freeze on history terminating before origin 1439.
+cell30_native_guards.py
+cell30_r16_validate.py — Independent frozen-formula and chronological validation. Create one CSV only on explicit export.
+cell30_release_fit.py — Final forward split. Reserve the final six hours at the latest archived origin for a separate assessment.
+cell30_sparse_fit.py — Convex cutting-plane solve with signed, linearly independent scored contrasts and L1 trust limits.
+cell30_virtual.py — Score identities for unions of historical modifications that coincide on their support.
+r16_search.py — Fit signed forecast changes on early chronological origins and on the team's measured score secants.
+复核文件：final_refit.json；release_selection.json；signed_final.json；virtual_results.json
+
+Cell30_SCORE_ONLY_20261130
+bounds.py — Distribution-free bounds from absolute loss at its knots; no hidden values or masks needed.
+curves.py — Local score interpolation and validation by chronological submission order.
+fit_moments.py — Select a single affine submission using the actual MAE/MAPE loss functions, in score space.
+fit_scores.py — Fit the official Cell30 aggregate losses using only submissions and their own scores.
+moments.py — Independent check by fitting distributions to reported loss moments on fixed groups of CSV predictions.
+polish.py — Local rank-threshold search starting at the previously frozen all-metric blend.
+rank_frontier.py — Trace five all-metric trade-offs before scoring the frozen result with alternate groups.
+release.py — Validate the frozen file from the CSV sources, with three extra choices of grouping/training submissions.
+search.py — Five score-only experiments, using trust regions and a mathematical bound for RMSE.
+复核文件：fit_results.json；moment_check.json；verification.json
+
+Cell30_WEEKEND_PEAK_REFIT
+fit.py — Refit the previous Cell30 ensemble with a frozen morning and corroborated peaks.
+复核文件：results.json
+
+Cell30_五种新模型_20261128
+cell_experiment.py — Run raw Cell30 replay with Python 3.13, numpy, scipy and pandas.
+models.py — Five raw-data Cell30 models. Row 0 is 2024-11-30 23:50, verified by the runner.
+second.py — Prefix-only second-round variants of the five independent raw traffic models.
+verify_second.py — Replay predetermined round-two mechanisms, plus a disjoint earlier stress window.
+复核文件：results.json；second_results.json
+
+Cell30_小步更新_20261129
+cell_step.py — Small forecast ensemble steps using released aggregate scores and chronological replays.
+verify_step.py — Independently reconstruct the frozen CSV and bound aggregate changes using scored forecasts.
+复核文件：
+
+Grid273_AFTER_36H_20261201
+bounds.py — Check distribution-free absolute-loss upper bounds on the frozen CSV.
+check_lowflow.py — Stress-test the Grid archive refit on rare low targets and held-back score records.
+experiment.py — Re-anchor the Grid ensemble to the 01:02 measured submission. Run with Python 3.13.
+复核文件：comparison.json；validation.json
+
+Grid273_AFTER_LOW_RISE_20261130
+adaptive.py — Fit pointwise percentage-loss inequalities to desired bounded corrections, then combine on development only.
+anchor.py — Reconstruct the scored LOW_RISE_GUARDED entry on the template and the three time origins.
+balanced_step.py
+continue_verified.py — Freeze the previous verified increment, finance its RMSE bound, and verify the single selected successor.
+joint_certificate.py — Cutting-plane optimization with complete per-coordinate percentage-loss inequalities and scored moment bounds.
+round_one.py
+score_budget.py — Keep certified score budgets on four metrics while using capped low-traffic edits to recover ordinary MAPE.
+verify_final.py — Bound changes on the exported forecast directly, using only scored files and piecewise absolute-loss inequalities.
+复核文件：adaptive_results.json；balanced_results.json；continued_checks.json；joint_results.json；release_bounds.json；score_budget_results.json
+
+Grid273_CAPPED_BALANCE_DEC05
+capped_balance.py — Round 2: compare peak-only and mask-only corrections with smoothed multi-loss directions.
+capped_check.py — Freeze a candidate, perform chronological score replay, and independently verify the MAPE limit.
+capped_consensus.py — Round 4: constrained fitting with different score models and a radius penalty.
+capped_fields.py — Balance the MAPE-capped Grid273 parent using measured and causal traffic signals.
+capped_final.py — Freeze one convex combination with per-model constraints and an explicit parent fallback.
+capped_local.py — Select time-persistent corrections supported by different pre-target estimation models.
+capped_mix.py — Round 3: constrained stacking within a common convex MAPE envelope.
+deliver.py — Paired final validation and CSV round-trip checks for the local refinement.
+release_capped.py — Final checks for the frozen forecast, with one prespecified half-step fallback.
+复核文件：release.json；round3_check.json；verified_result.json
+
+Grid273_DEC02_ADAPTIVE
+adaptive.py — Grid 273 duration-aware offline calibration. Run with py -3.13 adaptive.py.
+audit_caps.py — Full-file RMSE upper bounds using absolute-loss differences and score rounding.
+refine_adaptive.py — Proximal, full-CSV reallocation around the first-round Grid forecast.
+refund.py — Refund the least valuable forecast moves against scored convex reference forecasts.
+replay_adaptive.py — Walk-forward replay of duration and rate selection from prefix-only observations.
+selected_replay.py — Replay the portable fraction of the frozen release at chronological origins.
+复核文件：final_caps.json；final_search.json；release.json；selected_replay.json
+
+Grid273_DEC02_BALANCED
+audit_dec02.py — Post-export verification and strictly prefix-only historical checks.
+grid_dec02.py — Offline Grid273 balanced refit. From this directory: py -3.13 grid_dec02.py.
+portfolio_dec02.py — Nonlinear floor protection and convex combinations with full-CSV certification.
+threshold_dec02.py — Second round: robust mask corrections, frozen development/holdout split.
+复核文件：release.json
+
+Grid273_DEC02_BLOCK
+combine_blocks.py — Second round: calibrated MAPE frontier, short blocks, and single-file paired selection.
+explore_blocks.py — Offline Grid273 blockwise search. Run with py -3.13 explore_blocks.py.
+rolling_policy.py — Chronological replay of block selection with train-only signals and loss estimates.
+复核文件：causal_block_replay.json；release.json
+
+Grid273_DEC02_EVEN_REFIT
+archive_grid.py — Grid 273. Compare all scored forecasts using measured loss plus the estimated convexity gap.
+audit_grid.py — Check forward score estimates and validate the exported Grid 273 file off-line.
+balanced.py — Signed archive combinations, ordinary-MAPE bounds at all possible true levels, exact squared loss.
+carriers.py — Broad, regularized archive directions to budget RMSE while retaining both conditional MAPE gains.
+compact.py — Independent stratified sample for fitting the distribution-robust candidate.
+export_selected.py — Select using exact interpolation of the fitted losses, independently bound RMSE and verify CSV.
+final_check.py — Finalize one file and audit its scores against the previous measured submission.
+guarded.py — Extend measured directions inside an ordinary-MAPE envelope; evaluate all 78,897 coordinates before export.
+margin.py — One prespecified ordinary-MAPE stress margin; assess all five metrics together.
+measured.py — Search the five measured scores together, with an exact upper bound on squared loss.
+probability.py — Require agreement with both score-response estimates and conditional traffic distributions.
+project_box.py — Jointly fit an affine carrier and clip it into an independently certified MAPE interval.
+release_grid.py — Compare finalized candidates conservatively and verify the actual submission on disk.
+robust_choice.py — Choose the balanced candidate using the available days and archive deletion scenarios.
+strata.py — Use traffic and clock groups inside a certified MAPE interval, then check previously withheld models.
+tail_route.py — Protect low forecasts while allowing a broader scored-archive direction at higher traffic.
+复核文件：release_grid.json
+
+Grid273_DEC02_FRONTIER
+allocation_dec02.py — Regime-wise portfolio using separable, rigorous dual bounds for squared error.
+check_export.py — Independent export check using published RMSE moments and full-file pointwise inequalities.
+robust_frontier.py — Grid273: portfolio allocation under full-file score certificates. Python 3.13.
+tail_guard_dec02.py — Protect increases signed by low-flow sensitivity, then replay the locked shortlist.
+复核文件：release.json；tail_checks.json；verified.json
+
+Grid273_DEC02_MAPE_REPAIR
+affine_cross.py — Find a single archive mixture by jointly optimizing its independently certified loss bounds.
+balance.py — Choose coarse time/traffic-group adjustments inside a fixed, certified MAPE envelope.
+cross.py — Joint level-conditional certificate; centered score identities hold on each true-value mask.
+joint.py — Solve for one forecast satisfying independent ordinary and two masked MAPE inequalities.
+local.py — Fit the ordinary-MAPE certificate directly around a carrier, without spending mask score headroom.
+portfolio.py — Optimize exact RMSE over measured CSVs, with simultaneous finite-sample score bounds.
+rank_cross.py
+ranked.py — Optimize a guaranteed team rank sum using the measured panel and convex error bounds.
+release.py — Export and independently verify the conservative and the MAPE/RMSE repair alternatives.
+repair.py — Offline repair of Grid273 ordinary MAPE, using measured scores and pointwise bounds.
+tighten.py — Independent upper bounds by minimizing a signed comparison with past scored forecasts.
+tradeoff.py — Efficient tradeoffs with exact squared-error and explicit high-traffic guardrails.
+复核文件：group_results.json；local_results.json；release.json
+
+Grid273_DEC03_RANK_FRONTIER
+board.py
+constrained.py
+diagnostics.py
+final_validation.py
+last_step.py
+regimes.py
+rm_verification.py
+search.py — Offline ensemble of measured receipts with exact endpoints and an empirically checked curvature transfer.
+select_final.py
+tail_fit.py
+validate.py
+复核文件：guarded_selection.json；receipt_replay.json；selection.json；validation.json
+
+Grid273_DEC03_REFINED
+anchor_search.py — Fit within-score directions around the previous forecast and preserve its two verified score ceilings.
+check_mask_bounds.py — Bound directional MAE/masked-MAPE changes against unknown targets using each measured loss difference.
+local_search.py — Choose MAPE certificate coefficients for the incumbent's neighborhood and compare full-data updates.
+mape_certificate.py — Seek a stronger MAPE certificate for the frozen CSV using piecewise-linear score differences.
+release_grid.py — Choose a convex ensemble against the intact previous candidate, then independently audit its CSV.
+ridge_refinement.py — Refine an already scored-archive-calibrated Grid forecast inside explicit percentage-loss bounds.
+tail_adjust.py — Check small, historically supported low-flow corrections while retaining direct full-file certificates.
+复核文件：release.json
+
+Grid273_DEC03_RIDGE
+final_grid.py — Build the forecast basis required by the joint Grid273 experiments.
+fit_joint.py — Optimize a separate ridge direction per loss, with physical ridge forecasts and gated corrections.
+forecasts.py — Reproduce the shared full-stride ridge and test partial pooling, weekends and peaks on complete folds.
+moment_bound.py — Bound the RMSE using rounded RMSE measurements plus nonnegativity of official traffic.
+polish.py — Use the exact squared-error dual to spend a certified RMSE improvement on the two masked losses.
+refine_caps.py — Refit within analytic ordinary-MAPE ceilings. Optimize MAE and both masked losses with a squared-loss dual.
+release.py — Release one candidate whose RMSE and ordinary MAPE are below the latest measured file.
+score_model.py — Use forecasts of the observed days to calibrate changes between archived scored files.
+secants.py — Compare the selected forecast with a separate interpolation of *measured* archived losses.
+select_grid.py — Select regularized archive directions and add the new ridge residual where past data support it.
+复核文件：replays.json；result.json；selection.json
+
+Grid273_DEC03_RIDGE_FUSION
+convex_fusion.py
+fusion.py — Blend prior Grid273 forecasts around the released rolling ridge. Offline only.
+protected.py
+stress_refit.py
+tail_calibration.py
+verify_fusion.py
+复核文件：comparison.json；final_fit.json；verified.json
+
+Grid273_DEC03_RIDGE_RETRAIN
+balance.py — Trust-region ridge on five archived forecast contrasts, around the *new* physical ridge.
+forward.py — Forward-only refit. All feature builders see just history available at the forecast origin.
+release.py
+retrain_shapes.py
+transfer.py — Transfer a newly time-validated ridge innovation to the preceding full submission candidate.
+复核文件：refined_comparison.json；result.json
+
+Grid273_DEC03_SCORE_ADVANCE
+boxes.py
+calibrated.py
+convex.py
+coupled.py
+cross_bounds.py
+curve.py
+ensemble.py
+final_groups.py
+frontier.py
+full_fit.py
+grid_base.py
+guarded_grid.py
+heldout.py
+joint_search.py
+line_final.py
+mask_pool.py
+near_caps.py
+patches.py
+portfolio.py
+regimes.py
+release.py
+rolling_validation.py
+science.py
+stress_fit.py
+weights.py — Optimize shared weights across predictable grid regimes with a full-population MSE bound and a positive-target MAPE bound.
+复核文件：final.json；group_result.json；line_final.json；rolling_validation.json
+
+Grid273_DEC03_WEEKEND_LOCAL
+local_fit.py
+paired_rmse.py
+physical.py
+verify.py
+weekend.py — Saturday shape and repeated local peaks. Inputs to rules end strictly before the issue time.
+复核文件：comparison.json；validation.json
+
+Grid273_DEC04_124K
+active.py — Full population constrained search with actual five-score line search.
+audit.py — Fixed validation on unseen combinations of forecast-origin blocks and independently reconstructed CSV.
+band.py — Archive-certified RMSE with location-specific, bounded revisions of an affine forecast.
+certified_search.py — Search the part of the nonlinear correction that still admits a rigorous RMSE ceiling.
+clock_fit.py
+combine_final.py
+conclude.py
+conditional.py — Conditional moment calibration and physical forecast stress tests.
+consensus.py
+datafit.py — Archive moments and clock-block probability models for Grid273.
+efficiency.py
+export_grid.py
+final_grid273.py
+final_verify.py
+gates.py
+independent.py
+joint.py — Joint optimization in the measured forecast span; freeze candidates before auditing.
+low_guard.py — Low-flow correction, limited movement and exact re-evaluation on all retained scenarios.
+measured_descent.py — Known changes in squared error for archive-span moves around any forecast.
+multibound.py — Tighten the distribution-free RMSE bound using multiple measured MAEs.
+polish.py
+population.py — Full-population minimax blending of five cross-grid, clock-smoothed corrections.
+replay_all.py
+replay_scores.py — Forward replay of score estimators, with curvature at each archived forecast.
+robust_days.py
+rolling.py — Prefix-only direct seasonal ridge with hierarchical and loss-specific temporal validation.
+spatial.py — Structured multiobjective ridge. Separate identifiable RMSE from spatial extrapolation.
+submission_audit.py
+submission_result.py — Release once using frozen weights and historical stress panels unused to select those weights.
+temporal.py
+threshold.py
+write_candidate.py
+复核文件：final_validation.json；forecast_replay.json；grid273_final_audit.json；locked_validation.json；submission_result.json
+
+Grid273_DEC04_PRIMARY_RIDGE
+extra_edits.py — Additional historical traffic corrections to the same ridge mixture.
+frontier.py — Optimize convex mixtures with exact row-wise surrogate losses and ridge regularization.
+full_refit.py — Sequential constrained refit of all archive directions with an exact quadratic RMSE term.
+mixtures.py — Constrained ridge mixture around the last offline release. Shares all known receipts.
+primary.py — Offline Grid273 refit. Run on the archived CSVs and the 54 paired receipts.
+release_final.py
+robust.py — Optimize convex mixtures with exact row-wise surrogate losses and ridge regularization.
+verify.py
+复核文件：local_replay.json；validation.json
+
+Grid273_DEC04_RECEIPT_RIDGE
+archive_joint.py
+calibrate.py — Regularized calibration of aggregate loss changes by historical traffic band and calendar donor.
+exact_rm.py
+fit_receipts.py — Receipt-anchored, shrinkage-regularized ensemble for Grid273.
+local_receipt.py
+mae_guard.py
+receipt_data.py
+release_grid.py
+复核文件：local_release.json；result.json
+
+Grid273_DEC05_122K_542K
+absolute_audit.py — Label-free MAE upper bounds from archived absolute losses; full-row certification after a small dual fit.
+adaptive_cap.py — Fit percentage-score certificates on a subsample, then enforce and verify them on every grid and slot.
+balanced_regimes.py — Select mixtures of causal forecasts by flow and clock, then validate the locked choice.
+bounds_and_fit.py — Second round. Calibrate a count lower bound and constrain percentage loss pointwise.
+certified_rms.py — Search the archive's identifiable squared-error directions under a full-row MAPE certificate.
+certified_stack.py — Constrain the RMS upper bound of the combined CSV, overcoming standalone end-point tradeoffs.
+check_balanced.py — Read the frozen file and compare against its measured baseline on untouched scenarios.
+complete_calendar.py — Exact conditional expected MAE, MAPE and masked risks over historical clock perturbations.
+deliver_target.py — Read-back validation, measured-score replay and a separate full-Sunday stress test.
+flexible.py — Multi-model fractional risk and locally pooled updates. Compare free and MAPE-bounded forecasts.
+frontier_search.py — Structured search in forecast space. Every proposed file keeps a checkable ordinary-MAPE limit.
+guarded_ridge.py — Directly fit clipped ridge coefficients against calibrated losses with a squared-error ceiling.
+heldout.py — Independent evaluation of frozen candidates and rolling replay against actual scored submissions.
+hierarchy.py — Test a transfer of parent-cell forecast innovations without assuming traffic conservation.
+joint_moment.py — Use official absolute and squared errors jointly to sharpen an RMSE constraint.
+label_fit.py — Fit corrections only on completed traffic horizons, then check a withheld full historical day.
+pooled_quantile.py — Joint optimization and a surrogate-only dual lower bound across whole chronological scenarios.
+quantile_frontier.py — Solve each calibrated calendar model's separable constrained MAE problem and freeze a robust blend.
+release_certified.py — Verify the exported Grid273 file without refitting to the final checks.
+release_moment.py — Reconstruct the chosen blend, verify its dual on all entries, and evaluate it after locking.
+residual_regimes.py — Smooth signed corrections on the frozen flow/clock blend with explicit tail and mask protection.
+signed_search.py — Signed receipt portfolios with an all-row feasibility check for the ordinary MAPE bound.
+specialists.py — Pointwise minimizers of a regularized weighted MAE/MSE/masked-loss forecast risk, followed by constrained stacking.
+target_models.py — Historical-only held-day models and measured-file evaluation for Grid273.
+复核文件：final_validation.json；round12_verification.json；round14_verification.json；round15_verification.json；round16_verification.json；round7_check.json
+
+Grid273_DEC05_MASK48
+bounds_mask48.py — Bounds on a masked percentage loss from previously scored forecasts.
+fit_mask48.py — Grid273: fit a guarded correction for the true-traffic >=10k metric.
+local_lp.py — Convex within-group ensemble with per-scenario upper bounds on loss changes.
+refit_mask48.py — Compare certified mask projections with archived squared-loss directions.
+robust_mask48.py — Minimize masked loss with guards and low-dimensional shared temporal corrections.
+signed_mask48.py — Learn signed masked-loss bounds on a sample and require the inequality on all forecast rows.
+tradeoff_mask48.py — Spend part of the masked-score gain to recover MAE and RMSE, using paired forecasts.
+validate_mask48.py — Independent validation of the locked file, conditional bounds, and prior-only score replay.
+复核文件：mask48_final.json；mask48_robust_validation.json；mask48_tradeoff_validation.json
+
+Grid273_DEC05_PERCENT_REPAIR
+grid_pct_fields.py — Causal flow corrections anchored to both the scored file and the MAE candidate.
+refine.py
+verify_pct.py — Matched prospective check, with a uniform-contraction fallback fixed before this check.
+复核文件：selection.json；validation.json
+
+Grid273_DEC05_SCORE_AUDIT
+audit.py — Replay actual Grid273 score receipts and audit the December 5 percent-guarded forecast.
+check.py — Two different score predictors, chronological receipt backtest, and causal traffic folds.
+joint_cap.py — Fit within a proven MAPE envelope; control the actual RMSE approximation error by distance to the archived span.
+percentage_cap.py — Distribution-free MAPE upper bound and offline selection within a measured envelope.
+refit.py — Compare corrective forecast families. Freeze a single fit before independent validation.
+span.py — Use measured RMSE differences as exact quadratic constraints, then check actual clipping.
+validate_span.py
+复核文件：final_check.json；joint_validation.json；mape_check.json；receipt_replay.json
+
+Grid273_FINAL_DEC05
+archive.py — Grid273 measured-score calibration. Only training traffic and archived predictions are inputs.
+band_fit.py — Robust archive regression with bounded local corrections and a separate RMSE certificate.
+blend.py — Full-population, flow-stratified fusion with simultaneous optimization of a rigorous RMSE envelope.
+bound.py — Score-based distribution-free bounds; all vectors use identical rows and nonnegative uplink traffic.
+check_bounds.py
+check_slope.py
+checks.py — Out-of-family checks and chronological receipt validation.
+choose.py
+clock_refine.py — Smooth per-grid corrections on a coarse clock, jointly fitted with identified archive directions.
+conditional_fit.py
+ensemble_stress.py
+final_search.py — Full-population line search for shared corrections; round-seven final blend.
+last_mile.py — Exact measured incremental RMSE improvement from the frozen blend; optimize percentage guards at full population.
+lock_balanced.py — Select a measured-span step only if both primary estimates and all guards improve over the official baseline.
+locked_test.py — Run after selecting and freezing one forecast; evaluate same score estimators in a chronological replay.
+pareto.py — Minimize MAE subject to separate downside penalties for each percentage score and RMSE.
+pilot.py
+protected_mae.py
+proximal.py — Fit all forecast entries jointly with explicit penalty for leaving the measured linear space.
+refine_grid.py
+release_grid.py
+robust_finish.py
+strategies.py
+复核文件：accuracy_replay.json；dual_panel_comparison.json；final_audit.json；forward_replay.json；last_comparisons.json；release_comparisons.json
+
+Grid273_MAE127000_20261129
+balanced_release.py — Select a score-budgeted candidate, focusing rolling checks on the four metrics without an exact score.
+certified.py — Bound objectives against measured endpoint scores, without making estimates of hidden labels.
+combine_checked.py — Combine retained recipes with scored parents. Convexity also bounds the scored-period RMSE of the combination.
+export_checked_grid.py — Export only the retained site-trained blend. Rebuild the CSV, verify exact input order, and report the score envelope.
+final_checked.py — Refit the screened signed blend with guarded, bounded changes on disagreement points.
+grid_panel.py — Score and forecast archive for Grid273. Masks and percentage denominators follow the Grid rule.
+local_grid.py — Fixed finite search for routed expert blends. Sort on the two earlier origins, verify on the third.
+nonnegative_bound.py — RMSE upper bound from published moments, nonnegative traffic, and baseline MAE.
+optimize_grid.py — Fit restricted affine submissions against aggregate scores; evaluate untouched paired forecast origins.
+replay_grid.py — Prefix-only clock features and fixed forecast archives, isolated from subsequent rolling targets.
+score_tuning.py — Score-anchored loss mixtures with directional RMSE budgets and two local threshold corrections.
+signed_grid.py — Blend and extrapolate measured forecasts. Keep exact affine RMSE accounting separate from the loss surrogate.
+spatial_audit.py — Final spatial cross-check after the three chronological windows had been inspected.
+surrogate_grid.py — Positive reweighting of observed training-day losses, fitted only to aggregate team scores.
+复核文件：blend_checks.json；final_checks.json；release_checks.json；routed_results.json；score_model_checks.json；signed_results.json；spatial_checks.json
+
+Grid273_MAPE_REPAIR_20261129
+check_limits.py — Independent full-file verification of percentage-loss envelopes at every possible change of slope.
+grid_mape_envelope.py — Offline Grid273 repair. MAPE acceptance uses a pointwise loss inequality on all positive targets.
+multiscore.py — Use simultaneous inequalities from multiple scored forecasts to make a less intrusive MAPE cap.
+project_repair.py — Fixed MAPE envelopes with continuous high-volume reweighting and one-sided threshold repairs.
+release_repair.py — Freeze one prediction using development replays, then verify the serialized competition CSV.
+threshold_balance.py — Optimize a convex blend of individually MAPE-bounded forecasts; keep the late rolling origin out of fitting.
+复核文件：
+
+Grid273_MASK_BALANCE_20261201
+fit_masks.py — Optimize masked errors, measuring every proposal against one official file and one offline parent.
+frozen_check.py — Evaluate the frozen export under two additional archive subsets, without candidate selection.
+paired.py — Close the guard gap against the previous, unscored CSV before selecting the release.
+score_support.py — Rigorous squared-error difference bounds using scored MAE, RMSE and nonnegativity.
+threshold_refit.py — Recombine the two non-overlapping target ranges and add RMSE headroom from scored directions.
+复核文件：comparison.json；frozen_checks.json；paired_validation.json；verification.json
+
+Grid273_NEXT_DEC01
+blend_final.py — Convex combination of whole prediction files with full-grid finite loss constraints.
+full_grid.py — All-row differential fit, with fresh model omissions for the final check.
+optimize_grid.py — Paired Grid273 calibration around the last unscored file. Run with py -3.13.
+复核文件：full_results.json；mixture_results.json；release_check.json；results.json
+
+Grid273_PEER_RIDGE_20261130
+audit_history.py — Forward-only evaluation on the five recent known files, treated as unscored one at a time.
+blend.py — Score-calibrated ridge transfer, with convex/pointwise ordinary-MAPE certificates.
+grid_data.py — Read verified team submissions; fit the direct peer ridge in site blocks.
+law.py — Calibrate historical error distributions to the team's published five Grid metrics.
+protect.py — A pointwise certificate protecting ordinary MAPE while tuning masked errors.
+release.py — Freeze, verify and export a single Grid submission with two independent error certificates.
+复核文件：chronological_checks.json；ridge_replay.json；verification.json
+
+Grid273_PEER_ROUTE_20261201
+combine.py — Optimize convex combinations of pointwise MAPE-protected forecasts.
+fit.py — Grid-only ensemble search with full-file MAPE and RMSE certificates.
+refine.py — Signed, anchored Grid refit; explicitly distinguish modeled MAPE from its bound.
+replay.py — Causal Grid273 replays of the November 30 peer configurations.
+verify_mape.py — Try a distribution-free ordinary MAPE upper bound on the unmodified release.
+复核文件：comparison.json；final_fit.json；replay.json
+
+Grid273_PERCENT_CAPS_DEC01
+fit_caps.py — Allocate a limited absolute-error budget across Grid273 forecasts. Python 3.13.
+replay_groups.py — Historical rolling-origin check of the grouped allocation strategy without submission scores.
+stratified.py — Constrained convex combinations by forecast regime; absolute-level MAPE calibration.
+复核文件：chronological_replay.json
+
+Grid273_SCORE_BALANCED_V2_20261129
+final_round.py — Advance the second-round formula, score additional downside scenarios, then freeze on development only.
+guarded_round.py — Second round. The first-round winner is fixed before constructing threshold and intermittent-flow controls.
+refine_grid_v2.py — Grid273 continuation with a new scored reference, using only archived forecasts and prefix observations.
+复核文件：final_audit.json
+
+Grid273_TARGET133_DEC01
+envelopes.py — Certify MAE using signed differences of previously measured absolute losses.
+frontier.py — Optimize masked errors at fixed ordinary-MAPE targets; separate forecast fit from validation.
+replay133.py — Historical rolling replay of rowwise selection using only available traffic.
+risk133.py — Validate pooled rare-flow risk and compare the strict and rival-reference frontiers.
+search133.py — A finite convex program for the three Grid percentage errors with deterministic caps.
+复核文件：replay.json；results.json
+
+Grid273_TRICKS_20261130
+certify_forecast.py — Tighten an absolute/paired MAPE bound on a fixed CSV using verified score inequalities.
+final_checks.py — Freeze by development, verify newly fitted certificates, then open the paired holdouts.
+inside_envelope.py — Round four. Train inside the MAPE constraints instead of applying them after training.
+lecture_grid.py — Offline ablations of lecture methods on the frozen Grid273 MAPE_REPAIRED forecast.
+protect_percentages.py — Keep round-two corrections and test five small-MAPE safety mechanisms against the same file.
+small_rises.py — Restrict upward changes when the previous forecast was close to zero; compare five alternatives.
+thresholds.py — Narrow gates for the three relative errors, a volatility check, and measured model-difference controls.
+verify_release.py — Use the preceding file's proven MAPE cap as an additional one-sided constraint for the frozen release.
+复核文件：final_checks.json；inside_results.json；lecture_results.json；low_rise_results.json；percentage_results.json；release_certificate.json；threshold_balanced_results.json
+
+周六形态与局部高峰复核
+evaluate.py — Paired offline ablations of the proposed Saturday and local-peak rules.
+复核文件：results.json
+
+实测再优化_20261128
+adaptive.py — Larger causal modifications. Tune only on the two development origins; audit later blocks separately.
+aligned.py — Match archived as-issued forecasts to official scored files, then fit portfolio under an exact RMSE constraint.
+audit_grid.py — Out-of-group refit of all three selected layers on the two development days, and full prefix/CSV checks.
+bench.py — Offline replay using two time-ordered development days and a fixed third-day check.
+checks.py — Official aggregate RMSE bounds and validation of issue-specific candidate files.
+levels.py — Partially pooled, signed level calibration on as-issued forecast features.
+shapes.py — Conditional forecast shapes, relative spatial allocation, lag filtering, and disagreement adjustment.
+verify_choices.py — Rebuild frozen choices, compare old matched backtests to official results, and test the RMSE-controlled blends.
+walkforward.py — Fit bias only from completed 289-step forecasts. Score the next non-overlapping day.
+复核文件：cell_verify.json；grid_verify.json；rmse_checks.json
+
+方向重组_20261127
+finalcheck.py — Rebuild exports from measured primitive forecasts and compute upper AND lower score bounds, including Jensen gaps.
+fourguard.py — Allow at most one score to move backwards; include actual rank boundaries and maximize the other four margins.
+gates.py — Joint minimax calibration on two chronological origins; fixed recipes for replay on the third.
+library.py — Build a deduplicated library of forecasts issued in previous rounds, using the 86-score cohort.
+polish.py — Within the winning rank budget, Pareto-polish all five paired bounds against the prior guarded file.
+rankmix.py — Search the full rank-20 budget in the reanchored library and freeze one actual ensemble per arm.
+ranksteps.py — Optimize actual discrete cohort cutoffs using a mixed-integer linear model with squared-error tangents.
+replay.py — Chronological, forecast-only postprocessing. Freeze all five configurations before reading the last origin labels.
+report.py — Render a compact human-readable experiment record from verified per-track outputs.
+复核文件：cell_replay.json；cell_result.json；grid_replay.json；grid_result.json
