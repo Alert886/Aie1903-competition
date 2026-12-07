@@ -1,0 +1,102 @@
+{
+  "plan": {
+    "model": "timegpt-2.1",
+    "sdk": "nixtla==0.9.0",
+    "finetune_steps": [
+      0,
+      5
+    ],
+    "finetune_depth": 1,
+    "origin": 1439,
+    "frequency": "5min",
+    "horizon": 289,
+    "latest_input": "2024-12-05 23:40:00",
+    "first_validation": "2024-12-05 23:45:00",
+    "series": [
+      "Grid_252",
+      "Grid_117",
+      "Grid_251",
+      "Grid_235",
+      "Grid_013",
+      "Grid_087",
+      "Grid_102",
+      "Grid_097",
+      "Grid_258",
+      "Grid_081",
+      "Grid_060",
+      "Grid_077",
+      "Grid_043",
+      "Grid_026",
+      "Grid_218",
+      "Grid_245",
+      "Grid_261",
+      "Grid_039",
+      "Grid_025",
+      "Grid_219",
+      "Grid_001",
+      "Grid_156",
+      "Grid_120",
+      "Grid_082"
+    ],
+    "data_sha256": "5be53de5fe390439b540a5285123e817b90163d10c7e9819d5937dbace2ddfff",
+    "input_points_per_arm": 34536,
+    "output_points_per_arm": 6936,
+    "historical_pilot": true
+  },
+  "scores": {
+    "v5": {
+      "MAE": 131425.6367409471,
+      "RMSE": 520243.40197041724,
+      "MAPE": 154.86657436626345,
+      "MAPE_ge_10000": 47.55909136611224,
+      "MAPE_ge_100000": 34.02792189284112
+    },
+    "v12": {
+      "MAE": 131438.75591904263,
+      "RMSE": 520449.59621986654,
+      "MAPE": 124.74079832049692,
+      "MAPE_ge_10000": 47.910508968715966,
+      "MAPE_ge_100000": 34.0478315069226
+    },
+    "zero_shot": {
+      "MAE": 125550.96095549472,
+      "RMSE": 509976.6654851564,
+      "MAPE": 746.5820918908522,
+      "MAPE_ge_10000": 46.46693815907155,
+      "MAPE_ge_100000": 32.231764900806716
+    },
+    "finetuned": {
+      "MAE": 125397.23185569697,
+      "RMSE": 507686.7316624567,
+      "MAPE": 766.6061569961989,
+      "MAPE_ge_10000": 46.484471803006684,
+      "MAPE_ge_100000": 32.323089254349895
+    }
+  },
+  "exploratory_blend": {
+    "rule": "From V12 forecast 10000 to 100000, increase the TimeGPT weight from 0 to 0.5 on a log scale; retain 0.5 above 100000.",
+    "scope": "Post-hoc rule tested on the same 24-series historical window",
+    "arms": {
+      "zero_shot": {
+        "scores": {
+          "MAE": 127401.69694359519,
+          "RMSE": 512484.49592587067,
+          "MAPE": 125.24820537310734,
+          "MAPE_ge_10000": 48.13012895690155,
+          "MAPE_ge_100000": 33.00442613066218
+        },
+        "timegpt_mape_numerator_share_true_below_10000": 0.962713766910436
+      },
+      "finetuned": {
+        "scores": {
+          "MAE": 127295.16425846604,
+          "RMSE": 511323.53159676073,
+          "MAPE": 125.30427642232593,
+          "MAPE_ge_10000": 48.164317688985975,
+          "MAPE_ge_100000": 33.03897781584652
+        },
+        "timegpt_mape_numerator_share_true_below_10000": 0.9636739965726836
+      }
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "passed": true,
+  "candidate_sha256": "e90a1559256c2f50e3aa20d201679b7056cd142414bcdc5bbaa03d4d230ebd46",
+  "profile": "overall_one",
+  "new_gpu_tree_runs": 40,
+  "new_gpu_lstm_runs": 3,
+  "new_lstm_checkpoints": 9,
+  "formal_r8_weights_changed": false,
+  "formal_v6_unchanged": true,
+  "window_results": [
+    {
+      "origin": 861,
+      "metrics": {
+        "MAE": 110953.02515336637,
+        "RMSE": 452170.76146630367,
+        "MAPE": 145.11614653196622,
+        "MAPE_ge_10000": 49.34168732334279,
+        "MAPE_ge_100000": 39.823916424904404
+      },
+      "relative_change_pct": {
+        "MAE": 0.06919673071794641,
+        "RMSE": 0.07170125903461777,
+        "MAPE": -10.286027849934875,
+        "MAPE_ge_10000": 1.04006145661093,
+        "MAPE_ge_100000": -0.008215341278816624
+      },
+      "fixed_r70_mean_gain_pct": 0.44003173642510607
+    },
+    {
+      "origin": 1150,
+      "metrics": {
+        "MAE": 124240.48023966362,
+        "RMSE": 576426.240931506,
+        "MAPE": 144.7231909916034,
+        "MAPE_ge_10000": 50.71671949387194,
+        "MAPE_ge_100000": 40.98844341525925
+      },
+      "relative_change_pct": {
+        "MAE": 0.07629578471295417,
+        "RMSE": 0.06030588757037769,
+        "MAPE": -16.268516891246932,
+        "MAPE_ge_10000": 0.960351021511352,
+        "MAPE_ge_100000": -0.013537331137070119
+      },
+      "fixed_r70_mean_gain_pct": 0.865809054524036
+    },
+    {
+      "origin": 1439,
+      "metrics": {
+        "MAE": 125360.38912697416,
+        "RMSE": 570561.9599516457,
+        "MAPE": 561.4411647482632,
+        "MAPE_ge_10000": 51.15939715360946,
+        "MAPE_ge_100000": 39.069560512179805
+      },
+      "relative_change_pct": {
+        "MAE": 0.1295617620900691,
+        "RMSE": 0.14009652767694725,
+        "MAPE": -5.721181124503882,
+        "MAPE_ge_10000": 1.1653913560659035,
+        "MAPE_ge_100000": -0.0008684648443724186
+      },
+      "fixed_r70_mean_gain_pct": 0.8794079426247325
+    }
+  ],
+  "formal_change_norm": [
+    1287.9987930000048,
+    4208.913842692041
+  ],
+  "conditional_official_mae_rmse_upper": [
+    130087.878093,
+    566958.429742692
+  ],
+  "independent_computation": true,
+  "independent_validation": false,
+  "official_result": null,
+  "limitations": "Historical windows repeatedly used for tuning and safety selection; these are adaptive retrospective gains. Bounds require exact V5 identity and identical pooled scorer/targets; no masked metric guarantee."
+}

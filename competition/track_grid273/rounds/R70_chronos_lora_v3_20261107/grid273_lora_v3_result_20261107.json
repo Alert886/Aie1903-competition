@@ -1,0 +1,1741 @@
+{
+  "track": "Grid 273",
+  "reference": "grid273_R70_GPU_BALANCED_V2.csv",
+  "candidate": "grid273_CHRONOS_LORA_V3.csv",
+  "official_submission": false,
+  "official_score": null,
+  "rank_claim": null,
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "backbone": "amazon/chronos-2",
+  "method": "LoRA backbone adaptation plus bounded distributional forecast fusion",
+  "objective": "equal mean of five relative metric changes against the same V2 reference",
+  "official_objective_unknown": true,
+  "development_origins": [
+    861,
+    1150
+  ],
+  "retrospective_origin": 1439,
+  "formal_origin": 1728,
+  "retrospective_previously_explored": true,
+  "validation_limit": "All historical windows were previously explored. No new independent holdout or hidden competition targets are available.",
+  "data_sha256": "5be53de5fe390439b540a5285123e817b90163d10c7e9819d5937dbace2ddfff",
+  "candidate_sha256": "eb9f81b2be0f607d738cdc7c42163441358b3b71745b9cb5e44287d64fb5b170",
+  "selection_sha256": "bda49f80e9c8c8f65f7e02a96220457581f13a4a92aedd7fa4590b950ff6fe4f",
+  "successful_training_runs": 16,
+  "saved_lora_checkpoints": 32,
+  "trained_parameters_per_run": 1206912,
+  "development_selected": {
+    "profile": "mean",
+    "weights": [
+      0.0,
+      0.0,
+      2.114444658641963e-16,
+      6.753491640359635e-17,
+      2.1209795463259864e-17,
+      0.0,
+      0.0,
+      0.4122305062776794,
+      0.0,
+      6.102805366887578e-17,
+      4.743485663188387e-18,
+      2.4869077684583354e-17,
+      6.25048472634232e-17,
+      1.1455954700919362e-17,
+      3.1743418877142302e-18,
+      0.5877694937223211,
+      0.0,
+      1.2777131800317168e-18,
+      2.6389285391232973e-17,
+      3.144310488583453e-17,
+      0.0,
+      0.0,
+      7.51661802382105e-18,
+      3.9050360346062245e-19,
+      0.0,
+      2.0643992133564788e-17,
+      0.0,
+      3.815741405152048e-17,
+      1.5723131036111446e-17,
+      0.08473737894870209,
+      0.35809886251227235,
+      1.6033564623528703e-17,
+      0.0,
+      0.5571637585390253,
+      7.713521210612327e-18,
+      0.0,
+      1.1075542213796346e-17,
+      2.225341277232067e-16,
+      0.0,
+      0.11545632991666357,
+      1.3988497459876287e-16,
+      5.240401719884256e-17,
+      0.46175303110687793,
+      4.6067040226280374e-17,
+      4.42451687809203e-17,
+      0.0,
+      0.0,
+      0.008266108061354777,
+      5.366454012397645e-17,
+      0.1269480972150657,
+      0.15321414658234248,
+      0.0,
+      0.13436228711769516,
+      8.130431768800164e-16,
+      3.14343176228721e-17,
+      0.45455630679635983,
+      0.0,
+      0.0020070034229314714,
+      0.20699042993316616,
+      0.0,
+      0.0,
+      1.5080935553934913e-16,
+      0.0,
+      1.0714447577768186e-17,
+      1.905768076700129e-17,
+      0.0,
+      1.04294151545319e-17,
+      0.0,
+      0.0,
+      2.0802833981132129e-16,
+      1.3434448110677455e-16,
+      0.3364462598475426
+    ],
+    "score": {
+      "metrics": {
+        "MAE": 116997.5739929734,
+        "RMSE": 513894.3301516309,
+        "MAPE": 239.78890880179344,
+        "MAPE_ge_10000": 49.295132251743404,
+        "MAPE_ge_100000": 40.69879523990792
+      },
+      "gains_pct": {
+        "MAE": -0.06580398654112418,
+        "RMSE": -0.03703358801403489,
+        "MAPE": 21.17785867839961,
+        "MAPE_ge_10000": -0.0212778107505196,
+        "MAPE_ge_100000": -0.0703714852054782
+      },
+      "mean_gain_pct": 4.19667436157769,
+      "eligible": false
+    },
+    "per_window": [
+      {
+        "metrics": {
+          "MAE": 110019.34402473786,
+          "RMSE": 447454.9967943542,
+          "MAPE": 208.07083018059154,
+          "MAPE_ge_10000": 48.56053693543655,
+          "MAPE_ge_100000": 39.78086793405143
+        },
+        "gains_pct": {
+          "MAE": -0.07060878923774716,
+          "RMSE": -0.027425894034682763,
+          "MAPE": 19.790300539419782,
+          "MAPE_ge_10000": -0.18072995860385355,
+          "MAPE_ge_100000": 0.026366393520771414
+        },
+        "mean_gain_pct": 3.9075804582128533,
+        "eligible": false
+      },
+      {
+        "metrics": {
+          "MAE": 123975.80396120892,
+          "RMSE": 572676.8643552412,
+          "MAPE": 271.5777155642862,
+          "MAPE_ge_10000": 50.04301467937044,
+          "MAPE_ge_100000": 41.61719566932977
+        },
+        "gains_pct": {
+          "MAE": -0.061540466396792226,
+          "RMSE": -0.04290036232288408,
+          "MAPE": 22.21115773353177,
+          "MAPE_ge_10000": 0.13575174739666185,
+          "MAPE_ge_100000": -0.16306383976187888
+        },
+        "mean_gain_pct": 4.415880962489376,
+        "eligible": false
+      }
+    ],
+    "eligible": true,
+    "worst_window": 3.9075804582128533,
+    "solver": {
+      "message": "Optimization terminated successfully",
+      "minimum_constraint": -4.175326751010289e-12
+    }
+  },
+  "retrospective": {
+    "metrics": {
+      "MAE": 123611.14584819427,
+      "RMSE": 562409.9582134797,
+      "MAPE": 745.5174554068778,
+      "MAPE_ge_10000": 49.64381712215971,
+      "MAPE_ge_100000": 39.319213400462395
+    },
+    "gains_pct": {
+      "MAE": 0.16190777418988445,
+      "RMSE": 0.12114901248240217,
+      "MAPE": 6.741883952140181,
+      "MAPE_ge_10000": 0.11547582922196709,
+      "MAPE_ge_100000": 0.23065816144519635
+    },
+    "mean_gain_pct": 1.4742149458959264,
+    "eligible": true
+  },
+  "training_ablation_development": {
+    "861": {
+      "adapters": [
+        {
+          "adapter": "grid_lora_dev_20261107/861/raw/step_80",
+          "trained_lora_b_norm": 0.23198416663602503,
+          "sha256": "a1ede97a8cc8ddb6fa30f6d081e248049361bfc87765ac7f25b5643234a4f027"
+        },
+        {
+          "adapter": "grid_lora_dev_20261107/861/log/step_240",
+          "trained_lora_b_norm": 0.37137849166939824,
+          "sha256": "cffaa616903175a06814b81f693bf7f861623b143ab225fad80ca2de217161b8"
+        },
+        {
+          "adapter": "grid_lora_dev_20261107/861/raw/step_240",
+          "trained_lora_b_norm": 0.3812750751166345,
+          "sha256": "d2226f07a16522df74ebb6db1a82d030ad93a9236af4bde9e06c426667190058"
+        },
+        {
+          "adapter": "grid_lora_dev_20261107/861/log/step_80",
+          "trained_lora_b_norm": 0.213929784989468,
+          "sha256": "6295f7703ec2cb526a65186caf197c77c03bf64e6b685ec0cb8811e398615daf"
+        },
+        {
+          "adapter": "grid_lora_uni_dev_20261107/861/raw/step_160",
+          "trained_lora_b_norm": 0.817661864291997,
+          "sha256": "d48d763efdb7923c79bbe65c722e354756dc535a6e126f997553dead51196a76"
+        },
+        {
+          "adapter": "grid_lora_uni_dev_20261107/861/raw/step_480",
+          "trained_lora_b_norm": 1.0887196851476573,
+          "sha256": "e6916b41b85e4f13158a122aba8b36028b93adb06ec2ebcdf37a1d5b7782f361"
+        },
+        {
+          "adapter": "grid_lora_uni_dev_20261107/861/log/step_480",
+          "trained_lora_b_norm": 1.2105307624667188,
+          "sha256": "048c7259105a34fda2ab64429b20b050c5da51bd776d709ca6435c0e48dd08e8"
+        }
+      ],
+      "output_compared": false,
+      "output_bitwise_equal": null,
+      "formal": false,
+      "mean_abs_change_without_training": 2852.8894917789266,
+      "trained_vs_v2": {
+        "metrics": {
+          "MAE": 110019.34402473786,
+          "RMSE": 447454.9967943542,
+          "MAPE": 208.07083018059154,
+          "MAPE_ge_10000": 48.56053693543655,
+          "MAPE_ge_100000": 39.78086793405143
+        },
+        "gains_pct": {
+          "MAE": -0.07060878923774716,
+          "RMSE": -0.027425894034682763,
+          "MAPE": 19.790300539419782,
+          "MAPE_ge_10000": -0.18072995860385355,
+          "MAPE_ge_100000": 0.026366393520771414
+        },
+        "mean_gain_pct": 3.9075804582128533,
+        "eligible": false
+      },
+      "frozen_vs_v2": {
+        "metrics": {
+          "MAE": 109964.88276941897,
+          "RMSE": 447664.4887268194,
+          "MAPE": 211.84013036015634,
+          "MAPE_ge_10000": 48.54179597907139,
+          "MAPE_ge_100000": 39.8267216082489
+        },
+        "gains_pct": {
+          "MAE": -0.021072309780434395,
+          "RMSE": -0.07425728244285779,
+          "MAPE": 18.33726440592044,
+          "MAPE_ge_10000": -0.1420672335338935,
+          "MAPE_ge_100000": -0.08886886055485821
+        },
+        "mean_gain_pct": 3.6021997439216795,
+        "eligible": false
+      },
+      "trained_vs_frozen": {
+        "metrics": {
+          "MAE": 110019.34402473786,
+          "RMSE": 447454.9967943542,
+          "MAPE": 208.07083018059154,
+          "MAPE_ge_10000": 48.56053693543655,
+          "MAPE_ge_100000": 39.78086793405143
+        },
+        "gains_pct": {
+          "MAE": -0.049526043176073564,
+          "RMSE": 0.04679663849616045,
+          "MAPE": 1.7793135668659588,
+          "MAPE_ge_10000": -0.03860787592870896,
+          "MAPE_ge_100000": 0.11513293674660918
+        },
+        "mean_gain_pct": 0.3706218446007892,
+        "eligible": false
+      }
+    },
+    "1150": {
+      "adapters": [
+        {
+          "adapter": "grid_lora_dev_20261107/1150/raw/step_80",
+          "trained_lora_b_norm": 0.22034596357888148,
+          "sha256": "627428eaf0a76e1839ea0ce4b9d23796450d3ec92361939451395e426f6f5728"
+        },
+        {
+          "adapter": "grid_lora_dev_20261107/1150/log/step_240",
+          "trained_lora_b_norm": 0.32012325181876994,
+          "sha256": "0b7d348e09999575b24a0185c5c81876eb8e661834655bdab66694815bf48578"
+        },
+        {
+          "adapter": "grid_lora_dev_20261107/1150/raw/step_240",
+          "trained_lora_b_norm": 0.34645528506920037,
+          "sha256": "a7cedc937a66d0b7e04da1180dd18d3be8ba4b76d3153db355859192fcba392c"
+        },
+        {
+          "adapter": "grid_lora_dev_20261107/1150/log/step_80",
+          "trained_lora_b_norm": 0.19367822611735588,
+          "sha256": "e4aa24f1894588760131bc77cb19c83631f3d271da1ac9c64dc69b3e20f8d9a1"
+        },
+        {
+          "adapter": "grid_lora_uni_dev_20261107/1150/raw/step_160",
+          "trained_lora_b_norm": 0.7414553902593665,
+          "sha256": "ab6f0df9d753f882d5e747a8e0961ec4d8a0b8a0f185ddbff65c51b9fe689d10"
+        },
+        {
+          "adapter": "grid_lora_uni_dev_20261107/1150/raw/step_480",
+          "trained_lora_b_norm": 0.9911871383421915,
+          "sha256": "03035917eb8a15289f3fe07086659dab7a36f109824e8b050cc89f8cb4dbbe0a"
+        },
+        {
+          "adapter": "grid_lora_uni_dev_20261107/1150/log/step_480",
+          "trained_lora_b_norm": 1.1495368447513732,
+          "sha256": "c2abba61b62b8a723a8e0ccd0d3d2c5ff19d10b39575899033ab37922ac9fdc4"
+        }
+      ],
+      "output_compared": false,
+      "output_bitwise_equal": null,
+      "formal": false,
+      "mean_abs_change_without_training": 2090.278243025593,
+      "trained_vs_v2": {
+        "metrics": {
+          "MAE": 123975.80396120892,
+          "RMSE": 572676.8643552412,
+          "MAPE": 271.5777155642862,
+          "MAPE_ge_10000": 50.04301467937044,
+          "MAPE_ge_100000": 41.61719566932977
+        },
+        "gains_pct": {
+          "MAE": -0.061540466396792226,
+          "RMSE": -0.04290036232288408,
+          "MAPE": 22.21115773353177,
+          "MAPE_ge_10000": 0.13575174739666185,
+          "MAPE_ge_100000": -0.16306383976187888
+        },
+        "mean_gain_pct": 4.415880962489376,
+        "eligible": false
+      },
+      "frozen_vs_v2": {
+        "metrics": {
+          "MAE": 124231.01167437178,
+          "RMSE": 573530.4320995694,
+          "MAPE": 280.09100934607443,
+          "MAPE_ge_10000": 50.04575681817519,
+          "MAPE_ge_100000": 41.75464677472067
+        },
+        "gains_pct": {
+          "MAE": -0.26751998902987406,
+          "RMSE": -0.19201306114731143,
+          "MAPE": 19.772668751534038,
+          "MAPE_ge_10000": 0.1302796224238678,
+          "MAPE_ge_100000": -0.4938771880111048
+        },
+        "mean_gain_pct": 3.789907627153923,
+        "eligible": false
+      },
+      "trained_vs_frozen": {
+        "metrics": {
+          "MAE": 123975.80396120892,
+          "RMSE": 572676.8643552412,
+          "MAPE": 271.5777155642862,
+          "MAPE_ge_10000": 50.04301467937044,
+          "MAPE_ge_100000": 41.61719566932977
+        },
+        "gains_pct": {
+          "MAE": 0.20542995643615392,
+          "RMSE": 0.14882693167709293,
+          "MAPE": 3.039474134376574,
+          "MAPE_ge_10000": 0.0054792633363831555,
+          "MAPE_ge_100000": 0.3291875659552135
+        },
+        "mean_gain_pct": 0.7456795703562835,
+        "eligible": false
+      }
+    }
+  },
+  "training_ablation_retrospective": {
+    "1439": {
+      "adapters": [
+        {
+          "adapter": "grid_lora_dev_20261107/1439/raw/step_80",
+          "trained_lora_b_norm": 0.2125043536706725,
+          "sha256": "ca32939cdbf2626a27616cc7b2124cc93d15514ed51a6410905f057ffcb674be"
+        },
+        {
+          "adapter": "grid_lora_dev_20261107/1439/log/step_240",
+          "trained_lora_b_norm": 0.3012159662083718,
+          "sha256": "d6384748221b7359239d58f09089e6be0d8039aaa0c1f13100f0cded61d84c7c"
+        },
+        {
+          "adapter": "grid_lora_dev_20261107/1439/raw/step_240",
+          "trained_lora_b_norm": 0.3277328259824479,
+          "sha256": "ad093dbe0de7e5cbde6d82cc5a2d9cb24c8c86dba2711ecd6f3afd4df3831f32"
+        },
+        {
+          "adapter": "grid_lora_dev_20261107/1439/log/step_80",
+          "trained_lora_b_norm": 0.18967567401361662,
+          "sha256": "5e790730ad98a03472b80bf15610444ffc7ea19f05c20d648e93d4e8981eb5db"
+        },
+        {
+          "adapter": "grid_lora_uni_dev_20261107/1439/raw/step_160",
+          "trained_lora_b_norm": 0.7162063097524712,
+          "sha256": "447c297666134f719173bd74f55971a2519e22b9dc1e343a74efbfba09e43613"
+        },
+        {
+          "adapter": "grid_lora_uni_dev_20261107/1439/raw/step_480",
+          "trained_lora_b_norm": 0.9501379922983006,
+          "sha256": "4156dd7109185ce09bfa849154ea1a48d7c179cdf72125801ac08cd2ccacb7da"
+        },
+        {
+          "adapter": "grid_lora_uni_dev_20261107/1439/log/step_480",
+          "trained_lora_b_norm": 1.1164558489054628,
+          "sha256": "8b93e2d97c3dc180862b5bdf1a55e616e96b66961e0c6bcd81ae8128bd774d47"
+        }
+      ],
+      "output_compared": true,
+      "output_bitwise_equal": true,
+      "formal": false,
+      "mean_abs_change_without_training": 2413.4064206898815,
+      "trained_vs_v2": {
+        "metrics": {
+          "MAE": 123611.14584819427,
+          "RMSE": 562409.9582134797,
+          "MAPE": 745.5174554068778,
+          "MAPE_ge_10000": 49.64381712215971,
+          "MAPE_ge_100000": 39.319213400462395
+        },
+        "gains_pct": {
+          "MAE": 0.16190777418988445,
+          "RMSE": 0.12114901248240217,
+          "MAPE": 6.741883952140181,
+          "MAPE_ge_10000": 0.11547582922196709,
+          "MAPE_ge_100000": 0.23065816144519635
+        },
+        "mean_gain_pct": 1.4742149458959264,
+        "eligible": true
+      },
+      "frozen_vs_v2": {
+        "metrics": {
+          "MAE": 123722.95666701529,
+          "RMSE": 562902.7540896409,
+          "MAPE": 744.3845472721448,
+          "MAPE_ge_10000": 49.7257589713122,
+          "MAPE_ge_100000": 39.4529269214597
+        },
+        "gains_pct": {
+          "MAE": 0.07160055500913254,
+          "RMSE": 0.03363298407010884,
+          "MAPE": 6.883601463291999,
+          "MAPE_ge_10000": -0.04939309276543735,
+          "MAPE_ge_100000": -0.10862914445650684
+        },
+        "mean_gain_pct": 1.3661625530298593,
+        "eligible": true
+      },
+      "trained_vs_frozen": {
+        "metrics": {
+          "MAE": 123611.14584819427,
+          "RMSE": 562409.9582134797,
+          "MAPE": 745.5174554068778,
+          "MAPE_ge_10000": 49.64381712215971,
+          "MAPE_ge_100000": 39.319213400462395
+        },
+        "gains_pct": {
+          "MAE": 0.09037192598132515,
+          "RMSE": 0.08754547256712986,
+          "MAPE": -0.1521939350950685,
+          "MAPE_ge_10000": 0.16478752833066768,
+          "MAPE_ge_100000": 0.3389191409384984
+        },
+        "mean_gain_pct": 0.10588602654451051,
+        "eligible": false
+      }
+    }
+  },
+  "initial_attempt": {
+    "rejected": true,
+    "reason": "Masked MAPE >=10000 increased 0.6366%, above the 0.5% cap.",
+    "retrospective": {
+      "eligible": false,
+      "score": {
+        "metrics": {
+          "MAE": 123765.44945638345,
+          "RMSE": 562495.5006731247,
+          "MAPE": 749.9030839889117,
+          "MAPE_ge_10000": 50.017617206326406,
+          "MAPE_ge_100000": 39.38174661793595
+        },
+        "gains_pct": {
+          "MAE": 0.03728003322479578,
+          "RMSE": 0.10595745611821084,
+          "MAPE": 6.193277804450581,
+          "MAPE_ge_10000": -0.6366187055337313,
+          "MAPE_ge_100000": 0.07198515120866444
+        },
+        "mean_gain_pct": 1.1543763478937041,
+        "eligible": false
+      },
+      "training_audit": {
+        "raw": {
+          "gpu": "NVIDIA GeForce RTX 5090",
+          "cuda": "13.0",
+          "torch": "2.11.0+cu130",
+          "origin": 1439,
+          "max_label": 1438,
+          "method": "raw",
+          "steps": 240,
+          "checkpoints": [
+            80,
+            240
+          ],
+          "seed": 1903,
+          "groups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20
+            ],
+            [
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41
+            ],
+            [
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62
+            ],
+            [
+              63,
+              64,
+              65,
+              66,
+              67,
+              68,
+              69,
+              70,
+              71,
+              72,
+              73,
+              74,
+              75,
+              76,
+              77,
+              78,
+              79,
+              80,
+              81,
+              82,
+              83
+            ],
+            [
+              84,
+              85,
+              86,
+              87,
+              88,
+              89,
+              90,
+              91,
+              92,
+              93,
+              94,
+              95,
+              96,
+              97,
+              98,
+              99,
+              100,
+              101,
+              102,
+              103,
+              104
+            ],
+            [
+              105,
+              106,
+              107,
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117,
+              118,
+              119,
+              120,
+              121,
+              122,
+              123,
+              124,
+              125
+            ],
+            [
+              126,
+              127,
+              128,
+              129,
+              130,
+              131,
+              132,
+              133,
+              134,
+              135,
+              136,
+              137,
+              138,
+              139,
+              140,
+              141,
+              142,
+              143,
+              144,
+              145,
+              146
+            ],
+            [
+              147,
+              148,
+              149,
+              150,
+              151,
+              152,
+              153,
+              154,
+              155,
+              156,
+              157,
+              158,
+              159,
+              160,
+              161,
+              162,
+              163,
+              164,
+              165,
+              166,
+              167
+            ],
+            [
+              168,
+              169,
+              170,
+              171,
+              172,
+              173,
+              174,
+              175,
+              176,
+              177,
+              178,
+              179,
+              180,
+              181,
+              182,
+              183,
+              184,
+              185,
+              186,
+              187,
+              188
+            ],
+            [
+              189,
+              190,
+              191,
+              192,
+              193,
+              194,
+              195,
+              196,
+              197,
+              198,
+              199,
+              200,
+              201,
+              202,
+              203,
+              204,
+              205,
+              206,
+              207,
+              208,
+              209
+            ],
+            [
+              210,
+              211,
+              212,
+              213,
+              214,
+              215,
+              216,
+              217,
+              218,
+              219,
+              220,
+              221,
+              222,
+              223,
+              224,
+              225,
+              226,
+              227,
+              228,
+              229,
+              230
+            ],
+            [
+              231,
+              232,
+              233,
+              234,
+              235,
+              236,
+              237,
+              238,
+              239,
+              240,
+              241,
+              242,
+              243,
+              244,
+              245,
+              246,
+              247,
+              248,
+              249,
+              250,
+              251
+            ],
+            [
+              252,
+              253,
+              254,
+              255,
+              256,
+              257,
+              258,
+              259,
+              260,
+              261,
+              262,
+              263,
+              264,
+              265,
+              266,
+              267,
+              268,
+              269,
+              270,
+              271,
+              272
+            ]
+          ],
+          "weights_sha256": "ddcda3c7508bf2528087723e98a20707cc04b7f370ae275a9fd88078ddba4f42",
+          "future_mutation_equal": true,
+          "peak_memory_bytes": 2995184128,
+          "sha256": {
+            "frozen.npy": "b0fd1dccfc32aaf00ef152da3f9f39a76545037c21f50fd90ee8941a8c173d44",
+            "quantiles_80.npy": "a41790667ce728dd582a757c9a6b27ce5f96766115b42ff763e6c1e195a8774a",
+            "step_80/adapter_model.safetensors": "ca32939cdbf2626a27616cc7b2124cc93d15514ed51a6410905f057ffcb674be",
+            "quantiles_240.npy": "bea7d1c890de301708c6b57d8f65a0181951ad3d8fe79b0a0ffac6c6a3f5d7b6",
+            "step_240/adapter_model.safetensors": "ad093dbe0de7e5cbde6d82cc5a2d9cb24c8c86dba2711ecd6f3afd4df3831f32"
+          }
+        },
+        "log": {
+          "gpu": "NVIDIA GeForce RTX 5090",
+          "cuda": "13.0",
+          "torch": "2.11.0+cu130",
+          "origin": 1439,
+          "max_label": 1438,
+          "method": "log",
+          "steps": 240,
+          "checkpoints": [
+            80,
+            240
+          ],
+          "seed": 1903,
+          "groups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20
+            ],
+            [
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41
+            ],
+            [
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62
+            ],
+            [
+              63,
+              64,
+              65,
+              66,
+              67,
+              68,
+              69,
+              70,
+              71,
+              72,
+              73,
+              74,
+              75,
+              76,
+              77,
+              78,
+              79,
+              80,
+              81,
+              82,
+              83
+            ],
+            [
+              84,
+              85,
+              86,
+              87,
+              88,
+              89,
+              90,
+              91,
+              92,
+              93,
+              94,
+              95,
+              96,
+              97,
+              98,
+              99,
+              100,
+              101,
+              102,
+              103,
+              104
+            ],
+            [
+              105,
+              106,
+              107,
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117,
+              118,
+              119,
+              120,
+              121,
+              122,
+              123,
+              124,
+              125
+            ],
+            [
+              126,
+              127,
+              128,
+              129,
+              130,
+              131,
+              132,
+              133,
+              134,
+              135,
+              136,
+              137,
+              138,
+              139,
+              140,
+              141,
+              142,
+              143,
+              144,
+              145,
+              146
+            ],
+            [
+              147,
+              148,
+              149,
+              150,
+              151,
+              152,
+              153,
+              154,
+              155,
+              156,
+              157,
+              158,
+              159,
+              160,
+              161,
+              162,
+              163,
+              164,
+              165,
+              166,
+              167
+            ],
+            [
+              168,
+              169,
+              170,
+              171,
+              172,
+              173,
+              174,
+              175,
+              176,
+              177,
+              178,
+              179,
+              180,
+              181,
+              182,
+              183,
+              184,
+              185,
+              186,
+              187,
+              188
+            ],
+            [
+              189,
+              190,
+              191,
+              192,
+              193,
+              194,
+              195,
+              196,
+              197,
+              198,
+              199,
+              200,
+              201,
+              202,
+              203,
+              204,
+              205,
+              206,
+              207,
+              208,
+              209
+            ],
+            [
+              210,
+              211,
+              212,
+              213,
+              214,
+              215,
+              216,
+              217,
+              218,
+              219,
+              220,
+              221,
+              222,
+              223,
+              224,
+              225,
+              226,
+              227,
+              228,
+              229,
+              230
+            ],
+            [
+              231,
+              232,
+              233,
+              234,
+              235,
+              236,
+              237,
+              238,
+              239,
+              240,
+              241,
+              242,
+              243,
+              244,
+              245,
+              246,
+              247,
+              248,
+              249,
+              250,
+              251
+            ],
+            [
+              252,
+              253,
+              254,
+              255,
+              256,
+              257,
+              258,
+              259,
+              260,
+              261,
+              262,
+              263,
+              264,
+              265,
+              266,
+              267,
+              268,
+              269,
+              270,
+              271,
+              272
+            ]
+          ],
+          "weights_sha256": "ddcda3c7508bf2528087723e98a20707cc04b7f370ae275a9fd88078ddba4f42",
+          "future_mutation_equal": true,
+          "peak_memory_bytes": 2995184128,
+          "sha256": {
+            "frozen.npy": "ddbd768220155d2e0b3e56ff346c786df11d6d66b85cfdb669f99e459cf58767",
+            "quantiles_80.npy": "d0140022e9d935ee61bf9f0b89ca249cee6583bb14f51e1f5ffab7031336bbf1",
+            "step_80/adapter_model.safetensors": "5e790730ad98a03472b80bf15610444ffc7ea19f05c20d648e93d4e8981eb5db",
+            "quantiles_240.npy": "2a66588da4407bdb6213283c6393b38edee258a2d5037b0eef4293a9e1880f47",
+            "step_240/adapter_model.safetensors": "d6384748221b7359239d58f09089e6be0d8039aaa0c1f13100f0cded61d84c7c"
+          }
+        }
+      }
+    }
+  },
+  "screening_counts": {
+    "first_candidates": 63,
+    "second_single_directions": 80,
+    "second_constrained_profiles": 4,
+    "selected_directions": 18
+  },
+  "criteria": {
+    "mean_gain_at_least_pct": 0.5,
+    "mae_rmse_increase_at_most_pct": 0.2,
+    "masked_increase_at_most_pct": 0.5
+  },
+  "score_schema_note": "Nested score.eligible is the earlier R70 study rule. The selected row and retrospective.eligible use this study criteria; numerical scores are unchanged.",
+  "training_jobs": [
+    {
+      "family": "grouped",
+      "origin": 861,
+      "method": "raw",
+      "steps": 240,
+      "checkpoints": [
+        80,
+        240
+      ],
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "trainable_parameters": 1206912,
+      "max_label": 860,
+      "future_mutation_equal": true,
+      "peak_memory_bytes": 3002900480,
+      "training_source_sha256": "7e7e9a92719bbf83cd267c1bb927110212d9886efd4cb344492c87c5f311a782",
+      "plan_sha256": "7c12a4c3b750f23fabf06314d5cf2ff0419e01391c138ce07e016dacab3c2bad",
+      "base_weights_sha256": "ddcda3c7508bf2528087723e98a20707cc04b7f370ae275a9fd88078ddba4f42",
+      "checkpoint_hashes": {
+        "frozen.npy": "100ac484220dbc0bc21adbfef0e8109203d056ff2f921ff9820166b10edfaa82",
+        "quantiles_80.npy": "e2fb95ce107244b19a7d6bcc8f720dc6585a40e984bb3e241d636b1722a1b8ef",
+        "step_80/adapter_model.safetensors": "a1ede97a8cc8ddb6fa30f6d081e248049361bfc87765ac7f25b5643234a4f027",
+        "quantiles_240.npy": "cb930798a642f1b1b84c3b08f1be84a72a819ceec48e8c0a777b2c5b3b95ea7b",
+        "step_240/adapter_model.safetensors": "d2226f07a16522df74ebb6db1a82d030ad93a9236af4bde9e06c426667190058"
+      }
+    },
+    {
+      "family": "grouped",
+      "origin": 861,
+      "method": "log",
+      "steps": 240,
+      "checkpoints": [
+        80,
+        240
+      ],
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "trainable_parameters": 1206912,
+      "max_label": 860,
+      "future_mutation_equal": true,
+      "peak_memory_bytes": 3002900480,
+      "training_source_sha256": "7e7e9a92719bbf83cd267c1bb927110212d9886efd4cb344492c87c5f311a782",
+      "plan_sha256": "7c12a4c3b750f23fabf06314d5cf2ff0419e01391c138ce07e016dacab3c2bad",
+      "base_weights_sha256": "ddcda3c7508bf2528087723e98a20707cc04b7f370ae275a9fd88078ddba4f42",
+      "checkpoint_hashes": {
+        "frozen.npy": "c215ad993bb0dce1fe5ba11ef0a1fc63957886d5d01d403a9e63948373d0e6a8",
+        "quantiles_80.npy": "8dc23d604a8580429eabd1777f621c8f4700f6ac0e066fc50e6056ab98462d1b",
+        "step_80/adapter_model.safetensors": "6295f7703ec2cb526a65186caf197c77c03bf64e6b685ec0cb8811e398615daf",
+        "quantiles_240.npy": "007192bc9607c98f4c009c0c8f038d45b0176303256f075eda08fc6113d1fc31",
+        "step_240/adapter_model.safetensors": "cffaa616903175a06814b81f693bf7f861623b143ab225fad80ca2de217161b8"
+      }
+    },
+    {
+      "family": "grouped",
+      "origin": 1150,
+      "method": "raw",
+      "steps": 240,
+      "checkpoints": [
+        80,
+        240
+      ],
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "trainable_parameters": 1206912,
+      "max_label": 1149,
+      "future_mutation_equal": true,
+      "peak_memory_bytes": 2998638080,
+      "training_source_sha256": "7e7e9a92719bbf83cd267c1bb927110212d9886efd4cb344492c87c5f311a782",
+      "plan_sha256": "7c12a4c3b750f23fabf06314d5cf2ff0419e01391c138ce07e016dacab3c2bad",
+      "base_weights_sha256": "ddcda3c7508bf2528087723e98a20707cc04b7f370ae275a9fd88078ddba4f42",
+      "checkpoint_hashes": {
+        "frozen.npy": "51bb296ebcde52394435f6a1d33d71fe326c4b158baba61137d59e6b5d7e23c5",
+        "quantiles_80.npy": "7f0e29e5b28f28d21e804ff8531d1b2288c1919ca2174ef24f4eff5c78a766a7",
+        "step_80/adapter_model.safetensors": "627428eaf0a76e1839ea0ce4b9d23796450d3ec92361939451395e426f6f5728",
+        "quantiles_240.npy": "19181299d0152e503e4aedde7e4db13f0fe63a502b952fd27c0c716b1b88cce5",
+        "step_240/adapter_model.safetensors": "a7cedc937a66d0b7e04da1180dd18d3be8ba4b76d3153db355859192fcba392c"
+      }
+    },
+    {
+      "family": "grouped",
+      "origin": 1150,
+      "method": "log",
+      "steps": 240,
+      "checkpoints": [
+        80,
+        240
+      ],
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "trainable_parameters": 1206912,
+      "max_label": 1149,
+      "future_mutation_equal": true,
+      "peak_memory_bytes": 2998638080,
+      "training_source_sha256": "7e7e9a92719bbf83cd267c1bb927110212d9886efd4cb344492c87c5f311a782",
+      "plan_sha256": "7c12a4c3b750f23fabf06314d5cf2ff0419e01391c138ce07e016dacab3c2bad",
+      "base_weights_sha256": "ddcda3c7508bf2528087723e98a20707cc04b7f370ae275a9fd88078ddba4f42",
+      "checkpoint_hashes": {
+        "frozen.npy": "40ed4f0f31e4994e456f2bdeb0b3c746e10eaf5a9c08d0aa8530d1b947cba198",
+        "quantiles_80.npy": "8091ece53689366bc25a433ac6a93edf833bf2bcf83e912c35f8dbb71ef425a7",
+        "step_80/adapter_model.safetensors": "e4aa24f1894588760131bc77cb19c83631f3d271da1ac9c64dc69b3e20f8d9a1",
+        "quantiles_240.npy": "3987351900cfc4bbf47593b013622f0d51d6d4af12f717da90dba46a0e94a7d0",
+        "step_240/adapter_model.safetensors": "0b7d348e09999575b24a0185c5c81876eb8e661834655bdab66694815bf48578"
+      }
+    },
+    {
+      "family": "grouped",
+      "origin": 1439,
+      "method": "raw",
+      "steps": 240,
+      "checkpoints": [
+        80,
+        240
+      ],
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "trainable_parameters": 1206912,
+      "max_label": 1438,
+      "future_mutation_equal": true,
+      "peak_memory_bytes": 2995184128,
+      "training_source_sha256": "7e7e9a92719bbf83cd267c1bb927110212d9886efd4cb344492c87c5f311a782",
+      "plan_sha256": "1ada4ac6c712436972a02b803121bd7986731efb1d1485ee78292464bbcf355c",
+      "base_weights_sha256": "ddcda3c7508bf2528087723e98a20707cc04b7f370ae275a9fd88078ddba4f42",
+      "checkpoint_hashes": {
+        "frozen.npy": "b0fd1dccfc32aaf00ef152da3f9f39a76545037c21f50fd90ee8941a8c173d44",
+        "quantiles_80.npy": "a41790667ce728dd582a757c9a6b27ce5f96766115b42ff763e6c1e195a8774a",
+        "step_80/adapter_model.safetensors": "ca32939cdbf2626a27616cc7b2124cc93d15514ed51a6410905f057ffcb674be",
+        "quantiles_240.npy": "bea7d1c890de301708c6b57d8f65a0181951ad3d8fe79b0a0ffac6c6a3f5d7b6",
+        "step_240/adapter_model.safetensors": "ad093dbe0de7e5cbde6d82cc5a2d9cb24c8c86dba2711ecd6f3afd4df3831f32"
+      }
+    },
+    {
+      "family": "grouped",
+      "origin": 1439,
+      "method": "log",
+      "steps": 240,
+      "checkpoints": [
+        80,
+        240
+      ],
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "trainable_parameters": 1206912,
+      "max_label": 1438,
+      "future_mutation_equal": true,
+      "peak_memory_bytes": 2995184128,
+      "training_source_sha256": "7e7e9a92719bbf83cd267c1bb927110212d9886efd4cb344492c87c5f311a782",
+      "plan_sha256": "1ada4ac6c712436972a02b803121bd7986731efb1d1485ee78292464bbcf355c",
+      "base_weights_sha256": "ddcda3c7508bf2528087723e98a20707cc04b7f370ae275a9fd88078ddba4f42",
+      "checkpoint_hashes": {
+        "frozen.npy": "ddbd768220155d2e0b3e56ff346c786df11d6d66b85cfdb669f99e459cf58767",
+        "quantiles_80.npy": "d0140022e9d935ee61bf9f0b89ca249cee6583bb14f51e1f5ffab7031336bbf1",
+        "step_80/adapter_model.safetensors": "5e790730ad98a03472b80bf15610444ffc7ea19f05c20d648e93d4e8981eb5db",
+        "quantiles_240.npy": "2a66588da4407bdb6213283c6393b38edee258a2d5037b0eef4293a9e1880f47",
+        "step_240/adapter_model.safetensors": "d6384748221b7359239d58f09089e6be0d8039aaa0c1f13100f0cded61d84c7c"
+      }
+    },
+    {
+      "family": "grouped",
+      "origin": 1728,
+      "method": "raw",
+      "steps": 240,
+      "checkpoints": [
+        80,
+        240
+      ],
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "trainable_parameters": 1206912,
+      "max_label": 1727,
+      "future_mutation_equal": true,
+      "peak_memory_bytes": 2997222400,
+      "training_source_sha256": "7e7e9a92719bbf83cd267c1bb927110212d9886efd4cb344492c87c5f311a782",
+      "plan_sha256": "d9ca1c9f36f6096afcd45e5b0f305e6abb62f0eca2427ed53d88c40e9b382ba2",
+      "base_weights_sha256": "ddcda3c7508bf2528087723e98a20707cc04b7f370ae275a9fd88078ddba4f42",
+      "checkpoint_hashes": {
+        "frozen.npy": "c360ede883f813691cc06789ed96514e0a2fe6f863d2526b6864e873367e842c",
+        "quantiles_80.npy": "3762863fd59403da5b560e104823aa1e8e54fd280f7c7605ba382445a9083840",
+        "step_80/adapter_model.safetensors": "f1805c6093fb3cde4f91532e37354c20e530d6af33286999717cc227616e30ba",
+        "quantiles_240.npy": "d2da4ec6ce4c68e0ca549a285e61e8f921c0fd0d1f29a3728432b714c793b57c",
+        "step_240/adapter_model.safetensors": "9b7f72721f385305108f26e9a5903756e5a8da835f6b3b324fa5e6c9852bf187"
+      }
+    },
+    {
+      "family": "grouped",
+      "origin": 1728,
+      "method": "log",
+      "steps": 240,
+      "checkpoints": [
+        80,
+        240
+      ],
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "trainable_parameters": 1206912,
+      "max_label": 1727,
+      "future_mutation_equal": true,
+      "peak_memory_bytes": 2997222400,
+      "training_source_sha256": "7e7e9a92719bbf83cd267c1bb927110212d9886efd4cb344492c87c5f311a782",
+      "plan_sha256": "d9ca1c9f36f6096afcd45e5b0f305e6abb62f0eca2427ed53d88c40e9b382ba2",
+      "base_weights_sha256": "ddcda3c7508bf2528087723e98a20707cc04b7f370ae275a9fd88078ddba4f42",
+      "checkpoint_hashes": {
+        "frozen.npy": "da1030a53d0d50f6ee32db891503fa4af371a32e3a7a70cbbad3bdd5654b9c15",
+        "quantiles_80.npy": "10d0180adf6755a4f2cdb1a75d1e8efb378fe66e55971678057d9cd6e73a506b",
+        "step_80/adapter_model.safetensors": "35ad74e4a33d61549d252dcb0bb826b428d4a756be131d3f0f38c645de650c13",
+        "quantiles_240.npy": "df58734683430e7f310989bdbd02221faf5551115e374a264a8660ee705fa272",
+        "step_240/adapter_model.safetensors": "af8a3277e2715aee3ae680a926bad598086d339240343ff2204fb00d2dc07580"
+      }
+    },
+    {
+      "family": "univariate",
+      "origin": 861,
+      "method": "raw",
+      "steps": 480,
+      "checkpoints": [
+        160,
+        480
+      ],
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "trainable_parameters": 1206912,
+      "max_label": 860,
+      "future_mutation_equal": true,
+      "peak_memory_bytes": 6930501632,
+      "training_source_sha256": "7bbf0f0536f105637b724bd521556184882e16a3c1255bd2d57db28fe7ee0067",
+      "plan_sha256": "7ad361589072351d717f5c74ca8b79786ee98e359c0238d5672cfc78d1df33be",
+      "base_weights_sha256": "ddcda3c7508bf2528087723e98a20707cc04b7f370ae275a9fd88078ddba4f42",
+      "checkpoint_hashes": {
+        "frozen.npy": "1e1ec94cd987063a2bf10ae715fb9287b6346e6ecc21f7654ce6e3715dea61b3",
+        "quantiles_160.npy": "834480fc38a46c3b9d72d3ff9be2eaaac0f64a827e22e56a49dd95b78841eff4",
+        "step_160/adapter_model.safetensors": "d48d763efdb7923c79bbe65c722e354756dc535a6e126f997553dead51196a76",
+        "quantiles_480.npy": "2c54330e55f178130d0cb61ee5aec05926323b5f97defb7305760abc6e08abd2",
+        "step_480/adapter_model.safetensors": "e6916b41b85e4f13158a122aba8b36028b93adb06ec2ebcdf37a1d5b7782f361"
+      }
+    },
+    {
+      "family": "univariate",
+      "origin": 861,
+      "method": "log",
+      "steps": 480,
+      "checkpoints": [
+        160,
+        480
+      ],
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "trainable_parameters": 1206912,
+      "max_label": 860,
+      "future_mutation_equal": true,
+      "peak_memory_bytes": 6930501632,
+      "training_source_sha256": "7bbf0f0536f105637b724bd521556184882e16a3c1255bd2d57db28fe7ee0067",
+      "plan_sha256": "7ad361589072351d717f5c74ca8b79786ee98e359c0238d5672cfc78d1df33be",
+      "base_weights_sha256": "ddcda3c7508bf2528087723e98a20707cc04b7f370ae275a9fd88078ddba4f42",
+      "checkpoint_hashes": {
+        "frozen.npy": "f832d60b85cf1eeb74b56e4216788f87c8521a26f631f16d7afe21c5fc439b27",
+        "quantiles_160.npy": "4a0086800b7029dc5ccae7473f15917d4bb434b4c6e02a36ac245b6eb57dd63e",
+        "step_160/adapter_model.safetensors": "dbf61e7c0096fe1cbd1b380cc00c28ae7c0c92d0a2bbedcb0c30b5d46d88f037",
+        "quantiles_480.npy": "e616a7d16ca2a2a24eec21769178405ceaf901a54fe08c330e69ad5f8c758a28",
+        "step_480/adapter_model.safetensors": "048c7259105a34fda2ab64429b20b050c5da51bd776d709ca6435c0e48dd08e8"
+      }
+    },
+    {
+      "family": "univariate",
+      "origin": 1150,
+      "method": "raw",
+      "steps": 480,
+      "checkpoints": [
+        160,
+        480
+      ],
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "trainable_parameters": 1206912,
+      "max_label": 1149,
+      "future_mutation_equal": true,
+      "peak_memory_bytes": 6931795456,
+      "training_source_sha256": "7bbf0f0536f105637b724bd521556184882e16a3c1255bd2d57db28fe7ee0067",
+      "plan_sha256": "7ad361589072351d717f5c74ca8b79786ee98e359c0238d5672cfc78d1df33be",
+      "base_weights_sha256": "ddcda3c7508bf2528087723e98a20707cc04b7f370ae275a9fd88078ddba4f42",
+      "checkpoint_hashes": {
+        "frozen.npy": "615d18eeba74861bd3ad47ae4677c7bd46ae974292b8c13647208fd1a3b5a527",
+        "quantiles_160.npy": "127bac634f1534b064590e2f89cc82d913b6e7d3089a89c970914e643139cecf",
+        "step_160/adapter_model.safetensors": "ab6f0df9d753f882d5e747a8e0961ec4d8a0b8a0f185ddbff65c51b9fe689d10",
+        "quantiles_480.npy": "49025de6602a1542d3f807d54282cbacd1a3376eb0e73c57b51097d2c7b11ac5",
+        "step_480/adapter_model.safetensors": "03035917eb8a15289f3fe07086659dab7a36f109824e8b050cc89f8cb4dbbe0a"
+      }
+    },
+    {
+      "family": "univariate",
+      "origin": 1150,
+      "method": "log",
+      "steps": 480,
+      "checkpoints": [
+        160,
+        480
+      ],
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "trainable_parameters": 1206912,
+      "max_label": 1149,
+      "future_mutation_equal": true,
+      "peak_memory_bytes": 6931795456,
+      "training_source_sha256": "7bbf0f0536f105637b724bd521556184882e16a3c1255bd2d57db28fe7ee0067",
+      "plan_sha256": "7ad361589072351d717f5c74ca8b79786ee98e359c0238d5672cfc78d1df33be",
+      "base_weights_sha256": "ddcda3c7508bf2528087723e98a20707cc04b7f370ae275a9fd88078ddba4f42",
+      "checkpoint_hashes": {
+        "frozen.npy": "2153a34d469ede054144ada2c106fd5a086510a5606c06ab72166e01ea6a61d1",
+        "quantiles_160.npy": "16d993aaf20e0dcdfc8d9da8845fd967baabe4e03cd8207203ed9e3db0a33985",
+        "step_160/adapter_model.safetensors": "f7b7295d9a43b664b63649712c31226760f5971774798a95db00ae5a02403716",
+        "quantiles_480.npy": "f57530bf3d790157780836dbd468d4b94557bb054da194265a598c03e722689b",
+        "step_480/adapter_model.safetensors": "c2abba61b62b8a723a8e0ccd0d3d2c5ff19d10b39575899033ab37922ac9fdc4"
+      }
+    },
+    {
+      "family": "univariate",
+      "origin": 1439,
+      "method": "raw",
+      "steps": 480,
+      "checkpoints": [
+        160,
+        480
+      ],
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "trainable_parameters": 1206912,
+      "max_label": 1438,
+      "future_mutation_equal": true,
+      "peak_memory_bytes": 6933021184,
+      "training_source_sha256": "7bbf0f0536f105637b724bd521556184882e16a3c1255bd2d57db28fe7ee0067",
+      "plan_sha256": "3ac9acedb7320effda73f1a9072edb590d1e6b4dd2f01862dd1aa2683052ccbd",
+      "base_weights_sha256": "ddcda3c7508bf2528087723e98a20707cc04b7f370ae275a9fd88078ddba4f42",
+      "checkpoint_hashes": {
+        "frozen.npy": "7374a2246211258ceb1a4c12be3ef84809cde59f719ad346aa4b2e91bcfbdd6b",
+        "quantiles_160.npy": "67f287bfd95f82339b4856636a2efe202b64fb4dfc159249c4015c4fea6ae551",
+        "step_160/adapter_model.safetensors": "447c297666134f719173bd74f55971a2519e22b9dc1e343a74efbfba09e43613",
+        "quantiles_480.npy": "09a07c31fd6e0e67c884a9b643f17425e18d13ff38a9d68f107f11eadf16ce05",
+        "step_480/adapter_model.safetensors": "4156dd7109185ce09bfa849154ea1a48d7c179cdf72125801ac08cd2ccacb7da"
+      }
+    },
+    {
+      "family": "univariate",
+      "origin": 1439,
+      "method": "log",
+      "steps": 480,
+      "checkpoints": [
+        160,
+        480
+      ],
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "trainable_parameters": 1206912,
+      "max_label": 1438,
+      "future_mutation_equal": true,
+      "peak_memory_bytes": 6933021184,
+      "training_source_sha256": "7bbf0f0536f105637b724bd521556184882e16a3c1255bd2d57db28fe7ee0067",
+      "plan_sha256": "3ac9acedb7320effda73f1a9072edb590d1e6b4dd2f01862dd1aa2683052ccbd",
+      "base_weights_sha256": "ddcda3c7508bf2528087723e98a20707cc04b7f370ae275a9fd88078ddba4f42",
+      "checkpoint_hashes": {
+        "frozen.npy": "edc01343ee7a7a1b32f48be1037c31313254057f378f2c58613f428a7ddf7563",
+        "quantiles_160.npy": "189a2605f5e98440cba9684926e06f24f7f53bb677efcd006ba05a3b432c4ebe",
+        "step_160/adapter_model.safetensors": "026b2053b65835445025f1bf729ad0e951971c535d12d18035eccee58f892158",
+        "quantiles_480.npy": "b7f0e36b01527522a43641fa142f7846488476083ef9d706b56f2d7d8012a355",
+        "step_480/adapter_model.safetensors": "8b93e2d97c3dc180862b5bdf1a55e616e96b66961e0c6bcd81ae8128bd774d47"
+      }
+    },
+    {
+      "family": "univariate",
+      "origin": 1728,
+      "method": "raw",
+      "steps": 480,
+      "checkpoints": [
+        160,
+        480
+      ],
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "trainable_parameters": 1206912,
+      "max_label": 1727,
+      "future_mutation_equal": true,
+      "peak_memory_bytes": 6931799552,
+      "training_source_sha256": "7bbf0f0536f105637b724bd521556184882e16a3c1255bd2d57db28fe7ee0067",
+      "plan_sha256": "80f6f035012d1b95625ddae4a6a36c3244c67ceda796cc84631c7952580303e6",
+      "base_weights_sha256": "ddcda3c7508bf2528087723e98a20707cc04b7f370ae275a9fd88078ddba4f42",
+      "checkpoint_hashes": {
+        "frozen.npy": "0bef1f2f4922b5a5d45826d04b445ca257dde0ef46851c3c27c0c007647bf83e",
+        "quantiles_160.npy": "5a1dfa86894181ff040b9b63b02a35bb78ce772b6ea5a4bfeaa4136494eb07e7",
+        "step_160/adapter_model.safetensors": "f40bbb06b6d40748a8a60b8708b40cb617f1cb2d4ce9e6a38eb81ae02a37dae6",
+        "quantiles_480.npy": "39a9d21001f1362c9ab735617cf27fad292c5f527ed75902e1ff85d47e61e939",
+        "step_480/adapter_model.safetensors": "47635088fbde180812e6a332a0dd8f1316122060e567461c5e2c1fdcd8fdc231"
+      }
+    },
+    {
+      "family": "univariate",
+      "origin": 1728,
+      "method": "log",
+      "steps": 480,
+      "checkpoints": [
+        160,
+        480
+      ],
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "trainable_parameters": 1206912,
+      "max_label": 1727,
+      "future_mutation_equal": true,
+      "peak_memory_bytes": 6933053952,
+      "training_source_sha256": "7bbf0f0536f105637b724bd521556184882e16a3c1255bd2d57db28fe7ee0067",
+      "plan_sha256": "80f6f035012d1b95625ddae4a6a36c3244c67ceda796cc84631c7952580303e6",
+      "base_weights_sha256": "ddcda3c7508bf2528087723e98a20707cc04b7f370ae275a9fd88078ddba4f42",
+      "checkpoint_hashes": {
+        "frozen.npy": "e5b65bc99243a00ed7102550c9d9bcfcc35f5637da91ed8c5c2b4e8896c62295",
+        "quantiles_160.npy": "3e141cd6db14d8cbc0c9925162166370783199bef4d2c0938a4f198662c92df1",
+        "step_160/adapter_model.safetensors": "e3c38668d0d9f3bb1e6bcf7fb9d624a368dc7427e41d97a24b52870986427525",
+        "quantiles_480.npy": "e5b1bbccafbd1fc79c00adc8f7f672cba44dd784bdb46815f62f9381b3a07925",
+        "step_480/adapter_model.safetensors": "d1ab6f4617a8b3b6e4821e0562211e4f097e9419ed162853afa11f24041830f8"
+      }
+    }
+  ],
+  "gpu_replay": {
+    "1439": {
+      "adapters": [
+        {
+          "adapter": "grid_lora_dev_20261107/1439/raw/step_80",
+          "trained_lora_b_norm": 0.2125043536706725,
+          "sha256": "ca32939cdbf2626a27616cc7b2124cc93d15514ed51a6410905f057ffcb674be",
+          "prediction_bitwise_equal": true,
+          "future_mutation_equal": true
+        },
+        {
+          "adapter": "grid_lora_dev_20261107/1439/log/step_240",
+          "trained_lora_b_norm": 0.3012159662083718,
+          "sha256": "d6384748221b7359239d58f09089e6be0d8039aaa0c1f13100f0cded61d84c7c",
+          "prediction_bitwise_equal": true,
+          "future_mutation_equal": true
+        },
+        {
+          "adapter": "grid_lora_dev_20261107/1439/raw/step_240",
+          "trained_lora_b_norm": 0.3277328259824479,
+          "sha256": "ad093dbe0de7e5cbde6d82cc5a2d9cb24c8c86dba2711ecd6f3afd4df3831f32",
+          "prediction_bitwise_equal": true,
+          "future_mutation_equal": true
+        },
+        {
+          "adapter": "grid_lora_dev_20261107/1439/log/step_80",
+          "trained_lora_b_norm": 0.18967567401361662,
+          "sha256": "5e790730ad98a03472b80bf15610444ffc7ea19f05c20d648e93d4e8981eb5db",
+          "prediction_bitwise_equal": true,
+          "future_mutation_equal": true
+        },
+        {
+          "adapter": "grid_lora_uni_dev_20261107/1439/raw/step_160",
+          "trained_lora_b_norm": 0.7162063097524712,
+          "sha256": "447c297666134f719173bd74f55971a2519e22b9dc1e343a74efbfba09e43613",
+          "prediction_bitwise_equal": true,
+          "future_mutation_equal": true
+        },
+        {
+          "adapter": "grid_lora_uni_dev_20261107/1439/raw/step_480",
+          "trained_lora_b_norm": 0.9501379922983006,
+          "sha256": "4156dd7109185ce09bfa849154ea1a48d7c179cdf72125801ac08cd2ccacb7da",
+          "prediction_bitwise_equal": true,
+          "future_mutation_equal": true
+        },
+        {
+          "adapter": "grid_lora_uni_dev_20261107/1439/log/step_480",
+          "trained_lora_b_norm": 1.1164558489054628,
+          "sha256": "8b93e2d97c3dc180862b5bdf1a55e616e96b66961e0c6bcd81ae8128bd774d47",
+          "prediction_bitwise_equal": true,
+          "future_mutation_equal": true
+        }
+      ],
+      "output_compared": true,
+      "output_bitwise_equal": true,
+      "formal": false,
+      "mean_abs_change_without_training": 2413.4064206898815,
+      "trained_vs_v2": {
+        "metrics": {
+          "MAE": 123611.14584819427,
+          "RMSE": 562409.9582134797,
+          "MAPE": 745.5174554068778,
+          "MAPE_ge_10000": 49.64381712215971,
+          "MAPE_ge_100000": 39.319213400462395
+        },
+        "gains_pct": {
+          "MAE": 0.16190777418988445,
+          "RMSE": 0.12114901248240217,
+          "MAPE": 6.741883952140181,
+          "MAPE_ge_10000": 0.11547582922196709,
+          "MAPE_ge_100000": 0.23065816144519635
+        },
+        "mean_gain_pct": 1.4742149458959264,
+        "eligible": true
+      },
+      "frozen_vs_v2": {
+        "metrics": {
+          "MAE": 123722.95666701529,
+          "RMSE": 562902.7540896409,
+          "MAPE": 744.3845472721448,
+          "MAPE_ge_10000": 49.7257589713122,
+          "MAPE_ge_100000": 39.4529269214597
+        },
+        "gains_pct": {
+          "MAE": 0.07160055500913254,
+          "RMSE": 0.03363298407010884,
+          "MAPE": 6.883601463291999,
+          "MAPE_ge_10000": -0.04939309276543735,
+          "MAPE_ge_100000": -0.10862914445650684
+        },
+        "mean_gain_pct": 1.3661625530298593,
+        "eligible": true
+      },
+      "trained_vs_frozen": {
+        "metrics": {
+          "MAE": 123611.14584819427,
+          "RMSE": 562409.9582134797,
+          "MAPE": 745.5174554068778,
+          "MAPE_ge_10000": 49.64381712215971,
+          "MAPE_ge_100000": 39.319213400462395
+        },
+        "gains_pct": {
+          "MAE": 0.09037192598132515,
+          "RMSE": 0.08754547256712986,
+          "MAPE": -0.1521939350950685,
+          "MAPE_ge_10000": 0.16478752833066768,
+          "MAPE_ge_100000": 0.3389191409384984
+        },
+        "mean_gain_pct": 0.10588602654451051,
+        "eligible": false
+      }
+    },
+    "1728": {
+      "adapters": [
+        {
+          "adapter": "grid_lora_dev_20261107/1728/raw/step_80",
+          "trained_lora_b_norm": 0.207057564094679,
+          "sha256": "f1805c6093fb3cde4f91532e37354c20e530d6af33286999717cc227616e30ba",
+          "prediction_bitwise_equal": true,
+          "future_mutation_equal": true
+        },
+        {
+          "adapter": "grid_lora_dev_20261107/1728/log/step_240",
+          "trained_lora_b_norm": 0.3013724805391194,
+          "sha256": "af8a3277e2715aee3ae680a926bad598086d339240343ff2204fb00d2dc07580",
+          "prediction_bitwise_equal": true,
+          "future_mutation_equal": true
+        },
+        {
+          "adapter": "grid_lora_dev_20261107/1728/raw/step_240",
+          "trained_lora_b_norm": 0.3220957356554022,
+          "sha256": "9b7f72721f385305108f26e9a5903756e5a8da835f6b3b324fa5e6c9852bf187",
+          "prediction_bitwise_equal": true,
+          "future_mutation_equal": true
+        },
+        {
+          "adapter": "grid_lora_dev_20261107/1728/log/step_80",
+          "trained_lora_b_norm": 0.1846675628028379,
+          "sha256": "35ad74e4a33d61549d252dcb0bb826b428d4a756be131d3f0f38c645de650c13",
+          "prediction_bitwise_equal": true,
+          "future_mutation_equal": true
+        },
+        {
+          "adapter": "grid_lora_uni_dev_20261107/1728/raw/step_160",
+          "trained_lora_b_norm": 0.6910768939448038,
+          "sha256": "f40bbb06b6d40748a8a60b8708b40cb617f1cb2d4ce9e6a38eb81ae02a37dae6",
+          "prediction_bitwise_equal": true,
+          "future_mutation_equal": true
+        },
+        {
+          "adapter": "grid_lora_uni_dev_20261107/1728/raw/step_480",
+          "trained_lora_b_norm": 0.9212997415181254,
+          "sha256": "47635088fbde180812e6a332a0dd8f1316122060e567461c5e2c1fdcd8fdc231",
+          "prediction_bitwise_equal": true,
+          "future_mutation_equal": true
+        },
+        {
+          "adapter": "grid_lora_uni_dev_20261107/1728/log/step_480",
+          "trained_lora_b_norm": 1.0589713664911014,
+          "sha256": "d1ab6f4617a8b3b6e4821e0562211e4f097e9419ed162853afa11f24041830f8",
+          "prediction_bitwise_equal": true,
+          "future_mutation_equal": true
+        }
+      ],
+      "output_compared": true,
+      "output_bitwise_equal": true,
+      "formal": true,
+      "mean_abs_change_without_training": 1993.6590145492457,
+      "csv_sha256": "eb9f81b2be0f607d738cdc7c42163441358b3b71745b9cb5e44287d64fb5b170"
+    }
+  }
+}
